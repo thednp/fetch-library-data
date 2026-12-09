@@ -1,0 +1,4 @@
+minimumReleaseAgeExclude:
+  - '@thednp/domparser@0.3.0'
+overrides:
+  fetch-library-data: link:.

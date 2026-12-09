@@ -1,46 +1,145 @@
 #!/usr/bin/env node
 // cli.mjs
 
+import fs from 'node:fs';
+import path from 'node:path';
 import fetchLibraryData from './fetch-library-data.mjs';
 
-// Get command-line arguments
-const libraryName = process.argv[2]; 
-const baseUrl = process.argv[3];
-const mainSelector = process.argv[4];
-
-if (!libraryName || !baseUrl) {
-  console.warn(`\n *️⃣  Usage:
-    fetch-library-data <libraryName> <baseUrl> <mainSelector>
-    libraryName: The name of the library you want to fetch documentation for.
-    baseUrl: The base URL of the documentation.
-    mainSelector: The CSS selector for the main content element.
-  `);
-  console.log(`\n ℹ️  Supported:
-    pnpm exec fetch-library-data daisyui https://daisyui.com/docs/install/ '.prose'
-    pnpm exec fetch-library-data tailwindcss https://tailwindcss.com/docs/installation/ '.isolate'
-    pnpm exec fetch-library-data solid-js https://docs.solidjs.com/
-    pnpm exec fetch-library-data solid-start https://docs.solidjs.com/solid-start
-    pnpm exec fetch-library-data solid-router https://docs.solidjs.com/solid-router
-    pnpm exec fetch-library-data solid-meta https://docs.solidjs.com/solid-meta
-    pnpm exec fetch-library-data svelte https://svelte.dev/docs/svelte/overview
-    pnpm exec fetch-library-data @sveltejs/kit https://svelte.dev/docs/kit/introduction
-    pnpm exec fetch-library-data drizzle-orm https://orm.drizzle.team/docs/overview
-    pnpm exec fetch-library-data react https://react.dev/reference/react
-    pnpm exec fetch-library-data react-router https://reactrouter.com/start .md-prose
-    pnpm exec fetch-library-data nextjs https://nextjs.org/docs
-    pnpm exec fetch-library-data vanjs https://vanjs.org/ '#content'
-    pnpm exec fetch-library-data valibot[guide] https://valibot.dev/guides/introduction/ 'article.mdx'
-    pnpm exec fetch-library-data valibot[api] https://valibot.dev/api/ 'article.mdx'
-    pnpm exec fetch-library-data vite https://vite.dev/guide/
-    pnpm exec fetch-library-data vitest https://vitest.dev/guide/
-    pnpm exec fetch-library-data zod https://zod.dev/ '#nd-page'
-    --
-    See package.json for updated scripts
-`);
-  process.exit(1);
+/**
+ * Parse a shell command string into arguments, respecting single and double quotes.
+ * @param {string} script
+ * @returns {string[]}
+ */
+function parseShellArgs(script) {
+  const rest = script.replace(/^vpx\s+\.\/cli\.mjs\s+/, '');
+  const args = [];
+  let current = '';
+  let inSingle = false;
+  let inDouble = false;
+  for (const ch of rest) {
+    if (ch === "'" && !inDouble) {
+      inSingle = !inSingle;
+      if (!inSingle) {
+        args.push(current);
+        current = '';
+      }
+    } else if (ch === '"' && !inSingle) {
+      inDouble = !inDouble;
+      if (!inDouble) {
+        args.push(current);
+        current = '';
+      }
+    } else if (ch === ' ' && !inSingle && !inDouble) {
+      if (current) {
+        args.push(current);
+        current = '';
+      }
+    } else {
+      current += ch;
+    }
+  }
+  if (current) args.push(current);
+  return args;
 }
 
-fetchLibraryData(libraryName, baseUrl, mainSelector)
+/**
+ * Read package.json and return the `fetch:*` script entries as objects.
+ * @returns {{ name: string, baseUrl: string, mainSelector?: string, navSelector?: string }[]}
+ */
+function listFetchScripts() {
+  try {
+    const pkg = JSON.parse(fs.readFileSync(path.resolve('package.json'), 'utf-8'));
+    return Object.keys(pkg.scripts || {})
+      .filter(k => k.startsWith('fetch:'))
+      .map(k => {
+        // args[0] = libraryName, args[1] = baseUrl, args[2] = mainSelector, args[3] = navSelector
+        const args = parseShellArgs(pkg.scripts[k]);
+        return {
+          name: k.replace(/^fetch:/, ''),
+          baseUrl: args[1] || '',
+          mainSelector: args[2],
+          navSelector: args[3],
+        };
+      });
+  } catch {
+    return [];
+  }
+}
+
+/**
+ * Print the CLI help text, including all available fetch:* scripts.
+ */
+function printHelp() {
+  const scripts = listFetchScripts();
+  const scriptList = scripts.length
+    ? '\nAvailable libraries (fetch:* scripts in package.json — pass just the name to use one):\n' +
+      scripts.map(s =>
+        `  ${s.name.padEnd(16)} ${s.baseUrl}` +
+        (s.mainSelector ? `  [main: ${s.mainSelector}]` : '') +
+        (s.navSelector ? `  [nav: ${s.navSelector}]` : '')
+      ).join('\n') + '\n'
+    : '';
+  console.log(`
+fetch-library-data — fetch library docs and convert them to LLM-ready .txt files
+
+Usage:
+  npx fetch-library-data <libraryName> [<baseUrl>] [<mainSelector>] [<navSelector>]
+  npx fetch-library-data <libraryName>        auto-resolves args from fetch:<libraryName> in package.json
+  pnpm fetch:<libraryName>                     same, via the package.json script
+  npx fetch-library-data --help                this help
+
+Params:
+  libraryName    npm package name of the library (used for the version check);
+                 may carry an instruction suffix, e.g. valibot[guide]
+  baseUrl        base URL of the docs; omit it to auto-resolve from package.json
+  mainSelector   CSS selector of the main content element (default: article,main)
+  navSelector    CSS selector of the navigation element (default: auto-detected)
+
+Output (written to context/):
+  <name>.txt               index: header (name, version, date) + links to all page files
+  <name>-<page-slug>.txt   one clean text file per docs page
+  <name>.json              { name, version, pages: [...] } — version tracking + stale-file cleanup
+  In page files, links to sibling pages become ./<name>-<slug>.txt; other links stay absolute.
+  On version change, old page files are deleted first. Unchanged version = no-op.
+
+Examples:
+  npx fetch-library-data angular
+  npx fetch-library-data mylib https://mylib.com/docs 'main' '.nav'
+  pnpm fetch:zod
+${scriptList}
+`);
+}
+
+// Get command-line arguments
+const libraryName = process.argv[2];
+const baseUrl = process.argv[3];
+const mainSelector = process.argv[4];
+const navSelector = process.argv[5];
+
+if (!libraryName || ['-h', '--help', 'help'].includes(libraryName)) {
+  printHelp();
+  process.exit(libraryName ? 0 : 1);
+}
+
+// Auto-resolve from package.json if baseUrl not provided
+let resolvedBaseUrl = baseUrl;
+let resolvedMainSelector = mainSelector;
+let resolvedNavSelector = navSelector;
+
+if (!resolvedBaseUrl) {
+  const script = listFetchScripts().find(s => s.name === libraryName);
+  if (script) {
+    resolvedBaseUrl = script.baseUrl;
+    if (!resolvedMainSelector) resolvedMainSelector = script.mainSelector;
+    if (!resolvedNavSelector) resolvedNavSelector = script.navSelector;
+  } else {
+    console.error(`\n x No baseUrl given and no "fetch:${libraryName}" script found in package.json.\n`);
+    printHelp();
+    process.exit(1);
+  }
+}
+
+fetchLibraryData(libraryName, resolvedBaseUrl, resolvedMainSelector, resolvedNavSelector)
   .then(res => res)
   .catch(error => {
     console.error(error?.message || error);

@@ -1,23 +1,333 @@
 import fs from 'node:fs';
 import path from 'node:path';
-import * as cheerio from 'cheerio';
-import fetch from 'node-fetch';
+import { DomParser } from '@thednp/domparser/dom-parser';
+import { Parser } from '@thednp/domparser/parser';
 import jsdom from 'jsdom';
-import TurndownService from 'turndown';
-import * as gfm from "turndown-plugin-gfm";
+import { convert } from 'html-to-text';
+
+/** @typedef {import("@thednp/domparser").RootNode} RootNode */
+
+/**
+ * The attributes that survive the sanitization.
+ * `href` is needed for the link conversion, `aria-hidden`/`hidden` mark the
+ * hover only tooltip content inside code blocks, `class`/`id` are needed by
+ * the main/nav selectors of some sites (e.g. tailwind uses `.isolate`).
+ * `html-to-text` ignores attributes, so keeping them is harmless.
+ * @type {Set<string>}
+ */
+const KEEP_ATTRS = new Set(['href', 'aria-hidden', 'hidden', 'class', 'id']);
+
+/**
+ * Rewrites a tag, it keeps the attributes of `KEEP_ATTRS` and encodes the `>`
+ * characters of their values, the tokenizer ends a tag at the first `>` it
+ * finds, even when it sits inside a quoted value.
+ * @param {string} tag the tag markup, e.g. `<div class="a > b">`
+ * @returns {string} sanitized tag markup
+ */
+function sanitizeTag(tag) {
+  const match = /^<(\/?)([a-zA-Z][^\s/>]*)((?:[^>"']|"[^"]*"|'[^']*')*)(\/?)>$/.exec(tag);
+  // comments, doctypes and processing instructions are kept as they are
+  if (!match) return tag;
+  const [, slash, name, attrs, selfClose] = match;
+  let out = `<${slash}${name}`;
+  const attrRe = /([^\s=/>]+)(?:\s*=\s*("[^"]*"|'[^']*'|[^\s>]*))?/g;
+  let attr;
+  while ((attr = attrRe.exec(attrs)) !== null) {
+    const attrName = attr[1];
+    if (!KEEP_ATTRS.has(attrName.toLowerCase())) continue;
+    let value = attr[2] || '';
+    if (value) {
+      const quote = value[0];
+      const quoted = quote === '"' || quote === "'";
+      const inner = quoted ? value.slice(1, -1) : value;
+      const safe = inner.replace(/>/g, '>');
+      value = quoted ? `${quote}${safe}${quote}` : safe;
+    }
+    out += value ? ` ${attrName}=${value}` : ` ${attrName}`;
+  }
+  out += selfClose ? ' />' : '>';
+  return out;
+}
+
+/**
+ * Strip the HTML attributes that are not needed for the documentation.
+ * Tailwind CSS uses [...] in class values (e.g. not-has-[>code]) which breaks
+ * HTML parsers, the `>` of the kept values is encoded to avoid that.
+ * The scanner is quote aware, a value that contains the other quote character
+ * (e.g. `title="it's"`) does not break the markup.
+ * @param {string} html
+ * @returns {string} sanitized HTML
+ */
+function sanitizeHtml(html) {
+  let out = '';
+  let index = 0;
+  const len = html.length;
+  while (index < len) {
+    const start = html.indexOf('<', index);
+    if (start < 0) {
+      out += html.slice(index);
+      break;
+    }
+    out += html.slice(index, start);
+    // find the end of the tag, the quoted values may contain a `>`
+    let end = start + 1;
+    let quote = '';
+    while (end < len) {
+      const char = html[end];
+      if (quote) {
+        if (char === quote) quote = '';
+      } else if (char === '"' || char === "'") {
+        quote = char;
+      } else if (char === '>') {
+        break;
+      }
+      end += 1;
+    }
+    if (end >= len) {
+      out += html.slice(start);
+      break;
+    }
+    out += sanitizeTag(html.slice(start, end + 1));
+    index = end + 1;
+  }
+  return out;
+}
+
+/**
+ * Whether the installed DomParser can repair tag imbalances itself.
+ * Probed once: `DomParser({ lenient: true })` never throws on imbalanced HTML,
+ * so successfully parsing known-bad markup proves support.
+ * @type {boolean}
+ */
+const supportsLenient = (() => {
+  // probe silently: lenient parsing logs repair warnings, don't pollute CLI output
+  const { warn, error, log } = console;
+  console.warn = console.error = console.log = () => {};
+  try {
+    DomParser({ lenient: true }).parseFromString('<div><p>a</div>');
+    return true;
+  } catch {
+    return false;
+  } finally {
+    console.warn = warn;
+    console.error = error;
+    console.log = log;
+  }
+})();
+
+/**
+ * Fetch a URL and return a DomParser root for its HTML.
+ * Uses native fetch (Node 18+) which is more reliable than cheerio.fromURL
+ * which can throw "Invalid URL" on redirecting URLs.
+ *
+ * DomParser repairs imbalanced real-world HTML on its own via `lenient` mode, so
+ * the light `Parser` fallback and the `ensureQueryable` shims are only needed when
+ * an older domparser without `lenient` support is installed.
+ * @param {string} url
+ * @returns {Promise<RootNode>} domparser root node with querySelector/querySelectorAll
+ */
+async function getDom(url) {
+  const response = await fetch(url);
+  if (!response.ok) {
+    throw new Error(`HTTP ${response.status} for ${url}`);
+  }
+  let html = await response.text();
+  html = sanitizeHtml(html);
+
+  return parseHtml(html);
+}
+
+/**
+ * Parse an HTML string into a domparser root, using `lenient` mode when supported.
+ * @param {string} html sanitized HTML
+ * @returns {object} domparser root node
+ */
+function parseHtml(html) {
+  if (supportsLenient) {
+    return DomParser({ lenient: true }).parseFromString(html).root;
+  }
+  // Older domparser (no `lenient`): parse strict, fall back to the light Parser
+  try {
+    return DomParser().parseFromString(html).root;
+  } catch {
+    // DomParser is strict about HTML; fall back to lenient Parser
+    return ensureQueryable(Parser().parseFromString(html).root);
+  }
+}
+
+/**
+ * Query the main content element. domparser does not support compound
+ * selectors like `article.mdx`, so when the full selector matches nothing
+ * we retry with its class/id component (e.g. `.mdx`).
+ * @param {object} root domparser root node
+ * @param {string} selector the main selector, e.g. `article,main` or `article.mdx`
+ * @returns {object|null} the matched element or null
+ */
+function queryMain(root, selector) {
+  let main = root.querySelector(selector);
+  if (main) return main;
+  for (const part of selector.split(',')) {
+    const component = /[.#][\w-]+/.exec(part.trim());
+    if (component) {
+      main = root.querySelector(component[0]);
+      if (main) return main;
+    }
+  }
+  return null;
+}
+
+/**
+ * Ensure a root node has querySelector/querySelectorAll/innerHTML/remove/setAttribute/getAttribute.
+ * DomParser nodes have them natively; Parser nodes do not, so we shim them.
+ * @param {object} root
+ * @returns {object} root with all needed DOM methods
+ */
+function ensureQueryable(root) {
+  if (
+    root.querySelector &&
+    root.querySelectorAll &&
+    root.innerHTML !== undefined &&
+    root.remove &&
+    root.setAttribute &&
+    root.getAttribute &&
+    root.removeAttribute
+  ) {
+    return root;
+  }
+  // Simple tag/class/id selector shim for light Parser nodes
+  function match(node, selector) {
+    if (selector.startsWith('.')) {
+      return node.attributes && node.attributes.class === selector.slice(1);
+    }
+    if (selector.startsWith('#')) {
+      return node.attributes && node.attributes.id === selector.slice(1);
+    }
+    return node.tagName && node.tagName.toLowerCase() === selector.toLowerCase();
+  }
+  function qsa(node, selector) {
+    const results = [];
+    function walk(n) {
+      if (match(n, selector)) results.push(n);
+      if (n.children) {
+        for (const child of n.children) walk(child);
+      }
+    }
+    walk(node);
+    return results;
+  }
+  function qs(node, selector) {
+    const found = qsa(node, selector);
+    return found[0] || null;
+  }
+  function innerHTML(node) {
+    if (!node.children) return '';
+    return node.children.map(c => {
+      if (c.nodeName === '#text') return c.nodeValue || '';
+      if (c.nodeName === '#comment') return `<!--${c.nodeValue}-->`;
+      const attrs = Object.entries(c.attributes || {}).map(([k, v]) => ` ${k}="${v}"`).join('');
+      const childrenHtml = innerHTML(c);
+      return `<${c.tagName.toLowerCase()}${attrs}>${childrenHtml}</${c.tagName.toLowerCase()}>`;
+    }).join('');
+  }
+  function remove(node) {
+    if (node.parentNode) {
+      const idx = node.parentNode.children.indexOf(node);
+      if (idx >= 0) node.parentNode.children.splice(idx, 1);
+      node.parentNode = null;
+    }
+  }
+  function setAttribute(node, k, v) {
+    node.attributes = node.attributes || {};
+    node.attributes[k] = v;
+  }
+  function getAttribute(node, k) {
+    return node.attributes && node.attributes[k];
+  }
+  // Attach shims to root and all descendants
+  function attach(node) {
+    if (!node.querySelector) node.querySelector = (s) => qs(node, s);
+    if (!node.querySelectorAll) node.querySelectorAll = (s) => qsa(node, s);
+    if (node.innerHTML === undefined) {
+      Object.defineProperty(node, 'innerHTML', { get: () => innerHTML(node), configurable: true });
+    }
+    if (!node.remove) node.remove = () => remove(node);
+    if (!node.setAttribute) node.setAttribute = (k, v) => setAttribute(node, k, v);
+    if (!node.getAttribute) node.getAttribute = (k) => getAttribute(node, k);
+    if (!node.removeAttribute) node.removeAttribute = (k) => { if (node.attributes) delete node.attributes[k]; };
+    if (node.children) {
+      for (const child of node.children) {
+        try { child.parentNode = node; } catch {}
+        attach(child);
+      }
+    }
+  }
+  attach(root);
+  return root;
+}
+/**
+ * Remove hover-only tooltip content. Syntax highlighters such as Twoslash
+ * duplicate type information in `aria-hidden="true"` popovers inside code
+ * blocks; in a text dump they would dominate the block and displace the
+ * visible sample, so they are dropped before serialization.
+ * @param {object} root domparser root node
+ */
+function stripAriaHidden(root) {
+  root?.querySelectorAll?.('[aria-hidden="true"]').forEach(el => el.remove());
+}
+
+/**
+ * Normalize a URL for comparison: drop the hash and a trailing slash
+ * (except for the root path), so `/docs/overview` and `/docs/overview/#x`
+ * map to the same page.
+ * @param {string} url
+ * @returns {string}
+ */
+function normalizeUrl(url) {
+  try {
+    const u = new URL(url);
+    u.hash = '';
+    if (u.pathname !== '/' && u.pathname.endsWith('/')) {
+      u.pathname = u.pathname.slice(0, -1);
+    }
+    return u.href;
+  } catch {
+    return url;
+  }
+}
+
+/**
+ * Derive a file-system friendly page slug from a URL: the last path segment,
+ * lowercased, with unsafe characters replaced by `-`. Root/trailing-slash
+ * URLs become `index`, known file extensions are stripped.
+ * @param {string} url
+ * @returns {string}
+ */
+function slugify(url) {
+  let pathname;
+  try {
+    pathname = new URL(url).pathname;
+  } catch {
+    return 'page';
+  }
+  const segments = pathname.split('/').filter(Boolean);
+  let last = (segments.pop() || 'index').replace(/\.(html?|mdx?)$/i, '');
+  last = last.toLowerCase().replace(/[^a-z0-9-_$]+/g, '-').replace(/^-+|-+$/g, '');
+  return last || 'index';
+}
 
 /**
  * Utility that finds a nav element and extracts an array of all links
  * @param {string | undefined} page 
  * @param {Document | undefined} doc the document context 
+ * @param {string | undefined} navSelector the CSS selector for the navigation element
  * @returns {string[]} an array with all pages
  */
-function getPages(page, doc) {
+function getPages(page, doc, navSelector) {
   if (!doc)
     return console.warn("Document context not provided");
   if (!page || !page?.length)
     return console.warn("Page URL not provided");
-  const {host, protocol} = new URL(page || '');
+  const {host} = new URL(page || '');
 
   if (!host?.length)
     return console.warn("Page URL not provided");
@@ -25,7 +335,7 @@ function getPages(page, doc) {
   const pages = [];
   // identify all potential nav elements
   const ALL = [...doc.body.getElementsByTagName('*')]
-    .filter(n => n.matches('nav,.nav,ul,[class^=nav-],[class*=nav],[class^=list-],aside'));
+    .filter(n => navSelector && n.matches(navSelector) || n.matches('nav,.nav,ul,[class^=nav-],[class*=nav],[class^=list-],aside'));
   const LENGTH = ALL.length;
   let INDEX = 0;
   let potentialNavs = [];
@@ -48,14 +358,19 @@ function getPages(page, doc) {
   }
 
   nav.links.forEach(link => {
-    // if (link.href.includes(host)) pages.push(link.href);
     const href = link.getAttribute("href");
     const target = link.getAttribute("target");
     if (target === "_blank") return;
-    if (!href?.includes(host) && !href?.startsWith("http")) {
-      pages.push(protocol + "//" + host + href);
-    } else if (href?.includes(host)) {
-      pages.push(href);
+    if (!href?.length) return;
+    try {
+      const resolved = new URL(href, page);
+      // skip malformed / external / fragment / non-http(s) URLs (mailto:, javascript:, ...)
+      if (resolved.protocol !== 'http:' && resolved.protocol !== 'https:') return;
+      if (resolved.href.includes(host)) {
+        pages.push(resolved.href);
+      }
+    } catch {
+      // skip malformed / external / fragment URLs
     }
   });
   return pages;
@@ -111,6 +426,7 @@ function getJSDOM(url) {
  * @param {string} library the library name and instruction
  * @param {string} baseUrl the base URL of the documentation
  * @param {string?} mainSelector the selector for the main element
+ * @param {string?} navSelector the CSS selector for the navigation element
  * 
  * @example
  * // Example usage
@@ -120,14 +436,22 @@ function getJSDOM(url) {
  *  'https://registry.npmjs.org/drizzle-orm/latest',
  *  'article,main'
  * );
+ * fetchLibraryData(
+ *  'angular',
+ *  'https://angular.dev/overview',
+ *  'main',
+ *  '.docs-navigation-list'
+ * );
  */
-async function fetchLibraryData(library, baseUrl, mainSelector) {
+async function fetchLibraryData(library, baseUrl, mainSelector, navSelector) {
   const [libraryName, instruction] = library.split('[').map(s => s.replace(']', ''));
   const contextFolderPath = path.resolve('context');
   const selector = mainSelector || 'article,main';
-  const fileName = libraryName.replace(/\@/g, '').replace(/\//g, '-');
-  const jsonFile = path.resolve(`context`, fileName + (instruction && instruction !== 'single' ? '-' + instruction : '') + '.json');
-  const docFile = path.resolve(`context`, fileName + (instruction && instruction !== 'single' ? '-' + instruction : '') + '.md');
+  // base name for all output files: <lib>.json/.txt (the index) and
+  // <lib>-<page-slug>.txt (one file per page)
+  const fileBase = libraryName.replace(/@/g, '').replace(/\//g, '-') + (instruction && instruction !== 'single' ? '-' + instruction : '');
+  const jsonFile = path.resolve(contextFolderPath, fileBase + '.json');
+  const docFile = path.resolve(contextFolderPath, fileBase + '.txt');
 
   // Check for latest version first, the package may not exist
   const latestVersion = await checkLatestVersion(libraryName);
@@ -153,70 +477,164 @@ async function fetchLibraryData(library, baseUrl, mainSelector) {
     console.log(`✔️ Updating documentation for "${libraryName}" from ${currentVersion} to ${latestVersion}...`);
   }
 
+  // 0. Remove the per-page files of the previous version (tracked in the JSON),
+  //    so pages that disappeared from the new docs version don't linger.
+  try {
+    const previous = JSON.parse(await fs.promises.readFile(jsonFile, 'utf-8'));
+    for (const oldFile of previous.pages || []) {
+      const oldPath = path.join(contextFolderPath, oldFile);
+      if (fs.existsSync(oldPath)) {
+        fs.unlinkSync(oldPath);
+        console.log(`🗑️  Removed stale page file ${oldFile}`);
+      }
+    }
+  } catch {
+    // no previous page list, nothing to clean up
+  }
+
   try {
     let doc;
     let allPages;
-    let documentation = `${libraryName} version: ${latestVersion}, last updated: ${new Date().toISOString()}\n`;
 
     try {
       // 1. Create a jsdom environment to run getPages
       doc = getJSDOM(baseUrl);
       // 2. Fetch the main page to get all links using getPages
-      const $ = await cheerio.fromURL(baseUrl);
-      const mainPageHtml = $('body').clone().find('img,svg,video,script,style,link,meta,noscript,iframe,canvas,audio,video,embed,object').remove().end().html();
-      doc.body.innerHTML = mainPageHtml || '';
+      const root = await getDom(baseUrl);
+      const body = root.querySelector('body');
+      let mainPageHtml = '';
+      if (body) {
+        const unwanted = body.querySelectorAll('img,svg,video,script,style,link,meta,noscript,iframe,canvas,audio,video,embed,object');
+        unwanted.forEach(el => el.remove());
+        stripAriaHidden(body);
+        mainPageHtml = body.innerHTML || '';
+      }
+      doc.body.innerHTML = mainPageHtml;
 
       // 3. Get all pages using your getPages function
-      allPages = instruction === 'single' ? [baseUrl] : getPages(baseUrl, doc);
+      allPages = instruction === 'single' ? [baseUrl] : getPages(baseUrl, doc, navSelector);
       console.log('> Main page:', baseUrl);
       console.log('> Total pages:', allPages?.length || 0);
     } catch (error) {
       throw new Error(`Error fetching "${libraryName}": ` +  error?.message || error);
     }
 
-    // 4. Fetch and process each page
-    // for (const pageUrl of allPages.slice(0,5)) {
-    for (const pageUrl of allPages) {
+    // 3.1 Deduplicate the page list and assign each page its output file:
+    //     context/<lib>-<page-slug>.txt
+    const seen = new Set();
+    const uniquePages = [];
+    for (const pageUrl of allPages || []) {
+      const key = normalizeUrl(pageUrl);
+      if (!key || seen.has(key)) continue;
+      seen.add(key);
+      uniquePages.push(key);
+    }
+    const usedSlugs = new Set();
+    const pageFileByUrl = new Map();
+    for (const pageUrl of uniquePages) {
+      const baseSlug = slugify(pageUrl);
+      let slug = baseSlug;
+      let counter = 2;
+      while (usedSlugs.has(slug)) slug = `${baseSlug}-${counter++}`;
+      usedSlugs.add(slug);
+      pageFileByUrl.set(pageUrl, `${fileBase}-${slug}.txt`);
+    }
+
+    // 4. Fetch and process each page into its own .txt file
+    const writtenPages = [];
+    // titles already parsed in this library; some sites serve the same
+    // rendered page (same title) for many different URLs, those duplicates
+    // are skipped
+    const seenTitles = new Set();
+    for (const pageUrl of uniquePages) {
       try {
-        const $ = await cheerio.fromURL(pageUrl);
-        // 4.1 Extract content from the element.mainSelector
-        const pageHtml = $(selector).clone().find('img,svg,video,script,style,link,meta,noscript,iframe,canvas,audio,video,embed,object').remove().end().html();
-        
-        // 4.2 Extract content from the target element
+        const pageFile = pageFileByUrl.get(pageUrl);
+        const root = await getDom(pageUrl);
+        // 4.1 Extract content from the element matching mainSelector
+        const main = queryMain(root, selector);
+        if (!main) continue;
+        const unwanted = main.querySelectorAll('img,svg,video,script,style,link,meta,noscript,iframe,canvas,audio,video,embed,object');
+        unwanted.forEach(el => el.remove());
+        stripAriaHidden(main);
+        let pageHtml = main.innerHTML || '';
+
+        // 4.2 Rewrite links: pages of this docs set point at their sibling
+        //     .txt file, other relative links become absolute URLs
         if (pageHtml?.length) {
-          console.log('> Current page: ' + pageUrl, pageHtml?.length + ' characters');
-          documentation += pageHtml;
-          // throw new Error(`x Couldn't fetch documentation for "${libraryName}" or page ${pageUrl} is empty!`);
+          const wrapper = parseHtml(`<div>${sanitizeHtml(pageHtml)}</div>`);
+          const div = wrapper.querySelector('div');
+          if (div) {
+            // domparser supports no attribute selectors, so select all <a>
+            // and filter by hand
+            div.querySelectorAll('a').forEach(el => {
+              const href = el.getAttribute('href');
+              if (!href?.length) return;
+              let resolved;
+              try {
+                resolved = new URL(href, pageUrl);
+              } catch {
+                return;
+              }
+              // in-page anchors (#section) stay as they are
+              if (normalizeUrl(resolved.href) === normalizeUrl(pageUrl) && href.startsWith('#')) {
+                return;
+              }
+              const targetFile = pageFileByUrl.get(normalizeUrl(resolved.href));
+              if (targetFile) {
+                el.setAttribute('href', './' + targetFile);
+              } else if (href.startsWith('/')) {
+                el.setAttribute('href', resolved.href);
+              }
+            });
+            pageHtml = div.innerHTML || pageHtml;
+          }
         }
-        
+
+        console.log('> Current page: ' + pageUrl, pageHtml?.length + ' characters');
+
+        // 4.3 Skip pages whose title was already parsed for this library
+        const title = (main.querySelector('h1')?.textContent || root.querySelector('title')?.textContent || '')
+          .replace(/\s+/g, ' ').trim();
+        const dedupeKey = title || pageUrl;
+        if (seenTitles.has(dedupeKey)) {
+          console.log(`> Skipping ${pageUrl}: same title "${dedupeKey}" already parsed`);
+          continue;
+        }
+        seenTitles.add(dedupeKey);
+
+        // 4.4 Convert the page to text and write its file
+        let pageText = '';
+        try {
+          pageText = convert(pageHtml, { tables: true });
+          // Strip footer chrome ("Last updated", "Edit this page", ...) at the end of the page
+          pageText = pageText.replace(/Last updated:[\s\S]*$/g, '');
+        } catch (error) {
+          throw new Error(`x Error converting "${pageUrl}" to text: ` + error?.message || error);
+        }
+        if (!pageText.trim().length) continue;
+        fs.writeFileSync(path.join(contextFolderPath, pageFile), pageText.trim() + '\n', 'utf-8');
+        writtenPages.push({ title: title || slugify(pageUrl), url: pageUrl, file: pageFile });
       } catch (er) {
-        // const pageTitle = pageUrl.split(/[\\/]/).filter(x => x)?.pop() || pageUrl;
-        // documentation += `\n${pageTitle} is not found or the page is under construction.\n`;
         console.error(`x ${String(er)} Skipping ${pageUrl}...`)
       }
     }
+    console.log(`✔️ Documentation for "${libraryName}" successfully converted to text!`);
 
-    // 5. Convert documentation to MD
+    // 5. Write the index file: header + one link per page file
     try {
-      const turndownService = new TurndownService();
-      turndownService.use([gfm.tables, gfm.taskListItems]);
-      
-      documentation = turndownService.turndown(documentation);
-      console.log(`✔️ Documentation for "${libraryName}" successfully converted to markdown!`);
-    } catch (error) {
-      throw new Error(`x Error converting documentation to markdown format for "${libraryName}": ` + error?.message || error);
-    }
-
-    // 6. Update the documentation file
-    try {
-      fs.writeFileSync(docFile, documentation, 'utf-8');
-      console.log(`✔️ Documentation for "${libraryName}" updated in ${libraryName}.md`);
+      let index = `${libraryName}\n\nversion: ${latestVersion}\n\nlast updated: ${new Date().toISOString()}\n\n--------------------------------------------------------------------------------\n\n## Pages\n\n`;
+      for (const page of writtenPages) {
+        index += `- [${page.title}](./${page.file}) — ${page.url}\n`;
+      }
+      fs.writeFileSync(docFile, index, 'utf-8');
+      console.log(`✔️ Index for "${libraryName}" updated in ${path.basename(docFile)} (${writtenPages.length} pages)`);
     } catch (error) {
       throw new Error(`x Error updating documentation for "${libraryName}": ` + error?.message || error);
     }
 
-    // 7. Update The JSON: TO DO
-    fs.writeFileSync(jsonFile, JSON.stringify({ name: libraryName, version: latestVersion }, null, 2));
+    // 6. Update the JSON: version + the list of page files (used to remove
+    //    stale page files on the next version update)
+    fs.writeFileSync(jsonFile, JSON.stringify({ name: libraryName, version: latestVersion, pages: writtenPages.map(p => p.file) }, null, 2));
     console.log(`✔️ All tasks completed for "${libraryName}".`);
   } catch (error) {
     throw new Error(error?.message || error);

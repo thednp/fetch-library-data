@@ -1,6 +1,6 @@
 {
   "name": "fetch-library-data",
-  "version": "0.0.5",
+  "version": "0.0.6",
   "type": "module",
   "author": "thednp",
   "exports": {
@@ -9,41 +9,62 @@
     }
   },
   "scripts": {
-    "upd": "pnpm update --latest && pnpm fetch-all && pnpm copy",
-    "copy": "cp ./context/*.md ./llm/",
-    "fetch-all": "pnpm run --parallel /^fetch:/",
-    "fetch:tailwind": "pnpm exec ./cli.mjs tailwindcss https://tailwindcss.com/docs/installation/ '.isolate'",
-    "fetch:valibot:guide": "pnpm exec ./cli.mjs valibot[guide] https://valibot.dev/guides/introduction/ 'article.mdx'",
-    "fetch:valibot:api": "pnpm exec ./cli.mjs valibot[api] https://valibot.dev/api/ 'article.mdx'",
-    "fetch:solid": "pnpm exec ./cli.mjs solid-js https://docs.solidjs.com/",
-    "fetch:solid-start": "pnpm exec ./cli.mjs solid-start https://docs.solidjs.com/solid-start",
-    "fetch:solid-router": "pnpm exec ./cli.mjs solid-router https://docs.solidjs.com/solid-router",
-    "fetch:solid-meta": "pnpm exec ./cli.mjs solid-meta https://docs.solidjs.com/solid-meta",
-    "fetch:drizzle": "pnpm exec ./cli.mjs drizzle-orm https://orm.drizzle.team/docs/overview",
-    "fetch:svelte": "pnpm exec ./cli.mjs svelte https://svelte.dev/docs/svelte/overview",
-    "fetch:svelte-kit": "pnpm exec ./cli.mjs @sveltejs/kit https://svelte.dev/docs/kit/introduction",
-    "fetch:react": "pnpm exec ./cli.mjs react https://react.dev/reference/react 'article'",
-    "fetch:react-router": "pnpm exec ./cli.mjs react-router https://reactrouter.com/home '.md-prose'",
-    "fetch:nextjs": "pnpm exec ./cli.mjs nextjs https://nextjs.org/docs",
-    "fetch:vite": "pnpm exec ./cli.mjs vite https://vite.dev/guide",
-    "fetch:vitest": "pnpm exec ./cli.mjs vitest https://vitest.dev/guide",
-    "fetch:vanjs": "pnpm exec ./cli.mjs vanjs https://vanjs.org/ '#content'",
-    "fetch:daisy": "pnpm exec ./cli.mjs daisyui https://daisyui.com/docs/install/ '.prose'",
-    "fetch:zod": "pnpm exec ./cli.mjs zod https://zod.dev/ '#nd-page'"
+    "upd": "vp update --latest && vpr fetch-all && vpr copy",
+    "copy": "cp ./context/*.txt ./llm/",
+    "fetch-all": "for s in $(node -e \"const p=require('./package.json');console.log(Object.keys(p.scripts).filter(k=>k.startsWith('fetch:')).join(' '))\"); do echo \"=== $s ===\" && pnpm run $s || echo \"=== $s FAILED ===\"; done",
+    "fetch:tailwind": "vpx ./cli.mjs tailwindcss https://tailwindcss.com/docs/installation/ '.isolate'",
+    "fetch:valibot:guide": "vpx ./cli.mjs valibot[guide] https://valibot.dev/guides/introduction/ 'article.mdx'",
+    "fetch:valibot:api": "vpx ./cli.mjs valibot[api] https://valibot.dev/api/ 'article.mdx'",
+    "fetch:solid": "vpx ./cli.mjs solid-js https://docs.solidjs.com/",
+    "fetch:drizzle": "vpx ./cli.mjs drizzle-orm https://orm.drizzle.team/docs/overview",
+    "fetch:svelte": "vpx ./cli.mjs svelte https://svelte.dev/docs/svelte/overview",
+    "fetch:svelte-kit": "vpx ./cli.mjs @sveltejs/kit https://svelte.dev/docs/kit/introduction",
+    "fetch:react": "vpx ./cli.mjs react https://react.dev/reference/react 'article'",
+    "fetch:react-router": "vpx ./cli.mjs react-router https://reactrouter.com/home '.md-prose'",
+    "fetch:nextjs": "vpx ./cli.mjs nextjs https://nextjs.org/docs",
+    "fetch:vite-plus": "vpx ./cli.mjs vite-plus https://viteplus.dev/guide 'main'",
+    "fetch:vite": "vpx ./cli.mjs vite https://vite.dev/guide",
+    "fetch:vitest": "vpx ./cli.mjs vitest https://vitest.dev/guide",
+    "fetch:vanjs": "vpx ./cli.mjs vanjs https://vanjs.org/ '#content'",
+    "fetch:vue": "vpx ./cli.mjs vue https://vuejs.org/guide/introduction.html 'main'",
+    "fetch:angular": "vpx ./cli.mjs angular https://angular.dev/overview 'main' '.docs-navigation-list'",
+    "fetch:astro": "vpx ./cli.mjs astro https://astro.build/ 'main'",
+    "fetch:daisy": "vpx ./cli.mjs daisyui https://daisyui.com/docs/install/ '.prose'",
+    "fetch:zod": "vpx ./cli.mjs zod https://zod.dev/ '#nd-page'",
+    "fetch:typescript": "vpx ./cli.mjs typescript https://www.typescriptlang.org/docs/ 'main' '.ms-Fabric'",
+    "fetch:eslint": "vpx ./cli.mjs eslint https://eslint.org/docs/latest/ 'main'",
+    "fetch:prettier": "vpx ./cli.mjs prettier https://prettier.io/docs/en/ 'main'",
+    "fetch:biome": "vpx ./cli.mjs @biomejs/biome https://biomejs.dev/ 'main' '.main-frame'",
+    "fetch:tanstack": "vpx ./cli.mjs @tanstack/react-query https://tanstack.com/query/latest/docs/framework/react/overview '.prose'",
+    "fetch:pinia": "vpx ./cli.mjs pinia https://pinia.vuejs.org/ '.vp-doc'",
+    "fetch:vueuse": "vpx ./cli.mjs @vueuse/core https://vueuse.org/ '.vp-doc'",
+    "fetch:arktype": "vpx ./cli.mjs arktype https://arktype.io/docs/intro/setup '.docs-article' '.docs-sidebar'",
+    "fetch:effect": "vpx ./cli.mjs effect https://effect.website/docs 'main'",
+    "fetch:hono": "vpx ./cli.mjs hono https://hono.dev/docs '.vp-doc'",
+    "fetch:fastify": "vpx ./cli.mjs fastify https://fastify.dev/docs/latest/ 'main'",
+    "fetch:prisma": "vpx ./cli.mjs prisma https://www.prisma.io/docs/ '#nd-page'",
+    "fetch:mongoose": "vpx ./cli.mjs mongoose https://mongoosejs.com/docs/ 'main'",
+    "fetch:gsap": "vpx ./cli.mjs gsap https://gsap.com/docs/v3/ 'main'",
+    "fetch:motion": "vpx ./cli.mjs motion https://motion.dev/docs 'main'",
+    "fetch:lit": "vpx ./cli.mjs lit https://lit.dev/docs/ 'main'",
+    "fetch:alpine": "vpx ./cli.mjs alpinejs https://alpinejs.dev/start-here 'main'",
+    "fetch:htmx": "vpx ./cli.mjs htmx.org https://htmx.org/docs/ 'main'",
+    "fetch:playwright": "vpx ./cli.mjs playwright https://playwright.dev/docs/intro 'main'",
+    "fetch:expo": "vpx ./cli.mjs expo https://docs.expo.dev/ 'main'",
+    "fetch:react-native": "vpx ./cli.mjs react-native https://reactnative.dev/docs/getting-started 'main'",
+    "fetch:wrangler": "vpx ./cli.mjs wrangler https://developers.cloudflare.com/workers/ 'main'"
   },
   "bin": {
-    "fetch-library-data": "./cli.mjs",
-    "fetch-tailwind": "./cli.mjs tailwindcss https://tailwindcss.com/docs/installation/ main,.max-w-3xl.mx-auto"
+    "fetch-library-data": "./cli.mjs"
   },
   "dependencies": {
-    "cheerio": "^1.0.0",
-    "jsdom": "^26.1.0",
-    "node-fetch": "^3.3.2",
-    "turndown": "^7.2.0",
-    "turndown-plugin-gfm": "^1.0.2"
+    "@thednp/domparser": "^0.3.0",
+    "fetch-library-data": "link:",
+    "html-to-text": "^10.0.1",
+    "jsdom": "^31.0.1",
+    "vite-plus": "^1.9.0"
   },
   "devDependencies": {
-    "typescript": "^5.8.3"
-  },
-  "packageManager": "pnpm@10.11.0"
+    "typescript": "^7.0.2"
+  }
 }

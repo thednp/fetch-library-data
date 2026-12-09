@@ -1,3 +1,5 @@
 context
+TMP
 node_modules
 experiments
+pnpm-lock.yaml
