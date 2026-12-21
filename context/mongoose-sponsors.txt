@@ -1,7 +1,0 @@
-MONGOOSE SPONSORS
-
-
-ADD YOUR OWN
-
-Want to feature your app on this page?Sponsor Mongoose on GitHub!
-[https://github.com/sponsors/mongoosejs]
