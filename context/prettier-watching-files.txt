@@ -1,0 +1,40 @@
+WATCHING FOR CHANGES
+
+You can have Prettier watch for changes from the command line by usingonchange
+[https://www.npmjs.com/package/onchange]. For example:
+
+
+                    
+npx onchange "**/*" -- npx prettier --write --ignore-unknown {{changed}}
+
+
+
+Or add the following to yourpackage.json:
+
+
+                    
+{
+
+                    
+"scripts":{
+
+                    
+"prettier-watch":"onchange \"**/*\" -- prettier --write --ignore-unknown {{changed}}"
+
+                    
+}
+
+                    
+}
+
+
+
+Edit this page
+[https://github.com/prettier/prettier/edit/main/docs/watching-files.md]
+
+Previous
+Vim Setup
+[./prettier-vim.txt]
+Next
+Technical Details
+[./prettier-technical-details.txt]

@@ -1,0 +1,370 @@
+Was this page helpful?
+
+
+ * Get Started
+   * TS for the New Programmer [./typescript-typescript-from-scratch.txt]
+   * TypeScript for JS Programmers [./typescript-typescript-in-5-minutes.txt]
+   * TS for Java/C# Programmers [./typescript-typescript-in-5-minutes-oop.txt]
+   * TS for Functional Programmers
+     [./typescript-typescript-in-5-minutes-func.txt]
+   * TypeScript Tooling in 5 minutes
+     [./typescript-typescript-tooling-in-5-minutes.txt]
+ * Handbook
+   * The TypeScript Handbook [./typescript-intro.txt]
+   * The Basics [./typescript-basic-types.txt]
+   * Everyday Types [./typescript-everyday-types.txt]
+   * Narrowing [./typescript-narrowing.txt]
+   * More on Functions [./typescript-functions.txt]
+   * Object Types [./typescript-objects.txt]
+   * Type Manipulation
+     * Creating Types from Types [./typescript-types-from-types.txt]
+     * Generics [./typescript-generics.txt]
+     * Keyof Type Operator [./typescript-keyof-types.txt]
+     * Typeof Type Operator [./typescript-typeof-types.txt]
+     * Indexed Access Types [./typescript-indexed-access-types.txt]
+     * Conditional Types [./typescript-conditional-types.txt]
+     * Mapped Types [./typescript-mapped-types.txt]
+     * Template Literal Types [./typescript-template-literal-types.txt]
+   * Classes [./typescript-classes.txt]
+   * Modules [./typescript-modules.txt]
+ * Reference
+   * Utility Types [./typescript-utility-types.txt]
+   * Cheat Sheets [./typescript-cheatsheets.txt]
+   * Decorators [./typescript-decorators.txt]
+   * Declaration Merging [./typescript-declaration-merging.txt]
+   * Enums [./typescript-enums.txt]
+   * Iterators and Generators [./typescript-iterators-and-generators.txt]
+   * JSX [./typescript-jsx.txt]
+   * Mixins [./typescript-mixins.txt]
+   * Namespaces [./typescript-namespaces.txt]
+   * Namespaces and Modules [./typescript-namespaces-and-modules.txt]
+   * Symbols [./typescript-symbols.txt]
+   * Triple-Slash Directives [./typescript-triple-slash-directives.txt]
+   * Type Compatibility [./typescript-type-compatibility.txt]
+   * Type Inference [./typescript-type-inference.txt]
+   * Variable Declaration [./typescript-variable-declarations.txt]
+ * Modules Reference
+   * Introduction [./typescript-introduction.txt]
+   * Theory [./typescript-theory.txt]
+   * Guides
+     * Choosing Compiler Options [./typescript-choosing-compiler-options.txt]
+   * Reference [./typescript-reference.txt]
+   * Appendices
+     * ESM/CJS Interoperability [./typescript-esm-cjs-interop.txt]
+ * Tutorials
+   * ASP.NET Core [./typescript-asp-net-core.txt]
+   * Gulp [./typescript-gulp.txt]
+   * DOM Manipulation [./typescript-dom-manipulation.txt]
+   * Migrating from JavaScript [./typescript-migrating-from-javascript.txt]
+   * Using Babel with TypeScript [./typescript-babel-with-typescript.txt]
+ * What's New
+   * TypeScript 6.0
+     [https://www.typescriptlang.org/docs/handbook/release-notes/typescript-6-0.html]
+   * TypeScript 5.9
+     [https://www.typescriptlang.org/docs/handbook/release-notes/typescript-5-9.html]
+   * TypeScript 5.8
+     [https://www.typescriptlang.org/docs/handbook/release-notes/typescript-5-8.html]
+   * TypeScript 5.7
+     [https://www.typescriptlang.org/docs/handbook/release-notes/typescript-5-7.html]
+   * TypeScript 5.6
+     [https://www.typescriptlang.org/docs/handbook/release-notes/typescript-5-6.html]
+   * TypeScript 5.5
+     [https://www.typescriptlang.org/docs/handbook/release-notes/typescript-5-5.html]
+   * TypeScript 5.4
+     [https://www.typescriptlang.org/docs/handbook/release-notes/typescript-5-4.html]
+   * TypeScript 5.3
+     [https://www.typescriptlang.org/docs/handbook/release-notes/typescript-5-3.html]
+   * TypeScript 5.2
+     [https://www.typescriptlang.org/docs/handbook/release-notes/typescript-5-2.html]
+   * TypeScript 5.1
+     [https://www.typescriptlang.org/docs/handbook/release-notes/typescript-5-1.html]
+   * TypeScript 5.0
+     [https://www.typescriptlang.org/docs/handbook/release-notes/typescript-5-0.html]
+   * TypeScript 4.9
+     [https://www.typescriptlang.org/docs/handbook/release-notes/typescript-4-9.html]
+   * TypeScript 4.8
+     [https://www.typescriptlang.org/docs/handbook/release-notes/typescript-4-8.html]
+   * TypeScript 4.7
+     [https://www.typescriptlang.org/docs/handbook/release-notes/typescript-4-7.html]
+   * TypeScript 4.6
+     [https://www.typescriptlang.org/docs/handbook/release-notes/typescript-4-6.html]
+   * TypeScript 4.5
+     [https://www.typescriptlang.org/docs/handbook/release-notes/typescript-4-5.html]
+   * TypeScript 4.4
+     [https://www.typescriptlang.org/docs/handbook/release-notes/typescript-4-4.html]
+   * TypeScript 4.3
+     [https://www.typescriptlang.org/docs/handbook/release-notes/typescript-4-3.html]
+   * TypeScript 4.2
+     [https://www.typescriptlang.org/docs/handbook/release-notes/typescript-4-2.html]
+   * TypeScript 4.1
+     [https://www.typescriptlang.org/docs/handbook/release-notes/typescript-4-1.html]
+   * TypeScript 4.0
+     [https://www.typescriptlang.org/docs/handbook/release-notes/typescript-4-0.html]
+   * TypeScript 3.9
+     [https://www.typescriptlang.org/docs/handbook/release-notes/typescript-3-9.html]
+   * TypeScript 3.8
+     [https://www.typescriptlang.org/docs/handbook/release-notes/typescript-3-8.html]
+   * TypeScript 3.7
+     [https://www.typescriptlang.org/docs/handbook/release-notes/typescript-3-7.html]
+   * TypeScript 3.6
+     [https://www.typescriptlang.org/docs/handbook/release-notes/typescript-3-6.html]
+   * TypeScript 3.5
+     [https://www.typescriptlang.org/docs/handbook/release-notes/typescript-3-5.html]
+   * TypeScript 3.4
+     [https://www.typescriptlang.org/docs/handbook/release-notes/typescript-3-4.html]
+   * TypeScript 3.3
+     [https://www.typescriptlang.org/docs/handbook/release-notes/typescript-3-3.html]
+   * TypeScript 3.2
+     [https://www.typescriptlang.org/docs/handbook/release-notes/typescript-3-2.html]
+   * TypeScript 3.1
+     [https://www.typescriptlang.org/docs/handbook/release-notes/typescript-3-1.html]
+   * TypeScript 3.0
+     [https://www.typescriptlang.org/docs/handbook/release-notes/typescript-3-0.html]
+   * TypeScript 2.9
+     [https://www.typescriptlang.org/docs/handbook/release-notes/typescript-2-9.html]
+   * TypeScript 2.8
+     [https://www.typescriptlang.org/docs/handbook/release-notes/typescript-2-8.html]
+   * TypeScript 2.7
+     [https://www.typescriptlang.org/docs/handbook/release-notes/typescript-2-7.html]
+   * TypeScript 2.6
+     [https://www.typescriptlang.org/docs/handbook/release-notes/typescript-2-6.html]
+   * TypeScript 2.5
+     [https://www.typescriptlang.org/docs/handbook/release-notes/typescript-2-5.html]
+   * TypeScript 2.4
+     [https://www.typescriptlang.org/docs/handbook/release-notes/typescript-2-4.html]
+   * TypeScript 2.3
+     [https://www.typescriptlang.org/docs/handbook/release-notes/typescript-2-3.html]
+   * TypeScript 2.2
+     [https://www.typescriptlang.org/docs/handbook/release-notes/typescript-2-2.html]
+   * TypeScript 2.1
+     [https://www.typescriptlang.org/docs/handbook/release-notes/typescript-2-1.html]
+   * TypeScript 2.0
+     [https://www.typescriptlang.org/docs/handbook/release-notes/typescript-2-0.html]
+   * TypeScript 1.8
+     [https://www.typescriptlang.org/docs/handbook/release-notes/typescript-1-8.html]
+   * TypeScript 1.7
+     [https://www.typescriptlang.org/docs/handbook/release-notes/typescript-1-7.html]
+   * TypeScript 1.6
+     [https://www.typescriptlang.org/docs/handbook/release-notes/typescript-1-6.html]
+   * TypeScript 1.5
+     [https://www.typescriptlang.org/docs/handbook/release-notes/typescript-1-5.html]
+   * TypeScript 1.4
+     [https://www.typescriptlang.org/docs/handbook/release-notes/typescript-1-4.html]
+   * TypeScript 1.3
+     [https://www.typescriptlang.org/docs/handbook/release-notes/typescript-1-3.html]
+   * TypeScript 1.1
+     [https://www.typescriptlang.org/docs/handbook/release-notes/typescript-1-1.html]
+ * Declaration Files
+   * Introduction [./typescript-introduction-2.txt]
+   * Declaration Reference [./typescript-by-example.txt]
+   * Library Structures [./typescript-library-structures.txt]
+   * .d.ts Templates
+     * Modules .d.ts [./typescript-module-d-ts.txt]
+     * Module: Plugin [./typescript-module-plugin-d-ts.txt]
+     * Module: Class [./typescript-module-class-d-ts.txt]
+     * Module: Function [./typescript-module-function-d-ts.txt]
+     * Global .d.ts [./typescript-global-d-ts.txt]
+     * Global: Modifying Module [./typescript-global-modifying-module-d-ts.txt]
+   * Do's and Don'ts [./typescript-do-s-and-don-ts.txt]
+   * Deep Dive [./typescript-deep-dive.txt]
+   * Publishing [./typescript-publishing.txt]
+   * Consumption [./typescript-consumption.txt]
+ * JavaScript
+   * JS Projects Utilizing TypeScript [./typescript-intro-to-js-ts.txt]
+   * Type Checking JavaScript Files
+     [./typescript-type-checking-javascript-files.txt]
+   * JSDoc Reference [./typescript-jsdoc-supported-types.txt]
+   * Creating .d.ts Files from .js files [./typescript-dts-from-js.txt]
+ * Project Configuration
+   * What is a tsconfig.json [./typescript-tsconfig-json.txt]
+   * Compiler Options in MSBuild [./typescript-compiler-options-in-msbuild.txt]
+   * TSConfig Reference [./typescript-tsconfig.txt]
+   * tsc CLI Options [./typescript-compiler-options.txt]
+   * Project References [./typescript-project-references.txt]
+   * Integrating with Build Tools
+     [./typescript-integrating-with-build-tools.txt]
+   * Configuring Watch [./typescript-configuring-watch.txt]
+   * Nightly Builds [./typescript-nightly-builds.txt]
+
+
+CONFIGURING WATCH
+
+As of TypeScript 3.8 and onward, the Typescript compiler exposes configuration
+which controls how it watches files and directories. Prior to this version,
+configuration required the use of environment variables which are still
+available.
+
+
+./typescript-configuring-watch.txtBACKGROUND
+
+The--watchimplementation of the compiler relies on
+Node’sfs.watchandfs.watchFile. Each of these methods has pros and cons.
+
+fs.watchrelies on file system events to broadcast changes in the watched files
+and directories. The implementation of this command is OS dependent and
+unreliable - on many operating systems, it does not work as expected.
+Additionally, some operating systems limit the number of watches which can exist
+simultaneously (e.g. some flavors ofLinux
+[https://man7.org/linux/man-pages/man7/inotify.7.html]). Heavy use offs.watchin
+large codebases has the potential to exceed these limits and result in
+undesirable behavior. However, because this implementation relies on an
+events-based model, CPU use is comparatively light. The compiler typically
+usesfs.watchto watch directories (e.g. source directories included by compiler
+configuration files and directories in which module resolution failed, among
+others). TypeScript uses these to augment potential failures in individual file
+watchers. However, there is a key limitation of this strategy: recursive
+watching of directories is supported on Windows and macOS, but not on Linux.
+This suggested a need for additional strategies for file and directory watching.
+
+fs.watchFileuses polling and thus costs CPU cycles. However,fs.watchFileis by
+far the most reliable mechanism available to subscribe to the events from files
+and directories of interest. Under this strategy, the TypeScript compiler
+typically usesfs.watchFileto watch source files, config files, and files which
+appear missing based on reference statements. This means that the degree to
+which CPU usage will be higher when usingfs.watchFiledepends directly on number
+of files watched in the codebase.
+
+
+./typescript-configuring-watch.txtCONFIGURING FILE WATCHING USING ATSCONFIG.JSON
+
+The suggested method of configuring watch behavior is through the
+newwatchOptionssection oftsconfig.json. We provide an example configuration
+below. See the following section for detailed descriptions of the settings
+available.
+
+
+            
+
+                
+{
+                
+// Some typical compiler options
+                
+"": {
+                
+"": "es2020",
+                
+"": "node"
+                
+// ...
+                
+  },
+                
+
+                
+// NEW: Options for file/directory watching
+                
+"watchOptions": {
+                
+// Use native file system events for files and directories
+                
+"": "useFsEvents",
+                
+"": "useFsEvents",
+                
+
+                
+// Poll files for updates more frequently
+                
+// when they're updated a lot.
+                
+"": "dynamicPriority",
+                
+
+                
+// Don't coalesce watch notification
+                
+"": true,
+                
+
+                
+// Finally, two additional settings for reducing the amount of possible
+                
+// files to track  work from these directories
+                
+"": ["**/node_modules", "_build"],
+                
+"": ["build/fileWhichChangesOften.ts"]
+                
+  }
+                
+}
+
+          
+
+For further details, seethe release notes for Typescript 3.8
+[https://www.typescriptlang.org/docs/handbook/release-notes/typescript-3-8.html#better-directory-watching-on-linux-and-watchoptions].
+
+
+./typescript-configuring-watch.txtCONFIGURING FILE WATCHING USING ENVIRONMENT
+VARIABLETSC_WATCHFILE
+
+OPTION                                  DESCRIPTION
+PriorityPollingInterval                 Usefs.watchFile, but use different polling intervals for
+                                        source files, config files and missing files
+DynamicPriorityPolling                  Use a dynamic queue where frequently modified files are
+                                        polled at shorter intervals, and unchanged files are polled
+                                        less frequently
+UseFsEvents                             Usefs.watch. On operating systems that limit the number of
+                                        active watches, fall back tofs.watchFilewhen a watcher fails
+                                        to be created.
+UseFsEventsWithFallbackDynamicPolling   Usefs.watch. On operating systems that limit the number of
+                                        active watches, fall back to dynamic polling queues (as
+                                        explained inDynamicPriorityPolling)
+UseFsEventsOnParentDirectory            Usefs.watchon theparentdirectories of included files
+                                        (yielding a compromise that results in lower CPU usage than
+                                        purefs.watchFilebut potentially lower accuracy).
+default (no value specified)            If environment variableTSC_NONPOLLING_WATCHERis set to true,
+                                        useUseFsEventsOnParentDirectory. Otherwise, watch files
+                                        usingfs.watchFilewith250msas the timeout for any file.
+
+
+./typescript-configuring-watch.txtCONFIGURING DIRECTORY WATCHING USING
+ENVIRONMENT VARIABLETSC_WATCHDIRECTORY
+
+For directory watches on platforms which don’t natively allow recursive
+directory watching (i.e. non macOS and Windows operating systems) is supported
+through recursively creating directory watchers for each child directory using
+different options selected byTSC_WATCHDIRECTORY.
+
+NOTE:On platforms which support native recursive directory watching, the value
+ofTSC_WATCHDIRECTORYis ignored.
+
+OPTION                                          DESCRIPTION
+RecursiveDirectoryUsingFsWatchFile              Usefs.watchFileto watch included directories and child
+                                                directories.
+RecursiveDirectoryUsingDynamicPriorityPolling   Use a dynamic polling queue to poll changes to included
+                                                directories and child directories.
+default (no value specified)                    Usefs.watchto watch included directories and child
+                                                directories.
+
+
+ON THIS PAGE
+
+ * Background [./typescript-configuring-watch.txt]
+ * Configuring file watching using a tsconfig.json
+   [./typescript-configuring-watch.txt]
+ * Configuring file watching using environment variable TSC_WATCHFILE
+   [./typescript-configuring-watch.txt]
+ * Configuring directory watching using environment variable TSC_WATCHDIRECTORY
+   [./typescript-configuring-watch.txt]
+
+
+IS THIS PAGE HELPFUL?
+
+YesNo
+
+The TypeScript docs are an open source project. Help us improve these pagesby
+sending a Pull Request
+[https://github.com/microsoft/TypeScript-Website/blob/v2/packages/documentation/copy/en/project-config/Configuring
+Watch.md]❤
+
+
+Contributors to this page:
+
+SN
+OT
+BS
+JM
+IO
+8+

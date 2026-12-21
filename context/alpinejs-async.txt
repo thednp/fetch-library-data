@@ -1,0 +1,66 @@
+ASYNC
+
+Alpine is built to support asynchronous functions in most places it supports
+standard ones.
+
+For example, let's say you have a simple function calledgetLabel()that you use
+as the input to anx-textdirective:
+
+
+      
+functiongetLabel() {
+      
+return'Hello World!'
+      
+}
+
+
+
+      
+<spanx-text="getLabel()"></span>
+
+
+BecausegetLabelis synchronous, everything works as expected.
+
+Now let's pretend thatgetLabelmakes a network request to retrieve the label and
+can't return one instantaneously (asynchronous). By makinggetLabelan async
+function, you can call it from Alpine using JavaScript'sawaitsyntax.
+
+
+      
+asyncfunctiongetLabel() {
+      
+let response =awaitfetch('/api/label')
+      
+ 
+      
+returnawait response.text()
+      
+}
+
+
+
+      
+<spanx-text="awaitgetLabel()"></span>
+
+
+Additionally, if you prefer calling methods in Alpine without the trailing
+parenthesis, you can leave them out and Alpine will detect that the provided
+function is async and handle it accordingly. For example:
+
+
+      
+<spanx-text="getLabel"></span>
+
+
+Ecosystem sponsor
+
+Postmark delivers your app's transactional and broadcast email fast, with
+industry-leading deliverability and the tools developers need to see exactly
+what happened to every message.
+
+postmarkapp.com → [https://postmarkapp.com]
+← Extending [./alpinejs-extending.txt]
+
+
+Code highlighting provided byTorchlight [https://torchlight.dev]

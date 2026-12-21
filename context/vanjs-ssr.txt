@@ -1,0 +1,500 @@
+VANJS: FULLSTACK RENDERING (SSR, CSR AND HYDRATION)
+
+RequiresVanJS1.2.0 [https://github.com/vanjs-org/van/discussions/114]or later,
+andMini-Van0.6.0 [https://github.com/vanjs-org/mini-van/releases/tag/0.6.0]or
+later.
+
+VanJSoffers a seamless and framework-agnostic solution for fullstack rendering.
+We will provide a walkthrough for a sample application with SSR (server-side
+rendering), CSR (client-side rendering) and hydration. As an outline, here are
+the major steps we're going to take to build the sample application:
+
+ 1. Define common UI components that can be shared on both server-side and
+    client-side.
+ 2. Implement server-side script with the help ofMini-Vanfor serving the HTML
+    content to end users.
+ 3. Implement client-side script with the help ofVanJSfor adding client-side
+    components and enabling hydration.
+
+The sample application requires a bare minimum of dependencies. The server-side
+script can be run by Node.js. We can also build a fullstack application with
+other JavaScript runtime like Deno or Bun. Other front-end frameworks like Vite
+or Astro are not required, but it should be easy to integrate with them.
+
+The source code of the sample application can be foundhere
+[https://github.com/vanjs-org/vanjs-org.github.io/tree/master/hydration-example]with
+the following directory structure:
+
+ * hydration-example: Root of the sample application.
+   * src: Source files of the application.
+     * components: Common components that are shared on both server-side and
+       client-side.
+       * hello.ts
+         [https://github.com/vanjs-org/vanjs-org.github.io/tree/master/hydration-example/src/components/hello.ts]:Hellocomponent.
+       * counter.ts
+         [https://github.com/vanjs-org/vanjs-org.github.io/tree/master/hydration-example/src/components/counter.ts]:Countercomponent.
+     * server.ts
+       [https://github.com/vanjs-org/vanjs-org.github.io/tree/master/hydration-example/src/server.ts]:
+       server-side script to serve the HTML content.
+     * client.ts
+       [https://github.com/vanjs-org/vanjs-org.github.io/tree/master/hydration-example/src/client.ts]:
+       client-side script for client-side components and hydration.
+   * dist: Bundled (and minified) client-side.jsfiles.
+   * package.json
+     [https://github.com/vanjs-org/vanjs-org.github.io/tree/master/hydration-example/package.json]:
+     Basic information of the application. Primarily, it defines the NPM
+     dependencies.
+
+You can preview the sample application viaCodeSandbox
+[https://codesandbox.io/p/sandbox/github/vanjs-org/vanjs-org.github.io/tree/master/hydration-example?file=%2Fsrc%2Fserver.ts%3A1%2C1].
+
+A Bun-based variation of this example can be foundhere
+[https://github.com/vanjs-org/van/tree/main/bun-examples/hydration].
+
+
+PACKAGE-LOCK.JSONFILE
+
+--------------------------------------------------------------------------------
+
+Dependencies are declared inpackage.json
+[https://github.com/vanjs-org/vanjs-org.github.io/tree/master/hydration-example/package.json]file:
+
+  "dependencies": {
+    "finalhandler": "^1.2.0",
+    "mini-van-plate": "^0.6.4",
+    "serve-static": "^1.15.0",
+    "vanjs-core": "^1.6.2"
+  }
+
+
+ * finalhandler [https://www.npmjs.com/package/finalhandler]andserve-static
+   [https://www.npmjs.com/package/serve-static]: Server-side packages for
+   serving static files (primarily used for serving.jsfiles).
+ * mini-van-plate [https://www.npmjs.com/package/mini-van-plate]:
+   TheMini-Vanpackage used for SSR.
+ * vanjs-core [https://www.npmjs.com/package/vanjs-core]: TheVanJSpackage used
+   for CSR.
+
+
+SHARED UI COMPONENTS
+
+--------------------------------------------------------------------------------
+
+Now, let's build some shared UI components that can run on both server-side and
+client-side.
+
+
+STATIC COMPONENT
+
+First, let's take a look at a static (non-reactive) component -Hello:
+
+import { env } from "mini-van-plate/shared"
+
+export default () => {
+  const {a, div, li, p, ul} = env.van.tags
+
+  const fromServer = typeof window === "undefined"
+  return div(
+    p(() => `👋Hello (from ${fromServer ? "server" : "client"})`),
+    ul(
+      li("🗺️World"),
+      li(a({href: "https://vanjs.org/"}, "🍦VanJS")),
+    ),
+  )
+}
+
+
+Compared to theHello [./vanjs-demo.txt]component in the "VanJS by Example" page,
+there are following notable differences:
+
+ * We import theenvobject frommini-van-plate/shared. The purpose of theenvobject
+   is to provide an abstractvanobject for shared components so that shared
+   components don't have to depend on a concretevanobject. The client-side and
+   server-side scripts are expected to provide the actualvanobject
+   (fromVanJSorMini-Van, respectively) via functionregisterEnv, as shown later.
+ * We can determine if the component is being rendered on the server-side or
+   client-side:
+   
+   const fromServer = typeof window === "undefined"
+   
+   and show different content based on it:
+   
+   p(() => `👋Hello (from ${fromServer ? "server" : "client"})
+   
+   This will help us differentiate whether the component is rendered from server
+   or from client.
+
+Limitations:For the abstractvanobject, the typechecking for tag functions
+andvan.addis quite limited. This is because it's hard to unify the type system
+across the common types between server-side and client-side.
+
+
+REACTIVE COMPONENT
+
+Next, let's take a look at a reactive component -Counter:
+
+import { env, State } from "mini-van-plate/shared"
+
+interface Props {
+  readonly id?: string
+  readonly init?: number
+  readonly buttonStyle?: string | State<string>
+}
+
+export default ({id, init = 0, buttonStyle = "👍👎"}: Props) => {
+  const {button, div} = env.van.tags
+
+  const stateProto = Object.getPrototypeOf(env.van.state())
+
+  const val = <T>(v: T | State<T>) =>
+    Object.getPrototypeOf(v ?? 0) === stateProto ? (<State<T>>v).val : <T>v
+
+  const [up, down] = [...val(buttonStyle)]
+  const counter = env.van.state(init)
+  return div({...(id ? {id} : {}), "data-counter": counter},
+    "❤️ ", counter, " ",
+    button({onclick: () => ++counter.val}, up),
+    button({onclick: () => --counter.val}, down),
+  )
+}
+
+
+Notable differences from theCounter [./vanjs-demo.txt]component in the "VanJS by
+Example" page:
+
+ * Similar to theHellocomponent, it usesenv.vanimported
+   frommini-van-plate/sharedto make the component environment-agnostic.
+ * You can define states and bind states to DOM nodes as you normally do on the
+   client-side. This is because inMini-Van0.4.0release, we adjusted its
+   implementation to make it compatible to states and state-bindings related
+   API, though with the absence of reactively (i.e.: changing a state won't lead
+   to the update of the DOM tree), which is only possible on the client-side
+   after hydration.
+ * You can optionally specify the ID of the component with theidproperty. This
+   is helpful to locate the component while hydrating.
+ * You can optionally specify the initial counter value (default:0) with
+   theinitproperty.
+ * You can optionally specify the style of the increment/decrement buttons. As
+   illustrated later, we will see how to make the button style of
+   theCountercomponent reactive to user selection.
+ * We keep thedata-counterattribute of the component in sync with the current
+   value of the counter. This will help us keep the counter value while
+   hydrating.
+
+
+SERVER-SIDE SCRIPT: HTML TEMPLATE
+
+--------------------------------------------------------------------------------
+
+Now, let's build the server-side script that enables SSR:
+
+import { createServer } from "node:http"
+import { parse } from "node:url"
+import serveStatic from "serve-static"
+import finalhandler from "finalhandler"
+import van from "mini-van-plate/van-plate"
+import { registerEnv } from "mini-van-plate/shared"
+import Hello from "./components/hello.js"
+import Counter from "./components/counter.js"
+
+const {body, div, h1, h2, head, link, meta, option, p, script, select, title} = van.tags
+
+const [env, port = 8080] = process.argv.slice(2);
+
+const serveFile = serveStatic(".")
+
+registerEnv({van})
+
+createServer((req, res) => {
+  if (req.url?.endsWith(".js")) return serveFile(req, res, finalhandler(req, res))
+  const counterInit = Number(parse(req.url!, true).query["counter-init"] ?? 0)
+  res.statusCode = 200
+  res.setHeader('Content-Type', 'text/html; charset=utf-8')
+  res.end(van.html(
+    head(
+      link({rel: "icon", href: "logo.svg"}),
+      title("SSR and Hydration Example"),
+      meta({name: "viewport", content: "width=device-width, initial-scale=1"}),
+    ),
+    body(
+      script({type: "text/javascript", src: `dist/client.bundle${env === "dev" ? "" : ".min"}.js`, defer: true}),
+      h1("Hello Components"),
+      div({id: "hello-container"}, Hello()),
+      h1("Counter Components"),
+      div({id: "counter-container"},
+        h2("Basic Counter"),
+        Counter({id: "basic-counter", init: counterInit}),
+        h2("Styled Counter"),
+        p("Select the button style: ",
+          select({id: "button-style", value: "👆👇"},
+            option("👆👇"),
+            option("👍👎"),
+            option("🔼🔽"),
+            option("⏫⏬"),
+            option("📈📉"),
+          ),
+        ),
+        Counter({id: "styled-counter", init: counterInit, buttonStyle: "👆👇"}),
+      ),
+    )
+  ))
+}).listen(Number(port), () => console.log(`Try visiting the server via http://localhost:${port}.
+Also try http://localhost:${port}?counter-init=5 to set the initial value of the counters.`))
+
+
+The script implements a basic HTTP server with the built-innode:httpmodule (no
+web framework needed). You will probably first notice this line:
+
+registerEnv({van})
+
+This is to tell all shared components to use thevanobject from this file, which
+is imported from thevan-platemode [./vanjs-minivan.txt]ofMini-Van.
+
+Then for this line:
+
+if (req.url?.endsWith(".js")) return serveFile(req, res, finalhandler(req, res))
+
+It tells the HTTP server to serve the file statically if any.jsfile is
+requested.
+
+The bulk of the script is declaring the DOM structure of the page that is
+enclosed invan.html(...). As you can see, the expressiveness of tag functions
+enable us to declare the entire HTML page, including everything in
+the<head>section and<body>section.
+
+The code declares an HTML page with oneHellocomponent and twoCountercomponents -
+one with the default button style, and the other whose button style can be
+selected by the user. Here are a few interesting things to note:
+
+ * The line:
+   
+   script({type: "text/javascript", src: `dist/client.bundle${env === "dev" ? "" : ".min"}.js`, defer: true})
+   
+   indicates that we're choosing different JavaScript bundle files under
+   different modes:client.bundle.jsin dev mode whereasclient.bundle.min.jsin
+   prod mode. It makes sense to use original client-side script during
+   development and use the minified script in production.
+ * We're allowing users to set the initial value of the counters via query
+   parameters. Specifically, the line:
+   
+   const counterInit = Number(parse(req.url!, true).query["counter-init"] ?? 0)
+   
+   and line:
+   
+   Counter({van, id: "basic-counter", init: counterInit})
+   
+   enable that.
+ * We're choosingvan-platemode [./vanjs-minivan.txt]as SSR is done with pure
+   text templating without any DOM manipulation. If you want some DOM
+   manipulation for your SSR, you can choosemini-vanmode
+   [./vanjs-minivan.txt]instead.
+
+
+CLIENT-SIDE SCRIPT: CSR AND HYDRATION
+
+--------------------------------------------------------------------------------
+
+The final step is to complete the client-side script file.
+
+
+REGISTERING THEVANOBJECT
+
+First, let's register thevanobject fromVanJSso that it can be used by all shared
+components.
+
+registerEnv({van})
+
+
+CLIENT-SIDE COMPONENT
+
+Then, let's add a client-side component:
+
+van.add(document.getElementById("hello-container")!, Hello())
+
+This will append a CSRHellocomponent right after the SSRHellocomponent. You can
+tell whether the component is rendered on the server-side or on the client-side
+by checking whether the text is👋Hello (from server)or👋Hello (from client).
+
+
+HYDRATION
+
+Next, let's hydrate the counter components rendered on the server side to add
+the reactivity. We can usevan.hydrateto achieve that:
+
+van.hydrate(document.getElementById("basic-counter")!, dom => Counter({
+  id: dom.id,
+  init: Number(dom.getAttribute("data-counter")),
+}))
+
+
+van.hydratereplaces the SSR component (located
+bydocument.getElementById("basic-counter")!) with the CSRCountercomponent. Note
+that the 2nd argument ofvan.hydrateis the hydration function that takes the
+existing DOM node as its parameter and returns the new hydrated component. This
+way we can get the current state of SSR component
+(viaNumber(dom.getAttribute("data-counter"))) and pass-in the information while
+constructing the hydrated component, which keeps the counter value the same
+after hydration.
+
+In the hydration function, you can read thevalproperty of external states. In
+this way, the hydrated component will be aState-derived node
+[./vanjs-tutorial.txt], i.e.: a DOM node that will be updated whenever its
+dependency states change. Now, with that, let's build aCountercomponent whose
+button style can be adjusted by end users. First, let's define a
+statebuttonStylewhosevalis bound to thevalueof the#button-style<select>element:
+
+const styleSelectDom = <HTMLSelectElement>document.getElementById("button-style")
+const buttonStyle = van.state(styleSelectDom.value)
+styleSelectDom.oninput = e => buttonStyle.val = (<HTMLSelectElement>e.target).value
+
+
+Next, let's make the hydratedCountercomponent reactive tobuttonStylestate:
+
+van.hydrate(document.getElementById("styled-counter")!, dom => Counter({
+  van,
+  id: dom.id,
+  init: Number(dom.getAttribute("data-counter")),
+  buttonStyle,
+}))
+
+
+SincebuttonStyleis passed into theCountercomponent where itsvalproperty is
+referenced, the hydratedCountercomponent will be reactive to the change
+ofbuttonStylestate.
+
+Note that, this is an illustrative example to show how to make the entire
+hydrated component reactive to external states. In practice, the implementation
+ofCountercomponent can be optimized to only make the<button>s' child text nodes
+of theCountercomponent reactive tobuttonStylestate. This can be achieved by
+binding more localized DOM nodes (i.e.: the child text nodes of<button>s) to
+thebuttonStylestate. You can check out the implementation below for an
+optimizedCountercomponent:
+
+import { env, State } from "mini-van-plate/shared"
+
+interface Props {
+  readonly id?: string
+  readonly init?: number
+  readonly buttonStyle?: string | State<string>
+}
+
+export default ({id, init = 0, buttonStyle = "👍👎"}: Props) => {
+  const {button, div} = env.van.tags
+
+  const stateProto = Object.getPrototypeOf(env.van.state())
+
+  const val = <T>(v: T | State<T>) =>
+    Object.getPrototypeOf(v ?? 0) === stateProto ? (<State<T>>v).val : <T>v
+
+  const counter = env.van.state(init)
+  return div({...(id ? {id} : {}), "data-counter": counter},
+    "❤️ ", counter, " ",
+    button({onclick: () => ++counter.val}, () => [...val(buttonStyle)][0]),
+    button({onclick: () => --counter.val}, () => [...val(buttonStyle)][1]),
+  )
+}
+
+
+
+API REFERENCE:VAN.HYDRATE
+
+Signature     van.hydrate(dom, f) => undefined
+Description   Hydrates the SSR componentdomwith the hydration functionf.
+Parameters     * dom- The root DOM node of the SSR component we want to
+                 hydrate.
+               * f- The hydration function, which takes a DOM node as its
+                 input parameter and returns the new version of the DOM
+                 node. The hydration function describes how we want to
+                 convert an existing DOM node into a new one with added
+                 reactivity. If thevalproperty of any states are
+                 referenced in the hydration function, the hydrated
+                 component will be bound to the dependency states (i.e.:
+                 reactive to the changes of the referenced states). In
+                 this case, the behavior of the hydrated component will be
+                 similar to aState-derived child node
+                 [./vanjs-tutorial.txt].
+Returns       undefined
+
+
+DEMO
+
+--------------------------------------------------------------------------------
+
+Now, let's check out what we have built so far. You can preview the application
+viaCodeSandbox
+[https://codesandbox.io/p/sandbox/github/vanjs-org/vanjs-org.github.io/tree/master/hydration-example?file=%2Fsrc%2Fserver.ts%3A1%2C1].
+Alternatively, you can build and deploy application locally by following the
+steps below:
+
+ 1. Clone the GitHub repo:
+    
+    git clone https://github.com/vanjs-org/vanjs-org.github.io.git
+
+ 2. Go to the directory for the demo:
+    
+    cd vanjs-org.github.io/hydration-example
+
+ 3. Install NPM packages:
+    
+    npm install
+
+ 4. Launch the development server:
+    
+    npm run dev
+    
+    You will see something like this in the terminal:
+    
+    Try visiting the server via http://localhost:8080.
+          Also try http://localhost:8080?counter-init=5 to set the initial value of the counter.
+    
+
+ 5. By clicking the links printed in the terminal, you will go to the demo page.
+ 6. You can build the bundle for production with:
+    
+    npm run build
+
+Let's go to the demo page now. You will probably first notice theHellocomponents
+of the demo:
+
+You can see an SSRHellocomponent followed by a CSRHellocomponent.
+
+The second part of the demo page is for hydrating theCountercomponents. In
+real-world use cases, hydration typically happens immediately after the page
+load, or when the application is idle. But if we do that in our sample
+application, hydration will happen so fast that we won't even be able to notice
+how hydration happens. Thus, for illustration purpose, we introduce
+a<button>where hydration only happens upon user click:
+
+van.add(document.getElementById("counter-container")!, p(button({onclick: hydrate}, "Hydrate")))
+
+As a result, the second part of the demo will look like this:
+
+You can verified that all theCountercomponents are non-reactive before
+theHydratebutton is clicked and can be turned reactive upon clicking
+theHydratebutton.
+
+
+FULLSTACK RENDERING FOR VANX
+
+--------------------------------------------------------------------------------
+
+Fullstack rendering forVanX [./vanjs-x.txt]-based UI components is also
+supported. To enable this,envinmini-van-plate/sharedprovides an
+abstractvanXobject as well, and you can register the concretevanXobject
+viaregisterEnvin the client-side and server-side scripts. In
+addition,mini-van-plate/sharedprovides adummyVanXobject which allows you to
+registervanXon the server-side.
+
+A sample application (aVanX-based TODO list) can be foundhere
+[https://github.com/vanjs-org/vanjs-org.github.io/tree/master/hydration-example2](preview
+viaCodeSandbox
+[https://codesandbox.io/p/sandbox/github/vanjs-org/vanjs-org.github.io/tree/master/hydration-example2?file=%2Fsrc%2Fserver.ts%3A1%2C1]).
+
+
+THE END
+
+--------------------------------------------------------------------------------
+
+🎉 Congratulations! You have completed the walkthrough for fullstack rendering.
+With the knowledge you have learned, you will be able to build sophisticated
+applications that take advantage of SSR, CSR and hydration.

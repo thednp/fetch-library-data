@@ -1,0 +1,120 @@
+1. ArkType [./arktype-setup.txt]
+ 2. Get started
+
+
+ADDING CONSTRAINTS
+
+Copy page
+View as Markdown/docs/intro/adding-constraints.md
+[https://arktype.io/docs/intro/adding-constraints.md]Open in Claudeask about
+this page
+[https://claude.ai/new?q=Read+https%3A%2F%2Farktype.io%2Fdocs%2Fintro%2Fadding-constraints.md%2C+I+want+to+ask+questions+about+it.]Open
+in ChatGPTask about this page
+[https://chatgpt.com/?prompt=Read+https%3A%2F%2Farktype.io%2Fdocs%2Fintro%2Fadding-constraints.md%2C+I+want+to+ask+questions+about+it.&hints=search]Open
+in Cursoradd as context
+[https://cursor.com/link/prompt?text=Read+https%3A%2F%2Farktype.io%2Fdocs%2Fintro%2Fadding-constraints.md%2C+I+want+to+ask+questions+about+it.]
+
+Narrow types beyond what TypeScript can express, with keywords, ranges, divisors
+and custom predicates.
+
+TypeScript can represent types likestringornumber, but what aboutemailorinteger
+less than 100?
+
+In ArkType, conditions that narrow a type beyond itsbasisare calledconstraints.
+They compose with TypeScript's operators like any other part of a definition.
+
+
+DEFINE
+
+Let's create a newContactType that enforces our example constraints.
+
+copied
+
+const
+                  
+
+const Contact: Type<{    email: string;    score: number;}>
+Contact=type({// many common constraints are available as built-in keywordsemail:"string.email",// others can be written as type-safe expressionsscore:"number.integer<100"})// infer the TypeScript type as usualtype
+                  
+
+type Contact = {    email: string;    score: number;}
+Contact=typeof
+                  
+
+const Contact: Type<{    email: string;    score: number;}>
+Contact.infer
+
+infonumber excludes NaN and Infinity
+
+numberrejectsNaN,Infinityand-Infinityby default. To allow them,
+seenumber.NaN,number.Infinityandnumber.NegativeInfinityinKeywords
+[./arktype-keywords.txt], or thenumberAllowsNaNandnumberAllowsInfinityoptions
+inConfiguration [./arktype-configuration.txt].
+
+
+COMPOSE
+
+Imagine we want to define a new Type representing a non-empty list ofContact.
+
+Definitions create new types. Chained methods refine or transform types you
+already have.
+
+copied
+
+// a non-empty list of Contactconst
+                  
+
+const Contacts: Type<{    email: string;    score: number;}[]>
+Contacts=
+                  
+
+const Contact: Type<{    email: string;    score: number;}>
+Contact.array().atLeastLength(1)// ArkErrors: must be non-emptyconst
+                  
+
+const out: ArkErrors | {    email: string;    score: number;}[]
+out=Contacts([])
+
+ArkType's built-in error messages are descriptive and compose across unions
+automatically (for example,"string.email | string.uuid"reportsmust be an email
+address or a UUID), so try them before customizing everything. When you do want
+custom sentences per check, pass a message as the last argument to any chained
+constraint method:
+
+copied
+
+constconst Username: Type<string>Username = type.string	.atLeastLength(3, "Use 3 or more characters")	.matching(/^[a-z0-9_]*$/, "Use lowercase letters, numbers or underscores")// ArkErrors: Use 3 or more charactersUsername("ab")// ArkErrors: Use lowercase letters, numbers or underscoresUsername("Bad Name")
+
+SeeError messages [./arktype-configuration.txt]for built-in messages,
+composable.describe()wording, and whole-Type.message().
+
+
+NARROW
+
+Structured constraints like divisors and ranges only go so far. For a condition
+they can't express, add your own logic with.narrow. A custom message on a
+length, range or pattern still belongs on its constraint method, as above.
+
+copied
+
+// there's no "not divisible" expression, so narrowconstconst Odd: Type<number>Odd = type("number.integer").narrow(	// ctx.mustBe reports "must be odd" and returns false	(n, ctx) => n % 2 !== 0 || ctx.mustBe("odd"))const
+                  
+
+const FavoriteNumbers: Type<{    even: number;    odd: number;}>
+FavoriteNumbers=type({even:"number%2",odd:constOdd:Type<number>Odd})// ArkErrors: even must be even//            odd must be oddFavoriteNumbers({even:7,odd:8})
+
+You now know how to refine your types to enforce additional constraints at
+runtime.
+
+But what if once your input is fully validated, you still need to make some
+adjustments before it's ready to use?
+
+The final section of the intro coversmorphs, which transform data as part of a
+Type.
+
+PreviousYour first type [./arktype-your-first-type.txt]NextMorphs
+[./arktype-morphs-and-more.txt]
+Edit this page on GitHub
+[https://github.com/arktypeio/arktype/edit/main/ark/docs/content/docs/(arktype)/intro/adding-constraints.mdx]View
+as Markdown [https://arktype.io/docs/intro/adding-constraints.md]UpdatedNov 25,
+2026

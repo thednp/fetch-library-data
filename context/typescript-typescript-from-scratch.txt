@@ -1,0 +1,477 @@
+Was this page helpful?
+
+
+ * Get Started
+   * TS for the New Programmer [./typescript-typescript-from-scratch.txt]
+   * TypeScript for JS Programmers [./typescript-typescript-in-5-minutes.txt]
+   * TS for Java/C# Programmers [./typescript-typescript-in-5-minutes-oop.txt]
+   * TS for Functional Programmers
+     [./typescript-typescript-in-5-minutes-func.txt]
+   * TypeScript Tooling in 5 minutes
+     [./typescript-typescript-tooling-in-5-minutes.txt]
+ * Handbook
+   * The TypeScript Handbook [./typescript-intro.txt]
+   * The Basics [./typescript-basic-types.txt]
+   * Everyday Types [./typescript-everyday-types.txt]
+   * Narrowing [./typescript-narrowing.txt]
+   * More on Functions [./typescript-functions.txt]
+   * Object Types [./typescript-objects.txt]
+   * Type Manipulation
+     * Creating Types from Types [./typescript-types-from-types.txt]
+     * Generics [./typescript-generics.txt]
+     * Keyof Type Operator [./typescript-keyof-types.txt]
+     * Typeof Type Operator [./typescript-typeof-types.txt]
+     * Indexed Access Types [./typescript-indexed-access-types.txt]
+     * Conditional Types [./typescript-conditional-types.txt]
+     * Mapped Types [./typescript-mapped-types.txt]
+     * Template Literal Types [./typescript-template-literal-types.txt]
+   * Classes [./typescript-classes.txt]
+   * Modules [./typescript-modules.txt]
+ * Reference
+   * Utility Types [./typescript-utility-types.txt]
+   * Cheat Sheets [./typescript-cheatsheets.txt]
+   * Decorators [./typescript-decorators.txt]
+   * Declaration Merging [./typescript-declaration-merging.txt]
+   * Enums [./typescript-enums.txt]
+   * Iterators and Generators [./typescript-iterators-and-generators.txt]
+   * JSX [./typescript-jsx.txt]
+   * Mixins [./typescript-mixins.txt]
+   * Namespaces [./typescript-namespaces.txt]
+   * Namespaces and Modules [./typescript-namespaces-and-modules.txt]
+   * Symbols [./typescript-symbols.txt]
+   * Triple-Slash Directives [./typescript-triple-slash-directives.txt]
+   * Type Compatibility [./typescript-type-compatibility.txt]
+   * Type Inference [./typescript-type-inference.txt]
+   * Variable Declaration [./typescript-variable-declarations.txt]
+ * Modules Reference
+   * Introduction [./typescript-introduction.txt]
+   * Theory [./typescript-theory.txt]
+   * Guides
+     * Choosing Compiler Options [./typescript-choosing-compiler-options.txt]
+   * Reference [./typescript-reference.txt]
+   * Appendices
+     * ESM/CJS Interoperability [./typescript-esm-cjs-interop.txt]
+ * Tutorials
+   * ASP.NET Core [./typescript-asp-net-core.txt]
+   * Gulp [./typescript-gulp.txt]
+   * DOM Manipulation [./typescript-dom-manipulation.txt]
+   * Migrating from JavaScript [./typescript-migrating-from-javascript.txt]
+   * Using Babel with TypeScript [./typescript-babel-with-typescript.txt]
+ * What's New
+   * TypeScript 6.0
+     [https://www.typescriptlang.org/docs/handbook/release-notes/typescript-6-0.html]
+   * TypeScript 5.9
+     [https://www.typescriptlang.org/docs/handbook/release-notes/typescript-5-9.html]
+   * TypeScript 5.8
+     [https://www.typescriptlang.org/docs/handbook/release-notes/typescript-5-8.html]
+   * TypeScript 5.7
+     [https://www.typescriptlang.org/docs/handbook/release-notes/typescript-5-7.html]
+   * TypeScript 5.6
+     [https://www.typescriptlang.org/docs/handbook/release-notes/typescript-5-6.html]
+   * TypeScript 5.5
+     [https://www.typescriptlang.org/docs/handbook/release-notes/typescript-5-5.html]
+   * TypeScript 5.4
+     [https://www.typescriptlang.org/docs/handbook/release-notes/typescript-5-4.html]
+   * TypeScript 5.3
+     [https://www.typescriptlang.org/docs/handbook/release-notes/typescript-5-3.html]
+   * TypeScript 5.2
+     [https://www.typescriptlang.org/docs/handbook/release-notes/typescript-5-2.html]
+   * TypeScript 5.1
+     [https://www.typescriptlang.org/docs/handbook/release-notes/typescript-5-1.html]
+   * TypeScript 5.0
+     [https://www.typescriptlang.org/docs/handbook/release-notes/typescript-5-0.html]
+   * TypeScript 4.9
+     [https://www.typescriptlang.org/docs/handbook/release-notes/typescript-4-9.html]
+   * TypeScript 4.8
+     [https://www.typescriptlang.org/docs/handbook/release-notes/typescript-4-8.html]
+   * TypeScript 4.7
+     [https://www.typescriptlang.org/docs/handbook/release-notes/typescript-4-7.html]
+   * TypeScript 4.6
+     [https://www.typescriptlang.org/docs/handbook/release-notes/typescript-4-6.html]
+   * TypeScript 4.5
+     [https://www.typescriptlang.org/docs/handbook/release-notes/typescript-4-5.html]
+   * TypeScript 4.4
+     [https://www.typescriptlang.org/docs/handbook/release-notes/typescript-4-4.html]
+   * TypeScript 4.3
+     [https://www.typescriptlang.org/docs/handbook/release-notes/typescript-4-3.html]
+   * TypeScript 4.2
+     [https://www.typescriptlang.org/docs/handbook/release-notes/typescript-4-2.html]
+   * TypeScript 4.1
+     [https://www.typescriptlang.org/docs/handbook/release-notes/typescript-4-1.html]
+   * TypeScript 4.0
+     [https://www.typescriptlang.org/docs/handbook/release-notes/typescript-4-0.html]
+   * TypeScript 3.9
+     [https://www.typescriptlang.org/docs/handbook/release-notes/typescript-3-9.html]
+   * TypeScript 3.8
+     [https://www.typescriptlang.org/docs/handbook/release-notes/typescript-3-8.html]
+   * TypeScript 3.7
+     [https://www.typescriptlang.org/docs/handbook/release-notes/typescript-3-7.html]
+   * TypeScript 3.6
+     [https://www.typescriptlang.org/docs/handbook/release-notes/typescript-3-6.html]
+   * TypeScript 3.5
+     [https://www.typescriptlang.org/docs/handbook/release-notes/typescript-3-5.html]
+   * TypeScript 3.4
+     [https://www.typescriptlang.org/docs/handbook/release-notes/typescript-3-4.html]
+   * TypeScript 3.3
+     [https://www.typescriptlang.org/docs/handbook/release-notes/typescript-3-3.html]
+   * TypeScript 3.2
+     [https://www.typescriptlang.org/docs/handbook/release-notes/typescript-3-2.html]
+   * TypeScript 3.1
+     [https://www.typescriptlang.org/docs/handbook/release-notes/typescript-3-1.html]
+   * TypeScript 3.0
+     [https://www.typescriptlang.org/docs/handbook/release-notes/typescript-3-0.html]
+   * TypeScript 2.9
+     [https://www.typescriptlang.org/docs/handbook/release-notes/typescript-2-9.html]
+   * TypeScript 2.8
+     [https://www.typescriptlang.org/docs/handbook/release-notes/typescript-2-8.html]
+   * TypeScript 2.7
+     [https://www.typescriptlang.org/docs/handbook/release-notes/typescript-2-7.html]
+   * TypeScript 2.6
+     [https://www.typescriptlang.org/docs/handbook/release-notes/typescript-2-6.html]
+   * TypeScript 2.5
+     [https://www.typescriptlang.org/docs/handbook/release-notes/typescript-2-5.html]
+   * TypeScript 2.4
+     [https://www.typescriptlang.org/docs/handbook/release-notes/typescript-2-4.html]
+   * TypeScript 2.3
+     [https://www.typescriptlang.org/docs/handbook/release-notes/typescript-2-3.html]
+   * TypeScript 2.2
+     [https://www.typescriptlang.org/docs/handbook/release-notes/typescript-2-2.html]
+   * TypeScript 2.1
+     [https://www.typescriptlang.org/docs/handbook/release-notes/typescript-2-1.html]
+   * TypeScript 2.0
+     [https://www.typescriptlang.org/docs/handbook/release-notes/typescript-2-0.html]
+   * TypeScript 1.8
+     [https://www.typescriptlang.org/docs/handbook/release-notes/typescript-1-8.html]
+   * TypeScript 1.7
+     [https://www.typescriptlang.org/docs/handbook/release-notes/typescript-1-7.html]
+   * TypeScript 1.6
+     [https://www.typescriptlang.org/docs/handbook/release-notes/typescript-1-6.html]
+   * TypeScript 1.5
+     [https://www.typescriptlang.org/docs/handbook/release-notes/typescript-1-5.html]
+   * TypeScript 1.4
+     [https://www.typescriptlang.org/docs/handbook/release-notes/typescript-1-4.html]
+   * TypeScript 1.3
+     [https://www.typescriptlang.org/docs/handbook/release-notes/typescript-1-3.html]
+   * TypeScript 1.1
+     [https://www.typescriptlang.org/docs/handbook/release-notes/typescript-1-1.html]
+ * Declaration Files
+   * Introduction [./typescript-introduction-2.txt]
+   * Declaration Reference [./typescript-by-example.txt]
+   * Library Structures [./typescript-library-structures.txt]
+   * .d.ts Templates
+     * Modules .d.ts [./typescript-module-d-ts.txt]
+     * Module: Plugin [./typescript-module-plugin-d-ts.txt]
+     * Module: Class [./typescript-module-class-d-ts.txt]
+     * Module: Function [./typescript-module-function-d-ts.txt]
+     * Global .d.ts [./typescript-global-d-ts.txt]
+     * Global: Modifying Module [./typescript-global-modifying-module-d-ts.txt]
+   * Do's and Don'ts [./typescript-do-s-and-don-ts.txt]
+   * Deep Dive [./typescript-deep-dive.txt]
+   * Publishing [./typescript-publishing.txt]
+   * Consumption [./typescript-consumption.txt]
+ * JavaScript
+   * JS Projects Utilizing TypeScript [./typescript-intro-to-js-ts.txt]
+   * Type Checking JavaScript Files
+     [./typescript-type-checking-javascript-files.txt]
+   * JSDoc Reference [./typescript-jsdoc-supported-types.txt]
+   * Creating .d.ts Files from .js files [./typescript-dts-from-js.txt]
+ * Project Configuration
+   * What is a tsconfig.json [./typescript-tsconfig-json.txt]
+   * Compiler Options in MSBuild [./typescript-compiler-options-in-msbuild.txt]
+   * TSConfig Reference [./typescript-tsconfig.txt]
+   * tsc CLI Options [./typescript-compiler-options.txt]
+   * Project References [./typescript-project-references.txt]
+   * Integrating with Build Tools
+     [./typescript-integrating-with-build-tools.txt]
+   * Configuring Watch [./typescript-configuring-watch.txt]
+   * Nightly Builds [./typescript-nightly-builds.txt]
+
+
+TYPESCRIPT FOR THE NEW PROGRAMMER
+
+Congratulations on choosing TypeScript as one of your first languages — you’re
+already making good decisions!
+
+You’ve probably already heard that TypeScript is a “flavor” or “variant” of
+JavaScript. The relationship between TypeScript (TS) and JavaScript (JS) is
+rather unique among modern programming languages, so learning more about this
+relationship will help you understand how TypeScript adds to JavaScript.
+
+
+./typescript-typescript-from-scratch.txtWHAT IS JAVASCRIPT? A BRIEF HISTORY
+
+JavaScript (also known as ECMAScript) started its life as a simple scripting
+language for browsers. At the time it was invented, it was expected to be used
+for short snippets of code embedded in a web page — writing more than a few
+dozen lines of code would have been somewhat unusual. Due to this, early web
+browsers executed such code pretty slowly. Over time, though, JS became more and
+more popular, and web developers started using it to create interactive
+experiences.
+
+Web browser developers responded to this increased JS usage by optimizing their
+execution engines (dynamic compilation) and extending what could be done with it
+(adding APIs), which in turn made web developers use it even more. On modern
+websites, your browser is frequently running applications that span hundreds of
+thousands of lines of code. This is the long and gradual growth of “the web”,
+starting as a simple network of static pages, and evolving into a platform for
+richapplicationsof all kinds.
+
+More than this, JS has become popular enough to be used outside the context of
+browsers, such as implementing JS servers using node.js. The “run anywhere”
+nature of JS makes it an attractive choice for cross-platform development. There
+are many developers these days that useonlyJavaScript to program their entire
+stack!
+
+To summarize, we have a language that was designed for quick uses, and then grew
+to a full-fledged tool to write applications with millions of lines. Every
+language has its ownquirks— oddities and surprises, and JavaScript’s humble
+beginning makes it havemanyof these. Some examples:
+
+ * JavaScript’s equality operator (==)coercesits operands, leading to unexpected
+   behavior:
+   
+   
+                   
+   js
+                   
+   
+                       
+   if ("" == 0) {
+                       
+   // It is! But why??
+                       
+   }
+                       
+   if (1 < x < 3) {
+                       
+   // True for *any* value of x!
+                       
+   }
+   
+                 
+
+ * JavaScript also allows accessing properties which aren’t present:
+   
+   
+                   
+   js
+                   
+   
+                       
+   constobj = { width:10, height:15 };
+                       
+   // Why is this NaN? Spelling is hard!
+                       
+   constarea = obj.width * obj.heigth;
+   
+                 
+
+Most programming languages would throw an error when these sorts of errors
+occur, some would do so during compilation — before any code is running. When
+writing small programs, such quirks are annoying but manageable; when writing
+applications with hundreds or thousands of lines of code, these constant
+surprises are a serious problem.
+
+
+./typescript-typescript-from-scratch.txtTYPESCRIPT: A STATIC TYPE CHECKER
+
+We said earlier that some languages wouldn’t allow those buggy programs to run
+at all. Detecting errors in code without running it is referred to asstatic
+checking. Determining what’s an error and what’s not based on the kinds of
+values being operated on is known as statictypechecking.
+
+TypeScript checks a program for errors before execution, and does so based on
+thekinds of values, making it astatic type checker. For example, the last
+example above has an error because of thetypeofobj. Here’s the error TypeScript
+found:
+
+
+            
+ts
+            
+
+                
+constobj = { width:10, height:15 };
+                
+constarea = obj.width * obj.heigth;
+Property 'heigth' does not exist on type '{ width: number; height: number; }'. Did you mean 'height'?2551Property 'heigth' does not exist on type '{ width: number; height: number; }'. Did you mean 'height'?
+Try./typescript-play.txt
+          
+
+
+./typescript-typescript-from-scratch.txtA TYPED SUPERSET OF JAVASCRIPT
+
+How does TypeScript relate to JavaScript, though?
+
+./typescript-typescript-from-scratch.txtSYNTAX
+
+TypeScript is a language that is asupersetof JavaScript: JS syntax is therefore
+legal TS. Syntax refers to the way we write text to form a program. For example,
+this code has asyntaxerror because it’s missing a):
+
+
+            
+ts
+            
+
+                
+leta = (4
+')' expected.1005')' expected.
+Try./typescript-play.txt
+          
+
+TypeScript doesn’t consider any JavaScript code to be an error because of its
+syntax. This means you can take any working JavaScript code and put it in a
+TypeScript file without worrying about exactly how it is written.
+
+./typescript-typescript-from-scratch.txtTYPES
+
+However, TypeScript is atypedsuperset, meaning that it adds rules about how
+different kinds of values can be used. The earlier error aboutobj.heigthwas not
+asyntaxerror: it is an error of using some kind of value (atype) in an incorrect
+way.
+
+As another example, this is JavaScript code that you can run in your browser,
+and itwilllog a value:
+
+
+            
+js
+            
+
+                
+console.log(4 / []);
+
+          
+
+This syntactically-legal program logsInfinity. TypeScript, though, considers
+division of number by an array to be a nonsensical operation, and will issue an
+error:
+
+
+            
+ts
+            
+
+                
+console.log(4 / []);
+The right-hand side of an arithmetic operation must be of type 'any', 'number', 'bigint' or an enum type.2363The right-hand side of an arithmetic operation must be of type 'any', 'number', 'bigint' or an enum type.
+Try./typescript-play.txt
+          
+
+It’s possible you reallydidintend to divide a number by an array, perhaps just
+to see what happens, but most of the time, though, this is a programming
+mistake. TypeScript’s type checker is designed to allow correct programs through
+while still catching as many common errors as possible. (Later, we’ll learn
+about settings you can use to configure how strictly TypeScript checks your
+code.)
+
+If you move some code from a JavaScript file to a TypeScript file, you might
+seetype errorsdepending on how the code is written. These may be legitimate
+problems with the code, or TypeScript being overly conservative. Throughout this
+guide we’ll demonstrate how to add various TypeScript syntax to eliminate such
+errors.
+
+./typescript-typescript-from-scratch.txtRUNTIME BEHAVIOR
+
+TypeScript is also a programming language that preserves theruntime behaviorof
+JavaScript. For example, dividing by zero in JavaScript producesInfinityinstead
+of throwing a runtime exception. As a principle, TypeScriptneverchanges the
+runtime behavior of JavaScript code.
+
+This means that if you move code from JavaScript to TypeScript, it
+isguaranteedto run the same way, even if TypeScript thinks that the code has
+type errors.
+
+Keeping the same runtime behavior as JavaScript is a foundational promise of
+TypeScript because it means you can easily transition between the two languages
+without worrying about subtle differences that might make your program stop
+working.
+
+./typescript-typescript-from-scratch.txtERASED TYPES
+
+Roughly speaking, once TypeScript’s compiler is done with checking your code,
+iterasesthe types to produce the resulting “compiled” code. This means that once
+your code is compiled, the resulting plain JS code has no type information.
+
+This also means that TypeScript never changes thebehaviorof your program based
+on the types it inferred. The bottom line is that while you might see type
+errors during compilation, the type system itself has no bearing on how your
+program works when it runs.
+
+Finally, TypeScript doesn’t provide any additional runtime libraries. Your
+programs will use the same standard library (or external libraries) as
+JavaScript programs, so there’s no additional TypeScript-specific framework to
+learn.
+
+
+./typescript-typescript-from-scratch.txtLEARNING JAVASCRIPT AND TYPESCRIPT
+
+We frequently see the question “Should I learn JavaScript or TypeScript?“.
+
+The answer is that you can’t learn TypeScript without learning JavaScript!
+TypeScript shares syntax and runtime behavior with JavaScript, so anything you
+learn about JavaScript is helping you learn TypeScript at the same time.
+
+There are many, many resources available for programmers to learn JavaScript;
+you shouldnotignore these resources if you’re writing TypeScript. For example,
+there are about 20 times more StackOverflow questions
+taggedjavascriptthantypescript, butallof thejavascriptquestions also apply to
+TypeScript.
+
+If you find yourself searching for something like “how to sort a list in
+TypeScript”, remember:TypeScript is JavaScript’s runtime with a compile-time
+type checker. The way you sort a list in TypeScript is the same way you do so in
+JavaScript. If you find a resource that uses TypeScript directly, that’s great
+too, but don’t limit yourself to thinking you need TypeScript-specific answers
+for everyday questions about how to accomplish runtime tasks.
+
+
+./typescript-typescript-from-scratch.txtNEXT STEPS
+
+This was a brief overview of the syntax and tools used in everyday TypeScript.
+From here, you can:
+
+ * Learn some of the JavaScript fundamentals, we recommend either:
+   
+   * Microsoft’s JavaScript Resources
+     [https://developer.microsoft.com/javascript/]or
+   * JavaScript guide at the Mozilla Web Docs
+     [https://developer.mozilla.org/docs/Web/JavaScript/Guide]
+
+ * Continue toTypeScript for JavaScript Programmers
+   [./typescript-typescript-in-5-minutes.txt]
+
+ * Read the full Handbookfrom start to finish [./typescript-intro.txt]
+
+ * Explore thePlayground examples [./typescript-play.txt]
+
+
+ON THIS PAGE
+
+ * What is JavaScript? A Brief History
+   [./typescript-typescript-from-scratch.txt]
+ * TypeScript: A Static Type Checker [./typescript-typescript-from-scratch.txt]
+   * A Typed Superset of JavaScript [./typescript-typescript-from-scratch.txt]
+ * Learning JavaScript and TypeScript [./typescript-typescript-from-scratch.txt]
+ * Next Steps [./typescript-typescript-from-scratch.txt]
+
+
+IS THIS PAGE HELPFUL?
+
+YesNo
+
+The TypeScript docs are an open source project. Help us improve these pagesby
+sending a Pull Request
+[https://github.com/microsoft/TypeScript-Website/blob/v2/packages/documentation/copy/en/get-started/TS
+for the New Programmer.md]❤
+
+
+Contributors to this page:
+
+OT
+EB
+XL
+NS
+AO
+9+

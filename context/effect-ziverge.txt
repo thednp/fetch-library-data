@@ -1,0 +1,143 @@
+// Adoption Partner
+
+
+GET HELP ADOPTING EFFECT WITH ZIVERGE
+
+Effect implementation, team extension, and training, everything teams need to
+ship Effect in production.
+
+Get in touch [./effect-ziverge.txt]Visit Ziverge [https://www.ziverge.com/]
+
+
+// Track record
+
+
+PRODUCTION-GRADE DELIVERY, AT SCALE
+
+273+
+
+Projects Delivered
+
+27+
+
+Clients Served
+
+15+
+
+Countries
+
+> "Ziverge brought a level of functional programming depth we couldn't hire for
+> internally. The engagement moved fast and the output was production quality
+> from day one."
+
+— Engineering Leader, Coralogix
+
+> "In the early days of Effect I reached out to John for advice, and his
+> insights have been essential for the initial design of Effect. As part of that
+> collaboration I got the opportunity to participate in some of his ZIO
+> workshops. I was very inspired by the quality and dedication that John puts
+> into developing training material, and by the structure of his workshops. I
+> look forward to seeing him do the same for Effect in TypeScript."
+
+— Michael Arnaldi, Creator of Effect
+
+// Services
+
+
+WHAT ZIVERGE OFFERS
+
+Get in touch [./effect-ziverge.txt]
+
+
+IMPLEMENTATION & CONSULTING
+
+Hands-on Effect adoption for your production codebase. Ziverge assesses your
+stack, designs the migration path, and implements with the depth that only comes
+from building Effect systems for over a decade.
+
+
+TEAM EXTENSION
+
+Embed Ziverge engineers alongside your team. They work in your repos,
+participate in your development process, and collaborate on code reviews,
+accelerating Effect adoption while also helping your engineers build fluency
+through hands-on experience.
+
+
+TRAINING
+
+Structured Effect training from foundational concepts to advanced patterns:
+fibers, typed errors, dependency injection, and agent-native workflows.
+
+
+OPEN-SOURCE & COMMERCIAL SUPPORT
+
+Ongoing support for teams running Effect in production, from open-source
+maintenance to commercial support contracts.
+
+// Effect Training
+
+
+FROM FUNDAMENTALS TO PRODUCTION
+
+
+ * CONCURRENT SYSTEMS
+   
+   Fibers, scheduling, structured concurrency
+
+
+ * TYPE-SAFE FAILURE MODES
+   
+   Typed errors, recovery, observability
+
+
+ * PRODUCTION RELIABILITY
+   
+   Resource safety, dependency injection, lifecycle management
+
+
+ * AGENT-NATIVE PATTERNS
+   
+   AI workflows, deterministic execution
+
+// Why Ziverge
+
+
+WHAT THIS MEANS FOR YOUR TEAM
+
+01
+
+
+DEEP EFFECT EXPERTISE
+
+Over a decade of building effect systems, from ZIO to Effect.
+
+Why Effect is more important than ZIO — John A. De Goes
+[https://www.youtube.com/watch?v=Ei6VTwhI8QQ]
+
+02
+
+
+ENTERPRISE-GRADE DELIVERY
+
+Effect expertise paired with the engineering discipline to ship: architecture,
+reviews, and production readiness.
+
+03
+
+
+PROVEN TRAINING PEDIGREE
+
+Structured workshops from fundamentals to advanced patterns, endorsed by
+Effectful, the team behind Effect.
+
+// Get in touch
+
+
+READY TO BUILD?
+
+Share where you are with Effect and what you're trying to build. Your inquiry
+goes directly to Ziverge, who will scope the right engagement, and get back to
+you quickly.
+
+contact@ziverge.com

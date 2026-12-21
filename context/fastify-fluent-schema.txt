@@ -1,0 +1,173 @@
+version
+latest
+(v5.12.8)v5.12.8v5.11.3v5.10.0v5.9.0v5.8.5v5.7.4v5.6.2v5.5.0v5.4.0v5.3.3v5.2.2v5.1.0v5.0.0v4.29.1v3.29.5
+Search⌘K
+
+Overview
+
+ * Introduction [./fastify-latest.txt]
+
+Guides
+
+ * Guides [./fastify-guides.txt]
+ * Getting Started [./fastify-getting-started.txt]
+ * Recommendations [./fastify-recommendations.txt]
+ * Database [./fastify-database.txt]
+ * Testing [./fastify-testing.txt]
+ * How to write a good plugin [./fastify-write-plugin.txt]
+ * Should you use Fastify in a serverless platform? [./fastify-serverless.txt]
+ * V5 Migration Guide [./fastify-migration-guide-v5.txt]
+ * V4 Migration Guide [./fastify-migration-guide-v4.txt]
+ * V3 Migration Guide [./fastify-migration-guide-v3.txt]
+ * Benchmarking [./fastify-benchmarking.txt]
+ * Detecting When Clients Abort [./fastify-detecting-when-clients-abort.txt]
+ * Fluent Schema [./fastify-fluent-schema.txt]
+ * History behind prototype poisoning [./fastify-prototype-poisoning.txt]
+ * Ecosystem [./fastify-ecosystem.txt]
+ * Contributing To Fastify [./fastify-contributing.txt]
+ * Fastify Style Guide [./fastify-style-guide.txt]
+ * Delay Accepting Requests [./fastify-delay-accepting-requests.txt]
+ * How to write your own type provider [./fastify-write-type-provider.txt]
+ * The hitchhiker's guide to plugins [./fastify-plugins-guide.txt]
+
+Reference
+
+ * Reference [./fastify-reference.txt]
+ * Content-Type Parser [./fastify-contenttypeparser.txt]
+ * Decorators [./fastify-decorators.txt]
+ * Encapsulation [./fastify-encapsulation.txt]
+ * Errors [./fastify-errors.txt]
+ * Factory [./fastify-server.txt]
+ * Hooks [./fastify-hooks.txt]
+ * HTTP/2 [./fastify-http2.txt]
+ * Lifecycle [./fastify-lifecycle.txt]
+ * Logging [./fastify-logging.txt]
+ * Long Term Support [./fastify-lts.txt]
+ * Middleware [./fastify-middleware.txt]
+ * Plugins [./fastify-plugins.txt]
+ * Reply [./fastify-reply.txt]
+ * Request [./fastify-request.txt]
+ * Routes [./fastify-routes.txt]
+ * Technical Principles [./fastify-principles.txt]
+ * Type Providers [./fastify-type-providers.txt]
+ * TypeScript [./fastify-typescript.txt]
+ * Validation and Serialization [./fastify-validation-and-serialization.txt]
+ * Warnings [./fastify-warnings.txt]
+
+Select documentation version
+latest
+(v5.12.8)v5.12.8v5.11.3v5.10.0v5.9.0v5.8.5v5.7.4v5.6.2v5.5.0v5.4.0v5.3.3v5.2.2v5.1.0v5.0.0v4.29.1v3.29.5
+Search
+Navigation
+
+Overview
+
+ * Introduction [./fastify-latest.txt]
+
+Guides
+
+ * Guides [./fastify-guides.txt]
+ * Getting Started [./fastify-getting-started.txt]
+ * Recommendations [./fastify-recommendations.txt]
+ * Database [./fastify-database.txt]
+ * Testing [./fastify-testing.txt]
+ * How to write a good plugin [./fastify-write-plugin.txt]
+ * Should you use Fastify in a serverless platform? [./fastify-serverless.txt]
+ * V5 Migration Guide [./fastify-migration-guide-v5.txt]
+ * V4 Migration Guide [./fastify-migration-guide-v4.txt]
+ * V3 Migration Guide [./fastify-migration-guide-v3.txt]
+ * Benchmarking [./fastify-benchmarking.txt]
+ * Detecting When Clients Abort [./fastify-detecting-when-clients-abort.txt]
+ * Fluent Schema [./fastify-fluent-schema.txt]
+ * History behind prototype poisoning [./fastify-prototype-poisoning.txt]
+ * Ecosystem [./fastify-ecosystem.txt]
+ * Contributing To Fastify [./fastify-contributing.txt]
+ * Fastify Style Guide [./fastify-style-guide.txt]
+ * Delay Accepting Requests [./fastify-delay-accepting-requests.txt]
+ * How to write your own type provider [./fastify-write-type-provider.txt]
+ * The hitchhiker's guide to plugins [./fastify-plugins-guide.txt]
+
+Reference
+
+ * Reference [./fastify-reference.txt]
+ * Content-Type Parser [./fastify-contenttypeparser.txt]
+ * Decorators [./fastify-decorators.txt]
+ * Encapsulation [./fastify-encapsulation.txt]
+ * Errors [./fastify-errors.txt]
+ * Factory [./fastify-server.txt]
+ * Hooks [./fastify-hooks.txt]
+ * HTTP/2 [./fastify-http2.txt]
+ * Lifecycle [./fastify-lifecycle.txt]
+ * Logging [./fastify-logging.txt]
+ * Long Term Support [./fastify-lts.txt]
+ * Middleware [./fastify-middleware.txt]
+ * Plugins [./fastify-plugins.txt]
+ * Reply [./fastify-reply.txt]
+ * Request [./fastify-request.txt]
+ * Routes [./fastify-routes.txt]
+ * Technical Principles [./fastify-principles.txt]
+ * Type Providers [./fastify-type-providers.txt]
+ * TypeScript [./fastify-typescript.txt]
+ * Validation and Serialization [./fastify-validation-and-serialization.txt]
+ * Warnings [./fastify-warnings.txt]
+
+On this page
+ * Fluent Schema [./fastify-fluent-schema.txt]
+ * Basic settings [./fastify-fluent-schema.txt]
+ * Reuse [./fastify-fluent-schema.txt]
+
+docs [./fastify-latest.txt]latest/Guides/Fluent-Schema
+
+
+
+FLUENT SCHEMA
+
+TheValidation and Serialization
+[./fastify-validation-and-serialization.txt]documentation outlines all
+parameters accepted by Fastify to set up JSON Schema Validation to validate the
+input, and JSON Schema Serialization to optimize the output.
+
+fluent-json-schema [https://github.com/fastify/fluent-json-schema]can be used to
+simplify this task while allowing the reuse of constants.
+
+
+BASIC SETTINGS
+
+const S = require('fluent-json-schema')// You can have an object like this, or query a DB to get the valuesconst MY_KEYS = {  KEY1: 'ONE',  KEY2: 'TWO'}const bodyJsonSchema = S.object()  .prop('someKey', S.string())  .prop('someOtherKey', S.number())  .prop('requiredKey', S.array().maxItems(3).items(S.integer()).required())  .prop('nullableKey', S.mixed([S.TYPES.NUMBER, S.TYPES.NULL]))  .prop('multipleTypesKey', S.mixed([S.TYPES.BOOLEAN, S.TYPES.NUMBER]))  .prop('multipleRestrictedTypesKey', S.oneOf([S.string().maxLength(5), S.number().minimum(10)]))  .prop('enumKey', S.enum(Object.values(MY_KEYS)))  .prop('notTypeKey', S.not(S.array()))const queryStringJsonSchema = S.object()  .prop('name', S.string())  .prop('excitement', S.integer())const paramsJsonSchema = S.object()  .prop('par1', S.string())  .prop('par2', S.integer())const headersJsonSchema = S.object()  .prop('x-foo', S.string().required())// Note that there is no need to call `.valueOf()`!const schema = {  body: bodyJsonSchema,  querystring: queryStringJsonSchema, // (or) query: queryStringJsonSchema  params: paramsJsonSchema,  headers: headersJsonSchema}fastify.post('/the/url', { schema }, handler)
+
+
+REUSE
+
+Withfluent-json-schema, you can manipulate your schemas more easily and
+programmatically and then reuse them thanks to theaddSchema()method. You can
+refer to the schema in two different manners that are detailed in theValidation
+and Serialization [./fastify-validation-and-serialization.txt]documentation.
+
+Here are some usage examples:
+
+$ref-way: refer to an external schema.
+
+const addressSchema = S.object()  .id('#address')  .prop('line1').required()  .prop('line2')  .prop('country').required()  .prop('city').required()  .prop('zipcode').required()const commonSchemas = S.object()  .id('https://fastify/demo')  .definition('addressSchema', addressSchema)  .definition('otherSchema', otherSchema) // You can add any schemas you needfastify.addSchema(commonSchemas)const bodyJsonSchema = S.object()  .prop('residence', S.ref('https://fastify/demo#address')).required()  .prop('office', S.ref('https://fastify/demo#/definitions/addressSchema')).required()const schema = { body: bodyJsonSchema }fastify.post('/the/url', { schema }, handler)
+
+replace-way: refer to a shared schema to replace before the validation process.
+
+const sharedAddressSchema = {  $id: 'sharedAddress',  type: 'object',  required: ['line1', 'country', 'city', 'zipcode'],  properties: {    line1: { type: 'string' },    line2: { type: 'string' },    country: { type: 'string' },    city: { type: 'string' },    zipcode: { type: 'string' }  }}fastify.addSchema(sharedAddressSchema)const bodyJsonSchema = {  type: 'object',  properties: {    vacation: 'sharedAddress#'  }}const schema = { body: bodyJsonSchema }fastify.post('/the/url', { schema }, handler)
+
+> ℹ️ Note: You can mix up the$ref-wayand thereplace-waywhen
+> usingfastify.addSchema.
+
+← Previous
+Detecting When Clients Abort
+[./fastify-detecting-when-clients-abort.txt] Next →
+History behind prototype poisoning
+[./fastify-prototype-poisoning.txt]
+Reading time 2 min read
+View as Markdown [https://fastify.dev/docs/latest/Guides/Fluent-Schema.md]
+Contribute Edit this page
+[https://github.com/fastify/fastify/edit/main/docs/Guides/Fluent-Schema.md]
+
+On this page
+
+ * Fluent Schema [./fastify-fluent-schema.txt]
+ * Basic settings [./fastify-fluent-schema.txt]
+ * Reuse [./fastify-fluent-schema.txt]

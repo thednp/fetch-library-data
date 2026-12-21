@@ -1,0 +1,162 @@
+On this page
+
+NewZod 4.6 [./zod-zod-4-6.txt]
+
+
+
+ZOD
+
+TypeScript-first schema validation with static type inference
+by@colinhacks [https://x.com/colinhacks]
+
+
+https://github.com/colinhacks/zod/actions?query=branch%3Amainhttps://twitter.com/colinhackshttps://opensource.org/licenses/MIThttps://www.npmjs.com/package/zodhttps://github.com/colinhacks/zod
+Website [./zod-index.txt]•Discord [https://discord.gg/RcG33DQJdf]•𝕏
+[https://twitter.com/colinhacks]•Bluesky [./zod-zod-dev.txt]
+
+
+
+Zod 4 is stable. Read therelease notes [./zod-v4.txt]andmigration guide
+[./zod-changelog.txt].
+
+
+
+
+
+INTRODUCTION [./zod-index-2.txt]
+
+Zod is a TypeScript-first validation library. Using Zod, you can
+defineschemasyou can use to validate data, from a simplestringto a complex
+nested object.
+
+import * as z from "zod";const User = z.object({  name: z.string(),});// some untrusted data...const input = { /* stuff */ };// the parsed result is validated and type safe!const data = User.parse(input);// so you can use it with confidence :)console.log(data.name);
+
+
+FEATURES [./zod-index-3.txt]
+
+ * Zero external dependencies
+ * Works in Node.js and all modern browsers
+ * Tiny: 2kb core bundle (gzipped)
+ * Immutable API: methods return a new instance
+ * Concise interface
+ * Works with TypeScript and plain JS
+ * Built-in JSON Schema conversion
+ * Extensive ecosystem
+
+
+INSTALLATION [./zod-index-4.txt]
+
+npm install zod
+
+Zod is also available as@zod/zodonjsr.io [https://jsr.io/@zod/zod].
+
+Zod provides an MCP server that can be used by agents to search Zod's docs. To
+add to your editor, followthese instructions [https://share.inkeep.com/zod/mcp].
+Zod also provides anllms.txt [./zod-llms-txt.txt]file.
+
+
+REQUIREMENTS [./zod-index-5.txt]
+
+Zod is tested againstTypeScript v5.5and later. Older versions may work but are
+not officially supported.
+
+
+"STRICT" [./zod-index-6.txt]
+
+You must enablestrictmode in yourtsconfig.json. This is a best practice for all
+TypeScript projects.
+
+// tsconfig.json{  // ...  "compilerOptions": {    // ...    "strict": true  }}
+
+
+ECOSYSTEM [./zod-index-7.txt]
+
+Zod has a thriving ecosystem of libraries, tools, and integrations. Refer to
+theEcosystem page [./zod-ecosystem.txt]for a complete list of libraries that
+support Zod or are built on top of it.
+
+ * Resources [./zod-ecosystem-2.txt]
+ * API Libraries [./zod-ecosystem-3.txt]
+ * Form Integrations [./zod-ecosystem-4.txt]
+ * Zod to X [./zod-ecosystem-5.txt]
+ * X to Zod [./zod-ecosystem-6.txt]
+ * Mocking Libraries [./zod-ecosystem-7.txt]
+ * Powered by Zod [./zod-ecosystem-8.txt]
+
+I also contribute to the following projects, which I'd like to highlight:
+
+ * tRPC [https://trpc.io]- End-to-end typesafe APIs, with support for Zod
+   schemas
+ * React Hook Form [https://react-hook-form.com]- Hook-based form validation
+   with aZod resolver [https://react-hook-form.com/docs/useform#resolver]
+ * zshy [https://github.com/colinhacks/zshy]- Originally created as Zod's
+   internal build tool. Bundler-free, batteries-included build tool for
+   TypeScript libraries. Powered bytsc.
+
+
+SPONSORS [./zod-index-8.txt]
+
+Sponsorship at any level is appreciated and encouraged. If you built a paid
+product using Zod, consider one of thecorporate tiers
+[https://github.com/sponsors/colinhacks].
+
+
+PLATINUM [./zod-index-9.txt]
+
+
+https://trigger.dev/?utm_source=zod
+
+Build and deploy fully-managed AI agents and workflows
+
+trigger.dev [https://trigger.dev/?utm_source=zod]
+
+
+
+GOLD [./zod-index-10.txt]
+
+https://www.coderabbit.ai/
+
+Cut code review time & bugs in half
+
+coderabbit.ai [https://www.coderabbit.ai/]
+
+
+
+SILVER [./zod-index-11.txt]
+
+subtotal.com [https://www.subtotal.com/?utm_source=zod]
+propelauth.com [https://www.propelauth.com/]
+scalar.com [https://scalar.com/]
+transloadit.com
+[https://transloadit.com/?utm_source=zod&utm_medium=referral&utm_campaign=sponsorship&utm_content=github]
+whop.com [https://whop.com/]
+inngest.com [https://inngest.com/]
+storyblok.com [https://storyblok.com/]
+mux.link/zod [https://mux.link/zod]
+cybozu.co.jp [https://www.cybozu.co.jp/]
+9thco.com [https://www.9thco.com/?utm_source=zod]
+stackblitz.com [https://stackblitz.com/?utm_source=zod]
+
+
+
+BRONZE [./zod-index-12.txt]
+
+https://www.code4japan.org/?utm_source=zodcode4japan.org
+[https://www.code4japan.org/?utm_source=zod]
+https://github.com/jasonLastergithub.com/jasonLaster
+[https://github.com/jasonLaster]
+https://convex.dev/?utm_source=zodconvex.dev
+[https://convex.dev/?utm_source=zod]
+https://n8n.io/?utm_source=zodn8n.io [https://n8n.io/?utm_source=zod]
+https://www.route4me.com/?utm_source=zodroute4me.com
+[https://www.route4me.com/?utm_source=zod]
+
+
+
+
+Basic usage
+
+Basic usage guide covering schema definition, parsing data, error handling, and
+type inference
+
+[./zod-basics.txt]

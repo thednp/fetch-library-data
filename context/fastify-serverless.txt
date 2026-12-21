@@ -1,0 +1,629 @@
+version
+latest
+(v5.12.8)v5.12.8v5.11.3v5.10.0v5.9.0v5.8.5v5.7.4v5.6.2v5.5.0v5.4.0v5.3.3v5.2.2v5.1.0v5.0.0v4.29.1v3.29.5
+Search⌘K
+
+Overview
+
+ * Introduction [./fastify-latest.txt]
+
+Guides
+
+ * Guides [./fastify-guides.txt]
+ * Getting Started [./fastify-getting-started.txt]
+ * Recommendations [./fastify-recommendations.txt]
+ * Database [./fastify-database.txt]
+ * Testing [./fastify-testing.txt]
+ * How to write a good plugin [./fastify-write-plugin.txt]
+ * Should you use Fastify in a serverless platform? [./fastify-serverless.txt]
+ * V5 Migration Guide [./fastify-migration-guide-v5.txt]
+ * V4 Migration Guide [./fastify-migration-guide-v4.txt]
+ * V3 Migration Guide [./fastify-migration-guide-v3.txt]
+ * Benchmarking [./fastify-benchmarking.txt]
+ * Detecting When Clients Abort [./fastify-detecting-when-clients-abort.txt]
+ * Fluent Schema [./fastify-fluent-schema.txt]
+ * History behind prototype poisoning [./fastify-prototype-poisoning.txt]
+ * Ecosystem [./fastify-ecosystem.txt]
+ * Contributing To Fastify [./fastify-contributing.txt]
+ * Fastify Style Guide [./fastify-style-guide.txt]
+ * Delay Accepting Requests [./fastify-delay-accepting-requests.txt]
+ * How to write your own type provider [./fastify-write-type-provider.txt]
+ * The hitchhiker's guide to plugins [./fastify-plugins-guide.txt]
+
+Reference
+
+ * Reference [./fastify-reference.txt]
+ * Content-Type Parser [./fastify-contenttypeparser.txt]
+ * Decorators [./fastify-decorators.txt]
+ * Encapsulation [./fastify-encapsulation.txt]
+ * Errors [./fastify-errors.txt]
+ * Factory [./fastify-server.txt]
+ * Hooks [./fastify-hooks.txt]
+ * HTTP/2 [./fastify-http2.txt]
+ * Lifecycle [./fastify-lifecycle.txt]
+ * Logging [./fastify-logging.txt]
+ * Long Term Support [./fastify-lts.txt]
+ * Middleware [./fastify-middleware.txt]
+ * Plugins [./fastify-plugins.txt]
+ * Reply [./fastify-reply.txt]
+ * Request [./fastify-request.txt]
+ * Routes [./fastify-routes.txt]
+ * Technical Principles [./fastify-principles.txt]
+ * Type Providers [./fastify-type-providers.txt]
+ * TypeScript [./fastify-typescript.txt]
+ * Validation and Serialization [./fastify-validation-and-serialization.txt]
+ * Warnings [./fastify-warnings.txt]
+
+Select documentation version
+latest
+(v5.12.8)v5.12.8v5.11.3v5.10.0v5.9.0v5.8.5v5.7.4v5.6.2v5.5.0v5.4.0v5.3.3v5.2.2v5.1.0v5.0.0v4.29.1v3.29.5
+Search
+Navigation
+
+Overview
+
+ * Introduction [./fastify-latest.txt]
+
+Guides
+
+ * Guides [./fastify-guides.txt]
+ * Getting Started [./fastify-getting-started.txt]
+ * Recommendations [./fastify-recommendations.txt]
+ * Database [./fastify-database.txt]
+ * Testing [./fastify-testing.txt]
+ * How to write a good plugin [./fastify-write-plugin.txt]
+ * Should you use Fastify in a serverless platform? [./fastify-serverless.txt]
+ * V5 Migration Guide [./fastify-migration-guide-v5.txt]
+ * V4 Migration Guide [./fastify-migration-guide-v4.txt]
+ * V3 Migration Guide [./fastify-migration-guide-v3.txt]
+ * Benchmarking [./fastify-benchmarking.txt]
+ * Detecting When Clients Abort [./fastify-detecting-when-clients-abort.txt]
+ * Fluent Schema [./fastify-fluent-schema.txt]
+ * History behind prototype poisoning [./fastify-prototype-poisoning.txt]
+ * Ecosystem [./fastify-ecosystem.txt]
+ * Contributing To Fastify [./fastify-contributing.txt]
+ * Fastify Style Guide [./fastify-style-guide.txt]
+ * Delay Accepting Requests [./fastify-delay-accepting-requests.txt]
+ * How to write your own type provider [./fastify-write-type-provider.txt]
+ * The hitchhiker's guide to plugins [./fastify-plugins-guide.txt]
+
+Reference
+
+ * Reference [./fastify-reference.txt]
+ * Content-Type Parser [./fastify-contenttypeparser.txt]
+ * Decorators [./fastify-decorators.txt]
+ * Encapsulation [./fastify-encapsulation.txt]
+ * Errors [./fastify-errors.txt]
+ * Factory [./fastify-server.txt]
+ * Hooks [./fastify-hooks.txt]
+ * HTTP/2 [./fastify-http2.txt]
+ * Lifecycle [./fastify-lifecycle.txt]
+ * Logging [./fastify-logging.txt]
+ * Long Term Support [./fastify-lts.txt]
+ * Middleware [./fastify-middleware.txt]
+ * Plugins [./fastify-plugins.txt]
+ * Reply [./fastify-reply.txt]
+ * Request [./fastify-request.txt]
+ * Routes [./fastify-routes.txt]
+ * Technical Principles [./fastify-principles.txt]
+ * Type Providers [./fastify-type-providers.txt]
+ * TypeScript [./fastify-typescript.txt]
+ * Validation and Serialization [./fastify-validation-and-serialization.txt]
+ * Warnings [./fastify-warnings.txt]
+
+On this page
+ * Contents [./fastify-serverless.txt]
+ * AWS [./fastify-serverless.txt]
+ * Using @fastify/aws-lambda [./fastify-serverless.txt]
+ * Considerations [./fastify-serverless.txt]
+ * Genezio [./fastify-serverless.txt]
+ * Google Cloud Functions [./fastify-serverless.txt]
+ * Creation of Fastify instance [./fastify-serverless.txt]
+ * Add Custom contentTypeParser to Fastify instance [./fastify-serverless.txt]
+ * Define your endpoint (examples) [./fastify-serverless.txt]
+ * Implement and export the function [./fastify-serverless.txt]
+ * Local test [./fastify-serverless.txt]
+ * Deploy [./fastify-serverless.txt]
+ * References [./fastify-serverless.txt]
+ * Google Firebase Functions [./fastify-serverless.txt]
+ * The onRequest() handler [./fastify-serverless.txt]
+ * Creation of Fastify instance [./fastify-serverless.txt]
+ * Add Custom contentTypeParser to Fastify instance and define endpoints
+   [./fastify-serverless.txt]
+ * Export the function using Firebase onRequest [./fastify-serverless.txt]
+ * A note on per-route functions and observability [./fastify-serverless.txt]
+ * Local test [./fastify-serverless.txt]
+ * Deploy [./fastify-serverless.txt]
+ * References [./fastify-serverless.txt]
+ * Google Cloud Run [./fastify-serverless.txt]
+ * Adjust Fastify server [./fastify-serverless.txt]
+ * Add a Dockerfile [./fastify-serverless.txt]
+ * Add a .dockerignore [./fastify-serverless.txt]
+ * Submit build [./fastify-serverless.txt]
+ * Deploy Image [./fastify-serverless.txt]
+ * netlify-lambda [./fastify-serverless.txt]
+ * functions/server.js [./fastify-serverless.txt]
+ * netlify.toml [./fastify-serverless.txt]
+ * webpack.config.netlify.js [./fastify-serverless.txt]
+ * Scripts [./fastify-serverless.txt]
+ * Vercel [./fastify-serverless.txt]
+
+docs [./fastify-latest.txt]latest/Guides/Serverless
+
+
+
+SERVERLESS
+
+Run serverless applications and REST APIs using your existing Fastify
+application. You may need to make code changes to work on your serverless
+platform of choice. This document contains a small guide for the most popular
+serverless providers and how to use Fastify with them.
+
+SHOULD YOU USE FASTIFY IN A SERVERLESS PLATFORM?
+
+That is up to you! Keep in mind, functions as a service should always use small
+and focused functions, but you can also run an entire web application with them.
+It is important to remember that the bigger the application the slower the
+initial boot will be. The best way to run Fastify applications in serverless
+environments is to use platforms like Google Cloud Run, AWS Fargate, Azure
+Container Instances, and Vercel where the server can handle multiple requests at
+the same time and make full use of Fastify’s features.
+
+One of the best features of using Fastify in serverless applications is the ease
+of development. In your local environment, you will always run the Fastify
+application directly without the need for any additional tools, while the same
+code will be executed in your serverless platform of choice with an additional
+snippet of code.
+
+
+CONTENTS
+
+ * AWS [./fastify-serverless.txt]
+ * Genezio [./fastify-serverless.txt]
+ * Google Cloud Functions [./fastify-serverless.txt]
+ * Google Firebase Functions [./fastify-serverless.txt]
+ * Google Cloud Run [./fastify-serverless.txt]
+ * Netlify Lambda [./fastify-serverless.txt]
+ * Vercel [./fastify-serverless.txt]
+
+
+AWS
+
+To integrate with AWS, you have two choices of library:
+
+ * Using@fastify/aws-lambda [https://github.com/fastify/aws-lambda-fastify]which
+   only adds API Gateway support but has heavy optimizations for fastify.
+ * Using@h4ad/serverless-adapter
+   [https://github.com/H4ad/serverless-adapter]which is a little slower as it
+   creates an HTTP request for each AWS event but has support for more AWS
+   services such as: AWS SQS, AWS SNS and others.
+
+So you can decide which option is best for you, but you can test both libraries.
+
+
+USING @FASTIFY/AWS-LAMBDA
+
+The sample provided allows you to easily build serverless web
+applications/services and RESTful APIs using Fastify on top of AWS Lambda and
+Amazon API Gateway.
+
+APP.JS
+
+const fastify = require('fastify');function init() {  const app = fastify();  app.get('/', (request, reply) => reply.send({ hello: 'world' }));  return app;}if (require.main === module) {  // called directly i.e. "node app"  init().listen({ port: 3000 }, (err) => {    if (err) console.error(err);    console.log('server listening on 3000');  });} else {  // required as a module => executed on aws lambda  module.exports = init;}
+
+When executed in your lambda function we do not need to listen to a specific
+port, so we just export the wrapper functioninitin this case. Thelambda.js
+[./fastify-serverless.txt]file will use this export.
+
+When you execute your Fastify application like always, i.e.node app.js(the
+detection for this could berequire.main === module), you can normally listen to
+your port, so you can still run your Fastify function locally.
+
+LAMBDA.JS
+
+const awsLambdaFastify = require('@fastify/aws-lambda')const init = require('./app');const proxy = awsLambdaFastify(init())// or// const proxy = awsLambdaFastify(init(), { binaryMimeTypes: ['application/octet-stream'] })exports.handler = proxy;// or// exports.handler = (event, context, callback) => proxy(event, context, callback);// or// exports.handler = (event, context) => proxy(event, context);// or// exports.handler = async (event, context) => proxy(event, context);
+
+We just require@fastify/aws-lambda
+[https://github.com/fastify/aws-lambda-fastify](make sure you install the
+dependencynpm i @fastify/aws-lambda) and ourapp.js
+[./fastify-serverless.txt]file and call the exportedawsLambdaFastifyfunction
+with theappas the only parameter. The resultingproxyfunction has the correct
+signature to be used as a lambdahandlerfunction. This way all the incoming
+events (API Gateway requests) are passed to theproxyfunction
+of@fastify/aws-lambda [https://github.com/fastify/aws-lambda-fastify].
+
+
+CONSIDERATIONS
+
+ * API Gateway does not support streams yet, so you are not able to
+   handlestreams [./fastify-reply.txt].
+ * API Gateway has a timeout of 29 seconds, so it is important to provide a
+   reply during this time.
+
+BEYOND API GATEWAY
+
+If you need to integrate with more AWS services, take a look
+at@h4ad/serverless-adapter
+[https://serverless-adapter.viniciusl.com.br/docs/main/frameworks/fastify]on
+Fastify to find out how to integrate.
+
+
+GENEZIO
+
+Genezio [https://genezio.com/]is a platform designed to simplify the deployment
+of serverless applications to the cloud.
+
+
+GOOGLE CLOUD FUNCTIONS
+
+
+CREATION OF FASTIFY INSTANCE
+
+const fastify = require("fastify")({  logger: true // you can also define the level passing an object configuration to logger: {level: 'debug'}});
+
+
+ADD CUSTOMCONTENTTYPEPARSERTO FASTIFY INSTANCE
+
+As explainedin issue #946
+[https://github.com/fastify/fastify/issues/946#issuecomment-766319521], since
+the Google Cloud Functions platform parses the body of the request before it
+arrives at the Fastify instance, troubling the body request in case
+ofPOSTandPATCHmethods, you need to add a customContent-Type Parser
+[./fastify-contenttypeparser.txt]to mitigate this behavior.
+
+fastify.addContentTypeParser('application/json', {}, (req, body, done) => {  done(null, body.body);});
+
+
+DEFINE YOUR ENDPOINT (EXAMPLES)
+
+A simpleGETendpoint:
+
+fastify.get('/', async (request, reply) => {  reply.send({message: 'Hello World!'})})
+
+Or a more completePOSTendpoint with schema validation:
+
+fastify.route({  method: 'POST',  url: '/hello',  schema: {    body: {      type: 'object',      properties: {        name: { type: 'string'}      },      required: ['name']    },    response: {      200: {        type: 'object',        properties: {          message: {type: 'string'}        }      }    },  },  handler: async (request, reply) => {    const { name } = request.body;    reply.code(200).send({      message: `Hello ${name}!`    })  }})
+
+
+IMPLEMENT AND EXPORT THE FUNCTION
+
+Final step, implement the function to handle the request and pass it to Fastify
+by emittingrequestevent tofastify.server:
+
+const fastifyFunction = async (request, reply) => {  await fastify.ready();  fastify.server.emit('request', request, reply)}exports.fastifyFunction = fastifyFunction;
+
+
+LOCAL TEST
+
+InstallGoogle Functions Framework for Node.js
+[https://github.com/GoogleCloudPlatform/functions-framework-nodejs].
+
+You can install it globally:
+
+npm i -g @google-cloud/functions-framework
+
+Or as a development library:
+
+npm i -D @google-cloud/functions-framework
+
+Then you can run your function locally with Functions Framework:
+
+npx @google-cloud/functions-framework --target=fastifyFunction
+
+Or add this command to yourpackage.jsonscripts:
+
+"scripts": {  ...  "dev": "npx @google-cloud/functions-framework --target=fastifyFunction"  ...}
+
+and run it withnpm run dev.
+
+
+DEPLOY
+
+gcloud functions deploy fastifyFunction \--runtime nodejs14 --trigger-http --region $GOOGLE_REGION --allow-unauthenticated
+
+READ LOGS
+
+gcloud functions logs read
+
+EXAMPLE REQUEST TO/HELLOENDPOINT
+
+curl -X POST https://$GOOGLE_REGION-$GOOGLE_PROJECT.cloudfunctions.net/me \  -H "Content-Type: application/json" \  -d '{ "name": "Fastify" }'{"message":"Hello Fastify!"}
+
+PER-ROUTE LOGGING
+
+Google Cloud Functions exposes one entry point for your Fastify instance, so the
+dashboard may show all HTTP traffic under that function. Instead of deploying
+one function per endpoint, keep the single Fastify instance and emit a
+structured log line after each request with the matched route:
+
+fastify.addHook('onResponse', async (request, reply) => {  request.log.info({    route: request.routeOptions.url,    method: request.method,    statusCode: reply.statusCode,    responseTime: reply.elapsedTime  }, 'request completed')})
+
+request.routeOptions.urlis the route pattern, so/users/123and/users/456are
+grouped under/users/:id. With Fastify’s logger enabled, the fields are emitted
+as structured log fields, as described in theCloud Logging structured logging
+documentation [https://docs.cloud.google.com/logging/docs/structured-logging]and
+theCloud Run logging guide [https://docs.cloud.google.com/run/docs/logging]. In
+Cloud Logging, create alog-based metric
+[https://docs.cloud.google.com/logging/docs/logs-based-metrics]or filter
+onjsonPayload.routeto get per-route request counts, latency, and error rates.
+
+The same hook works when deploying through Firebase Functions withonRequest.
+
+
+REFERENCES
+
+ * Google Cloud Functions - Node.js Quickstart
+   [https://docs.cloud.google.com/run/docs/quickstarts/functions/deploy-functions-gcloud]
+ * Cloud Logging - Structured Logging
+   [https://docs.cloud.google.com/logging/docs/structured-logging]
+ * Cloud Logging - Log-based Metrics
+   [https://docs.cloud.google.com/logging/docs/logs-based-metrics]
+ * Cloud Run - Logging [https://docs.cloud.google.com/run/docs/logging]
+
+
+GOOGLE FIREBASE FUNCTIONS
+
+Follow this guide if you want to use Fastify as the HTTP framework for Firebase
+Functions instead of the vanilla JavaScript router provided withonRequest(async
+(req, res) => {}.
+
+
+THE ONREQUEST() HANDLER
+
+We use theonRequestfunction to wrap our Fastify application instance.
+
+As such, we’ll begin with importing it to the code:
+
+const { onRequest } = require("firebase-functions/v2/https")
+
+
+CREATION OF FASTIFY INSTANCE
+
+Create the Fastify instance and encapsulate the returned application instance in
+a function that will register routes, await the server’s processing of plugins,
+hooks, and other settings. As follows:
+
+const fastify = require("fastify")({  logger: true,})const fastifyApp = async (request, reply) => {  await registerRoutes(fastify)  await fastify.ready()  fastify.server.emit("request", request, reply)}
+
+
+ADD CUSTOMCONTENTTYPEPARSERTO FASTIFY INSTANCE AND DEFINE ENDPOINTS
+
+Firebase Function’s HTTP layer already parses the request and makes a JSON
+payload available through the propertypayload.bodybelow. It also provides access
+to the raw body, unparsed, which is useful for calculating request signatures to
+validate HTTP webhooks.
+
+Add as follows to theregisterRoutes()function:
+
+async function registerRoutes (fastify) {  fastify.addContentTypeParser("application/json", {}, (req, payload, done) => {    // useful to include the request's raw body on the `req` object that will    // later be available in your other routes so you can calculate the HMAC    // if needed    req.rawBody = payload.rawBody    // payload.body is already the parsed JSON so we just fire the done callback    // with it    done(null, payload.body)  })  // define your endpoints here...  fastify.post("/some-route-here", async (request, reply) => {})  fastify.get('/', async (request, reply) => {    reply.send({message: 'Hello World!'})  })}
+
+Failing to add thisContentTypeParsermay lead to the Fastify process remaining
+stuck and not processing any other requests after receiving one with the
+Content-Typeapplication/json.
+
+When using Typescript, since the type ofpayloadis a nativeIncomingMessagethat
+gets modified by Firebase, it won’t be able to find the propertypayload.body.
+
+In order to suppress the error, you can use the following signature:
+
+declare module 'http' {	interface IncomingMessage {		body?: unknown;	}}
+
+
+EXPORT THE FUNCTION USING FIREBASE ONREQUEST
+
+Final step is to export the Fastify app instance to Firebase’s
+ownonRequest()function so it can pass the request and reply objects to it:
+
+exports.app = onRequest(fastifyApp)
+
+
+A NOTE ON PER-ROUTE FUNCTIONS AND OBSERVABILITY
+
+When a Fastify instance is wrapped with a singleonRequest()handler, all routes
+are handled through a single Cloud Function entry point (e.g.app). Fastify still
+performs internal routing as usual, but from the provider’s perspective there is
+only one deployed function. As a result, logs, metrics, and analytics in the
+Cloud Console are grouped under that single function rather than being split per
+route (e.g.app-api-v1-user).
+
+This behavior is expected because Fastify acts as a single HTTP server with
+internal routing, while Cloud Functions exposes only function-level
+observability. This is different from architectures where each route is deployed
+as an individual Cloud Function.
+
+If per-function grouping is required, you must export
+multipleonRequest()handlers instead of routing everything through a single
+Fastify instance.
+
+Alternatively, you can keep a single Fastify application and deploy it to Cloud
+Run, where it runs as a long-lived server. In that setup, Fastify’s built-in
+logging (request method, URL, and response timing) provides per-route
+observability. On Cloud Functions, similar request-level logs are still
+available, but they are grouped under the single function entry in the
+provider’s console.
+
+
+LOCAL TEST
+
+Install the Firebase tools functions so you can use the CLI:
+
+npm i -g firebase-tools
+
+Then you can run your function locally with:
+
+firebase emulators:start --only functions
+
+
+DEPLOY
+
+Deploy your Firebase Functions with:
+
+firebase deploy --only functions
+
+READ LOGS
+
+Use the Firebase tools CLI:
+
+firebase functions:log
+
+
+REFERENCES
+
+ * Fastify on Firebase Functions
+   [https://github.com/lirantal/lemon-squeezy-firebase-webhook-fastify/blob/main/package.json]
+ * An article about HTTP webhooks on Firebase Functions and Fastify: A Practical
+   Case Study with Lemon Squeezy
+   [https://lirantal.com/blog/http-webhooks-firebase-functions-fastify-practical-case-study-lemon-squeezy]
+
+
+GOOGLE CLOUD RUN
+
+Unlike AWS Lambda or Google Cloud Functions, Google Cloud Run is a
+serverlesscontainerenvironment. Its primary purpose is to provide an
+infrastructure-abstracted environment to run arbitrary containers. As a result,
+Fastify can be deployed to Google Cloud Run with little-to-no code changes from
+the way you would write your Fastify app normally.
+
+Follow the steps below to deploy to Google Cloud Run if you are already familiar
+with gcloud or just follow theirquickstart
+[https://docs.cloud.google.com/run/docs/quickstarts].
+
+
+ADJUST FASTIFY SERVER
+
+For Fastify to properly listen for requests within the container, be sure to set
+the correct port and address:
+
+function build() {  const fastify = Fastify({ trustProxy: true })  return fastify}async function start() {  // Google Cloud Run will set this environment variable for you, so  // you can also use it to detect if you are running in Cloud Run  const IS_GOOGLE_CLOUD_RUN = process.env.K_SERVICE !== undefined  // You must listen on the port Cloud Run provides  const port = process.env.PORT || 3000  // You must listen on all IPV4 addresses in Cloud Run  const host = IS_GOOGLE_CLOUD_RUN ? "0.0.0.0" : undefined  try {    const server = build()    const address = await server.listen({ port, host })    console.log(`Listening on ${address}`)  } catch (err) {    console.error(err)    process.exit(1)  }}module.exports = buildif (require.main === module) {  start()}
+
+
+ADD A DOCKERFILE
+
+You can add any validDockerfilethat packages and runs a Node app. A
+basicDockerfilecan be found in the officialgcloud docs
+[https://github.com/knative/docs/blob/2d654d1fd6311750cc57187a86253c52f273d924/docs/serving/samples/hello-world/helloworld-nodejs/Dockerfile].
+
+# Use the official Node.js LTS image.# https://hub.docker.com/_/nodeFROM node:lts# Create and change to the app directory.WORKDIR /usr/src/app# Copy application dependency manifests to the container image.# A wildcard is used to ensure both package.json AND package-lock.json are copied.# Copying this separately prevents re-running npm install on every code change.COPY package*.json ./# Install production dependencies.RUN npm i --production# Copy local code to the container image.COPY . .# Run the web service on container startup.CMD [ "npm", "start" ]
+
+
+ADD A .DOCKERIGNORE
+
+To keep build artifacts out of your container (which keeps it small and improves
+build times) add a.dockerignorefile like the one below:
+
+DockerfileREADME.mdnode_modulesnpm-debug.log
+
+
+SUBMIT BUILD
+
+Next, submit your app to be built into a Docker image by running the following
+command (replacingPROJECT-IDandAPP-NAMEwith your GCP project id and an app
+name):
+
+gcloud builds submit --tag gcr.io/PROJECT-ID/APP-NAME
+
+
+DEPLOY IMAGE
+
+After your image has built, you can deploy it with the following command:
+
+gcloud beta run deploy --image gcr.io/PROJECT-ID/APP-NAME --platform managed
+
+Your app will be accessible from the URL GCP provides.
+
+
+NETLIFY-LAMBDA
+
+First, please perform all preparation steps related toAWS Lambda.
+
+Create a folder calledfunctions, then createserver.js(and your endpoint path
+will beserver.js) inside thefunctionsfolder.
+
+
+FUNCTIONS/SERVER.JS
+
+export { handler } from '../lambda.js'; // Change `lambda.js` path to your `lambda.js` path
+
+
+NETLIFY.TOML
+
+[build]  # This will be run the site build  command = "npm run build:functions"  # This is the directory is publishing to netlify's CDN  # and this is directory of your front of your app  # publish = "build"  # functions build directory  functions = "functions-build" # always appends `-build` folder to your `functions` folder for builds
+
+
+WEBPACK.CONFIG.NETLIFY.JS
+
+Do not forget to add this Webpack config, or else problems may occur
+
+const nodeExternals = require('webpack-node-externals');const dotenv = require('dotenv-safe');const webpack = require('webpack');const env = process.env.NODE_ENV || 'production';const dev = env === 'development';if (dev) {  dotenv.config({ allowEmptyValues: true });}module.exports = {  mode: env,  devtool: dev ? 'eval-source-map' : 'none',  externals: [nodeExternals()],  devServer: {    proxy: {      '/.netlify': {        target: 'http://localhost:9000',        pathRewrite: { '^/.netlify/functions': '' }      }    }  },  module: {    rules: []  },  plugins: [    new webpack.DefinePlugin({      'process.env.APP_ROOT_PATH': JSON.stringify('/'),      'process.env.NETLIFY_ENV': true,      'process.env.CONTEXT': env    })  ]};
+
+
+SCRIPTS
+
+Add this command to yourpackage.jsonscripts
+
+"scripts": {  ...  "build:functions": "netlify-lambda build functions --config ./webpack.config.netlify.js"  ...}
+
+Then it should work fine.
+
+
+VERCEL
+
+Vercel [https://vercel.com]fully supports deploying Fastify applications.
+Additionally, with Vercel’sFluid compute
+[https://vercel.com/docs/fluid-compute], you can combine server-like concurrency
+with the autoscaling properties of traditional serverless functions.
+
+Get started with theFastify template on Vercel
+[https://vercel.com/templates/backend/fastify-on-vercel].
+
+Fluid compute [https://vercel.com/docs/fluid-compute]currently requires an
+explicit opt-in. Learn more about enabling Fluid computehere
+[https://vercel.com/docs/fluid-compute#enabling-fluid-compute].
+
+← Previous
+How to write a good plugin
+[./fastify-write-plugin.txt] Next →
+V5 Migration Guide
+[./fastify-migration-guide-v5.txt]
+Reading time 12 min read
+View as Markdown [https://fastify.dev/docs/latest/Guides/Serverless.md]
+Contribute Edit this page
+[https://github.com/fastify/fastify/edit/main/docs/Guides/Serverless.md]
+
+On this page
+
+ * Contents [./fastify-serverless.txt]
+ * AWS [./fastify-serverless.txt]
+ * Using @fastify/aws-lambda [./fastify-serverless.txt]
+ * Considerations [./fastify-serverless.txt]
+ * Genezio [./fastify-serverless.txt]
+ * Google Cloud Functions [./fastify-serverless.txt]
+ * Creation of Fastify instance [./fastify-serverless.txt]
+ * Add Custom contentTypeParser to Fastify instance [./fastify-serverless.txt]
+ * Define your endpoint (examples) [./fastify-serverless.txt]
+ * Implement and export the function [./fastify-serverless.txt]
+ * Local test [./fastify-serverless.txt]
+ * Deploy [./fastify-serverless.txt]
+ * References [./fastify-serverless.txt]
+ * Google Firebase Functions [./fastify-serverless.txt]
+ * The onRequest() handler [./fastify-serverless.txt]
+ * Creation of Fastify instance [./fastify-serverless.txt]
+ * Add Custom contentTypeParser to Fastify instance and define endpoints
+   [./fastify-serverless.txt]
+ * Export the function using Firebase onRequest [./fastify-serverless.txt]
+ * A note on per-route functions and observability [./fastify-serverless.txt]
+ * Local test [./fastify-serverless.txt]
+ * Deploy [./fastify-serverless.txt]
+ * References [./fastify-serverless.txt]
+ * Google Cloud Run [./fastify-serverless.txt]
+ * Adjust Fastify server [./fastify-serverless.txt]
+ * Add a Dockerfile [./fastify-serverless.txt]
+ * Add a .dockerignore [./fastify-serverless.txt]
+ * Submit build [./fastify-serverless.txt]
+ * Deploy Image [./fastify-serverless.txt]
+ * netlify-lambda [./fastify-serverless.txt]
+ * functions/server.js [./fastify-serverless.txt]
+ * netlify.toml [./fastify-serverless.txt]
+ * webpack.config.netlify.js [./fastify-serverless.txt]
+ * Scripts [./fastify-serverless.txt]
+ * Vercel [./fastify-serverless.txt]

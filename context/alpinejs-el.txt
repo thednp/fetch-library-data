@@ -1,0 +1,20 @@
+$EL
+
+$elis a magic property that can be used to retrieve the current DOM node.
+
+
+      
+<button @click="$el.innerHTML ='Hello World!'">Replace me with "Hello World!"</button>
+
+
+Replace me with "Hello World!"
+Ecosystem sponsor
+
+Neon is a complete backend built around Lakebase Postgres, for developers,
+startups, and agent platforms, by Databricks.
+
+neon.com → [https://neon.com]
+← x-id [./alpinejs-id.txt]
+$refs → [./alpinejs-refs.txt]
+
+Code highlighting provided byTorchlight [https://torchlight.dev]

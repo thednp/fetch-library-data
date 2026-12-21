@@ -1,0 +1,666 @@
+VANJS: ADVANCED TOPICS
+
+> Everything should be made as simple as possible, but not simpler.
+> 
+> -- Albert Einstein
+
+
+DOM ATTRIBUTES VS. PROPERTIES
+
+--------------------------------------------------------------------------------
+
+Intag functions [./vanjs-tutorial.txt], while assigning values
+frompropsparameter to the created HTML element, there are 2 ways of doing it:
+viaHTML attributes
+[https://developer.mozilla.org/en-US/docs/Web/HTML/Attributes](dom.setAttribute(<key>,
+<value>)), or via the properties of the created HTML element (dom[<key>] =
+<value>).VanJSfollows a consistent rule that makes sense for most use cases
+regarding which option to choose: when a settable property exists in a
+given<key>for the specific element type, we will assign the value via property,
+otherwise we will assign the value via attribute.
+
+For instance,input({type: "text", value: "Hello 🍦VanJS"})will create aninput
+box
+[https://developer.mozilla.org/en-US/docs/Web/HTML/Element/input/text]withHello
+🍦VanJSas the value of thevalueproperty, whilediv({"data-index": 1})will create
+the tag:<div data-index="1"></div>.
+
+Note that, for readonly properties of HTML elements, we will still
+assignpropsvalues viasetAttribute. For instance, in the code snippet below,
+thelistof the<input>element is set viasetAttribute:
+
+const Datalist = () => div(
+  label({for: "ice-cream-choice"}, "Choose a flavor: "),
+  input({
+    list: "ice-cream-flavors",
+    id: "ice-cream-choice",
+    name: "ice-cream-choice",
+  }),
+  datalist(
+    {id: "ice-cream-flavors"},
+    option({value: "Chocolate"}),
+    option({value: "Coconut"}),
+    option({value: "Mint"}),
+    option({value: "Strawberry"}),
+    option({value: "Vanilla"}),
+  )
+)
+
+
+Try on jsfiddle
+[https://jsfiddle.net/gh/get/library/pure/vanjs-org/vanjs-org.github.io/tree/master/jsfiddle/advanced/readonly-prop]
+
+NOTE:forMini-Van, since0.4.0, we consistently assign thepropsvalues
+viasetAttributefor all property keys in tag functions. This is because for SSR
+(server-side rendering), which isMini-Van's primary use case, setting the
+properties of a DOM node won't be visible in the rendered HTML string unless the
+action of setting the property itself will also set the corresponding HTML
+attribute (e.g.: setting theidproperty of a DOM node will also set
+theidattribute). This is helpful asinput({type: "text", value: "value"})can be
+rendered as<input type="text" value="value">inMini-Vanbut would be rendered
+as<input type="text">if we set the property value via DOM property.
+
+
+STATE AND STATE BINDING
+
+--------------------------------------------------------------------------------
+
+
+WHY CAN'T STATES HAVE DOM NODE AS VALUES?
+
+We might be prompted to assign a DOM node to aStateobject, especially when
+theStateobject is used as aState-typed child node. However, this is problematic
+when the state is bound in multiple places, like the example below:
+
+const TurnBold = () => {
+  const vanJS = van.state("VanJS")
+  return span(
+    button({onclick: () => vanJS.val = b("VanJS")}, "Turn Bold"),
+    " Welcome to ", vanJS, ". ", vanJS, " is awesome!"
+  )
+}
+
+
+Demo:
+
+Try on jsfiddle
+[https://jsfiddle.net/gh/get/library/pure/vanjs-org/vanjs-org.github.io/tree/master/jsfiddle/advanced/dom-valued-state]
+
+In this example, if we click the "Turn Bold" button, the first "VanJS" text will
+disappear, which is unexpected. This is because the same DOM nodeb("VanJS")is
+used twice in the DOM tree. For this reason, an error will be thrown
+invan-{version}.debug.jswhenever we assign a DOM node to aStateobject.
+
+
+STATE GRANULARITY
+
+Whenever possible, it's encouraged to define states at a more granular level.
+That is, it's recommended to define states like this:
+
+const appState = {
+  a: van.state(1),
+  b: van.state(2),
+}
+
+
+instead of this:
+
+const appState = van.state({
+  a: 1,
+  b: 2,
+})
+
+
+More granularStateobjects can help state bindings be more locally scoped, which
+make reactive UI updates more efficient by eliminating unnecessary DOM tree
+construction and replacement.
+
+
+MINIMIZE THE SCOPE OF DOM UPDATES
+
+It's encouraged to organize your code in way that the scope of DOM updates is
+minimized upon the changes ofStateobjects. For instance, the 2 components below
+(Name1andName2) are semantically equivalent:
+
+const name = van.state("")
+
+const Name1 = () => div(() => name.val.trim().length === 0 ?
+  p("Please enter your name") :
+  p("Hello ", b(name)),
+)
+
+const Name2 = () => {
+  const isNameEmpty = van.derive(() => name.val.trim().length === 0)
+  return div(() => isNameEmpty.val ?
+    p("Please enter your name") :
+    p("Hello ", b(name)),
+  )
+}
+
+
+ButName2's implementation is more preferable. WithName1's implementation, the
+entire<p>element will be refreshed whenevernamestate is updated. This is because
+the entire<p>element is bound tonamestate as specified in the binding function.
+On the other hand, withName2's implementation, the<p>element is only refreshed
+whennamestate is changed from empty to non-empty, or vice versa, as
+the<p>element is bound to derived state -isNameEmpty. For other changes
+tonamestate, only theText nodeinside the<b>element will be refreshed.
+
+Try on jsfiddle
+[https://jsfiddle.net/gh/get/library/pure/vanjs-org/vanjs-org.github.io/tree/master/jsfiddle/advanced/minimize-dom-updates]
+
+
+ADVANCED STATE DERIVATION
+
+> 道生一，一生二，二生三，三生万物
+> (Tao derives one, one derives two, two derive three, and three derive
+> everything)
+> 
+> -- 老子，道德经
+
+A broad set of advanced state derivation (derived states and side effects) can
+indeed be defined withvan.derive [./vanjs-tutorial.txt], as illustrated in the
+following piece of code:
+
+const fullName = van.state(localStorage.getItem("fullName") ?? "Tao Xin")
+
+// State persistence with `localStorage`
+van.derive(() => localStorage.setItem("fullName", fullName.val))
+
+// Defining multiple derived states
+const firstName = van.state(), lastName = van.state()
+van.derive(() => [firstName.val, lastName.val] = fullName.val.split(" "))
+
+const elapsed = van.state(0)
+setInterval(() => elapsed.val += .01, 10)
+
+// Same as `elapsed`, but delay the state propagation by 1s
+const delayed = van.state(0)
+van.derive(() => setTimeout(v => delayed.val = v, 1000, elapsed.val))
+
+// Same as `elapsed`, but throttle the state update to every 100ms
+const throttled = van.state(0)
+setInterval(() => throttled.val = elapsed.val, 100)
+
+// Generate a data stream for all value updates of a given state `s`
+const streamOf = s => {
+  let resolver
+  van.derive(() => resolver ? resolver({value: s.val, done: false}) : s.val)
+  return {
+    [Symbol.asyncIterator]: () => ({
+      next: () => new Promise(resolve => resolver = resolve)
+    })
+  }
+}
+
+(async () => {
+  // To subscribe the data stream
+  for await (const v of streamOf(throttled)) {
+    console.log("elapsed: ", v)
+  }
+  // You can also chain the data stream with `map`, `filter`, etc. by integrating with
+  // rubico (https://rubico.land) or wu.js (https://fitzgen.github.io/wu.js/).
+})()
+
+
+Try on jsfiddle
+[https://jsfiddle.net/gh/get/library/pure/vanjs-org/vanjs-org.github.io/tree/master/jsfiddle/advanced/advanced-state-derivation]
+
+
+CONDITIONAL STATE BINDING
+
+InState-derived properties [./vanjs-tutorial.txt]andState-derived child nodes
+[./vanjs-tutorial.txt], it is guaranteed that the binding function will (only)
+be triggered when the dependency states change. This is true even for complex
+binding functions, who have different dependency states under different
+conditions.
+
+For instance, the binding function() => cond.val ? a.val + b.val : c.val +
+d.valwill (only) be triggered by updates of statea,bandcondifcond.valis true,
+and will (only) be triggered by updates of statec,dandcondifcond.valis false.
+This can be illustrated with the code below:
+
+const ConditionalBinding = () => {
+  const formula = van.state("a + b")
+  const a = van.state(1), b = van.state(2), c = van.state(3), d = van.state(4)
+  const triggeredTimes = new Text(0)
+
+  return div(
+    div(
+      "formula: ",
+      select({oninput: e => formula.val = e.target.value},
+        option({selected: () => formula.val === "a + b"}, "a + b"),
+        option({selected: () => formula.val === "c + d"}, "c + d"),
+      ),
+    " a: ",
+      input({type: "number", min: 0, max: 9, value: a, oninput: e => a.val = Number(e.target.value)}),
+      " b: ",
+      input({type: "number", min: 0, max: 9, value: b, oninput: e => b.val = Number(e.target.value)}),
+      " c: ",
+      input({type: "number", min: 0, max: 9, value: c, oninput: e => c.val = Number(e.target.value)}),
+      " d: ",
+      input({type: "number", min: 0, max: 9, value: d, oninput: e => d.val = Number(e.target.value)}),
+    ),
+    div("sum: ", () => {
+      triggeredTimes.textContent = Number(triggeredTimes.textContent) + 1
+      return formula.val === "a + b" ? a.val + b.val : c.val + d.val
+    }),
+    div("Binding function triggered: ", triggeredTimes, " time(s)"),
+  )
+}
+
+
+Demo:
+
+
+
+Try on jsfiddle
+[https://jsfiddle.net/gh/get/library/pure/vanjs-org/vanjs-org.github.io/tree/master/jsfiddle/advanced/conditional-binding]
+
+Conditional state binding works forderived states [./vanjs-tutorial.txt]andside
+effects [./vanjs-tutorial.txt]registered viavan.deriveas well:
+
+const ConditionalDerive = () => {
+  const formula = van.state("a + b")
+  const a = van.state(1), b = van.state(2), c = van.state(3), d = van.state(4)
+  const triggeredTimes = new Text(0)
+  const sum = van.derive(() => {
+    triggeredTimes.textContent = Number(triggeredTimes.textContent) + 1
+    return formula.val === "a + b" ? a.val + b.val : c.val + d.val
+  })
+
+  return div(
+    div(
+      "formula: ",
+      select({oninput: e => formula.val = e.target.value},
+        option({selected: () => formula.val === "a + b"}, "a + b"),
+        option({selected: () => formula.val === "c + d"}, "c + d"),
+      ),
+    " a: ",
+      input({type: "number", min: 0, max: 9, value: a, oninput: e => a.val = Number(e.target.value)}),
+      " b: ",
+      input({type: "number", min: 0, max: 9, value: b, oninput: e => b.val = Number(e.target.value)}),
+      " c: ",
+      input({type: "number", min: 0, max: 9, value: c, oninput: e => c.val = Number(e.target.value)}),
+      " d: ",
+      input({type: "number", min: 0, max: 9, value: d, oninput: e => d.val = Number(e.target.value)}),
+    ),
+    div("sum: ", sum),
+    div("Binding function triggered: ", triggeredTimes, " time(s)"),
+  )
+}
+
+
+Demo:
+
+
+
+Try on jsfiddle
+[https://jsfiddle.net/gh/get/library/pure/vanjs-org/vanjs-org.github.io/tree/master/jsfiddle/advanced/conditional-derive]
+
+
+SELF-REFERENCING IN SIDE EFFECTS
+
+> The barber is the "one who shaves all those, and those only, who do not shave
+> themselves". The question is, does the barber shave himself?
+> 
+> -- Bertrand Russell, Barber paradox
+
+Sometimes side effects could lead to trick situations:
+
+const CheckboxCounter = () => {
+  const checked = van.state(false), numChecked = van.state(0)
+  van.derive(() => {
+    if (checked.val) ++numChecked.val
+  })
+
+  return div(
+    input({type: "checkbox", checked, onclick: e => checked.val = e.target.checked}),
+    " Checked ", numChecked, " times. ",
+    button({onclick: () => numChecked.val = 0}, "Reset"),
+  )
+}
+
+
+Prior toVanJS1.3.0, the code above is problematic. The intention of the code is
+to count the number of times that the checkbox is checked. The code:
+
+  van.derive(() => {
+    if (checked.val) ++numChecked.val
+  })
+
+defines the side effect to incrementnumCheckedwhenevercheckedstate is turned to
+betrue. However, since++numChecked.valde-sugars tonumChecked.val =
+numChecked.val + 1, the side effect actually depends onnumCheckedstate as well.
+As a result, when theResetbutton is clicked, it updates thenumCheckedstate,
+which leads to the side effect to incrementnumCheckedstate, which will further
+trigger the same side effect and incrementnumChecked, over and over again - an
+endless loop. Eventually a stack overflow error will occur to stop the loop,
+leavingnumCheckedstate ending in an arbitrary number.
+
+VanJS1.3.0 adjusts the dependency detection mechanism in this situation to avoid
+the problem. That is, if we're setting thevalproperty of some state inside a
+binding function (be it invan.derive, for state-derived properties, or for
+state-derived child nodes), that state will not be consider as a dependency of
+the binding function, even if itsvalproperty is being read there. The adjustment
+is aimed to avoid the self-referencing problem discussed above, making it
+impossible to trigger an side effect to update a state that re-triggers the same
+side effect again. Thus inVanJS1.3.0 or later, the code above has the correct
+behavior - clicking theResetbutton will just resetnumCheckedto0.
+
+You can try out the program before and after the 1.3.0 update:
+
+ * Before 1.3.0 update
+   [https://jsfiddle.net/gh/get/library/pure/vanjs-org/vanjs-org.github.io/tree/master/jsfiddle/advanced/self-ref-old]
+ * After 1.3.0 update
+   [https://jsfiddle.net/gh/get/library/pure/vanjs-org/vanjs-org.github.io/tree/master/jsfiddle/advanced/self-ref-new]
+
+
+THE MENTAL MODEL OF AVANJSAPP
+
+--------------------------------------------------------------------------------
+
+AVanJSapp keeps its domain model and UI in sync through state bindings. The
+typical flow is:
+
+ 1. Define the domain model. Use state for values that can change.
+ 2. Build the DOM from the model. Bind the parts of the UI that should follow
+    those values.
+ 3. Later, event handlers update the model.VanJSupdates the DOM bindings that
+    depend on the changed state.
+
+Before building a view, set the initial values of the states it reads.For
+example, a counter can create its local state withconst count = van.state(0),
+then display it withspan(count). The same rule applies when an event handler
+creates new DOM. Finish the related state changes before creating bindings that
+read those states.
+
+The example below shows what can go wrong when you create a button between two
+writes to the same state. Both buttons binddisabledtobusy. Sincebusyends
+atfalse, you would expect both buttons to be enabled. Yet Retry stays disabled.
+
+const busy = van.state(false)
+van.add(document.body, button({disabled: busy}, "Save"))
+
+busy.val = true
+van.add(document.body, button({disabled: busy}, "Retry"))
+busy.val = false
+
+
+Demo:
+
+
+
+Try on jsfiddle
+[https://jsfiddle.net/gh/get/library/pure/vanjs-org/vanjs-org.github.io/tree/master/jsfiddle/advanced/bind-between-state-writes]
+
+Each button readsbusywhen it is created. Save readsfalse, but Retry readstrueand
+starts disabled.VanJSbatches subsequent DOM updates. By the time it processes
+these two writes,busyis back to its starting value offalse, soVanJSskips the
+update and Retry stays disabled. In the next example, we setbusybefore creating
+either button, so both start enabled.
+
+const busy = van.state(false)
+van.add(document.body,
+  button({disabled: busy}, "Save"),
+  button({disabled: busy}, "Retry"),
+)
+
+
+Demo:
+
+
+
+Try on jsfiddle
+[https://jsfiddle.net/gh/get/library/pure/vanjs-org/vanjs-org.github.io/tree/master/jsfiddle/advanced/init-before-binding]
+
+
+GARBAGE COLLECTION
+
+--------------------------------------------------------------------------------
+
+There is garbage collection mechanism implemented inVanJSto recycle obsolete
+state bindings. To illustrate the necessity of garbage collection, let's take a
+look at the code below:
+
+const renderPre = van.state(false)
+const text = van.state("Text")
+const TextDiv = () => div(
+  () => (renderPre.val ? pre : span)(text),
+)
+
+
+In this piece of code, theTextDivcomponent has a<div>element whose only child is
+bound to abooleanstate -renderPre, which determines whether the<div>has
+a<pre>or<span>child. Inside the child element, the underlying text is bound to
+astringstate -text. Whenever the value ofrenderPreis toggled, a new version of
+the<div>element will be generated, and we will add a new binding fromtextstate
+to the child text node of the newly created<div>element.
+
+Without proper garbage collection implemented,textstate will eventually be bound
+to many text nodes afterrenderPreis toggled many times. All the of bindings,
+except for the most recently added one, are actually obsolete, as they bind
+thetextstate to a text node that is not currently being used. i.e.: disconnected
+from the document tree. Meanwhile, because internally, aStateobject holds the
+reference to all DOM elements are bound to it, these DOM elements won't be GC-ed
+by JavaScript runtime, causingmemory leaks
+[https://en.wikipedia.org/wiki/Memory_leak].
+
+Garbage collection is implemented inVanJSto resolve the issue. There are 2 ways
+a garbage collection activity can be triggered:
+
+ 1. Periodic recycling:periodically,VanJSwill scan allStateobjects that have new
+    bindings added recently, and remove all bindings to disconnected DOM
+    elements. i.e.:isConnected
+    [https://developer.mozilla.org/en-US/docs/Web/API/Node/isConnected]property
+    isfalse.
+ 2. Pre-rendering recycling:beforeVanJSre-render the DOM tree in response to
+    state changes, it will first check all the states whose values have been
+    changed in this render cycle, and remove all bindings to disconnected DOM
+    elements.
+
+Try out the example here [https://vanjs.org/code/gc-ui](You can usedeveloper
+console [https://en.wikipedia.org/wiki/Web_development_tools]to watchtext's
+UI_bindings).
+
+
+AVOID YOUR BINDINGS TO BE GC-ED UNEXPECTEDLY
+
+There are some general guidelines to follow to avoid your bindings being garbage
+collected unexpectedly:
+
+ 1. Please complete the construction of the DOM tree and connect the newly
+    constructed DOM tree to thedocument
+    [https://developer.mozilla.org/en-US/docs/Web/API/Window/document]object
+    before making any state changes. Otherwise, the bindings to
+    yet-to-be-connected DOM elements will be garbage collected.
+ 2. DOM tree construction needs to be synchronous. i.e.: you shouldn't have any
+    suspension point while building the DOM tree (e.g.:awaitsomething in anasync
+    function
+    [https://developer.mozilla.org/en-US/docs/Web/JavaScript/Reference/Statements/async_function]).
+    Otherwise, periodic recycling might be scheduled in the middle of the
+    suspension point which can cause bindings to yet-to-be-connected DOM
+    elements being garbage collected.
+
+
+DERIVED STATES AND SIDE EFFECTS REGISTERED INSIDE A BINDING FUNCTION
+
+For derived states and side effects registered viavan.derive
+[./vanjs-tutorial.txt], if they are registered inside a binding function, they
+will be garbage collected if the DOM node returned by the binding function
+becomes disconnected from the document tree. For instance, for the code below:
+
+const renderPre = van.state(false)
+const prefix = van.state("Prefix")
+const TextDiv = () => div(() => {
+  const suffix = van.state("Suffix")
+  const text = van.derive(() => `${prefix.val} - ${suffix.val}`)
+  return (renderPre.val ? pre : span)(text)
+})
+
+
+wheneverrenderPreis toggled, a newtextstate will be created and subscribe to
+changes of theprefixstate. However, the derivation fromprefixto the
+previoustextstate will be garbage collected as the derivation was created while
+executing a binding function whose result DOM node no longer connects to the
+document tree. This is the mechanism to avoid memory leaks caused by state
+derivations that hold onto memory indefinitely.
+
+Try out the example here [https://vanjs.org/code/gc-derive](You can use
+developer console to watchprefix's_listeners).
+
+
+LIFETIME OF CALCULATED FIELDS
+
+Calculated fields created withvanX.calc [./vanjs-x.txt]outside a DOM binding
+should live at least as long as the states they depend on. Deleting a calculated
+field doesn't stop its calculation: its input states can still hold a listener
+that keeps the calculation alive and triggers it again. A calculated field
+created inside a state-derived child binding follows the lifetime of the DOM
+node returned by that binding, just like the derivations above.
+
+Consider a worksheet with an inputA1and an optional formulaB1 = 2 * A1. In the
+example below, settingB1creates a calculated field that subscribes toA1.
+ClearingB1deletes the field, butA1still holds its listener:
+
+const EditableSheet = () => {
+  const input = vanX.reactive({A1: 10}), formulas = vanX.reactive({})
+  const runs = van.state(0)
+  const twiceA1 = () => { ++runs.val; return 2 * input.A1 }
+  return div(
+    button({onclick: () => formulas.B1 ??= vanX.calc(twiceA1)}, "Set B1 = 2 × A1"), " ",
+    button({onclick: () => ++input.A1}, "Increase A1"),
+    p("A1: ", () => input.A1),
+    vanX.list(ul, formulas, (value, clear, cell) => li(
+      cell, ": ", value, " ", button({onclick: clear}, "Clear"),
+    )),
+    p("Formula runs: ", runs),
+  )
+}
+
+
+Demo:
+
+
+
+Try on jsfiddle
+[https://jsfiddle.net/gh/get/library/pure/vanjs-org/vanjs-org.github.io/tree/master/jsfiddle/advanced/editable-sheet]
+
+ClickSet B1 = 2 × A1, thenClear, thenIncrease A1. The formula is gone,
+butFormula runsstill increases from 1 to 2. If you set and clearB1ten times
+before increasingA1, all ten old calculations will run again.
+
+Instead, define the calculated field once, when the worksheet is created.
+Here,B1is an entry in the value ofsheet.cells. Clearing it makes the calculation
+return{}without readingA1, so it no longer depends onA1. SettingB1again reuses
+the same calculation:
+
+const StableSheet = () => {
+  const input = vanX.reactive({A1: 10}), filled = van.state(false)
+  const runs = van.state(0)
+  const twiceA1 = () => { ++runs.val; return 2 * input.A1 }
+  const sheet = vanX.reactive({
+    cells: vanX.calc(() => filled.val ? {B1: twiceA1()} : {}),
+  })
+  return div(
+    button({onclick: () => filled.val = true}, "Set B1 = 2 × A1"), " ",
+    button({onclick: () => ++input.A1}, "Increase A1"),
+    p("A1: ", () => input.A1),
+    vanX.list(ul, sheet.cells, (value, _, cell) => li(
+      cell, ": ", value, " ", button({onclick: () => filled.val = false}, "Clear"),
+    )),
+    p("Formula runs: ", runs),
+  )
+}
+
+
+Demo:
+
+
+
+Try on jsfiddle
+[https://jsfiddle.net/gh/get/library/pure/vanjs-org/vanjs-org.github.io/tree/master/jsfiddle/advanced/stable-sheet]
+
+Repeat the same steps: setB1, clear it, then increaseA1. This time,Formula
+runsstays at 1. Repeated edits leave no old formulas subscribed toA1. When the
+worksheet and its inputs become unreachable, the calculation can be garbage
+collected with them.
+
+
+LIFECYCLE HOOKS
+
+--------------------------------------------------------------------------------
+
+To keepVanJS's simplicity, there isn't a direct support of lifecycle hooks
+inVanJSAPI. That being said, there are multiple ways to inject custom code upon
+lifecycle events (mount/unmount) of DOM elements.
+
+
+USINGSETTIMEOUT
+
+A simple way to run custom code after a DOM element is mounted is to
+usesetTimeoutwith a0delay. SinceVanJS1.6.0
+[https://github.com/vanjs-org/van/discussions/466], DOM updates are scheduled as
+microtasks viaqueueMicrotask(earlier versions usedsetTimeout(..., 0)). The timer
+callback runs in a later task, after pending microtasks have finished. This
+technique assumes that the DOM tree isconstructed and connected synchronously;
+otherwise, initialization that relies on the mounted DOM may not work correctly.
+This technique is used in a few places of the officialVanJScodebase (in the
+website and demos), e.g.:1
+[https://github.com/vanjs-org/vanjs-org.github.io/blob/master/code/code-browser/src/main.js#L43],2
+[https://github.com/vanjs-org/vanjs-org.github.io/blob/master/converter-ui/convert.ts#L89].
+
+
+REGISTERING A SIDE EFFECT VIAVAN.DERIVE
+
+RequiresVanJS1.5.0 or later.
+
+You can also run code after mounting by registering a side effect viavan.derive
+[./vanjs-tutorial.txt], as demonstrated in the code below:
+
+const Label = ({text, onmount}) => {
+  if (onmount) {
+    const trigger = van.state(false)
+    van.derive(() => trigger.val && onmount())
+    trigger.val = true
+  }
+  return div({class: "label"}, text)
+}
+
+const App = () => {
+  const counter = van.state(0)
+  return div(
+    div(button({onclick: () => ++counter.val}, "Increment")),
+    () => Label({
+      text: counter.val,
+      onmount: () => document.getElementById("msg").innerText =
+        "Current label: " + document.querySelector(".label").innerText,
+    }),
+    div({id: "msg"}),
+  )
+}
+
+
+Demo:
+
+
+
+Try on jsfiddle
+[https://jsfiddle.net/gh/get/library/pure/vanjs-org/vanjs-org.github.io/tree/master/jsfiddle/advanced/onmount]
+
+WhenLabelis constructed,van.deriveruns immediately withtrigger.valequal tofalse.
+Settingtrigger.valtotrueschedules the side effect asynchronously, allowing the
+label to be returned and mounted beforeonmountruns. IfLabelis constructed during
+a DOM update, the side effect runs in the next update cycle. InVanJS1.6.0 and
+later, that cycle is scheduled as a microtask.
+
+
+REGISTERCONNECTEDCALLBACKANDDISCONNECTEDCALLBACKOF CUSTOM ELEMENTS
+
+Another option is to leverage theconnectedCallbackanddisconnectedCallbackof
+custom elements inWeb Components
+[https://developer.mozilla.org/en-US/docs/Web/API/Web_components]. This is the
+only option to reliably inject custom code upon the unmount events of DOM
+elements. Note that inVanJS's add-on:van_element
+[https://van-element.pages.dev/], you can easilyregister mount/unmount handlers
+[https://van-element.pages.dev/learn/lifecycle.html]with the help of the add-on.

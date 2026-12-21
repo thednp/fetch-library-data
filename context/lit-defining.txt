@@ -1,0 +1,217 @@
+1.  Introduction
+      1. What is Lit? [./lit-docs.txt]
+      2. Getting Started [./lit-getting-started.txt]
+
+ 2.  Components
+      1. Overview [./lit-overview.txt]
+      2. Defining [./lit-defining.txt]
+      3. Rendering [./lit-rendering.txt]
+      4. Reactive properties [./lit-properties.txt]
+      5. Styles [./lit-styles.txt]
+      6. Lifecycle [./lit-lifecycle.txt]
+      7. Shadow DOM [./lit-shadow-dom.txt]
+      8. Events [./lit-events.txt]
+      9. Decorators [./lit-decorators.txt]
+
+ 3.  Templates
+      1. Overview [./lit-overview-2.txt]
+      2. Expressions [./lit-expressions.txt]
+      3. Conditionals [./lit-conditionals.txt]
+      4. Lists [./lit-lists.txt]
+      5. Built-in directives [./lit-directives.txt]
+      6. Custom directives [./lit-custom-directives.txt]
+
+ 4.  Composition
+      1. Overview [./lit-overview-3.txt]
+      2. Component composition [./lit-component-composition.txt]
+      3. Mixins [./lit-mixins.txt]
+      4. Controllers [./lit-controllers.txt]
+
+ 5.  Managing Data
+      1. Context [./lit-context.txt]
+      2. Async Tasks [./lit-task.txt]
+      3. Signals [./lit-signals.txt]
+
+ 6.  Tools and workflows
+      1. Overview [./lit-overview-4.txt]
+      2. Requirements [./lit-requirements.txt]
+      3. Development [./lit-development.txt]
+      4. Testing [./lit-testing.txt]
+      5. Publishing [./lit-publishing.txt]
+      6. Production [./lit-production.txt]
+      7. Starter kits [./lit-starter-kits.txt]
+      8. Adding Lit [./lit-adding-lit.txt]
+
+ 7.  Server rendering
+      1. Overview [./lit-overview-5.txt]
+      2. Server usage [./lit-server-usage.txt]
+      3. Client usage [./lit-client-usage.txt]
+      4. Authoring components [./lit-authoring.txt]
+      5. DOM emulation [./lit-dom-emulation.txt]
+
+ 8.  Frameworks
+      1. React [./lit-react.txt]
+
+ 9.  Localization
+      1. Overview [./lit-overview-6.txt]
+      2. Runtime mode [./lit-runtime-mode.txt]
+      3. Transform mode [./lit-transform-mode.txt]
+      4. CLI and config [./lit-cli-and-config.txt]
+      5. Best practices [./lit-best-practices.txt]
+
+ 10. API
+      1.  LitElement [./lit-litelement.txt]
+      2.  ReactiveElement [./lit-reactiveelement.txt]
+      3.  Templates [./lit-templates.txt]
+      4.  Styles [./lit-styles-2.txt]
+      5.  Decorators [./lit-decorators-2.txt]
+      6.  Directives [./lit-directives-2.txt]
+      7.  Custom directives [./lit-custom-directives-2.txt]
+      8.  Static HTML [./lit-static-html.txt]
+      9.  Controllers [./lit-controllers-2.txt]
+      10. Misc [./lit-misc.txt]
+
+ 11. Releases
+      1. Lit 3 upgrade guide [./lit-upgrade.txt]
+
+ 12. Related libraries
+      1. Standalone lit-html [./lit-standalone-templates.txt]
+      2. Lit Labs [./lit-labs.txt]
+
+ 13. Resources
+      1. Community [./lit-community.txt]
+
+
+CONTENTS: DEFINING A COMPONENT [./lit-defining.txt]
+
+ 1. A Lit component is an HTML element [./lit-defining.txt]
+ 2. Providing good TypeScript typings [./lit-defining.txt]
+
+
+DEFINING A COMPONENT
+
+
+CONTENTS
+
+ 1. A Lit component is an HTML element [./lit-defining.txt]
+ 2. Providing good TypeScript typings [./lit-defining.txt]
+
+Define a Lit component by creating a class extendingLitElementand registering
+your class with the browser:
+
+
+        
+          
+@customElement('simple-greeting')
+          
+exportclassSimpleGreetingextendsLitElement{/* ... */}
+        
+
+
+The@customElementdecorator is shorthand for callingcustomElements.define
+[https://developer.mozilla.org/en-US/docs/Web/API/CustomElementRegistry/define],
+which registers a custom element class with the browser and associates it with
+an element name (in this case,simple-greeting).
+
+If you're using JavaScript, or if you're not using decorators, you can
+calldefine()directly:
+
+
+        
+          
+exportclassSimpleGreetingextendsLitElement{/* ... */}
+          
+customElements.define('simple-greeting',SimpleGreeting);
+        
+
+
+
+A LIT COMPONENT IS AN HTML ELEMENT
+
+Permalink to “A Lit component is an HTML element” [./lit-defining.txt]
+
+When you define a Lit component, you're defining acustom HTML element
+[https://developer.mozilla.org/en-US/docs/Web/Web_Components/Using_custom_elements].
+So you can use the new element like you'd use any built-in element:
+
+
+        
+          
+<simple-greetingname="Markup"></simple-greeting>
+        
+
+
+
+        
+          
+constgreeting=document.createElement('simple-greeting');
+        
+
+
+TheLitElementbase class is a subclass ofHTMLElement, so a Lit component inherits
+all of the standardHTMLElementproperties and methods.
+
+Specifically,LitElementinherits fromReactiveElement, which implements reactive
+properties, and in turn inherits fromHTMLElement.
+
+
+PROVIDING GOOD TYPESCRIPT TYPINGS
+
+Permalink to “Providing good TypeScript typings” [./lit-defining.txt]
+
+TypeScript will infer the class of an HTML element returned from certain DOM
+APIs based on the tag name. For example,document.createElement('img')returns
+anHTMLImageElementinstance with asrc: stringproperty.
+
+Custom elements can get this same treatment by adding to
+theHTMLElementTagNameMapas follows:
+
+
+        
+          
+@customElement('my-element')
+          
+exportclassMyElementextendsLitElement{
+          
+@property({type:Number})
+          
+aNumber:number=5;
+          
+/* ... */
+          
+}
+          
+
+
+          
+declareglobal{
+          
+interfaceHTMLElementTagNameMap{
+          
+"my-element":MyElement;
+          
+}
+          
+}
+        
+
+
+By doing this, the following code properly type-checks:
+
+
+        
+          
+constmyElement=document.createElement('my-element');
+          
+myElement.aNumber=10;
+        
+
+
+We recommend adding anHTMLElementTagNameMapentry for all elements authored in
+TypeScript, and ensuring you publish your.d.tstypings in your npm package.
+
+Edit this page
+[https://github.com/lit/lit.dev/edit/main/packages/lit-dev-content/./site/docs/v3/components/defining.md]
+
+PreviousComponents overview [./lit-overview.txt]NextRendering
+[./lit-rendering.txt]

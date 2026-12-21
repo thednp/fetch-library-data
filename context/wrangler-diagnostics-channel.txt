@@ -1,0 +1,81 @@
+1. Home [./wrangler-index.txt]
+ 2. /Workers [./wrangler-workers.txt]
+ 3. / …
+    Runtime APIs [./wrangler-runtime-apis.txt]
+ 4. /Node.js compatibility [./wrangler-nodejs.txt]
+ 5. /Diagnostics Channel
+
+
+DIAGNOSTICS CHANNEL
+
+Last updatedApr 23, 2026Copy as MarkdownView as Markdown [index.md]Agent setup
+[./wrangler-agent-setup.txt]
+OverviewIntegration with Tail WorkersTracingChannel
+
+
+Note
+
+For compatibility dates of2026-08-04or later, Workers enables
+bothnodejs_compatandnodejs_compat_v2by default. These flags are not used for
+these compatibility dates. Existing projects do not need to remove them when
+updating their compatibility date. For earlier dates, addnodejs_compatto
+yourWrangler configuration file [./wrangler-configuration-8.txt]to opt in. For
+instructions to turn off Node.js compatibility, refer to theNode.js
+compatibility flag [./wrangler-compatibility-flags.txt].
+
+Thediagnostics_channel↗︎
+[https://nodejs.org/dist/latest-v20.x/docs/api/diagnostics_channel.html]module
+provides an API to create named channels to report arbitrary message data for
+diagnostics purposes. The API is essentially a simple event pub/sub model that
+is specifically designed to support low-overhead diagnostics reporting.
+
+import {	channel,	hasSubscribers,	subscribe,	unsubscribe,	tracingChannel,} from "node:diagnostics_channel";// For publishing messages to a channel, acquire a channel object:const myChannel = channel("my-channel");// Any JS value can be published to a channel.myChannel.publish({ foo: "bar" });// For receiving messages on a channel, use subscribe:subscribe("my-channel", (message) => {	console.log(message);});
+
+AllChannelinstances are singletons per each Isolate/context (for example, the
+same entry point). Subscribers are always invoked synchronously and in the order
+they were registered, much like anEventTargetor Node.jsEventEmitterclass.
+
+
+INTEGRATION WITH TAIL WORKERS
+
+./wrangler-diagnostics-channel.txt
+
+When usingTail Workers [./wrangler-tail-workers.txt], all messages published to
+any channel will be forwarded also to theTail Worker
+[./wrangler-tail-workers.txt]. Within the Tail Worker, the diagnostic channel
+messages can be accessed via thediagnosticsChannelEventsproperty:
+
+export default {	async tail(events) {		for (const event of events) {			for (const messageData of event.diagnosticsChannelEvents) {				console.log(					messageData.timestamp,					messageData.channel,					messageData.message,				);			}		}	},};
+
+Note that message published to the tail worker is passed through thestructured
+clone algorithm↗︎
+[https://developer.mozilla.org/en-US/docs/Web/API/Web_Workers_API/Structured_clone_algorithm](same
+mechanism as thestructuredClone()↗︎
+[https://developer.mozilla.org/en-US/docs/Web/API/structuredClone]API) so only
+values that can be successfully cloned are supported.
+
+
+TRACINGCHANNEL
+
+./wrangler-diagnostics-channel.txt
+
+Per the Node.js documentation, "TracingChannel↗︎
+[https://nodejs.org/api/diagnostics_channel.html#class-tracingchannel]is a
+collection of [Channels] which together express a single traceable
+action.TracingChannelis used to formalize and simplify the process of producing
+events for tracing application flow."
+
+import { tracingChannel } from "node:diagnostics_channel";import { AsyncLocalStorage } from "node:async_hooks";const channels = tracingChannel("my-channel");const requestId = new AsyncLocalStorage();channels.start.bindStore(requestId);channels.subscribe({	start(message) {		console.log(requestId.getStore()); // { requestId: '123' }		// Handle start message	},	end(message) {		console.log(requestId.getStore()); // { requestId: '123' }		// Handle end message	},	asyncStart(message) {		console.log(requestId.getStore()); // { requestId: '123' }		// Handle asyncStart message	},	asyncEnd(message) {		console.log(requestId.getStore()); // { requestId: '123' }		// Handle asyncEnd message	},	error(message) {		console.log(requestId.getStore()); // { requestId: '123' }		// Handle error message	},});// The subscriber handlers will be invoked while tracing the execution of the async// function passed into `channel.tracePromise`...channel.tracePromise(	async () => {		// Perform some asynchronous work...	},	{ requestId: "123" },);
+
+Refer to theNode.js documentation fordiagnostics_channel↗︎
+[https://nodejs.org/dist/latest-v20.x/docs/api/diagnostics_channel.html]for more
+information.
+
+Previouscrypto [./wrangler-crypto.txt]Nextdns [./wrangler-dns.txt]
+
+Was this helpful?
+
+YesNo
+Edit page
+[https://github.com/cloudflare/cloudflare-docs/edit/production/src/content/docs/workers/runtime-apis/nodejs/diagnostics-channel.mdx]Report
+issue [https://github.com/cloudflare/cloudflare-docs/issues/new/choose]

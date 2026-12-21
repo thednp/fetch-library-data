@@ -1,0 +1,136 @@
+X-INIT
+
+Thex-initdirective allows you to hook into the initialization phase of any
+element in Alpine.
+
+
+      
+<divx-init="console.log('I\'m being initialized!')"></div>
+
+
+In the above example, "I'm being initialized!" will be output in the console
+before it makes further DOM updates.
+
+Consider another example wherex-initis used to fetch some JSON and store it
+inx-databefore the component is processed.
+
+
+      
+<div
+      
+x-data="{ posts: [] }"
+      
+x-init="posts =await (awaitfetch('/posts')).json()"
+      
+>...</div>
+
+
+
+$NEXTTICK [./alpinejs-init.txt]
+
+Sometimes, you want to wait until after Alpine has completely finished rendering
+to execute some code.
+
+This would be something likeuseEffect(..., [])in react, ormountin Vue.
+
+By using Alpine's internal$nextTickmagic, you can make this happen.
+
+
+      
+<divx-init="$nextTick(() => { ... })"></div>
+
+
+
+STANDALONEX-INIT [./alpinejs-init.txt]
+
+You can addx-initto any elements inside or outside anx-dataHTML block. For
+example:
+
+
+      
+<divx-data>
+      
+    <spanx-init="console.log('I can initialize')"></span>
+      
+</div>
+      
+ 
+      
+<spanx-init="console.log('I can initialize too')"></span>
+
+
+
+AUTO-EVALUATE INIT() METHOD [./alpinejs-init.txt]
+
+If thex-dataobject of a component contains aninit()method, it will be called
+automatically. For example:
+
+
+      
+<divx-data="{
+      
+init() {
+      
+        console.log('I am called automatically')
+      
+    }
+      
+}">
+      
+    ...
+      
+</div>
+
+
+This is also the case for components that were registered using
+theAlpine.data()syntax.
+
+
+      
+Alpine.data('dropdown', () => ({
+      
+init() {
+      
+        console.log('I will get evaluated when initializing each "dropdown" component.')
+      
+    },
+      
+}))
+
+
+If you have both anx-dataobject containing aninit()method and anx-initdirective,
+thex-datamethod will be called before the directive.
+
+
+      
+<div
+      
+x-data="{
+      
+init() {
+      
+            console.log('I am called first')
+      
+        }
+      
+    }"
+      
+x-init="console.log('I am called second')"
+      
+    >
+      
+    ...
+      
+</div>
+
+
+Ecosystem sponsor
+
+Neon is a complete backend built around Lakebase Postgres, for developers,
+startups, and agent platforms, by Databricks.
+
+neon.com → [https://neon.com]
+← x-data [./alpinejs-data.txt]
+x-show → [./alpinejs-show.txt]
+
+Code highlighting provided byTorchlight [https://torchlight.dev]

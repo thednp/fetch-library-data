@@ -1,0 +1,17 @@
+{
+  "name": "@tanstack/react-query",
+  "version": "5.108.7",
+  "pages": [
+    "tanstack-react-query-overview.txt",
+    "tanstack-react-query-important-defaults.txt",
+    "tanstack-react-query-index.txt",
+    "tanstack-react-query-installation.txt",
+    "tanstack-react-query-quick-start.txt",
+    "tanstack-react-query-devtools.txt",
+    "tanstack-react-query-comparison.txt",
+    "tanstack-react-query-typescript.txt",
+    "tanstack-react-query-graphql.txt",
+    "tanstack-react-query-react-native.txt",
+    "tanstack-react-query-workshops.txt"
+  ]
+}

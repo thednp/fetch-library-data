@@ -1,0 +1,729 @@
+Was this page helpful?
+
+
+ * Get Started
+   * TS for the New Programmer [./typescript-typescript-from-scratch.txt]
+   * TypeScript for JS Programmers [./typescript-typescript-in-5-minutes.txt]
+   * TS for Java/C# Programmers [./typescript-typescript-in-5-minutes-oop.txt]
+   * TS for Functional Programmers
+     [./typescript-typescript-in-5-minutes-func.txt]
+   * TypeScript Tooling in 5 minutes
+     [./typescript-typescript-tooling-in-5-minutes.txt]
+ * Handbook
+   * The TypeScript Handbook [./typescript-intro.txt]
+   * The Basics [./typescript-basic-types.txt]
+   * Everyday Types [./typescript-everyday-types.txt]
+   * Narrowing [./typescript-narrowing.txt]
+   * More on Functions [./typescript-functions.txt]
+   * Object Types [./typescript-objects.txt]
+   * Type Manipulation
+     * Creating Types from Types [./typescript-types-from-types.txt]
+     * Generics [./typescript-generics.txt]
+     * Keyof Type Operator [./typescript-keyof-types.txt]
+     * Typeof Type Operator [./typescript-typeof-types.txt]
+     * Indexed Access Types [./typescript-indexed-access-types.txt]
+     * Conditional Types [./typescript-conditional-types.txt]
+     * Mapped Types [./typescript-mapped-types.txt]
+     * Template Literal Types [./typescript-template-literal-types.txt]
+   * Classes [./typescript-classes.txt]
+   * Modules [./typescript-modules.txt]
+ * Reference
+   * Utility Types [./typescript-utility-types.txt]
+   * Cheat Sheets [./typescript-cheatsheets.txt]
+   * Decorators [./typescript-decorators.txt]
+   * Declaration Merging [./typescript-declaration-merging.txt]
+   * Enums [./typescript-enums.txt]
+   * Iterators and Generators [./typescript-iterators-and-generators.txt]
+   * JSX [./typescript-jsx.txt]
+   * Mixins [./typescript-mixins.txt]
+   * Namespaces [./typescript-namespaces.txt]
+   * Namespaces and Modules [./typescript-namespaces-and-modules.txt]
+   * Symbols [./typescript-symbols.txt]
+   * Triple-Slash Directives [./typescript-triple-slash-directives.txt]
+   * Type Compatibility [./typescript-type-compatibility.txt]
+   * Type Inference [./typescript-type-inference.txt]
+   * Variable Declaration [./typescript-variable-declarations.txt]
+ * Modules Reference
+   * Introduction [./typescript-introduction.txt]
+   * Theory [./typescript-theory.txt]
+   * Guides
+     * Choosing Compiler Options [./typescript-choosing-compiler-options.txt]
+   * Reference [./typescript-reference.txt]
+   * Appendices
+     * ESM/CJS Interoperability [./typescript-esm-cjs-interop.txt]
+ * Tutorials
+   * ASP.NET Core [./typescript-asp-net-core.txt]
+   * Gulp [./typescript-gulp.txt]
+   * DOM Manipulation [./typescript-dom-manipulation.txt]
+   * Migrating from JavaScript [./typescript-migrating-from-javascript.txt]
+   * Using Babel with TypeScript [./typescript-babel-with-typescript.txt]
+ * What's New
+   * TypeScript 6.0
+     [https://www.typescriptlang.org/docs/handbook/release-notes/typescript-6-0.html]
+   * TypeScript 5.9
+     [https://www.typescriptlang.org/docs/handbook/release-notes/typescript-5-9.html]
+   * TypeScript 5.8
+     [https://www.typescriptlang.org/docs/handbook/release-notes/typescript-5-8.html]
+   * TypeScript 5.7
+     [https://www.typescriptlang.org/docs/handbook/release-notes/typescript-5-7.html]
+   * TypeScript 5.6
+     [https://www.typescriptlang.org/docs/handbook/release-notes/typescript-5-6.html]
+   * TypeScript 5.5
+     [https://www.typescriptlang.org/docs/handbook/release-notes/typescript-5-5.html]
+   * TypeScript 5.4
+     [https://www.typescriptlang.org/docs/handbook/release-notes/typescript-5-4.html]
+   * TypeScript 5.3
+     [https://www.typescriptlang.org/docs/handbook/release-notes/typescript-5-3.html]
+   * TypeScript 5.2
+     [https://www.typescriptlang.org/docs/handbook/release-notes/typescript-5-2.html]
+   * TypeScript 5.1
+     [https://www.typescriptlang.org/docs/handbook/release-notes/typescript-5-1.html]
+   * TypeScript 5.0
+     [https://www.typescriptlang.org/docs/handbook/release-notes/typescript-5-0.html]
+   * TypeScript 4.9
+     [https://www.typescriptlang.org/docs/handbook/release-notes/typescript-4-9.html]
+   * TypeScript 4.8
+     [https://www.typescriptlang.org/docs/handbook/release-notes/typescript-4-8.html]
+   * TypeScript 4.7
+     [https://www.typescriptlang.org/docs/handbook/release-notes/typescript-4-7.html]
+   * TypeScript 4.6
+     [https://www.typescriptlang.org/docs/handbook/release-notes/typescript-4-6.html]
+   * TypeScript 4.5
+     [https://www.typescriptlang.org/docs/handbook/release-notes/typescript-4-5.html]
+   * TypeScript 4.4
+     [https://www.typescriptlang.org/docs/handbook/release-notes/typescript-4-4.html]
+   * TypeScript 4.3
+     [https://www.typescriptlang.org/docs/handbook/release-notes/typescript-4-3.html]
+   * TypeScript 4.2
+     [https://www.typescriptlang.org/docs/handbook/release-notes/typescript-4-2.html]
+   * TypeScript 4.1
+     [https://www.typescriptlang.org/docs/handbook/release-notes/typescript-4-1.html]
+   * TypeScript 4.0
+     [https://www.typescriptlang.org/docs/handbook/release-notes/typescript-4-0.html]
+   * TypeScript 3.9
+     [https://www.typescriptlang.org/docs/handbook/release-notes/typescript-3-9.html]
+   * TypeScript 3.8
+     [https://www.typescriptlang.org/docs/handbook/release-notes/typescript-3-8.html]
+   * TypeScript 3.7
+     [https://www.typescriptlang.org/docs/handbook/release-notes/typescript-3-7.html]
+   * TypeScript 3.6
+     [https://www.typescriptlang.org/docs/handbook/release-notes/typescript-3-6.html]
+   * TypeScript 3.5
+     [https://www.typescriptlang.org/docs/handbook/release-notes/typescript-3-5.html]
+   * TypeScript 3.4
+     [https://www.typescriptlang.org/docs/handbook/release-notes/typescript-3-4.html]
+   * TypeScript 3.3
+     [https://www.typescriptlang.org/docs/handbook/release-notes/typescript-3-3.html]
+   * TypeScript 3.2
+     [https://www.typescriptlang.org/docs/handbook/release-notes/typescript-3-2.html]
+   * TypeScript 3.1
+     [https://www.typescriptlang.org/docs/handbook/release-notes/typescript-3-1.html]
+   * TypeScript 3.0
+     [https://www.typescriptlang.org/docs/handbook/release-notes/typescript-3-0.html]
+   * TypeScript 2.9
+     [https://www.typescriptlang.org/docs/handbook/release-notes/typescript-2-9.html]
+   * TypeScript 2.8
+     [https://www.typescriptlang.org/docs/handbook/release-notes/typescript-2-8.html]
+   * TypeScript 2.7
+     [https://www.typescriptlang.org/docs/handbook/release-notes/typescript-2-7.html]
+   * TypeScript 2.6
+     [https://www.typescriptlang.org/docs/handbook/release-notes/typescript-2-6.html]
+   * TypeScript 2.5
+     [https://www.typescriptlang.org/docs/handbook/release-notes/typescript-2-5.html]
+   * TypeScript 2.4
+     [https://www.typescriptlang.org/docs/handbook/release-notes/typescript-2-4.html]
+   * TypeScript 2.3
+     [https://www.typescriptlang.org/docs/handbook/release-notes/typescript-2-3.html]
+   * TypeScript 2.2
+     [https://www.typescriptlang.org/docs/handbook/release-notes/typescript-2-2.html]
+   * TypeScript 2.1
+     [https://www.typescriptlang.org/docs/handbook/release-notes/typescript-2-1.html]
+   * TypeScript 2.0
+     [https://www.typescriptlang.org/docs/handbook/release-notes/typescript-2-0.html]
+   * TypeScript 1.8
+     [https://www.typescriptlang.org/docs/handbook/release-notes/typescript-1-8.html]
+   * TypeScript 1.7
+     [https://www.typescriptlang.org/docs/handbook/release-notes/typescript-1-7.html]
+   * TypeScript 1.6
+     [https://www.typescriptlang.org/docs/handbook/release-notes/typescript-1-6.html]
+   * TypeScript 1.5
+     [https://www.typescriptlang.org/docs/handbook/release-notes/typescript-1-5.html]
+   * TypeScript 1.4
+     [https://www.typescriptlang.org/docs/handbook/release-notes/typescript-1-4.html]
+   * TypeScript 1.3
+     [https://www.typescriptlang.org/docs/handbook/release-notes/typescript-1-3.html]
+   * TypeScript 1.1
+     [https://www.typescriptlang.org/docs/handbook/release-notes/typescript-1-1.html]
+ * Declaration Files
+   * Introduction [./typescript-introduction-2.txt]
+   * Declaration Reference [./typescript-by-example.txt]
+   * Library Structures [./typescript-library-structures.txt]
+   * .d.ts Templates
+     * Modules .d.ts [./typescript-module-d-ts.txt]
+     * Module: Plugin [./typescript-module-plugin-d-ts.txt]
+     * Module: Class [./typescript-module-class-d-ts.txt]
+     * Module: Function [./typescript-module-function-d-ts.txt]
+     * Global .d.ts [./typescript-global-d-ts.txt]
+     * Global: Modifying Module [./typescript-global-modifying-module-d-ts.txt]
+   * Do's and Don'ts [./typescript-do-s-and-don-ts.txt]
+   * Deep Dive [./typescript-deep-dive.txt]
+   * Publishing [./typescript-publishing.txt]
+   * Consumption [./typescript-consumption.txt]
+ * JavaScript
+   * JS Projects Utilizing TypeScript [./typescript-intro-to-js-ts.txt]
+   * Type Checking JavaScript Files
+     [./typescript-type-checking-javascript-files.txt]
+   * JSDoc Reference [./typescript-jsdoc-supported-types.txt]
+   * Creating .d.ts Files from .js files [./typescript-dts-from-js.txt]
+ * Project Configuration
+   * What is a tsconfig.json [./typescript-tsconfig-json.txt]
+   * Compiler Options in MSBuild [./typescript-compiler-options-in-msbuild.txt]
+   * TSConfig Reference [./typescript-tsconfig.txt]
+   * tsc CLI Options [./typescript-compiler-options.txt]
+   * Project References [./typescript-project-references.txt]
+   * Integrating with Build Tools
+     [./typescript-integrating-with-build-tools.txt]
+   * Configuring Watch [./typescript-configuring-watch.txt]
+   * Nightly Builds [./typescript-nightly-builds.txt]
+
+
+TEMPLATE LITERAL TYPES
+
+Template literal types build onstring literal types
+[./typescript-everyday-types.txt], and have the ability to expand into many
+strings via unions.
+
+They have the same syntax astemplate literal strings in JavaScript
+[https://developer.mozilla.org/en-US/docs/Web/JavaScript/Reference/Template_literals],
+but are used in type positions. When used with concrete literal types, a
+template literal produces a new string literal type by concatenating the
+contents.
+
+
+            
+ts
+            
+
+                
+typeWorld = "world";
+                
+ 
+                
+typeGreeting = `hello ${World}`;
+                
+
+                    
+
+
+type Greeting = "hello world"
+
+
+Try./typescript-play.txt
+          
+
+When a union is used in the interpolated position, the type is the set of every
+possible string literal that could be represented by each union member:
+
+
+            
+ts
+            
+
+                
+typeEmailLocaleIDs = "welcome_email" | "email_heading";
+                
+typeFooterLocaleIDs = "footer_title" | "footer_sendoff";
+                
+ 
+                
+typeAllLocaleIDs = `${EmailLocaleIDs|FooterLocaleIDs}_id`;
+                
+
+                    
+
+
+type AllLocaleIDs = "welcome_email_id" | "email_heading_id" | "footer_title_id" | "footer_sendoff_id"
+
+
+Try./typescript-play.txt
+          
+
+For each interpolated position in the template literal, the unions are cross
+multiplied:
+
+
+            
+ts
+            
+
+                
+typeAllLocaleIDs = `${EmailLocaleIDs|FooterLocaleIDs}_id`;
+                
+typeLang = "en" | "ja" | "pt";
+                
+ 
+                
+typeLocaleMessageIDs = `${Lang}_${AllLocaleIDs}`;
+                
+
+                    
+
+
+type LocaleMessageIDs = "en_welcome_email_id" | "en_email_heading_id" | "en_footer_title_id" | "en_footer_sendoff_id" | "ja_welcome_email_id" | "ja_email_heading_id" | "ja_footer_title_id" | "ja_footer_sendoff_id" | "pt_welcome_email_id" | "pt_email_heading_id" | "pt_footer_title_id" | "pt_footer_sendoff_id"
+
+
+Try./typescript-play.txt
+          
+
+We generally recommend that people use ahead-of-time generation for large string
+unions, but this is useful in smaller cases.
+
+
+./typescript-template-literal-types.txtSTRING UNIONS IN TYPES
+
+The power in template literals comes when defining a new string based on
+information inside a type.
+
+Consider the case where a function (makeWatchedObject) adds a new function
+calledon()to a passed object. In JavaScript, its call might look
+like:makeWatchedObject(baseObject). We can imagine the base object as looking
+like:
+
+
+            
+ts
+            
+
+                
+constpassedObject = {
+                
+firstName:"Saoirse",
+                
+lastName:"Ronan",
+                
+age:26,
+                
+};
+Try./typescript-play.txt
+          
+
+Theonfunction that will be added to the base object expects two arguments,
+aneventName(astring) and acallback(afunction).
+
+TheeventNameshould be of the formattributeInThePassedObject + "Changed";
+thus,firstNameChangedas derived from the attributefirstNamein the base object.
+
+Thecallbackfunction, when called:
+
+ * Should be passed a value of the type associated with the
+   nameattributeInThePassedObject; thus, sincefirstNameis typed asstring, the
+   callback for thefirstNameChangedevent expects astringto be passed to it at
+   call time. Similarly events associated withageshould expect to be called with
+   anumberargument
+ * Should havevoidreturn type (for simplicity of demonstration)
+
+The naive function signature ofon()might thus be:on(eventName: string, callback:
+(newValue: any) => void). However, in the preceding description, we identified
+important type constraints that we’d like to document in our code. Template
+Literal types let us bring these constraints into our code.
+
+
+            
+ts
+            
+
+                
+constperson = makeWatchedObject({
+                
+firstName:"Saoirse",
+                
+lastName:"Ronan",
+                
+age:26,
+                
+});
+                
+ 
+                
+// makeWatchedObject has added `on` to the anonymous Object
+                
+ 
+                
+person.on("firstNameChanged", (newValue) => {
+                
+console.log(`firstName was changed to ${newValue}!`);
+                
+});
+Try./typescript-play.txt
+          
+
+Notice thatonlistens on the event"firstNameChanged", not just"firstName". Our
+naive specification ofon()could be made more robust if we were to ensure that
+the set of eligible event names was constrained by the union of attribute names
+in the watched object with “Changed” added at the end. While we are comfortable
+with doing such a calculation in JavaScript i.e.Object.keys(passedObject).map(x
+=> `${x}Changed`), template literalsinside the type systemprovide a similar
+approach to string manipulation:
+
+
+            
+ts
+            
+
+                
+typePropEventSource<Type> = {
+                
+on(eventName: `${string&keyofType}Changed`, callback: (newValue: any) =>void): void;
+                
+};
+                
+ 
+                
+/// Create a "watched object" with an `on` method
+                
+/// so that you can watch for changes to properties.
+                
+declarefunctionmakeWatchedObject<Type>(obj: Type): Type & PropEventSource<Type>;
+Try./typescript-play.txt
+          
+
+With this, we can build something that errors when given the wrong property:
+
+
+            
+ts
+            
+
+                
+constperson = makeWatchedObject({
+                
+firstName:"Saoirse",
+                
+lastName:"Ronan",
+                
+age:26
+                
+});
+                
+ 
+                
+person.on("firstNameChanged", () => {});
+                
+ 
+                
+// Prevent easy human error (using the key instead of the event name)
+                
+person.on("firstName", () => {});
+Argument of type '"firstName"' is not assignable to parameter of type '"firstNameChanged" | "lastNameChanged" | "ageChanged"'.2345Argument of type '"firstName"' is not assignable to parameter of type '"firstNameChanged" | "lastNameChanged" | "ageChanged"'.
+                
+ 
+                
+// It's typo-resistant
+                
+person.on("frstNameChanged", () => {});
+Argument of type '"frstNameChanged"' is not assignable to parameter of type '"firstNameChanged" | "lastNameChanged" | "ageChanged"'.2345Argument of type '"frstNameChanged"' is not assignable to parameter of type '"firstNameChanged" | "lastNameChanged" | "ageChanged"'.
+Try./typescript-play.txt
+          
+
+
+./typescript-template-literal-types.txtINFERENCE WITH TEMPLATE LITERALS
+
+Notice that we did not benefit from all the information provided in the original
+passed object. Given change of afirstName(i.e. afirstNameChangedevent), we
+should expect that the callback will receive an argument of typestring.
+Similarly, the callback for a change toageshould receive anumberargument. We’re
+naively usinganyto type thecallback’s argument. Again, template literal types
+make it possible to ensure an attribute’s data type will be the same type as
+that attribute’s callback’s first argument.
+
+The key insight that makes this possible is this: we can use a function with a
+generic such that:
+
+ 1. The literal used in the first argument is captured as a literal type
+ 2. That literal type can be validated as being in the union of valid attributes
+    in the generic
+ 3. The type of the validated attribute can be looked up in the generic’s
+    structure using Indexed Access
+ 4. This typing information canthenbe applied to ensure the argument to the
+    callback function is of the same type
+
+
+            
+ts
+            
+
+                
+typePropEventSource<Type> = {
+                
+on<Keyextendsstring & keyofType>
+                
+        (eventName: `${Key}Changed`, callback: (newValue: Type[Key]) =>void): void;
+                
+};
+                
+ 
+                
+declarefunctionmakeWatchedObject<Type>(obj: Type): Type & PropEventSource<Type>;
+                
+ 
+                
+constperson = makeWatchedObject({
+                
+firstName: "Saoirse",
+                
+lastName: "Ronan",
+                
+age: 26
+                
+});
+                
+ 
+                
+person.on("firstNameChanged", newName=> {
+                
+
+                    
+
+
+(parameter) newName: string
+
+
+                
+console.log(`new name is ${newName.toUpperCase()}`);
+                
+});
+                
+ 
+                
+person.on("ageChanged", newAge=> {
+                
+
+                    
+
+
+(parameter) newAge: number
+
+
+                
+if (newAge < 0) {
+                
+console.warn("warning! negative age");
+                
+    }
+                
+})
+Try./typescript-play.txt
+          
+
+Here we madeoninto a generic method.
+
+When a user calls with the string"firstNameChanged", TypeScript will try to
+infer the right type forKey. To do that, it will matchKeyagainst the content
+before"Changed"and infer the string"firstName". Once TypeScript figures that
+out, theonmethod can fetch the type offirstNameon the original object, which
+isstringin this case. Similarly, when called with"ageChanged", TypeScript finds
+the type for the propertyagewhich isnumber.
+
+Inference can be combined in different ways, often to deconstruct strings, and
+reconstruct them in different ways.
+
+
+./typescript-template-literal-types.txtINTRINSIC STRING MANIPULATION TYPES
+
+To help with string manipulation, TypeScript includes a set of types which can
+be used in string manipulation. These types come built-in to the compiler for
+performance and can’t be found in the.d.tsfiles included with TypeScript.
+
+
+./typescript-template-literal-types.txtUPPERCASE<STRINGTYPE>
+
+Converts each character in the string to the uppercase version.
+
+./typescript-template-literal-types.txtEXAMPLE
+
+
+            
+ts
+            
+
+                
+typeGreeting = "Hello, world"
+                
+typeShoutyGreeting = Uppercase<Greeting>
+                
+
+                    
+
+
+type ShoutyGreeting = "HELLO, WORLD"
+
+
+                
+ 
+                
+typeASCIICacheKey<Strextendsstring> = `ID-${Uppercase<Str>}`
+                
+typeMainID = ASCIICacheKey<"my_app">
+                
+
+                    
+
+
+type MainID = "ID-MY_APP"
+
+
+Try./typescript-play.txt
+          
+
+
+./typescript-template-literal-types.txtLOWERCASE<STRINGTYPE>
+
+Converts each character in the string to the lowercase equivalent.
+
+./typescript-template-literal-types.txtEXAMPLE
+
+
+            
+ts
+            
+
+                
+typeGreeting = "Hello, world"
+                
+typeQuietGreeting = Lowercase<Greeting>
+                
+
+                    
+
+
+type QuietGreeting = "hello, world"
+
+
+                
+ 
+                
+typeASCIICacheKey<Strextendsstring> = `id-${Lowercase<Str>}`
+                
+typeMainID = ASCIICacheKey<"MY_APP">
+                
+
+                    
+
+
+type MainID = "id-my_app"
+
+
+Try./typescript-play.txt
+          
+
+
+./typescript-template-literal-types.txtCAPITALIZE<STRINGTYPE>
+
+Converts the first character in the string to an uppercase equivalent.
+
+./typescript-template-literal-types.txtEXAMPLE
+
+
+            
+ts
+            
+
+                
+typeLowercaseGreeting = "hello, world";
+                
+typeGreeting = Capitalize<LowercaseGreeting>;
+                
+
+                    
+
+
+type Greeting = "Hello, world"
+
+
+Try./typescript-play.txt
+          
+
+
+./typescript-template-literal-types.txtUNCAPITALIZE<STRINGTYPE>
+
+Converts the first character in the string to a lowercase equivalent.
+
+./typescript-template-literal-types.txtEXAMPLE
+
+
+            
+ts
+            
+
+                
+typeUppercaseGreeting = "HELLO WORLD";
+                
+typeUncomfortableGreeting = Uncapitalize<UppercaseGreeting>;
+                
+
+                    
+
+
+type UncomfortableGreeting = "hELLO WORLD"
+
+
+Try./typescript-play.txt
+          
+
+Technical details on the intrinsic string manipulation types
+
+The code, as of TypeScript 4.1, for these intrinsic functions uses the
+JavaScript string runtime functions directly for manipulation and are not locale
+aware.
+
+
+function applyStringMapping(symbol: Symbol, str: string) {
+    switch (intrinsicTypeKinds.get(symbol.escapedName as string)) {
+        case IntrinsicTypeKind.Uppercase: return str.toUpperCase();
+        case IntrinsicTypeKind.Lowercase: return str.toLowerCase();
+        case IntrinsicTypeKind.Capitalize: return str.charAt(0).toUpperCase() + str.slice(1);
+        case IntrinsicTypeKind.Uncapitalize: return str.charAt(0).toLowerCase() + str.slice(1);
+    }
+    return str;
+}
+
+
+ON THIS PAGE
+
+ * String Unions in Types [./typescript-template-literal-types.txt]
+ * Inference with Template Literals [./typescript-template-literal-types.txt]
+ * Intrinsic String Manipulation Types [./typescript-template-literal-types.txt]
+   * Uppercase<StringType> [./typescript-template-literal-types.txt]
+   * Lowercase<StringType> [./typescript-template-literal-types.txt]
+   * Capitalize<StringType> [./typescript-template-literal-types.txt]
+   * Uncapitalize<StringType> [./typescript-template-literal-types.txt]
+
+
+IS THIS PAGE HELPFUL?
+
+YesNo
+Previous
+
+
+MAPPED TYPES
+
+Generating types by re-using an existing type.
+
+[./typescript-mapped-types.txt]
+
+
+
+The TypeScript docs are an open source project. Help us improve these pagesby
+sending a Pull Request
+[https://github.com/microsoft/TypeScript-Website/blob/v2/packages/documentation/copy/en/handbook-v2/Type
+Manipulation/Template Literal Types.md]❤
+
+
+Contributors to this page:
+
+SH
+OT
+SGH
+N
+SP
+7+

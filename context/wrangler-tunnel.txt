@@ -1,0 +1,258 @@
+1. Home [./wrangler-index.txt]
+ 2. /Workers [./wrangler-workers.txt]
+ 3. / …
+    Wrangler [./wrangler-wrangler.txt]
+ 4. /Commands [./wrangler-commands-2.txt]
+ 5. /Tunnel
+
+
+TUNNEL
+
+Last updatedApr 23, 2026Copy as MarkdownView as Markdown [index.md]Agent setup
+[./wrangler-agent-setup.txt]
+Overviewtunnel createtunnel deletetunnel infotunnel listtunnel runtunnel
+quick-start
+
+
+ManageCloudflare Tunnels [https://developers.cloudflare.com/tunnel/]directly
+from Wrangler. Create, run, and manage tunnels that securely connect your local
+services to Cloudflare's network — no public IPs required.
+
+Note
+
+Allwrangler tunnelcommands areexperimentaland may change without notice.
+
+Wrangler manages thecloudflared
+[https://developers.cloudflare.com/tunnel/downloads/]binary automatically. On
+first use, Wrangler will prompt you to downloadcloudflaredto a local cache
+directory. You can skip this by installingcloudflaredyourself and adding it to
+yourPATH, or by setting theCLOUDFLARED_PATHenvironment variable to point to an
+existing binary.
+
+
+TUNNEL CREATE
+
+./wrangler-tunnel.txt
+
+Create a new remotely managedCloudflare Tunnel
+[https://developers.cloudflare.com/tunnel/].
+
+wrangler tunnel create <NAME>
+
+ * NAMEstringrequired
+   * A name for your tunnel. Must be unique within your account.
+
+Tunnels created via Wrangler are alwaysremotely managed— configure them in
+theCloudflare dashboard↗︎ [https://dash.cloudflare.com/?to=/:account/tunnels]or
+via the API.
+
+After creation, usewrangler tunnel runwith the tunnel ID to start the tunnel.
+
+npx wrangler tunnel create my-app
+
+Creating tunnel "my-app"Created tunnel.ID: f70ff985-a4ef-4643-bbbc-4a0ed4fc8415Name: my-appTo run this tunnel, configure its ingress rules in the Cloudflare dashboard, then run:   wrangler tunnel run f70ff985-a4ef-4643-bbbc-4a0ed4fc8415
+
+The following global flags work on every command:
+
+ * --helpboolean
+   * Show help.
+ * --configstring(not supported by Pages)
+   * Path to yourWrangler configuration file [./wrangler-configuration-8.txt].
+ * --cwdstring
+   * Run as if Wrangler was started in the specified directory instead of the
+     current working directory.
+
+--------------------------------------------------------------------------------
+
+
+TUNNEL DELETE
+
+./wrangler-tunnel.txt
+
+Delete a Cloudflare Tunnel from your account.
+
+wrangler tunnel delete <TUNNEL> [OPTIONS]
+
+ * TUNNELstringrequired
+   * The name or UUID of the tunnel to delete.
+ * --forcebooleanoptional
+   * Skip the confirmation prompt.
+
+Caution
+
+Deleting a tunnel is permanent and cannot be undone. Any active connections
+through the tunnel will be terminated.
+
+npx wrangler tunnel delete f70ff985-a4ef-4643-bbbc-4a0ed4fc8415
+
+Are you sure you want to delete tunnel "f70ff985-a4ef-4643-bbbc-4a0ed4fc8415"? This action cannot be undone. (y/n)Deleting tunnel f70ff985-a4ef-4643-bbbc-4a0ed4fc8415Tunnel deleted.
+
+The following global flags work on every command:
+
+ * --helpboolean
+   * Show help.
+ * --configstring(not supported by Pages)
+   * Path to yourWrangler configuration file [./wrangler-configuration-8.txt].
+ * --cwdstring
+   * Run as if Wrangler was started in the specified directory instead of the
+     current working directory.
+
+--------------------------------------------------------------------------------
+
+
+TUNNEL INFO
+
+./wrangler-tunnel.txt
+
+Display details about a Cloudflare Tunnel, including its ID, name, status, and
+creation time.
+
+wrangler tunnel info <TUNNEL>
+
+ * TUNNELstringrequired
+   * The name or UUID of the tunnel to inspect.
+
+npx wrangler tunnel info f70ff985-a4ef-4643-bbbc-4a0ed4fc8415
+
+Getting tunnel detailsID: f70ff985-a4ef-4643-bbbc-4a0ed4fc8415Name: my-appStatus: healthyCreated: 2025-01-15T10:30:00ZType: cfd_tunnel
+
+The following global flags work on every command:
+
+ * --helpboolean
+   * Show help.
+ * --configstring(not supported by Pages)
+   * Path to yourWrangler configuration file [./wrangler-configuration-8.txt].
+ * --cwdstring
+   * Run as if Wrangler was started in the specified directory instead of the
+     current working directory.
+
+--------------------------------------------------------------------------------
+
+
+TUNNEL LIST
+
+./wrangler-tunnel.txt
+
+List all Cloudflare Tunnels in your account.
+
+wrangler tunnel list
+
+The output includes the tunnel ID, name, status, and creation date for each
+tunnel. Only non-deleted tunnels are shown.
+
+npx wrangler tunnel list
+
+Listing Cloudflare TunnelsID                                   Name       Status    Createdf70ff985-a4ef-4643-bbbc-4a0ed4fc8415 my-app     healthy   2025-01-15T10:30:00Z550e8400-e29b-41d4-a716-446655440000 api-tunnel inactive  2025-01-10T15:45:00Z
+
+The following global flags work on every command:
+
+ * --helpboolean
+   * Show help.
+ * --configstring(not supported by Pages)
+   * Path to yourWrangler configuration file [./wrangler-configuration-8.txt].
+ * --cwdstring
+   * Run as if Wrangler was started in the specified directory instead of the
+     current working directory.
+
+--------------------------------------------------------------------------------
+
+
+TUNNEL RUN
+
+./wrangler-tunnel.txt
+
+Run a Cloudflare Tunnel using thecloudflared
+[https://developers.cloudflare.com/tunnel/downloads/]daemon. This starts a
+persistent connection between your local machine and Cloudflare's network.
+
+wrangler tunnel run [TUNNEL] [OPTIONS]
+
+ * TUNNELstringoptional
+   * The name or UUID of the tunnel to run. Required unless--tokenis provided.
+ * --tokenstringoptional
+   * A tunnel token to use directly. Skips API authentication.
+ * --log-levelstring(default: info) optional
+   * Log level forcloudflared. Does not affect Wrangler logs (controlled
+     byWRANGLER_LOG). One of:debug,info,warn,error,fatal.
+
+Named tunnels areremotely managed— configure ingress rules (which local services
+to expose) in theCloudflare dashboard↗︎
+[https://dash.cloudflare.com/?to=/:account/tunnels]or via the API before running
+the tunnel.
+
+There are two ways to run a tunnel:
+
+By tunnel name or ID(fetches the token via the API):
+
+npx wrangler tunnel run my-app
+
+By token(no API authentication needed — useful for CI/CD or remote servers):
+
+npx wrangler tunnel run --token eyJhIjoiNGE2MjY...
+
+Note
+
+The tunnel token is passed tocloudflaredvia theTUNNEL_TOKENenvironment variable
+rather than CLI arguments, preventing it from appearing in process listings.
+
+PressCtrl+Cto stop the tunnel. Wrangler will send a graceful shutdown signal
+tocloudflaredbefore exiting.
+
+The following global flags work on every command:
+
+ * --helpboolean
+   * Show help.
+ * --configstring(not supported by Pages)
+   * Path to yourWrangler configuration file [./wrangler-configuration-8.txt].
+ * --cwdstring
+   * Run as if Wrangler was started in the specified directory instead of the
+     current working directory.
+
+--------------------------------------------------------------------------------
+
+
+TUNNEL QUICK-START
+
+./wrangler-tunnel.txt
+
+Start a free, temporary tunnel without a Cloudflare account usingQuick Tunnels
+[https://developers.cloudflare.com/tunnel/get-started/quick-tunnels/]. This is
+useful for quick demos, testing webhooks, or sharing local development servers.
+
+wrangler tunnel quick-start <URL>
+
+ * URLstringrequired
+   * The local URL to expose (for example,http://localhost:8080).
+
+The tunnel is assigned a random*.trycloudflare.comsubdomain and lasts for the
+duration of the process.
+
+npx wrangler tunnel quick-start http://localhost:8080
+
+Starting quick tunnel to http://localhost:8080...Your tunnel URL: https://random-words-here.trycloudflare.com
+
+Note
+
+Quick tunnels are anonymous and temporary — they do not appear in your account's
+tunnel list and cannot be configured. For production use, create a named tunnel
+withwrangler tunnel create.
+
+The following global flags work on every command:
+
+ * --helpboolean
+   * Show help.
+ * --configstring(not supported by Pages)
+   * Path to yourWrangler configuration file [./wrangler-configuration-8.txt].
+ * --cwdstring
+   * Run as if Wrangler was started in the specified directory instead of the
+     current working directory.
+
+PreviousSecrets Store [./wrangler-secrets-store.txt]NextVectorize
+[./wrangler-vectorize-2.txt]
+
+Was this helpful?
+
+YesNo
+Edit page
+[https://github.com/cloudflare/cloudflare-docs/edit/production/src/content/docs/workers/wrangler/commands/tunnel.mdx]Report
+issue [https://github.com/cloudflare/cloudflare-docs/issues/new/choose]

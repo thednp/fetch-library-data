@@ -1,0 +1,33 @@
+gsap
+
+version: 3.15.1
+
+last updated: 2026-12-09T19:18:50.386Z
+
+--------------------------------------------------------------------------------
+
+## Pages
+
+- [Animate Anything](./gsap-index.txt) — https://gsap.com/
+- [Core](./gsap-core.txt) — https://gsap.com/core
+- [Plugins](./gsap-plugins.txt) — https://gsap.com/docs/v3/Plugins
+- [Scroll](./gsap-scroll.txt) — https://gsap.com/scroll
+- [ScrollTrigger](./gsap-scrolltrigger.txt) — https://gsap.com/docs/v3/Plugins/ScrollTrigger
+- [ScrollSmoother](./gsap-scrollsmoother.txt) — https://gsap.com/docs/v3/Plugins/ScrollSmoother
+- [ScrollTo](./gsap-scrolltoplugin.txt) — https://gsap.com/docs/v3/Plugins/ScrollToPlugin
+- [SVG](./gsap-svg.txt) — https://gsap.com/svg
+- [DrawSVG](./gsap-drawsvgplugin.txt) — https://gsap.com/docs/v3/Plugins/DrawSVGPlugin
+- [MorphSVG](./gsap-morphsvgplugin.txt) — https://gsap.com/docs/v3/Plugins/MorphSVGPlugin
+- [MotionPath](./gsap-motionpathplugin.txt) — https://gsap.com/docs/v3/Plugins/MotionPathPlugin
+- [MotionPathHelper](./gsap-motionpathhelper.txt) — https://gsap.com/docs/v3/Plugins/MotionPathHelper
+- [UI](./gsap-ui.txt) — https://gsap.com/ui
+- [Flip](./gsap-flip.txt) — https://gsap.com/docs/v3/Plugins/Flip
+- [Draggable](./gsap-draggable.txt) — https://gsap.com/docs/v3/Plugins/Draggable
+- [Inertia](./gsap-inertiaplugin.txt) — https://gsap.com/docs/v3/Plugins/InertiaPlugin
+- [Observer](./gsap-observer.txt) — https://gsap.com/docs/v3/Plugins/Observer
+- [Text](./gsap-text.txt) — https://gsap.com/text
+- [SplitText](./gsap-splittext.txt) — https://gsap.com/docs/v3/Plugins/SplitText
+- [ScrambleText](./gsap-scrambletextplugin.txt) — https://gsap.com/docs/v3/Plugins/ScrambleTextPlugin
+- [Physics2D](./gsap-physics2dplugin.txt) — https://gsap.com/docs/v3/Plugins/Physics2DPlugin
+- [PhysicsProps](./gsap-physicspropsplugin.txt) — https://gsap.com/docs/v3/Plugins/PhysicsPropsPlugin
+- [GSDevTools](./gsap-gsdevtools.txt) — https://gsap.com/docs/v3/Plugins/GSDevTools

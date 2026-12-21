@@ -1,0 +1,134 @@
+1. Home [./wrangler-index.txt]
+ 2. /Workers [./wrangler-workers.txt]
+ 3. /Testing [./wrangler-testing.txt]
+ 4. /Vitest integration
+
+
+VITEST INTEGRATION
+
+Last updatedDec 2, 2026Copy as MarkdownView as Markdown [index.md]Agent setup
+[./wrangler-agent-setup.txt]
+OverviewOffline and local binding supportRun tests offline in CI
+
+
+For most users, Cloudflare recommends using the Workers Vitest integration for
+unit testing Workers andPages Functions
+[https://developers.cloudflare.com/pages/functions/]projects.Vitest↗︎
+[https://vitest.dev/]is a popular JavaScript testing framework featuring a fast
+watch mode, Jest compatibility, and default TypeScript support. Cloudflare
+provides the@cloudflare/vitest-pluginVite plugin, which runs your Vitest tests
+inside the Workers runtime.
+
+The Workers Vitest integration:
+
+ * Supports bothunit testsandintegration tests.
+ * Provides direct access to Workers runtime APIs and bindings.
+ * Implements isolated per-test-file storage.
+ * Runs tests in a local Workers runtime usingMiniflare
+   [./wrangler-miniflare.txt].
+ * Leverages Vitest's hot-module reloading for near instant reruns.
+ * Supports projects with multiple Workers.
+
+Write your first test
+
+[./wrangler-write-your-first-test.txt]
+
+If you use@cloudflare/vitest-pool-workers, refer toMigrate to Vitest plugin
+[./wrangler-migrate-to-vitest-plugin.txt].
+
+
+OFFLINE AND LOCAL BINDING SUPPORT
+
+./wrangler-vitest-integration.txt
+
+@cloudflare/vitest-pluginruns tests inside a localworkerdruntime. Miniflare
+simulates many storage and compute bindings without a network connection. Other
+bindings have limited local support or need aremote connection
+[./wrangler-local-development.txt]unless you mock them.
+
+BINDING                                     OFFLINE SUPPORT IN VITEST               NOTES AND TESTING STRATEGY
+KV,D1,R2,Durable Objects,Queues,Workflows   Simulated locally                       Usecloudflare:testhelpers [./wrangler-test-apis.txt]to apply
+                                                                                    D1 migrations, run Durable Object alarms, or inspect
+                                                                                    Workflows.
+Service Bindings,Rate Limiting              Simulated locally                       For service bindings, configure auxiliary Workers
+                                                                                    underminiflare.workersor override handlers
+                                                                                    withminiflare.serviceBindings.
+Email (send_email)                          Simulated locally, no delivery          Miniflarelogs outgoing emails and saves message content and
+                                                                                    attachments to local files
+                                                                                    [https://developers.cloudflare.com/email-service/observability/local-development/sending/].
+                                                                                    Spy onsend()to check payloads or mock errors.
+Static Assets (ASSETS)                      Direct binding calls                    Callenv.ASSETS.fetch()to serve configured local
+                                                                                    files.exports.default.fetch()calls the Worker handler
+                                                                                    directly and skips asset routing. UsecreateTestHarness()
+                                                                                    [./wrangler-test-server.txt]to test asset-first routing.
+Images                                      Limited local simulation                Thelocal simulator
+                                                                                    [./wrangler-binding-2.txt]supports.info()and a subset of
+                                                                                    transformations, such as resizing and rotation. Useremote:
+                                                                                    truefor the full Images API.
+Browser Run                                 Local Chrome or mock                    Local Chrome haslimited feature support
+                                                                                    [https://developers.cloudflare.com/browser-run/faq/#does-local-development-support-all-browser-run-features].
+                                                                                    For offline CI, cache Chrome before disconnecting and use
+                                                                                    local test pages, or mock the binding.
+Hyperdrive                                  Direct connection to a local database   UselocalConnectionStringto connect directly to a database
+                                                                                    that can run offline, or mock your database client. Aremote
+                                                                                    binding
+                                                                                    [https://developers.cloudflare.com/hyperdrive/configuration/local-development/#use-wrangler-dev-with-a-remote-binding]uses
+                                                                                    your deployed Hyperdrive configuration.
+Workers AI,Media Transformations            Remote only (mock offline)              These bindings connect remotely by default. Setremote:
+                                                                                    trueto suppress the configuration warning. Remote calls can
+                                                                                    incur usage charges.
+Vectorize,mTLS                              Remote only (mock offline)              Setremote: trueto connect. Omittingremotewarns and leaves
+                                                                                    the binding unavailable.
+
+For the full per-binding breakdown acrosswrangler dev, the Cloudflare Vite
+plugin, andwrangler dev --remote, refer toSupported bindings per development
+mode [./wrangler-bindings-per-env.txt].
+
+
+RUN TESTS OFFLINE IN CI
+
+./wrangler-vitest-integration.txt
+
+To run binding tests in CI without Cloudflare credentials or remote usage
+charges, disable the remote binding proxy and mock calls to remote-only
+bindings. For a fully offline run, alsomock outboundfetch()requests
+[./wrangler-mock-outbound-requests.txt]or use local resources. Disabling the
+proxy does not block network access.
+
+ 1. SetremoteBindings: falseincloudflareTest()to stop Vitest from starting a
+    remote proxy session. Do not setremote: falseon Workers AI, Media
+    Transformations, Vectorize, or mTLS bindings. Wrangler rejects that setting
+    because those bindings have no local implementation.
+    
+    vitest.config.tsts
+    
+    import { cloudflareTest } from "@cloudflare/vitest-plugin";import { defineConfig } from "vitest/config";export default defineConfig({	plugins: [		cloudflareTest({			remoteBindings: false,			wrangler: { configPath: "./wrangler.jsonc" },		}),	],});
+
+ 2. Stub the remote-only bindings withvi.spyOn()onenv, or inject test doubles
+    withwithEnv()fromcloudflare:workers. This example uses
+    the/aiand/vectorizeroutes from theAI and Vectorize Vitest recipe↗︎
+    [https://github.com/cloudflare/workers-sdk/tree/main/fixtures/vitest-plugin-examples/ai-vectorize].
+    It checks that each route calls its mock and returns the mocked result.
+    
+    test/offline.spec.jsjs
+    
+    import { env, exports } from "cloudflare:workers";import { afterEach, expect, it, vi } from "vitest";afterEach(() => {	vi.restoreAllMocks();});it("returns embeddings from the Workers AI mock", async () => {	const embeddings = {		shape: [2, 2],		data: [			[0.1, 0.2],			[0.3, 0.4],		],	};	const run = vi.spyOn(env.AI, "run").mockResolvedValue(embeddings);	const response = await exports.default.fetch("https://example.com/ai");	expect(run).toHaveBeenCalledExactlyOnceWith("@cf/baai/bge-base-en-v1.5", {		text: [			"This is a story about an orange cloud",			"This is a story about a llama",		],	});	expect(await response.json()).toEqual(embeddings);});it("returns a mutation ID from the Vectorize mock", async () => {	const result = { mutationId: "test-mutation" };	const upsert = vi.spyOn(env.VECTORIZE, "upsert").mockResolvedValue(result);	const response = await exports.default.fetch("https://example.com/vectorize");	expect(upsert).toHaveBeenCalledExactlyOnceWith([		expect.objectContaining({ id: "123" }),		expect.objectContaining({ id: "456" }),	]);	expect(await response.json()).toEqual(result);});
+    
+    test/offline.spec.tsts
+    
+    import { env, exports } from "cloudflare:workers";import { afterEach, expect, it, vi } from "vitest";afterEach(() => {	vi.restoreAllMocks();});it("returns embeddings from the Workers AI mock", async () => {  const embeddings = {    shape: [2, 2],    data: [      [0.1, 0.2],      [0.3, 0.4],    ],  };  const run = vi.spyOn(env.AI, "run").mockResolvedValue(embeddings);  const response = await exports.default.fetch("https://example.com/ai");  expect(run).toHaveBeenCalledExactlyOnceWith("@cf/baai/bge-base-en-v1.5", {    text: [      "This is a story about an orange cloud",      "This is a story about a llama",    ],  });  expect(await response.json()).toEqual(embeddings);});it("returns a mutation ID from the Vectorize mock", async () => {  const result = { mutationId: "test-mutation" };  const upsert = vi.spyOn(env.VECTORIZE, "upsert").mockResolvedValue(result);  const response = await exports.default.fetch("https://example.com/vectorize");  expect(upsert).toHaveBeenCalledExactlyOnceWith([    expect.objectContaining({ id: "123" }),    expect.objectContaining({ id: "456" }),  ]);  expect(await response.json()).toEqual(result);});
+
+ * For integration tests that need full static asset routing or want to swap a
+   binding for a dedicated mock Worker, usecreateTestHarness()
+   [./wrangler-test-server.txt]withbindingOverrides
+   [./wrangler-prepare-test-state.txt].
+
+PreviousOverview [./wrangler-testing.txt]NextWrite your first test
+[./wrangler-write-your-first-test.txt]
+
+Was this helpful?
+
+YesNo
+Edit page
+[https://github.com/cloudflare/cloudflare-docs/edit/production/src/content/docs/workers/testing/vitest-integration/index.mdx]Report
+issue [https://github.com/cloudflare/cloudflare-docs/issues/new/choose]

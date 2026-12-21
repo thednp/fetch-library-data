@@ -1,0 +1,142 @@
+1. Home [./wrangler-index.txt]
+ 2. /Workers [./wrangler-workers.txt]
+ 3. /Local development [./wrangler-local-development.txt]
+ 4. /Supported bindings
+
+
+SUPPORTED BINDINGS PER DEVELOPMENT MODE
+
+Last updatedNov 28, 2026Copy as MarkdownView as Markdown [index.md]Agent setup
+[./wrangler-agent-setup.txt]
+OverviewLocal developmentRemote development
+
+
+
+LOCAL DEVELOPMENT
+
+./wrangler-bindings-per-env.txt
+
+Local support: During local development, your Worker code runs locally. Bindings
+use local resources by default where they support them. You can use local
+bindings inwrangler dev [./wrangler-general.txt]and theCloudflare Vite plugin
+[./wrangler-vite-plugin.txt].
+
+Remote binding connections: Allows you to connect to remote resources on
+aper-binding basis [./wrangler-local-development.txt]. This is supported
+inwrangler dev [./wrangler-general.txt]and theCloudflare Vite plugin
+[./wrangler-vite-plugin.txt].
+
+BINDING                               LOCAL SUPPORT                          REMOTE BINDING CONNECTIONS
+AI                                    ❌                                      ✅
+Assets                                ✅                                      ❌
+Analytics Engine                      ✅                                      ✅
+Browser Run                           ✅1 [./wrangler-bindings-per-env.txt]   ✅
+D1                                    ✅                                      ✅
+Durable Objects                       ✅                                      ❌2 [./wrangler-bindings-per-env.txt]
+Containers                            ✅                                      ❌
+Email Bindings                        ✅3 [./wrangler-bindings-per-env.txt]   ✅
+Flagship                              ✅                                      ✅
+Hyperdrive                            ✅4 [./wrangler-bindings-per-env.txt]   ✅
+Images                                ✅5 [./wrangler-bindings-per-env.txt]   ✅
+KV                                    ✅                                      ✅
+Media Transformations                 ❌                                      ✅
+mTLS                                  ❌                                      ✅
+Queues                                ✅                                      ❌6 [./wrangler-bindings-per-env.txt]
+R2                                    ✅                                      ✅
+Rate Limiting                         ✅                                      ❌
+Service Bindings (multiple Workers)   ✅                                      ✅
+Stream                                ✅7 [./wrangler-bindings-per-env.txt]   ✅
+Vectorize                             ❌                                      ✅
+Workflows                             ✅                                      ❌2 [./wrangler-bindings-per-env.txt]
+
+For automated tests that need to run offline without Cloudflare credentials,
+refer toOffline and local binding support [./wrangler-vitest-integration.txt].
+
+
+REMOTE DEVELOPMENT
+
+./wrangler-bindings-per-env.txt
+
+During remote development, all of your Worker code is uploaded and executed on
+Cloudflare's infrastructure, and bindings always connect to remote resources.We
+recommend using local development with remote binding connections insteadfor
+faster iteration and debugging.
+
+Supported only inwrangler dev --remote [./wrangler-general.txt]- there isno Vite
+plugin equivalent.
+
+BINDING                               REMOTE DEVELOPMENT
+AI                                    ✅
+Assets                                ✅
+Analytics Engine                      ✅
+Browser Run                           ✅
+D1                                    ✅
+Durable Objects                       ✅
+Containers                            ❌
+Email Bindings                        ✅
+Flagship                              ✅
+Hyperdrive                            ✅
+Images                                ✅
+KV                                    ✅
+Media Transformations                 ✅
+mTLS                                  ✅
+Queues                                ❌
+R2                                    ✅
+Rate Limiting                         ✅
+Service Bindings (multiple Workers)   ✅
+Stream                                ✅
+Vectorize                             ✅
+Workflows                             ❌
+
+
+FOOTNOTES
+
+./wrangler-bindings-per-env.txt
+
+ 1. Local development runs Puppeteer, Playwright, Chrome DevTools Protocol
+    (CDP), and.quickAction()calls against local Chrome withlimited feature
+    support
+    [https://developers.cloudflare.com/browser-run/faq/#does-local-development-support-all-browser-run-features].
+    Wrangler downloads Chrome on first use if it is not already cached.
+    Setremote: trueto use Cloudflare's managed Browser Run service.↩
+    [./wrangler-bindings-per-env.txt]
+
+ 2. Refer toUsing remote resources with Durable Objects and Workflows
+    [./wrangler-local-development.txt]for recommended workarounds.↩
+    [./wrangler-bindings-per-env.txt]↩2 [./wrangler-bindings-per-env.txt]
+
+ 3. Local simulation logs outgoing emails and saves message content and
+    attachments to local files without delivering them. Refer toTest email
+    sending locally
+    [https://developers.cloudflare.com/email-service/observability/local-development/sending/].↩
+    [./wrangler-bindings-per-env.txt]
+
+ 4. SetlocalConnectionStringto connect directly to a database without
+    Hyperdrive. Setremote: trueto use your deployed configuration. Refer
+    toHyperdrive local development
+    [https://developers.cloudflare.com/hyperdrive/configuration/local-development/].↩
+    [./wrangler-bindings-per-env.txt]
+
+ 5. Local simulation supportsimage metadata and a subset of transformations
+    [./wrangler-binding-2.txt]. Setremote: truefor the full Images API.↩
+    [./wrangler-bindings-per-env.txt]
+
+ 6. remote: truedoes not make Queue producer bindings send to deployed queues in
+    local development. Messages stay in thelocal Queues environment
+    [https://developers.cloudflare.com/queues/configuration/local-development/].↩
+    [./wrangler-bindings-per-env.txt]
+
+ 7. Local simulation stores videos without transcoding them and does not
+    supportcreateDirectUpload(). Refer toStream binding local development
+    [./wrangler-bindings-3.txt]for other limitations.↩
+    [./wrangler-bindings-per-env.txt]
+
+PreviousShare a local dev server [./wrangler-local-dev-tunnels.txt]NextOverview
+[./wrangler-configuration.txt]
+
+Was this helpful?
+
+YesNo
+Edit page
+[https://github.com/cloudflare/cloudflare-docs/edit/production/src/content/docs/workers/local-development/bindings-per-env.mdx]Report
+issue [https://github.com/cloudflare/cloudflare-docs/issues/new/choose]

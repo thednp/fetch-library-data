@@ -1,0 +1,231 @@
+1. Home [./wrangler-index.txt]
+ 2. /Workers [./wrangler-workers.txt]
+ 3. / …
+    Testing [./wrangler-testing.txt]Vitest integration
+    [./wrangler-vitest-integration.txt]
+ 4. /Migration guides
+ 5. /Migrate from Vitest 3 to Vitest 4
+
+
+MIGRATE FROM VITEST 3 TO VITEST 4
+
+Last updatedNov 30, 2026Copy as MarkdownView as Markdown [index.md]Agent setup
+[./wrangler-agent-setup.txt]
+OverviewUpdate your dependenciesUpdate your configuration with the codemodReview
+the configuration changesRemove isolatedStorage and singleWorkerUpdate your test
+filesUpdate deprecated cloudflare:test importsReplace fetchMockMigrate test
+files with a coding agentUpstream Vitest 4 changesRelated resources
+
+
+@cloudflare/vitest-pool-workersv0.13.0 adds support forVitest 4↗︎
+[https://vitest.dev/blog/vitest-4]. v0.12.x is the last version to support
+Vitest 3.x. It continues to work if you are not ready to migrate.
+
+Note
+
+This guide applies to@cloudflare/vitest-pool-workersversion 0.x. To migrate to
+version 1, refer toMigrate to Vitest plugin
+[./wrangler-migrate-to-vitest-plugin.txt].
+
+Version 0.13.0 rearchitects the integration around a Vite plugin model. This
+change breaks the configuration API, but it also resolves a number of issues
+that were not fixable under the previous architecture:
+
+ * Library imports that previously required SSR optimizer workarounds, such as
+   Stripe, now resolve without extra configuration.
+ * Bare Node.js specifiers such asnode:urlnow resolve in test files.
+ * nodejs_compat_v2and Node.js module flags are enabled automatically during
+   tests, matching production behavior.
+ * Theprovidedata channel is no longer limited to ~8 KB. It now uses WebSocket
+   messages.
+ * By default, local storage is isolated per test file instead of per test,
+   consistent with standard Vitest behavior.
+ * The Vitest UI works correctly with Workers tests.
+
+This guide covers migrating an existing project from v0.12.x to v0.13.x.
+
+
+UPDATE YOUR DEPENDENCIES
+
+./wrangler-migrate-from-vitest-3-to-vitest-4.txt
+
+Install Vitest 4 and the latest version of@cloudflare/vitest-pool-workers:
+
+npmyarnpnpmbun
+
+npm i -D vitest@^4.1.0 @cloudflare/vitest-pool-workers
+
+yarn add -D vitest@^4.1.0 @cloudflare/vitest-pool-workers
+
+pnpm add -D vitest@^4.1.0 @cloudflare/vitest-pool-workers
+
+bun add -d vitest@^4.1.0 @cloudflare/vitest-pool-workers
+
+@cloudflare/vitest-pool-workersalso
+requires@vitest/runnerand@vitest/snapshotat^4.1.0. Both ship as dependencies
+ofvitest, so installingvitest@^4.1.0satisfies them.
+
+
+UPDATE YOUR CONFIGURATION WITH THE CODEMOD
+
+./wrangler-migrate-from-vitest-3-to-vitest-4.txt
+
+A codemod updates yourvitest.config.tsto the new plugin API automatically. After
+installing the package, run:
+
+npmyarnpnpm
+
+npx jscodeshift -t node_modules/@cloudflare/vitest-pool-workers/dist/codemods/vitest-v3-to-v4.mjs vitest.config.ts
+
+yarn jscodeshift -t node_modules/@cloudflare/vitest-pool-workers/dist/codemods/vitest-v3-to-v4.mjs vitest.config.ts
+
+pnpm jscodeshift -t node_modules/@cloudflare/vitest-pool-workers/dist/codemods/vitest-v3-to-v4.mjs vitest.config.ts
+
+To run the codemod without installing the package first, point it at the
+published version:
+
+npmyarnpnpm
+
+npx jscodeshift -t https://unpkg.com/@cloudflare/vitest-pool-workers/dist/codemods/vitest-v3-to-v4.mjs --parser=ts vitest.config.ts
+
+yarn jscodeshift -t https://unpkg.com/@cloudflare/vitest-pool-workers/dist/codemods/vitest-v3-to-v4.mjs --parser=ts vitest.config.ts
+
+pnpm jscodeshift -t https://unpkg.com/@cloudflare/vitest-pool-workers/dist/codemods/vitest-v3-to-v4.mjs --parser=ts vitest.config.ts
+
+Note
+
+The codemod only updatesvitest.config.ts, and it does not remove options that
+are no longer supported. Changes to your test files,
+includingcloudflare:testimport updates, must be made manually. The remaining
+sections describe those changes.
+
+
+REVIEW THE CONFIGURATION CHANGES
+
+./wrangler-migrate-from-vitest-3-to-vitest-4.txt
+
+defineWorkersProjectanddefineWorkersConfigfrom@cloudflare/vitest-pool-workers/confighave
+both been removed. They are replaced by acloudflareTest()Vite plugin exported
+from@cloudflare/vitest-pool-workers, with options previously nested
+undertest.poolOptions.workerspassed directly tocloudflareTest().
+
+The codemod migrates configurations that usedefineWorkersProject. If your
+configuration usesdefineWorkersConfig, or callsdefineWorkersProjectwith a
+function instead of an object, the codemod cannot transform it. Apply the change
+manually using the following example.
+
+Before:
+
+vitest.config.tsts
+
+import { defineWorkersProject } from "@cloudflare/vitest-pool-workers/config";export default defineWorkersProject({	test: {		poolOptions: {			workers: {				wrangler: { configPath: "./wrangler.jsonc" },			},		},	},});
+
+After:
+
+vitest.config.tsts
+
+import { cloudflareTest } from "@cloudflare/vitest-pool-workers";import { defineConfig } from "vitest/config";export default defineConfig({	plugins: [		cloudflareTest({			wrangler: { configPath: "./wrangler.jsonc" },		}),	],});
+
+
+REMOVEISOLATEDSTORAGEANDSINGLEWORKER
+
+./wrangler-migrate-from-vitest-3-to-vitest-4.txt
+
+The codemod copies yourtest.poolOptions.workersoptions intocloudflareTest().
+After running it, removeisolatedStorageandsingleWorker. The integration ignores
+both options at runtime, and TypeScript reports them as unknown properties when
+you specify them directly in a type-checkedcloudflareTest()options object
+literal.
+
+By default, storage isolation follows Vitest's per-file model. To share local
+storage across test files, pass--max-workers=1 --no-isolateto the Vitest command
+in yourpackage.json.
+
+Breaking change: per-test to per-file storage isolation
+
+In Vitest 3 (@cloudflare/vitest-pool-workersv0.12.x),isolatedStorage:
+trueautomatically rolled back storage after every individualtest()orit()block.
+In Vitest 4 (v0.13.0 and later), tests within the same file share local KV, R2,
+D1, Durable Object, and Cache API state. LeavingisolatedStorage: truein place
+does not restore per-test rollback.
+
+If tests in the same file affect each other after migrating, refer toClean up
+state between tests in the same file [./wrangler-isolation-and-concurrency.txt].
+
+
+UPDATE YOUR TEST FILES
+
+./wrangler-migrate-from-vitest-3-to-vitest-4.txt
+
+The following changes must be made manually to your test files.
+
+
+UPDATE DEPRECATEDCLOUDFLARE:TESTIMPORTS
+
+./wrangler-migrate-from-vitest-3-to-vitest-4.txt
+
+TheenvandSELFexports fromcloudflare:testare deprecated in favor
+ofcloudflare:workers. Replaceimport { env, SELF } from
+"cloudflare:test"withimport { env, exports } from
+"cloudflare:workers".exports.default.fetch()behaves the same asSELF.fetch(),
+except that it does not expose Assets. To test Assets, use theenv.ASSETSbinding
+or write an integration test usingstartDevWorker()
+[./wrangler-unstable_startworker.txt]. The deprecated exports still work, so
+this change is recommended rather than required.
+
+- import { env, SELF } from "cloudflare:test";+ import { env, exports } from "cloudflare:workers";  it("dispatches fetch event", async () => {-   const response = await SELF.fetch("https://example.com");+   const response = await exports.default.fetch("https://example.com");  });
+
+
+REPLACE FETCHMOCK
+
+./wrangler-migrate-from-vitest-3-to-vitest-4.txt
+
+Theimport { fetchMock } from "cloudflare:test"import has been removed.
+MockglobalThis.fetchdirectly or use ecosystem libraries such asMSW↗︎
+[https://mswjs.io/]. Refer to therequest mocking example↗︎
+[https://github.com/cloudflare/workers-sdk/blob/1aee99059d6025c7ea8ef88b3ea421922eee6354/fixtures/vitest-pool-workers-examples/request-mocking/test/imperative.test.ts]for
+a complete example.
+
+
+MIGRATE TEST FILES WITH A CODING AGENT
+
+./wrangler-migrate-from-vitest-3-to-vitest-4.txt
+
+To handle the test file changes automatically, give the following prompt to a
+coding agent:
+
+Prompt for your coding agenttxt
+
+Migrate my @cloudflare/vitest-pool-workers tests from v0.12.x to v0.13.x (Vitest 4).1. Run the codemod to update vitest.config.ts: `npx jscodeshift -t https://unpkg.com/@cloudflare/vitest-pool-workers/dist/codemods/vitest-v3-to-v4.mjs --parser=ts vitest.config.ts`2. Replace all `import { env, SELF } from "cloudflare:test"` with `import { env, exports } from "cloudflare:workers"`. Replace uses of `SELF.fetch()` with `exports.default.fetch()`.3. Remove all uses of `fetchMock` imported from `cloudflare:test`. Replace with direct mocks on `globalThis.fetch`, or with MSW if the project already uses it.4. Remove `isolatedStorage` and `singleWorker` from `cloudflareTest()` in `vitest.config.ts`. If tests relied on per-test rollback or shared storage across files, follow the guidance in [Remove `isolatedStorage` and `singleWorker`](#remove-isolatedstorage-and-singleworker).5. Update any test files affected by upstream Vitest 4 breaking changes. Refer to the migration guide at https://vitest.dev/guide/migration#vitest-4 for the full list of changes.
+
+
+UPSTREAM VITEST 4 CHANGES
+
+./wrangler-migrate-from-vitest-3-to-vitest-4.txt
+
+For breaking changes in Vitest 4 itself that may affect your tests, refer to
+theVitest 4 migration guide↗︎ [https://vitest.dev/guide/migration#vitest-4]. If
+you run into issues, open a discussion on theworkers-sdk GitHub repository↗︎
+[https://github.com/cloudflare/workers-sdk/discussions].
+
+
+RELATED RESOURCES
+
+./wrangler-migrate-from-vitest-3-to-vitest-4.txt
+ * Write your first test [./wrangler-write-your-first-test.txt]- Write unit and
+   integration tests for Workers.
+ * Configuration [./wrangler-configuration-6.txt]- Reference for
+   thecloudflareTest()plugin options.
+ * Isolation and concurrency [./wrangler-isolation-and-concurrency.txt]-
+   Understand per-file storage isolation and intra-file cleanup patterns.
+
+PreviousMigrate to Vitest plugin
+[./wrangler-migrate-to-vitest-plugin.txt]NextMigrate from Miniflare 2's test
+environments [./wrangler-migrate-from-miniflare-2.txt]
+
+Was this helpful?
+
+YesNo
+Edit page
+[https://github.com/cloudflare/cloudflare-docs/edit/production/src/content/docs/workers/testing/vitest-integration/migration-guides/migrate-from-vitest-3-to-vitest-4.mdx]Report
+issue [https://github.com/cloudflare/cloudflare-docs/issues/new/choose]

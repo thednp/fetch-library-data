@@ -1,0 +1,403 @@
+version
+latest
+(v5.12.8)v5.12.8v5.11.3v5.10.0v5.9.0v5.8.5v5.7.4v5.6.2v5.5.0v5.4.0v5.3.3v5.2.2v5.1.0v5.0.0v4.29.1v3.29.5
+Search⌘K
+
+Overview
+
+ * Introduction [./fastify-latest.txt]
+
+Guides
+
+ * Guides [./fastify-guides.txt]
+ * Getting Started [./fastify-getting-started.txt]
+ * Recommendations [./fastify-recommendations.txt]
+ * Database [./fastify-database.txt]
+ * Testing [./fastify-testing.txt]
+ * How to write a good plugin [./fastify-write-plugin.txt]
+ * Should you use Fastify in a serverless platform? [./fastify-serverless.txt]
+ * V5 Migration Guide [./fastify-migration-guide-v5.txt]
+ * V4 Migration Guide [./fastify-migration-guide-v4.txt]
+ * V3 Migration Guide [./fastify-migration-guide-v3.txt]
+ * Benchmarking [./fastify-benchmarking.txt]
+ * Detecting When Clients Abort [./fastify-detecting-when-clients-abort.txt]
+ * Fluent Schema [./fastify-fluent-schema.txt]
+ * History behind prototype poisoning [./fastify-prototype-poisoning.txt]
+ * Ecosystem [./fastify-ecosystem.txt]
+ * Contributing To Fastify [./fastify-contributing.txt]
+ * Fastify Style Guide [./fastify-style-guide.txt]
+ * Delay Accepting Requests [./fastify-delay-accepting-requests.txt]
+ * How to write your own type provider [./fastify-write-type-provider.txt]
+ * The hitchhiker's guide to plugins [./fastify-plugins-guide.txt]
+
+Reference
+
+ * Reference [./fastify-reference.txt]
+ * Content-Type Parser [./fastify-contenttypeparser.txt]
+ * Decorators [./fastify-decorators.txt]
+ * Encapsulation [./fastify-encapsulation.txt]
+ * Errors [./fastify-errors.txt]
+ * Factory [./fastify-server.txt]
+ * Hooks [./fastify-hooks.txt]
+ * HTTP/2 [./fastify-http2.txt]
+ * Lifecycle [./fastify-lifecycle.txt]
+ * Logging [./fastify-logging.txt]
+ * Long Term Support [./fastify-lts.txt]
+ * Middleware [./fastify-middleware.txt]
+ * Plugins [./fastify-plugins.txt]
+ * Reply [./fastify-reply.txt]
+ * Request [./fastify-request.txt]
+ * Routes [./fastify-routes.txt]
+ * Technical Principles [./fastify-principles.txt]
+ * Type Providers [./fastify-type-providers.txt]
+ * TypeScript [./fastify-typescript.txt]
+ * Validation and Serialization [./fastify-validation-and-serialization.txt]
+ * Warnings [./fastify-warnings.txt]
+
+Select documentation version
+latest
+(v5.12.8)v5.12.8v5.11.3v5.10.0v5.9.0v5.8.5v5.7.4v5.6.2v5.5.0v5.4.0v5.3.3v5.2.2v5.1.0v5.0.0v4.29.1v3.29.5
+Search
+Navigation
+
+Overview
+
+ * Introduction [./fastify-latest.txt]
+
+Guides
+
+ * Guides [./fastify-guides.txt]
+ * Getting Started [./fastify-getting-started.txt]
+ * Recommendations [./fastify-recommendations.txt]
+ * Database [./fastify-database.txt]
+ * Testing [./fastify-testing.txt]
+ * How to write a good plugin [./fastify-write-plugin.txt]
+ * Should you use Fastify in a serverless platform? [./fastify-serverless.txt]
+ * V5 Migration Guide [./fastify-migration-guide-v5.txt]
+ * V4 Migration Guide [./fastify-migration-guide-v4.txt]
+ * V3 Migration Guide [./fastify-migration-guide-v3.txt]
+ * Benchmarking [./fastify-benchmarking.txt]
+ * Detecting When Clients Abort [./fastify-detecting-when-clients-abort.txt]
+ * Fluent Schema [./fastify-fluent-schema.txt]
+ * History behind prototype poisoning [./fastify-prototype-poisoning.txt]
+ * Ecosystem [./fastify-ecosystem.txt]
+ * Contributing To Fastify [./fastify-contributing.txt]
+ * Fastify Style Guide [./fastify-style-guide.txt]
+ * Delay Accepting Requests [./fastify-delay-accepting-requests.txt]
+ * How to write your own type provider [./fastify-write-type-provider.txt]
+ * The hitchhiker's guide to plugins [./fastify-plugins-guide.txt]
+
+Reference
+
+ * Reference [./fastify-reference.txt]
+ * Content-Type Parser [./fastify-contenttypeparser.txt]
+ * Decorators [./fastify-decorators.txt]
+ * Encapsulation [./fastify-encapsulation.txt]
+ * Errors [./fastify-errors.txt]
+ * Factory [./fastify-server.txt]
+ * Hooks [./fastify-hooks.txt]
+ * HTTP/2 [./fastify-http2.txt]
+ * Lifecycle [./fastify-lifecycle.txt]
+ * Logging [./fastify-logging.txt]
+ * Long Term Support [./fastify-lts.txt]
+ * Middleware [./fastify-middleware.txt]
+ * Plugins [./fastify-plugins.txt]
+ * Reply [./fastify-reply.txt]
+ * Request [./fastify-request.txt]
+ * Routes [./fastify-routes.txt]
+ * Technical Principles [./fastify-principles.txt]
+ * Type Providers [./fastify-type-providers.txt]
+ * TypeScript [./fastify-typescript.txt]
+ * Validation and Serialization [./fastify-validation-and-serialization.txt]
+ * Warnings [./fastify-warnings.txt]
+
+On this page
+ * Welcome [./fastify-style-guide.txt]
+ * Who is this guide for? [./fastify-style-guide.txt]
+ * Before you write [./fastify-style-guide.txt]
+ * Consider your Audience [./fastify-style-guide.txt]
+ * Get straight to the point [./fastify-style-guide.txt]
+ * Avoid adding video or image content [./fastify-style-guide.txt]
+ * Avoid plagiarism [./fastify-style-guide.txt]
+ * Word Choice [./fastify-style-guide.txt]
+ * When to use the second person “you” as the pronoun
+   [./fastify-style-guide.txt]
+ * When to avoid the second person “you” as the pronoun
+   [./fastify-style-guide.txt]
+ * Avoid using contractions [./fastify-style-guide.txt]
+ * Avoid using condescending terms [./fastify-style-guide.txt]
+ * Starting with a verb [./fastify-style-guide.txt]
+ * Grammatical moods [./fastify-style-guide.txt]
+ * Use active voice instead of passive [./fastify-style-guide.txt]
+ * Writing Style [./fastify-style-guide.txt]
+ * Documentation titles [./fastify-style-guide.txt]
+ * Hyperlinks [./fastify-style-guide.txt]
+
+docs [./fastify-latest.txt]latest/Guides/Style-Guide
+
+
+
+FASTIFY STYLE GUIDE
+
+
+WELCOME
+
+Welcome toFastify Style Guide. This guide is here to provide you with a
+conventional writing style for users writing developer documentation on our Open
+Source framework. Each topic is precise and well explained to help you write
+documentation users can easily understand and implement.
+
+
+WHO IS THIS GUIDE FOR?
+
+This guide is for anyone who loves to build with Fastify or wants to contribute
+to our documentation. You do not need to be an expert in writing technical
+documentation. This guide is here to help you.
+
+Visit thecontribute [https://fastify.dev/contribute/]page on our website or read
+theCONTRIBUTING.md
+[https://github.com/fastify/fastify/blob/main/CONTRIBUTING.md]file on GitHub to
+join our Open Source folks.
+
+
+BEFORE YOU WRITE
+
+You need to know the following:
+
+ * JavaScript
+ * Node.js
+ * Git
+ * GitHub
+ * Markdown
+ * HTTP
+ * NPM
+
+
+CONSIDER YOUR AUDIENCE
+
+Before you start writing, think about your audience. In this case, your audience
+should already know HTTP, JavaScript, NPM, and Node.js. It is necessary to keep
+your readers in mind because they are the ones consuming your content. You want
+to give as much useful information as possible. Consider the vital things they
+need to know and how they can understand them. Use words and references that
+readers can relate to easily. Ask for feedback from the community, it can help
+you write better documentation that focuses on the user and what you want to
+achieve.
+
+
+GET STRAIGHT TO THE POINT
+
+Give your readers a clear and precise action to take. Start with what is most
+important. This way, you can help them find what they need faster. Mostly,
+readers tend to read the first content on a page, and many will not scroll
+further.
+
+Example
+
+Less like this: Colons are very important to register a parametric path. It lets
+the framework know there is a new parameter created. You can place the colon
+before the parameter name so the parametric path can be created.
+
+More Like this: To register a parametric path, put a colon before the parameter
+name. Using a colon lets the framework know it is a parametric path and not a
+static path.
+
+
+AVOID ADDING VIDEO OR IMAGE CONTENT
+
+Do not add videos or screenshots to the documentation. It is easier to keep
+under version control. Videos and images will eventually end up becoming
+outdated as new updates keep developing. Instead, make a referral link or a
+YouTube video. You can add links by using[Title](www.websitename.com)in the
+markdown.
+
+Example
+
+To learn more about hooks, see [Fastify hooks](https://fastify.dev/docs/latest/Reference/Hooks/).
+
+Result:
+
+> To learn more about hooks, seeFastify hooks [./fastify-hooks.txt].
+
+
+AVOID PLAGIARISM
+
+Make sure you avoid copying other people’s work. Keep it as original as
+possible. You can learn from what they have done and reference where it is from
+if you use a particular quote from their work.
+
+
+WORD CHOICE
+
+There are a few things you need to use and avoid when writing your documentation
+to improve readability for readers and make documentation neat, direct, and
+clean.
+
+
+WHEN TO USE THE SECOND PERSON “YOU” AS THE PRONOUN
+
+When writing articles or guides, your content should communicate directly to
+readers in the second person (“you”) addressed form. It is easier to give them
+direct instruction on what to do on a particular topic. To see an example, visit
+thePlugins Guide [./fastify-plugins-guide.txt].
+
+Example
+
+Less like this: we can use the following plugins.
+
+More like this: You can use the following plugins.
+
+> According toWikipedia [./fastify-style-guide.txt],Youis usually a second
+> person pronoun. Also, used to refer to an indeterminate person, as a more
+> common alternative to a very formal indefinite pronoun.
+
+
+WHEN TO AVOID THE SECOND PERSON “YOU” AS THE PRONOUN
+
+One of the main rules of formal writing such as reference documentation, or API
+documentation, is to avoid the second person (“you”) or directly addressing the
+reader.
+
+Example
+
+Less like this: You can use the following recommendation as an example.
+
+More like this: As an example, the following recommendations should be
+referenced.
+
+To view a live example, refer to theDecorators
+[./fastify-decorators.txt]reference document.
+
+
+AVOID USING CONTRACTIONS
+
+Contractions are the shortened version of written and spoken forms of a word,
+i.e. using “don’t” instead of “do not”. Avoid contractions to provide a more
+formal tone.
+
+
+AVOID USING CONDESCENDING TERMS
+
+Condescending terms are words that include:
+
+ * Just
+ * Easy
+ * Simply
+ * Basically
+ * Obviously
+
+The reader may not find it easy to use Fastify’s framework and plugins; avoid
+words that make it sound simple, easy, offensive, or insensitive. Not everyone
+who reads the documentation has the same level of understanding.
+
+
+STARTING WITH A VERB
+
+Mostly start your description with a verb, which makes it simple and precise for
+the reader to follow. Prefer using present tense because it is easier to read
+and understand than the past or future tense.
+
+Example
+
+Less like this: There is a need for Node.js to be installed before you can be
+able to use Fastify.
+
+More like this: Install Node.js to make use of Fastify.
+
+
+GRAMMATICAL MOODS
+
+Grammatical moods are a great way to express your writing. Avoid sounding too
+bossy while making a direct statement. Know when to switch between indicative,
+imperative, and subjunctive moods.
+
+Indicative- Use when making a factual statement or question.
+
+Example: Since there is no testing framework available, “Fastify recommends ways
+to write tests”.
+
+Imperative- Use when giving instructions, actions, commands, or when you write
+your headings.
+
+Example: Install dependencies before starting development.
+
+Subjunctive- Use when making suggestions, hypotheses, or non-factual statements.
+
+Example: Reading the documentation on our website is recommended to get
+comprehensive knowledge of the framework.
+
+
+USEACTIVEVOICE INSTEAD OFPASSIVE
+
+Using active voice is a more compact and direct way of conveying your
+documentation.
+
+Example
+
+Passive: The node dependencies and packages are installed by npm.
+
+Active: npm installs packages and node dependencies.
+
+
+WRITING STYLE
+
+
+DOCUMENTATION TITLES
+
+When creating a new guide, API, or reference in the/docs/directory, use short
+titles that best describe the topic of your documentation. Name your files in
+kebab-cases and avoid Raw or camelCase. To learn more about kebab-case you can
+visit this medium article onCase Styles
+[https://medium.com/better-programming/string-case-styles-camel-pascal-snake-and-kebab-case-981407998841].
+
+Examples:
+
+> hook-and-plugins.md,
+
+adding-test-plugins.md,
+
+removing-requests.md.
+
+
+HYPERLINKS
+
+Hyperlinks should have a clear title of what they reference. Here is how your
+hyperlink should look:
+
+<!-- More like this -->// Add clear & brief description[Fastify Plugins] (https://fastify.dev/docs/latest/Plugins/)<!--Less like this -->// incomplete description[Fastify] (https://fastify.dev/docs/latest/Plugins/)// Adding title in link brackets[](https://fastify.dev/docs/latest/Plugins/ "fastify plugin")// Empty title[](https://fastify.dev/docs/latest/Plugins/)// Adding links localhost URLs instead of using code strings (``)[http://localhost:3000/](http://localhost:3000/)
+
+Include in your documentation as many essential references as possible, but
+avoid having numerous links when writing for beginners to avoid distractions.
+
+← Previous
+Contributing To Fastify
+[./fastify-contributing.txt] Next →
+Delay Accepting Requests
+[./fastify-delay-accepting-requests.txt]
+Reading time 6 min read
+View as Markdown [https://fastify.dev/docs/latest/Guides/Style-Guide.md]
+Contribute Edit this page
+[https://github.com/fastify/fastify/edit/main/docs/Guides/Style-Guide.md]
+
+On this page
+
+ * Welcome [./fastify-style-guide.txt]
+ * Who is this guide for? [./fastify-style-guide.txt]
+ * Before you write [./fastify-style-guide.txt]
+ * Consider your Audience [./fastify-style-guide.txt]
+ * Get straight to the point [./fastify-style-guide.txt]
+ * Avoid adding video or image content [./fastify-style-guide.txt]
+ * Avoid plagiarism [./fastify-style-guide.txt]
+ * Word Choice [./fastify-style-guide.txt]
+ * When to use the second person “you” as the pronoun
+   [./fastify-style-guide.txt]
+ * When to avoid the second person “you” as the pronoun
+   [./fastify-style-guide.txt]
+ * Avoid using contractions [./fastify-style-guide.txt]
+ * Avoid using condescending terms [./fastify-style-guide.txt]
+ * Starting with a verb [./fastify-style-guide.txt]
+ * Grammatical moods [./fastify-style-guide.txt]
+ * Use active voice instead of passive [./fastify-style-guide.txt]
+ * Writing Style [./fastify-style-guide.txt]
+ * Documentation titles [./fastify-style-guide.txt]
+ * Hyperlinks [./fastify-style-guide.txt]

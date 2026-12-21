@@ -1,0 +1,739 @@
+Was this page helpful?
+
+
+ * Get Started
+   * TS for the New Programmer [./typescript-typescript-from-scratch.txt]
+   * TypeScript for JS Programmers [./typescript-typescript-in-5-minutes.txt]
+   * TS for Java/C# Programmers [./typescript-typescript-in-5-minutes-oop.txt]
+   * TS for Functional Programmers
+     [./typescript-typescript-in-5-minutes-func.txt]
+   * TypeScript Tooling in 5 minutes
+     [./typescript-typescript-tooling-in-5-minutes.txt]
+ * Handbook
+   * The TypeScript Handbook [./typescript-intro.txt]
+   * The Basics [./typescript-basic-types.txt]
+   * Everyday Types [./typescript-everyday-types.txt]
+   * Narrowing [./typescript-narrowing.txt]
+   * More on Functions [./typescript-functions.txt]
+   * Object Types [./typescript-objects.txt]
+   * Type Manipulation
+     * Creating Types from Types [./typescript-types-from-types.txt]
+     * Generics [./typescript-generics.txt]
+     * Keyof Type Operator [./typescript-keyof-types.txt]
+     * Typeof Type Operator [./typescript-typeof-types.txt]
+     * Indexed Access Types [./typescript-indexed-access-types.txt]
+     * Conditional Types [./typescript-conditional-types.txt]
+     * Mapped Types [./typescript-mapped-types.txt]
+     * Template Literal Types [./typescript-template-literal-types.txt]
+   * Classes [./typescript-classes.txt]
+   * Modules [./typescript-modules.txt]
+ * Reference
+   * Utility Types [./typescript-utility-types.txt]
+   * Cheat Sheets [./typescript-cheatsheets.txt]
+   * Decorators [./typescript-decorators.txt]
+   * Declaration Merging [./typescript-declaration-merging.txt]
+   * Enums [./typescript-enums.txt]
+   * Iterators and Generators [./typescript-iterators-and-generators.txt]
+   * JSX [./typescript-jsx.txt]
+   * Mixins [./typescript-mixins.txt]
+   * Namespaces [./typescript-namespaces.txt]
+   * Namespaces and Modules [./typescript-namespaces-and-modules.txt]
+   * Symbols [./typescript-symbols.txt]
+   * Triple-Slash Directives [./typescript-triple-slash-directives.txt]
+   * Type Compatibility [./typescript-type-compatibility.txt]
+   * Type Inference [./typescript-type-inference.txt]
+   * Variable Declaration [./typescript-variable-declarations.txt]
+ * Modules Reference
+   * Introduction [./typescript-introduction.txt]
+   * Theory [./typescript-theory.txt]
+   * Guides
+     * Choosing Compiler Options [./typescript-choosing-compiler-options.txt]
+   * Reference [./typescript-reference.txt]
+   * Appendices
+     * ESM/CJS Interoperability [./typescript-esm-cjs-interop.txt]
+ * Tutorials
+   * ASP.NET Core [./typescript-asp-net-core.txt]
+   * Gulp [./typescript-gulp.txt]
+   * DOM Manipulation [./typescript-dom-manipulation.txt]
+   * Migrating from JavaScript [./typescript-migrating-from-javascript.txt]
+   * Using Babel with TypeScript [./typescript-babel-with-typescript.txt]
+ * What's New
+   * TypeScript 6.0
+     [https://www.typescriptlang.org/docs/handbook/release-notes/typescript-6-0.html]
+   * TypeScript 5.9
+     [https://www.typescriptlang.org/docs/handbook/release-notes/typescript-5-9.html]
+   * TypeScript 5.8
+     [https://www.typescriptlang.org/docs/handbook/release-notes/typescript-5-8.html]
+   * TypeScript 5.7
+     [https://www.typescriptlang.org/docs/handbook/release-notes/typescript-5-7.html]
+   * TypeScript 5.6
+     [https://www.typescriptlang.org/docs/handbook/release-notes/typescript-5-6.html]
+   * TypeScript 5.5
+     [https://www.typescriptlang.org/docs/handbook/release-notes/typescript-5-5.html]
+   * TypeScript 5.4
+     [https://www.typescriptlang.org/docs/handbook/release-notes/typescript-5-4.html]
+   * TypeScript 5.3
+     [https://www.typescriptlang.org/docs/handbook/release-notes/typescript-5-3.html]
+   * TypeScript 5.2
+     [https://www.typescriptlang.org/docs/handbook/release-notes/typescript-5-2.html]
+   * TypeScript 5.1
+     [https://www.typescriptlang.org/docs/handbook/release-notes/typescript-5-1.html]
+   * TypeScript 5.0
+     [https://www.typescriptlang.org/docs/handbook/release-notes/typescript-5-0.html]
+   * TypeScript 4.9
+     [https://www.typescriptlang.org/docs/handbook/release-notes/typescript-4-9.html]
+   * TypeScript 4.8
+     [https://www.typescriptlang.org/docs/handbook/release-notes/typescript-4-8.html]
+   * TypeScript 4.7
+     [https://www.typescriptlang.org/docs/handbook/release-notes/typescript-4-7.html]
+   * TypeScript 4.6
+     [https://www.typescriptlang.org/docs/handbook/release-notes/typescript-4-6.html]
+   * TypeScript 4.5
+     [https://www.typescriptlang.org/docs/handbook/release-notes/typescript-4-5.html]
+   * TypeScript 4.4
+     [https://www.typescriptlang.org/docs/handbook/release-notes/typescript-4-4.html]
+   * TypeScript 4.3
+     [https://www.typescriptlang.org/docs/handbook/release-notes/typescript-4-3.html]
+   * TypeScript 4.2
+     [https://www.typescriptlang.org/docs/handbook/release-notes/typescript-4-2.html]
+   * TypeScript 4.1
+     [https://www.typescriptlang.org/docs/handbook/release-notes/typescript-4-1.html]
+   * TypeScript 4.0
+     [https://www.typescriptlang.org/docs/handbook/release-notes/typescript-4-0.html]
+   * TypeScript 3.9
+     [https://www.typescriptlang.org/docs/handbook/release-notes/typescript-3-9.html]
+   * TypeScript 3.8
+     [https://www.typescriptlang.org/docs/handbook/release-notes/typescript-3-8.html]
+   * TypeScript 3.7
+     [https://www.typescriptlang.org/docs/handbook/release-notes/typescript-3-7.html]
+   * TypeScript 3.6
+     [https://www.typescriptlang.org/docs/handbook/release-notes/typescript-3-6.html]
+   * TypeScript 3.5
+     [https://www.typescriptlang.org/docs/handbook/release-notes/typescript-3-5.html]
+   * TypeScript 3.4
+     [https://www.typescriptlang.org/docs/handbook/release-notes/typescript-3-4.html]
+   * TypeScript 3.3
+     [https://www.typescriptlang.org/docs/handbook/release-notes/typescript-3-3.html]
+   * TypeScript 3.2
+     [https://www.typescriptlang.org/docs/handbook/release-notes/typescript-3-2.html]
+   * TypeScript 3.1
+     [https://www.typescriptlang.org/docs/handbook/release-notes/typescript-3-1.html]
+   * TypeScript 3.0
+     [https://www.typescriptlang.org/docs/handbook/release-notes/typescript-3-0.html]
+   * TypeScript 2.9
+     [https://www.typescriptlang.org/docs/handbook/release-notes/typescript-2-9.html]
+   * TypeScript 2.8
+     [https://www.typescriptlang.org/docs/handbook/release-notes/typescript-2-8.html]
+   * TypeScript 2.7
+     [https://www.typescriptlang.org/docs/handbook/release-notes/typescript-2-7.html]
+   * TypeScript 2.6
+     [https://www.typescriptlang.org/docs/handbook/release-notes/typescript-2-6.html]
+   * TypeScript 2.5
+     [https://www.typescriptlang.org/docs/handbook/release-notes/typescript-2-5.html]
+   * TypeScript 2.4
+     [https://www.typescriptlang.org/docs/handbook/release-notes/typescript-2-4.html]
+   * TypeScript 2.3
+     [https://www.typescriptlang.org/docs/handbook/release-notes/typescript-2-3.html]
+   * TypeScript 2.2
+     [https://www.typescriptlang.org/docs/handbook/release-notes/typescript-2-2.html]
+   * TypeScript 2.1
+     [https://www.typescriptlang.org/docs/handbook/release-notes/typescript-2-1.html]
+   * TypeScript 2.0
+     [https://www.typescriptlang.org/docs/handbook/release-notes/typescript-2-0.html]
+   * TypeScript 1.8
+     [https://www.typescriptlang.org/docs/handbook/release-notes/typescript-1-8.html]
+   * TypeScript 1.7
+     [https://www.typescriptlang.org/docs/handbook/release-notes/typescript-1-7.html]
+   * TypeScript 1.6
+     [https://www.typescriptlang.org/docs/handbook/release-notes/typescript-1-6.html]
+   * TypeScript 1.5
+     [https://www.typescriptlang.org/docs/handbook/release-notes/typescript-1-5.html]
+   * TypeScript 1.4
+     [https://www.typescriptlang.org/docs/handbook/release-notes/typescript-1-4.html]
+   * TypeScript 1.3
+     [https://www.typescriptlang.org/docs/handbook/release-notes/typescript-1-3.html]
+   * TypeScript 1.1
+     [https://www.typescriptlang.org/docs/handbook/release-notes/typescript-1-1.html]
+ * Declaration Files
+   * Introduction [./typescript-introduction-2.txt]
+   * Declaration Reference [./typescript-by-example.txt]
+   * Library Structures [./typescript-library-structures.txt]
+   * .d.ts Templates
+     * Modules .d.ts [./typescript-module-d-ts.txt]
+     * Module: Plugin [./typescript-module-plugin-d-ts.txt]
+     * Module: Class [./typescript-module-class-d-ts.txt]
+     * Module: Function [./typescript-module-function-d-ts.txt]
+     * Global .d.ts [./typescript-global-d-ts.txt]
+     * Global: Modifying Module [./typescript-global-modifying-module-d-ts.txt]
+   * Do's and Don'ts [./typescript-do-s-and-don-ts.txt]
+   * Deep Dive [./typescript-deep-dive.txt]
+   * Publishing [./typescript-publishing.txt]
+   * Consumption [./typescript-consumption.txt]
+ * JavaScript
+   * JS Projects Utilizing TypeScript [./typescript-intro-to-js-ts.txt]
+   * Type Checking JavaScript Files
+     [./typescript-type-checking-javascript-files.txt]
+   * JSDoc Reference [./typescript-jsdoc-supported-types.txt]
+   * Creating .d.ts Files from .js files [./typescript-dts-from-js.txt]
+ * Project Configuration
+   * What is a tsconfig.json [./typescript-tsconfig-json.txt]
+   * Compiler Options in MSBuild [./typescript-compiler-options-in-msbuild.txt]
+   * TSConfig Reference [./typescript-tsconfig.txt]
+   * tsc CLI Options [./typescript-compiler-options.txt]
+   * Project References [./typescript-project-references.txt]
+   * Integrating with Build Tools
+     [./typescript-integrating-with-build-tools.txt]
+   * Configuring Watch [./typescript-configuring-watch.txt]
+   * Nightly Builds [./typescript-nightly-builds.txt]
+
+
+MODULES - CHOOSING COMPILER OPTIONS
+
+
+./typescript-choosing-compiler-options.txtI’M WRITING AN APP
+
+A single tsconfig.json can only represent a single environment, both in terms of
+what globals are available and in terms of how modules behave. If your app
+contains server code, DOM code, web worker code, test code, and code to be
+shared by all of those, each of those should have its own tsconfig.json,
+connected withproject references [./typescript-project-references.txt]. Then,
+use this guide once for each tsconfig.json. For library-like projects within an
+app, especially ones that need to run in multiple runtime environments, use the
+“I’m writing a library [./typescript-choosing-compiler-options.txt]” section.
+
+
+./typescript-choosing-compiler-options.txtI’M USING A BUNDLER
+
+In addition to adopting the following settings, it’s also recommendednotto set{
+"type": "module" }or use.mtsfiles in bundler projects for now.Some bundlers
+[https://andrewbranch.github.io/interop-test/#synthesizing-default-exports-for-cjs-modules]adopt
+different ESM/CJS interop behavior under these circumstances, which TypeScript
+cannot currently analyze with"moduleResolution": "bundler". Seeissue #54102
+[https://github.com/microsoft/TypeScript/issues/54102]for more information.
+
+
+            
+json
+            
+
+                
+{
+                
+"compilerOptions": {
+                
+// This is not a complete template; it only
+                
+// shows relevant module-related settings.
+                
+// Be sure to set other important options
+                
+// like `target`, `lib`, and `strict`.
+                
+
+                
+// Required
+                
+"module": "esnext",
+                
+"moduleResolution": "bundler",
+                
+"esModuleInterop": true,
+                
+
+                
+// Consult your bundler’s documentation
+                
+"customConditions": ["module"],
+                
+
+                
+// Recommended
+                
+"noEmit": true, // or `emitDeclarationOnly`
+                
+"allowImportingTsExtensions": true,
+                
+"allowArbitraryExtensions": true,
+                
+"verbatimModuleSyntax": true, // or `isolatedModules`
+                
+  }
+                
+}
+
+          
+
+
+./typescript-choosing-compiler-options.txtI’M COMPILING AND RUNNING THE OUTPUTS
+IN NODE.JS
+
+Remember to set"type": "module"or use.mtsfiles if you intend to emit ES modules.
+
+
+            
+json
+            
+
+                
+{
+                
+"compilerOptions": {
+                
+// This is not a complete template; it only
+                
+// shows relevant module-related settings.
+                
+// Be sure to set other important options
+                
+// like `target`, `lib`, and `strict`.
+                
+
+                
+// Required
+                
+"module": "nodenext",
+                
+
+                
+// Implied by `"module": "nodenext"`:
+                
+// "moduleResolution": "nodenext",
+                
+// "esModuleInterop": true,
+                
+// "target": "esnext",
+                
+
+                
+// Recommended
+                
+"verbatimModuleSyntax": true,
+                
+  }
+                
+}
+
+          
+
+
+./typescript-choosing-compiler-options.txtI’M USING TS-NODE
+
+ts-node attempts to be compatible with the same code and the same tsconfig.json
+settings that can be used tocompile and run the JS outputs in Node.js
+[./typescript-choosing-compiler-options.txt]. Refer tots-node documentation
+[https://typestrong.org/ts-node/]for more details.
+
+
+./typescript-choosing-compiler-options.txtI’M USING TSX
+
+Whereas ts-node makes minimal modifications to Node.js’s module system by
+default,tsx [https://github.com/esbuild-kit/tsx]behaves more like a bundler,
+allowing extensionless/index module specifiers and arbitrary mixing of ESM and
+CJS. Use the same settings for tsx as youwould for a bundler
+[./typescript-choosing-compiler-options.txt].
+
+
+./typescript-choosing-compiler-options.txtI’M WRITING ES MODULES FOR THE
+BROWSER, WITH NO BUNDLER OR MODULE COMPILER
+
+TypeScript does not currently have options dedicated to this scenario, but you
+can approximate them by using a combination of thenodenextESM module resolution
+algorithm andpathsas a substitute for URL and import map support.
+
+
+            
+json
+            
+
+                
+// tsconfig.json
+                
+{
+                
+"compilerOptions": {
+                
+// This is not a complete template; it only
+                
+// shows relevant module-related settings.
+                
+// Be sure to set other important options
+                
+// like `target`, `lib`, and `strict`.
+                
+
+                
+// Combined with `"type": "module"` in a local package.json,
+                
+// this enforces including file extensions on relative path imports.
+                
+"module": "nodenext",
+                
+"paths": {
+                
+// Point TS to local types for remote URLs:
+                
+"https://esm.sh/lodash@4.17.21": ["./node_modules/@types/lodash/index.d.ts"],
+                
+// Optional: point bare specifier imports to an empty file
+                
+// to prohibit importing from node_modules specifiers not listed here:
+                
+"*": ["./empty-file.ts"]
+                
+    }
+                
+  }
+                
+}
+
+          
+
+This setup allows explicitly listed HTTPS imports to use locally-installed type
+declaration files, while erroring on imports that would normally resolve in
+node_modules:
+
+
+            
+ts
+            
+
+                
+import {} from"lodash";
+                
+//             ^^^^^^^^
+                
+// File '/project/empty-file.ts' is not a module. ts(2306)
+
+          
+
+Alternatively, you can useimport maps [https://github.com/WICG/import-maps]to
+explicitly map a list of bare specifiers to URLs in the browser, while relying
+onnodenext’s default node_modules lookups, or onpaths, to direct TypeScript to
+type declaration files for those bare specifier imports:
+
+
+            
+html
+            
+
+                
+<scripttype="importmap">
+                
+{
+                
+  "imports": {
+                
+    "lodash": "https://esm.sh/lodash@4.17.21"
+                
+  }
+                
+}
+                
+</script>
+
+          
+
+
+            
+ts
+            
+
+                
+import {} from"lodash";
+                
+// Browser: https://esm.sh/lodash@4.17.21
+                
+// TypeScript: ./node_modules/@types/lodash/index.d.ts
+
+          
+
+
+./typescript-choosing-compiler-options.txtI’M WRITING A LIBRARY
+
+Choosing compilation settings as a library author is a fundamentally different
+process from choosing settings as an app author. When writing an app, settings
+are chosen that reflect the runtime environment or bundler—typically a single
+entity with known behavior. When writing a library, you would ideally check your
+code underall possiblelibrary consumer compilation settings. Since this is
+impractical, you can instead use the strictest possible settings, since
+satisfying those tends to satisfy all others.
+
+
+            
+json
+            
+
+                
+{
+                
+"compilerOptions": {
+                
+"module": "node18",
+                
+"target": "es2020", // set to the *lowest* target you support
+                
+"strict": true,
+                
+"verbatimModuleSyntax": true,
+                
+"declaration": true,
+                
+"sourceMap": true,
+                
+"declarationMap": true,
+                
+"rootDir": "src",
+                
+"outDir": "dist"
+                
+  }
+                
+}
+
+          
+
+Let’s examine why we picked each of these settings:
+
+ * module: "node18". When a codebase is compatible with Node.js’s module system,
+   it almost always works in bundlers as well. If you’re using a third-party
+   emitter to emit ESM outputs, ensure that you set"type": "module"in your
+   package.json so TypeScript checks your code as ESM, which uses a stricter
+   module resolution algorithm in Node.js than CommonJS does. As an example,
+   let’s look at what would happen if a library were to compile
+   with"moduleResolution": "bundler":
+   
+   
+                   
+   ts
+                   
+   
+                       
+   export*from"./utils";
+   
+                 
+   
+   Assuming./utils.ts(or./utils/index.ts) exists, a bundler would be fine with
+   this code, so"moduleResolution": "bundler"doesn’t complain. Compiled
+   with"module": "esnext", the output JavaScript for this export statement will
+   look exactly the same as the input. If that JavaScript were published to npm,
+   it would be usable by projects that use a bundler, but it would cause an
+   error when run in Node.js:
+   
+   
+                   
+   
+                       
+   Error [ERR_MODULE_NOT_FOUND]: Cannot find module '.../node_modules/dependency/utils' imported from .../node_modules/dependency/index.js
+                       
+   Did you mean to import ./utils.js?
+   
+                 
+   
+   On the other hand, if we had written:
+   
+   
+                   
+   ts
+                   
+   
+                       
+   export*from"./utils.js";
+   
+                 
+   
+   This would produce output that works both in Node.jsandin bundlers.
+   
+   In short,"moduleResolution": "bundler"is infectious, allowing code that only
+   works in bundlers to be produced. Likewise,"moduleResolution": "nodenext"is
+   only checking that the output works in Node.js, but in most cases, module
+   code that works in Node.js will work in other runtimes and in bundlers.
+
+ * target: "es2020". Setting this value to thelowestECMAScript version that you
+   intend to support ensures the emitted code will not use language features
+   introduced in a later version. Sincetargetalso implies a corresponding value
+   forlib, this also ensures you don’t access globals that may not be available
+   in older environments.
+
+ * strict: true. Without this, you may write type-level code that ends up in
+   your output.d.tsfiles and errors when a consumer compiles withstrictenabled.
+   For example, thisextendsclause:
+   
+   
+                   
+   ts
+                   
+   
+                       
+   exportinterfaceSuper {
+                       
+   foo: string;
+                       
+   }
+                       
+   exportinterfaceSubextendsSuper {
+                       
+   foo: string | undefined;
+                       
+   }
+   
+                 
+   
+   is only an error understrictNullChecks. On the other hand, it’s very
+   difficult to write code that errors only whenstrictisdisabled, so it’s highly
+   recommended for libraries to compile withstrict.
+
+ * verbatimModuleSyntax: true. This setting protects against a few
+   module-related pitfalls that can cause problems for library consumers. First,
+   it prevents writing any import statements that could be interpreted
+   ambiguously based on the user’s value
+   ofesModuleInteroporallowSyntheticDefaultImports. Previously, it was often
+   suggested that libraries compile withoutesModuleInterop, since its use in
+   libraries could force users to adopt it too. However, it’s also possible to
+   write imports that only workwithoutesModuleInterop, so neither value for the
+   setting guarantees portability for libraries.verbatimModuleSyntaxdoes provide
+   such a guarantee.1 [./typescript-choosing-compiler-options.txt]Second, it
+   prevents the use ofexport defaultin modules that will be emitted as CommonJS,
+   which can require bundler users and Node.js ESM users to consume the module
+   differently. See the appendix onESM/CJS Interop
+   [./typescript-esm-cjs-interop.txt]for more details.
+
+ * declaration: trueemits type declaration files alongside the output
+   JavaScript. This is needed for consumers of the library to have any type
+   information.
+
+ * sourceMap: trueanddeclarationMap: trueemit source maps for the output
+   JavaScript and type declaration files, respectively. These are only useful if
+   the library also ships its source (.ts) files. By shipping source maps and
+   source files, consumers of the library will be able to debug the library code
+   somewhat more easily. By shipping declaration maps and source files,
+   consumers will be able to see the original TypeScript sources when they run
+   Go To Definition on imports from the libraries. Both of these represent a
+   tradeoff between developer experience and library size, so it’s up to you
+   whether to include them.
+
+ * rootDir: "src"andoutDir: "dist". Using a separate output directory is always
+   a good idea, but it’snecessaryfor libraries that publish their input files.
+   Otherwise,extension substitution [./typescript-reference.txt]will cause the
+   library’s consumers to load the library’s.tsfiles instead of.d.tsfiles,
+   causing type errors and performance problems.
+
+
+./typescript-choosing-compiler-options.txtCONSIDERATIONS FOR BUNDLING LIBRARIES
+
+If you’re using a bundler to emit your library, then all your (non-externalized)
+imports will be processed by the bundler with known behavior, not by your users’
+unknowable environments. In this case, you can use"module":
+"esnext"and"moduleResolution": "bundler", but only with two caveats:
+
+ 1. TypeScript cannot model module resolution when some files are bundled and
+    some are externalized. When bundling libraries with dependencies, it’s
+    common to bundle the first-party library source code into a single file, but
+    leave imports of external dependencies as real imports in the bundled
+    output. This essentially means module resolution is split between the
+    bundler and the end user’s environment. To model this in TypeScript, you
+    would want to process bundled imports with"moduleResolution": "bundler"and
+    externalized imports with"moduleResolution": "nodenext"(or with multiple
+    options to check that everything will work in a range of end-user
+    environments). But TypeScript cannot be configured to use two different
+    module resolution settings in the same compilation. As a consequence,
+    using"moduleResolution": "bundler"may allow imports of externalized
+    dependencies that would work in a bundler but are unsafe in Node.js. On the
+    other hand, using"moduleResolution": "nodenext"may impose overly strict
+    requirements on bundled imports.
+
+ 2. You must ensure that your declaration files get bundled as well. Recall
+    thefirst rule of declaration files [./typescript-theory.txt]: every
+    declaration file represents exactly one JavaScript file. If you
+    use"moduleResolution": "bundler"and use a bundler to emit an ESM bundle
+    while usingtscto emit many individual declaration files, your declaration
+    files may cause errors when consumed under"module": "nodenext". For example,
+    an input file like:
+    
+    
+                    
+    ts
+                    
+    
+                        
+    import { Component } from"./extensionless-relative-import";
+    
+                  
+    
+    will have its import erased by the JS bundler, but produce a declaration
+    file with an identical import statement. That import statement, however,
+    will contain an invalid module specifier in Node.js, since it’s missing a
+    file extension. For Node.js users, TypeScript will error on the declaration
+    file and infect types referencingComponentwithany, assuming the dependency
+    will crash at runtime.
+    
+    If your TypeScript bundler does not produce bundled declaration files,
+    use"moduleResolution": "nodenext"to ensure that the imports preserved in
+    your declaration files will be compatible with end-users’ TypeScript
+    settings. Even better, consider not bundling your library.
+
+
+./typescript-choosing-compiler-options.txtNOTES ON DUAL-EMIT SOLUTIONS
+
+A single TypeScript compilation (whether emitting or just type checking) assumes
+that each input file will only produce one output file. Even iftscisn’t emitting
+anything, the type checking it performs on imported names rely on knowledge
+about how the output file will behave at runtime, based on the module- and
+emit-related options set in the tsconfig.json. While third-party emitters are
+generally safe to use in combination withtsctype checking as long astsccan be
+configured to understand what the other emitter will emit, any solution that
+emits two different sets of outputs with different module formats while only
+type checking once leaves (at least) one of the outputs unchecked. Because
+external dependencies may expose different APIs to CommonJS and ESM consumers,
+there’s no configuration you can use to guarantee in a single compilation that
+both outputs will be type-safe. In practice, most dependencies follow best
+practices and dual-emit outputs work. Running tests andstatic analysis
+[https://npmjs.com/package/@arethetypeswrong/cli]against all output bundles
+before publishing significantly reduces the chance of a serious problem going
+unnoticed.
+
+--------------------------------------------------------------------------------
+
+ 1. verbatimModuleSyntaxcan only work when the JS emitter emits the same module
+    kind astscwould given the tsconfig.json, source file extension, and
+    package.json"type". The option works by enforcing that
+    theimport/requirewritten is identical to theimport/requireemitted. Any
+    configuration that produces both an ESM and a CJS output from the same
+    source file is fundamentally incompatible withverbatimModuleSyntax, since
+    its whole purpose is to prevent you from writingimportanywhere that
+    arequirewould be emitted.verbatimModuleSyntaxcan also be defeated by
+    configuring a third-party emitter to emit a different module kind
+    thantscwould—for example, by setting"module": "esnext"in tsconfig.json while
+    configuring Babel to emit CommonJS.↩
+    [./typescript-choosing-compiler-options.txt]
+
+
+ON THIS PAGE
+
+ * I’m writing an app [./typescript-choosing-compiler-options.txt]
+   * I’m using a bundler [./typescript-choosing-compiler-options.txt]
+   * I’m compiling and running the outputs in Node.js
+     [./typescript-choosing-compiler-options.txt]
+   * I’m using ts-node [./typescript-choosing-compiler-options.txt]
+   * I’m using tsx [./typescript-choosing-compiler-options.txt]
+   * I’m writing ES modules for the browser, with no bundler or module compiler
+     [./typescript-choosing-compiler-options.txt]
+ * I’m writing a library [./typescript-choosing-compiler-options.txt]
+   * Considerations for bundling libraries
+     [./typescript-choosing-compiler-options.txt]
+   * Notes on dual-emit solutions [./typescript-choosing-compiler-options.txt]
+
+
+IS THIS PAGE HELPFUL?
+
+YesNo
+
+The TypeScript docs are an open source project. Help us improve these pagesby
+sending a Pull Request
+[https://github.com/microsoft/TypeScript-Website/blob/v2/packages/documentation/copy/en/modules-reference/guides/Choosing
+Compiler Options.md]❤
+
+
+Contributors to this page:
+
+AB
+TM

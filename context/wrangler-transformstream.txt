@@ -1,0 +1,147 @@
+1. Home [./wrangler-index.txt]
+ 2. /Workers [./wrangler-workers.txt]
+ 3. / …
+    Runtime APIs [./wrangler-runtime-apis.txt]
+ 4. /Streams [./wrangler-streams-2.txt]
+ 5. /TransformStream
+
+
+TRANSFORMSTREAM
+
+Last updatedApr 23, 2026Copy as MarkdownView as Markdown [index.md]Agent setup
+[./wrangler-agent-setup.txt]
+OverviewBackgroundConstructorPropertiesIdentityTransformStreamConstructorPropertiesFixedLengthStreamConstructorPropertiesRelated
+resources
+
+
+
+BACKGROUND
+
+./wrangler-transformstream.txt
+
+A transform stream consists of a pair of streams: a writable stream, known as
+its writable side, and a readable stream, known as its readable side. Writes to
+the writable side result in new data being made available for reading from the
+readable side.
+
+Workers currently only implements an identity transform stream, a type of
+transform stream which forwards all chunks written to its writable side to its
+readable side, without any changes.
+
+--------------------------------------------------------------------------------
+
+
+CONSTRUCTOR
+
+./wrangler-transformstream.txt
+
+let { readable, writable } = new TransformStream();
+
+ * TransformStream()TransformStream
+   
+   * Returns a new identity transform stream.
+
+
+PROPERTIES
+
+./wrangler-transformstream.txt
+ * readableReadableStream
+   * An instance of aReadableStream.
+ * writableWritableStream
+   * An instance of aWritableStream.
+
+--------------------------------------------------------------------------------
+
+
+IDENTITYTRANSFORMSTREAM
+
+./wrangler-transformstream.txt
+
+The current implementation ofTransformStreamin the Workers platform is not
+current compliant with theStreams Standard↗︎
+[https://streams.spec.whatwg.org/#transform-stream]and we will soon be making
+changes to the implementation to make it conform with the specification. In
+preparation for doing so, we have introduced theIdentityTransformStreamclass
+that implements behavior identical to the currentTransformStreamclass. This type
+of stream forwards all chunks of byte data (in the form ofTypedArrays) written
+to its writable side to its readable side, without any changes.
+
+TheIdentityTransformStreamreadable side supportsbring your own buffer (BYOB)
+reads↗︎
+[https://developer.mozilla.org/en-US/docs/Web/API/ReadableStreamBYOBReader].
+
+
+CONSTRUCTOR
+
+./wrangler-transformstream.txt
+
+let { readable, writable } = new IdentityTransformStream();
+
+ * IdentityTransformStream()IdentityTransformStream
+   
+   * Returns a new identity transform stream.
+
+
+PROPERTIES
+
+./wrangler-transformstream.txt
+ * readableReadableStream
+   * An instance of aReadableStream.
+ * writableWritableStream
+   * An instance of aWritableStream.
+
+--------------------------------------------------------------------------------
+
+
+FIXEDLENGTHSTREAM
+
+./wrangler-transformstream.txt
+
+TheFixedLengthStreamis a specialization ofIdentityTransformStreamthat limits the
+total number of bytes that the stream will passthrough. It is useful primarily
+because, when usingFixedLengthStreamto produce either aResponseorRequest, the
+fixed length of the stream will be used as theContent-Lengthheader value as
+opposed to use chunked encoding when using any other type of stream. An error
+will occur if too many, or too few bytes are written through the stream.
+
+
+CONSTRUCTOR
+
+./wrangler-transformstream.txt
+
+let { readable, writable } = new FixedLengthStream(1000);
+
+ * FixedLengthStream(length)FixedLengthStream
+   
+   * Returns a new identity transform stream.
+   * lengthmaybe anumberorbigintwith a maximum value of2^53 - 1.
+
+
+PROPERTIES
+
+./wrangler-transformstream.txt
+ * readableReadableStream
+   * An instance of aReadableStream.
+ * writableWritableStream
+   * An instance of aWritableStream.
+
+--------------------------------------------------------------------------------
+
+
+RELATED RESOURCES
+
+./wrangler-transformstream.txt
+ * Streams [./wrangler-streams-2.txt]
+ * Transform Streams in the WHATWG Streams API specification↗︎
+   [https://streams.spec.whatwg.org/#transform-stream]
+
+PreviousReadableStream DefaultReader
+[./wrangler-readablestreamdefaultreader.txt]NextWritableStream
+[./wrangler-writablestream.txt]
+
+Was this helpful?
+
+YesNo
+Edit page
+[https://github.com/cloudflare/cloudflare-docs/edit/production/src/content/docs/workers/runtime-apis/streams/transformstream.mdx]Report
+issue [https://github.com/cloudflare/cloudflare-docs/issues/new/choose]

@@ -1,0 +1,140 @@
+1. Home [./wrangler-index.txt]
+ 2. /Workers [./wrangler-workers.txt]
+ 3. / …
+    Runtime APIs [./wrangler-runtime-apis.txt]
+ 4. /Streams [./wrangler-streams-2.txt]
+ 5. /ReadableStream
+
+
+READABLESTREAM
+
+Last updatedSep 5, 2026Copy as MarkdownView as Markdown [index.md]Agent setup
+[./wrangler-agent-setup.txt]
+OverviewBackgroundPropertiesMethodsPipeToOptionsStatic methodsRelated resources
+
+
+
+BACKGROUND
+
+./wrangler-readablestream.txt
+
+AReadableStreamis returned by thereadableproperty insideTransformStream
+[./wrangler-transformstream.txt].
+
+
+PROPERTIES
+
+./wrangler-readablestream.txt
+ * lockedboolean
+   * A Boolean value that indicates if the readable stream is locked to a
+     reader.
+
+
+METHODS
+
+./wrangler-readablestream.txt
+
+ * pipeTo(destinationWritableStream, optionsPipeToOptions): Promise<void>
+   
+   * Pipes the readable stream to a given writable streamdestinationand returns
+     a promise that is fulfilled when thewriteoperation succeeds or rejects it
+     if the operation fails.
+
+ * pipeThrough(transformStream, optionsPipeToOptions): ReadableStream
+   
+   * Pipes the readable stream to the writable side of a givenTransformStream
+     [./wrangler-transformstream.txt]and returns the transform's readable side,
+     so that calls can be chained.optionsaccepts the same values aspipeTo().
+
+ * getReader(optionsObject): ReadableStreamDefaultReader
+   
+   * Gets an instance ofReadableStreamDefaultReaderand locks theReadableStreamto
+     that reader instance. This method accepts an object argument indicating
+     options. The only supported option ismode, which can be set tobyobto create
+     aReadableStreamBYOBReader [./wrangler-readablestreambyobreader.txt], as
+     shown here:
+
+let reader = readable.getReader({ mode: 'byob' });
+
+ * cancel(reasonstringoptional): Promise<void>
+   
+   * Cancels the stream.reasonis an optional human-readable string indicating
+     the reason for cancellation.reasonwill be passed to the underlying source’s
+     cancel algorithm. Any data not yet read is lost.
+
+ * tee(): [ReadableStream, ReadableStream]
+   
+   * Locks the stream and returns an array of two newReadableStreaminstances,
+     each of which reads the same data as the original stream. Backpressure to
+     the underlying source follows the branch with the most unread data, which
+     avoids unbounded buffering when one branch reads more slowly than the
+     other, as long as the underlying source responds to backpressure. Refer
+     toworkerd's streams documentation↗︎
+     [https://github.com/cloudflare/workerd/blob/main/src/workerd/api/streams/README.md#tee-behavior]for
+     implementation details.
+
+ * values(optionsObject): AsyncIterableIterator
+   
+   * Returns an async iterator that reads and consumes the chunks of the stream.
+     This method accepts an object argument indicating options. The only
+     supported option ispreventCancel, which, whentrue, prevents the stream from
+     being canceled when the iterator exits early (for example, from
+     abreakstatement). AReadableStreamis also async iterable directly:
+
+for await (const chunk of readable) {	console.log(chunk);}
+
+for await (const chunk of readable) {  console.log(chunk);}
+
+
+PIPETOOPTIONS
+
+./wrangler-readablestream.txt
+
+ * preventClosebool
+   
+   * Whentrue, closure of the sourceReadableStreamwill not cause the
+     destinationWritableStreamto be closed.
+
+ * preventAbortbool
+   
+   * Whentrue, errors in the sourceReadableStreamwill no longer abort the
+     destinationWritableStream.pipeTowill return a rejected promise with the
+     error from the source or any error that occurred while aborting the
+     destination.
+
+
+STATIC METHODS
+
+./wrangler-readablestream.txt
+
+ * ReadableStream.from(asyncIterable): ReadableStream
+   
+   * Creates a newReadableStreamwhose chunks are the values yielded
+     byasyncIterable, which may be any iterable or async iterable, including an
+     async generator.
+
+const stream = ReadableStream.from(	(async function* () {		yield "hello ";		yield "world";	})(),);
+
+const stream = ReadableStream.from(  (async function* () {    yield 'hello ';    yield 'world';  })());
+
+--------------------------------------------------------------------------------
+
+
+RELATED RESOURCES
+
+./wrangler-readablestream.txt
+ * Streams [./wrangler-streams-2.txt]
+ * Readable streams in the WHATWG Streams API specification↗︎
+   [https://streams.spec.whatwg.org/#rs-model]
+ * MDN’sReadableStreamdocumentation↗︎
+   [https://developer.mozilla.org/en-US/docs/Web/API/ReadableStream]
+
+PreviousOverview [./wrangler-streams-2.txt]NextReadableStream BYOBReader
+[./wrangler-readablestreambyobreader.txt]
+
+Was this helpful?
+
+YesNo
+Edit page
+[https://github.com/cloudflare/cloudflare-docs/edit/production/src/content/docs/workers/runtime-apis/streams/readablestream.mdx]Report
+issue [https://github.com/cloudflare/cloudflare-docs/issues/new/choose]

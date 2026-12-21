@@ -1,0 +1,66 @@
+1. Home [./wrangler-index.txt]
+ 2. /Workers [./wrangler-workers.txt]
+ 3. / …
+    Runtime APIs [./wrangler-runtime-apis.txt]
+ 4. /Handlers [./wrangler-handlers.txt]
+ 5. /Fetch Handler
+
+
+FETCH HANDLER
+
+Last updatedApr 23, 2026Copy as MarkdownView as Markdown [index.md]Agent setup
+[./wrangler-agent-setup.txt]
+OverviewBackgroundParameters
+
+
+
+BACKGROUND
+
+./wrangler-fetch-2.txt
+
+Incoming HTTP requests to a Worker are passed to thefetch()handler as aRequest
+[./wrangler-request.txt]object. To respond to the request with a response,
+return aResponse [./wrangler-response.txt]object:
+
+export default {	async fetch(request, env, ctx) {		return new Response('Hello World!');	},};
+
+Note
+
+The Workers runtime does not supportXMLHttpRequest(XHR). Learn the difference
+betweenXMLHttpRequestandfetch()in theMDN↗︎
+[https://developer.mozilla.org/en-US/docs/Web/API/XMLHttpRequest]documentation.
+
+
+PARAMETERS
+
+./wrangler-fetch-2.txt
+
+ * requestRequest
+   
+   * The incoming HTTP request.
+
+ * envobject
+   
+   * Thebindings [./wrangler-bindings.txt]available to the Worker. As long as
+     theenvironment [./wrangler-environments.txt]has not changed, the same
+     object (equal by identity) may be passed to multiple requests. You can
+     alsoimportenvfromcloudflare:workers [./wrangler-bindings.txt]to access
+     bindings from anywhere in your code.
+
+ * ctx.waitUntil(promisePromise): void
+   
+   * Refer towaitUntil [./wrangler-context.txt].
+
+ * ctx.passThroughOnException(): void
+   
+   * Refer topassThroughOnException [./wrangler-context.txt].
+
+PreviousEmail Handler ↗︎ [./wrangler-email-handler.txt]NextScheduled Handler
+[./wrangler-scheduled.txt]
+
+Was this helpful?
+
+YesNo
+Edit page
+[https://github.com/cloudflare/cloudflare-docs/edit/production/src/content/docs/workers/runtime-apis/handlers/fetch.mdx]Report
+issue [https://github.com/cloudflare/cloudflare-docs/issues/new/choose]

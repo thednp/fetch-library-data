@@ -1,0 +1,103 @@
+CREATE-HONO ./hono-create-hono.txt
+
+Command-line options supported bycreate-hono- the project initializer that runs
+when you runnpm create hono@latest,npx create-hono@latest, orpnpm create
+hono@latest.
+
+NOTE
+
+Why this page?The installation / quick-start examples often show a minimalnpm
+create hono@latest my-appcommand.create-honosupports several useful flags you
+can pass to automate and customize project creation (select templates, skip
+prompts, pick a package manager, use local cache, and more).
+
+
+PASSING ARGUMENTS: ./hono-create-hono.txt
+
+When you usenpm create(ornpx) arguments intended for the initializer script must
+be placedafter--. Anything after--is forwarded to the initializer.
+
+npmyarnpnpmbundeno
+sh
+
+# Forwarding arguments to create-hono (npm requires `--`)npm create hono@latest my-app -- --template cloudflare-workers
+
+sh
+
+# "--template cloudflare-workers" selects the Cloudflare Workers templateyarn create hono my-app --template cloudflare-workers
+
+sh
+
+# "--template cloudflare-workers" selects the Cloudflare Workers templatepnpm create hono@latest my-app --template cloudflare-workers
+
+sh
+
+# "--template cloudflare-workers" selects the Cloudflare Workers templatebun create hono@latest my-app --template cloudflare-workers
+
+sh
+
+# "--template cloudflare-workers" selects the Cloudflare Workers templatedeno init --npm hono@latest my-app --template cloudflare-workers
+
+
+COMMONLY USED ARGUMENTS ./hono-create-hono.txt
+
+ARGUMENT                DESCRIPTION                                                    EXAMPLE
+--template <template>   Select a starter template and skip the interactive template    --template cloudflare-workers
+                        prompt. Templates may include names
+                        likebun,cloudflare-workers,vercel, etc.
+--install               Automatically install dependencies after the template is       --install
+                        created.
+--pm <packageManager>   Specify which package manager to run when installing           --pm pnpm
+                        dependencies. Common values:npm,pnpm,yarn.
+--offline               Use the local cache/templates instead of fetching the latest   --offline
+                        remote templates. Useful for offline environments or
+                        deterministic local runs.
+
+NOTE
+
+The exact set of templates and available options is maintained by
+thecreate-honoproject. This docs page summarizes the most-used flags — see the
+linked repository below for the full, authoritative reference.
+
+
+EXAMPLE FLOWS ./hono-create-hono.txt
+
+
+MINIMAL, INTERACTIVE ./hono-create-hono.txt
+
+bash
+
+npm create hono@latest my-app
+
+This prompts you for template and options.
+
+
+NON-INTERACTIVE, PICK TEMPLATE AND PACKAGE MANAGER ./hono-create-hono.txt
+
+bash
+
+npm create hono@latest my-app -- --template vercel --pm npm --install
+
+This createsmy-appusing theverceltemplate, installs dependencies usingnpm, and
+skips the interactive prompts.
+
+
+USE OFFLINE CACHE (NO NETWORK) ./hono-create-hono.txt
+
+bash
+
+pnpm create hono@latest my-app --template deno --offline
+
+
+TROUBLESHOOTING & TIPS ./hono-create-hono.txt
+
+ * If an option appears not to be recognized, make sure you're forwarding it
+   with--when usingnpm create/npx.
+ * To see the most current list of templates and flags, consult
+   thecreate-honorepository or run the initializer locally and follow its help
+   output.
+
+
+LINKS & REFERENCES ./hono-create-hono.txt
+
+ * create-honorepository :create-hono [https://github.com/honojs/create-hono]

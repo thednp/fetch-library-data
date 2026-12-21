@@ -1,0 +1,92 @@
+On this page
+
+
+EDITOR INTEGRATION
+
+To get the most out of Prettier, it’s recommended to run it from your editor.
+
+If your editor does not support Prettier, you can insteadrun Prettier with a
+file watcher [./prettier-watching-files.txt].
+
+Note!It’s important toinstall [./prettier-install.txt]Prettier locally in every
+project, so each project gets the correct Prettier version.
+
+
+VISUAL STUDIO CODE ./prettier-editors.txt
+
+prettier-vscodecan be installed using the extension sidebar – it’s called
+“Prettier - Code formatter.”Check its repository for configuration and shortcuts
+[https://github.com/prettier/prettier-vscode].
+
+If you’d like to toggle the formatter on and off,
+installvscode-status-bar-format-toggle
+[https://marketplace.visualstudio.com/items?itemName=tombonnike.vscode-status-bar-format-toggle].
+
+
+EMACS ./prettier-editors.txt
+
+Check out theprettier-emacs [https://github.com/prettier/prettier-emacs]repo,
+orprettier.el [https://github.com/jscheid/prettier.el]. The packageApheleia
+[https://github.com/raxod502/apheleia]supports multiple code formatters,
+including Prettier.
+
+
+VIM ./prettier-editors.txt
+
+vim-prettier [https://github.com/prettier/vim-prettier]is a Prettier-specific
+Vim plugin.Neoformat [https://github.com/sbdchd/neoformat],ALE
+[https://github.com/w0rp/ale], andcoc-prettier
+[https://github.com/neoclide/coc-prettier]are multi-language Vim
+linter/formatter plugins that support Prettier.
+
+For more details seethe Vim setup guide [./prettier-vim.txt].
+
+
+HELIX ./prettier-editors.txt
+
+A formatter can be specified in yourHelix language configuration
+[https://docs.helix-editor.com/languages.html#language-configuration], which
+will take precedence over any language servers.
+
+For more details see theHelix Formatter Configurations
+[https://github.com/helix-editor/helix/wiki/Formatter-Configurations#prettier]page.
+
+
+SUBLIME TEXT ./prettier-editors.txt
+
+Sublime Text support is available through Package Control and theJsPrettier
+[https://packagecontrol.io/packages/JsPrettier]plug-in.
+
+
+JETBRAINS WEBSTORM, PHPSTORM, PYCHARM... ./prettier-editors.txt
+
+See theWebStorm setup guide [./prettier-webstorm.txt].
+
+
+VISUAL STUDIO ./prettier-editors.txt
+
+Install theJavaScript Prettier extension
+[https://github.com/madskristensen/JavaScriptPrettier].
+
+
+ESPRESSO ./prettier-editors.txt
+
+Espresso users can install theespresso-prettier
+[https://github.com/eablokker/espresso-prettier]plugin.
+
+Edit this page [https://github.com/prettier/prettier/edit/main/docs/editors.md]
+
+Previous
+Sharing configurations
+[./prettier-sharing-configurations.txt]
+Next
+WebStorm Setup
+[./prettier-webstorm.txt]
+ * Visual Studio Code [./prettier-editors.txt]
+ * Emacs [./prettier-editors.txt]
+ * Vim [./prettier-editors.txt]
+ * Helix [./prettier-editors.txt]
+ * Sublime Text [./prettier-editors.txt]
+ * JetBrains WebStorm, PHPStorm, PyCharm... [./prettier-editors.txt]
+ * Visual Studio [./prettier-editors.txt]
+ * Espresso [./prettier-editors.txt]

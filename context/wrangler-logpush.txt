@@ -1,0 +1,215 @@
+1. Home [./wrangler-index.txt]
+ 2. /Workers [./wrangler-workers.txt]
+ 3. / …
+    Observability [./wrangler-observability.txt]
+ 4. /Logs [./wrangler-logs.txt]
+ 5. /Workers Logpush
+
+
+WORKERS LOGPUSH
+
+Last updatedOct 12, 2026Copy as MarkdownView as Markdown [index.md]Agent setup
+[./wrangler-agent-setup.txt]
+OverviewVerify your Logpush accessCreate a Logpush jobVia the Cloudflare
+dashboardVia cURLEnable logging on your WorkerLocal
+developmentDashboardLimitsExample
+
+
+Cloudflare Logpush [https://developers.cloudflare.com/logs/logpush/]supports the
+ability to sendWorkers Trace Event Logs
+[https://developers.cloudflare.com/logs/logpush/logpush-job/datasets/account/workers_trace_events/]to
+asupported destination
+[https://developers.cloudflare.com/logs/logpush/logpush-job/enable-destinations/].
+Workers Trace Events Logpush includes metadata about requests and responses,
+unstructuredconsole.log()messages and any uncaught exceptions. This product is
+available on the Workers Paid plan. For pricing information, refer toPricing
+[./wrangler-pricing.txt].
+
+Prefer OpenTelemetry export
+
+For new integrations, consider usingOpenTelemetry export
+[./wrangler-opentelemetry-export.txt]instead. OpenTelemetry export supports both
+traces and logs, can be configured withpersist: falseto avoid storing logs and
+traces in Cloudflare, and works with any OTLP-compatible destination.
+
+Caution
+
+Workers Trace Events Logpush is not available for zones on theCloudflare China
+Network [https://developers.cloudflare.com/china-network/].
+
+
+VERIFY YOUR LOGPUSH ACCESS
+
+./wrangler-logpush.txt
+
+Wrangler version
+
+Minimum required Wrangler version: 2.2.0. Check your version by runningwrangler
+--version. To update Wrangler, refer toInstall/Update Wrangler
+[./wrangler-install-and-update.txt].
+
+To configure a Logpush job, verify that your Cloudflare account role can use
+Logpush. To check your role:
+
+ 1. In the Cloudflare dashboard, go to theMemberspage.
+    
+    Go toMembers ↗ [https://dash.cloudflare.com/?to=/:account/members]
+
+ 2. Check your account permissions. Roles with Logpush configuration access are
+    different than Workers permissions. Super Administrators, Administrators,
+    and the Log Share roles have full access to Logpush.
+
+Alternatively, create a newAPI token
+[https://developers.cloudflare.com/fundamentals/api/get-started/create-token/]scoped
+at the Account level with Logs Edit permissions.
+
+
+CREATE A LOGPUSH JOB
+
+./wrangler-logpush.txt
+
+
+VIA THE CLOUDFLARE DASHBOARD
+
+./wrangler-logpush.txt
+
+To create a Logpush job in the Cloudflare dashboard:
+
+ 1. In the Cloudflare dashboard, go to theLogpushpage.
+    
+    Go toLogpush ↗ [https://dash.cloudflare.com/?to=/:account/logs]
+
+ 2. SelectCreate a Logpush job.
+
+ 3. Select a destination and configure it, if needed.
+
+ 4. SelectWorkers trace eventsas the data set >Next.
+
+ 5. If needed, customize your data fields. Otherwise, selectNext.
+
+ 6. Follow the instructions on the dashboard to verify ownership of your data's
+    destination and complete job creation.
+
+
+VIA CURL
+
+./wrangler-logpush.txt
+
+The following example sends Workers logs to R2. For more configuration options,
+refer toEnable destinations
+[https://developers.cloudflare.com/logs/logpush/logpush-job/enable-destinations/]andAPI
+configuration
+[https://developers.cloudflare.com/logs/logpush/logpush-job/api-configuration/]in
+the Logs documentation.
+
+curl "https://api.cloudflare.com/client/v4/accounts/<ACCOUNT_ID>/logpush/jobs" \--header 'X-Auth-Key: <API_KEY>' \--header 'X-Auth-Email: <EMAIL>' \--header 'Content-Type: application/json' \--data '{  "name": "workers-logpush",  "output_options": {    "field_names": ["Event", "EventTimestampMs", "Outcome", "Exceptions", "Logs", "ScriptName"],  },  "destination_conf": "r2://<BUCKET_PATH>/{DATE}?account-id=<ACCOUNT_ID>&access-key-id=<R2_ACCESS_KEY_ID>&secret-access-key=<R2_SECRET_ACCESS_KEY>",  "dataset": "workers_trace_events",  "enabled": true}' | jq .
+
+In Logpush, you can configurefilters
+[https://developers.cloudflare.com/logs/logpush/logpush-job/filters/]and
+asampling rate
+[https://developers.cloudflare.com/logs/logpush/logpush-job/api-configuration/#sampling-rate]to
+have more control of the volume of data that is sent to your configured
+destination. For example, if you only want to receive logs for requests that did
+not result in an exception, add the followingfilterJSON property
+belowoutput_options:
+
+"filter":"{\"where\":
+{\"key\":\"Outcome\",\"operator\":\"!eq\",\"value\":\"exception\"}}"
+
+
+ENABLE LOGGING ON YOUR WORKER
+
+./wrangler-logpush.txt
+
+
+LOCAL DEVELOPMENT
+
+./wrangler-logpush.txt
+
+Enable logging on your Worker by adding a new property,logpush = true, to your
+Wrangler file. This can be added either in the top-level configuration or under
+anenvironment [./wrangler-environments.txt]. Any new Workers with this property
+will automatically get picked up by the Logpush job.
+
+{	"$schema": "./node_modules/wrangler/config-schema.json",	// Top-level configuration	"name": "my-worker",	"main": "src/index.js",	"upload_source_maps": true,	// Set this to today's date	"compatibility_date": "2026-12-09",	"workers_dev": false,	"logpush": true,	"route": {		"pattern": "example.org/*",		"zone_name": "example.org"	}}
+
+"$schema" = "./node_modules/wrangler/config-schema.json"name = "my-worker"main = "src/index.js"upload_source_maps = true# Set this to today's datecompatibility_date = "2026-12-09"workers_dev = falselogpush = true[route]pattern = "example.org/*"zone_name = "example.org"
+
+Configure via multipart script upload API:
+
+curl --request PUT \"https://api.cloudflare.com/client/v4/accounts/{account_id}/workers/scripts/{script_name}" \--header "Authorization: Bearer <API_TOKEN>" \--form 'metadata={"main_module": "my-worker.js", "logpush": true}' \--form '"my-worker.js"=@./my-worker.js;type=application/javascript+module'
+
+
+DASHBOARD
+
+./wrangler-logpush.txt
+
+To enable Logpush logging via the dashboard:
+
+ 1. In the Cloudflare dashboard, go to theWorkers & Pagespage.
+    
+    Go toWorkers & Pages ↗
+    [https://dash.cloudflare.com/?to=/:account/workers-and-pages]
+
+ 2. Select your Worker.
+
+ 3. Go toSettings>Observability.
+
+ 4. ForLogpush, selectEnable(this is only available if you have alreadycreated a
+    logpush job [./wrangler-logpush.txt]).
+
+
+LIMITS
+
+./wrangler-logpush.txt
+
+Thelogsandexceptionsfields have a combined limit of 16,384 characters before
+fields will start being truncated. Characters are counted in the order of
+allexception.names,exception.messages, and thenlog.messages.
+
+Once that character limit is reached all fields will be truncated
+with"<<<Logpush: *field* truncated>>>"for one message before dropping logs or
+exceptions.
+
+
+EXAMPLE
+
+./wrangler-logpush.txt
+
+To illustrate this, suppose our Logpush event looks like the JSON below and the
+limit is 50 characters (rather than the actual limit of 16,384). The algorithm
+will:
+
+ 1. Count the characters inexception.names:
+    1. "SampleError"and"AuthError"as 20 characters.
+ 2. Count the characters inexception.message:
+    1. "something went wrong"counted as 20 characters leaving 10 characters
+       remaining.
+    2. The first 10 characters of"unable to process request authentication from
+       client"will be taken and counted before being truncated to"unable to
+       <<<Logpush: exception messages truncated>>>".
+ 3. Count the characters inlog.message:
+    1. We've already begun truncation, so"Hello "will be replaced
+       with"<<<Logpush: messages truncated>>>"and"World!"will be dropped.
+
+SAMPLE INPUT
+
+./wrangler-logpush.txt
+
+{	"Exceptions": [		{			"Name": "SampleError",			"Message": "something went wrong",			"TimestampMs": 0		},		{			"Name": "AuthError",			"Message": "unable to process request authentication from client",			"TimestampMs": 1		}	],	"Logs": [		{			"Level": "log",			"Message": ["Hello "],			"TimestampMs": 0		},		{			"Level": "log",			"Message": ["World!"],			"TimestampMs": 0		}	]}
+
+SAMPLE OUTPUT
+
+./wrangler-logpush.txt
+
+{	"Exceptions": [		{			"name": "SampleError",			"message": "something went wrong",			"TimestampMs": 0		},		{			"name": "AuthError",			"message": "unable to <<<Logpush: exception messages truncated>>>",			"TimestampMs": 1		}	],	"Logs": [		{			"Level": "log",			"Message": ["<<<Logpush: messages truncated>>>"],			"TimestampMs": 0		}	]}
+
+PreviousTail Workers [./wrangler-tail-workers.txt]NextOverview
+[./wrangler-traces.txt]
+
+Was this helpful?
+
+YesNo
+Edit page
+[https://github.com/cloudflare/cloudflare-docs/edit/production/src/content/docs/workers/observability/logs/logpush.mdx]Report
+issue [https://github.com/cloudflare/cloudflare-docs/issues/new/choose]

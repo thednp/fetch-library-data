@@ -1,0 +1,328 @@
+1.  Introduction
+      1. What is Lit? [./lit-docs.txt]
+      2. Getting Started [./lit-getting-started.txt]
+
+ 2.  Components
+      1. Overview [./lit-overview.txt]
+      2. Defining [./lit-defining.txt]
+      3. Rendering [./lit-rendering.txt]
+      4. Reactive properties [./lit-properties.txt]
+      5. Styles [./lit-styles.txt]
+      6. Lifecycle [./lit-lifecycle.txt]
+      7. Shadow DOM [./lit-shadow-dom.txt]
+      8. Events [./lit-events.txt]
+      9. Decorators [./lit-decorators.txt]
+
+ 3.  Templates
+      1. Overview [./lit-overview-2.txt]
+      2. Expressions [./lit-expressions.txt]
+      3. Conditionals [./lit-conditionals.txt]
+      4. Lists [./lit-lists.txt]
+      5. Built-in directives [./lit-directives.txt]
+      6. Custom directives [./lit-custom-directives.txt]
+
+ 4.  Composition
+      1. Overview [./lit-overview-3.txt]
+      2. Component composition [./lit-component-composition.txt]
+      3. Mixins [./lit-mixins.txt]
+      4. Controllers [./lit-controllers.txt]
+
+ 5.  Managing Data
+      1. Context [./lit-context.txt]
+      2. Async Tasks [./lit-task.txt]
+      3. Signals [./lit-signals.txt]
+
+ 6.  Tools and workflows
+      1. Overview [./lit-overview-4.txt]
+      2. Requirements [./lit-requirements.txt]
+      3. Development [./lit-development.txt]
+      4. Testing [./lit-testing.txt]
+      5. Publishing [./lit-publishing.txt]
+      6. Production [./lit-production.txt]
+      7. Starter kits [./lit-starter-kits.txt]
+      8. Adding Lit [./lit-adding-lit.txt]
+
+ 7.  Server rendering
+      1. Overview [./lit-overview-5.txt]
+      2. Server usage [./lit-server-usage.txt]
+      3. Client usage [./lit-client-usage.txt]
+      4. Authoring components [./lit-authoring.txt]
+      5. DOM emulation [./lit-dom-emulation.txt]
+
+ 8.  Frameworks
+      1. React [./lit-react.txt]
+
+ 9.  Localization
+      1. Overview [./lit-overview-6.txt]
+      2. Runtime mode [./lit-runtime-mode.txt]
+      3. Transform mode [./lit-transform-mode.txt]
+      4. CLI and config [./lit-cli-and-config.txt]
+      5. Best practices [./lit-best-practices.txt]
+
+ 10. API
+      1.  LitElement [./lit-litelement.txt]
+      2.  ReactiveElement [./lit-reactiveelement.txt]
+      3.  Templates [./lit-templates.txt]
+      4.  Styles [./lit-styles-2.txt]
+      5.  Decorators [./lit-decorators-2.txt]
+      6.  Directives [./lit-directives-2.txt]
+      7.  Custom directives [./lit-custom-directives-2.txt]
+      8.  Static HTML [./lit-static-html.txt]
+      9.  Controllers [./lit-controllers-2.txt]
+      10. Misc [./lit-misc.txt]
+
+ 11. Releases
+      1. Lit 3 upgrade guide [./lit-upgrade.txt]
+
+ 12. Related libraries
+      1. Standalone lit-html [./lit-standalone-templates.txt]
+      2. Lit Labs [./lit-labs.txt]
+
+ 13. Resources
+      1. Community [./lit-community.txt]
+
+
+CONTENTS: USING LIT-HTML STANDALONE [./lit-standalone-templates.txt]
+
+ 1. lit-html standalone package [./lit-standalone-templates.txt]
+ 2. Rendering lit-html templates [./lit-standalone-templates.txt]
+ 3. Render dynamic data [./lit-standalone-templates.txt]
+    1. Render Options [./lit-standalone-templates.txt]
+ 4. Styles and lit-html templates [./lit-standalone-templates.txt]
+
+
+USING LIT-HTML STANDALONE
+
+
+CONTENTS
+
+ 1. lit-html standalone package [./lit-standalone-templates.txt]
+ 2. Rendering lit-html templates [./lit-standalone-templates.txt]
+ 3. Render dynamic data [./lit-standalone-templates.txt]
+    1. Render Options [./lit-standalone-templates.txt]
+ 4. Styles and lit-html templates [./lit-standalone-templates.txt]
+
+Lit combines the component model of LitElement with JavaScript template
+literal-based rendering into an easy-to-use package. However, the templating
+portion of Lit is factored into a standalone library calledlit-html, which can
+be used outside of the Lit component model anywhere you need to efficiently
+render and update HTML.
+
+
+LIT-HTML STANDALONE PACKAGE
+
+Permalink to “lit-html standalone package” [./lit-standalone-templates.txt]
+
+Thelit-htmlpackage can be installed separately fromlit:
+
+
+        
+          
+npm install lit-html
+        
+
+
+The main imports arehtmlandrender:
+
+
+        
+          
+import{html,render}from'lit-html';
+        
+
+
+The standalonelit-htmlpackage also includes modules for the following features
+described in the fullLitdeveloper guide:
+
+ * lit-html/directives/*-Built-in directives [./lit-directives.txt]
+ * lit-html/directive.js-Custom directives [./lit-custom-directives.txt]
+ * lit-html/async-directive.js-Custom async directives
+   [./lit-custom-directives.txt]
+ * lit-html/directive-helpers.js-Directive helpers for imperative updates
+   [./lit-custom-directives.txt]
+ * lit-html/static.js-Static html tag [./lit-expressions.txt]
+ * lit-html/polyfill-support.js- Support for interfacing with the web components
+   polyfills (seeStyles and lit-html templates [./lit-standalone-templates.txt])
+
+
+RENDERING LIT-HTML TEMPLATES
+
+Permalink to “Rendering lit-html templates” [./lit-standalone-templates.txt]
+
+Lit templates are written using JavaScript template literals tagged with
+thehtmltag. The contents of the literal are mostly plain, declarative HTML, and
+may include expressions to insert and update the dynamic parts of a template
+(seeTemplates [./lit-overview-2.txt]for a full reference on Lit's templating
+syntax).
+
+
+        
+          
+html`<h1>Hello ${name}</h1>`
+        
+
+
+A lit-html template expression does not cause any DOM to be created or updated.
+It's only a description of DOM, called aTemplateResult. To actually create or
+update DOM, you need to pass theTemplateResultto therender()function, along with
+a container to render to:
+
+
+        
+          
+import{html,render}from'lit-html';
+          
+
+
+          
+constname='world';
+          
+constsayHi=html`<h1>Hello ${name}</h1>`;
+          
+render(sayHi,document.body);
+        
+
+
+
+RENDER DYNAMIC DATA
+
+Permalink to “Render dynamic data” [./lit-standalone-templates.txt]
+
+To make your template dynamic, you can create atemplate function. Call the
+template function any time your data changes.
+
+
+        
+          
+import{html,render}from'lit-html';
+          
+
+
+          
+// Define a template function
+          
+constmyTemplate=(name)=>html`<div>Hello ${name}</div>`;
+          
+
+
+          
+// Render the template with some data
+          
+render(myTemplate('earth'),document.body);
+          
+
+
+          
+// ... Later on ...
+          
+// Render the template with different data
+          
+render(myTemplate('mars'),document.body);
+        
+
+
+When you call the template function, lit-html captures the current expression
+values. The template function doesn't create any DOM nodes, so it's fast and
+cheap.
+
+The template function returns aTemplateResultthat contains the template and the
+input data. This is one of the main principles behind using lit-html:creating UI
+as afunctionof state.
+
+When you callrender,lit-html only updates the parts of the template that have
+changed since the last render.This makes lit-html updates very fast.
+
+
+RENDER OPTIONS
+
+Permalink to “Render Options” [./lit-standalone-templates.txt]
+
+Therendermethod also takes anoptionsargument that allows you to specify the
+following options:
+
+ * host: Thethisvalue to use when invoking event listeners registered with
+   the@eventNamesyntax. This option only applies when you specify an event
+   listener as a plain function. If you specify the event listener using an
+   event listener object, the listener object is used as thethisvalue. SeeEvent
+   listener expressions [./lit-expressions.txt]for more on event listeners.
+
+ * renderBefore: An optional reference node within thecontainerbefore which
+   lit-html will render. By default, lit-html will append to the end of the
+   container. SettingrenderBeforeallows rendering to a specific spot within the
+   container.
+
+ * creationScope: The object lit-html will callimportNodeon when cloning
+   templates (defaults todocument). This is provided for advanced use cases.
+
+For example, if you're usinglit-htmlstandalone, you might use render options
+like this:
+
+
+        
+          
+<divid="container">
+          
+<header>My Site</header>
+          
+<footer>Copyright 2021</footer>
+          
+</div>
+        
+
+
+
+        
+          
+consttemplate=()=>html`...`;
+          
+constcontainer=document.getElementById('container');
+          
+constrenderBefore=container.querySelector('footer');
+          
+render(template(),container,{renderBefore});
+        
+
+
+The above example would render the template between
+the<header>and<footer>elements.
+
+Render options must be constant.Render options shouldnotchange between
+subsequentrendercalls.
+
+
+STYLES AND LIT-HTML TEMPLATES
+
+Permalink to “Styles and lit-html templates” [./lit-standalone-templates.txt]
+
+lit-html focuses on one thing: rendering HTML. How you apply styles to the HTML
+lit-html creates depends on how you're using it—for example, if you're using
+lit-html inside a component system like LitElement, you can follow the patterns
+used by that component system.
+
+In general, how you style HTML will depend on whether you're using shadow DOM:
+
+ * If you are not rendering into shadow DOM, you can style HTML using global
+   style sheets.
+ * If are rendering into shadow DOM, then you can render<style>tags inside the
+   shadow root.
+
+Styling shadow roots on legacy browsers requires polyfills.Using theShadyCSS
+[https://github.com/webcomponents/polyfills/tree/master/packages/shadycss]polyfill
+with standalonelit-htmlrequires loadinglit-html/polyfill-support.jsand passing
+ascopeoption inRenderOptionswith the host tag name for scoping the rendered
+content. Although this approach is possible, we recommend usingLitElement
+[./lit-overview.txt]if you want to support rendering lit-html templates to
+shadow DOM on legacy browsers.
+
+To help with dynamic styling, lit-html provides two directives for manipulating
+an element'sclassandstyleattributes:
+
+ * classMap [./lit-directives.txt]sets classes on an element based on the
+   properties of an object.
+ * styleMap [./lit-directives.txt]sets the styles on an element based on a map
+   of style properties and values.
+
+Edit this page
+[https://github.com/lit/lit.dev/edit/main/packages/lit-dev-content/./site/docs/v3/libraries/standalone-templates.md]
+
+PreviousLit 3 upgrade guide [./lit-upgrade.txt]NextLit Labs [./lit-labs.txt]

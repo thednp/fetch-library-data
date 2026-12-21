@@ -1,0 +1,500 @@
+RPC ./hono-rpc.txt
+
+The RPC feature allows sharing of the API specifications between the server and
+the client.
+
+First, export thetypeofyour Hono app (commonly calledAppType)—or just the routes
+you want available to the client—from your server code.
+
+By acceptingAppTypeas a generic parameter, the Hono Client can infer both the
+input type(s) specified by the Validator, and the output type(s) emitted by
+handlers returningc.json().
+
+NOTE
+
+For the RPC types to work properly in a monorepo, in both the Client's and
+Server's tsconfig.json files, set"strict": trueincompilerOptions.Read more.
+[https://github.com/honojs/hono/issues/2270#issuecomment-2143745118]
+
+
+SERVER ./hono-rpc.txt
+
+All you need to do on the server side is to write a validator and create a
+variableroute. The following example usesZod Validator
+[https://github.com/honojs/middleware/tree/main/packages/zod-validator].
+
+ts
+
+const route = app.post(  '/posts',  zValidator(    'form',    z.object({      title: z.string(),      body: z.string(),    })  ),  (c) => {    // ...    return c.json(      {        ok: true,        message: 'Created!',      },      201    )  })
+
+TIP
+
+TheStandard Schema Validator
+[https://github.com/honojs/middleware/tree/main/packages/standard-validator]works
+as well, so you can use any Standard Schema library such as Valibot.
+
+Then, export the type to share the API spec with the Client.
+
+ts
+
+export type AppType = typeof route
+
+
+CLIENT ./hono-rpc.txt
+
+On the Client side, importhcandAppTypefirst.
+
+ts
+
+import type { AppType } from '.'import { hc } from 'hono/client'
+
+hcis a function to create a client. PassAppTypeas Generics and specify the
+server URL as an argument.
+
+ts
+
+const client = hc<AppType>('http://localhost:8787/')
+
+Callclient.{path}.{method}and pass the data you wish to send to the server as an
+argument.
+
+ts
+
+const res = await client.posts.$post({  form: {    title: 'Hello',    body: 'Hono is a cool project',  },})
+
+Theresis compatible with the "fetch" Response. You can retrieve data from the
+server withres.json().
+
+ts
+
+if (res.ok) {  const data = await res.json()  console.log(data.message)}
+
+
+COOKIES ./hono-rpc.txt
+
+To make the client send cookies with every request, add{ 'init': {
+'credentials": 'include' } }to the options when you're creating the client.
+
+ts
+
+// client.tsconst client = hc<AppType>('http://localhost:8787/', {  init: {    credentials: 'include',  },})// This request will now include any cookies you might have setconst res = await client.posts.$get({  query: {    id: '123',  },})
+
+
+STATUS CODE ./hono-rpc.txt
+
+If you explicitly specify the status code, such as200or404, inc.json(), it will
+be added as a type for passing to the client.
+
+ts
+
+// server.tsconst app = new Hono().get(  '/posts',  zValidator(    'query',    z.object({      id: z.string(),    })  ),  async (c) => {    const { id } = c.req.valid('query')    const post: Post | undefined = await getPost(id)    if (post === undefined) {      return c.json({ error: 'not found' }, 404) // Specify 404    }    return c.json({ post }, 200) // Specify 200  })export type AppType = typeof app
+
+You can get the data by the status code.
+
+ts
+
+// client.tsconst client = hc<AppType>('http://localhost:8787/')const res = await client.posts.$get({  query: {    id: '123',  },})if (res.status === 404) {  const data: { error: string } = await res.json()  console.log(data.error)}if (res.ok) {  const data: { post: Post } = await res.json()  console.log(data.post)}// { post: Post } | { error: string }type ResponseType = InferResponseType<typeof client.posts.$get>// { post: Post }type ResponseType200 = InferResponseType<  typeof client.posts.$get,  200>
+
+
+GLOBAL RESPONSE ./hono-rpc.txt
+
+Hono RPC client doesn't automatically infer response types from global error
+handlers likeapp.onError()or global middleware. You can use
+theApplyGlobalResponsetype helper to merge global error response types into all
+routes.
+
+ts
+
+import type { ApplyGlobalResponse } from 'hono/client'const app = new Hono()  .get('/api/users', (c) => c.json({ users: ['alice', 'bob'] }, 200))  .onError((err, c) => c.json({ error: err.message }, 500))type AppWithErrors = ApplyGlobalResponse<  typeof app,  {    500: { json: { error: string } }  }>const client = hc<AppWithErrors>('http://localhost')
+
+Now the client knows about both success and error responses:
+
+ts
+
+const res = await client.api.users.$get()if (res.ok) {  const data = await res.json() // { users: string[] }}// InferResponseType includes the global error typetype ResType = InferResponseType<typeof client.api.users.$get>// { users: string[] } | { error: string }
+
+You can also define multiple global error status codes at once:
+
+ts
+
+type AppWithErrors = ApplyGlobalResponse<  typeof app,  {    401: { json: { error: string; message: string } }    500: { json: { error: string; message: string } }  }>
+
+
+NOT FOUND ./hono-rpc.txt
+
+If you want to use a client, you should not usec.notFound()for the Not Found
+response. The data that the client gets from the server cannot be inferred
+correctly.
+
+ts
+
+// server.tsexport const routes = new Hono().get(  '/posts',  zValidator(    'query',    z.object({      id: z.string(),    })  ),  async (c) => {    const { id } = c.req.valid('query')    const post: Post | undefined = await getPost(id)    if (post === undefined) {      return c.notFound() // ❌️    }    return c.json({ post })  })// client.tsimport { hc } from 'hono/client'const client = hc<typeof routes>('/')const res = await client.posts[':id'].$get({  param: {    id: '123',  },})const data = await res.json() // 🙁 data is unknown
+
+Please usec.json()and specify the status code for the Not Found Response.
+
+ts
+
+export const routes = new Hono().get(  '/posts',  zValidator(    'query',    z.object({      id: z.string(),    })  ),  async (c) => {    const { id } = c.req.valid('query')    const post = await getPost(id)    if (!post) {      return c.json({ error: 'not found' }, 404) // Specify 404    }    return c.json({ post }, 200) // Specify 200  })
+
+Alternatively, you can use module augmentation to
+extendNotFoundResponseinterface. This allowsc.notFound()to return a typed
+response:
+
+ts
+
+// server.tsimport { Hono, TypedResponse } from 'hono'declare module 'hono' {  interface NotFoundResponse    extends Response,      TypedResponse<{ error: string }, 404, 'json'> {}}const app = new Hono()  .get('/posts/:id', async (c) => {    const post = await getPost(c.req.param('id'))    if (!post) {      return c.notFound()    }    return c.json({ post }, 200)  })  .notFound((c) => c.json({ error: 'not found' }, 404))export type AppType = typeof app
+
+Now the client can correctly infer the 404 response type.
+
+
+PATH PARAMETERS ./hono-rpc.txt
+
+You can also handle routes that include path parameters or query values.
+
+ts
+
+const route = app.get(  '/posts/:id',  zValidator(    'query',    z.object({      page: z.coerce.number().optional(), // coerce to convert to number    })  ),  (c) => {    // ...    return c.json({      title: 'Night',      body: 'Time to sleep',    })  })
+
+Both path parameters and query valuesmustbe passed asstring, even if the
+underlying value is of a different type.
+
+Specify the string you want to include in the path withparam, and any query
+values withquery.
+
+ts
+
+const res = await client.posts[':id'].$get({  param: {    id: '123',  },  query: {    page: '1', // `string`, converted by the validator to `number`  },})
+
+
+MULTIPLE PARAMETERS ./hono-rpc.txt
+
+Handle routes with multiple parameters.
+
+ts
+
+const route = app.get(  '/posts/:postId/:authorId',  zValidator(    'query',    z.object({      page: z.string().optional(),    })  ),  (c) => {    // ...    return c.json({      title: 'Night',      body: 'Time to sleep',    })  })
+
+Add multiple['']to specify params in path.
+
+ts
+
+const res = await client.posts[':postId'][':authorId'].$get({  param: {    postId: '123',    authorId: '456',  },  query: {},})
+
+
+INCLUDE SLASHES ./hono-rpc.txt
+
+hcfunction does not URL-encode the values ofparam. To include slashes in
+parameters, useregular expressions [./hono-routing.txt].
+
+ts
+
+// client.ts// Requests /posts/123/456const res = await client.posts[':id'].$get({  param: {    id: '123/456',  },})// server.tsconst route = app.get(  '/posts/:id{.+}',  zValidator(    'param',    z.object({      id: z.string(),    })  ),  (c) => {    // id: 123/456    const { id } = c.req.valid('param')    // ...  })
+
+NOTE
+
+Basic path parameters without regular expressions do not match slashes. If you
+pass aparamcontaining slashes using the hc function, the server might not route
+as intended. Encoding the parameters usingencodeURIComponentis the recommended
+approach to ensure correct routing.
+
+
+HEADERS ./hono-rpc.txt
+
+You can append the headers to the request.
+
+ts
+
+const res = await client.search.$get(  {    //...  },  {    headers: {      'X-Custom-Header': 'Here is Hono Client',      'X-User-Agent': 'hc',    },  })
+
+To add a common header to all requests, specify it as an argument to
+thehcfunction.
+
+ts
+
+const client = hc<AppType>('/api', {  headers: {    Authorization: 'Bearer TOKEN',  },})
+
+
+INITOPTION ./hono-rpc.txt
+
+You can pass the fetch'sRequestInitobject to the request as theinitoption. Below
+is an example of aborting a Request.
+
+ts
+
+import { hc } from 'hono/client'const client = hc<AppType>('http://localhost:8787/')const abortController = new AbortController()const res = await client.api.posts.$post(  {    json: {      // Request body    },  },  {    // RequestInit object    init: {      signal: abortController.signal,    },  })// ...abortController.abort()
+
+INFO
+
+ARequestInitobject defined byinittakes the highest priority. It could be used to
+overwrite things set by other options likebody | method | headers.
+
+
+$URL() ./hono-rpc.txt
+
+You can get aURLobject for accessing the endpoint by using$url().
+
+WARNING
+
+You have to pass in an absolute URL for this to work. Passing in a relative
+URL/will result in the following error.
+
+Uncaught TypeError: Failed to construct 'URL': Invalid URL
+
+ts
+
+// ❌ Will throw errorconst client = hc<AppType>('/')client.api.post.$url()// ✅ Will work as expectedconst client = hc<AppType>('http://localhost:8787/')client.api.post.$url()
+
+ts
+
+const route = app  .get('/api/posts', (c) => c.json({ posts }))  .get('/api/posts/:id', (c) => c.json({ post }))const client = hc<typeof route>('http://localhost:8787/')let url = client.api.posts.$url()console.log(url.pathname) // `/api/posts`url = client.api.posts[':id'].$url({  param: {    id: '123',  },})console.log(url.pathname) // `/api/posts/123`
+
+
+TYPED URL ./hono-rpc.txt
+
+You can pass the base URL as the second type parameter tohcto get more precise
+URL types:
+
+ts
+
+const client = hc<typeof route, 'http://localhost:8787'>(  'http://localhost:8787/')const url = client.api.posts.$url()// url is TypedURL with precise type information// including protocol, host, and path
+
+This is useful when you want to use the URL as a type-safe key for libraries
+like SWR.
+
+
+$PATH() ./hono-rpc.txt
+
+$path()is similar to$url(), but returns a path string instead of aURLobject.
+Unlike$url(), it does not include the base URL origin, so it works regardless of
+the base URL you pass tohc.
+
+ts
+
+const route = app  .get('/api/posts', (c) => c.json({ posts }))  .get('/api/posts/:id', (c) => c.json({ post }))const client = hc<typeof route>('http://localhost:8787/')let path = client.api.posts.$path()console.log(path) // `/api/posts`path = client.api.posts[':id'].$path({  param: {    id: '123',  },})console.log(path) // `/api/posts/123`
+
+You can also pass query parameters:
+
+ts
+
+const path = client.api.posts.$path({  query: {    page: '1',    limit: '10',  },})console.log(path) // `/api/posts?page=1&limit=10`
+
+
+FILE UPLOADS ./hono-rpc.txt
+
+You can upload files using a form body:
+
+ts
+
+// clientconst res = await client.user.picture.$put({  form: {    file: new File([fileToUpload], filename, {      type: fileToUpload.type,    }),  },})
+
+ts
+
+// serverconst route = app.put(  '/user/picture',  zValidator(    'form',    z.object({      file: z.instanceof(File),    })  )  // ...)
+
+
+CUSTOMFETCHMETHOD ./hono-rpc.txt
+
+You can set the customfetchmethod.
+
+In the following example script for Cloudflare Worker, the Service
+Bindings'fetchmethod is used instead of the defaultfetch.
+
+toml
+
+# wrangler.tomlservices = [  { binding = "AUTH", service = "auth-service" },]
+
+ts
+
+// src/client.tsconst client = hc<CreateProfileType>('http://localhost', {  fetch: c.env.AUTH.fetch.bind(c.env.AUTH),})
+
+
+CUSTOM QUERY SERIALIZER ./hono-rpc.txt
+
+You can customize how query parameters are serialized using
+thebuildSearchParamsoption. This is useful when you need bracket notation for
+arrays or other custom formats:
+
+ts
+
+const client = hc<AppType>('http://localhost', {  buildSearchParams: (query) => {    const searchParams = new URLSearchParams()    for (const [k, v] of Object.entries(query)) {      if (v === undefined) {        continue      }      if (Array.isArray(v)) {        v.forEach((item) => searchParams.append(`${k}[]`, item))      } else {        searchParams.set(k, v)      }    }    return searchParams  },})
+
+
+INFER ./hono-rpc.txt
+
+UseInferRequestTypeandInferResponseTypeto know the type of object to be
+requested and the type of object to be returned.
+
+ts
+
+import type { InferRequestType, InferResponseType } from 'hono/client'// InferRequestTypeconst $post = client.todo.$posttype ReqType = InferRequestType<typeof $post>['form']// InferResponseTypetype ResType = InferResponseType<typeof $post>
+
+
+PARSING A RESPONSE WITH TYPE-SAFETY HELPER ./hono-rpc.txt
+
+You can useparseResponse()helper to easily parse a Response fromhcwith
+type-safety.
+
+ts
+
+import { parseResponse, DetailedError } from 'hono/client'// result contains the parsed response body (automatically parsed based on Content-Type)const result = await parseResponse(client.hello.$get()).catch(  (e: DetailedError) => {    console.error(e)  })// parseResponse automatically throws an error if response is not ok
+
+
+USING SWR ./hono-rpc.txt
+
+You can also use a React Hook library such asSWR [https://swr.vercel.app].
+
+tsx
+
+import useSWR from 'swr'import { hc } from 'hono/client'import type { InferRequestType } from 'hono/client'import type { AppType } from '../functions/api/[[route]]'const App = () => {  const client = hc<AppType>('/api')  const $get = client.hello.$get  const fetcher =    (arg: InferRequestType<typeof $get>) => async () => {      const res = await $get(arg)      return await res.json()    }  const { data, error, isLoading } = useSWR(    'api-hello',    fetcher({      query: {        name: 'SWR',      },    })  )  if (error) return <div>failed to load</div>  if (isLoading) return <div>loading...</div>  return <h1>{data?.message}</h1>}export default App
+
+
+USING RPC WITH LARGER APPLICATIONS ./hono-rpc.txt
+
+In the case of a larger application, such as the example mentioned inBuilding a
+larger application [./hono-best-practices.txt], you need to be careful about the
+type of inference. A simple way to do this is to chain the handlers so that the
+types are always inferred.
+
+ts
+
+// authors.tsimport { Hono } from 'hono'const app = new Hono()  .get('/', (c) => c.json('list authors'))  .post('/', (c) => c.json('create an author', 201))  .get('/:id', (c) => c.json(`get ${c.req.param('id')}`))export default app
+
+ts
+
+// books.tsimport { Hono } from 'hono'const app = new Hono()  .get('/', (c) => c.json('list books'))  .post('/', (c) => c.json('create a book', 201))  .get('/:id', (c) => c.json(`get ${c.req.param('id')}`))export default app
+
+You can then import the sub-routers as you usually would, and make sure you
+chain their handlers as well, since this is the top level of the app in this
+case, this is the type we'll want to export.
+
+ts
+
+// index.tsimport { Hono } from 'hono'import authors from './authors'import books from './books'const app = new Hono()const routes = app.route('/authors', authors).route('/books', books)export default appexport type AppType = typeof routes
+
+You can now create a new client using the registered AppType and use it as you
+would normally.
+
+
+KNOWN ISSUES ./hono-rpc.txt
+
+
+IDE PERFORMANCE ./hono-rpc.txt
+
+When using RPC, the more routes you have, the slower your IDE will become. One
+of the main reasons for this is that massive amounts of type instantiations are
+executed to infer the type of your app.
+
+For example, suppose your app has a route like this:
+
+ts
+
+// app.tsexport const app = new Hono().get('foo/:id', (c) =>  c.json({ ok: true }, 200))
+
+Hono will infer the type as follows:
+
+ts
+
+export const app = Hono<BlankEnv, BlankSchema, '/'>().get<  'foo/:id',  'foo/:id',  JSONRespondReturn<{ ok: boolean }, 200>,  BlankInput,  BlankEnv>('foo/:id', (c) => c.json({ ok: true }, 200))
+
+This is a type instantiation for a single route. While the user doesn't need to
+write these type arguments manually, which is a good thing, it's known that type
+instantiation takes much time.tsserverused in your IDE does this time consuming
+task every time you use the app. If you have a lot of routes, this can slow down
+your IDE significantly.
+
+However, we have some tips to mitigate this issue.
+
+HONO VERSION MISMATCH ./hono-rpc.txt
+
+If your backend is separated from the frontend and lives in a different
+directory, you need to ensure that the Hono versions match. If you use one Hono
+version on the backend and another on the frontend, you'll run into issues such
+as "Type instantiation is excessively deep and possibly infinite".
+
+
+
+TYPESCRIPT PROJECT REFERENCES ./hono-rpc.txt
+
+Like in the case ofHono version mismatch [./hono-rpc.txt], you'll run into
+issues if your backend and frontend are separate. If you want to access code
+from the backend (AppType, for example) on the frontend, you need to useproject
+references
+[https://www.typescriptlang.org/docs/handbook/project-references.html].
+TypeScript's project references allow one TypeScript codebase to access and use
+code from another TypeScript codebase.(source:Hono RPC And TypeScript Project
+References [https://catalins.tech/hono-rpc-in-monorepos/]).
+
+COMPILE YOUR CODE BEFORE USING IT (RECOMMENDED) ./hono-rpc.txt
+
+tsccan do heavy tasks like type instantiation at compile time!
+Then,tsserverdoesn't need to instantiate all the type arguments every time you
+use it. It will make your IDE a lot faster!
+
+Compiling your client including the server app gives you the best performance.
+Put the following code in your project:
+
+ts
+
+import { app } from './app'import { hc } from 'hono/client'// this is a trick to calculate the type when compilingconst client = hc<typeof app>('')export type Client = typeof clientexport const hcWithType = (...args: Parameters<typeof hc>): Client =>  hc<typeof app>(...args)
+
+After compiling, you can usehcWithTypeinstead ofhcto get the client with the
+type already calculated.
+
+ts
+
+const client = hcWithType('http://localhost:8787/')const res = await client.posts.$post({  form: {    title: 'Hello',    body: 'Hono is a cool project',  },})
+
+If your project is a monorepo, this solution does fit well. Using a tool
+liketurborepo [https://turbo.build/repo/docs], you can easily separate the
+server project and the client project and get better integration managing
+dependencies between them. Here isa working example
+[https://github.com/m-shaka/hono-rpc-perf-tips-example].
+
+You can also coordinate your build process manually with tools
+likeconcurrentlyornpm-run-all.
+
+SPECIFY TYPE ARGUMENTS MANUALLY ./hono-rpc.txt
+
+This is a bit cumbersome, but you can specify type arguments manually to avoid
+type instantiation.
+
+ts
+
+const app = new Hono().get<'foo/:id'>('foo/:id', (c) =>  c.json({ ok: true }, 200))
+
+Specifying just a single type argument makes a difference in performance, while
+it may take you a lot of time and effort if you have a lot of routes.
+
+SPLIT YOUR APP AND CLIENT INTO MULTIPLE FILES ./hono-rpc.txt
+
+As described inUsing RPC with larger applications [./hono-rpc.txt], you can
+split your app into multiple apps. You can also create a client for each app:
+
+ts
+
+// authors-cli.tsimport { app as authorsApp } from './authors'import { hc } from 'hono/client'const authorsClient = hc<typeof authorsApp>('/authors')// books-cli.tsimport { app as booksApp } from './books'import { hc } from 'hono/client'const booksClient = hc<typeof booksApp>('/books')
+
+This way,tsserverdoesn't need to instantiate types for all routes at once.
+
+
+HANDLERS THAT RETURN A PROMISE CHAIN ./hono-rpc.txt
+
+A handler that returns a.then()chain directly loses its response type, so the
+client infersunknown:
+
+ts
+
+const app = new Hono().get('/', (c) =>  Promise.resolve({ hello: 'world' }).then((d) => c.json(d)))const client = hc<typeof app>('')const res = await client.index.$get()const data = await res.json() // unknown
+
+This is a TypeScript inference limitation — the response type cannot be inferred
+through a.then()chain. Useasync/awaitinstead:
+
+ts
+
+const app = new Hono().get('/', async (c) => {  const d = await Promise.resolve({ hello: 'world' })  return c.json(d)})const client = hc<typeof app>('')const res = await client.index.$get()const data = await res.json() // { hello: string }
+
+If you cannot avoid the chain, annotatingthen()also works:
+
+ts
+
+import type { TypedResponse } from 'hono/types'const app = new Hono().get('/', (c) =>  Promise.resolve({ hello: 'world' }).then<    TypedResponse<{ hello: string }, 200, 'json'>  >((d) => c.json(d, 200)))

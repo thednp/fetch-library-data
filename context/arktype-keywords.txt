@@ -1,0 +1,278 @@
+1. ArkType [./arktype-setup.txt]
+ 2. Definitions
+
+
+KEYWORDS
+
+Copy page
+View as Markdown/docs/keywords.md [https://arktype.io/docs/keywords.md]Open in
+Claudeask about this page
+[https://claude.ai/new?q=Read+https%3A%2F%2Farktype.io%2Fdocs%2Fkeywords.md%2C+I+want+to+ask+questions+about+it.]Open
+in ChatGPTask about this page
+[https://chatgpt.com/?prompt=Read+https%3A%2F%2Farktype.io%2Fdocs%2Fkeywords.md%2C+I+want+to+ask+questions+about+it.&hints=search]Open
+in Cursoradd as context
+[https://cursor.com/link/prompt?text=Read+https%3A%2F%2Farktype.io%2Fdocs%2Fkeywords.md%2C+I+want+to+ask+questions+about+it.]
+
+Every built-in keyword, from TypeScript's own types to subtypes like
+string.email and generics like Pick.
+
+
+TYPESCRIPT
+
+TypeScript's built-in types are keywords, exceptanyandvoid, which don't mean
+anything useful at runtime. If you needany, useunknown.any.
+
+stringfluent
+copied
+
+
+
+
+
+These keywords are attached directly
+totype:string,number,bigint,boolean,symbol,u
+ndefined,null,object,unknown,true,false,never,Key,Array,Date,RecordandarrayIndex.
+Every keyword is available intype.keywords.
+
+
+SUBTYPES
+
+A subtype keyword refines or transforms its parent,
+likestring.emailorstring.date.parse. To find them in your editor, start a
+definition like"string."and let autocomplete list them.
+
+stringfluent
+copied
+
+const
+                      
+
+const Keywords: Type<{    dateString: string;    isoDateString: string;    parsedDate: (In: string) => To<Date>;    parsedIsoDate: (In: string) => To<Date>;}>
+Keywords=type({dateString:"string.date",isoDateString:"string.date.iso",parsedDate:"string.date.parse",parsedIsoDate:"string.date.iso.parse"})
+
+copied
+
+const
+                      
+
+const Keywords: Type<{    dateString: string;    isoDateString: string;    parsedDate: (In: string) => To<Date>;    parsedIsoDate: (In: string) => To<Date>;}>
+Keywords=type({dateString:type.keywords.string.date.root,isoDateString:type.keywords.string.date.iso.root,parsedDate:type.keywords.string.date.parse,parsedIsoDate:type.keywords.string.date.iso.parse})
+
+A keyword with subtypes, likestring.date, is a module. Its.rootis the keyword's
+ownType.
+
+A keyword accepts everything its standard does, which is often more than a form
+wants.string.urlaccepts anythingURL.canParsedoes, likemailto:orjavascript:, so a
+form asking for a website wantsstring.url.http. Restrict a keyword further with
+a constraint rather than a.narrow():
+
+copied
+
+const
+                  
+
+const Profile: Type<{    website: string;    version: string;}>
+Profile=type({website:"string.url.http",// string.semver accepts prerelease and build tags, like 1.2.3-beta.1version:type("string.semver").matching(/^[\d.]+$/,"Enter a version like 1.2.3")})// ArkErrors: website must be an HTTP or HTTPS URL//            version: Enter a version like 1.2.3Profile({website:"javascript:alert(1)",version:"1.2.3-beta.1"})
+
+
+ALL KEYWORDS
+
+These are all the keywordstyperesolves. To define your own, seescopes
+[./arktype-scopes.txt].
+
+
+STRING
+
+KEYWORD                              DESCRIPTION
+string                               a string
+string.alpha                         only letters
+string.alphanumeric                  only letters and digits 0-9
+string.base58                        base58-encoded
+string.base64                        base64-encoded
+string.base64.url                    base64url-encoded
+string.boolean                       "false" or "true"
+string.boolean.parse                 a morph from "false" or "true" to boolean
+string.capitalize                    a morph from a string to capitalized
+string.capitalize.preformatted       capitalized
+string.creditCard                    a credit card number
+string.date                          a parsable date
+string.date.epoch                    an integer string representing a safe Unix timestamp
+string.date.epoch.parse              a morph from an integer string representing a safe Unix
+                                     timestamp to a Date
+string.date.iso                      an ISO 8601 date or date-time
+string.date.iso.date                 an ISO 8601 date
+string.date.iso.parse                a morph from an ISO 8601 date or date-time to a Date
+string.date.parse                    a morph from a parsable date to a Date
+string.digits                        only digits 0-9
+string.email                         an email address
+string.hex                           hex characters only
+string.integer                       a well-formed integer string
+string.integer.parse                 a morph from a well-formed integer string to an integer and
+                                     at least -9007199254740991 and at most 9007199254740991
+string.ip                            an IP address
+string.ip.v4                         an IPv4 address
+string.ip.v6                         an IPv6 address
+string.json                          a JSON string
+string.json.parse                    a JSON string
+string.lower                         a morph from a string to lowercase
+string.lower.preformatted            lowercase
+string.nonblank                      non-blank
+string.normalize                     a morph from a string to NFC-normalized unicode
+string.normalize.NFC                 a morph from a string to NFC-normalized unicode
+string.normalize.NFC.preformatted    NFC-normalized unicode
+string.normalize.NFD                 a morph from a string to NFD-normalized unicode
+string.normalize.NFD.preformatted    NFD-normalized unicode
+string.normalize.NFKC                a morph from a string to NFKC-normalized unicode
+string.normalize.NFKC.preformatted   NFKC-normalized unicode
+string.normalize.NFKD                a morph from a string to NFKD-normalized unicode
+string.normalize.NFKD.preformatted   NFKD-normalized unicode
+string.numeric                       a well-formed numeric string
+string.numeric.parse                 a morph from a well-formed numeric string and finite to a
+                                     number
+string.regex                         a regex pattern
+string.semver                        a semantic version (see https://semver.org/)
+string.trim                          a morph from a string to trimmed
+string.trim.preformatted             trimmed
+string.upper                         a morph from a string to uppercase
+string.upper.preformatted            uppercase
+string.url                           a URL string
+string.url.http                      an HTTP or HTTPS URL
+string.url.parse                     a morph from a URL string to a URL instance
+string.uuid                          a UUID
+string.uuid.v1                       a UUIDv1
+string.uuid.v2                       a UUIDv2
+string.uuid.v3                       a UUIDv3
+string.uuid.v4                       a UUIDv4
+string.uuid.v5                       a UUIDv5
+string.uuid.v6                       a UUIDv6
+string.uuid.v7                       a UUIDv7
+string.uuid.v8                       a UUIDv8
+
+
+NUMBER
+
+KEYWORD                   DESCRIPTION
+number                    a number
+number.Infinity           Infinity
+number.NaN                NaN
+number.NegativeInfinity   -Infinity
+number.epoch              an integer representing a safe Unix timestamp
+number.integer            an integer
+number.safe               at least -9007199254740991 and at most 9007199254740991
+
+
+OTHER
+
+KEYWORD       DESCRIPTION
+Key           a string or a symbol
+bigint        a bigint
+boolean       boolean
+false         false
+never         never
+null          null
+symbol        a symbol
+true          true
+undefined     undefined
+unknown       unknown
+unknown.any   unknown
+
+
+OBJECT
+
+KEYWORD                 DESCRIPTION
+object                  an object
+object.json             { [string]: $jsonData }
+object.json.stringify   a morph from { [string]: $jsonData } to a string
+
+
+ARRAY
+
+KEYWORD          DESCRIPTION
+Array            an array
+Array.index      an array index
+Array.liftFrom   a generic type for zi
+Array.readonly   an array
+ArrayBuffer      an ArrayBuffer instance
+
+
+FORMDATA
+
+KEYWORD           DESCRIPTION
+FormData          a FormData instance
+FormData.parse    a morph from a FormData instance to an object representing
+                  parsed form data
+FormData.parsed   an object representing parsed form data
+FormData.value    a string or a File instance
+
+
+TYPEDARRAY
+
+KEYWORD                   DESCRIPTION
+BigInt64Array             a BigInt64Array
+BigUint64Array            a BigUint64Array
+Float32Array              a Float32Array
+Float64Array              a Float64Array
+Int16Array                an Int16Array
+Int32Array                an Int32Array
+Int8Array                 an Int8Array
+TypedArray.BigInt64       a BigInt64Array
+TypedArray.BigUint64      a BigUint64Array
+TypedArray.Float32        a Float32Array
+TypedArray.Float64        a Float64Array
+TypedArray.Int16          an Int16Array
+TypedArray.Int32          an Int32Array
+TypedArray.Int8           an Int8Array
+TypedArray.Uint16         a Uint16Array
+TypedArray.Uint32         a Uint32Array
+TypedArray.Uint8          a Uint8Array
+TypedArray.Uint8Clamped   a Uint8ClampedArray
+Uint16Array               a Uint16Array
+Uint32Array               a Uint32Array
+Uint8Array                a Uint8Array
+Uint8ClampedArray         a Uint8ClampedArray
+
+
+INSTANCEOF
+
+KEYWORD    DESCRIPTION
+Blob       a Blob instance
+Date       a Date
+Error      an Error
+File       a File instance
+Function   a function
+Headers    a Headers instance
+Map        a Map
+Promise    a Promise
+RegExp     a RegExp
+Request    a Request instance
+Response   a Response instance
+Set        a Set
+URL        a URL instance
+WeakMap    a WeakMap
+WeakSet    a WeakSet
+
+
+GENERIC
+
+KEYWORD    DESCRIPTION
+Exclude    exclude branches of a union likeExclude("boolean", "true")
+Extract    extract branches of a union likeExtract("0 | false | 1",
+           "number")
+Merge      merge an object's properties onto another likeMerge(User, {
+           isAdmin: "true" })
+Omit       omit a set of properties from an object likeOmit(User,
+           "age")
+Partial    make all named properties of an object optional
+           likePartial(User)
+Pick       pick a set of properties from an object likePick(User, "name
+           | age")
+Record     instantiate an object from an index signature and
+           corresponding value type likeRecord("string", "number")
+Required   make all named properties of an object required
+           likeRequired(User)
+
+PreviousObjects [./arktype-objects.txt]NextExpressions
+[./arktype-expressions.txt]
+Edit this page on GitHub
+[https://github.com/arktypeio/arktype/edit/main/ark/docs/content/docs/(arktype)/keywords.mdx]View
+as Markdown [https://arktype.io/docs/keywords.md]UpdatedNov 25, 2026

@@ -1,0 +1,286 @@
+1. Home [./wrangler-index.txt]
+ 2. /Workers [./wrangler-workers.txt]
+ 3. /Workers Cache [./wrangler-cache-2.txt]
+ 4. /Limitations
+
+
+LIMITATIONS
+
+Last updatedNov 18, 2026Copy as MarkdownView as Markdown [index.md]Agent setup
+[./wrangler-agent-setup.txt]
+OverviewUnsupported scenariosLocal testsHTTP methodsWebSocket upgradesCustom RPC
+methodsStatus codes that are never cachedOther invocation typesPurge by
+hostCache pre-warmingLimitsResponse sizeCache-Tag limitsPurge rate
+limitsRelationship to other cachesZone-level cache configurationCache API
+(caches.default)fetch() subrequest cachingComing soon
+
+
+This page lists the scenarios where Workers Caching does not apply, followed by
+notes on how it relates to other caches you may already be using.
+
+
+UNSUPPORTED SCENARIOS
+
+./wrangler-limitations.txt
+
+
+LOCAL TESTS
+
+./wrangler-limitations.txt
+
+Local Vitest tests do not exercise Workers Caching. Test cache behavior on
+aPreview with its own cache [./wrangler-cache-2.txt]or a deployed test Worker
+with caching enabled. Check forCf-Cache-Status: HITusing thetwo-request
+debugging example [./wrangler-debugging.txt].
+
+
+HTTP METHODS
+
+./wrangler-limitations.txt
+
+OnlyGETandHEADrequests are cached.POST,PUT,PATCH,DELETE, and other methods
+always invoke your Worker.
+
+GETandHEADfor the same URL share a single cache entry. AHEADrequest that arrives
+on a cold cache is converted to aGETinternally so the cache is populated with
+the full asset. Refer toCache keys [./wrangler-cache-keys.txt].
+
+If you need to cache responses to non-idempotent requests, do so explicitly in
+your Worker — for example, by hashing the request body into a synthetic URL and
+making an internalGETsubrequest.
+
+
+WEBSOCKET UPGRADES
+
+./wrangler-limitations.txt
+
+WebSocket upgrade requests (GETwithUpgrade: websocket) bypass the cache and
+always invoke your Worker. WebSocket sessions are stateful by definition and are
+not a meaningful unit of caching.
+
+
+CUSTOM RPC METHODS
+
+./wrangler-limitations.txt
+
+Onlyfetch()invocations on aWorkerEntrypoint [./wrangler-rpc-2.txt]go through
+Workers Caching. Custom RPC methods likectx.exports.Backend.getUser(id)bypass
+the cache and always run the callee, regardless of the
+entrypoint'scache.enabledsetting.
+
+To cache a piece of work that is currently exposed as an RPC method, refactor it
+to afetchhandler on its own entrypoint and call it withfetch().
+
+
+STATUS CODES THAT ARE NEVER CACHED
+
+./wrangler-limitations.txt
+
+Workers Caching never stores the following responses, even with
+explicitCache-Controldirectives:
+
+ * 520–526(Cloudflare failsafe responses) are treated as transient errors and
+   always re-run the Worker.
+ * 206 Partial Contentreturned by your Worker is not stored — Workers Caching
+   expects your Worker to return the full200response and does the range slicing
+   itself. Refer toRangerequests [./wrangler-configuration-5.txt]for the
+   supported pattern.
+
+
+OTHER INVOCATION TYPES
+
+./wrangler-limitations.txt
+
+Workers Caching only applies to HTTP requests handled by afetchhandler on
+aWorker entrypoint [./wrangler-rpc-2.txt]. The following invocation types always
+run without cache involvement:
+
+ * Cron Triggers [./wrangler-cron-triggers.txt]— scheduled invocations via
+   thescheduledhandler.
+ * Queue consumers [./wrangler-javascript-apis.txt]— messages delivered via
+   thequeuehandler.
+ * Workflows [./wrangler-workflows.txt]— workflow step execution.
+ * Tail Workers [./wrangler-tail-workers.txt]— trace event handlers.
+ * Durable Objects [https://developers.cloudflare.com/durable-objects/]— Durable
+   Object invocations are never cached, regardless of handler or method. To
+   cache a Durable Object's HTTP responses, wrap it behind a Worker entrypoint
+   with caching enabled. SeeCache Durable Object responses
+   [./wrangler-cache-2.txt].
+
+
+PURGE BY HOST
+
+./wrangler-limitations.txt
+
+There is no "purge by host" mode. The cachebelongs to the Worker, not to a
+domain [./wrangler-cache-keys.txt]— the host is not part of the cache key, so
+purging by host would not map onto anything the cache stores. Usepurge by tag
+[./wrangler-purge.txt],purge by path prefix [./wrangler-purge.txt],
+orpurgeEverything [./wrangler-purge.txt]instead.
+
+
+CACHE PRE-WARMING
+
+./wrangler-limitations.txt
+
+There is no API to pre-populate the cache with responses generated at build
+time. A response is only cached once it has been served at least once. If you
+need pre-rendered content available to the first requester, useStatic Assets
+[./wrangler-static-assets.txt].
+
+
+LIMITS
+
+./wrangler-limitations.txt
+
+
+RESPONSE SIZE
+
+./wrangler-limitations.txt
+
+Response size limits are the same as Cloudflare's zone cache. For per-plan
+limits, refer toCacheable size limits
+[https://developers.cloudflare.com/cache/concepts/default-cache-behavior/#cacheable-size-limits].
+
+Caution
+
+At launch, all Workers Caching responses are subject to the Free plan size limit
+regardless of your account's plan. This restriction is temporary and will be
+lifted in a future update, after which the limits inCacheable size limits
+[https://developers.cloudflare.com/cache/concepts/default-cache-behavior/#cacheable-size-limits]will
+apply based on your account.
+
+
+CACHE-TAGLIMITS
+
+./wrangler-limitations.txt
+
+Limits on the number, length, and character set ofCache-Tagvalues are the same
+as Cloudflare's zone cache. Refer toCache tag limits
+[https://developers.cloudflare.com/cache/how-to/purge-cache/purge-by-tags/#a-few-things-to-remember]for
+the full list.
+
+
+PURGE RATE LIMITS
+
+./wrangler-limitations.txt
+
+ctx.cache.purge()uses the same rate-limiting system as the zone purge API.
+However, because Workers Caching is associated with the Worker rather than the
+zone, Workers Caching always uses theFree tier limitsdescribed inAvailability
+and limits
+[https://developers.cloudflare.com/cache/how-to/purge-cache/#availability-and-limits],
+regardless of your account or zone plan.
+
+
+RELATIONSHIP TO OTHER CACHES
+
+./wrangler-limitations.txt
+
+
+ZONE-LEVEL CACHE CONFIGURATION
+
+./wrangler-limitations.txt
+
+Workers Caching isyour Worker's cache, not your zone's cache. It uses your
+Worker itself as the configuration surface, so there is no separate layer of
+rules or settings to configure alongside it. None of the following applies to
+Workers Caching:
+
+ZONE-LEVEL FEATURE                                                                 EQUIVALENT IN WORKERS CACHING
+Cache Rules                                                                        SetCache-Controlheaders in your Worker, or branch on the
+[https://developers.cloudflare.com/cache/how-to/cache-rules/]andCache              request and return different headers per path.
+Response Rules
+[https://developers.cloudflare.com/cache/how-to/cache-response-rules/]
+Cache key customization in Cache Rules                                             Workers Caching has its own key composition; seeCache keys
+[https://developers.cloudflare.com/cache/how-to/cache-rules/settings/#cache-key]   [./wrangler-cache-keys.txt]. Shape the key by shaping the
+                                                                                   request (for example, by rewriting the URL or
+                                                                                   settingctx.propsin a gateway Worker).
+Zone-level cache level settings (bypass / standard /                               Cache-Controlheaders on the response express the same intent
+aggressive / ignore query string)                                                  at a per-request level.
+The zone's default cached-file-extensions list                                     Workers Caching caches any response whose headers say it is
+                                                                                   cacheable, regardless of file extension.
+Custom tiered cache topologies                                                     Workers Caching uses a generic tiered cache topology by
+                                                                                   default. Because a Worker can execute anywhere, a fixed
+                                                                                   custom topology does not apply — future integrations
+                                                                                   withSmart Placement [./wrangler-placement.txt]may tailor
+                                                                                   tiering further.
+Rulesets                                                                           Transform the request or response in your Worker's code
+[https://developers.cloudflare.com/ruleset-engine/]that                            before returning it.
+modify request or response before cache
+
+To influence your Worker's cache, change your
+Worker.Cache-Controlheaders,ctx.props, service binding
+composition,ctx.cache.purge() [./wrangler-purge.txt], andctx.cache.invalidate()
+[./wrangler-purge.txt]cover the configuration surface.
+
+
+CACHE API (CACHES.DEFAULT)
+
+./wrangler-limitations.txt
+
+TheCache API [./wrangler-cache.txt]is a separate programmatic cache store. It is
+independent of Workers Caching — operations on one do not affect the other,
+andctx.cache.purge()andctx.cache.invalidate()are what purge or invalidate
+Workers Caching entries.
+
+For new Workers, prefer Workers Caching. The Cache API, by design, is a
+lower-level primitive:
+
+ * It does not read through — responses are only cached when your Worker
+   explicitly callsput(), and every request still executes your Worker on the
+   way in.
+ * It does notcollapse concurrent requests [./wrangler-cache-2.txt]for the same
+   resource. A burst of traffic to a fresh URL invokes your Worker once per
+   request.
+ * It does not participate intiered caching
+   [https://developers.cloudflare.com/cache/how-to/tiered-cache/].
+
+Workers Caching provides all three automatically. The Cache API remains useful
+when you need fine-grained programmatic control.
+
+
+FETCH()SUBREQUEST CACHING
+
+./wrangler-limitations.txt
+
+Workers Caching is a server-side cachein front ofyour Worker. It is a separate
+cache from the one that sits in front of outgoingfetch()
+[./wrangler-fetch.txt]subrequests your Worker makes to its own origins. The two
+operate independently: afetch()subrequest hit saves a trip to your origin, while
+a Workers Caching hit saves your Worker from running at all.
+
+Thecfproperties on aRequestbehave differently across the two:
+
+CFPROPERTY           ON OUTGOINGFETCH()TO YOUR ORIGIN   ONCTX.EXPORTS.<ENTRYPOINT>.FETCH()
+cf.cacheKey          Supported                          Supported — seeCustom cache keys [./wrangler-cache-keys.txt]
+cf.cacheControl      Supported                          Supported — seeOverrideCache-Controlfrom the calling Worker
+                                                        [./wrangler-configuration-5.txt]
+cf.cacheTtl          Supported                          Not supported — set the TTL by returningCache-Control:
+                                                        max-age=N(ors-maxage=N) from the callee, or by overriding it
+                                                        withcf.cacheControlfrom the caller
+cf.cacheEverything   Supported                          Not supported — Workers Caching decides cacheability from
+                                                        the response'sCache-Control; there is no override to
+                                                        force-cache an otherwise uncacheable response
+
+
+COMING SOON
+
+./wrangler-limitations.txt
+
+The following surfaces are in development:
+
+ * Dashboard UIfor enabling caching without Wrangler.
+
+Cache analytics are available on your Worker'sMetricspage in the dashboard.
+Refer toI need more visibility [./wrangler-debugging.txt].
+
+PreviousDebugging [./wrangler-debugging.txt]NextOverview
+[./wrangler-observability.txt]
+
+Was this helpful?
+
+YesNo
+Edit page
+[https://github.com/cloudflare/cloudflare-docs/edit/production/src/content/docs/workers/cache/limitations.mdx]Report
+issue [https://github.com/cloudflare/cloudflare-docs/issues/new/choose]

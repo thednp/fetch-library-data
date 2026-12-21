@@ -1,0 +1,792 @@
+1.  Introduction
+      1. What is Lit? [./lit-docs.txt]
+      2. Getting Started [./lit-getting-started.txt]
+
+ 2.  Components
+      1. Overview [./lit-overview.txt]
+      2. Defining [./lit-defining.txt]
+      3. Rendering [./lit-rendering.txt]
+      4. Reactive properties [./lit-properties.txt]
+      5. Styles [./lit-styles.txt]
+      6. Lifecycle [./lit-lifecycle.txt]
+      7. Shadow DOM [./lit-shadow-dom.txt]
+      8. Events [./lit-events.txt]
+      9. Decorators [./lit-decorators.txt]
+
+ 3.  Templates
+      1. Overview [./lit-overview-2.txt]
+      2. Expressions [./lit-expressions.txt]
+      3. Conditionals [./lit-conditionals.txt]
+      4. Lists [./lit-lists.txt]
+      5. Built-in directives [./lit-directives.txt]
+      6. Custom directives [./lit-custom-directives.txt]
+
+ 4.  Composition
+      1. Overview [./lit-overview-3.txt]
+      2. Component composition [./lit-component-composition.txt]
+      3. Mixins [./lit-mixins.txt]
+      4. Controllers [./lit-controllers.txt]
+
+ 5.  Managing Data
+      1. Context [./lit-context.txt]
+      2. Async Tasks [./lit-task.txt]
+      3. Signals [./lit-signals.txt]
+
+ 6.  Tools and workflows
+      1. Overview [./lit-overview-4.txt]
+      2. Requirements [./lit-requirements.txt]
+      3. Development [./lit-development.txt]
+      4. Testing [./lit-testing.txt]
+      5. Publishing [./lit-publishing.txt]
+      6. Production [./lit-production.txt]
+      7. Starter kits [./lit-starter-kits.txt]
+      8. Adding Lit [./lit-adding-lit.txt]
+
+ 7.  Server rendering
+      1. Overview [./lit-overview-5.txt]
+      2. Server usage [./lit-server-usage.txt]
+      3. Client usage [./lit-client-usage.txt]
+      4. Authoring components [./lit-authoring.txt]
+      5. DOM emulation [./lit-dom-emulation.txt]
+
+ 8.  Frameworks
+      1. React [./lit-react.txt]
+
+ 9.  Localization
+      1. Overview [./lit-overview-6.txt]
+      2. Runtime mode [./lit-runtime-mode.txt]
+      3. Transform mode [./lit-transform-mode.txt]
+      4. CLI and config [./lit-cli-and-config.txt]
+      5. Best practices [./lit-best-practices.txt]
+
+ 10. API
+      1.  LitElement [./lit-litelement.txt]
+      2.  ReactiveElement [./lit-reactiveelement.txt]
+      3.  Templates [./lit-templates.txt]
+      4.  Styles [./lit-styles-2.txt]
+      5.  Decorators [./lit-decorators-2.txt]
+      6.  Directives [./lit-directives-2.txt]
+      7.  Custom directives [./lit-custom-directives-2.txt]
+      8.  Static HTML [./lit-static-html.txt]
+      9.  Controllers [./lit-controllers-2.txt]
+      10. Misc [./lit-misc.txt]
+
+ 11. Releases
+      1. Lit 3 upgrade guide [./lit-upgrade.txt]
+
+ 12. Related libraries
+      1. Standalone lit-html [./lit-standalone-templates.txt]
+      2. Lit Labs [./lit-labs.txt]
+
+ 13. Resources
+      1. Community [./lit-community.txt]
+
+
+CONTENTS: STYLES [./lit-styles.txt]
+
+ 1. Adding styles to your component [./lit-styles.txt]
+    1. Using expressions in static styles [./lit-styles.txt]
+    2. Inheriting styles from a superclass [./lit-styles.txt]
+    3. Sharing styles [./lit-styles.txt]
+    4. Using unicode escapes in styles [./lit-styles.txt]
+ 2. Shadow DOM styling overview [./lit-styles.txt]
+    1. Styling the shadow tree [./lit-styles.txt]
+    2. Styling the component itself [./lit-styles.txt]
+    3. Styling the component's children [./lit-styles.txt]
+ 3. Defining scoped styles in the template [./lit-styles.txt]
+    1. In a style element [./lit-styles.txt]
+    2. Import an external stylesheet (not recommended) [./lit-styles.txt]
+ 4. Dynamic classes and styles [./lit-styles.txt]
+ 5. Theming [./lit-styles.txt]
+    1. CSS inheritance [./lit-styles.txt]
+    2. CSS custom properties [./lit-styles.txt]
+
+
+STYLES
+
+
+CONTENTS
+
+ 1. Adding styles to your component [./lit-styles.txt]
+    1. Using expressions in static styles [./lit-styles.txt]
+    2. Inheriting styles from a superclass [./lit-styles.txt]
+    3. Sharing styles [./lit-styles.txt]
+    4. Using unicode escapes in styles [./lit-styles.txt]
+ 2. Shadow DOM styling overview [./lit-styles.txt]
+    1. Styling the shadow tree [./lit-styles.txt]
+    2. Styling the component itself [./lit-styles.txt]
+    3. Styling the component's children [./lit-styles.txt]
+ 3. Defining scoped styles in the template [./lit-styles.txt]
+    1. In a style element [./lit-styles.txt]
+    2. Import an external stylesheet (not recommended) [./lit-styles.txt]
+ 4. Dynamic classes and styles [./lit-styles.txt]
+ 5. Theming [./lit-styles.txt]
+    1. CSS inheritance [./lit-styles.txt]
+    2. CSS custom properties [./lit-styles.txt]
+
+Your component's template is rendered to its shadow root. The styles you add to
+your component are automaticallyscopedto the shadow root and only affect
+elements in the component's shadow root.
+
+Shadow DOM provides strong encapsulation for styling. If Lit did not use Shadow
+DOM, you would have to be extremely careful not to accidentally style elements
+outside of your component, either ancestors or children of your component. This
+might involve writing long, cumbersome to use class names. By using Shadow DOM,
+Lit ensures whatever selector you write only apply to elements in your Lit
+component's shadow root.
+
+
+ADDING STYLES TO YOUR COMPONENT
+
+Permalink to “Adding styles to your component” [./lit-styles.txt]
+
+You define scoped styles in the staticstylesclass field using the tagged
+template literalcssfunction. Defining styles this way results in the most
+optimal performance:
+
+
+
+The styles you add to your component arescopedusing shadow DOM. For a quick
+overview, seeShadow DOM [./lit-styles.txt].
+
+The value of the staticstylesclass field can be:
+
+ * A single tagged template literal.
+   
+   
+               
+                 
+   static styles=css`...`;
+               
+   
+
+ * An array of tagged template literals.
+   
+   
+               
+                 
+   static styles=[css`...`,css`...`];
+               
+   
+
+The staticstylesclass field isalmost alwaysthe best way to add styles to your
+component, but there are some use cases you can't handle this way—for example,
+customizing styles per instance. For alternate ways to add styles, seeDefining
+scoped styles in the template [./lit-styles.txt].
+
+
+USING EXPRESSIONS IN STATIC STYLES
+
+Permalink to “Using expressions in static styles” [./lit-styles.txt]
+
+Static styles apply to all instances of a component. Any expressions in CSS are
+evaluatedonce, then reused for all instances.
+
+For tree-based or per-instance style customization, use CSS custom properties to
+allow elements to bethemed [./lit-styles.txt].
+
+To prevent Lit components from evaluating potentially malicious code, thecsstag
+only allows nested expressions that are themselvescsstagged strings or numbers.
+
+
+        
+          
+constmainColor=css`red`;
+          
+...
+          
+static styles=css`
+          
+div{color:${mainColor}}
+          
+`;
+        
+
+
+This restriction exists to protect applications from security vulnerabilities
+whereby malicious styles, or even malicious code, can be injected from untrusted
+sources such as URL parameters or database values.
+
+If you must use an expression in acssliteral that is not itself
+acssliteral,andyou are confident that the expression is from a fully trusted
+source such as a constant defined in your own code, then you can wrap the
+expression with theunsafeCSSfunction:
+
+
+        
+          
+constmainColor='red';
+          
+...
+          
+static styles=css`
+          
+div{color:${unsafeCSS(mainColor)}}
+          
+`;
+        
+
+
+Only use theunsafeCSStag with trusted input.Injecting unsanitized CSS is a
+security risk. For example, malicious CSS can "phone home" by adding an image
+URL that points to a third-party server.
+
+
+INHERITING STYLES FROM A SUPERCLASS
+
+Permalink to “Inheriting styles from a superclass” [./lit-styles.txt]
+
+Using an array of tagged template literals, a component can inherit the styles
+from a superclass, and add its own styles:
+
+
+
+You can also usesuper.stylesto reference the superclass's styles property in
+JavaScript. If you're using TypeScript, we recommend avoidingsuper.stylessince
+the compiler doesn't always convert it correctly. Explicitly referencing the
+superclass, as shown in the example, avoids this issue.
+
+When writing components intended to be subclassed in TypeScript, thestatic
+stylesfield should be explicitly typed asCSSResultGroupto allow flexibility for
+users to overridestyleswith an array:
+
+
+        
+          
+// Prevent typescript from narrowing the type of `styles` to `CSSResult`
+          
+// so that subclassers can assign e.g. `[SuperElement.styles, css`...`]`;
+          
+static styles:CSSResultGroup=css`...`;
+        
+
+
+
+SHARING STYLES
+
+Permalink to “Sharing styles” [./lit-styles.txt]
+
+You can share styles between components by creating a module that exports tagged
+styles:
+
+
+        
+          
+exportconstbuttonStyles=css`
+          
+  .blue-button{
+          
+color:white;
+          
+background-color:blue;
+          
+}
+          
+  .blue-button:disabled{
+          
+background-color:grey;
+          
+}`;
+        
+
+
+Your element can then import the styles and add them to its staticstylesclass
+field:
+
+
+        
+          
+import{buttonStyles}from'./button-styles.js';
+          
+
+
+          
+classMyElementextendsLitElement{
+          
+staticstyles=[
+          
+buttonStyles,
+          
+css`
+          
+:host{display:block;
+          
+border:1pxsolidblack;
+          
+}`
+          
+];
+          
+}
+        
+
+
+
+USING UNICODE ESCAPES IN STYLES
+
+Permalink to “Using unicode escapes in styles” [./lit-styles.txt]
+
+CSS's unicode escape sequence is a backslash followed by four or six hex digits:
+for example,\2022for a bullet character. This similar to the format of
+JavaScript's deprecatedoctalescape sequences, so using these sequences in
+acsstagged template literal causes an error.
+
+There are two work-arounds for adding a unicode escape to your styles:
+
+ * Add a second backslash (for example,\\2022).
+ * Use the JavaScript escape sequence, starting with\u(for example,\u2022).
+
+
+        
+          
+static styles=css`
+          
+div::before{
+          
+content:'\u2022';
+          
+}
+        
+
+
+
+SHADOW DOM STYLING OVERVIEW
+
+Permalink to “Shadow DOM styling overview” [./lit-styles.txt]
+
+This section gives a brief overview of shadow DOM styling.
+
+Styles you add to a component can affect:
+
+ * The shadow tree [./lit-styles.txt](your component's rendered template).
+ * The component itself [./lit-styles.txt].
+ * The component's children [./lit-styles.txt].
+
+
+STYLING THE SHADOW TREE
+
+Permalink to “Styling the shadow tree” [./lit-styles.txt]
+
+Lit templates are rendered into a shadow tree by default. Styles scoped to an
+element's shadow tree don't affect the main document or other shadow trees.
+Similarly, with the exception ofinherited CSS properties [./lit-styles.txt],
+document-level styles don't affect the contents of a shadow tree.
+
+When you use standard CSS selectors, they only match elements in your
+component's shadow tree. This means you can often use very simple selectors
+since you don't have to worry about them accidentally styling other parts of the
+page; for example:input,*, or#my-element.
+
+
+STYLING THE COMPONENT ITSELF
+
+Permalink to “Styling the component itself” [./lit-styles.txt]
+
+You can style the component itself using special:hostselectors. (The element
+that owns, or "hosts" a shadow tree is called thehost element.)
+
+To create default styles for the host element, use the:hostCSS pseudo-class
+and:host()CSS pseudo-class function.
+
+ * :hostselects the host element.
+ * :host(selector)selects the host element, but only if the host element
+   matchesselector.
+
+
+
+Note that the host element can be affected by styles from outside the shadow
+tree, as well, so you should consider the styles you set in:hostand:host()rules
+asdefault stylesthat can be overridden by the user. For example:
+
+
+        
+          
+my-element{
+          
+display:inline-block;
+          
+}
+        
+
+
+
+STYLING THE COMPONENT'S CHILDREN
+
+Permalink to “Styling the component's children” [./lit-styles.txt]
+
+Your component may accept children (like a<ul>element can have<li>children). To
+render children, your template needs to include one or more<slot>elements, as
+described inRender children with the slot element [./lit-shadow-dom.txt].
+
+The<slot>element acts as a placeholder in a shadow tree where the host element's
+children are displayed.
+
+Use the::slotted()CSS pseudo-element to select children that are included in
+your template via<slot>s.
+
+ * ::slotted(*)matches all slotted elements.
+ * ::slotted(p)matches slotted paragraphs.
+ * p ::slotted(*)matches slotted elements where the<slot>is a descendant of a
+   paragraph element.
+
+
+
+Note thatonly direct slotted childrencan be styled with::slotted().
+
+
+        
+          
+<my-element>
+          
+<div>Stylable with ::slotted()</div>
+          
+</my-element>
+          
+
+
+          
+<my-element>
+          
+<div><p>Not stylable with ::slotted()</p></div>
+          
+</my-element>
+        
+
+
+Also, children can be styled from outside the shadow tree, so you should regard
+your::slotted()styles as default styles that can be overridden.
+
+
+        
+          
+my-element>div{
+          
+/* Outside style targetting a slotted child can override ::slotted() styles */
+          
+}
+        
+
+
+Limitations in the ShadyCSS polyfill around slotted content.See theShadyCSS
+limitations
+[https://github.com/webcomponents/polyfills/tree/master/packages/shadycss#limitations]for
+details on how to use the::slotted()syntax in a polyfill-friendly way.
+
+
+DEFINING SCOPED STYLES IN THE TEMPLATE
+
+Permalink to “Defining scoped styles in the template” [./lit-styles.txt]
+
+We recommend using thestaticstylesclass field [./lit-styles.txt]for optimal
+performance. However, sometimes you may want to define styles in the Lit
+template. There are two ways to add scoped styles in the template:
+
+ * Add styles using a<style>element [./lit-styles.txt].
+ * Add styles using anexternal style sheet [./lit-styles.txt](not recommended).
+
+Each of these techniques has its own set of advantages and drawbacks.
+
+
+IN A STYLE ELEMENT
+
+Permalink to “In a style element” [./lit-styles.txt]
+
+Typically, styles are placed in thestaticstylesclass field [./lit-styles.txt];
+however, the element's staticstylesare evaluatedonce per class. Sometimes, you
+might need to customize stylesper instance. For this, we recommend using CSS
+properties to createthemable elements [./lit-styles.txt]. Alternatively, you can
+also include<style>elements in a Lit template. These are updated per instance.
+
+
+        
+          
+render(){
+          
+returnhtml`
+          
+<style>
+          
+/* updated per instance */
+          
+</style>
+          
+<div>template content</div>
+          
+  `;
+          
+}
+        
+
+
+Limitations in the ShadyCSS polyfill around per instance styling.Per instance
+styling is not supported using the ShadyCSS polyfill. See theShadyCSS
+limitations
+[https://github.com/webcomponents/polyfills/tree/master/packages/shadycss#limitations]for
+details.
+
+EXPRESSIONS AND STYLE ELEMENTS
+
+Permalink to “Expressions and style elements” [./lit-styles.txt]
+
+Using expressions inside style elements has some important limitations and
+performance issues.
+
+
+        
+          
+render(){
+          
+returnhtml`
+          
+<style>
+          
+:host{
+          
+/* Warning: this approach has limitations & performance issues! */
+          
+color:${myColor}
+          
+}
+          
+</style>
+          
+<div>template content</div>
+          
+  `;
+          
+}
+        
+
+
+Limitations in the ShadyCSS polyfill around expressions.Expressions
+in<style>elements won't update per instance in ShadyCSS, due to limitations of
+the ShadyCSS polyfill. In addition,<style>nodes may not be passed as expression
+values when using the ShadyCSS polyfill. See theShadyCSS limitations
+[https://github.com/webcomponents/polyfills/tree/master/packages/shadycss#limitations]for
+more information.
+
+Evaluating an expression inside a<style>element is extremely inefficient. When
+any text inside a<style>element changes, the browser must re-parse the
+whole<style>element, resulting in unnecessary work.
+
+To mitigate this cost, separate styles that require per-instance evaluation from
+those that don't.
+
+
+        
+          
+static styles=css`/* ... */`;
+          
+render(){
+          
+constredStyle=html`<style>:host{color:red;}</style>`;
+          
+returnhtml`${this.red?redStyle:''}`
+          
+
+
+        
+
+
+
+IMPORT AN EXTERNAL STYLESHEET (NOT RECOMMENDED)
+
+Permalink to “Import an external stylesheet (not recommended)”
+[./lit-styles.txt]
+
+While you can include an external style sheet in your template with a<link>, we
+do not recommend this approach. Instead, styles should be placed in
+thestaticstylesclass field [./lit-styles.txt].
+
+External stylesheet caveats.
+
+ * TheShadyCSS polyfill
+   [https://github.com/webcomponents/polyfills/tree/master/packages/shadycss#limitations]doesn't
+   support external style sheets.
+ * External styles can cause a flash-of-unstyled-content (FOUC) while they load.
+ * The URL in thehrefattribute is relative to themain document. This is okay if
+   you're building an app and your asset URLs are well-known, but avoid using
+   external style sheets when building a reusable element.
+
+
+DYNAMIC CLASSES AND STYLES
+
+Permalink to “Dynamic classes and styles” [./lit-styles.txt]
+
+One way to make styles dynamic is to add expressions to
+theclassorstyleattributes in your template.
+
+Lit offers two directives,classMapandstyleMap, to conveniently apply classes and
+styles in HTML templates.
+
+For more information on these and other directives, see the documentation
+onbuilt-in directives [./lit-directives.txt].
+
+To usestyleMapand/orclassMap:
+
+ 1. ImportclassMapand/orstyleMap:
+    
+    
+                
+                  
+    import{classMap}from'lit/directives/class-map.js';
+                  
+    import{styleMap}from'lit/directives/style-map.js';
+                
+    
+
+ 2. UseclassMapand/orstyleMapin your element template:
+
+
+
+SeeclassMap [./lit-directives.txt]andstyleMap [./lit-directives.txt]for more
+information.
+
+
+THEMING
+
+Permalink to “Theming” [./lit-styles.txt]
+
+By usingCSS inheritance [./lit-styles.txt]andCSS variables and custom properties
+[./lit-styles.txt]together, it's easy to create themable elements. By applying
+css selectors to customize CSS custom properties, tree-based and per-instance
+theming is straightforward to apply. Here's an example:
+
+
+
+
+CSS INHERITANCE
+
+Permalink to “CSS inheritance” [./lit-styles.txt]
+
+CSS inheritance lets parent and host elements propagate certain CSS properties
+to their descendants.
+
+Not all CSS properties inherit. Inherited CSS properties include:
+
+ * color
+ * font-familyand otherfont-*properties
+ * All CSS custom properties (--*)
+
+SeeCSS Inheritance on MDN
+[https://developer.mozilla.org/en-US/docs/Web/CSS/inheritance]for more
+information.
+
+You can use CSS inheritance to set styles on an ancestor element that are
+inherited by its descendants:
+
+
+        
+          
+<style>
+          
+html{
+          
+color:green;
+          
+}
+          
+</style>
+          
+<my-element>
+          
+  #shadow-root
+          
+    Will be green
+          
+</my-element>
+        
+
+
+
+CSS CUSTOM PROPERTIES
+
+Permalink to “CSS custom properties” [./lit-styles.txt]
+
+All CSS custom properties (--custom-property-name) inherit. You can use this to
+make your component's styles configurable from outside.
+
+The following component sets its background color to a CSS variable. The CSS
+variable uses the value of--my-backgroundif it's been set by a selector matching
+an ancestor in the DOM tree, and otherwise defaults toyellow:
+
+
+        
+          
+classMyElementextendsLitElement{
+          
+staticstyles=css`
+          
+:host{
+          
+background-color:var(--my-background,yellow);
+          
+}
+          
+  `;
+          
+render(){
+          
+returnhtml`<p>Hello world</p>`;
+          
+}
+          
+}
+        
+
+
+Users of this component can set the value of--my-background, using
+themy-elementtag as a CSS selector:
+
+
+        
+          
+<style>
+          
+my-element{
+          
+--my-background:rgb(67,156,144);
+          
+}
+          
+</style>
+          
+<my-element></my-element>
+        
+
+
+--my-backgroundis configurable per instance ofmy-element:
+
+
+        
+          
+<style>
+          
+my-element{
+          
+--my-background:rgb(67,156,144);
+          
+}
+          
+my-element.stuff{
+          
+--my-background:#111111;
+          
+}
+          
+</style>
+          
+<my-element></my-element>
+          
+<my-elementclass="stuff"></my-element>
+        
+
+
+SeeCSS Custom Properties on MDN
+[https://developer.mozilla.org/en-US/docs/Web/CSS/--*]for more information.
+
+Edit this page
+[https://github.com/lit/lit.dev/edit/main/packages/lit-dev-content/./site/docs/v3/components/styles.md]
+
+PreviousReactive properties [./lit-properties.txt]NextLifecycle
+[./lit-lifecycle.txt]

@@ -1,0 +1,43 @@
+MAINTAIN ESLINT
+
+
+TABLE OF CONTENTS
+
+ 1. How ESLint is Maintained [./eslint-maintain.txt]
+ 2. Manage Issues [./eslint-maintain.txt]
+ 3. Review Pull Requests [./eslint-maintain.txt]
+ 4. Manage Releases [./eslint-maintain.txt]
+ 5. Working Groups [./eslint-maintain.txt]
+
+This guide is intended for those who work as part of the ESLint project team.
+
+
+HOW ESLINT IS MAINTAINED [overview]
+
+Explains how ESLint is maintained, including information about team, governance,
+and funding.
+
+
+MANAGE ISSUES [manage-issues]
+
+Describes how to deal with issues when they’re opened, how to interact with
+users who open issues, and how to close issues effectively.
+
+
+REVIEW PULL REQUESTS [review-pull-requests]
+
+Describes how to review incoming pull requests.
+
+
+MANAGE RELEASES [manage-releases]
+
+Describes how to do an ESLint project release.
+
+
+WORKING GROUPS [working-groups]
+
+Describes how working groups are created and how they function within the ESLint
+project.
+
+Edit this page
+[https://github.com/eslint/eslint/edit/main/docs/./src/maintain/index.md]

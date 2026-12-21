@@ -1,0 +1,137 @@
+1. Home [./wrangler-index.txt]
+ 2. /Workers [./wrangler-workers.txt]
+ 3. /Local development [./wrangler-local-development.txt]
+ 4. /Share a local dev server
+
+
+SHARE A LOCAL DEV SERVER
+
+Last updatedOct 18, 2026Copy as MarkdownView as Markdown [index.md]Agent setup
+[./wrangler-agent-setup.txt]
+OverviewStart a tunnelSecurity considerationsRelated docs
+
+
+You can expose your local dev server over aCloudflare Tunnel
+[https://developers.cloudflare.com/tunnel/]when you need to share a preview,
+test a webhook, or access your app from another device.
+
+This page covers tunnel support inWrangler [./wrangler-general.txt]and
+theCloudflare Vite plugin [./wrangler-vite-plugin.txt].
+
+
+START A TUNNEL
+
+./wrangler-local-dev-tunnels.txt
+
+You can start a tunnel with Wrangler or the Cloudflare Vite plugin for the
+current session. This gives you either a random*.trycloudflare.comhostname via
+aQuick Tunnel
+[https://developers.cloudflare.com/tunnel/get-started/quick-tunnels/], or a
+stable hostname via anamed tunnel
+[https://developers.cloudflare.com/tunnel/get-started/#create-a-tunnel].
+
+Wrangler
+
+Runwrangler dev, then press[t]to start or close the tunnel. Wrangler will print
+the public tunnel URL or URLs for the current session.
+
+To use a named tunnel, run:
+
+npmyarnpnpm
+
+npx wrangler dev --tunnel-name=my-tunnel
+
+yarn wrangler dev --tunnel-name=my-tunnel
+
+pnpm wrangler dev --tunnel-name=my-tunnel
+
+Use--tunnelif you want the tunnel to open automatically when Wrangler starts.
+
+npmyarnpnpm
+
+npx wrangler dev --tunnel
+
+yarn wrangler dev --tunnel
+
+pnpm wrangler dev --tunnel
+
+Cloudflare Vite plugin
+
+Runvite dev, then presst + Enterto start or close the tunnel. Addtunnelto the
+plugin config if you want to configure a named tunnel or have the tunnel open
+automatically when Vite starts.
+
+To use a named tunnel with stable hostnames:
+
+vite.config.jsjs
+
+import { defineConfig } from "vite";import { cloudflare } from "@cloudflare/vite-plugin";export default defineConfig({	plugins: [		cloudflare({			tunnel: { name: "my-tunnel" },		}),	],});
+
+vite.config.tsts
+
+import { defineConfig } from "vite";import { cloudflare } from "@cloudflare/vite-plugin";export default defineConfig({	plugins: [		cloudflare({			tunnel: { name: "my-tunnel" },		}),	],});
+
+If you want the tunnel to open automatically when Vite starts,
+settunnel.autoStarttotrue.
+
+When usingvite preview, Vite's preview host validation still applies:
+
+ * For Quick tunnel, add.trycloudflare.comtopreview.allowedHosts.
+ * For named tunnel, add the resolved hostnames or a matching domain suffix such
+   as.my-domain.comtopreview.allowedHosts.
+
+For example:
+
+vite.config.jsjs
+
+import { defineConfig } from "vite";import { cloudflare } from "@cloudflare/vite-plugin";export default defineConfig({	preview: {		allowedHosts: [			// For Quick tunnels:			".trycloudflare.com",			// For named tunnels:			".my-domain.com",		],	},	plugins: [		cloudflare({			tunnel: { name: "my-tunnel" },		}),	],});
+
+vite.config.tsts
+
+import { defineConfig } from "vite";import { cloudflare } from "@cloudflare/vite-plugin";export default defineConfig({	preview: {		allowedHosts: [			// For Quick tunnels:			".trycloudflare.com",			// For named tunnels:			".my-domain.com"		],	},	plugins: [		cloudflare({			tunnel: { name: "my-tunnel" },		}),	],});
+
+
+SECURITY CONSIDERATIONS
+
+./wrangler-local-dev-tunnels.txt
+
+Thelocal development security considerations
+[./wrangler-local-development.txt]apply with or without a tunnel. A tunnel
+increases exposure by making your dev server remotely reachable. It does not add
+security isolation around the localworkerdprocess.
+
+Unless the tunnel is protected by access controls, anyone with its URL can reach
+your dev server. Review what your app exposes before starting a tunnel.
+
+ * Pay special attention to ungated preview or admin endpoints.
+ * Do not expose endpoints that accept and execute code supplied by users.
+ * Review anyremote bindings [./wrangler-local-development.txt]connected to real
+   resources.
+ * Review any code that proxies requests to private or internal services.
+ * If you are using the Cloudflare Vite plugin withvite dev, HMR and module
+   serving may expose source files, file paths, or project structure over the
+   tunnel. If you only need to share a built preview, prefervite previewfor
+   public sharing. This reduces source exposure but does not add runtime
+   isolation.
+ * Local dev-related routes, such as/cdn-cgi/*, remain restricted and are not
+   exposed over the tunnel.
+ * If you need a stable hostname or stricter access control, use a named tunnel
+   protected by Cloudflare Access. Access restricts who can reach the server but
+   does not harden the local runtime.
+
+
+RELATED DOCS
+
+./wrangler-local-dev-tunnels.txt
+ * Cloudflare Tunnel [https://developers.cloudflare.com/tunnel/]
+
+PreviousDeveloping with multiple Workers
+[./wrangler-multi-workers.txt]NextSupported bindings
+[./wrangler-bindings-per-env.txt]
+
+Was this helpful?
+
+YesNo
+Edit page
+[https://github.com/cloudflare/cloudflare-docs/edit/production/src/content/docs/workers/local-development/local-dev-tunnels.mdx]Report
+issue [https://github.com/cloudflare/cloudflare-docs/issues/new/choose]

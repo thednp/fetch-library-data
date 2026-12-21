@@ -1,0 +1,201 @@
+1. Home [./wrangler-index.txt]
+ 2. /Workers [./wrangler-workers.txt]
+ 3. / …
+    Testing [./wrangler-testing.txt]
+ 4. /Integration test server [./wrangler-test-server.txt]
+ 5. /Migrate from createTestHarness()
+
+
+MIGRATE FROM CREATETESTHARNESS()
+
+Last updatedDec 2, 2026Copy as MarkdownView as Markdown [index.md]Agent setup
+[./wrangler-agent-setup.txt]
+OverviewInstall the package and update importsRun each project's Build
+OutputReplace test values with envOverridesWrite inline Workers as Miniflare
+configurationDeclare the secrets that tests read from filesLog in with cf if you
+use remote bindingsPass export names to Durable Object and Workflow helpersPass
+D1 migration optionsExpect uncaught errors as 500 responsesUpdate Worker handle
+typesOther changes
+
+
+Wrangler'screateTestHarness()only supports Wrangler configuration files. If you
+are moving a project tocfandcloudflare.config.ts, use@cloudflare/test-serverfor
+your integration tests instead. This guide shows how to update tests written
+forcreateTestHarness().
+
+If you have not converted the project yet, start withMigrate a Wrangler project
+[https://developers.cloudflare.com/cf/wrangler/migrate/].
+
+Every test suite needs the first two steps. The rest apply only if your tests
+use what the heading describes.
+
+
+INSTALL THE PACKAGE AND UPDATE IMPORTS
+
+./wrangler-migrate-from-create-test-harness.txt
+npmyarnpnpmbun
+
+npm i -D @cloudflare/test-server
+
+yarn add -D @cloudflare/test-server
+
+pnpm add -D @cloudflare/test-server
+
+bun add -d @cloudflare/test-server
+
+ImportcreateTestServer()from the new package in place of
+Wrangler'screateTestHarness(), and rename the types.TestHarnessOptionsalso
+becomesTestServerOptions:
+
+- import { createTestHarness, type TestHarness } from "wrangler";+ import { createTestServer, type TestServer } from "@cloudflare/test-server";
+
+
+RUN EACH PROJECT'S BUILD OUTPUT
+
+./wrangler-migrate-from-create-test-harness.txt
+
+Build each project withcf buildbefore the tests run. Then
+replaceconfigPathwithprojectDir, the project's root directory. If one build
+writes several Workers, such as a Vite project with auxiliary Workers, add an
+entry for each, and setnamefor the ones other than the default:
+
+- const server = createTestHarness({+ const server = createTestServer({	workers: [-		{ configPath: "./workers/web/wrangler.jsonc" },-		{ configPath: "./workers/api/dist/api_worker/wrangler.json" },-		{ configPath: "./workers/api/dist/admin_worker/wrangler.json" },+		{ projectDir: "./workers/web" },+		{ projectDir: "./workers/api" },+		{ projectDir: "./workers/api", name: "admin-worker" },	],});
+
+createTestServer()has noenvorprebuiltWorkerDiroption. To test amode
+[https://developers.cloudflare.com/cf/projects/#modes], build the project in
+that mode instead:
+
+- { configPath: "./wrangler.jsonc", env: "staging" }+ // After `cf build --mode staging`+ { projectDir: "./" }
+
+
+REPLACE TEST VALUES WITHENVOVERRIDES
+
+./wrangler-migrate-from-create-test-harness.txt
+
+vars,secrets, andbindingOverridesbecome oneenvOverridesoption. Write each value
+with thebindingshelpers fromcf/configthat you use incloudflare.config.ts:
+
++ import { bindings } from "cf/config";{-	configPath: "./workers/web/wrangler.jsonc",-	vars: { API_HOST: "http://localhost:8787" },-	secrets: { API_TOKEN: "test-token" },-	bindingOverrides: { BROWSER: "mock-browser" },+	projectDir: "./workers/web",+	envOverrides: {+		API_HOST: bindings.text("http://localhost:8787"),+		API_TOKEN: bindings.text("test-token"),+		BROWSER: bindings.worker({ worker: "mock-browser" }),+	},}
+
+envOverridescan only replace bindings that the Worker declares. It cannot add a
+binding, as Wrangler'svarsandsecretscould, or remove one. Each replacement must
+be able to stand in for the original:
+
+ * A variable or secret:bindings.text()orbindings.json()
+ * A Durable Object: another Durable Object binding
+ * Any other binding: a binding of the same type, such as a local KV namespace
+   in place of a remote one, orbindings.worker()to mock it
+
+
+WRITE INLINE WORKERS AS MINIFLARE CONFIGURATION
+
+./wrangler-migrate-from-create-test-harness.txt
+
+An inline Worker now takes its code inline: a Miniflare Worker configuration
+inminiflareConfig, instead of a Wrangler configuration that points at a file.
+Write the module's JavaScript in the test, so the test shows what the mock does.
+Give each binding its value directly, such as{ type: "text", value }, because
+inline Workers do not read.dev.varsor.env:
+
+{-	config: {-		name: "mock-ai",-		main: "./mocks/ai.ts",-		compatibility_date: "2026-06-01",-	},+	miniflareConfig: {+		name: "mock-ai",+		compatibilityDate: "2026-06-01",+		manifest: {+			mainModule: "index.js",+			modules: {+				"index.js": {+					type: "esm",+					contents: `+						import { WorkerEntrypoint } from "cloudflare:workers";++						export default class extends WorkerEntrypoint {+							run() {+								return { response: "Hello from a mock model" };+							}+						}+					`,+				},+			},+		},+	},}
+
+If the mock is complex or shared across tests, make it a Worker project instead,
+build it withcf build, and list it withprojectDir. An auxiliary Worker in
+another project's build works the same way.
+
+
+DECLARE THE SECRETS THAT TESTS READ FROM FILES
+
+./wrangler-migrate-from-create-test-harness.txt
+
+Wrangler binds every key in.dev.varsand.envunlesssecrets.requiredis set. The
+test server reads only the secrets thatcloudflare.config.tsdeclares
+withbindings.secret(). Other keys are ignored and do not override variables.
+Declare each secret that the Worker reads, or set its value inenvOverrides:
+
+cloudflare.config.tsts
+
+env: {	API_TOKEN: bindings.secret(),},
+
+
+LOG IN WITHCFIF YOU USE REMOTE BINDINGS
+
+./wrangler-migrate-from-create-test-harness.txt
+
+Remote bindings use the same credentials ascf, so a Wrangler login does not
+carry over. Log in withcf, or setCLOUDFLARE_API_TOKENin CI:
+
+cf auth login
+
+If a Worker's only remote bindings are ones that always run remotely, such as
+AI, it starts without credentials and needs them only when a test calls one.
+
+
+PASS EXPORT NAMES TO DURABLE OBJECT AND WORKFLOW HELPERS
+
+./wrangler-migrate-from-create-test-harness.txt
+
+listDurableObjectIds(),evictDurableObject(),getDurableObjectStorage(),introspectWorkflow(),
+andintrospectWorkflowInstance()take the class's export name, such asCounter, not
+its binding name, such asCOUNTER. A Workflow no longer needs a binding to be
+introspected:
+
+- const storage = await worker.getDurableObjectStorage("COUNTER", { name: "user-123" });+ const storage = await worker.getDurableObjectStorage("Counter", { name: "user-123" });- await using workflow = await worker.introspectWorkflow("MY_WORKFLOW");+ await using workflow = await worker.introspectWorkflow("MyWorkflow");
+
+
+PASS D1 MIGRATION OPTIONS
+
+./wrangler-migrate-from-create-test-harness.txt
+
+applyD1Migrations()no longer reads migration settings from the Wrangler
+configuration. Pass thedir,pattern, andtableoptions instead.dirdefaults
+to./migrationsin the project directory:
+
+- await worker.applyD1Migrations("DATABASE"); // migrations_dir from wrangler.jsonc+ await worker.applyD1Migrations("DATABASE", { dir: "./db/migrations" });
+
+It throws for a remote D1 database. To migrate a local database instead, replace
+the binding inenvOverrides, such asDATABASE: bindings.d1().
+
+
+EXPECT UNCAUGHT ERRORS AS500RESPONSES
+
+./wrangler-migrate-from-create-test-harness.txt
+
+As in production, an uncaught Worker error is a500response fromfetch(), instead
+of a rejected promise:
+
+- await expect(server.fetch("/boom")).rejects.toThrow();+ const response = await server.fetch("/boom");+ expect(response.status).toBe(500);
+
+
+UPDATE WORKER HANDLE TYPES
+
+./wrangler-migrate-from-create-test-harness.txt
+
+getWorker()takes one type argument: the type of the
+Worker'scloudflare.config.tsmodule, from which it infers the Worker's
+environment and exports. The two-argumentgetWorker<Env,
+Module>()fromcreateTestHarness()no longer type-checks:
+
+- const api = server.getWorker<ApiEnv, typeof import("../workers/api/index")>("api-worker");+ const api = server.getWorker<typeof import("../workers/api/cloudflare.config.ts")>("api-worker");
+
+You no longer need to generate an environment interface for each Worker. Without
+a config type, a handle's environment and exports areany. To type them directly,
+pass the types togetEnv<Env>()andgetExport<Export>(), for examplegetExport<{
+getMessage(): string }>().
+
+
+OTHER CHANGES
+
+./wrangler-migrate-from-create-test-harness.txt
+ * UnlikecreateTestHarness(),server.update()can add or remove Workers.
+ * The package is ESM-only.
+
+PreviousIntegrations [./wrangler-integrations-2.txt]NextOverview
+[./wrangler-miniflare.txt]
+
+Was this helpful?
+
+YesNo
+Edit page
+[https://github.com/cloudflare/cloudflare-docs/edit/production/src/content/docs/workers/testing/test-server/migrate-from-create-test-harness.mdx]Report
+issue [https://github.com/cloudflare/cloudflare-docs/issues/new/choose]

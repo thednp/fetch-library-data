@@ -1,0 +1,299 @@
+1. Home [./wrangler-index.txt]
+ 2. /Workers [./wrangler-workers.txt]
+ 3. / …
+    Runtime APIs [./wrangler-runtime-apis.txt]
+ 4. /Bindings (env) [./wrangler-bindings.txt]
+ 5. /Service bindings
+
+
+SERVICE BINDINGS
+
+Last updatedNov 12, 2026Copy as MarkdownView as Markdown [index.md]Agent setup
+[./wrangler-agent-setup.txt]
+OverviewAbout Service bindingsConfigurationInterfacesExample — build your first
+Service binding using RPCLifecycleRequest cancellationChoose when work should
+stopLocal developmentDeploymentSmart PlacementLimits
+
+
+
+ABOUT SERVICE BINDINGS
+
+./wrangler-service-bindings.txt
+
+Service bindings allow one Worker to call into another, without going through a
+publicly-accessible URL. A Service binding allows Worker A to call a method on
+Worker B, or to forward a request from Worker A to Worker B.
+
+Service bindings provide the separation of concerns that microservice or
+service-oriented architectures provide, without configuration pain, performance
+overhead or need to learn RPC protocols.
+
+ * Service bindings are fast.When you use Service Bindings, there is zero
+   overhead or added latency. By default, both Workers run on the same thread of
+   the same Cloudflare server. And when you enableSmart Placement
+   [./wrangler-placement.txt], each Worker runs in the optimal location for
+   overall performance.
+ * Service bindings are not just HTTP.Worker A can expose methods that can be
+   directly called by Worker B. Communicating between services only requires
+   writing JavaScript methods and classes.
+ * Service bindings don't increase costs.You can split apart functionality into
+   multiple Workers, without incurring additional costs. Learn more aboutpricing
+   for Service Bindings [./wrangler-pricing.txt].
+
+Service bindings are commonly used to:
+
+ * Provide a shared internal service to multiple Workers.For example, you can
+   deploy an authentication service as its own Worker, and then have any number
+   of separate Workers communicate with it via Service bindings.
+ * Isolate services from the public Internet.You can deploy a Worker that is not
+   reachable via the public Internet, and can only be reached via an explicit
+   Service binding that another Worker declares.
+ * Allow teams to deploy code independently.Team A can deploy their Worker on
+   their own release schedule, and Team B can deploy their Worker separately.
+
+
+CONFIGURATION
+
+./wrangler-service-bindings.txt
+
+You add a Service binding by modifying theWrangler configuration file
+[./wrangler-configuration-8.txt]of the caller — the Worker that you want to be
+able to initiate requests.
+
+For example, if you want Worker A to be able to call Worker B — you'd add the
+following to theWrangler configuration file [./wrangler-configuration-8.txt]for
+Worker A:
+
+{	"services": [		{			"binding": "<BINDING_NAME>",			"service": "<WORKER_NAME>"		}	]}
+
+[[services]]binding = "<BINDING_NAME>"service = "<WORKER_NAME>"
+
+ * binding: The name of the key you want to expose on theenvobject.
+ * service: The name of the target Worker you would like to communicate with.
+   This Worker must be on your Cloudflare account. If the target Worker uses
+   anenvironment [./wrangler-environments.txt],
+   use<WORKER_NAME>-<ENVIRONMENT_NAME>.
+
+
+INTERFACES
+
+./wrangler-service-bindings.txt
+
+Worker A that declares a Service binding to Worker B can call Worker B in two
+different ways:
+
+ 1. RPC [./wrangler-rpc-2.txt]lets you communicate between Workers using
+    function calls that you define. For example,await
+    env.BINDING_NAME.myMethod(arg1). This is recommended for most use cases, and
+    allows you to create your own internal APIs that your Worker makes available
+    to other Workers.
+ 2. HTTP [./wrangler-http.txt]lets you communicate between Workers by calling
+    thefetch()handler [./wrangler-fetch-2.txt]from other Workers,
+    sendingRequestobjects and receivingResponseobjects back. For
+    example,env.BINDING_NAME.fetch(request).
+ 3. Connect [./wrangler-connect.txt]forwards a raw TCP connection to
+    theconnect()handler [./wrangler-connect.txt]of another Worker.
+
+Cloudflare Access context
+
+Cloudflare Access does not propagatectx.accessfrom Worker A to Worker B. This
+applies to HTTP requests and RPC invocations. Do not treat the downstream
+invocation as authenticated by the caller's Access context. For more
+information, refer toctx.accesslimitations [./wrangler-cloudflare-access.txt].
+
+
+EXAMPLE — BUILD YOUR FIRST SERVICE BINDING USING RPC
+
+./wrangler-service-bindings.txt
+
+This exampleextends theWorkerEntrypointclass [./wrangler-rpc-2.txt]to support
+RPC-based Service bindings. First, create the Worker that you want to
+communicate with. Let's call this "Worker B". Worker B exposes the public
+method,add(a, b):
+
+{	"$schema": "./node_modules/wrangler/config-schema.json",	"name": "worker_b",	"main": "./src/workerB.js",	"upload_source_maps": true}
+
+"$schema" = "./node_modules/wrangler/config-schema.json"name = "worker_b"main = "./src/workerB.js"upload_source_maps = true
+
+import { WorkerEntrypoint } from "cloudflare:workers";export default class WorkerB extends WorkerEntrypoint {	// Currently, entrypoints without a named handler are not supported	async fetch() {		return new Response(null, { status: 404 });	}	async add(a, b) {		return a + b;	}}
+
+Next, create the Worker that will call Worker B. Let's call this "Worker A".
+Worker A declares a binding to Worker B. This is what gives it permission to
+call public methods on Worker B.
+
+{	"$schema": "./node_modules/wrangler/config-schema.json",	"name": "worker_a",	"main": "./src/workerA.js",	"upload_source_maps": true,	"services": [		{			"binding": "WORKER_B",			"service": "worker_b"		}	]}
+
+"$schema" = "./node_modules/wrangler/config-schema.json"name = "worker_a"main = "./src/workerA.js"upload_source_maps = true[[services]]binding = "WORKER_B"service = "worker_b"
+
+export default {	async fetch(request, env) {		const result = await env.WORKER_B.add(1, 2);		return new Response(result);	},};
+
+To run both Worker A and Worker B in local development, you must run two
+instances ofWrangler [./wrangler-wrangler.txt]in your terminal. For each Worker,
+open a new terminal and runnpx wrangler@latest dev [./wrangler-commands-2.txt].
+
+Each Worker is deployed separately.
+
+
+LIFECYCLE
+
+./wrangler-service-bindings.txt
+
+Usereturnorawaitfor service-binding calls needed to answer a request. Otherwise,
+work in the called Worker can stop when the caller finishes. For a short task
+that should continue after the response, pass the whole task toctx.waitUntil()
+[./wrangler-context.txt].
+
+
+REQUEST CANCELLATION
+
+./wrangler-service-bindings.txt
+
+When a client disconnects, work handling its request may be canceled. This
+includes pending subrequests and open streams or connections tied to that
+request.
+
+If Worker A calls Worker B through an HTTP or RPC service binding, cancellation
+can continue down that chain. Worker A is Worker B's client. When Worker A's
+execution context ends, Worker B loses its caller, even though it has no direct
+connection to the original client.
+
+sequenceDiagram
+    participant C as Client
+    participant A as Worker A
+    participant B as Worker B
+    C->>A: Request
+    A->>B: HTTP or RPC call
+    C--xA: Disconnects
+    Note over A: Request work may be canceled
+    A--xB: Call is canceled when A's context ends
+    Note over B: B loses its caller
+
+
+The original client can be any application or service, such as a browser or
+mobile app. The calling Worker can also be a Pages Function.
+
+Usingawaitdoes not prevent cancellation when the client disconnects.
+Usectx.waitUntil()for short tasks that should continue after the request ends.
+
+ * HTTP:FollowHandle canceled requests [./wrangler-http.txt]to handle response
+   bodies and compare logs from both Workers.
+ * RPC:When the caller's execution context ends, the called Worker's RPC
+   execution context is canceled, even if RPC object references still exist.
+   Refer toRPC lifecycle [./wrangler-lifecycle.txt]for object lifetimes and
+   extending work withctx.waitUntil().
+
+
+CHOOSE WHEN WORK SHOULD STOP
+
+./wrangler-service-bindings.txt
+
+Choose how to run the work based on what should happen if the client
+disconnects:
+
+WHAT YOU NEED                                                 WHAT TO DO
+Work only needed to answer this request                       Return or await the call. For HTTP calls, forward the
+                                                              response or finish reading its body. Let the work stop if
+                                                              the client disconnects.
+A short task that should finish after the response, such as   Pass the whole task toctx.waitUntil()
+a cache update                                                [./wrangler-context.txt], including any response-body
+                                                              processing it needs. For HTTP-triggered Workers, it can run
+                                                              for up to 30 seconds after the response is sent or the
+                                                              client disconnects.
+A job that must finish even if the client disconnects         Send the job toQueues
+                                                              [https://developers.cloudflare.com/queues/]or start
+                                                              aWorkflow [./wrangler-workflows.txt]. Wait for the message
+                                                              to be accepted or the workflow instance to be created before
+                                                              telling the client the job was accepted.
+
+waitUntil()gives work more time. It does not guarantee completion or send a
+response to a disconnected client. For jobs that can retry, make it safe to run
+the same operation more than once. For example,Queues can deliver the same
+message more than once
+[https://developers.cloudflare.com/queues/reference/delivery-guarantees/].
+
+
+LOCAL DEVELOPMENT
+
+./wrangler-service-bindings.txt
+
+Local development is supported for Service bindings. For each Worker, open a new
+terminal and usewrangler dev [./wrangler-general.txt]in the relevant directory.
+When runningwrangler dev, service bindings will show asconnected/not
+connecteddepending on whether Wrangler can find a runningwrangler devsession for
+that Worker. For example:
+
+$ wrangler dev...Your worker has access to the following bindings:- Services:  - SOME_OTHER_WORKER: some-other-worker [connected]  - ANOTHER_WORKER: another-worker [not connected]
+
+Wrangler also supports running multiple Workers at once with one command. To try
+it out, pass multiple-cflags to Wrangler, like this:wrangler dev -c
+wrangler.json -c ../other-worker/wrangler.json. The first config will be treated
+as theprimaryworker, which will be exposed over HTTP as usual
+athttp://localhost:8787. The remaining config files will be treated
+assecondaryand will only be accessible via a service binding from the primary
+worker.
+
+Caution
+
+Support for running multiple Workers at once with one Wrangler command is
+experimental, and subject to change as we work on the experience. If you run
+into bugs or have any feedback,open an issue on the workers-sdk repository↗︎
+[https://github.com/cloudflare/workers-sdk/issues/new]
+
+
+DEPLOYMENT
+
+./wrangler-service-bindings.txt
+
+Workers using Service bindings are deployed separately.
+
+When getting started and deploying for the first time, this means that the
+target Worker (Worker B in the examples above) must be deployed first, before
+Worker A. Otherwise, when you attempt to deploy Worker A, deployment will fail,
+because Worker A declares a binding to Worker B, which does not yet exist.
+
+When making changes to existing Workers, in most cases you should:
+
+ * Deploy changes to Worker B first, in a way that is compatible with the
+   existing Worker A. For example, add a new method to Worker B.
+ * Next, deploy changes to Worker A. For example, call the new method on Worker
+   B, from Worker A.
+ * Finally, remove any unused code. For example, delete the previously used
+   method on Worker B.
+
+
+SMART PLACEMENT
+
+./wrangler-service-bindings.txt
+
+Smart Placement [./wrangler-placement.txt]automatically places your Worker in an
+optimal location that minimizes latency.
+
+You can use Smart Placement together with Service bindings to split your Worker
+into two services:
+
+Refer to thedocs on Smart Placement [./wrangler-placement.txt]for more.
+
+
+LIMITS
+
+./wrangler-service-bindings.txt
+
+Service bindings have the following limits:
+
+ * Each request to a Worker via a Service binding counts toward yoursubrequest
+   limit [./wrangler-limits.txt].
+ * A single request has a maximum of 32 Worker invocations, and each call to a
+   Service binding counts towards this limit. Subsequent calls will throw an
+   exception.
+ * Calling a service binding does not count towardssimultaneous open connection
+   limits [./wrangler-limits.txt]
+
+PreviousSecrets Store ↗︎ [./wrangler-workers-2.txt]NextHTTP
+[./wrangler-http.txt]
+
+Was this helpful?
+
+YesNo
+Edit page
+[https://github.com/cloudflare/cloudflare-docs/edit/production/src/content/docs/workers/runtime-apis/bindings/service-bindings/index.mdx]Report
+issue [https://github.com/cloudflare/cloudflare-docs/issues/new/choose]

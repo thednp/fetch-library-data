@@ -1,0 +1,66 @@
+1. Home [./wrangler-index.txt]
+ 2. /Workers [./wrangler-workers.txt]
+ 3. / …
+    Runtime APIs [./wrangler-runtime-apis.txt]
+ 4. /Node.js compatibility [./wrangler-nodejs.txt]
+ 5. /Buffer
+
+
+BUFFER
+
+Last updatedApr 23, 2026Copy as MarkdownView as Markdown [index.md]Agent setup
+[./wrangler-agent-setup.txt]
+
+
+Note
+
+For compatibility dates of2026-08-04or later, Workers enables
+bothnodejs_compatandnodejs_compat_v2by default. These flags are not used for
+these compatibility dates. Existing projects do not need to remove them when
+updating their compatibility date. For earlier dates, addnodejs_compatto
+yourWrangler configuration file [./wrangler-configuration-8.txt]to opt in. For
+instructions to turn off Node.js compatibility, refer to theNode.js
+compatibility flag [./wrangler-compatibility-flags.txt].
+
+TheBuffer↗︎ [https://nodejs.org/docs/latest/api/buffer.html]API in Node.js is
+one of the most commonly used Node.js APIs for manipulating binary data.
+EveryBufferinstance extends from the standardUint8Array↗︎
+[https://developer.mozilla.org/en-US/docs/Web/JavaScript/Reference/Global_Objects/Uint8Array]class,
+but adds a range of unique capabilities such as built-in base64 and hex
+encoding/decoding, byte-order manipulation, and encoding-aware substring
+searching.
+
+import { Buffer } from "node:buffer";const buf = Buffer.from("hello world", "utf8");console.log(buf.toString("hex"));// Prints: 68656c6c6f20776f726c64console.log(buf.toString("base64"));// Prints: aGVsbG8gd29ybGQ=
+
+A Buffer extends fromUint8Array. Therefore, it can be used in any Workers API
+that currently acceptsUint8Array, such as creating a new Response:
+
+const response = new Response(Buffer.from("hello world"));
+
+You can also use theBufferAPI when interacting with streams:
+
+const writable = getWritableStreamSomehow();const writer = writable.getWriter();writer.write(Buffer.from("hello world"));
+
+One key difference between the Workers implementation ofBufferand the Node.js
+implementation is that some methods of creating aBufferin Node.js will allocate
+those from a global memory pool as a performance optimization. The Workers
+implementation does not use a memory pool and allBufferinstances are allocated
+independently.
+
+Further, in Node.js it is possible to allocate aBufferwith uninitialized memory
+using theBuffer.allocUnsafe()method. This is not supported in Workers
+andBufferinstances are always initialized so that theBufferis always filled with
+null bytes (0x00) when allocated.
+
+Refer to theNode.js documentation forBuffer↗︎
+[https://nodejs.org/dist/latest-v19.x/docs/api/buffer.html]for more information.
+
+PreviousAsyncLocalStorage [./wrangler-asynclocalstorage.txt]Nextcrypto
+[./wrangler-crypto.txt]
+
+Was this helpful?
+
+YesNo
+Edit page
+[https://github.com/cloudflare/cloudflare-docs/edit/production/src/content/docs/workers/runtime-apis/nodejs/buffer.mdx]Report
+issue [https://github.com/cloudflare/cloudflare-docs/issues/new/choose]

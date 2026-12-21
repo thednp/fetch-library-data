@@ -1,0 +1,110 @@
+1. Home [./wrangler-index.txt]
+ 2. /Workers [./wrangler-workers.txt]
+ 3. / …
+    Runtime APIs [./wrangler-runtime-apis.txt]
+ 4. /Bindings (env) [./wrangler-bindings.txt]
+ 5. /Analytics SQL binding
+
+
+ANALYTICS SQL BINDING
+
+Last updatedOct 2, 2026Copy as MarkdownView as Markdown [index.md]Agent setup
+[./wrangler-agent-setup.txt]
+OverviewConfigure the bindingUse the bindingquery()RequestResultErrors
+
+
+Use the Analytics SQL binding to query analytics datasets from a Worker.
+
+
+CONFIGURE THE BINDING
+
+./wrangler-analytics-sql.txt
+
+Add an Analytics SQL binding to your Worker's Wrangler configuration.
+Theanalyticskey requires Wrangler 4.145.0 or later.
+
+{	"analytics": {		"binding": "ANALYTICS_SQL"	}}
+
+[analytics]binding = "ANALYTICS_SQL"
+
+Thebindingvalue determines the property used to access the binding on your
+Worker'senvobject.
+
+
+USE THE BINDING
+
+./wrangler-analytics-sql.txt
+
+export default {	async fetch(_request, env) {		const start = new Date(Date.now() - 60 * 60 * 1000).toISOString();		const result = await env.ANALYTICS_SQL.query({			query:				"SELECT COUNT(*) AS requests FROM events.httpRequests WHERE timestamp >= $start",			params: { start },		});		return Response.json(result);	},};
+
+interface Env {	ANALYTICS_SQL: AnalyticsSQLBinding;}type CountRow = {	requests: number;};export default {	async fetch(_request, env): Promise<Response> {		const start = new Date(Date.now() - 60 * 60 * 1000).toISOString();		const result = await env.ANALYTICS_SQL.query<CountRow>({			query: "SELECT COUNT(*) AS requests FROM events.httpRequests WHERE timestamp >= $start",			params: { start },		});		return Response.json(result);	},} satisfies ExportedHandler<Env>;
+
+For available datasets and supported SQL syntax, refer to theAnalytics SQL
+documentation [https://developers.cloudflare.com/analytics/sql-api/].
+
+
+QUERY()
+
+./wrangler-analytics-sql.txt
+
+Thequery()method executes one SQLSELECTstatement:
+
+query<T extends Record<string, unknown> = Record<string, unknown>>(	request: AnalyticsSQLQuery,): Promise<AnalyticsSQLResult<T>>;
+
+The optional type parameter defines the shape of each result row.
+
+
+REQUEST
+
+./wrangler-analytics-sql.txt
+
+TheAnalyticsSQLQueryobject has the following properties:
+
+PROPERTY   TYPE              REQUIRED   DESCRIPTION
+query      string            Yes        SQL statement to execute. Use$1for positional parameters
+                                        or$namefor named parameters.
+params     array or object   No         Values for the placeholders inquery.
+
+AnAnalyticsSQLParametercan be astring,number,boolean, ornull.
+
+The binding derives account scope from the Worker. It does not
+acceptscopeortime_rangerequest properties.
+
+
+RESULT
+
+./wrangler-analytics-sql.txt
+
+TheAnalyticsSQLResult<T>object has the following properties:
+
+PROPERTY     TYPE                     DESCRIPTION
+data         T[]                      Query result rows keyed by selected column names.
+rows         number                   Number of rows indata.
+statistics   AnalyticsSQLStatistics   Execution statistics for the query.
+
+Thestatisticsobject containselapsed_ms,rows_read, andbytes_read. For details
+about these values, refer toQuery the SQL API
+[https://developers.cloudflare.com/analytics/sql-api/query-api/#response-formats].
+
+
+ERRORS
+
+./wrangler-analytics-sql.txt
+
+The method rejects its promise when a query fails. The thrown error has a
+booleanretryableproperty. Retry with bounded exponential backoff only when this
+property istrue.
+
+The binding does not retry queries automatically. For query and service errors,
+refer toSQL API errors
+[https://developers.cloudflare.com/analytics/sql-api/errors/].
+
+PreviousAI Search ↗︎ [./wrangler-workers-binding.txt]NextBrowser Run ↗︎
+[./wrangler-browser-run.txt]
+
+Was this helpful?
+
+YesNo
+Edit page
+[https://github.com/cloudflare/cloudflare-docs/edit/production/src/content/docs/workers/runtime-apis/bindings/analytics-sql.mdx]Report
+issue [https://github.com/cloudflare/cloudflare-docs/issues/new/choose]

@@ -1,0 +1,368 @@
+TEMPLATING
+
+Alpine offers a handful of useful directives for manipulating the DOM on a web
+page.
+
+Let's cover a few of the basic templating directives here, but be sure to look
+through the available directives in the sidebar for an exhaustive list.
+
+
+TEXT CONTENT [./alpinejs-templating.txt]
+
+Alpine makes it easy to control the text content of an element with
+thex-textdirective.
+
+
+      
+<divx-data="{ title: 'Start Here' }">
+      
+    <h1x-text="title"></h1>
+      
+</div>
+
+
+
+
+Now, Alpine will set the text content of the<h1>with the value oftitle("Start
+Here"). Whentitlechanges, so will the contents of<h1>.
+
+Like all directives in Alpine, you can use any JavaScript expression you like.
+For example:
+
+
+      
+<spanx-text="1+2"></span>
+
+
+
+
+The<span>will now contain the sum of "1" and "2".
+
+→ Read more aboutx-text [./alpinejs-text.txt]
+
+
+TOGGLING ELEMENTS [./alpinejs-templating.txt]
+
+Toggling elements is a common need in web pages and applications. Dropdowns,
+modals, dialogues, "show-more"s, etc... are all good examples.
+
+Alpine offers thex-showandx-ifdirectives for toggling elements on a page.
+
+
+X-SHOW [./alpinejs-templating.txt]
+
+Here's a simple toggle component usingx-show.
+
+
+      
+<divx-data="{ open: false }">
+      
+    <button @click="open =! open">Expand</button>
+      
+ 
+      
+    <divx-show="open">
+      
+        Content...
+      
+    </div>
+      
+</div>
+
+
+Expand
+Content...
+
+Now the entire<div>containing the contents will be shown and hidden based on the
+value ofopen.
+
+Under the hood, Alpine adds the CSS propertydisplay: none;to the element when it
+should be hidden.
+
+→ Read more aboutx-show [./alpinejs-show.txt]
+
+This works well for most cases, but sometimes you may want to completely add and
+remove the element from the DOM entirely. This is whatx-ifis for.
+
+
+X-IF [./alpinejs-templating.txt]
+
+Here is the same toggle from before, but this time usingx-ifinstead ofx-show.
+
+
+      
+<divx-data="{ open: false }">
+      
+    <button @click="open =! open">Expand</button>
+      
+ 
+      
+    <templatex-if="open">
+      
+        <div>
+      
+            Content...
+      
+        </div>
+      
+    </template>
+      
+</div>
+
+
+Expand
+Content...
+
+Notice thatx-ifmust be declared on a<template>tag. This is so that Alpine can
+leverage the existing browser behavior of the<template>element and use it as the
+source of the target<div>to be added and removed from the page.
+
+Whenopenis true, Alpine will append the<div>to the<template>tag, and remove it
+whenopenis false.
+
+→ Read more aboutx-if [./alpinejs-if.txt]
+
+
+TOGGLING WITH TRANSITIONS [./alpinejs-templating.txt]
+
+Alpine makes it simple to smoothly transition between "shown" and "hidden"
+states using thex-transitiondirective.
+
+> x-transitiononly works withx-show, not withx-if.
+
+Here is, again, the simple toggle example, but this time with transitions
+applied:
+
+
+      
+<divx-data="{ open: false }">
+      
+    <button @click="open =! open">Expands</button>
+      
+ 
+      
+    <divx-show="open"x-transition>
+      
+        Content...
+      
+    </div>
+      
+</div>
+
+
+Expands
+Content...
+
+Let's zoom in on the portion of the template dealing with transitions:
+
+
+      
+<divx-show="open"x-transition>
+
+
+x-transitionby itself will apply sensible default transitions (fade and scale)
+to the toggle.
+
+There are two ways to customize these transitions:
+
+ * Transition helpers
+ * Transition CSS classes.
+
+Let's take a look at each of these approaches:
+
+
+TRANSITION HELPERS [./alpinejs-templating.txt]
+
+Let's say you wanted to make the duration of the transition longer, you can
+manually specify that using the.durationmodifier like so:
+
+
+      
+<divx-show="open"x-transition.duration.500ms>
+
+
+Expands
+Content...
+
+Now the transition will last 500 milliseconds.
+
+If you want to specify different values for in and out transitions, you can
+usex-transition:enterandx-transition:leave:
+
+
+      
+<div
+      
+x-show="open"
+      
+x-transition:enter.duration.500ms
+      
+x-transition:leave.duration.1000ms
+      
+>
+
+
+Expands
+Content...
+
+Additionally, you can add either.opacityor.scaleto only transition that
+property. For example:
+
+
+      
+<divx-show="open"x-transition.opacity>
+
+
+Expands
+Content...
+
+→ Read more about transition helpers [./alpinejs-transition.txt]
+
+
+TRANSITION CLASSES [./alpinejs-templating.txt]
+
+If you need more fine-grained control over the transitions in your application,
+you can apply specific CSS classes at specific phases of the transition using
+the following syntax (this example usesTailwind CSS [https://tailwindcss.com/]):
+
+
+      
+<div
+      
+x-show="open"
+      
+x-transition:enter="transition ease-out duration-300"
+      
+x-transition:enter-start="opacity-0 transform scale-90"
+      
+x-transition:enter-end="opacity-100 transform scale-100"
+      
+x-transition:leave="transition ease-in duration-300"
+      
+x-transition:leave-start="opacity-100 transform scale-100"
+      
+x-transition:leave-end="opacity-0 transform scale-90"
+      
+>...</div>
+
+
+Expands
+Content...
+
+→ Read more about transition classes [./alpinejs-transition.txt]
+
+
+BINDING ATTRIBUTES [./alpinejs-templating.txt]
+
+You can add HTML attributes likeclass,style,disabled, etc... to elements in
+Alpine using thex-binddirective.
+
+Here is an example of a dynamically boundclassattribute:
+
+
+      
+<button
+      
+x-data="{ red: false }"
+      
+x-bind:class="red ?'bg-red':''"
+      
+    @click="red =! red"
+      
+>
+      
+    Toggle Red
+      
+</button>
+
+
+Toggle Red
+
+As a shortcut, you can leave out thex-bindand use the shorthand:syntax directly:
+
+
+      
+<button ... :class="red ?'bg-red':''">
+
+
+Toggling classes on and off based on data inside Alpine is a common need. Here's
+an example of toggling a class using Alpine'sclassbinding object syntax: (Note:
+this syntax is only available forclassattributes)
+
+
+      
+<divx-data="{ open: true }">
+      
+    <span :class="{ 'hidden': ! open }">...</span>
+      
+</div>
+
+
+Now thehiddenclass will be added to the element ifopenis false, and removed
+ifopenis true.
+
+
+LOOPING ELEMENTS [./alpinejs-templating.txt]
+
+Alpine allows for iterating parts of your template based on JavaScript data
+using thex-fordirective. Here is a simple example:
+
+
+      
+<divx-data="{ statuses: ['open', 'closed', 'archived'] }">
+      
+    <templatex-for="status in statuses">
+      
+        <divx-text="status"></div>
+      
+    </template>
+      
+</div>
+
+
+
+
+Similar tox-if,x-formust be applied to a<template>tag. Internally, Alpine will
+append the contents of<template>tag for every iteration in the loop.
+
+As you can see the newstatusvariable is available in the scope of the iterated
+templates.
+
+→ Read more aboutx-for [./alpinejs-for.txt]
+
+
+INNER HTML [./alpinejs-templating.txt]
+
+Alpine makes it easy to control the HTML content of an element with
+thex-htmldirective.
+
+
+      
+<divx-data="{ title: '<h1>Start Here</h1>' }">
+      
+    <divx-html="title"></div>
+      
+</div>
+
+
+
+
+Now, Alpine will set the text content of the<div>with the element<h1>Start
+Here</h1>. Whentitlechanges, so will the contents of<h1>.
+
+> ⚠️ Only use on trusted content and never on user-provided content. ⚠️
+> Dynamically rendering HTML from third parties can easily lead to XSS
+> vulnerabilities.
+
+→ Read more aboutx-html [./alpinejs-html.txt]
+
+Ecosystem sponsor
+
+Neon is a complete backend built around Lakebase Postgres, for developers,
+startups, and agent platforms, by Databricks.
+
+neon.com → [https://neon.com]
+← State [./alpinejs-state.txt]
+Events → [./alpinejs-events.txt]
+
+Code highlighting provided byTorchlight [https://torchlight.dev]

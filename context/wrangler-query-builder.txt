@@ -1,0 +1,346 @@
+1. Home [./wrangler-index.txt]
+ 2. /Workers [./wrangler-workers.txt]
+ 3. /Observability [./wrangler-observability.txt]
+ 4. /Query Builder
+
+
+QUERY BUILDER
+
+Last updatedDec 1, 2026Copy as MarkdownView as Markdown [index.md]Agent setup
+[./wrangler-agent-setup.txt]
+OverviewEnable Query BuilderWrite a query in the Cloudflare dashboardQuery
+compositionVisualizationFilterSearchGroup ByOrder ByLimitSelect time
+rangeViewing query resultsVisualizations tabInvocations tabEvents tabSave
+queriesDelete queriesShare queriesExample: Composing a queryLimitsQuery
+performance
+
+
+The Query Builder helps you write structured queries to investigate and
+visualize your telemetry data. The Query Builder searches the Workers
+Observability dataset, which currently includes all logs stored byWorkers Logs
+[./wrangler-workers-logs.txt].
+
+You can also run the same queries programmatically using theWorkers
+Observability REST API
+[https://developers.cloudflare.com/api/resources/workers/subresources/observability/],
+which exposes endpoints to list dataset keys, run a query, and list the values
+for a key.
+
+The Query Builder can be found in theObservabilitypage of the Cloudflare
+dashboard:
+
+Go toObservability ↗
+[https://dash.cloudflare.com/?to=/:account/workers-and-pages/observability]
+
+
+
+ENABLE QUERY BUILDER
+
+./wrangler-query-builder.txt
+
+The Query Builder is available to all developers and requires no enablement.
+Queries search all Workers Logs stored by Cloudflare. If you have not yet
+enabled Workers Logs, you can do so by adding the following setting to
+yourWorker's Wrangler file [./wrangler-workers-logs.txt]and redeploying your
+Worker.
+
+{	"observability": {		"enabled": true,		"logs": {			"invocation_logs": true,			"head_sampling_rate": 1 // optional. default = 1.		}	}}
+
+[observability]enabled = true  [observability.logs]  invocation_logs = true  head_sampling_rate = 1
+
+
+WRITE A QUERY IN THE CLOUDFLARE DASHBOARD
+
+./wrangler-query-builder.txt
+
+ 1. In the Cloudflare dashboard, go to theWorkers & Pagespage.
+    
+    Go toWorkers & Pages ↗
+    [https://dash.cloudflare.com/?to=/:account/workers-and-pages]
+
+ 2. Select your Worker.
+
+ 3. SelectObservabilityin the left-hand navigation panel, and then
+    theOverviewtab.
+
+ 4. Select aVisualization.
+
+ 5. Optional: Add fields to Filter, Group By, Order By, and Limit. For more
+    information, see whatcomposes a query [./wrangler-query-builder.txt].
+
+ 6. Optional: Select the appropriate time range.
+
+ 7. SelectRun. The query will automatically run whenever changes are made.
+
+
+QUERY COMPOSITION
+
+./wrangler-query-builder.txt
+
+
+VISUALIZATION
+
+./wrangler-query-builder.txt
+
+The Query Builder supports many visualization operators, including:
+
+FUNCTION             ARGUMENTS       DESCRIPTION
+Count                n/a             The total number of rows matching the query conditions
+Count Distinct       any field       The number of occurrences of the unique values in the
+                                     dataset
+Min                  numeric field   The smallest value for the field in the dataset
+Max                  numeric field   The largest value for the field in the dataset
+Sum                  numeric field   The total of all of the values for the field in the dataset
+Average              numeric field   The average of the field in the dataset
+Standard Deviation   numeric field   The standard deviation of the field in the dataset
+Variance             numeric field   The variance of the field in the dataset
+P001                 numeric field   The value of the field below which 0.1% of the data falls
+P01                  numeric field   The value of the field below with 1% of the data falls
+P05                  numeric field   The value of the field below with 5% of the data falls
+P10                  numeric field   The value of the field below with 10% of the data falls
+P25                  numeric field   The value of the field below with 25% of the data falls
+Median (P50)         numeric field   The value of the field below with 50% of the data falls
+P75                  numeric field   The value of the field below with 75% of the data falls
+P90                  numeric field   The value of the field below with 90% of the data falls
+P95                  numeric field   The value of the field below with 95% of the data falls
+P99                  numeric field   The value of the field below with 99% of the data falls
+P999                 numeric field   The value of the field below with 99.9% of the data falls
+
+You can add multiple visualizations in a single query. Each visualization
+renders a graph. A single summary table is also returned, which shows the raw
+query results.
+
+All methods are aggregate functions. Most methods operate on a specific field in
+the log event.Countis an exception, and is an aggregate function that returns
+the number of log events matching the filter conditions.
+
+
+FILTER
+
+./wrangler-query-builder.txt
+
+Filters help return the columns that match the specified conditions. Filters
+have three components: a key, an operator, and a value.
+
+The key is any field in a log event. For example, you may
+choose$workers.cpuTimeMsor$metadata.message.
+
+The operator is a logical condition that evaluates to true or false. See the
+table below for supported conditions:
+
+DATA TYPE   VALID CONDITIONS (OPERATORS)
+Numeric     Equals, Does not equal, Greater, Greater or equals, Less,
+            Less or equals, Exists, Does not exist
+String      Equals, Does not equal, Includes, Does not include, Regex,
+            Exists, Does not exist, Starts with
+
+The value for a numeric field is an integer. The value for a string field is any
+string.
+
+To add a filter:
+
+ 1. Select+in theFiltersection. 2. SelectSelect key...and input a key name. For
+    example,$workers.cpuTimeMs. 3. Select the operator and change it to the
+    operator best suited. For example,Greater than. 4. SelectSelect value...and
+    input a value. For example,100.
+
+When you run the query with the filter specified above, only log events
+where$workers.cpuTimeMs > 100will be returned.
+
+Adding multiple filters combines them with an AND operator, meaning that only
+events matching all the filters will be returned.
+
+
+SEARCH
+
+./wrangler-query-builder.txt
+
+Search is a text filter that returns only events containing the specified text.
+Search can be helpful as a quick filtering mechanism, or to search for unique
+identifiable values in your logs.
+
+
+GROUP BY
+
+./wrangler-query-builder.txt
+
+Group By combines rows that have the same value into summary rows. For example,
+if a query adds$workers.event.request.cf.countryas a Group By field, then the
+summary table will group by country.
+
+
+ORDER BY
+
+./wrangler-query-builder.txt
+
+Order By affects how the results are sorted in the summary table. Ifascis
+selected, the results are sorted in ascending order - from least to greatest.
+Ifdescis selected, the results are sorted in descending order - from greatest to
+least.
+
+
+LIMIT
+
+./wrangler-query-builder.txt
+
+Limit restricts the number of results returned. When paired withOrder By
+[./wrangler-query-builder.txt], it can be used to return the "top" or "first" N
+results.
+
+
+SELECT TIME RANGE
+
+./wrangler-query-builder.txt
+
+When you select a time range, you specify the time interval where you want to
+look for matching events. Logs and traces are retained for seven days.
+
+
+VIEWING QUERY RESULTS
+
+./wrangler-query-builder.txt
+
+There are three views for queries: Visualizations, Invocations, and Events.
+
+
+VISUALIZATIONS TAB
+
+./wrangler-query-builder.txt
+
+TheVisualizationstab shows graphs and a summary table for the query.
+
+
+INVOCATIONS TAB
+
+./wrangler-query-builder.txt
+
+TheInvocationstab shows all logs, grouped by the invocation, and ordered by
+timestamp. Only invocations matching the query criteria are returned.
+
+
+EVENTS TAB
+
+./wrangler-query-builder.txt
+
+TheEventstab shows all logs, ordered by timestamp. Only events matching the
+query criteria are returned. The Events tab can be customized to add additional
+fields in the view.
+
+
+SAVE QUERIES
+
+./wrangler-query-builder.txt
+
+It is recommended to save queries that may be reused for future investigations.
+You can save a query with a name, description, and custom tags by selectingSave
+Query. Queries are saved at the account-level and are accessible to all users in
+the account.
+
+Saved queries can be re-run by selecting the relevant query from theQueriestab.
+You can edit the query and save edits.
+
+Queries can be starred by users. Starred queries are unique to the user, and not
+to the account.
+
+
+DELETE QUERIES
+
+./wrangler-query-builder.txt
+
+Saved queries can be deleted from theQueriestab. If you delete a query, the
+query is deleted for all users in the account.
+
+ 1. In the Cloudflare dashboard, go to theObservabilitypage.
+    
+    Go toObservability ↗
+    [https://dash.cloudflare.com/?to=/:account/workers-and-pages/observability]
+
+ 2. Select theQueriestab.
+
+ 3. On the right-hand side, select the three dots for additional actions.
+
+ 4. SelectDelete Queryand follow the instructions.
+
+
+SHARE QUERIES
+
+./wrangler-query-builder.txt
+
+Saved queries are assigned a unique URL and can be shared with any user in the
+account.
+
+
+EXAMPLE: COMPOSING A QUERY
+
+./wrangler-query-builder.txt
+
+In this example, we will construct a query to find and debug all paths that
+respond with 5xx errors. First, we create a base query. In this base query, we
+want to visualize by the raw event count. We can add a filter
+for$workers.event.response.statusthat is greater than 500. Then, we group
+by$workers.event.request.pathand$workers.event.response.statusto identify the
+number of requests that were affected by this behavior.
+
+The results show that the/agents/chat/defaultpath has been experiencing 404s and
+500s. Now, we can apply a filter for this path and investigate.
+
+Now, we can investigate by selecting theInvocationstab. We can see that there
+were two logged invocations of this error.
+
+We can expand a single invocation to view the relevant logs, and continue to
+debug.
+
+
+LIMITS
+
+./wrangler-query-builder.txt
+
+DESCRIPTION                           LIMIT
+Maximum time range                    7 days
+Maximum events returned per request   2,000
+API requests1                         1,200 per 5 minutes
+Data read per account2                500 GB per 60 seconds
+
+1Queries sent through the REST API count toward theglobal Cloudflare API rate
+limit [https://developers.cloudflare.com/fundamentals/api/reference/limits/].
+
+2Data read is the amount of data a query scans to find matching events, not the
+amount it returns. The API reports it inresult.statistics.bytes_read. The limit
+covers queries from both the dashboard and the API.
+
+Requests over the API or data read limit return HTTP429with aRetry-Afterheader.
+
+
+QUERY PERFORMANCE
+
+./wrangler-query-builder.txt
+
+Queries run faster when they scan less data:
+
+ * Use a shorter time range. This has the largest effect.
+ * Select a single dataset.
+ * Filter on$metadata.service, which is the Worker name, or the bucket name for
+   R2.
+ * Use Equals where you can. Includes, Regex, andSearch
+   [./wrangler-query-builder.txt]compare text in every event in the time range.
+ * To count or summarize events, use avisualization
+   [./wrangler-query-builder.txt]withGroup By
+   [./wrangler-query-builder.txt]instead of retrieving the events themselves.
+
+If you query the API on a schedule to copy events into another system, check
+whether you canexport
+[https://developers.cloudflare.com/observability/export/]the data to a
+destination instead. Export is not available for every dataset. Refer
+tosupported telemetry
+[https://developers.cloudflare.com/observability/export/opentelemetry/#supported-telemetry]for
+what you can export today.
+
+PreviousProfiling Memory [./wrangler-memory-usage.txt]NextOverview
+[./wrangler-issues.txt]
+
+Was this helpful?
+
+YesNo
+Edit page
+[https://github.com/cloudflare/cloudflare-docs/edit/production/src/content/docs/workers/observability/query-builder.mdx]Report
+issue [https://github.com/cloudflare/cloudflare-docs/issues/new/choose]

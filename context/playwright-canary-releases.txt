@@ -1,0 +1,70 @@
+* 
+ * Canary releases
+
+On this page
+
+
+CANARY RELEASES
+
+
+INTRODUCTION ./playwright-canary-releases.txt
+
+Playwright for Node.js has a canary releases system.
+
+It permits you totest new unreleased featuresinstead of waiting for a full
+release. They get released daily on thenextNPM tag of Playwright.
+
+It is a good way togive feedback to maintainers, ensuring the newly implemented
+feature works as intended.
+
+note
+
+Using a canary release in production might seem risky, but in practice, it's
+not.
+
+A canary release passes all automated tests and is used to test e.g. the HTML
+report, Trace Viewer, or Playwright Inspector with end-to-end tests.
+
+
+
+
+NEXT NPM DIST TAG ./playwright-canary-releases.txt
+
+For any code-related commit onmain, the continuous integration will publish a
+daily canary release under the@nextnpm dist tag.
+
+You can see onnpm
+[https://www.npmjs.com/package/@playwright/test?activeTab=versions]the current
+dist tags:
+
+ * latest: stable releases
+ * next: next releases, published daily
+ * beta: after a release-branch was cut, usually a week before a stable release
+   each commit gets published under this tag
+
+
+USING A CANARY RELEASE ./playwright-canary-releases.txt
+
+
+                    
+npminstall-D @playwright/test@next
+
+
+
+
+DOCUMENTATION ./playwright-canary-releases.txt
+
+The stable and thenextdocumentation is published onplaywright.dev
+[https://playwright.dev]. To see thenextdocumentation, pressShifton the
+keyboard5times.
+
+Previous
+Release notes
+[./playwright-release-notes.txt]
+Next
+Agents
+[./playwright-test-agents.txt]
+ * Introduction [./playwright-canary-releases.txt]
+ * Next npm Dist Tag [./playwright-canary-releases.txt]
+ * Using a Canary Release [./playwright-canary-releases.txt]
+ * Documentation [./playwright-canary-releases.txt]

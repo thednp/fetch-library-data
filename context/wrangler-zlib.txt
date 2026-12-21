@@ -1,0 +1,41 @@
+1. Home [./wrangler-index.txt]
+ 2. /Workers [./wrangler-workers.txt]
+ 3. / …
+    Runtime APIs [./wrangler-runtime-apis.txt]
+ 4. /Node.js compatibility [./wrangler-nodejs.txt]
+ 5. /zlib
+
+
+ZLIB
+
+Last updatedApr 23, 2026Copy as MarkdownView as Markdown [index.md]Agent setup
+[./wrangler-agent-setup.txt]
+
+
+Note
+
+For compatibility dates of2026-08-04or later, Workers enables
+bothnodejs_compatandnodejs_compat_v2by default. These flags are not used for
+these compatibility dates. Existing projects do not need to remove them when
+updating their compatibility date. For earlier dates, addnodejs_compatto
+yourWrangler configuration file [./wrangler-configuration-8.txt]to opt in. For
+instructions to turn off Node.js compatibility, refer to theNode.js
+compatibility flag [./wrangler-compatibility-flags.txt].
+
+The node:zlib module provides compression functionality implemented using Gzip,
+Deflate/Inflate, and Brotli. To access it:
+
+import zlib from "node:zlib";
+
+The fullnode:zlibAPI is documented in theNode.js documentation fornode:zlib↗︎
+[https://nodejs.org/api/zlib.html].
+
+Previousutil [./wrangler-util.txt]NextPerformance and timers
+[./wrangler-performance.txt]
+
+Was this helpful?
+
+YesNo
+Edit page
+[https://github.com/cloudflare/cloudflare-docs/edit/production/src/content/docs/workers/runtime-apis/nodejs/zlib.mdx]Report
+issue [https://github.com/cloudflare/cloudflare-docs/issues/new/choose]

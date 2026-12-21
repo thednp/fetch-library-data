@@ -1,0 +1,1222 @@
+AGGREGATE
+
+https://github.com/Automattic/mongoose/edit/master/lib/aggregate.js
+Mongoose [./mongoose-mongoose.txt]
+Schema [./mongoose-schema.txt]
+Connection [./mongoose-connection.txt]
+Document [./mongoose-document.txt]
+Model [./mongoose-model.txt]
+Query [./mongoose-query.txt]
+QueryCursor [querycursor.html]
+Aggregate [./mongoose-aggregate.txt]
+ * Aggregate() [./mongoose-aggregate.txt]
+ * Aggregate.prototype.addFields() [./mongoose-aggregate.txt]
+ * Aggregate.prototype.allowDiskUse() [./mongoose-aggregate.txt]
+ * Aggregate.prototype.append() [./mongoose-aggregate.txt]
+ * Aggregate.prototype.catch() [./mongoose-aggregate.txt]
+ * Aggregate.prototype.collation() [./mongoose-aggregate.txt]
+ * Aggregate.prototype.count() [./mongoose-aggregate.txt]
+ * Aggregate.prototype.cursor() [./mongoose-aggregate.txt]
+ * Aggregate.prototype.densify() [./mongoose-aggregate.txt]
+ * Aggregate.prototype.exec() [./mongoose-aggregate.txt]
+ * Aggregate.prototype.explain() [./mongoose-aggregate.txt]
+ * Aggregate.prototype.facet() [./mongoose-aggregate.txt]
+ * Aggregate.prototype.fill() [./mongoose-aggregate.txt]
+ * Aggregate.prototype.finally() [./mongoose-aggregate.txt]
+ * Aggregate.prototype.graphLookup() [./mongoose-aggregate.txt]
+ * Aggregate.prototype.group() [./mongoose-aggregate.txt]
+ * Aggregate.prototype.hint() [./mongoose-aggregate.txt]
+ * Aggregate.prototype.limit() [./mongoose-aggregate.txt]
+ * Aggregate.prototype.lookup() [./mongoose-aggregate.txt]
+ * Aggregate.prototype.match() [./mongoose-aggregate.txt]
+ * Aggregate.prototype.model() [./mongoose-aggregate.txt]
+ * Aggregate.prototype.near() [./mongoose-aggregate.txt]
+ * Aggregate.prototype.option() [./mongoose-aggregate.txt]
+ * Aggregate.prototype.options [./mongoose-aggregate.txt]
+ * Aggregate.prototype.pipeline() [./mongoose-aggregate.txt]
+ * Aggregate.prototype.pipelineForUnionWith() [./mongoose-aggregate.txt]
+ * Aggregate.prototype.project() [./mongoose-aggregate.txt]
+ * Aggregate.prototype.read() [./mongoose-aggregate.txt]
+ * Aggregate.prototype.readConcern() [./mongoose-aggregate.txt]
+ * Aggregate.prototype.redact() [./mongoose-aggregate.txt]
+ * Aggregate.prototype.replaceRoot() [./mongoose-aggregate.txt]
+ * Aggregate.prototype.sample() [./mongoose-aggregate.txt]
+ * Aggregate.prototype.search() [./mongoose-aggregate.txt]
+ * Aggregate.prototype.session() [./mongoose-aggregate.txt]
+ * Aggregate.prototype.skip() [./mongoose-aggregate.txt]
+ * Aggregate.prototype.sort() [./mongoose-aggregate.txt]
+ * Aggregate.prototype.sortByCount() [./mongoose-aggregate.txt]
+ * Aggregate.prototype.then() [./mongoose-aggregate.txt]
+ * Aggregate.prototype.unionWith() [./mongoose-aggregate.txt]
+ * Aggregate.prototype.unwind() [./mongoose-aggregate.txt]
+ * Aggregate.prototype[Symbol.asyncIterator]() [./mongoose-aggregate.txt]
+
+AggregationCursor [aggregationcursor.html]
+SchemaType [./mongoose-schematype.txt]
+VirtualType [./mongoose-virtualtype.txt]
+Error [error.html]
+SchemaArray [schemaarray.html]
+SchemaDocumentArray [schemadocumentarray.html]
+SchemaSubdocument [schemasubdocument.html]
+SchemaBoolean [schemaboolean.html]
+SchemaBuffer [schemabuffer.html]
+SchemaNumber [schemanumber.html]
+SchemaObjectId [schemaobjectid.html]
+SchemaString [schemastring.html]
+SchemaUuid [schemauuid.html]
+DocumentArray [documentarray.html]
+Subdocument [subdocument.html]
+ArraySubdocument [arraysubdocument.html]
+Buffer [buffer.html]
+Decimal128 [decimal128.html]
+Map [map.html]
+Array [array.html]
+Uuid [uuid.html]
+ * Aggregate() [./mongoose-aggregate.txt]
+ * Aggregate.prototype.addFields() [./mongoose-aggregate.txt]
+ * Aggregate.prototype.allowDiskUse() [./mongoose-aggregate.txt]
+ * Aggregate.prototype.append() [./mongoose-aggregate.txt]
+ * Aggregate.prototype.catch() [./mongoose-aggregate.txt]
+ * Aggregate.prototype.collation() [./mongoose-aggregate.txt]
+ * Aggregate.prototype.count() [./mongoose-aggregate.txt]
+ * Aggregate.prototype.cursor() [./mongoose-aggregate.txt]
+ * Aggregate.prototype.densify() [./mongoose-aggregate.txt]
+ * Aggregate.prototype.exec() [./mongoose-aggregate.txt]
+ * Aggregate.prototype.explain() [./mongoose-aggregate.txt]
+ * Aggregate.prototype.facet() [./mongoose-aggregate.txt]
+ * Aggregate.prototype.fill() [./mongoose-aggregate.txt]
+ * Aggregate.prototype.finally() [./mongoose-aggregate.txt]
+ * Aggregate.prototype.graphLookup() [./mongoose-aggregate.txt]
+ * Aggregate.prototype.group() [./mongoose-aggregate.txt]
+ * Aggregate.prototype.hint() [./mongoose-aggregate.txt]
+ * Aggregate.prototype.limit() [./mongoose-aggregate.txt]
+ * Aggregate.prototype.lookup() [./mongoose-aggregate.txt]
+ * Aggregate.prototype.match() [./mongoose-aggregate.txt]
+ * Aggregate.prototype.model() [./mongoose-aggregate.txt]
+ * Aggregate.prototype.near() [./mongoose-aggregate.txt]
+ * Aggregate.prototype.option() [./mongoose-aggregate.txt]
+ * Aggregate.prototype.options [./mongoose-aggregate.txt]
+ * Aggregate.prototype.pipeline() [./mongoose-aggregate.txt]
+ * Aggregate.prototype.pipelineForUnionWith() [./mongoose-aggregate.txt]
+ * Aggregate.prototype.project() [./mongoose-aggregate.txt]
+ * Aggregate.prototype.read() [./mongoose-aggregate.txt]
+ * Aggregate.prototype.readConcern() [./mongoose-aggregate.txt]
+ * Aggregate.prototype.redact() [./mongoose-aggregate.txt]
+ * Aggregate.prototype.replaceRoot() [./mongoose-aggregate.txt]
+ * Aggregate.prototype.sample() [./mongoose-aggregate.txt]
+ * Aggregate.prototype.search() [./mongoose-aggregate.txt]
+ * Aggregate.prototype.session() [./mongoose-aggregate.txt]
+ * Aggregate.prototype.skip() [./mongoose-aggregate.txt]
+ * Aggregate.prototype.sort() [./mongoose-aggregate.txt]
+ * Aggregate.prototype.sortByCount() [./mongoose-aggregate.txt]
+ * Aggregate.prototype.then() [./mongoose-aggregate.txt]
+ * Aggregate.prototype.unionWith() [./mongoose-aggregate.txt]
+ * Aggregate.prototype.unwind() [./mongoose-aggregate.txt]
+ * Aggregate.prototype[Symbol.asyncIterator]() [./mongoose-aggregate.txt]
+
+--------------------------------------------------------------------------------
+
+
+AGGREGATE() [./mongoose-aggregate.txt]
+
+PARAMETERS:
+
+ * [pipeline]«Array»aggregation pipeline as an array of objects
+ * [modelOrConn]«Model|Connection»the model or connection to use with this
+   aggregate.
+
+SEE:
+
+ * MongoDB [https://www.mongodb.com/docs/manual/applications/aggregation/]
+ * driver
+   [https://mongodb.github.io/node-mongodb-native/7.0/classes/Collection.html#aggregate]
+
+Aggregate constructor used for building aggregation pipelines. Do not
+instantiate this class directly, useModel.aggregate()
+[./mongoose-model.txt]instead.
+
+EXAMPLE: [./mongoose-aggregate.txt]
+
+const aggregate = Model.aggregate([
+  { $project: { a: 1, b: 1 } },
+  { $skip: 5 }
+]);
+
+Model.
+  aggregate([{ $match: { age: { $gte: 21 }}}]).
+  unwind('tags').
+  exec();
+
+NOTE: [./mongoose-aggregate.txt]
+
+ * The documents returned are plain javascript objects, not mongoose documents
+   (since any shape of document can be returned).
+
+ * Mongoose doesnotcast pipeline stages. The below willnotwork unless_idis a
+   string in the database
+   
+   new Aggregate([{ $match: { _id: '00000000000000000000000a' } }]); // Do this
+   instead to cast to an ObjectId new Aggregate([{ $match: { _id: new
+   mongoose.Types.ObjectId('00000000000000000000000a') } }]);
+
+--------------------------------------------------------------------------------
+
+
+AGGREGATE.PROTOTYPE.ADDFIELDS() [./mongoose-aggregate.txt]
+
+PARAMETERS:
+
+ * arg«object»field specification
+
+RETURNS:
+
+ * «Aggregate»
+
+SEE:
+
+ * $addFields
+   [https://www.mongodb.com/docs/manual/reference/operator/aggregation/addFields/]
+
+Appends a new $addFields operator to this aggregate pipeline.
+
+EXAMPLE: [./mongoose-aggregate.txt]
+
+// adding new fields based on existing fields
+aggregate.addFields({
+    newField: '$b.nested'
+  , plusTen: { $add: ['$val', 10]}
+  , sub: {
+       name: '$a'
+    }
+})
+
+// etc
+aggregate.addFields({ salary_k: { $divide: [ "$salary", 1000 ] } });
+
+--------------------------------------------------------------------------------
+
+
+AGGREGATE.PROTOTYPE.ALLOWDISKUSE() [./mongoose-aggregate.txt]
+
+PARAMETERS:
+
+ * value«boolean»Should tell server it can use hard drive to store data during
+   aggregation.
+
+RETURNS:
+
+ * «Aggregate»this
+
+SEE:
+
+ * mongodb [https://www.mongodb.com/docs/manual/reference/command/aggregate/]
+
+Sets the allowDiskUse option for the aggregation query
+
+EXAMPLE: [./mongoose-aggregate.txt]
+
+awaitModel.aggregate([{ $match: { foo: 'bar' } }]).allowDiskUse(true);
+
+--------------------------------------------------------------------------------
+
+
+AGGREGATE.PROTOTYPE.APPEND() [./mongoose-aggregate.txt]
+
+PARAMETERS:
+
+ * ...ops«object|Array[object]»operator(s) to append. Can either be a spread of
+   objects or a single parameter of an object array.
+
+RETURNS:
+
+ * «Aggregate»
+
+Appends new operators to this aggregate pipeline
+
+EXAMPLE: [./mongoose-aggregate.txt]
+
+aggregate.append({ $project: { field: 1 }}, { $limit: 2 });
+
+// or pass an arrayconst pipeline = [{ $match: { daw: 'Logic Audio X' }} ];
+aggregate.append(pipeline);
+
+--------------------------------------------------------------------------------
+
+
+AGGREGATE.PROTOTYPE.CATCH() [./mongoose-aggregate.txt]
+
+PARAMETERS:
+
+ * [reject]«Function»
+
+RETURNS:
+
+ * «Promise»
+
+Executes the aggregation returning aPromisewhich will be resolved with either
+the doc(s) or rejected with the error. Like.then() [./mongoose-query.txt], but
+only takes a rejection handler. Compatible withawait.
+
+--------------------------------------------------------------------------------
+
+
+AGGREGATE.PROTOTYPE.COLLATION() [./mongoose-aggregate.txt]
+
+PARAMETERS:
+
+ * collation«object»options
+
+RETURNS:
+
+ * «Aggregate»this
+
+SEE:
+
+ * mongodb
+   [https://mongodb.github.io/node-mongodb-native/7.0/interfaces/CollationOptions.html]
+
+Adds a collation
+
+EXAMPLE: [./mongoose-aggregate.txt]
+
+const res = awaitModel.aggregate(pipeline).collation({ locale: 'en_US', strength: 1 });
+
+--------------------------------------------------------------------------------
+
+
+AGGREGATE.PROTOTYPE.COUNT() [./mongoose-aggregate.txt]
+
+PARAMETERS:
+
+ * fieldName«string»The name of the output field which has the count as its
+   value. It must be a non-empty string, must not start with $ and must not
+   contain the . character.
+
+RETURNS:
+
+ * «Aggregate»
+
+SEE:
+
+ * $count
+   [https://www.mongodb.com/docs/manual/reference/operator/aggregation/count]
+
+Appends a new $count operator to this aggregate pipeline.
+
+EXAMPLE: [./mongoose-aggregate.txt]
+
+aggregate.count("userCount");
+
+--------------------------------------------------------------------------------
+
+
+AGGREGATE.PROTOTYPE.CURSOR() [./mongoose-aggregate.txt]
+
+PARAMETERS:
+
+ * options«object»
+    * [options.batchSize]«number»set the cursor batch size
+
+    * [options.middleware=true]«boolean|object»set tofalseto skip user-defined
+      pre aggregate middleware
+
+    * [options.middleware.pre=true]«boolean»set tofalseto skip pre aggregate
+      middleware
+
+    * [options.useMongooseAggCursor]«boolean»use experimental mongoose-specific
+      aggregation cursor (foreachAsync()and other query cursor semantics)
+
+RETURNS:
+
+ * «AggregationCursor»cursor representing this aggregation
+
+SEE:
+
+ * mongodb
+   [https://mongodb.github.io/node-mongodb-native/7.0/classes/AggregationCursor.html]
+
+Sets thecursoroption and executes this aggregation, returning an aggregation
+cursor. Cursors are useful if you want to process the results of the aggregation
+one-at-a-time because the aggregation result is too big to fit into memory.
+Creating an aggregation cursor runs pre aggregate hooks, but not post aggregate
+hooks. To skip pre aggregate hooks, passmiddleware: falseto.cursor().
+
+EXAMPLE: [./mongoose-aggregate.txt]
+
+const cursor = Model.aggregate(..).cursor({ batchSize: 1000 });
+cursor.eachAsync(function(doc, i) {
+  // use doc
+});
+
+--------------------------------------------------------------------------------
+
+
+AGGREGATE.PROTOTYPE.DENSIFY() [./mongoose-aggregate.txt]
+
+PARAMETERS:
+
+ * arg«object»$densify operator contents
+
+RETURNS:
+
+ * «Aggregate»
+
+SEE:
+
+ * $densify
+   [https://www.mongodb.com/docs/manual/reference/operator/aggregation/densify/]
+
+Appends a new $densify operator to this aggregate pipeline.
+
+EXAMPLE: [./mongoose-aggregate.txt]
+
+ aggregate.densify({
+   field: 'timestamp',
+   range: {
+     step: 1,
+     unit: 'hour',
+     bounds: [newDate('2021-05-18T00:00:00.000Z'), newDate('2021-05-18T08:00:00.000Z')]
+   }
+ });
+
+--------------------------------------------------------------------------------
+
+
+AGGREGATE.PROTOTYPE.EXEC() [./mongoose-aggregate.txt]
+
+RETURNS:
+
+ * «Promise»
+
+Executes the aggregate pipeline on the currently bound Model.
+
+EXAMPLE: [./mongoose-aggregate.txt]
+
+const result = await aggregate.exec();
+
+--------------------------------------------------------------------------------
+
+
+AGGREGATE.PROTOTYPE.EXPLAIN() [./mongoose-aggregate.txt]
+
+PARAMETERS:
+
+ * [verbosity]«'queryPlanner' | 'executionStats' | 'allPlansExecution'»
+
+RETURNS:
+
+ * «Promise»
+
+Execute the aggregation with explain
+
+EXAMPLE: [./mongoose-aggregate.txt]
+
+Model.aggregate(..).explain()
+
+--------------------------------------------------------------------------------
+
+
+AGGREGATE.PROTOTYPE.FACET() [./mongoose-aggregate.txt]
+
+PARAMETERS:
+
+ * facet«object»options
+
+RETURNS:
+
+ * «Aggregate»this
+
+SEE:
+
+ * $facet
+   [https://www.mongodb.com/docs/manual/reference/operator/aggregation/facet/]
+
+Combines multiple aggregation pipelines.
+
+EXAMPLE: [./mongoose-aggregate.txt]
+
+const res = awaitModel.aggregate().facet({
+  books: [{ groupBy: '$author' }],
+  price: [{ $bucketAuto: { groupBy: '$price', buckets: 2 } }]
+});
+
+// Output: { books: [...], price: [{...}, {...}] }
+
+--------------------------------------------------------------------------------
+
+
+AGGREGATE.PROTOTYPE.FILL() [./mongoose-aggregate.txt]
+
+PARAMETERS:
+
+ * arg«object»$fill operator contents
+
+RETURNS:
+
+ * «Aggregate»
+
+SEE:
+
+ * $fill
+   [https://www.mongodb.com/docs/manual/reference/operator/aggregation/fill/]
+
+Appends a new $fill operator to this aggregate pipeline.
+
+EXAMPLE: [./mongoose-aggregate.txt]
+
+ aggregate.fill({
+   output: {
+     bootsSold: { value: 0 },
+     sandalsSold: { value: 0 },
+     sneakersSold: { value: 0 }
+   }
+ });
+
+--------------------------------------------------------------------------------
+
+
+AGGREGATE.PROTOTYPE.FINALLY() [./mongoose-aggregate.txt]
+
+PARAMETERS:
+
+ * [onFinally]«Function»
+
+RETURNS:
+
+ * «Promise»
+
+Executes the aggregate returning aPromisewhich will be resolved
+with.finally()chained.
+
+More aboutPromisefinally()in JavaScript
+[https://thecodebarbarian.com/using-promise-finally-in-node-js.html].
+
+--------------------------------------------------------------------------------
+
+
+AGGREGATE.PROTOTYPE.GRAPHLOOKUP() [./mongoose-aggregate.txt]
+
+PARAMETERS:
+
+ * options«object»to $graphLookup as described in the above link
+
+RETURNS:
+
+ * «Aggregate»
+
+SEE:
+
+ * $graphLookup
+   [https://www.mongodb.com/docs/manual/reference/operator/aggregation/graphLookup/#pipe._S_graphLookup]
+
+Appends new custom $graphLookup operator(s) to this aggregate pipeline,
+performing a recursive search on a collection.
+
+Note that graphLookup can only consume at most 100MB of memory, and does not
+allow disk use even if{ allowDiskUse: true }is specified.
+
+EXAMPLE: [./mongoose-aggregate.txt]
+
+// Suppose we have a collection of courses, where a document might look like `{ _id: 0, name: 'Calculus', prerequisite: 'Trigonometry'}` and `{ _id: 0, name: 'Trigonometry', prerequisite: 'Algebra' }`
+ aggregate.graphLookup({ from: 'courses', startWith: '$prerequisite', connectFromField: 'prerequisite', connectToField: 'name', as: 'prerequisites', maxDepth: 3 }) // this will recursively search the 'courses' collection up to 3 prerequisites
+
+--------------------------------------------------------------------------------
+
+
+AGGREGATE.PROTOTYPE.GROUP() [./mongoose-aggregate.txt]
+
+PARAMETERS:
+
+ * arg«object»$group operator contents
+
+RETURNS:
+
+ * «Aggregate»
+
+SEE:
+
+ * $group [https://www.mongodb.com/docs/manual/reference/aggregation/group/]
+
+Appends a new custom $group operator to this aggregate pipeline.
+
+EXAMPLE: [./mongoose-aggregate.txt]
+
+aggregate.group({ _id: "$department" });
+
+--------------------------------------------------------------------------------
+
+
+AGGREGATE.PROTOTYPE.HINT() [./mongoose-aggregate.txt]
+
+PARAMETERS:
+
+ * value«object|string»a hint object or the index name
+
+RETURNS:
+
+ * «Aggregate»this
+
+SEE:
+
+ * mongodb [https://www.mongodb.com/docs/manual/reference/command/aggregate/]
+
+Sets the hint option for the aggregation query
+
+EXAMPLE: [./mongoose-aggregate.txt]
+
+Model.aggregate(..).hint({ qty: 1, category: 1 }).exec();
+
+--------------------------------------------------------------------------------
+
+
+AGGREGATE.PROTOTYPE.LIMIT() [./mongoose-aggregate.txt]
+
+PARAMETERS:
+
+ * num«number»maximum number of records to pass to the next stage
+
+RETURNS:
+
+ * «Aggregate»
+
+SEE:
+
+ * $limit [https://www.mongodb.com/docs/manual/reference/aggregation/limit/]
+
+Appends a new $limit operator to this aggregate pipeline.
+
+EXAMPLE: [./mongoose-aggregate.txt]
+
+aggregate.limit(10);
+
+--------------------------------------------------------------------------------
+
+
+AGGREGATE.PROTOTYPE.LOOKUP() [./mongoose-aggregate.txt]
+
+PARAMETERS:
+
+ * options«object»to $lookup as described in the above link
+
+RETURNS:
+
+ * «Aggregate»
+
+SEE:
+
+ * $lookup
+   [https://www.mongodb.com/docs/manual/reference/operator/aggregation/lookup/#pipe._S_lookup]
+
+Appends new custom $lookup operator to this aggregate pipeline.
+
+EXAMPLE: [./mongoose-aggregate.txt]
+
+aggregate.lookup({ from: 'users', localField: 'userId', foreignField: '_id', as: 'users' });
+
+--------------------------------------------------------------------------------
+
+
+AGGREGATE.PROTOTYPE.MATCH() [./mongoose-aggregate.txt]
+
+PARAMETERS:
+
+ * arg«object»$match operator contents
+
+RETURNS:
+
+ * «Aggregate»
+
+SEE:
+
+ * $match [https://www.mongodb.com/docs/manual/reference/aggregation/match/]
+
+Appends a new custom $match operator to this aggregate pipeline.
+
+EXAMPLE: [./mongoose-aggregate.txt]
+
+aggregate.match({ department: { $in: [ "sales", "engineering" ] } });
+
+--------------------------------------------------------------------------------
+
+
+AGGREGATE.PROTOTYPE.MODEL() [./mongoose-aggregate.txt]
+
+PARAMETERS:
+
+ * [model]«Model»Set the model associated with this aggregate. If not provided,
+   returns the already stored model.
+
+RETURNS:
+
+ * «Model»
+
+Get/set the model that this aggregation will execute on.
+
+EXAMPLE: [./mongoose-aggregate.txt]
+
+const aggregate = MyModel.aggregate([{ $match: { answer: 42 } }]);
+aggregate.model() === MyModel; // true// Change the model. There's rarely any reason to do this.
+aggregate.model(SomeOtherModel);
+aggregate.model() === SomeOtherModel; // true
+
+--------------------------------------------------------------------------------
+
+
+AGGREGATE.PROTOTYPE.NEAR() [./mongoose-aggregate.txt]
+
+PARAMETERS:
+
+ * arg«object»
+ * arg.near«object|Array[number]»GeoJSON point or coordinates array
+
+RETURNS:
+
+ * «Aggregate»
+
+SEE:
+
+ * $geoNear [https://www.mongodb.com/docs/manual/reference/aggregation/geoNear/]
+
+Appends a new $geoNear operator to this aggregate pipeline.
+
+NOTE: [./mongoose-aggregate.txt]
+
+MUSTbe used as the first operator in the pipeline.
+
+EXAMPLE: [./mongoose-aggregate.txt]
+
+aggregate.near({
+  near: { type: 'Point', coordinates: [40.724, -73.997] },
+  distanceField: "dist.calculated", // requiredmaxDistance: 0.008,
+  query: { type: "public" },
+  includeLocs: "dist.location",
+  spherical: true,
+});
+
+--------------------------------------------------------------------------------
+
+
+AGGREGATE.PROTOTYPE.OPTION() [./mongoose-aggregate.txt]
+
+PARAMETERS:
+
+ * options«object»keys to merge into current options
+    * [options.maxTimeMS]«number»number limits the time this aggregation will
+      run, seeMongoDB docs onmaxTimeMS
+      [https://www.mongodb.com/docs/manual/reference/operator/meta/maxTimeMS/]
+
+    * [options.allowDiskUse]«boolean»boolean if true, the MongoDB server will
+      use the hard drive to store data during this aggregation
+
+    * [options.collation]«object»object seeAggregate.prototype.collation()
+      [./mongoose-aggregate.txt]
+
+    * [options.session]«ClientSession»ClientSession
+      seeAggregate.prototype.session() [./mongoose-aggregate.txt]
+
+    * [options.middleware=true]«boolean|object»set tofalseto skip all
+      user-defined middleware
+
+    * [options.middleware.pre=true]«boolean»set tofalseto skip only pre hooks
+
+    * [options.middleware.post=true]«boolean»set tofalseto skip only post hooks
+
+RETURNS:
+
+ * «Aggregate»this
+
+SEE:
+
+ * mongodb [https://www.mongodb.com/docs/manual/reference/command/aggregate/]
+
+Lets you set arbitrary options, for middleware or plugins.
+
+EXAMPLE: [./mongoose-aggregate.txt]
+
+const agg = Model.aggregate(..).option({ allowDiskUse: true }); // Set the `allowDiskUse` option
+agg.options; // `{ allowDiskUse: true }`
+
+--------------------------------------------------------------------------------
+
+
+AGGREGATE.PROTOTYPE.OPTIONS [./mongoose-aggregate.txt]
+
+TYPE:
+
+ * «property»
+
+Contains options passed down to theaggregate command
+[https://www.mongodb.com/docs/manual/reference/command/aggregate/]. Supported
+options are:
+
+ * allowDiskUse [./mongoose-aggregate.txt]
+ * bypassDocumentValidation
+ * collation [./mongoose-aggregate.txt]
+ * comment
+ * cursor [./mongoose-aggregate.txt]
+ * explain [./mongoose-aggregate.txt]
+ * fieldsAsRaw
+ * hint [./mongoose-aggregate.txt]
+ * let
+ * maxTimeMS
+ * raw
+ * readConcern [./mongoose-aggregate.txt]
+ * readPreference
+ * session [./mongoose-aggregate.txt]
+ * writeConcern
+
+--------------------------------------------------------------------------------
+
+
+AGGREGATE.PROTOTYPE.PIPELINE() [./mongoose-aggregate.txt]
+
+RETURNS:
+
+ * «Array[PipelineStage]»The current pipeline similar to the operation that will
+   be executed
+
+Returns the current pipeline
+
+EXAMPLE: [./mongoose-aggregate.txt]
+
+MyModel.aggregate().match({ test: 1 }).pipeline(); // [{ $match: { test: 1 } }]
+
+--------------------------------------------------------------------------------
+
+
+AGGREGATE.PROTOTYPE.PIPELINEFORUNIONWITH() [./mongoose-aggregate.txt]
+
+RETURNS:
+
+ * «Array[PipelineStage]»The current pipeline with$unionWithstage restrictions
+
+Returns the current pipeline as a$unionWith-safe pipeline. Throws if this
+pipeline contains$outor$merge.
+
+EXAMPLE: [./mongoose-aggregate.txt]
+
+const base = MyModel.aggregate().match({ test: 1 });
+base.pipelineForUnionWith(); // [{ $match: { test: 1 } }]
+
+--------------------------------------------------------------------------------
+
+
+AGGREGATE.PROTOTYPE.PROJECT() [./mongoose-aggregate.txt]
+
+PARAMETERS:
+
+ * arg«object|string»field specification
+
+RETURNS:
+
+ * «Aggregate»
+
+SEE:
+
+ * projection
+   [https://www.mongodb.com/docs/manual/reference/aggregation/project/]
+
+Appends a new $project operator to this aggregate pipeline.
+
+Mongoose queryselection syntax [./mongoose-query.txt]is also supported.
+
+EXAMPLE: [./mongoose-aggregate.txt]
+
+// include a, include b, exclude _id
+aggregate.project("a b -_id");
+
+// or you may use object notation, useful when// you have keys already prefixed with a "-"
+aggregate.project({a: 1, b: 1, _id: 0});
+
+// reshaping documents
+aggregate.project({
+    newField: '$b.nested'
+  , plusTen: { $add: ['$val', 10]}
+  , sub: {
+       name: '$a'
+    }
+})
+
+// etc
+aggregate.project({ salary_k: { $divide: [ "$salary", 1000 ] } });
+
+--------------------------------------------------------------------------------
+
+
+AGGREGATE.PROTOTYPE.READ() [./mongoose-aggregate.txt]
+
+PARAMETERS:
+
+ * pref«string|ReadPreference»one of the listed preference options or their
+   aliases
+ * [tags]«Array»optional tags for this query.
+
+RETURNS:
+
+ * «Aggregate»this
+
+SEE:
+
+ * mongodb
+   [https://www.mongodb.com/docs/manual/applications/replication/#read-preference]
+
+Sets the readPreference option for the aggregation query.
+
+EXAMPLE: [./mongoose-aggregate.txt]
+
+awaitModel.aggregate(pipeline).read('primaryPreferred');
+
+--------------------------------------------------------------------------------
+
+
+AGGREGATE.PROTOTYPE.READCONCERN() [./mongoose-aggregate.txt]
+
+PARAMETERS:
+
+ * level«'local' | 'available' | 'majority' | 'snapshot' | 'linearizable' | 'l'
+   | 'a' | 'm' | 's' | 'lz'»one of the listed read concern level or their
+   aliases
+
+RETURNS:
+
+ * «Aggregate»this
+
+SEE:
+
+ * mongodb [https://www.mongodb.com/docs/manual/reference/read-concern/]
+
+Sets the readConcern level for the aggregation query.
+
+EXAMPLE: [./mongoose-aggregate.txt]
+
+awaitModel.aggregate(pipeline).readConcern('majority');
+
+--------------------------------------------------------------------------------
+
+
+AGGREGATE.PROTOTYPE.REDACT() [./mongoose-aggregate.txt]
+
+PARAMETERS:
+
+ * expression«object»redact options or conditional expression
+ * [thenExpr]«string|object»true case for the condition
+ * [elseExpr]«string|object»false case for the condition
+
+RETURNS:
+
+ * «Aggregate»this
+
+SEE:
+
+ * $redact
+   [https://www.mongodb.com/docs/manual/reference/operator/aggregation/redact/]
+
+Appends a new $redact operator to this aggregate pipeline.
+
+If 3 arguments are supplied, Mongoose will wrap them with if-then-else of $cond
+operator respectively IfthenExprorelseExpris string, make sure it starts with
+$$, like$$DESCEND,$$PRUNEor$$KEEP.
+
+EXAMPLE: [./mongoose-aggregate.txt]
+
+awaitModel.aggregate(pipeline).redact({
+  $cond: {
+    if: { $eq: [ '$level', 5 ] },
+    then: '$$PRUNE',
+    else: '$$DESCEND'
+  }
+});
+
+// $redact often comes with $cond operator, you can also use the following syntax provided by mongooseawaitModel.aggregate(pipeline).redact({ $eq: [ '$level', 5 ] }, '$$PRUNE', '$$DESCEND');
+
+--------------------------------------------------------------------------------
+
+
+AGGREGATE.PROTOTYPE.REPLACEROOT() [./mongoose-aggregate.txt]
+
+PARAMETERS:
+
+ * newRoot«string|object»the field or document which will become the new root
+   document
+
+RETURNS:
+
+ * «Aggregate»
+
+SEE:
+
+ * $replaceRoot
+   [https://www.mongodb.com/docs/manual/reference/operator/aggregation/replaceRoot]
+
+Appends a new $replaceRoot operator to this aggregate pipeline.
+
+Note that the$replaceRootoperator requires field strings to start with '$'. If
+you are passing in a string Mongoose will prepend '$' if the specified field
+doesn't start '$'. If you are passing in an object the strings in your
+expression will not be altered.
+
+EXAMPLE: [./mongoose-aggregate.txt]
+
+aggregate.replaceRoot("user");
+
+aggregate.replaceRoot({ x: { $concat: ['$this', '$that'] } });
+
+--------------------------------------------------------------------------------
+
+
+AGGREGATE.PROTOTYPE.SAMPLE() [./mongoose-aggregate.txt]
+
+PARAMETERS:
+
+ * size«number»number of random documents to pick
+
+RETURNS:
+
+ * «Aggregate»
+
+SEE:
+
+ * $sample
+   [https://www.mongodb.com/docs/manual/reference/operator/aggregation/sample/#pipe._S_sample]
+
+Appends new custom $sample operator to this aggregate pipeline.
+
+EXAMPLE: [./mongoose-aggregate.txt]
+
+aggregate.sample(3); // Add a pipeline that picks 3 random documents// `$match` before `$sample` samples from the filtered subset
+aggregate.match({ difficulty: 'easy' }).sample(3);
+
+--------------------------------------------------------------------------------
+
+
+AGGREGATE.PROTOTYPE.SEARCH() [./mongoose-aggregate.txt]
+
+PARAMETERS:
+
+ * $search«object»options
+
+RETURNS:
+
+ * «Aggregate»this
+
+SEE:
+
+ * $search [https://www.mongodb.com/docs/atlas/atlas-search/tutorial/]
+
+Helper forAtlas Text Search
+[https://www.mongodb.com/docs/atlas/atlas-search/tutorial/]'s$searchstage.
+
+EXAMPLE: [./mongoose-aggregate.txt]
+
+const res = awaitModel.aggregate().
+ search({
+   text: {
+     query: 'baseball',
+     path: 'plot'
+   }
+ });
+
+// Output: [{ plot: '...', title: '...' }]
+
+--------------------------------------------------------------------------------
+
+
+AGGREGATE.PROTOTYPE.SESSION() [./mongoose-aggregate.txt]
+
+PARAMETERS:
+
+ * session«ClientSession»
+
+RETURNS:
+
+ * «Aggregate»this
+
+SEE:
+
+ * mongodb [https://www.mongodb.com/docs/manual/reference/command/aggregate/]
+
+Sets the session for this aggregation. Useful fortransactions
+[./mongoose-transactions.txt].
+
+EXAMPLE: [./mongoose-aggregate.txt]
+
+const session = awaitModel.startSession();
+awaitModel.aggregate(..).session(session);
+
+--------------------------------------------------------------------------------
+
+
+AGGREGATE.PROTOTYPE.SKIP() [./mongoose-aggregate.txt]
+
+PARAMETERS:
+
+ * num«number»number of records to skip before next stage
+
+RETURNS:
+
+ * «Aggregate»
+
+SEE:
+
+ * $skip [https://www.mongodb.com/docs/manual/reference/aggregation/skip/]
+
+Appends a new $skip operator to this aggregate pipeline.
+
+EXAMPLE: [./mongoose-aggregate.txt]
+
+aggregate.skip(10);
+
+--------------------------------------------------------------------------------
+
+
+AGGREGATE.PROTOTYPE.SORT() [./mongoose-aggregate.txt]
+
+PARAMETERS:
+
+ * arg«object|string»
+
+RETURNS:
+
+ * «Aggregate»this
+
+SEE:
+
+ * $sort [https://www.mongodb.com/docs/manual/reference/aggregation/sort/]
+
+Appends a new $sort operator to this aggregate pipeline.
+
+If an object is passed, values allowed areasc,desc,ascending,descending,1,
+and-1.
+
+If a string is passed, it must be a space delimited list of path names. The sort
+order of each path is ascending unless the path name is prefixed with-which will
+be treated as descending.
+
+EXAMPLE: [./mongoose-aggregate.txt]
+
+// these are equivalent
+aggregate.sort({ field: 'asc', test: -1 });
+aggregate.sort('field -test');
+
+--------------------------------------------------------------------------------
+
+
+AGGREGATE.PROTOTYPE.SORTBYCOUNT() [./mongoose-aggregate.txt]
+
+PARAMETERS:
+
+ * arg«object|string»
+
+RETURNS:
+
+ * «Aggregate»this
+
+SEE:
+
+ * $sortByCount
+   [https://www.mongodb.com/docs/manual/reference/operator/aggregation/sortByCount/]
+
+Appends a new $sortByCount operator to this aggregate pipeline. Accepts either a
+string field name or a pipeline object.
+
+Note that the$sortByCountoperator requires the new root to start with '$'.
+Mongoose will prepend '$' if the specified field name doesn't start with '$'.
+
+EXAMPLE: [./mongoose-aggregate.txt]
+
+aggregate.sortByCount('users');
+aggregate.sortByCount({ $mergeObjects: [ "$employee", "$business" ] })
+
+--------------------------------------------------------------------------------
+
+
+AGGREGATE.PROTOTYPE.THEN() [./mongoose-aggregate.txt]
+
+PARAMETERS:
+
+ * [resolve]«Function»successCallback
+ * [reject]«Function»errorCallback
+
+RETURNS:
+
+ * «Promise»
+
+Provides a Promise-likethenfunction, which will call.execwithout a callback
+Compatible withawait.
+
+EXAMPLE: [./mongoose-aggregate.txt]
+
+Model.aggregate(..).then(successCallback, errorCallback);
+
+--------------------------------------------------------------------------------
+
+
+AGGREGATE.PROTOTYPE.UNIONWITH() [./mongoose-aggregate.txt]
+
+PARAMETERS:
+
+ * options«object»to $unionWith query as described in the above link
+
+RETURNS:
+
+ * «Aggregate»
+
+SEE:
+
+ * $unionWith
+   [https://www.mongodb.com/docs/manual/reference/operator/aggregation/unionWith]
+
+Appends new $unionWith operator to this aggregate pipeline.
+
+EXAMPLE: [./mongoose-aggregate.txt]
+
+aggregate.unionWith({ coll: 'users', pipeline: [ { $match: { _id: 1 } } ] });
+
+--------------------------------------------------------------------------------
+
+
+AGGREGATE.PROTOTYPE.UNWIND() [./mongoose-aggregate.txt]
+
+PARAMETERS:
+
+ * fields«string|object|Array[string]|Array[object]»the field(s) to unwind,
+   either as field names or asobjects with options
+   [https://www.mongodb.com/docs/manual/reference/operator/aggregation/unwind/#document-operand-with-options].
+   If passing a string, prefixing the field name with '$' is optional. If
+   passing an object,pathmust start with '$'.
+
+RETURNS:
+
+ * «Aggregate»
+
+SEE:
+
+ * $unwind [https://www.mongodb.com/docs/manual/reference/aggregation/unwind/]
+
+Appends new custom $unwind operator(s) to this aggregate pipeline.
+
+Note that the$unwindoperator requires the path name to start with '$'. Mongoose
+will prepend '$' if the specified field doesn't start '$'.
+
+EXAMPLE: [./mongoose-aggregate.txt]
+
+aggregate.unwind("tags");
+aggregate.unwind("a", "b", "c");
+aggregate.unwind({ path: '$tags', preserveNullAndEmptyArrays: true });
+
+--------------------------------------------------------------------------------
+
+
+AGGREGATE.PROTOTYPE[SYMBOL.ASYNCITERATOR]() [./mongoose-aggregate.txt]
+
+Returns an asyncIterator for use withfor/await/ofloops
+[https://thecodebarbarian.com/getting-started-with-async-iterators-in-node-js]You
+do not need to call this function explicitly, the JavaScript runtime will call
+it for you.
+
+EXAMPLE: [./mongoose-aggregate.txt]
+
+const agg = Model.aggregate([{ $match: { age: { $gte: 25 } } }]);
+forawait (const doc of agg) {
+  console.log(doc.name);
+}

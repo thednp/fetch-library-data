@@ -1,0 +1,257 @@
+1. Home [./wrangler-index.txt]
+ 2. /Workers [./wrangler-workers.txt]
+ 3. /Versions & deployments [./wrangler-versions-and-deployments.txt]
+ 4. /Gradual deployments
+
+
+GRADUAL DEPLOYMENTS
+
+Last updatedNov 30, 2026Copy as MarkdownView as Markdown [index.md]Agent setup
+[./wrangler-agent-setup.txt]
+OverviewUse gradual deploymentsVia WranglerVia the Cloudflare dashboardVersion
+skewVersion skew within a WorkerVersion skew between WorkersDurable
+ObjectsObservabilityLogpushRuntime bindingLimitsDeployments limit
+
+
+Gradual deployments let you incrementally deploy newversions
+[./wrangler-versions-and-deployments.txt]of your Worker by splitting traffic
+across versions. Instead of shifting all traffic to a new version at once, you
+can route a percentage of requests to the new version while the rest continue to
+be handled by the previous version.
+
+Using gradual deployments, you can:
+
+ * Gradually shift traffic to a newer version of your Worker
+ * Monitor error rates and exceptions across versions usingobservability
+   [./wrangler-gradual-deployments.txt]tooling
+ * Roll back [./wrangler-rollbacks.txt]to a previously stable version if you
+   notice issues
+
+
+USE GRADUAL DEPLOYMENTS
+
+./wrangler-gradual-deployments.txt
+
+The following section guides you through an example usage of gradual
+deployments.
+
+
+VIA WRANGLER
+
+./wrangler-gradual-deployments.txt
+
+Note
+
+Minimum required Wrangler version: 3.40.0. Versions before 3.73.0 require you to
+specify a--x-versionsflag.
+
+1. CREATE AND DEPLOY A NEW WORKER
+
+./wrangler-gradual-deployments.txt
+
+Create a new"Hello World"Worker using thecreate-cloudflareCLI (C3)↗︎
+[https://github.com/cloudflare/workers-sdk/tree/main/packages/create-cloudflare]and
+deploy it.
+
+npmyarnpnpm
+
+npm create cloudflare@latest -- <NAME> -- --type=hello-world
+
+yarn create cloudflare <NAME> -- --type=hello-world
+
+pnpm create cloudflare@latest <NAME> -- --type=hello-world
+
+Answeryesornoto using TypeScript. Answeryesto deploying your application. This
+is the first version of your Worker.
+
+2. CREATE A NEW VERSION OF THE WORKER
+
+./wrangler-gradual-deployments.txt
+
+Edit the Worker code by changing theResponsecontent and upload the Worker using
+thewrangler versions upload [./wrangler-general.txt]command.
+
+npmyarnpnpm
+
+npx wrangler versions upload
+
+yarn wrangler versions upload
+
+pnpm wrangler versions upload
+
+This will create a new version of the Worker that is not automatically deployed.
+
+3. CREATE A NEW DEPLOYMENT
+
+./wrangler-gradual-deployments.txt
+
+Use thewrangler versions deploy [./wrangler-general.txt]command to create a new
+deployment that splits traffic between two versions. Follow the interactive
+prompts to select your desired percentages for each version.
+
+npmyarnpnpm
+
+npx wrangler versions deploy
+
+yarn wrangler versions deploy
+
+pnpm wrangler versions deploy
+
+4. TEST THE SPLIT DEPLOYMENT
+
+./wrangler-gradual-deployments.txt
+
+Run a cURL command on your Worker to test the split deployment.
+
+for j in {1..10}do    curl -s https://$WORKER_NAME.$SUBDOMAIN.workers.devdone
+
+You should see 10 responses. Responses will vary depending on the percentages
+configured instep #3 [./wrangler-gradual-deployments.txt].
+
+You can also target a specific version usingversion overrides
+[./wrangler-version-overrides.txt].
+
+5. SET YOUR NEW VERSION TO 100% DEPLOYMENT
+
+./wrangler-gradual-deployments.txt
+
+Runwrangler versions deployagain and follow the interactive prompts. Select the
+new version and set it to 100%.
+
+npmyarnpnpm
+
+npx wrangler versions deploy
+
+yarn wrangler versions deploy
+
+pnpm wrangler versions deploy
+
+
+VIA THE CLOUDFLARE DASHBOARD
+
+./wrangler-gradual-deployments.txt
+
+ 1. In the Cloudflare dashboard, go to theWorkers & Pagespage.
+    
+    Go toWorkers & Pages ↗
+    [https://dash.cloudflare.com/?to=/:account/workers-and-pages]
+
+ 2. SelectCreate application>Hello Worldtemplate > deploy your Worker.
+
+ 3. Once the Worker is deployed, go to the online code editor throughEdit code.
+    Edit the Worker code (change theResponsecontent).
+
+ 4. To save changes without deploying, select thedown arrownext toDeploy>Save.
+    This will create a new version of your Worker.
+
+ 5. Go toDeploymentsand selectPromote deploymentto create a split between the
+    two versions.
+
+
+VERSION SKEW
+
+./wrangler-gradual-deployments.txt
+
+During gradual deployments, related requests can use incompatible versions of
+your Worker. This is calledversion skew. It can also happen while a deployment
+change spreads across the network, or when an older page makes requests after a
+deployment changes. Refer toVersion skew and static assets
+[./wrangler-version-skew.txt]for these cases.
+
+
+VERSION SKEW WITHIN A WORKER
+
+./wrangler-gradual-deployments.txt
+
+By default, each request is independently routed to a version based on the
+configured percentages. This means consecutive requests from the same user -
+including page reloads and asset fetches - can be handled by different versions.
+
+Useversion affinity [./wrangler-version-affinity.txt]to send requests with the
+same key to the same version. This applies while the deployment configuration
+stays the same. As you increase the new version's traffic percentage, some users
+move to it. Their open pages may still request files from the previous release.
+
+
+VERSION SKEW BETWEEN WORKERS
+
+./wrangler-gradual-deployments.txt
+
+When one Worker calls another via aservice binding
+[./wrangler-service-bindings.txt], the two Workers may be at different points in
+their own gradual deployment. Worker A (on its new version) might call Worker B,
+but the request lands on Worker B's old version where the API contract is
+different.
+
+You can useversion overrides [./wrangler-version-overrides.txt]to pin a
+downstream Worker to a specific version during a subrequest.
+
+
+DURABLE OBJECTS
+
+./wrangler-gradual-deployments.txt
+
+Gradual deployments work differently forDurable Objects
+[https://developers.cloudflare.com/durable-objects/]because only one version of
+each Durable Object can run at a time. Refer toGradual Deployments with Durable
+Objects [./wrangler-with-durable-objects.txt]for details on version assignment,
+guarantees, and migrations.
+
+Usewrangler deployto apply a pending Durable Object migration. Wrangler versions
+before4.131.0may return error code10211when you runwrangler versions upload.
+Refer toWith Durable Objects [./wrangler-with-durable-objects.txt]for details.
+
+
+OBSERVABILITY
+
+./wrangler-gradual-deployments.txt
+
+When using gradual deployments, you may want to attribute Workers invocations to
+a specific version in order to get visibility into the impact of deploying new
+versions.
+
+
+LOGPUSH
+
+./wrangler-gradual-deployments.txt
+
+A newScriptVersionobject is available inWorkers Logpush
+[./wrangler-logpush.txt].ScriptVersioncan only be added through the Logpush API
+right now. Sample API call:
+
+curl -X POST 'https://api.cloudflare.com/client/v4/accounts/<ACCOUNT_ID>/logpush/jobs' \-H 'Authorization: Bearer <TOKEN>' \-H 'Content-Type: application/json' \-d '{"name": "workers-logpush","output_options": {    "field_names": ["Event", "EventTimestampMs", "Outcome", "Logs", "ScriptName", "ScriptVersion"]},"destination_conf": "<DESTINATION_URL>","dataset": "workers_trace_events","enabled": true}'| jq .
+
+ScriptVersionis an object with the following structure:
+
+{	"ScriptVersion": {		"id": "<UUID>",		"message": "<MESSAGE>",		"tag": "<TAG>"	}}
+
+
+RUNTIME BINDING
+
+./wrangler-gradual-deployments.txt
+
+Use theVersion metadata binding [./wrangler-version-metadata.txt]to access
+version ID or version tag in your Worker.
+
+
+LIMITS
+
+./wrangler-gradual-deployments.txt
+
+
+DEPLOYMENTS LIMIT
+
+./wrangler-gradual-deployments.txt
+
+You can only create a gradual deployment with the last 100 uploaded versions of
+your Worker.
+
+PreviousDeployment management [./wrangler-deployment-management.txt]NextVersion
+affinity [./wrangler-version-affinity.txt]
+
+Was this helpful?
+
+YesNo
+Edit page
+[https://github.com/cloudflare/cloudflare-docs/edit/production/src/content/docs/workers/versions-and-deployments/gradual-deployments/index.mdx]Report
+issue [https://github.com/cloudflare/cloudflare-docs/issues/new/choose]

@@ -1,0 +1,275 @@
+1. Home [./wrangler-index.txt]
+ 2. /Workers [./wrangler-workers.txt]
+ 3. / …
+    Wrangler [./wrangler-wrangler.txt]
+ 4. /Migrations
+ 5. /Migrate from Wrangler v3 to v4
+
+
+MIGRATE FROM WRANGLER V3 TO V4
+
+Last updatedNov 30, 2026Copy as MarkdownView as Markdown [index.md]Agent setup
+[./wrangler-agent-setup.txt]
+OverviewUpgrade to Wrangler v4Summary of changesDetailed ChangesUpdated Node.js
+support policyUpgraded esbuild versionCommands default to local modeDeprecated
+commands and configurations removed
+
+
+Wrangler v4 is a major release focused on updates to underlying systems and
+dependencies, along with improvements to keep Wrangler commands consistent and
+clear. Unlike previous major versions of Wrangler, which werefoundational
+rewrites↗︎ [https://blog.cloudflare.com/wrangler-v2-beta/]andrearchitectures↗︎
+[https://blog.cloudflare.com/wrangler3/]— Version 4 of Wrangler includes a much
+smaller set of changes. If you use Wrangler today, your workflow is very
+unlikely to change.
+
+While many users should expect a no-op upgrade, the following sections outline
+the more significant changes and steps for migrating where necessary.
+
+
+UPGRADE TO WRANGLER V4
+
+./wrangler-update-v3-to-v4.txt
+
+To upgrade to the latest version of Wrangler v4 within your Worker project, run:
+
+npmyarnpnpmbun
+
+npm i -D wrangler@4
+
+yarn add -D wrangler@4
+
+pnpm add -D wrangler@4
+
+bun add -d wrangler@4
+
+After upgrading, you can verify the installation:
+
+npmyarnpnpm
+
+npx wrangler --version
+
+yarn wrangler --version
+
+pnpm wrangler --version
+
+
+SUMMARY OF CHANGES
+
+./wrangler-update-v3-to-v4.txt
+
+ * Updated Node.js support policy:Node.js v16, which reached End-of-Life in
+   2022, is no longer supported in Wrangler v4. Wrangler now follows
+   Node.js'sofficial support lifecycle↗︎
+   [https://nodejs.org/en/about/previous-releases].
+
+ * Upgraded esbuild version: Wrangler usesesbuild↗︎
+   [https://esbuild.github.io/]to bundle Worker code before deploying it, and
+   was previously pinned to esbuild v0.17.19. Wrangler v4 uses esbuild v0.24,
+   which could impact dynamic wildcard imports. Going forward, Wrangler will be
+   periodically updating theesbuildversion included with Wrangler, and
+   sinceesbuildis a pre-1.0.0 tool, this may sometimes include breaking changes
+   to how bundling works. In particular, we may bump theesbuildversion in a
+   Wrangler minor version.
+
+ * Commands default to local mode: All commands that can run in either local or
+   remote mode now default to local, requiring a--remoteflag for API queries.
+
+ * Deprecated commands and configurations removed:Legacy commands, flags, and
+   configurations are removed.
+
+
+DETAILED CHANGES
+
+./wrangler-update-v3-to-v4.txt
+
+
+UPDATED NODE.JS SUPPORT POLICY
+
+./wrangler-update-v3-to-v4.txt
+
+Wrangler now supports only Node.js versions that align withNode.js's official
+lifecycle↗︎ [https://nodejs.org/en/about/previous-releases]:
+
+ * Supported: Current, Active LTS, Maintenance LTS
+ * No longer supported:Node.js v16 (EOL in 2022)
+
+Wrangler tests no longer run on v16, and users still on this version may
+encounter unsupported behavior. Users still using Node.js v16 must upgrade to a
+supported version to continue receiving support and compatibility with Wrangler.
+
+Am I affected?
+
+Run the following command to check your Node.js version:
+
+node --version
+
+You need to take action ifyour version starts withv16orv18(for
+example,v16.20.0orv18.20.0).
+
+To upgrade Node.js, refer to theWrangler system requirements
+[./wrangler-install-and-update.txt]. Cloudflare recommends using the latest LTS
+version of Node.js.
+
+
+UPGRADED ESBUILD VERSION
+
+./wrangler-update-v3-to-v4.txt
+
+Wrangler v4 upgrades esbuild fromv0.17.19tov0.24, bringing improvements (such as
+the ability to use theusingkeyword with RPC) and changes to bundling behavior:
+
+ * Dynamic imports:Wildcard imports (for example,import('./data/' + kind +
+   '.json')) now automatically include all matching files in the bundle.
+
+Users relying on wildcard dynamic imports may see unwanted files bundled. Prior
+to esbuild v0.19,importstatements with dynamic paths (likeimport('./data/' +
+kind + '.json')) did not bundle all files matching the glob pattern (*.json).
+Only files explicitly referenced or included usingfind_additional_moduleswere
+bundled. With esbuild v0.19, wildcard imports now automatically bundle all files
+matching the glob pattern. This could result in unwanted files being bundled, so
+users might want to avoid wildcard dynamic imports and use explicit imports
+instead.
+
+
+COMMANDS DEFAULT TO LOCAL MODE
+
+./wrangler-update-v3-to-v4.txt
+
+All commands now run inlocal mode by default.Wrangler has many commands for
+accessing resources like KV and R2, but the commands were previously
+inconsistent in whether they ran in a local or remote environment. For example,
+D1 defaulted to querying a local datastore, and required the--remoteflag to
+query via the API. KV, on the other hand, previously defaulted to querying via
+the API (implicitly using the--remoteflag) and required a--localflag to query a
+local datastore. In order to make the behavior consistent across Wrangler, each
+command now uses the--localflag by default, and requires an explicit--remoteflag
+to query via the API.
+
+For example:
+
+ * Previous Behavior (Wrangler v3):wrangler kv key getqueried remotely by
+   default.
+ * New Behavior (Wrangler v4):wrangler kv key getqueries locally
+   unless--remoteis specified.
+
+Those usingwrangler kv keyand/orwrangler r2 objectcommands to query or write to
+their data store will need to add the--remoteflag in order to replicate previous
+behavior.
+
+Am I affected?
+
+Check if you use any of these commands in scripts, CI/CD pipelines, or manual
+workflows:
+
+KV commands:
+
+ * wrangler kv key get
+ * wrangler kv key put
+ * wrangler kv key delete
+ * wrangler kv key list
+ * wrangler kv bulk put
+ * wrangler kv bulk delete
+
+R2 commands:
+
+ * wrangler r2 object get
+ * wrangler r2 object put
+ * wrangler r2 object delete
+
+You need to take action if:
+
+ * You run these commands expecting them to interact with your remote/production
+   data.
+ * You have scripts or CI/CD pipelines that use these commands without
+   the--localor--remoteflag.
+
+Search your codebase and CI/CD configs:
+
+grep -rE "wrangler (kv|r2)" --include="*.sh" --include="*.yml" --include="*.yaml" --include="Makefile" --include="package.json" .
+
+What to do:
+
+Add--remoteto commands that should interact with your Cloudflare account:
+
+# Before (Wrangler v3 - queried remote by default)wrangler kv key get --binding MY_KV "my-key"# After (Wrangler v4 - must specify --remote)wrangler kv key get --binding MY_KV "my-key" --remote
+
+
+DEPRECATED COMMANDS AND CONFIGURATIONS REMOVED
+
+./wrangler-update-v3-to-v4.txt
+
+Wrangler v4 removes features deprecated inWrangler v2
+[./wrangler-deprecations.txt]andWrangler v3 [./wrangler-deprecations.txt].
+Review these removals before upgrading:
+
+ * Legacy Assets (usingwrangler dev/deploy --legacy-assetsor
+   thelegacy_assetsconfig file property). Instead, we recommend youmigrate to
+   Workers Static Assets [./wrangler-static-assets.txt].
+ * Legacy Node.js compatibility (usingwrangler dev/deploy --node-compator
+   thenode_compatconfig file property). Instead, use
+   thenodejs_compatcompatibility flag [./wrangler-nodejs.txt]. This includes the
+   functionality from legacynode_compatpolyfills and natively implemented
+   Node.js APIs.
+ * wrangler version. Instead, usewrangler --versionto check the current version
+   of Wrangler.
+ * getBindingsProxy()(viaimport { getBindingsProxy } from "wrangler"). Instead,
+   use thegetPlatformProxy()API [./wrangler-api-3.txt], which takes exactly the
+   same arguments.
+ * usage_model. This no longer has any effect, after therollout of Workers
+   Standard Pricing↗︎
+   [https://blog.cloudflare.com/workers-pricing-scale-to-zero/].
+ * Top-leveltype(for example,type = "javascript"). Wrangler v3 already ignored
+   this key. Remove it. Themain [./wrangler-configuration-8.txt]key specifies
+   the entry point, and Wrangler infers the Worker format from your code.
+ * Top-levelzone_idandenv.<name>.zone_id. Wrangler v3 already ignored these keys
+   when deploying string routes. Remove them and keep string routes if
+   Cloudflare can resolve their zones automatically. To specify a zone ID
+   explicitly, use an object withpatternandzone_idinrouteorroutes
+   [./wrangler-configuration-8.txt].
+
+Am I affected?
+
+Check your Wrangler configuration file(wrangler.toml,wrangler.json,
+orwrangler.jsonc) for deprecated settings:
+
+# For TOML filesgrep -E "(legacy_assets|node_compat|usage_model)\s*=" wrangler.toml# For JSON filesgrep -E "\"(legacy_assets|node_compat|usage_model)\"" wrangler.json wrangler.jsonc
+
+Also look fortypeat the top level andzone_idat the top level or directly within
+a named environment. Do not removetypefrom module rules orzone_idfrom individual
+route objects.
+
+Check your commands and scriptsfor deprecated flags:
+
+grep -rE "wrangler.*(--legacy-assets|--node-compat)" --include="*.sh" --include="*.yml" --include="*.yaml" --include="Makefile" --include="package.json" .
+
+Check for deprecated API usagein your code:
+
+grep -rE "getBindingsProxy" --include="*.js" --include="*.ts" --include="*.mjs" .
+
+You need to take action if you find any of the following:
+
+DEPRECATED                                  REPLACEMENT
+legacy_assetsconfig or--legacy-assetsflag   Migrate to Workers Static Assets
+                                            [./wrangler-static-assets.txt]
+node_compatconfig or--node-compatflag       Use thenodejs_compatcompatibility flag
+                                            [./wrangler-nodejs.txt]
+usage_modelconfig                           Remove it (no longer has any effect)
+Top-leveltype                               Remove it. Wrangler infers the format from your code.
+Top-levelzone_idorenv.<name>.zone_id        Remove it. If you need an explicit zone ID, set it on
+                                            theroute object [./wrangler-configuration-8.txt].
+wrangler versioncommand                     Usewrangler --version
+getBindingsProxy()import                    UsegetPlatformProxy() [./wrangler-api-3.txt](same arguments)
+wrangler publishcommand                     Usewrangler deploy
+wrangler generatecommand                    Usenpm create cloudflare@latest
+wrangler pages publishcommand               Usewrangler pages deploy
+
+PreviousInstall/Update Wrangler [./wrangler-install-and-update.txt]NextMigrate
+from Wrangler v2 to v3 [./wrangler-update-v2-to-v3.txt]
+
+Was this helpful?
+
+YesNo
+Edit page
+[https://github.com/cloudflare/cloudflare-docs/edit/production/src/content/docs/workers/wrangler/migration/update-v3-to-v4.mdx]Report
+issue [https://github.com/cloudflare/cloudflare-docs/issues/new/choose]

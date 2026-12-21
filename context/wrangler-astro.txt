@@ -1,0 +1,404 @@
+1. Home [./wrangler-index.txt]
+ 2. /Workers [./wrangler-workers.txt]
+ 3. / …
+    Framework guides
+ 4. /Web applications
+ 5. /Astro
+
+
+ASTRO
+
+Last updatedNov 30, 2026Copy as MarkdownView as Markdown [index.md]Agent setup
+[./wrangler-agent-setup.txt]
+OverviewWhat is Astro?Deploy a new Astro project on WorkersDeploy an existing
+Astro project on WorkersManual configurationIf you have a static siteIf your
+site uses on demand renderingBindingsSessionsCustom 404 pagesAstro's build
+configurationNode.js requirements
+
+
+Start from CLI: Scaffold an Astro project on Workers, and pick your template.
+
+npmyarnpnpm
+
+npm create cloudflare@latest -- my-astro-app --framework=astro
+
+yarn create cloudflare my-astro-app --framework=astro
+
+pnpm create cloudflare@latest my-astro-app --framework=astro
+
+--------------------------------------------------------------------------------
+
+Or just deploy: Create a static blog with Astro and deploy it on Cloudflare
+Workers, with CI/CD and previews all set up for you.
+
+https://dash.cloudflare.com/?to=/:account/workers-and-pages/create/deploy-to-workers&repository=https://github.com/cloudflare/templates/tree/main/astro-blog-starter-template
+
+To move an existing Astro project from Vercel, refer toMigrate Astro from Vercel
+to Cloudflare Workers [./wrangler-astro-2.txt].
+
+
+WHAT IS ASTRO?
+
+./wrangler-astro.txt
+
+Astro↗︎ [https://astro.build/]is a JavaScript web framework designed for
+creating websites that display large amounts of content (such as blogs,
+documentation sites, or online stores).
+
+Astro emphasizes performance through minimal client-side JavaScript - by
+default, it renders as much content as possible at build time, oron-demand↗︎
+[https://docs.astro.build/en/guides/on-demand-rendering/]on the "server" - this
+can be a Cloudflare Worker.“Islands”↗︎
+[https://docs.astro.build/en/concepts/islands/]of JavaScript are added only
+where interactivity or personalization is needed.
+
+Astro is also framework-agnostic, and supports every major UI framework,
+including React, Preact, Svelte, Vue, SolidJS, via its officialintegrations↗︎
+[https://astro.build/integrations/].
+
+To add a content management system (CMS) to an Astro site on Workers, refer
+toEmDash [./wrangler-emdash.txt].
+
+
+DEPLOY A NEW ASTRO PROJECT ON WORKERS
+
+./wrangler-astro.txt
+
+ 1. Create a new project with the create-cloudflare CLI (C3).
+    
+    npmyarnpnpm
+    
+    npm create cloudflare@latest -- my-astro-app --framework=astro
+    
+    yarn create cloudflare my-astro-app --framework=astro
+    
+    pnpm create cloudflare@latest my-astro-app --framework=astro
+    
+    What's happening behind the scenes?
+    
+    When you run this command, C3 creates a new project directory,
+    initiatesAstro's official setup tool↗︎
+    [https://docs.astro.build/en/tutorial/1-setup/2/], and configures the
+    project for Cloudflare. It then offers the option to instantly deploy your
+    application to Cloudflare.
+
+ 2. Develop locally.
+    
+    After creating your project, run the following command in your project
+    directory to start a local development server.
+    
+    npmyarnpnpm
+    
+    npm run dev
+    
+    yarn run dev
+    
+    pnpm run dev
+
+ 3. Deploy your project.
+    
+    You can deploy your project to a*.workers.devsubdomain
+    [./wrangler-workers-dev.txt]or acustom domain
+    [./wrangler-custom-domains.txt]from your local machine or any CI/CD system
+    (includingWorkers Builds [./wrangler-ci-cd.txt]). Use the following command
+    to build and deploy. If you're using a CI service, be sure to update your
+    "deploy command" accordingly.
+    
+    npmyarnpnpm
+    
+    npm run deploy
+    
+    yarn run deploy
+    
+    pnpm run deploy
+
+
+DEPLOY AN EXISTING ASTRO PROJECT ON WORKERS
+
+./wrangler-astro.txt
+
+Automatic configuration
+
+Runwrangler deployin a project without a Wrangler configuration file and
+Wrangler will automatically detect Astro, generate the necessary configuration,
+and deploy your project.
+
+npmyarnpnpm
+
+npx wrangler deploy
+
+yarn wrangler deploy
+
+pnpm wrangler deploy
+
+Learn more aboutautomatic project configuration
+[./wrangler-automatic-configuration.txt].
+
+AstroDetected
+
+Generated configuration
+wrangler.jsonc
+main:dist/_worker.js/index.js
+wrangler.jsonc
+assets:directory: ./dist, binding: ASSETS
+wrangler.jsonc
+observability:enabled: true
+astro.config.mjs
+adapter:@astrojs/cloudflare
+
+WorkersDeployed
+
+Wrangler handles configuration automatically
+
+
+MANUAL CONFIGURATION
+
+./wrangler-astro.txt
+
+If you prefer to configure your project manually, follow the steps below.
+
+
+IF YOU HAVE A STATIC SITE
+
+./wrangler-astro.txt
+
+If your Astro project is entirely pre-rendered, follow these steps:
+
+ 1. Add a Wrangler configuration file
+    
+    In your project root, create a Wrangler configuration file with the
+    following content:
+    
+    {	"name": "my-astro-app",	// Set this to today's date	"compatibility_date": "2026-12-09",	"assets": {		"directory": "./dist"	}}
+    
+    name = "my-astro-app"# Set this to today's datecompatibility_date = "2026-12-09"[assets]directory = "./dist"
+    
+    What's this configuration doing?
+    
+    The key part of this config is theassetsfield, which tells Wrangler where to
+    find your static assets. In this case, we're telling Wrangler to look in
+    the./distdirectory. If your assets are in a different directory, update
+    thedirectoryvalue accordingly. Read about otherasset configuration options
+    [./wrangler-configuration-8.txt].
+    
+    Also note how there's nomainfield in this config - this is because you're
+    only serving static assets, so no Worker code is needed for on demand
+    rendering/SSR.
+
+ 2. Build and deploy your project
+    
+    You can deploy your project to a*.workers.devsubdomain
+    [./wrangler-workers-dev.txt]or acustom domain
+    [./wrangler-custom-domains.txt]from your local machine or any CI/CD system
+    (includingWorkers Builds [./wrangler-ci-cd.txt]). Use the following command
+    to build and deploy. If you're using a CI service, be sure to update your
+    "deploy command" accordingly.
+    
+    npmyarnpnpm
+    
+    npx astro build
+    
+    yarn astro build
+    
+    pnpm astro build
+    
+    npmyarnpnpm
+    
+    npx wrangler@latest deploy
+    
+    yarn dlx wrangler@latest deploy
+    
+    pnpx wrangler@latest deploy
+
+
+IF YOUR SITE USES ON DEMAND RENDERING
+
+./wrangler-astro.txt
+
+If your Astro project useson demand rendering (also known as SSR)↗︎
+[https://docs.astro.build/en/guides/on-demand-rendering/], follow these steps:
+
+ 1. Install the Astro Cloudflare adapter
+    
+    npmyarnpnpm
+    
+    npx astro add cloudflare
+    
+    yarn astro add cloudflare
+    
+    pnpm astro add cloudflare
+    
+    What's happening behind the scenes?
+    
+    This command installs the Cloudflare adapter and makes the appropriate
+    changes to yourastro.config.mjsfile in one step. By default, this sets the
+    build output configuration tooutput: 'server', which server renders all your
+    pages by default. If there are certain pages thatdon'tneed on demand
+    rendering/SSR, for example static pages like a privacy policy, you should
+    setexport const prerender = truefor that page or route to pre-render it. You
+    can read more about the adapter configuration optionsin the Astro docs↗︎
+    [https://docs.astro.build/en/guides/integrations-guide/cloudflare/#options].
+
+ 2. Add a.assetsignorefileCreate a.assetsignorefile in yourpublic/folder, and
+    add the following lines to it:
+    
+    .assetsignoretxt
+    
+    _worker.js_routes.json
+
+ 3. Add a Wrangler configuration file
+    
+    In your project root, create a Wrangler configuration file with the
+    following content:
+    
+    {	"name": "my-astro-app",	"main": "./dist/_worker.js/index.js",    "upload_source_maps": true,	// Update to today's date	// Set this to today's date	"compatibility_date": "2026-12-09",	"assets": {		"binding": "ASSETS",		"directory": "./dist"	},	"observability": {		"enabled": true	}}
+    
+    name = "my-astro-app"main = "./dist/_worker.js/index.js"upload_source_maps = true# Set this to today's datecompatibility_date = "2026-12-09"[assets]binding = "ASSETS"directory = "./dist"[observability]enabled = true
+    
+    What's this configuration doing?
+    
+    The key parts of this config are:
+    
+     * mainpoints to the entry point of your Worker script. This is generated by
+       the Astro adapter, and is what powers your server-rendered pages.
+     * assets.directorytells Wrangler where to find your static assets. In this
+       case, we're telling Wrangler to look in the./distdirectory. If your
+       assets are in a different directory, update thedirectoryvalue
+       accordingly.
+    
+    Read more aboutWrangler configuration options
+    [./wrangler-configuration-8.txt]andasset configuration options
+    [./wrangler-configuration-8.txt].
+
+ 4. Build and deploy your project
+    
+    You can deploy your project to a*.workers.devsubdomain
+    [./wrangler-workers-dev.txt]or acustom domain
+    [./wrangler-custom-domains.txt]from your local machine or any CI/CD system
+    (includingWorkers Builds [./wrangler-ci-cd.txt]). Use the following command
+    to build and deploy. If you're using a CI service, be sure to update your
+    "deploy command" accordingly.
+    
+    npmyarnpnpm
+    
+    npx astro build
+    
+    yarn astro build
+    
+    pnpm astro build
+    
+    npmyarnpnpm
+    
+    npx wrangler@latest deploy
+    
+    yarn dlx wrangler@latest deploy
+    
+    pnpx wrangler@latest deploy
+
+
+BINDINGS
+
+./wrangler-astro.txt
+
+Note
+
+You cannot use bindings if you're using Astro to generate a purely static site.
+
+With bindings, your Astro application can be fully integrated with the
+Cloudflare Developer Platform, giving you access to compute, storage, AI and
+more. Refer to thebindings overview [./wrangler-bindings.txt]for more
+information on what's available and how to configure them.
+
+With Astro 6 and@astrojs/cloudflarev13 or later,
+importenvfromcloudflare:workersto access bindings in server-rendered pages and
+endpoints. Refer to theAstro docs↗︎
+[https://docs.astro.build/en/guides/integrations-guide/cloudflare/#cloudflare-runtime]for
+more on accessing the Workers runtime.
+
+To follow this example,add a KV binding
+[https://developers.cloudflare.com/kv/concepts/kv-namespaces/#bind-your-kv-namespace-in-configuration]namedMY_KV.
+Runwrangler typesto regenerate your binding types after updating your Wrangler
+configuration.
+
+src/pages/index.astroastro
+
+---import { env } from "cloudflare:workers";export const prerender = false;const message = await env.MY_KV.get("message");---<p>{message ?? "No message stored."}</p>
+
+If you are migrating from an earlier version that usesAstro.locals.runtime.env,
+refer to theAstro migration guide↗︎
+[https://docs.astro.build/en/guides/integrations-guide/cloudflare/#removed-astrolocalsruntime-api].
+
+
+SESSIONS
+
+./wrangler-astro.txt
+
+Astro'sSessions API↗︎ [https://docs.astro.build/en/guides/sessions/]allows you
+to store user data between requests, such as user preferences, shopping carts,
+or authentication credentials. When using the Cloudflare adapter, Astro
+automatically configuresWorkers KV [https://developers.cloudflare.com/kv/]for
+session storage.
+
+Wrangler automatically provisions a KV namespace namedSESSIONwhen you deploy, so
+no manual setup is required.
+
+---export const prerender = false;const cart = await Astro.session?.get("cart");---<a href="/checkout">{cart?.length ?? 0} items</a>
+
+You can customize the KV binding name with thesessionKVBindingName↗︎
+[https://docs.astro.build/en/guides/integrations-guide/cloudflare/#sessionkvbindingname]adapter
+option if you want to use a different binding name.
+
+
+CUSTOM 404 PAGES
+
+./wrangler-astro.txt
+
+To serve a custom 404 page for your Astro site, addnot_found_handlingto your
+Wrangler configuration:
+
+{	"assets": {		"directory": "./dist",		"not_found_handling": "404-page"	}}
+
+[assets]directory = "./dist"not_found_handling = "404-page"
+
+This tells Cloudflare to serve your custom 404 page (for
+example,src/pages/404.astro) when a route is not found. Read more aboutstatic
+asset routing behavior
+[https://developers.cloudflare.com/workers/static-assets/routing/].
+
+
+ASTRO'S BUILD CONFIGURATION
+
+./wrangler-astro.txt
+
+The Astro Cloudflare adapter sets the build output configuration tooutput:
+'server', which means all pages are rendered on-demand in your Cloudflare
+Worker. If there are certain pages thatdon'tneed on demand rendering/SSR, for
+example static pages such as a privacy policy, you should setexport const
+prerender = truefor that page or route to pre-render it. You can read more about
+on-demand renderingin the Astro docs↗︎
+[https://docs.astro.build/en/guides/on-demand-rendering/].
+
+If you want to use Astro as a static site generator, you do not need the Astro
+Cloudflare adapter. Astro will pre-render all pages at build time by default,
+and you can simply upload those static assets to be served by Cloudflare.
+
+
+NODE.JS REQUIREMENTS
+
+./wrangler-astro.txt
+
+Astro 5.x supports Node.js 18.20.8, Node.js 20.3.0 and later 20.x releases, or
+Node.js 22.0.0 or later. Astro 6.x and 7.x require Node.js 22.12.0 or later. If
+you useWorkers Builds [./wrangler-builds.txt], its default Node.js version meets
+these requirements. If you override the default, select a version that
+meetsAstro's Node.js requirements↗︎
+[https://docs.astro.build/en/install-and-setup/#prerequisites].
+
+PreviousReact + Vite [./wrangler-react.txt]NextEmDash [./wrangler-emdash.txt]
+
+Was this helpful?
+
+YesNo
+Edit page
+[https://github.com/cloudflare/cloudflare-docs/edit/production/src/content/docs/workers/framework-guides/web-apps/astro.mdx]Report
+issue [https://github.com/cloudflare/cloudflare-docs/issues/new/choose]

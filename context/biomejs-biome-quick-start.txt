@@ -1,0 +1,485 @@
+QUICK START
+
+Go from a project without Biome to your firstbiome checkin three steps. You can
+install Biome with a package manager such as npm, pnpm, Yarn, Bun, or Deno, or
+with the standalone installer, which does not require Node.js.
+
+To see every installation method, go to theInstall Biome
+[./biomejs-biome-install-biome.txt]page.
+
+ 1. Install Biomewith a package manager or the standalone installer:
+    
+     * npm [./biomejs-biome-quick-start.txt]
+     * pnpm [./biomejs-biome-quick-start.txt]
+     * bun [./biomejs-biome-quick-start.txt]
+     * deno [./biomejs-biome-quick-start.txt]
+     * yarn [./biomejs-biome-quick-start.txt]
+     * macOS / Linux [./biomejs-biome-quick-start.txt]
+     * Windows [./biomejs-biome-quick-start.txt]
+    
+    
+                          
+    
+                            
+    npmi-D-E@biomejs/biome
+                          
+    
+    
+    
+    
+    
+                          
+    
+                            
+    pnpmadd-D-E@biomejs/biome
+                          
+    
+    
+    
+    
+    
+                          
+    
+                            
+    bunadd-D-E@biomejs/biome
+                          
+    
+    
+    
+    
+    
+                          
+    
+                            
+    denoadd-Dnpm:@biomejs/biome
+                          
+    
+    
+    
+    
+    
+                          
+    
+                            
+    yarnadd-D-E@biomejs/biome
+                          
+    
+    
+    
+    
+    
+                          
+    
+                            
+    curl-fsSLhttps://biomejs.dev/install|bash
+                          
+    
+    
+    
+    
+    
+                          
+    
+                            
+    irm https://biomejs.dev/install.ps1 | iex
+                          
+    
+    
+    
+    
+    When using a package manager, the-Eflag pins the exact version in
+    yourpackage.json, so every contributor and your CI run the same version of
+    Biome. Seewhy pinning matters
+    [https://biomejs.dev/installation/upgrade-biome#why-pinning-the-version-is-important].
+
+ 2. Create a configuration file. Biome works without one, but abiome.jsonlets
+    you share settings with your team and your code editor:
+    
+     * npm [./biomejs-biome-quick-start.txt]
+     * pnpm [./biomejs-biome-quick-start.txt]
+     * bun [./biomejs-biome-quick-start.txt]
+     * deno [./biomejs-biome-quick-start.txt]
+     * yarn [./biomejs-biome-quick-start.txt]
+     * standalone [./biomejs-biome-quick-start.txt]
+    
+    
+                          
+    
+                            
+    npxbiomeinit
+                          
+    
+    
+    
+    
+    
+                          
+    
+                            
+    pnpmbiomeinit
+                          
+    
+    
+    
+    
+    
+                          
+    
+                            
+    bunxbiomeinit
+                          
+    
+    
+    
+    
+    
+                          
+    
+                            
+    denorun-Anpm:@biomejs/biomeinit
+                          
+    
+    
+    
+    
+    
+                          
+    
+                            
+    yarnbiomeinit
+                          
+    
+    
+    
+    
+    
+                          
+    
+                            
+    biomeinit
+                          
+    
+    
+    
+    
+    The generated file enables the formatter, the linter, and assist actions
+    with their recommended settings, and references the JSON Schema so your
+    editor can complete and document every option:
+    
+    biome.json
+    
+    
+                      
+    
+                        
+    
+                        
+    {
+                      
+                      
+    
+                        
+    
+                        
+    "$schema": "https://biomejs.dev/schemas/2.6.10/schema.json",
+                      
+                      
+    
+                        
+    
+                        
+    "vcs": {
+                      
+                      
+    
+                        
+    
+                        
+    "enabled": false,
+                      
+                      
+    
+                        
+    
+                        
+    "clientKind": "git",
+                      
+                      
+    
+                        
+    
+                        
+    "useIgnoreFile": false
+                      
+                      
+    
+                        
+    
+                        
+    },
+                      
+                      
+    
+                        
+    
+                        
+    "files": { "ignoreUnknown": false },
+                      
+                      
+    
+                        
+    
+                        
+    "formatter": { "enabled": true, "indentStyle": "tab" },
+                      
+                      
+    
+                        
+    
+                        
+    "linter": {
+                      
+                      
+    
+                        
+    
+                        
+    "enabled": true,
+                      
+                      
+    
+                        
+    
+                        
+    "rules": { "preset": "recommended" }
+                      
+                      
+    
+                        
+    
+                        
+    },
+                      
+                      
+    
+                        
+    
+                        
+    "javascript": { "formatter": { "quoteStyle": "double" } },
+                      
+                      
+    
+                        
+    
+                        
+    "assist": {
+                      
+                      
+    
+                        
+    
+                        
+    "enabled": true,
+                      
+                      
+    
+                        
+    
+                        
+    "actions": { "source": { "organizeImports": "on" } }
+                      
+                      
+    
+                        
+    
+                        
+    }
+                      
+                      
+    
+                        
+    
+                        
+    }
+                      
+    
+    
+    
+
+ 3. Check your project. Run the formatter, the linter, and assist actions in one
+    pass:
+    
+     * npm [./biomejs-biome-quick-start.txt]
+     * pnpm [./biomejs-biome-quick-start.txt]
+     * bun [./biomejs-biome-quick-start.txt]
+     * deno [./biomejs-biome-quick-start.txt]
+     * yarn [./biomejs-biome-quick-start.txt]
+     * standalone [./biomejs-biome-quick-start.txt]
+    
+    
+                          
+    
+                            
+    npxbiomecheck
+                          
+    
+    
+    
+    
+    
+                          
+    
+                            
+    pnpmbiomecheck
+                          
+    
+    
+    
+    
+    
+                          
+    
+                            
+    bunxbiomecheck
+                          
+    
+    
+    
+    
+    
+                          
+    
+                            
+    denorun-Anpm:@biomejs/biomecheck
+                          
+    
+    
+    
+    
+    
+                          
+    
+                            
+    yarnbiomecheck
+                          
+    
+    
+    
+    
+    
+                          
+    
+                            
+    biomecheck
+                          
+    
+    
+    
+    
+    Biome lists every file that is not formatted and every diagnostic it found.
+    To apply formatting, safe lint fixes, and assist actions, add--writeto the
+    command:
+    
+     * npm [./biomejs-biome-quick-start.txt]
+     * pnpm [./biomejs-biome-quick-start.txt]
+     * bun [./biomejs-biome-quick-start.txt]
+     * deno [./biomejs-biome-quick-start.txt]
+     * yarn [./biomejs-biome-quick-start.txt]
+     * standalone [./biomejs-biome-quick-start.txt]
+    
+    
+                          
+    
+                            
+    npxbiomecheck--write
+                          
+    
+    
+    
+    
+    
+                          
+    
+                            
+    pnpmbiomecheck--write
+                          
+    
+    
+    
+    
+    
+                          
+    
+                            
+    bunxbiomecheck--write
+                          
+    
+    
+    
+    
+    
+                          
+    
+                            
+    denorun-Anpm:@biomejs/biomecheck--write
+                          
+    
+    
+    
+    
+    
+                          
+    
+                            
+    yarnbiomecheck--write
+                          
+    
+    
+    
+    
+    
+                          
+    
+                            
+    biomecheck--write
+                          
+    
+    
+    
+    
+    Any diagnostics that remain either have no fix or have a fix that is unsafe
+    to apply automatically, so they need your attention.
+
+Success! You’re now ready to use Biome. 🥳
+
+Show that your project uses Biome with abadge in your README
+[https://biomejs.dev/recipes/badges].
+
+
+NEXT STEPS
+
+Section titled “Next steps” [./biomejs-biome-quick-start.txt]
+ * Set up your editor [./biomejs-biome-editors.txt]to see diagnostics as you
+   type and format on save.
+ * Configure your project [https://biomejs.dev/configuration/configure-biome]to
+   change formatter options, enable or disable rules, and choose which files
+   Biome processes.
+ * Integrate with your VCS
+   [https://biomejs.dev/configuration/integrate-with-vcs]to reuse
+   your.gitignore, check only changed files, and run Biome before each commit.
+ * Add to your CI pipeline
+   [https://biomejs.dev/configuration/continuous-integration]to check every
+   change before you merge it.
+
+Edit page
+[https://github.com/biomejs/website/edit/main/src/content/docs/en/installation/quick-start.mdx]
+Previous
+Language support [https://biomejs.dev/introduction/language-support]Next
+Install Biome [./biomejs-biome-install-biome.txt]
+
+Sponsored by
+
+https://depot.devhttps://codspeed.io/docs
+
+© 2023-presentBiome developers and contributors
+[./biomejs-biome-people-and-credits.txt].

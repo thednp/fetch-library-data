@@ -1,0 +1,351 @@
+* 
+ * Playwright Test
+ * Web server
+
+On this page
+
+
+WEB SERVER
+
+
+INTRODUCTION ./playwright-test-webserver.txt
+
+Playwright comes with awebServeroption in the config file which gives you the
+ability to launch a local dev server before running your tests. This is ideal
+for when writing your tests during development and when you don't have a staging
+or production url to test against.
+
+
+CONFIGURING A WEB SERVER ./playwright-test-webserver.txt
+
+Use thewebServerproperty in your Playwright config to launch a development web
+server during the tests.
+
+playwright.config.ts
+
+
+                    
+import{ defineConfig }from'@playwright/test';
+
+                    
+
+
+                    
+exportdefaultdefineConfig({
+
+                    
+// Run your local dev server before starting the tests
+
+                    
+webServer:{
+
+                    
+command:'npm run start',
+
+                    
+url:'http://localhost:3000',
+
+                    
+reuseExistingServer:!process.env.CI,
+
+                    
+stdout:'ignore',
+
+                    
+stderr:'pipe',
+
+                    
+},
+
+                    
+});
+
+
+
+PROPERTY   DESCRIPTION TESTCONFIG.WEBSERVER
+           [https://playwright.dev/docs/api/class-testconfig#test-config-web-server]
+           LAUNCH A DEVELOPMENT WEB SERVER (OR MULTIPLE) DURING THE
+           TESTS. COMMAND SHELL COMMAND TO START THE LOCAL DEV SERVER
+           OF YOUR APP. CWD CURRENT WORKING DIRECTORY OF THE SPAWNED
+           PROCESS, DEFAULTS TO THE DIRECTORY OF THE CONFIGURATION
+           FILE. ENV ENVIRONMENT VARIABLES FOR THE COMMAND. DEFAULTS TO
+           INHERITINGPROCESS.ENVWITHPLAYWRIGHT_TEST=1ADDED.
+           GRACEFULSHUTDOWN HOW TO SHUT DOWN THE PROCESS. IF
+           UNSPECIFIED, THE PROCESS GROUP IS FORCEFULLYSIGKILLED. IF
+           SET TO{ SIGNAL: 'SIGTERM', TIMEOUT: 500 }, THE PROCESS GROUP
+           IS SENT ASIGTERMSIGNAL, FOLLOWED BYSIGKILLIF IT DOESN'T EXIT
+           WITHIN 500MS. YOU CAN ALSO USESIGINTAS THE SIGNAL INSTEAD.
+           A0TIMEOUT MEANS NOSIGKILLWILL BE SENT. WINDOWS DOESN'T
+           SUPPORTSIGTERMANDSIGINTSIGNALS, SO THIS OPTION IS IGNORED ON
+           WINDOWS. NOTE THAT SHUTTING DOWN A DOCKER CONTAINER
+           REQUIRESSIGTERM. IGNOREHTTPSERRORS WHETHER TO IGNORE HTTPS
+           ERRORS WHEN FETCHING THEURL. DEFAULTS TOFALSE. NAME
+           SPECIFIES A CUSTOM NAME FOR THE WEB SERVER. THIS NAME WILL
+           BE PREFIXED TO LOG MESSAGES. DEFAULTS TO[WEBSERVER]. PORT
+           DEPRECATED. USEURLINSTEAD. THE PORT THAT YOUR HTTP SERVER IS
+           EXPECTED TO APPEAR ON. IT DOES WAIT UNTIL IT ACCEPTS
+           CONNECTIONS. EITHERPORTORURLSHOULD BE SPECIFIED.
+           REUSEEXISTINGSERVER IFTRUE, IT WILL RE-USE AN EXISTING
+           SERVER ON THEPORTORURLWHEN AVAILABLE. IF NO SERVER IS
+           RUNNING ON THATPORTORURL, IT WILL RUN THE COMMAND TO START A
+           NEW SERVER. IFFALSE, IT WILL THROW IF AN EXISTING PROCESS IS
+           LISTENING ON THEPORTORURL. THIS SHOULD BE COMMONLY SET
+           TO!PROCESS.ENV.CITO ALLOW THE LOCAL DEV SERVER WHEN RUNNING
+           TESTS LOCALLY. STDERR WHETHER TO PIPE THE STDERR OF THE
+           COMMAND TO THE PROCESS STDERR OR IGNORE IT. DEFAULTS
+           TO"PIPE". STDOUT IF"PIPE", IT WILL PIPE THE STDOUT OF THE
+           COMMAND TO THE PROCESS STDOUT. IF"IGNORE", IT WILL IGNORE
+           THE STDOUT OF THE COMMAND. DEFAULT TO"IGNORE". TIMEOUT HOW
+           LONG TO WAIT FOR THE PROCESS TO START UP AND BE AVAILABLE IN
+           MILLISECONDS. DEFAULTS TO 60000. URL URL OF YOUR HTTP SERVER
+           THAT IS EXPECTED TO RETURN A 2XX, 3XX, 400, 401, 402, OR 403
+           STATUS CODE WHEN THE SERVER IS READY TO ACCEPT CONNECTIONS.
+           EITHERPORTORURLSHOULD BE SPECIFIED. IF BOTHURLANDWAITARE
+           SPECIFIED, THE SERVER IS CONSIDERED STARTED WHEN AT LEAST
+           ONE OF THE CONDITIONS IS MET. WAIT CONSIDER COMMAND STARTED
+           ONLY WHEN GIVEN OUTPUT HAS BEEN PRODUCED. TAKES AN OBJECT
+           WITH OPTIONALSTDOUTAND/ORSTDERRREGULAR EXPRESSIONS. NAMED
+           CAPTURE GROUPS IN THE REGEX ARE STORED IN THE ENVIRONMENT,
+           FOR EXAMPLE/LISTENING ON PORT (?<MY_SERVER_PORT>\D+)/WILL
+           STORE THE PORT NUMBER INPROCESS.ENV['MY_SERVER_PORT']. IF
+           BOTHURLANDWAITARE SPECIFIED, THE SERVER IS CONSIDERED
+           STARTED WHEN AT LEAST ONE OF THE CONDITIONS IS MET.
+
+
+ADDING A SERVER TIMEOUT ./playwright-test-webserver.txt
+
+Webservers can sometimes take longer to boot up. In this case, you can increase
+the timeout to wait for the server to start.
+
+playwright.config.ts
+
+
+                    
+import{ defineConfig }from'@playwright/test';
+
+                    
+
+
+                    
+exportdefaultdefineConfig({
+
+                    
+// Rest of your config...
+
+                    
+
+
+                    
+// Run your local dev server before starting the tests
+
+                    
+webServer:{
+
+                    
+command:'npm run start',
+
+                    
+url:'http://localhost:3000',
+
+                    
+reuseExistingServer:!process.env.CI,
+
+                    
+timeout:120*1000,
+
+                    
+},
+
+                    
+});
+
+
+
+
+ADDING A BASEURL ./playwright-test-webserver.txt
+
+It is also recommended to specify thebaseURLin theuse: {}section of your config,
+so that tests can use relative urls and you don't have to specify the full URL
+over and over again.
+
+When usingpage.goto()
+[https://playwright.dev/docs/api/class-page#page-goto],page.route()
+[https://playwright.dev/docs/api/class-page#page-route],page.waitForURL()
+[https://playwright.dev/docs/api/class-page#page-wait-for-url],page.waitForRequest()
+[https://playwright.dev/docs/api/class-page#page-wait-for-request],
+orpage.waitForResponse()
+[https://playwright.dev/docs/api/class-page#page-wait-for-response]it takes the
+base URL in consideration by using theURL()
+[https://developer.mozilla.org/en-US/docs/Web/API/URL/URL]constructor for
+building the corresponding URL. For Example, by setting the baseURL
+tohttp://localhost:3000and navigating to/loginin your tests, Playwright will run
+the test usinghttp://localhost:3000/login.
+
+playwright.config.ts
+
+
+                    
+import{ defineConfig }from'@playwright/test';
+
+                    
+
+
+                    
+exportdefaultdefineConfig({
+
+                    
+// Rest of your config...
+
+                    
+
+
+                    
+// Run your local dev server before starting the tests
+
+                    
+webServer:{
+
+                    
+command:'npm run start',
+
+                    
+url:'http://localhost:3000',
+
+                    
+reuseExistingServer:!process.env.CI,
+
+                    
+},
+
+                    
+use:{
+
+                    
+baseURL:'http://localhost:3000',
+
+                    
+},
+
+                    
+});
+
+
+
+Now you can use a relative path when navigating the page:
+
+test.spec.ts
+
+
+                    
+import{ test }from'@playwright/test';
+
+                    
+
+
+                    
+test('test',async({ page })=>{
+
+                    
+// This will navigate to http://localhost:3000/login
+
+                    
+await page.goto('./login');
+
+                    
+});
+
+
+
+
+MULTIPLE WEB SERVERS ./playwright-test-webserver.txt
+
+Multiple web servers (or background processes) can be launched simultaneously by
+providing an array ofwebServerconfigurations. SeetestConfig.webServer
+[https://playwright.dev/docs/api/class-testconfig#test-config-web-server]for
+more info.
+
+playwright.config.ts
+
+
+                    
+import{ defineConfig }from'@playwright/test';
+
+                    
+
+
+                    
+exportdefaultdefineConfig({
+
+                    
+webServer:[
+
+                    
+{
+
+                    
+command:'npm run start',
+
+                    
+url:'http://localhost:3000',
+
+                    
+name:'Frontend',
+
+                    
+timeout:120*1000,
+
+                    
+reuseExistingServer:!process.env.CI,
+
+                    
+},
+
+                    
+{
+
+                    
+command:'npm run backend',
+
+                    
+url:'http://localhost:3333',
+
+                    
+name:'Backend',
+
+                    
+timeout:120*1000,
+
+                    
+reuseExistingServer:!process.env.CI,
+
+                    
+}
+
+                    
+],
+
+                    
+use:{
+
+                    
+baseURL:'http://localhost:3000',
+
+                    
+},
+
+                    
+});
+
+
+
+Previous
+UI Mode
+[./playwright-test-ui-mode.txt]
+Next
+Library
+[./playwright-library.txt]
+ * Introduction [./playwright-test-webserver.txt]
+ * Configuring a web server [./playwright-test-webserver.txt]
+ * Adding a server timeout [./playwright-test-webserver.txt]
+ * Adding a baseURL [./playwright-test-webserver.txt]
+ * Multiple web servers [./playwright-test-webserver.txt]

@@ -1,0 +1,251 @@
+UI
+
+
+
+CREATE INCREDIBLE INTERFACES THAT CAPTIVATE AND SPARK JOY WITH EVERY HOVER,
+SWIPE AND CLICK
+
+
+
+
+CREATE COMPLEX UI IN A SNAP (OR CLICK)
+
+Time-consuming, tangly code and cross browser issues are a thing of the past
+with our powerful GSAP plugins.
+
+
+
+Buttons That Shine
+
+Night mode
+
+
+FLIP
+
+Makes the
+Impossible, Possible
+
+Use Flip to seamlessly transition between two states in any DOM structure.
+
+
+
+
+FLIP
+
+Animate between position valuesFLIP between different targetsTransition Grid or
+Flex layoutsCreate smooth enter and exit animationsReparent elementsEven tie
+your FLIP animations to scroll
+Animate between position valuesFLIP between different targetsTransition Grid or
+Flex layoutsCreate smooth enter and exit animationsReparent elementsEven tie
+your FLIP animations to scroll
+Demo [https://codepen.io/GreenSock/pen/rNMBXxb]Docs [./gsap-observer.txt]
+
+
+DRAGGABLE + INERTIA
+
+
+THE ULTIMATE POWER COUPLE
+
+The ultimate tag-team for making a DOM element draggable, spinnable, tossable,
+and even flick-scrollable.
+
+Draggable.create("#element",{
+type:"x,y",
+bounds:"#container",
+inertia:true,
+snap:{
+x:function(value){
+return Math.round(value / valueX)* valueX;
+},
+y:function(value){
+return Math.round(value / valueY)* valueY;
+}
+}
+});
+
+
+
+
+DRAGGABLE
+
+Drag, Spin or Flick any DOM elementAdd momentum with inertiaAdvanced snapping
+capabilitiesEasily impose boundsTap into VelocityHit-areas and callbacksUse your
+draggable values to update anything
+Drag, Spin or Flick any DOM elementAdd momentum with inertiaAdvanced snapping
+capabilitiesEasily impose boundsTap into VelocityHit-areas and callbacksUse your
+draggable values to update anything
+Demo [https://codepen.io/GreenSock/pen/rNMBXxb]Docs [./gsap-observer.txt]
+
+
+PLUGINS THAT GIVE UI BAGS OF PERSONALITY
+
+ * FLIP
+   
+   
+   
+   
+   
+   
+   FLIP HELPS YOU SEAMLESSLY TRANSITION BETWEEN TWO STATES.
+   
+   Flip [./gsap-flip.txt]
+
+ * SPLITTEXT
+   
+   
+   
+   
+   
+   
+   SPLITTEXT MAKES IT EASY TO BREAK APART THE TEXT IN AN HTML ELEMENT.
+   
+   SplitText [./gsap-splittext.txt]
+
+ * OBSERVER
+   
+   
+   
+   
+   
+   
+   TELL OBSERVER WHICH EVENT TYPES TO WATCH AND IT WILL COLLECT DELTA VALUES.
+   
+   Observer [./gsap-observer.txt]
+
+ * DRAGGABLE+INERTIA
+   
+   
+   
+   
+   
+   
+   DRAG, SPIN, AND TOSS OBJECTS WHILE ADDING MOMENTUM WITH EASE.
+   
+   Draggable+Inertia [./gsap-inertiaplugin.txt]
+
+ * 
+   GetGSAP [https://gsap.com/docs/v3/Installation]
+
+FEATURED COMMUNITY DEMOS
+
+
+
+
+ * FLAIR CONFETTI
+   
+   [https://codepen.io/GreenSock/pen/MYYvaLy/4846cdb0275a53c53c4dd6e6bd54d8f8?editors=0010]
+   
+   GSAP
+   
+   
+
+
+ * GSAP DRAGGABLE
+   
+   [https://codepen.io/mouktardev/pen/YzVxvEv]
+   
+   MOUKTAR DEV
+   
+   
+
+
+ * STAGGERED PHYSICS
+   
+   [https://codepen.io/ZachSaucier/pen/yyLXZqz]
+   
+   ZACH SAUCIER
+   
+   
+
+
+ * RADIAL TIME PICKER
+   
+   [https://codepen.io/jh3y/pen/rNvLpxd]
+   
+   JHEY
+   
+   
+
+
+ * SCIFI STUFF
+   
+   [https://codepen.io/marioluevanos/pen/XKqNZB]
+   
+   MARIO LUEVANOS
+   
+   
+
+
+ * EFFECT 000
+   
+   [https://madewithgsap.com/effects/effect000]
+   
+   MADEWITHGSAP
+   
+   
+
+
+ * ADD TO CART
+   
+   [https://codepen.io/aaroniker/pen/pogGgbx]
+   
+   ARON IKER
+   
+   
+
+
+ * GSAP FLIP CART
+   
+   [https://codepen.io/hexagoncircle/pen/RwLQLop]
+   
+   RYAN MULLIGAN
+   
+   
+
+Demos on Codepen [https://codepen.io/collection/qOMVGv]
+
+ * Every time a new GSAP plugin is introduced, I'm close to bursting from
+   excitement. The simplicity of the API makes applying these tools in projects
+   such a dream.
+   
+   Ryan Mulligan
+
+ * GSAP is the best thing that happened to SVG animations since SVG animations.
+   
+   Sara Soueidan / Inclusive design engineer
+
+ * There is no doubt that GSAP is currently the best available tool for creating
+   astonishing interactive websites and animation effects.
+   
+   Petr Tichy / Front-end Dev - ihatetomatoes.net
+
+ * The depth of GSAP blows me away like all the time. It seems like I stumble on
+   something new and amazing every time I peek at the docs.
+   
+   Adam Kuhn / Front-End Developer
+
+ * Go to testimonial 0
+ * Go to testimonial 1
+ * Go to testimonial 2
+ * Go to testimonial 3
+
+
+
+
+SHOWCASE
+
+GSAP Showreel 2025 [https://www.youtube.com/watch?v=rOs-TFUeuSg]
+
+Autopilot/ OFF+BRAND. [https://launch.joinautopilot.com/]
+
+
+
+
+
+
+
+
+
+ScrollTrigger, Draggable, SplitText, Inertia, CustomEase
+
+Explore All Showcases [https://gsap.com/showcases]

@@ -1,0 +1,57 @@
+$DATA
+
+$datais a magic property that gives you access to the current Alpine data scope
+(generally provided byx-data).
+
+Most of the time, you can just access Alpine data within expressions directly.
+for examplex-data="{ message: 'Hello Caleb!' }"will allow you to do things
+likex-text="message".
+
+However, sometimes it is helpful to have an actual object that encapsulates all
+scope that you can pass around to other functions:
+
+
+      
+<divx-data="{ greeting: 'Hello' }">
+      
+    <divx-data="{ name: 'Caleb' }">
+      
+        <button @click="sayHello($data)">Say Hello</button>
+      
+    </div>
+      
+</div>
+      
+ 
+      
+<script>
+      
+functionsayHello({ greeting, name }) {
+      
+alert(greeting +' '+ name +'!')
+      
+    }
+      
+</script>
+
+
+Say Hello
+
+Now when the button is pressed, the browser will alertHello Caleb!because it was
+passed a data object that contained all the Alpine scope of the expression that
+called it (@click="...").
+
+Most applications won't need this magic property, but it can be very helpful for
+deeper, more complicated Alpine utilities.
+
+Ecosystem sponsor
+
+Postmark delivers your app's transactional and broadcast email fast, with
+industry-leading deliverability and the tools developers need to see exactly
+what happened to every message.
+
+postmarkapp.com → [https://postmarkapp.com]
+← $root [./alpinejs-root.txt]
+$id → [./alpinejs-id-2.txt]
+
+Code highlighting provided byTorchlight [https://torchlight.dev]

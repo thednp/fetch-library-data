@@ -1,0 +1,48 @@
+1. Home [./wrangler-index.txt]
+ 2. /Workers [./wrangler-workers.txt]
+ 3. /Platform [./wrangler-platform.txt]
+ 4. /Built with Cloudflare button
+
+
+BUILT WITH CLOUDFLARE BUTTON
+
+Last updatedJul 22, 2026Copy as MarkdownView as Markdown [index.md]Agent setup
+[./wrangler-agent-setup.txt]
+OverviewHow to Set Up Built with Cloudflare button
+
+
+If you're building an application or website on Cloudflare, you can embed a
+Built with Cloudflare button in your README, blog post, or documentation.
+
+Disambiguation
+
+The "Built with Cloudflare" button can be used to share that you're using
+Cloudflare products on your website or application. If you want people to be
+able to deploy your application on their own account, refer toDeploy to
+Cloudflare buttons [./wrangler-deploy-buttons.txt].
+
+
+HOW TO SET UP BUILT WITH CLOUDFLARE BUTTON
+
+./wrangler-built-with-cloudflare.txt
+
+The Built with Cloudflare button is an SVG and can be embedded anywhere. Use the
+following snippet to paste the button into your README, blog post, or
+documentation.
+
+[![Built with Cloudflare](https://workers.cloudflare.com/built-with-cloudflare.svg)](https://cloudflare.com)
+
+<a href="https://cloudflare.com"><img src="https://workers.cloudflare.com/built-with-cloudflare.svg" alt="Built with Cloudflare"/></a>
+
+https://workers.cloudflare.com/built-with-cloudflare.svg
+
+PreviousClaim deployments (temporary accounts)
+[./wrangler-claim-deployments.txt]NextKnown issues
+[./wrangler-known-issues-2.txt]
+
+Was this helpful?
+
+YesNo
+Edit page
+[https://github.com/cloudflare/cloudflare-docs/edit/production/src/content/docs/workers/platform/built-with-cloudflare.mdx]Report
+issue [https://github.com/cloudflare/cloudflare-docs/issues/new/choose]

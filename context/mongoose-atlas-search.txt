@@ -1,0 +1,358 @@
+ATLAS SEARCH [./mongoose-atlas-search.txt]
+
+https://github.com/Automattic/mongoose/edit/master/docs/atlas-search.md
+https://localizejs.com/?utm_campaign=Mongoose&utm_source=mongoose&utm_medium=banner
+
+Atlas Search [https://www.mongodb.com/docs/search/]enables fine-grained text
+indexing and querying of data on your Atlas cluster. You can use Atlas Search to
+build fast, relevance-based search capabilities on top of your MongoDB data.
+
+Mongoose provides full support for managing Atlas Search indexes through your
+schema definitions, and querying with the$searchaggregation stage.
+
+ * Creating a Search Index [./mongoose-atlas-search.txt]
+ * Managing Search Indexes [./mongoose-atlas-search.txt]
+ * Text Search Queries [./mongoose-atlas-search.txt]
+ * Vector Search [./mongoose-atlas-search.txt]
+ * Hybrid Search [./mongoose-atlas-search.txt]
+
+
+CREATING A SEARCH INDEX [./mongoose-atlas-search.txt]
+
+You can define Atlas Search indexes in your Mongoose schema
+usingschema.searchIndex()andModel.createSearchIndexes()to create the indexes.
+
+Mongoose can optionally create the search indexes for you when your model
+initializes if you enable theautoSearchIndex [./mongoose-guide.txt]option.
+
+const movieSchema = new mongoose.Schema({
+  title: String,
+  fullplot: String,
+  genres: [String],
+  cast: [String],
+  year: Number
+});
+
+// Define a basic text search index
+movieSchema.searchIndex({
+  name: 'movie_search',
+  definition: {
+    mappings: {
+      dynamic: false,
+      fields: {
+        title: { type: 'string' },
+        fullplot: { type: 'string' },
+        cast: { type: 'string' },
+        year: { type: 'number' }
+      }
+    }
+  }
+});
+
+constMovie = mongoose.model('Movie', movieSchema);
+
+awaitMovie.createSearchIndexes();  // Create the index
+
+Optionally, you can setdynamic: trueto index all supported fields. However, this
+is not recommended in production as it can lead to unnecessary storage usage.
+
+
+SELECTING TEXT ANALYZERS [./mongoose-atlas-search.txt]
+
+For more control over how fields are indexed, use custom theanalyzeroption.
+
+Atlas Search usesApache Lucene [https://lucene.apache.org/]analyzers for text
+processing. Analyzers determine how text is tokenized, filtered, and indexed.
+Common analyzers include:
+
+ * lucene.standard- General-purpose text analysis (tokenizes on whitespace and
+   punctuation)
+ * lucene.english- English language analysis with stemming
+ * lucene.keyword- Treats entire field value as a single token (exact matching)
+
+For a complete list of analyzers and their configurations, see theMongoDB Atlas
+Search Analyzers documentation
+[https://www.mongodb.com/docs/search/index/analyzers/overview/].
+
+movieSchema.searchIndex({
+  name: 'movie_search',
+  definition: {
+    mappings: {
+      dynamic: false,
+      fields: {
+        title: {
+          type: 'string',
+          analyzer: 'lucene.standard'// Tokenize on whitespace/punctuation
+        },
+        fullplot: {
+          type: 'string',
+          analyzer: 'lucene.english'// English language analysis with stemming
+        },
+        genres: {
+          type: 'string',
+          analyzer: 'lucene.keyword'// Exact match only (no tokenization)
+        },
+        cast: {
+          type: 'string',
+          analyzer: 'lucene.standard'
+        },
+        year: {
+          type: 'number'
+        }
+      }
+    }
+  }
+});
+
+
+MANAGING SEARCH INDEXES [./mongoose-atlas-search.txt]
+
+Mongoose provides several methods for managing Atlas Search indexes:
+
+
+CREATING INDEXES [./mongoose-atlas-search.txt]
+
+// Create all indexes defined in the schemaawaitMovie.createSearchIndexes();
+
+// Create a single index programmaticallyawaitMovie.createSearchIndex({
+  name: 'my_index',
+  definition: {
+    mappings: { dynamic: true }
+  }
+});
+
+
+LISTING INDEXES [./mongoose-atlas-search.txt]
+
+const indexes = awaitMovie.listSearchIndexes();
+
+for (const index of indexes) {
+  console.log(`${index.name}: ${index.status}`);
+}
+
+
+UPDATING INDEXES [./mongoose-atlas-search.txt]
+
+awaitMovie.updateSearchIndex('movie_search', {
+  mappings: {
+    dynamic: false,
+    fields: {
+      title: { type: 'string' },
+      fullplot: { type: 'string' },
+      cast: { type: 'string' },
+      year: { type: 'number' }
+    }
+  }
+});
+
+
+DELETING INDEXES [./mongoose-atlas-search.txt]
+
+awaitMovie.dropSearchIndex('old_index');
+
+
+TEXT SEARCH QUERIES [./mongoose-atlas-search.txt]
+
+Once your search index is created, you can use the$searchaggregation stage to
+perform text searches.
+
+// Example query showcasing different text search options:const results = awaitMovie.aggregate([
+  {
+    $search: {
+      index: 'movie_search',
+      text: {
+        query: 'eternal sunshine',
+        path: 'title'// Single field search// path: ['title', 'fullplot', 'genres']  // Multi-field: search across multiple fields// fuzzy: { maxEdits: 2 }  // Fuzzy: tolerate typos (up to 2 char differences)
+      }
+    }
+  },
+  { $limit: 10 }
+]);
+
+
+COMPOUND QUERIES [./mongoose-atlas-search.txt]
+
+Combine multiple search criteria withmust,should, andfilterclauses. Include
+relevance scores using the$metaoperator. Atlas Searchscores
+[https://www.mongodb.com/docs/search/query/score/overview/]are relative to your
+dataset, so remember to adjust the$matchthreshold based on the scores you
+observe in your data.
+
+// Find movies whose title includes 'mission' released since 2000, ranked by relevance,// with a score boost for movies whose cast includes Tom Cruise.// Top 3 results should be `Mission: Impossible II`, `Mission: Impossible - Ghost Protocol`,// and `Mission: Impossible III`.const results = awaitMovie.aggregate([
+  {
+    $search: {
+      index: 'movie_search',
+      compound: {
+        must: [
+          {
+            text: {
+              query: 'mission',
+              path: 'title'
+            }
+          }
+        ],
+        should: [
+          {
+            text: {
+              query: 'tom cruise',
+              path: 'cast',
+              score: { boost: { value: 5 } },  // Double the score for movies starring Tom CruisematchCriteria: 'all'// Only boost score if all terms match
+            }
+          }
+        ],
+        filter: [
+          {
+            range: {
+              path: 'year',
+              gte: 2000// Only include movies released in 2000 or later
+            }
+          }
+        ]
+      }
+    }
+  },
+  {
+    $project: {
+      title: 1,
+      cast:1,
+      fullplot: 1,
+      score: { $meta: 'searchScore' }  // Include the relevance score in the results
+    }
+  },
+  {
+    $match: {
+      score: { $gte: .5 }  // Start low and adjust this threshold based on your data
+    }
+  }
+]);
+
+
+VECTOR SEARCH [./mongoose-atlas-search.txt]
+
+For semantic search using vector embeddings, use the$vectorSearchstage. See the
+completeVector Search
+[https://mongoosejs.com/docs/atlas-vector-search.html]guide for detailed
+examples.
+
+
+HYBRID SEARCH [./mongoose-atlas-search.txt]
+
+Combine text search and vector search to leverage both keyword relevance and
+semantic similarity.
+
+Use$rankFusionto run$vectorSearchand$searchas separate subpipelines and merge
+their results usingReciprocal Rank Fusion (RRF)
+[https://www.mongodb.com/docs/vector-search/hybrid-search/hybrid-search/]. Note
+that$searchmust be the first stage in its subpipeline, which is why it cannot be
+used directly after$vectorSearchin the same pipeline.
+
+This example uses thegenerateEmbedding()function from theVector Search
+[https://mongoosejs.com/docs/atlas-vector-search.html#using-third-party-embedding-models]guide.
+
+// See the Vector Search guide for details on generating embeddingsconst queryEmbedding = awaitgenerateEmbedding('charming animals with adventurous tone');
+
+const results = awaitMovie.aggregate([
+  {
+    $rankFusion: {
+      input: {
+        pipelines: {
+          // Semantic search subpipelinevector: [
+            {
+              $vectorSearch: {
+                index: 'vector_index',  // Name of your vector search indexpath: 'plot_embedding_voyage_3_large',  // Name of the field containing the embeddingsqueryVector: queryEmbedding,
+                numCandidates: 100,
+                limit: 50
+              }
+            }
+          ],
+          // Keyword search subpipelinetext: [
+            {
+              $search: {
+                index: 'movie_search',
+                text: { query: 'adventure animals', path: 'fullplot' }
+              }
+            },
+            { $limit: 50 }
+          ]
+        }
+      },
+      combination: {
+        weights: {
+          vector: 0.7,  // 70% weight to semantic relevancetext: 0.3// 30% weight to keyword relevance
+        }
+      }
+    }
+  },
+  { $limit: 10 }
+]);
+
+For more details, see theAtlas Hybrid Search documentation
+[https://www.mongodb.com/docs/vector-search/hybrid-search/hybrid-search/].
+
+
+BEST PRACTICES [./mongoose-atlas-search.txt]
+
+
+INDEX MANAGEMENT [./mongoose-atlas-search.txt]
+
+ * UseautoSearchIndex: true [./mongoose-guide.txt]in development: Automatically
+   create indexes with your schema
+ * Manage indexes manually in production: Manage indexes
+   throughModel.createSearchIndexes(), Atlas UI, MongoDB CLI, or deployment
+   scripts to avoid unintended changes during application deployments
+ * Monitor index status: Always checklistSearchIndexes()after creation to ensure
+   indexes are ready (queryable: true)
+
+
+SCHEMA DESIGN [./mongoose-atlas-search.txt]
+
+// Good: Define indexes in schema for version control
+movieSchema.searchIndex({
+  name: 'movie_search',
+  definition: { mappings: { dynamic: false, fields: { /* ... */ } } }
+});
+
+// Also good: Separate index management for productionconstcreateProductionIndexes = async () => {
+  awaitArticle.createSearchIndex({ /* definition */ });
+};
+
+
+QUERY OPTIMIZATION [./mongoose-atlas-search.txt]
+
+ * Use$limitearly: Reduce the number of documents passed to subsequent pipeline
+   stages
+ * $searchmust be the first stage: Place$searchas the first stage in your
+   pipeline — using$matchbefore$searchthrows an error. To filter documents
+   during search, use thefilterclause inside acompoundoperator instead
+ * Project only needed fields: Use$projectto return only necessary data
+ * Index the right fields: Avoiddynamic: truein production. Dynamic mappings
+   index every field. Use static mappings to index only the fields you search
+ * You can leverage the MongoDBAgent Skills
+   [https://github.com/mongodb/agent-skills]package to help you optimize your
+   queries.
+
+
+MANAGING INDEXES OUTSIDE MONGOOSE [./mongoose-atlas-search.txt]
+
+For production deployments, you may want to manage indexes through:
+
+ * Atlas UI: Create and manage indexes through the MongoDB Atlas web interface
+ * MongoDB Compass: Visual tool for managing indexes with a user-friendly
+   interface (MongoDB 7.0+)
+ * MongoDB CLI: Usemongoshor MongoDB CLI tools for scripting index operations
+ * Atlas Admin API: Programmatically manage indexes via the Atlas API
+
+DisableautoSearchIndex [./mongoose-guide.txt]in production to prevent automatic
+index changes during deployments.
+
+
+SEE ALSO [./mongoose-atlas-search.txt]
+
+ * Vector Search [https://mongoosejs.com/docs/atlas-vector-search.html]for
+   semantic search with embeddings
+ * MongoDB Atlas Search Documentation [https://www.mongodb.com/docs/search/]
+ * Atlas Search Analyzers
+   [https://www.mongodb.com/docs/search/index/analyzers/overview/]
+ * Model Search Index Methods [./mongoose-model.txt]
+ * Schema searchIndex() Method [./mongoose-schema.txt]
+ * Aggregation [./mongoose-aggregate.txt]for building complex pipelines

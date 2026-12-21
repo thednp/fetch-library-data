@@ -1,0 +1,282 @@
+On this page
+
+
+
+CUSTOMIZING ERRORS
+
+
+Copy markdown
+Edit this page
+[https://github.com/colinhacks/zod/edit/main/packages/docs/content/error-customization.mdx]
+
+In Zod, validation errors are surfaced as instances of thez.core.$ZodErrorclass.
+
+TheZodErrorclass in thezodpackage is a subclass that implements some additional
+convenience methods.
+
+Instances of$ZodErrorcontain an.issuesarray. Each issue contains a
+human-readablemessageand additional structured metadata about the issue.
+
+ZodZod Mini
+
+import * as z from "zod";const result = z.string().safeParse(12); // { success: false, error: ZodError }result.error.issues;// [//   {//     expected: 'string',//     code: 'invalid_type',//     path: [],//     message: 'Invalid input: expected string, received number'//   }// ]
+
+
+
+Every issue contains amessageproperty with a human-readable error message. Error
+messages can be customized in a number of ways.
+
+
+THEERRORPARAM [?id=the-error-param#the-error-param]
+
+Virtually every Zod API accepts an optional error message.
+
+z.string("Not a string!");
+
+This custom error will show up as themessageproperty of any validation issues
+that originate from this schema.
+
+z.string("Not a string!").parse(12);// ❌ throws ZodError {//   issues: [//     {//       expected: 'string',//       code: 'invalid_type',//       path: [],//       message: 'Not a string!'   <-- 👀 custom error message//     }//   ]// }
+
+Allzfunctions and schema methods accept custom errors.
+
+ZodZod Mini
+
+z.string("Bad!");z.string().min(5, "Too short!");z.uuid("Bad UUID!");z.iso.date("Bad date!");z.array(z.string(), "Not an array!");z.array(z.string()).min(5, "Too few items!");z.set(z.string(), "Bad set!");
+
+
+
+If you prefer, you can pass a params object with anerrorparameter instead.
+
+ZodZod Mini
+
+z.string({ error: "Bad!" });z.string().min(5, { error: "Too short!" });z.uuid({ error: "Bad UUID!" });z.iso.date({ error: "Bad date!" });z.array(z.string(), { error: "Bad array!" });z.array(z.string()).min(5, { error: "Too few items!" });z.set(z.string(), { error: "Bad set!" });
+
+
+
+Theerrorparam optionally accepts a function. An error customization function is
+known as anerror mapin Zod terminology. The error map will run at parse time if
+a validation error occurs.
+
+z.string({ error: ()=>`[${Date.now()}]: Validation failure.` });
+
+The error map receives a context object you can use to customize the error
+message based on the validation issue.
+
+z.string({  error: (iss) => iss.input === undefined ? "Field is required." : "Invalid input."});
+
+For advanced cases, theissobject provides additional information you can use to
+customize the error.
+
+z.string({  error: (iss) => {    iss.code; // the issue code    iss.input; // the input data    iss.inst; // the schema/check that originated this issue    iss.schema; // the schema that owns this issue    iss.path; // the path of the error  },});
+
+Unlikeiss.inst,iss.schemais always the schema, even when a check originated the
+issue. Use it to read the owning schema'smetadata [./zod-metadata.txt].
+
+z.config({  customError: (iss) => {    const meta = iss.schema && z.globalRegistry.get(iss.schema);    return `${meta?.title ?? "Field"} is invalid.`;  },});z.string().min(5).meta({ title: "Password" }).safeParse("abc");// => "Password is invalid."
+
+Depending on the API you are using, there may be additional properties
+available. Use TypeScript's autocomplete to explore the available properties.
+
+z.string().min(5, {  error: (iss) => {    // ...the same as above    iss.minimum; // the minimum value    iss.inclusive; // whether the minimum is inclusive    return `Password must have ${iss.minimum} characters or more`;  },});
+
+Returnundefinedto avoid customizing the error message and fall back to the
+default message. (More specifically, Zod will yield control to the next error
+map in theprecedence chain.) This is useful for selectively customizing certain
+error messages but not others.
+
+z.int64({  error: (issue) => {    // override too_big error message    if (issue.code === "too_big") {      return { message: `Value must be <${issue.maximum}` };    }    //  defer to default    return undefined;  },});
+
+
+PER-PARSE ERROR CUSTOMIZATION
+[?id=per-parse-error-customization#per-parse-error-customization]
+
+To customize errors on aper-parsebasis, pass an error map into the parse method:
+
+const schema = z.string();schema.parse(12, {  error: iss => "per-parse custom error"});
+
+This haslower precedencethan any schema-level custom messages.
+
+const schema = z.string({ error: "highest priority" });const result = schema.safeParse(12, {  error: (iss) => "lower priority",});result.error.issues;// [{ message: "highest priority", ... }]
+
+Theissobject is adiscriminated union
+[https://www.typescriptlang.org/docs/handbook/2/narrowing.html#discriminated-unions]of
+all possible issue types. Use thecodeproperty to discriminate between them.
+
+For a breakdown of all Zod issue codes, see thezod/v4/core
+[./zod-core.txt]documentation.
+
+const result = schema.safeParse(12, {  error: (iss) => {    if (iss.code === "invalid_type") {      return `invalid type, expected ${iss.expected}`;    }    if (iss.code === "too_small") {      return `minimum is ${iss.minimum}`;    }    // ...  }});
+
+
+INCLUDE INPUT IN ISSUES [?id=include-input-in-issues#include-input-in-issues]
+
+By default, Zod does not include input data in issues. This is to prevent
+unintentional logging of potentially sensitive input data. To include the input
+data in each issue, use thereportInputflag:
+
+z.string().parse(12, {  reportInput: true})// ZodError: [//   {//     "expected": "string",//     "code": "invalid_type",//     "input": 12, // 👀//     "path": [],//     "message": "Invalid input: expected string, received number"//   }// ]
+
+
+GLOBAL ERROR CUSTOMIZATION
+[?id=global-error-customization#global-error-customization]
+
+To specify a global error map, usez.config()to set Zod'scustomErrorconfiguration
+setting:
+
+z.config({  customError: (iss) => {    return "globally modified error";  },});
+
+Global error messages havelower precedencethan schema-level or per-parse error
+messages.
+
+Theissobject is adiscriminated union
+[https://www.typescriptlang.org/docs/handbook/2/narrowing.html#discriminated-unions]of
+all possible issue types. Use thecodeproperty to discriminate between them.
+
+For a breakdown of all Zod issue codes, see thezod/v4/core
+[./zod-core.txt]documentation.
+
+z.config({  customError: (iss) => {    if (iss.code === "invalid_type") {      return `invalid type, expected ${iss.expected}`;    }    if (iss.code === "too_small") {      return `minimum is ${iss.minimum}`;    }    // ...  },});
+
+
+INTERNATIONALIZATION [?id=internationalization#internationalization]
+
+To support internationalization of error message, Zod provides several
+built-inlocales. These are exported from thezod/v4/corepackage.
+
+Note— The regularzodlibrary loads theenlocale automatically. Zod Mini does not
+load any locale by default; instead all error messages default toInvalid input.
+
+ZodZod Mini
+
+import * as z from "zod";import { en } from "zod/locales"z.config(en());
+
+
+
+To lazily load a locale, consider dynamic imports:
+
+import * as z from "zod";async function loadLocale(locale: string) {  const { default: locale } = await import(`zod/v4/locales/${locale}.js`);  z.config(locale());};await loadLocale("fr");
+
+All locales are also exported asz.locales. Rollup and Webpack tree-shake that
+down to the ones you use; esbuild (evanw/esbuild#1420
+[https://github.com/evanw/esbuild/issues/1420]) and Turbopack don't.
+
+With your own translation function, theerrorparam is called during.parse(), not
+when the schema is constructed — a schema defined once picks up the current
+language on every parse. To translate at render time, translate the issue
+itself:codeis the key, and the issue's other properties are the interpolation
+values.
+
+z.string().min(5, { error: (iss) => t("too_short", iss) }); // at parse timeresult.error?.issues.map((iss) => t(iss.code, iss)); // at render time
+
+
+LOCALES [?id=locales#locales]
+
+The following locales are available:
+
+ * ar— Arabic
+ * az— Azerbaijani
+ * be— Belarusian
+ * bg— Bulgarian
+ * bn— Bengali
+ * ca— Catalan
+ * ckb— Kurdish (Central)
+ * cs— Czech
+ * da— Danish
+ * de— German
+ * el— Greek
+ * en— English
+ * eo— Esperanto
+ * es— Spanish
+ * fa— Farsi
+ * fi— Finnish
+ * fr— French
+ * frCA— Canadian French
+ * gu— Gujarati
+ * he— Hebrew
+ * hi— Hindi
+ * hr— Croatian
+ * hu— Hungarian
+ * hy— Armenian
+ * id— Indonesian
+ * is— Icelandic
+ * it— Italian
+ * ja— Japanese
+ * ka— Georgian
+ * km— Khmer
+ * kn— Kannada
+ * ko— Korean
+ * lt— Lithuanian
+ * mk— Macedonian
+ * ms— Malay
+ * ne— Nepali
+ * nl— Dutch
+ * nn— Norwegian Nynorsk
+ * no— Norwegian
+ * ota— Türkî
+ * ps— Pashto
+ * pl— Polish
+ * pt— Portuguese
+ * ptBR— Brazilian Portuguese
+ * ro— Romanian
+ * ru— Russian
+ * sk— Slovak
+ * sl— Slovenian
+ * sv— Swedish
+ * ta— Tamil
+ * tg— Tajik
+ * th— Thai
+ * tk— Türkmen
+ * tr— Türkçe
+ * uk— Ukrainian
+ * ur— Urdu
+ * uz— Uzbek
+ * vi— Tiếng Việt
+ * zhCN— Simplified Chinese
+ * zhTW— Traditional Chinese
+ * yo— Yorùbá
+
+
+ERROR PRECEDENCE [?id=error-precedence#error-precedence]
+
+Below is a quick reference for determining error precedence: if multiple error
+customizations have been defined, which one takes priority? Fromhighest to
+lowestpriority:
+
+ 1. Check-level error— An error defined on the individual check that failed.
+
+z.string().min(5, "Too short!");
+
+ 1. Schema-level error— Any error message "hard coded" into a schema definition.
+    It covers issues raised by the schema's own checks, so it is the fallback
+    when the check defines no error of its own.
+
+z.string("Invalid name").safeParse(12);          // => "Invalid name"z.string("Invalid name").min(5).safeParse("ab"); // => "Invalid name"
+
+ 1. Per-parse error— A custom error map passed into the.parse()method.
+
+z.string().parse(12, {  error: (iss) => "My custom error"});
+
+ 1. Global error map— A custom error map passed intoz.config().
+
+z.config({  customError: (iss) => "My custom error"});
+
+ 1. Locale error map— A custom error map passed intoz.config().
+
+import { en } from "zod/locales";z.config(en());
+
+
+
+
+Defining schemas
+
+Complete API reference for all Zod schema types, methods, and validation
+features
+
+[./zod-api.txt]
+
+Formatting errors
+
+Utilities for formatting and displaying Zod errors
+
+[./zod-error-formatting.txt]

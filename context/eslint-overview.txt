@@ -1,0 +1,71 @@
+HOW ESLINT IS MAINTAINED
+
+
+TABLE OF CONTENTS
+
+ 1. The ESLint Team [./eslint-overview.txt]
+ 2. Organization Structure [./eslint-overview.txt]
+ 3. Funding [./eslint-overview.txt]
+ 4. Joining the Maintainer Team [./eslint-overview.txt]
+
+This page explains the different roles and structures involved in maintaining
+ESLint.
+
+
+THE ESLINT TEAM
+
+The ESLint team works together to develop and maintain ESLint. To learn more
+about the different roles on the ESLint team, refer toGovernance
+[./eslint-governance.txt]. To see the current team members, refer toTeam
+[https://eslint.org/team/].
+
+
+ORGANIZATION STRUCTURE
+
+ESLint is part of theOpenJS Foundation [https://openjsf.org/], a nonprofit
+organization that supports open-source projects and communities in the
+JavaScript ecosystem.
+
+The OpenJS Foundation provides legal infrastructure for JavaScript projects like
+ESLint. It is the owner of the intellectual property related to ESLint,
+including copyrights and trademarks, and ensures the independence of the
+project. They are also a resource for ESLint if we need legal advice or
+representation.
+
+The OpenJS Foundation does not participate in the day-to-day functioning of
+ESLint.
+
+
+FUNDING
+
+ESLint is funded through several sources, including:
+
+ * Open Collective [https://opencollective.com/eslint]: A platform for financing
+   open source projects.
+ * GitHub Sponsors [https://github.com/sponsors/eslint]: A platform for funding
+   open source projects associated with GitHub.
+ * Tidelift [https://tidelift.com/subscription/pkg/npm-eslint]: A subscription
+   service that lets enterprises manage and fund the open source projects that
+   their organization uses.
+ * Carbon Ads [https://www.carbonads.net/open-source]: Developer-centric
+   advertising provider used oneslint.org [https://eslint.org/].
+ * Stackaid.us [https://simulation.stackaid.us/github/eslint/eslint]: Tool that
+   developers can use to allocate funding to the open source projects they use.
+
+ESLint uses this funding for the following purposes:
+
+ * Pay team members and contractors.
+ * Fund projects.
+ * Pay for services that keep ESLint running (web hosting, software
+   subscriptions, etc.).
+ * Provide financial support to our dependencies and ecosystem.
+
+
+JOINING THE MAINTAINER TEAM
+
+ESLint is an open-source project, and anyone can contribute to the project. If
+you’re interested in becoming part of the maintainer team, stop by ourDiscord
+[https://eslint.org/chat]and introduce yourself.
+
+Edit this page
+[https://github.com/eslint/eslint/edit/main/docs/./src/maintain/overview.md]

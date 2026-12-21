@@ -1,0 +1,1633 @@
+Was this page helpful?
+
+
+ * Get Started
+   * TS for the New Programmer [./typescript-typescript-from-scratch.txt]
+   * TypeScript for JS Programmers [./typescript-typescript-in-5-minutes.txt]
+   * TS for Java/C# Programmers [./typescript-typescript-in-5-minutes-oop.txt]
+   * TS for Functional Programmers
+     [./typescript-typescript-in-5-minutes-func.txt]
+   * TypeScript Tooling in 5 minutes
+     [./typescript-typescript-tooling-in-5-minutes.txt]
+ * Handbook
+   * The TypeScript Handbook [./typescript-intro.txt]
+   * The Basics [./typescript-basic-types.txt]
+   * Everyday Types [./typescript-everyday-types.txt]
+   * Narrowing [./typescript-narrowing.txt]
+   * More on Functions [./typescript-functions.txt]
+   * Object Types [./typescript-objects.txt]
+   * Type Manipulation
+     * Creating Types from Types [./typescript-types-from-types.txt]
+     * Generics [./typescript-generics.txt]
+     * Keyof Type Operator [./typescript-keyof-types.txt]
+     * Typeof Type Operator [./typescript-typeof-types.txt]
+     * Indexed Access Types [./typescript-indexed-access-types.txt]
+     * Conditional Types [./typescript-conditional-types.txt]
+     * Mapped Types [./typescript-mapped-types.txt]
+     * Template Literal Types [./typescript-template-literal-types.txt]
+   * Classes [./typescript-classes.txt]
+   * Modules [./typescript-modules.txt]
+ * Reference
+   * Utility Types [./typescript-utility-types.txt]
+   * Cheat Sheets [./typescript-cheatsheets.txt]
+   * Decorators [./typescript-decorators.txt]
+   * Declaration Merging [./typescript-declaration-merging.txt]
+   * Enums [./typescript-enums.txt]
+   * Iterators and Generators [./typescript-iterators-and-generators.txt]
+   * JSX [./typescript-jsx.txt]
+   * Mixins [./typescript-mixins.txt]
+   * Namespaces [./typescript-namespaces.txt]
+   * Namespaces and Modules [./typescript-namespaces-and-modules.txt]
+   * Symbols [./typescript-symbols.txt]
+   * Triple-Slash Directives [./typescript-triple-slash-directives.txt]
+   * Type Compatibility [./typescript-type-compatibility.txt]
+   * Type Inference [./typescript-type-inference.txt]
+   * Variable Declaration [./typescript-variable-declarations.txt]
+ * Modules Reference
+   * Introduction [./typescript-introduction.txt]
+   * Theory [./typescript-theory.txt]
+   * Guides
+     * Choosing Compiler Options [./typescript-choosing-compiler-options.txt]
+   * Reference [./typescript-reference.txt]
+   * Appendices
+     * ESM/CJS Interoperability [./typescript-esm-cjs-interop.txt]
+ * Tutorials
+   * ASP.NET Core [./typescript-asp-net-core.txt]
+   * Gulp [./typescript-gulp.txt]
+   * DOM Manipulation [./typescript-dom-manipulation.txt]
+   * Migrating from JavaScript [./typescript-migrating-from-javascript.txt]
+   * Using Babel with TypeScript [./typescript-babel-with-typescript.txt]
+ * What's New
+   * TypeScript 6.0
+     [https://www.typescriptlang.org/docs/handbook/release-notes/typescript-6-0.html]
+   * TypeScript 5.9
+     [https://www.typescriptlang.org/docs/handbook/release-notes/typescript-5-9.html]
+   * TypeScript 5.8
+     [https://www.typescriptlang.org/docs/handbook/release-notes/typescript-5-8.html]
+   * TypeScript 5.7
+     [https://www.typescriptlang.org/docs/handbook/release-notes/typescript-5-7.html]
+   * TypeScript 5.6
+     [https://www.typescriptlang.org/docs/handbook/release-notes/typescript-5-6.html]
+   * TypeScript 5.5
+     [https://www.typescriptlang.org/docs/handbook/release-notes/typescript-5-5.html]
+   * TypeScript 5.4
+     [https://www.typescriptlang.org/docs/handbook/release-notes/typescript-5-4.html]
+   * TypeScript 5.3
+     [https://www.typescriptlang.org/docs/handbook/release-notes/typescript-5-3.html]
+   * TypeScript 5.2
+     [https://www.typescriptlang.org/docs/handbook/release-notes/typescript-5-2.html]
+   * TypeScript 5.1
+     [https://www.typescriptlang.org/docs/handbook/release-notes/typescript-5-1.html]
+   * TypeScript 5.0
+     [https://www.typescriptlang.org/docs/handbook/release-notes/typescript-5-0.html]
+   * TypeScript 4.9
+     [https://www.typescriptlang.org/docs/handbook/release-notes/typescript-4-9.html]
+   * TypeScript 4.8
+     [https://www.typescriptlang.org/docs/handbook/release-notes/typescript-4-8.html]
+   * TypeScript 4.7
+     [https://www.typescriptlang.org/docs/handbook/release-notes/typescript-4-7.html]
+   * TypeScript 4.6
+     [https://www.typescriptlang.org/docs/handbook/release-notes/typescript-4-6.html]
+   * TypeScript 4.5
+     [https://www.typescriptlang.org/docs/handbook/release-notes/typescript-4-5.html]
+   * TypeScript 4.4
+     [https://www.typescriptlang.org/docs/handbook/release-notes/typescript-4-4.html]
+   * TypeScript 4.3
+     [https://www.typescriptlang.org/docs/handbook/release-notes/typescript-4-3.html]
+   * TypeScript 4.2
+     [https://www.typescriptlang.org/docs/handbook/release-notes/typescript-4-2.html]
+   * TypeScript 4.1
+     [https://www.typescriptlang.org/docs/handbook/release-notes/typescript-4-1.html]
+   * TypeScript 4.0
+     [https://www.typescriptlang.org/docs/handbook/release-notes/typescript-4-0.html]
+   * TypeScript 3.9
+     [https://www.typescriptlang.org/docs/handbook/release-notes/typescript-3-9.html]
+   * TypeScript 3.8
+     [https://www.typescriptlang.org/docs/handbook/release-notes/typescript-3-8.html]
+   * TypeScript 3.7
+     [https://www.typescriptlang.org/docs/handbook/release-notes/typescript-3-7.html]
+   * TypeScript 3.6
+     [https://www.typescriptlang.org/docs/handbook/release-notes/typescript-3-6.html]
+   * TypeScript 3.5
+     [https://www.typescriptlang.org/docs/handbook/release-notes/typescript-3-5.html]
+   * TypeScript 3.4
+     [https://www.typescriptlang.org/docs/handbook/release-notes/typescript-3-4.html]
+   * TypeScript 3.3
+     [https://www.typescriptlang.org/docs/handbook/release-notes/typescript-3-3.html]
+   * TypeScript 3.2
+     [https://www.typescriptlang.org/docs/handbook/release-notes/typescript-3-2.html]
+   * TypeScript 3.1
+     [https://www.typescriptlang.org/docs/handbook/release-notes/typescript-3-1.html]
+   * TypeScript 3.0
+     [https://www.typescriptlang.org/docs/handbook/release-notes/typescript-3-0.html]
+   * TypeScript 2.9
+     [https://www.typescriptlang.org/docs/handbook/release-notes/typescript-2-9.html]
+   * TypeScript 2.8
+     [https://www.typescriptlang.org/docs/handbook/release-notes/typescript-2-8.html]
+   * TypeScript 2.7
+     [https://www.typescriptlang.org/docs/handbook/release-notes/typescript-2-7.html]
+   * TypeScript 2.6
+     [https://www.typescriptlang.org/docs/handbook/release-notes/typescript-2-6.html]
+   * TypeScript 2.5
+     [https://www.typescriptlang.org/docs/handbook/release-notes/typescript-2-5.html]
+   * TypeScript 2.4
+     [https://www.typescriptlang.org/docs/handbook/release-notes/typescript-2-4.html]
+   * TypeScript 2.3
+     [https://www.typescriptlang.org/docs/handbook/release-notes/typescript-2-3.html]
+   * TypeScript 2.2
+     [https://www.typescriptlang.org/docs/handbook/release-notes/typescript-2-2.html]
+   * TypeScript 2.1
+     [https://www.typescriptlang.org/docs/handbook/release-notes/typescript-2-1.html]
+   * TypeScript 2.0
+     [https://www.typescriptlang.org/docs/handbook/release-notes/typescript-2-0.html]
+   * TypeScript 1.8
+     [https://www.typescriptlang.org/docs/handbook/release-notes/typescript-1-8.html]
+   * TypeScript 1.7
+     [https://www.typescriptlang.org/docs/handbook/release-notes/typescript-1-7.html]
+   * TypeScript 1.6
+     [https://www.typescriptlang.org/docs/handbook/release-notes/typescript-1-6.html]
+   * TypeScript 1.5
+     [https://www.typescriptlang.org/docs/handbook/release-notes/typescript-1-5.html]
+   * TypeScript 1.4
+     [https://www.typescriptlang.org/docs/handbook/release-notes/typescript-1-4.html]
+   * TypeScript 1.3
+     [https://www.typescriptlang.org/docs/handbook/release-notes/typescript-1-3.html]
+   * TypeScript 1.1
+     [https://www.typescriptlang.org/docs/handbook/release-notes/typescript-1-1.html]
+ * Declaration Files
+   * Introduction [./typescript-introduction-2.txt]
+   * Declaration Reference [./typescript-by-example.txt]
+   * Library Structures [./typescript-library-structures.txt]
+   * .d.ts Templates
+     * Modules .d.ts [./typescript-module-d-ts.txt]
+     * Module: Plugin [./typescript-module-plugin-d-ts.txt]
+     * Module: Class [./typescript-module-class-d-ts.txt]
+     * Module: Function [./typescript-module-function-d-ts.txt]
+     * Global .d.ts [./typescript-global-d-ts.txt]
+     * Global: Modifying Module [./typescript-global-modifying-module-d-ts.txt]
+   * Do's and Don'ts [./typescript-do-s-and-don-ts.txt]
+   * Deep Dive [./typescript-deep-dive.txt]
+   * Publishing [./typescript-publishing.txt]
+   * Consumption [./typescript-consumption.txt]
+ * JavaScript
+   * JS Projects Utilizing TypeScript [./typescript-intro-to-js-ts.txt]
+   * Type Checking JavaScript Files
+     [./typescript-type-checking-javascript-files.txt]
+   * JSDoc Reference [./typescript-jsdoc-supported-types.txt]
+   * Creating .d.ts Files from .js files [./typescript-dts-from-js.txt]
+ * Project Configuration
+   * What is a tsconfig.json [./typescript-tsconfig-json.txt]
+   * Compiler Options in MSBuild [./typescript-compiler-options-in-msbuild.txt]
+   * TSConfig Reference [./typescript-tsconfig.txt]
+   * tsc CLI Options [./typescript-compiler-options.txt]
+   * Project References [./typescript-project-references.txt]
+   * Integrating with Build Tools
+     [./typescript-integrating-with-build-tools.txt]
+   * Configuring Watch [./typescript-configuring-watch.txt]
+   * Nightly Builds [./typescript-nightly-builds.txt]
+
+
+NARROWING
+
+Imagine we have a function calledpadLeft.
+
+
+            
+ts
+            
+
+                
+functionpadLeft(padding: number | string, input: string): string {
+                
+thrownewError("Not implemented yet!");
+                
+}
+Try./typescript-play.txt
+          
+
+Ifpaddingis anumber, it will treat that as the number of spaces we want to
+prepend toinput. Ifpaddingis astring, it should just prependpaddingtoinput.
+Let’s try to implement the logic for whenpadLeftis passed anumberforpadding.
+
+
+            
+ts
+            
+
+                
+functionpadLeft(padding: number | string, input: string): string {
+                
+return" ".repeat(padding) + input;
+Argument of type 'string | number' is not assignable to parameter of type 'number'.
+  Type 'string' is not assignable to type 'number'.2345Argument of type 'string | number' is not assignable to parameter of type 'number'.
+  Type 'string' is not assignable to type 'number'.
+                
+}
+Try./typescript-play.txt
+          
+
+Uh-oh, we’re getting an error onpadding. TypeScript is warning us that we’re
+passing a value with typenumber | stringto therepeatfunction, which only accepts
+anumber, and it’s right. In other words, we haven’t explicitly checked
+ifpaddingis anumberfirst, nor are we handling the case where it’s astring, so
+let’s do exactly that.
+
+
+            
+ts
+            
+
+                
+functionpadLeft(padding: number | string, input: string): string {
+                
+if (typeofpadding === "number") {
+                
+return" ".repeat(padding) + input;
+                
+  }
+                
+returnpadding + input;
+                
+}
+Try./typescript-play.txt
+          
+
+If this mostly looks like uninteresting JavaScript code, that’s sort of the
+point. Apart from the annotations we put in place, this TypeScript code looks
+like JavaScript. The idea is that TypeScript’s type system aims to make it as
+easy as possible to write typical JavaScript code without bending over backwards
+to get type safety.
+
+While it might not look like much, there’s actually a lot going on under the
+covers here. Much like how TypeScript analyzes runtime values using static
+types, it overlays type analysis on JavaScript’s runtime control flow constructs
+likeif/else, conditional ternaries, loops, truthiness checks, etc., which can
+all affect those types.
+
+Within ourifcheck, TypeScript seestypeof padding === "number"and understands
+that as a special form of code called atype guard. TypeScript follows possible
+paths of execution that our programs can take to analyze the most specific
+possible type of a value at a given position. It looks at these special checks
+(calledtype guards) and assignments, and the process of refining types to more
+specific types than declared is callednarrowing. In many editors we can observe
+these types as they change, and we’ll even do so in our examples.
+
+
+            
+ts
+            
+
+                
+functionpadLeft(padding: number | string, input: string): string {
+                
+if (typeofpadding === "number") {
+                
+return" ".repeat(padding) + input;
+                
+
+                    
+
+
+(parameter) padding: number
+
+
+                
+  }
+                
+returnpadding + input;
+                
+
+                    
+
+
+(parameter) padding: string
+
+
+                
+}
+Try./typescript-play.txt
+          
+
+There are a couple of different constructs TypeScript understands for narrowing.
+
+
+./typescript-narrowing.txtTYPEOFTYPE GUARDS
+
+As we’ve seen, JavaScript supports atypeofoperator which can give very basic
+information about the type of values we have at runtime. TypeScript expects this
+to return a certain set of strings:
+
+ * "string"
+ * "number"
+ * "bigint"
+ * "boolean"
+ * "symbol"
+ * "undefined"
+ * "object"
+ * "function"
+
+Like we saw withpadLeft, this operator comes up pretty often in a number of
+JavaScript libraries, and TypeScript can understand it to narrow types in
+different branches.
+
+In TypeScript, checking against the value returned bytypeofis a type guard.
+Because TypeScript encodes howtypeofoperates on different values, it knows about
+some of its quirks in JavaScript. For example, notice that in the list
+above,typeofdoesn’t return the stringnull. Check out the following example:
+
+
+            
+ts
+            
+
+                
+functionprintAll(strs: string | string[] | null) {
+                
+if (typeofstrs === "object") {
+                
+for (constsofstrs) {
+'strs' is possibly 'null'.18047'strs' is possibly 'null'.
+                
+console.log(s);
+                
+    }
+                
+  } elseif (typeofstrs === "string") {
+                
+console.log(strs);
+                
+  } else {
+                
+// do nothing
+                
+  }
+                
+}
+Try./typescript-play.txt
+          
+
+In theprintAllfunction, we try to check ifstrsis an object to see if it’s an
+array type (now might be a good time to reinforce that arrays are object types
+in JavaScript). But it turns out that in JavaScript,typeof nullis
+actually"object"! This is one of those unfortunate accidents of history.
+
+Users with enough experience might not be surprised, but not everyone has run
+into this in JavaScript; luckily, TypeScript lets us know thatstrswas only
+narrowed down tostring[] | nullinstead of juststring[].
+
+This might be a good segue into what we’ll call “truthiness” checking.
+
+
+./typescript-narrowing.txtTRUTHINESS NARROWING
+
+Truthiness might not be a word you’ll find in the dictionary, but it’s very much
+something you’ll hear about in JavaScript.
+
+In JavaScript, we can use any expression in conditionals,&&s,||s,ifstatements,
+Boolean negations (!), and more. As an example,ifstatements don’t expect their
+condition to always have the typeboolean.
+
+
+            
+ts
+            
+
+                
+functiongetUsersOnlineMessage(numUsersOnline: number) {
+                
+if (numUsersOnline) {
+                
+return`There are ${numUsersOnline} online now!`;
+                
+  }
+                
+return"Nobody's here. :(";
+                
+}
+Try./typescript-play.txt
+          
+
+In JavaScript, constructs likeiffirst “coerce” their conditions tobooleans to
+make sense of them, and then choose their branches depending on whether the
+result istrueorfalse. Values like
+
+ * 0
+ * NaN
+ * ""(the empty string)
+ * 0n(thebigintversion of zero)
+ * null
+ * undefined
+
+all coerce tofalse, and other values get coerced totrue. You can always coerce
+values tobooleans by running them through theBooleanfunction, or by using the
+shorter double-Boolean negation. (The latter has the advantage that TypeScript
+infers a narrow literal boolean typetrue, while inferring the first as
+typeboolean.)
+
+
+            
+ts
+            
+
+                
+// both of these result in 'true'
+                
+Boolean("hello"); // type: boolean, value: true
+                
+!!"world"; // type: true,    value: true
+This kind of expression is always truthy.2872This kind of expression is always truthy.
+Try./typescript-play.txt
+          
+
+It’s fairly popular to leverage this behavior, especially for guarding against
+values likenullorundefined. As an example, let’s try using it for
+ourprintAllfunction.
+
+
+            
+ts
+            
+
+                
+functionprintAll(strs: string | string[] | null) {
+                
+if (strs && typeofstrs === "object") {
+                
+for (constsofstrs) {
+                
+console.log(s);
+                
+    }
+                
+  } elseif (typeofstrs === "string") {
+                
+console.log(strs);
+                
+  }
+                
+}
+Try./typescript-play.txt
+          
+
+You’ll notice that we’ve gotten rid of the error above by checking ifstrsis
+truthy. This at least prevents us from dreaded errors when we run our code like:
+
+
+            
+txt
+            
+
+                
+TypeError: null is not iterable
+
+          
+
+Keep in mind though that truthiness checking on primitives can often be error
+prone. As an example, consider a different attempt at writingprintAll
+
+
+            
+ts
+            
+
+                
+functionprintAll(strs: string | string[] | null) {
+                
+// !!!!!!!!!!!!!!!!
+                
+//  DON'T DO THIS!
+                
+//   KEEP READING
+                
+// !!!!!!!!!!!!!!!!
+                
+if (strs) {
+                
+if (typeofstrs === "object") {
+                
+for (constsofstrs) {
+                
+console.log(s);
+                
+      }
+                
+    } elseif (typeofstrs === "string") {
+                
+console.log(strs);
+                
+    }
+                
+  }
+                
+}
+Try./typescript-play.txt
+          
+
+We wrapped the entire body of the function in a truthy check, but this has a
+subtle downside: we may no longer be handling the empty string case correctly.
+
+TypeScript doesn’t hurt us here at all, but this behavior is worth noting if
+you’re less familiar with JavaScript. TypeScript can often help you catch bugs
+early on, but if you choose to donothingwith a value, there’s only so much that
+it can do without being overly prescriptive. If you want, you can make sure you
+handle situations like these with a linter.
+
+One last word on narrowing by truthiness is that Boolean negations with!filter
+out from negated branches.
+
+
+            
+ts
+            
+
+                
+functionmultiplyAll(
+                
+values: number[] | undefined,
+                
+factor: number
+                
+): number[] | undefined {
+                
+if (!values) {
+                
+returnvalues;
+                
+  } else {
+                
+returnvalues.map((x) =>x * factor);
+                
+  }
+                
+}
+Try./typescript-play.txt
+          
+
+
+./typescript-narrowing.txtEQUALITY NARROWING
+
+TypeScript also usesswitchstatements and equality checks like===,!==,==, and!=to
+narrow types. For example:
+
+
+            
+ts
+            
+
+                
+functionexample(x: string | number, y: string | boolean) {
+                
+if (x === y) {
+                
+// We can now call any 'string' method on 'x' or 'y'.
+                
+x.toUpperCase();
+                
+
+                    
+
+
+(method) String.toUpperCase(): string
+
+
+                
+y.toLowerCase();
+                
+
+                    
+
+
+(method) String.toLowerCase(): string
+
+
+                
+  } else {
+                
+console.log(x);
+                
+
+                    
+
+
+(parameter) x: string | number
+
+
+                
+console.log(y);
+                
+
+                    
+
+
+(parameter) y: string | boolean
+
+
+                
+  }
+                
+}
+Try./typescript-play.txt
+          
+
+When we checked thatxandyare both equal in the above example, TypeScript knew
+their types also had to be equal. Sincestringis the only common type that
+bothxandycould take on, TypeScript knows thatxandymust bestrings in the first
+branch.
+
+Checking against specific literal values (as opposed to variables) works also.
+In our section about truthiness narrowing, we wrote aprintAllfunction which was
+error-prone because it accidentally didn’t handle empty strings properly.
+Instead we could have done a specific check to block outnulls, and TypeScript
+still correctly removesnullfrom the type ofstrs.
+
+
+            
+ts
+            
+
+                
+functionprintAll(strs: string | string[] | null) {
+                
+if (strs !== null) {
+                
+if (typeofstrs === "object") {
+                
+for (constsofstrs) {
+                
+
+                    
+
+
+(parameter) strs: string[]
+
+
+                
+console.log(s);
+                
+      }
+                
+    } elseif (typeofstrs === "string") {
+                
+console.log(strs);
+                
+
+                    
+
+
+(parameter) strs: string
+
+
+                
+    }
+                
+  }
+                
+}
+Try./typescript-play.txt
+          
+
+JavaScript’s looser equality checks with==and!=also get narrowed correctly. If
+you’re unfamiliar, checking whether something== nullactually not only checks
+whether it is specifically the valuenull- it also checks whether it’s
+potentiallyundefined. The same applies to== undefined: it checks whether a value
+is eithernullorundefined.
+
+
+            
+ts
+            
+
+                
+interfaceContainer {
+                
+value: number | null | undefined;
+                
+}
+                
+ 
+                
+functionmultiplyValue(container: Container, factor: number) {
+                
+// Remove both 'null' and 'undefined' from the type.
+                
+if (container.value != null) {
+                
+console.log(container.value);
+                
+
+                    
+
+
+(property) Container.value: number
+
+
+                
+ 
+                
+// Now we can safely multiply 'container.value'.
+                
+container.value *= factor;
+                
+  }
+                
+}
+Try./typescript-play.txt
+          
+
+
+./typescript-narrowing.txtTHEINOPERATOR NARROWING
+
+JavaScript has an operator for determining if an object or its prototype chain
+has a property with a name: theinoperator. TypeScript takes this into account as
+a way to narrow down potential types.
+
+For example, with the code:"value" in xwhere"value"is a string literal andxis a
+union type. The “true” branch narrowsx’s types which have either an optional or
+required propertyvalue, and the “false” branch narrows to types which have an
+optional or missing propertyvalue.
+
+
+            
+ts
+            
+
+                
+typeFish = { swim: () =>void };
+                
+typeBird = { fly: () =>void };
+                
+ 
+                
+functionmove(animal: Fish | Bird) {
+                
+if ("swim"inanimal) {
+                
+returnanimal.swim();
+                
+  }
+                
+ 
+                
+returnanimal.fly();
+                
+}
+Try./typescript-play.txt
+          
+
+To reiterate, optional properties will exist in both sides for narrowing. For
+example, a human could both swim and fly (with the right equipment) and thus
+should show up in both sides of theincheck:
+
+
+            
+ts
+            
+
+                
+typeFish = { swim: () =>void };
+                
+typeBird = { fly: () =>void };
+                
+typeHuman = { swim?: () =>void; fly?: () =>void };
+                
+ 
+                
+functionmove(animal: Fish | Bird | Human) {
+                
+if ("swim"inanimal) {
+                
+animal;
+                
+
+                    
+
+
+(parameter) animal: Fish | Human
+
+
+                
+  } else {
+                
+animal;
+                
+
+                    
+
+
+(parameter) animal: Bird | Human
+
+
+                
+  }
+                
+}
+Try./typescript-play.txt
+          
+
+
+./typescript-narrowing.txtINSTANCEOFNARROWING
+
+JavaScript has an operator for checking whether or not a value is an “instance”
+of another value. More specifically, in JavaScriptx instanceof Foochecks whether
+theprototype chainofxcontainsFoo.prototype. While we won’t dive deep here, and
+you’ll see more of this when we get into classes, they can still be useful for
+most values that can be constructed withnew. As you might have
+guessed,instanceofis also a type guard, and TypeScript narrows in branches
+guarded byinstanceofs.
+
+
+            
+ts
+            
+
+                
+functionlogValue(x: Date | string) {
+                
+if (xinstanceofDate) {
+                
+console.log(x.toUTCString());
+                
+
+                    
+
+
+(parameter) x: Date
+
+
+                
+  } else {
+                
+console.log(x.toUpperCase());
+                
+
+                    
+
+
+(parameter) x: string
+
+
+                
+  }
+                
+}
+Try./typescript-play.txt
+          
+
+
+./typescript-narrowing.txtASSIGNMENTS
+
+As we mentioned earlier, when we assign to any variable, TypeScript looks at the
+right side of the assignment and narrows the left side appropriately.
+
+
+            
+ts
+            
+
+                
+letx = Math.random() < 0.5 ? 10 : "hello world!";
+                
+
+                    
+
+
+let x: string | number
+
+
+                
+x = 1;
+                
+ 
+                
+console.log(x);
+                
+
+                    
+
+
+let x: number
+
+
+                
+x = "goodbye!";
+                
+ 
+                
+console.log(x);
+                
+
+                    
+
+
+let x: string
+
+
+Try./typescript-play.txt
+          
+
+Notice that each of these assignments is valid. Even though the observed type
+ofxchanged tonumberafter our first assignment, we were still able to assign
+astringtox. This is because thedeclared typeofx- the type thatxstarted with -
+isstring | number, and assignability is always checked against the declared
+type.
+
+If we’d assigned abooleantox, we’d have seen an error since that wasn’t part of
+the declared type.
+
+
+            
+ts
+            
+
+                
+letx = Math.random() < 0.5 ? 10 : "hello world!";
+                
+
+                    
+
+
+let x: string | number
+
+
+                
+x = 1;
+                
+ 
+                
+console.log(x);
+                
+
+                    
+
+
+let x: number
+
+
+                
+x = true;
+Type 'boolean' is not assignable to type 'string | number'.2322Type 'boolean' is not assignable to type 'string | number'.
+                
+ 
+                
+console.log(x);
+                
+
+                    
+
+
+let x: string | number
+
+
+Try./typescript-play.txt
+          
+
+
+./typescript-narrowing.txtCONTROL FLOW ANALYSIS
+
+Up until this point, we’ve gone through some basic examples of how TypeScript
+narrows within specific branches. But there’s a bit more going on than just
+walking up from every variable and looking for type guards inifs,whiles,
+conditionals, etc. For example
+
+
+            
+ts
+            
+
+                
+functionpadLeft(padding: number | string, input: string) {
+                
+if (typeofpadding === "number") {
+                
+return" ".repeat(padding) + input;
+                
+  }
+                
+returnpadding + input;
+                
+}
+Try./typescript-play.txt
+          
+
+padLeftreturns from within its firstifblock. TypeScript was able to analyze this
+code and see that the rest of the body (return padding + input;) isunreachablein
+the case wherepaddingis anumber. As a result, it was able to removenumberfrom
+the type ofpadding(narrowing fromstring | numbertostring) for the rest of the
+function.
+
+This analysis of code based on reachability is calledcontrol flow analysis, and
+TypeScript uses this flow analysis to narrow types as it encounters type guards
+and assignments. When a variable is analyzed, control flow can split off and
+re-merge over and over again, and that variable can be observed to have a
+different type at each point.
+
+
+            
+ts
+            
+
+                
+functionexample() {
+                
+letx: string | number | boolean;
+                
+ 
+                
+x = Math.random() < 0.5;
+                
+ 
+                
+console.log(x);
+                
+
+                    
+
+
+let x: boolean
+
+
+                
+ 
+                
+if (Math.random() < 0.5) {
+                
+x = "hello";
+                
+console.log(x);
+                
+
+                    
+
+
+let x: string
+
+
+                
+  } else {
+                
+x = 100;
+                
+console.log(x);
+                
+
+                    
+
+
+let x: number
+
+
+                
+  }
+                
+ 
+                
+returnx;
+                
+
+                    
+
+
+let x: string | number
+
+
+                
+}
+Try./typescript-play.txt
+          
+
+
+./typescript-narrowing.txtUSING TYPE PREDICATES
+
+We’ve worked with existing JavaScript constructs to handle narrowing so far,
+however sometimes you want more direct control over how types change throughout
+your code.
+
+To define a user-defined type guard, we simply need to define a function whose
+return type is atype predicate:
+
+
+            
+ts
+            
+
+                
+functionisFish(pet: Fish | Bird): petisFish {
+                
+return (petasFish).swim !== undefined;
+                
+}
+Try./typescript-play.txt
+          
+
+pet is Fishis our type predicate in this example. A predicate takes the
+formparameterName is Type, whereparameterNamemust be the name of a parameter
+from the current function signature.
+
+Any timeisFishis called with some variable, TypeScript willnarrowthat variable
+to that specific type if the original type is compatible.
+
+
+            
+ts
+            
+
+                
+// Both calls to 'swim' and 'fly' are now okay.
+                
+letpet = getSmallPet();
+                
+ 
+                
+if (isFish(pet)) {
+                
+pet.swim();
+                
+} else {
+                
+pet.fly();
+                
+}
+Try./typescript-play.txt
+          
+
+Notice that TypeScript not only knows thatpetis aFishin theifbranch; it also
+knows that in theelsebranch, youdon’thave aFish, so you must have aBird.
+
+You may use the type guardisFishto filter an array ofFish | Birdand obtain an
+array ofFish:
+
+
+            
+ts
+            
+
+                
+constzoo: (Fish | Bird)[] = [getSmallPet(), getSmallPet(), getSmallPet()];
+                
+constunderWater1: Fish[] = zoo.filter(isFish);
+                
+// or, equivalently
+                
+constunderWater2: Fish[] = zoo.filter(isFish) asFish[];
+                
+ 
+                
+// The predicate may need repeating for more complex examples
+                
+constunderWater3: Fish[] = zoo.filter((pet): petisFish=> {
+                
+if (pet.name === "sharkey") returnfalse;
+                
+returnisFish(pet);
+                
+});
+Try./typescript-play.txt
+          
+
+In addition, classes canusethis is Type [./typescript-classes.txt]to narrow
+their type.
+
+
+./typescript-narrowing.txtASSERTION FUNCTIONS
+
+Types can also be narrowed usingAssertion functions
+[https://www.typescriptlang.org/docs/handbook/release-notes/typescript-3-7.html#assertion-functions].
+
+
+./typescript-narrowing.txtDISCRIMINATED UNIONS
+
+Most of the examples we’ve looked at so far have focused around narrowing single
+variables with simple types likestring,boolean, andnumber. While this is common,
+most of the time in JavaScript we’ll be dealing with slightly more complex
+structures.
+
+For some motivation, let’s imagine we’re trying to encode shapes like circles
+and squares. Circles keep track of their radiuses and squares keep track of
+their side lengths. We’ll use a field calledkindto tell which shape we’re
+dealing with. Here’s a first attempt at definingShape.
+
+
+            
+ts
+            
+
+                
+interfaceShape {
+                
+kind: "circle" | "square";
+                
+radius?: number;
+                
+sideLength?: number;
+                
+}
+Try./typescript-play.txt
+          
+
+Notice we’re using a union of string literal types:"circle"and"square"to tell us
+whether we should treat the shape as a circle or square respectively. By
+using"circle" | "square"instead ofstring, we can avoid misspelling issues.
+
+
+            
+ts
+            
+
+                
+functionhandleShape(shape: Shape) {
+                
+// oops!
+                
+if (shape.kind === "rect") {
+This comparison appears to be unintentional because the types '"circle" | "square"' and '"rect"' have no overlap.2367This comparison appears to be unintentional because the types '"circle" | "square"' and '"rect"' have no overlap.
+                
+// ...
+                
+  }
+                
+}
+Try./typescript-play.txt
+          
+
+We can write agetAreafunction that applies the right logic based on if it’s
+dealing with a circle or square. We’ll first try dealing with circles.
+
+
+            
+ts
+            
+
+                
+functiongetArea(shape: Shape) {
+                
+returnMath.PI * shape.radius ** 2;
+'shape.radius' is possibly 'undefined'.18048'shape.radius' is possibly 'undefined'.
+                
+}
+Try./typescript-play.txt
+          
+
+UnderstrictNullChecks [./typescript-tsconfig.txt]that gives us an error - which
+is appropriate sinceradiusmight not be defined. But what if we perform the
+appropriate checks on thekindproperty?
+
+
+            
+ts
+            
+
+                
+functiongetArea(shape: Shape) {
+                
+if (shape.kind === "circle") {
+                
+returnMath.PI * shape.radius ** 2;
+'shape.radius' is possibly 'undefined'.18048'shape.radius' is possibly 'undefined'.
+                
+  }
+                
+}
+Try./typescript-play.txt
+          
+
+Hmm, TypeScript still doesn’t know what to do here. We’ve hit a point where we
+know more about our values than the type checker does. We could try to use a
+non-null assertion (a!aftershape.radius) to say thatradiusis definitely present.
+
+
+            
+ts
+            
+
+                
+functiongetArea(shape: Shape) {
+                
+if (shape.kind === "circle") {
+                
+returnMath.PI * shape.radius! ** 2;
+                
+  }
+                
+}
+Try./typescript-play.txt
+          
+
+But this doesn’t feel ideal. We had to shout a bit at the type-checker with
+those non-null assertions (!) to convince it thatshape.radiuswas defined, but
+those assertions are error-prone if we start to move code around. Additionally,
+outside ofstrictNullChecks [./typescript-tsconfig.txt]we’re able to accidentally
+access any of those fields anyway (since optional properties are just assumed to
+always be present when reading them). We can definitely do better.
+
+The problem with this encoding ofShapeis that the type-checker doesn’t have any
+way to know whether or notradiusorsideLengthare present based on
+thekindproperty. We need to communicate whatweknow to the type checker. With
+that in mind, let’s take another swing at definingShape.
+
+
+            
+ts
+            
+
+                
+interfaceCircle {
+                
+kind: "circle";
+                
+radius: number;
+                
+}
+                
+ 
+                
+interfaceSquare {
+                
+kind: "square";
+                
+sideLength: number;
+                
+}
+                
+ 
+                
+typeShape = Circle | Square;
+Try./typescript-play.txt
+          
+
+Here, we’ve properly separatedShapeout into two types with different values for
+thekindproperty, butradiusandsideLengthare declared as required properties in
+their respective types.
+
+Let’s see what happens here when we try to access theradiusof aShape.
+
+
+            
+ts
+            
+
+                
+functiongetArea(shape: Shape) {
+                
+returnMath.PI * shape.radius ** 2;
+Property 'radius' does not exist on type 'Shape'.
+  Property 'radius' does not exist on type 'Square'.2339Property 'radius' does not exist on type 'Shape'.
+  Property 'radius' does not exist on type 'Square'.
+                
+}
+Try./typescript-play.txt
+          
+
+Like with our first definition ofShape, this is still an error. Whenradiuswas
+optional, we got an error (withstrictNullChecks
+[./typescript-tsconfig.txt]enabled) because TypeScript couldn’t tell whether the
+property was present. Now thatShapeis a union, TypeScript is telling us
+thatshapemight be aSquare, andSquares don’t haveradiusdefined on them! Both
+interpretations are correct, but only the union encoding ofShapewill cause an
+error regardless of howstrictNullChecks [./typescript-tsconfig.txt]is
+configured.
+
+But what if we tried checking thekindproperty again?
+
+
+            
+ts
+            
+
+                
+functiongetArea(shape: Shape) {
+                
+if (shape.kind === "circle") {
+                
+returnMath.PI * shape.radius ** 2;
+                
+
+                    
+
+
+(parameter) shape: Circle
+
+
+                
+  }
+                
+}
+Try./typescript-play.txt
+          
+
+That got rid of the error! When every type in a union contains a common property
+with literal types, TypeScript considers that to be adiscriminated union, and
+can narrow out the members of the union.
+
+In this case,kindwas that common property (which is what’s considered
+adiscriminantproperty ofShape). Checking whether thekindproperty was"circle"got
+rid of every type inShapethat didn’t have akindproperty with the type"circle".
+That narrowedshapedown to the typeCircle.
+
+The same checking works withswitchstatements as well. Now we can try to write
+our completegetAreawithout any pesky!non-null assertions.
+
+
+            
+ts
+            
+
+                
+functiongetArea(shape: Shape) {
+                
+switch (shape.kind) {
+                
+case"circle":
+                
+returnMath.PI * shape.radius ** 2;
+                
+
+                    
+
+
+(parameter) shape: Circle
+
+
+                
+case"square":
+                
+returnshape.sideLength ** 2;
+                
+
+                    
+
+
+(parameter) shape: Square
+
+
+                
+  }
+                
+}
+Try./typescript-play.txt
+          
+
+The important thing here was the encoding ofShape. Communicating the right
+information to TypeScript - thatCircleandSquarewere really two separate types
+with specifickindfields - was crucial. Doing that lets us write type-safe
+TypeScript code that looks no different than the JavaScript we would’ve written
+otherwise. From there, the type system was able to do the “right” thing and
+figure out the types in each branch of ourswitchstatement.
+
+> As an aside, try playing around with the above example and remove some of the
+> return keywords. You’ll see that type-checking can help avoid bugs when
+> accidentally falling through different clauses in aswitchstatement.
+
+Discriminated unions are useful for more than just talking about circles and
+squares. They’re good for representing any sort of messaging scheme in
+JavaScript, like when sending messages over the network (client/server
+communication), or encoding mutations in a state management framework.
+
+
+./typescript-narrowing.txtTHENEVERTYPE
+
+When narrowing, you can reduce the options of a union to a point where you have
+removed all possibilities and have nothing left. In those cases, TypeScript will
+use anevertype to represent a state which shouldn’t exist.
+
+
+./typescript-narrowing.txtEXHAUSTIVENESS CHECKING
+
+Thenevertype is assignable to every type; however, no type is assignable
+tonever(exceptneveritself). This means you can use narrowing and rely
+onneverturning up to do exhaustive checking in aswitchstatement.
+
+For example, adding adefaultto ourgetAreafunction which tries to assign the
+shape toneverwill not raise an error when every possible case has been handled.
+
+
+            
+ts
+            
+
+                
+typeShape = Circle | Square;
+                
+ 
+                
+functiongetArea(shape: Shape) {
+                
+switch (shape.kind) {
+                
+case"circle":
+                
+returnMath.PI * shape.radius ** 2;
+                
+case"square":
+                
+returnshape.sideLength ** 2;
+                
+default:
+                
+const_exhaustiveCheck: never = shape;
+                
+return_exhaustiveCheck;
+                
+  }
+                
+}
+Try./typescript-play.txt
+          
+
+Adding a new member to theShapeunion, will cause a TypeScript error:
+
+
+            
+ts
+            
+
+                
+interfaceTriangle {
+                
+kind: "triangle";
+                
+sideLength: number;
+                
+}
+                
+ 
+                
+typeShape = Circle | Square | Triangle;
+                
+ 
+                
+functiongetArea(shape: Shape) {
+                
+switch (shape.kind) {
+                
+case"circle":
+                
+returnMath.PI * shape.radius ** 2;
+                
+case"square":
+                
+returnshape.sideLength ** 2;
+                
+default:
+                
+const_exhaustiveCheck: never = shape;
+Type 'Triangle' is not assignable to type 'never'.2322Type 'Triangle' is not assignable to type 'never'.
+                
+return_exhaustiveCheck;
+                
+  }
+                
+}
+Try./typescript-play.txt
+          
+
+
+ON THIS PAGE
+
+ * typeof type guards [./typescript-narrowing.txt]
+ * Truthiness narrowing [./typescript-narrowing.txt]
+ * Equality narrowing [./typescript-narrowing.txt]
+ * The in operator narrowing [./typescript-narrowing.txt]
+ * instanceof narrowing [./typescript-narrowing.txt]
+ * Assignments [./typescript-narrowing.txt]
+ * Control flow analysis [./typescript-narrowing.txt]
+ * Using type predicates [./typescript-narrowing.txt]
+ * Assertion functions [./typescript-narrowing.txt]
+ * Discriminated unions [./typescript-narrowing.txt]
+ * The never type [./typescript-narrowing.txt]
+ * Exhaustiveness checking [./typescript-narrowing.txt]
+
+
+IS THIS PAGE HELPFUL?
+
+YesNo
+Previous
+
+
+EVERYDAY TYPES
+
+The language primitives.
+
+[./typescript-everyday-types.txt]
+
+Next
+
+
+MORE ON FUNCTIONS
+
+Learn about how Functions work in TypeScript.
+
+[./typescript-functions.txt]
+
+The TypeScript docs are an open source project. Help us improve these pagesby
+sending a Pull Request
+[https://github.com/microsoft/TypeScript-Website/blob/v2/packages/documentation/copy/en/handbook-v2/Narrowing.md]❤
+
+
+Contributors to this page:
+
+RC
+OT
+SB
+AB
+DR
+30+

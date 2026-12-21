@@ -1,0 +1,223 @@
+X-TRANSITION
+
+Alpine provides a robust transitions utility out of the box. With a
+fewx-transitiondirectives, you can create smooth transitions between when an
+element is shown or hidden.
+
+There are two primary ways to handle transitions in Alpine:
+
+ * The Transition Helper [./alpinejs-transition.txt]
+ * Applying CSS Classes [./alpinejs-transition.txt]
+
+
+THE TRANSITION HELPER [./alpinejs-transition.txt]
+
+The simplest way to achieve a transition using Alpine is by addingx-transitionto
+an element withx-showon it. For example:
+
+
+      
+<divx-data="{ open: false }">
+      
+    <button @click="open =! open">Toggle</button>
+      
+ 
+      
+    <divx-show="open"x-transition>
+      
+        Hello 👋
+      
+    </div>
+      
+</div>
+
+
+Toggle
+Hello 👋
+
+As you can see, by default,x-transitionapplies pleasant transition defaults to
+fade and scale the revealing element.
+
+You can override these defaults with modifiers attached tox-transition. Let's
+take a look at those.
+
+
+CUSTOMIZING DURATION [./alpinejs-transition.txt]
+
+Initially, the duration is set to be 150 milliseconds when entering, and 75
+milliseconds when leaving.
+
+You can configure the duration you want for a transition with
+the.durationmodifier:
+
+
+      
+<div ... x-transition.duration.500ms>
+
+
+The above<div>will transition for 500 milliseconds when entering, and 500
+milliseconds when leaving.
+
+If you wish to customize the durations specifically for entering and leaving,
+you can do that like so:
+
+
+      
+<div ...
+      
+x-transition:enter.duration.500ms
+      
+x-transition:leave.duration.400ms
+      
+>
+
+
+> Despite not being included in the above snippet,x-transitioncannot be used if
+> no parent element hasx-datadefined.→ Read more aboutx-data
+> [./alpinejs-data.txt]
+
+
+CUSTOMIZING DELAY [./alpinejs-transition.txt]
+
+You can delay a transition using the.delaymodifier like so:
+
+
+      
+<div ... x-transition.delay.50ms>
+
+
+The above example will delay the transition and in and out of the element by 50
+milliseconds.
+
+
+CUSTOMIZING OPACITY [./alpinejs-transition.txt]
+
+By default, Alpine'sx-transitionapplies both a scale and opacity transition to
+achieve a "fade" effect.
+
+If you wish to only apply the opacity transition (no scale), you can accomplish
+that like so:
+
+
+      
+<div ... x-transition.opacity>
+
+
+
+CUSTOMIZING SCALE [./alpinejs-transition.txt]
+
+Similar to the.opacitymodifier, you can configurex-transitionto ONLY scale (and
+not transition opacity as well) like so:
+
+
+      
+<div ... x-transition.scale>
+
+
+The.scalemodifier also offers the ability to configure its scale values AND its
+origin values:
+
+
+      
+<div ... x-transition.scale.80>
+
+
+The above snippet will scale the element up and down by 80%.
+
+Again, you may customize these values separately for enter and leaving
+transitions like so:
+
+
+      
+<div ...
+      
+x-transition:enter.scale.80
+      
+x-transition:leave.scale.90
+      
+>
+
+
+To customize the origin of the scale transition, you can use the.originmodifier:
+
+
+      
+<div ... x-transition.scale.origin.top>
+
+
+Now the scale will be applied using the top of the element as the origin,
+instead of the center by default.
+
+Like you may have guessed, the possible values for this customization
+are:top,bottom,left, andright.
+
+If you wish, you can also combine two origin values. For example, if you want
+the origin of the scale to be "top right", you can use:.origin.top.rightas the
+modifier.
+
+
+APPLYING CSS CLASSES [./alpinejs-transition.txt]
+
+For direct control over exactly what goes into your transitions, you can apply
+CSS classes at different stages of the transition.
+
+> The following examples useTailwindCSS
+> [https://tailwindcss.com/docs/transition-property]utility classes.
+
+
+      
+<divx-data="{ open: false }">
+      
+    <button @click="open =! open">Toggle</button>
+      
+ 
+      
+    <div
+      
+x-show="open"
+      
+x-transition:enter="transition ease-out duration-300"
+      
+x-transition:enter-start="opacity-0 scale-90"
+      
+x-transition:enter-end="opacity-100 scale-100"
+      
+x-transition:leave="transition ease-in duration-300"
+      
+x-transition:leave-start="opacity-100 scale-100"
+      
+x-transition:leave-end="opacity-0 scale-90"
+      
+    >Hello 👋</div>
+      
+</div>
+
+
+Toggle
+Hello 👋
+
+DIRECTIVE      DESCRIPTION
+:enter         Applied during the entire entering phase.
+:enter-start   Added before element is inserted, removed one frame after
+               element is inserted.
+:enter-end     Added one frame after element is inserted (at the same
+               timeenter-startis removed), removed when
+               transition/animation finishes.
+:leave         Applied during the entire leaving phase.
+:leave-start   Added immediately when a leaving transition is triggered,
+               removed after one frame.
+:leave-end     Added one frame after a leaving transition is triggered (at
+               the same timeleave-startis removed), removed when the
+               transition/animation finishes.
+
+Ecosystem sponsor
+
+Postmark delivers your app's transactional and broadcast email fast, with
+industry-leading deliverability and the tools developers need to see exactly
+what happened to every message.
+
+postmarkapp.com → [https://postmarkapp.com]
+← x-for [./alpinejs-for.txt]
+x-effect → [./alpinejs-effect.txt]
+
+Code highlighting provided byTorchlight [https://torchlight.dev]

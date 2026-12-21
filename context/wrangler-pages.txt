@@ -1,0 +1,1022 @@
+1. Home [./wrangler-index.txt]
+ 2. /Workers [./wrangler-workers.txt]
+ 3. / …
+    Wrangler [./wrangler-wrangler.txt]
+ 4. /Commands [./wrangler-commands-2.txt]
+ 5. /Pages
+
+
+PAGES
+
+Last updatedNov 30, 2026Copy as MarkdownView as Markdown [index.md]Agent setup
+[./wrangler-agent-setup.txt]
+
+
+ConfigureCloudflare Pages [https://developers.cloudflare.com/pages/]using
+Wrangler.
+
+Note
+
+For new static and full-stack web projects, Cloudflare recommendsCloudflare
+Workers [./wrangler-static-assets.txt]withwrangler deploy
+[./wrangler-workers-3.txt]. If you have an existing Pages project and want to
+move to Workers, refer to thePages to Workers migration guide
+[./wrangler-migrate-from-pages.txt].
+
+
+PAGES DEV
+
+Develop your full-stack Pages application locally
+
+npmyarnpnpm
+
+npx wrangler pages dev [DIRECTORY] [COMMAND]
+
+yarn wrangler pages dev [DIRECTORY] [COMMAND]
+
+pnpm wrangler pages dev [DIRECTORY] [COMMAND]
+
+ * [DIRECTORY]string
+   
+   The directory of static assets to serve
+
+ * [COMMAND]string
+   
+   The proxy command to run [deprecated]
+
+ * --compatibility-datestring
+   
+   Date to use for compatibility checks
+
+ * --compatibility-flagsstringalias: --compatibility-flag
+   
+   Flags to use for compatibility checks
+
+ * --ipstring
+   
+   The IP address to listen on
+
+ * --portnumber
+   
+   The port to listen on (serve from)
+
+ * --inspector-portnumber
+   
+   Port for devtools to connect to
+
+ * --proxynumber
+   
+   The port to proxy (where the static assets are served)
+
+ * --script-pathstring
+   
+   The location of the single Worker script if not using functions [default:
+   _worker.js]
+
+ * --no-bundleboolean
+   
+   Whether to run bundling on_worker.js
+
+ * --bindingarrayalias: --b
+   
+   Bind variable/secret (KEY=VALUE)
+
+ * --kvarrayalias: --k
+   
+   KV namespace to bind (--kv KV_BINDING)
+
+ * --d1array
+   
+   D1 database to bind (--d1 D1_BINDING)
+
+ * --doarrayalias: --o
+   
+   Durable Object to bind (--do DO_BINDING=CLASS_NAME@SCRIPT_NAME)
+
+ * --r2array
+   
+   R2 bucket to bind (--r2 R2_BINDING)
+
+ * --aistring
+   
+   AI to bind (--ai AI_BINDING)
+
+ * --version-metadatastring
+   
+   Worker Version metadata (--version-metadata VERSION_METADATA_BINDING)
+
+ * --servicearray
+   
+   Service to bind (--service SERVICE=SCRIPT_NAME)
+
+ * --live-reloadbooleandefault: false
+   
+   Auto reload HTML pages when change is detected
+
+ * --local-protocol"http" | "https"
+   
+   Protocol to listen to requests on, defaults to http.
+
+ * --https-key-pathstring
+   
+   Path to a custom certificate key
+
+ * --https-cert-pathstring
+   
+   Path to a custom certificate
+
+ * --persist-tostring
+   
+   Specify directory to use for local persistence (defaults to .wrangler/state)
+
+ * --log-level"debug" | "info" | "log" | "warn" | "error" | "none"
+   
+   Specify logging level
+
+ * --show-interactive-dev-sessionboolean
+   
+   Show interactive dev session (defaults to true if the terminal supports
+   interactivity)
+
+Global flags
+
+ * --vbooleanalias: --version
+   
+   Show version number
+
+ * --cwdstring
+   
+   Run as if Wrangler was started in the specified directory instead of the
+   current working directory
+
+ * --configstringalias: --c
+   
+   Path to Wrangler configuration file
+
+ * --envstringalias: --e
+   
+   Environment to use for operations, and for selecting .env and .dev.vars files
+
+ * --env-filestring
+   
+   Path to an .env file to load - can be specified multiple times - values from
+   earlier files are overridden by values in later files
+
+ * --install-skillsbooleandefault: false
+   
+   Install Cloudflare skills for detected AI coding agents before running the
+   command
+
+ * --profilestring
+   
+   Use a specific auth profile
+
+
+PAGES FUNCTIONS BUILD
+
+Compile a folder of Pages Functions into a single Worker
+
+npmyarnpnpm
+
+npx wrangler pages functions build [DIRECTORY]
+
+yarn wrangler pages functions build [DIRECTORY]
+
+pnpm wrangler pages functions build [DIRECTORY]
+
+ * [DIRECTORY]stringdefault: functions
+   
+   The directory of Pages Functions
+
+ * --outfilestring
+   
+   The location of the output Worker script
+
+ * --outdirstring
+   
+   Output directory for the bundled Worker
+
+ * --output-config-pathstring
+   
+   The location for the output config file
+
+ * --build-metadata-pathstring
+   
+   The location for the build metadata file
+
+ * --project-directorystring
+   
+   The location of the Pages project
+
+ * --output-routes-pathstring
+   
+   The location for the output _routes.json file
+
+ * --minifybooleandefault: false
+   
+   Minify the output Worker script
+
+ * --sourcemapbooleandefault: false
+   
+   Generate a sourcemap for the output Worker script
+
+ * --fallback-servicestringdefault: ASSETS
+   
+   The service to fallback to at the end of thenextchain. Setting to '' will
+   fallback to the globalfetch.
+
+ * --watchbooleandefault: false
+   
+   Watch for changes to the functions and automatically rebuild the Worker
+   script
+
+ * --pluginbooleandefault: false
+   
+   Build a plugin rather than a Worker script
+
+ * --build-output-directorystring
+   
+   The directory to output static assets to
+
+ * --compatibility-datestring
+   
+   Date to use for compatibility checks
+
+ * --compatibility-flagsstringalias: --compatibility-flag
+   
+   Flags to use for compatibility checks
+
+ * --externalstring
+   
+   A list of module imports to exclude from bundling
+
+ * --metafilestring
+   
+   Path to output build metadata from esbuild. If flag is used without a path,
+   defaults to 'bundle-meta.json' inside the directory specified by --outdir.
+
+Global flags
+
+ * --vbooleanalias: --version
+   
+   Show version number
+
+ * --cwdstring
+   
+   Run as if Wrangler was started in the specified directory instead of the
+   current working directory
+
+ * --configstringalias: --c
+   
+   Path to Wrangler configuration file
+
+ * --envstringalias: --e
+   
+   Environment to use for operations, and for selecting .env and .dev.vars files
+
+ * --env-filestring
+   
+   Path to an .env file to load - can be specified multiple times - values from
+   earlier files are overridden by values in later files
+
+ * --install-skillsbooleandefault: false
+   
+   Install Cloudflare skills for detected AI coding agents before running the
+   command
+
+ * --profilestring
+   
+   Use a specific auth profile
+
+
+PAGES PROJECT LIST
+
+List your Cloudflare Pages projects
+
+npmyarnpnpm
+
+npx wrangler pages project list
+
+yarn wrangler pages project list
+
+pnpm wrangler pages project list
+
+ * --jsonbooleandefault: false
+   
+   Return output as JSON
+
+Global flags
+
+ * --vbooleanalias: --version
+   
+   Show version number
+
+ * --cwdstring
+   
+   Run as if Wrangler was started in the specified directory instead of the
+   current working directory
+
+ * --configstringalias: --c
+   
+   Path to Wrangler configuration file
+
+ * --envstringalias: --e
+   
+   Environment to use for operations, and for selecting .env and .dev.vars files
+
+ * --env-filestring
+   
+   Path to an .env file to load - can be specified multiple times - values from
+   earlier files are overridden by values in later files
+
+ * --install-skillsbooleandefault: false
+   
+   Install Cloudflare skills for detected AI coding agents before running the
+   command
+
+ * --profilestring
+   
+   Use a specific auth profile
+
+
+PAGES PROJECT CREATE
+
+Create a new Cloudflare Pages project
+
+npmyarnpnpm
+
+npx wrangler pages project create <PROJECT-NAME>
+
+yarn wrangler pages project create <PROJECT-NAME>
+
+pnpm wrangler pages project create <PROJECT-NAME>
+
+ * <PROJECT-NAME>stringrequired
+   
+   The name of your Pages project
+
+ * --production-branchstring
+   
+   The name of the production branch of your project
+
+ * --compatibility-flagsstringalias: --compatibility-flag
+   
+   Flags to use for compatibility checks
+
+ * --compatibility-datestring
+   
+   Date to use for compatibility checks
+
+Global flags
+
+ * --vbooleanalias: --version
+   
+   Show version number
+
+ * --cwdstring
+   
+   Run as if Wrangler was started in the specified directory instead of the
+   current working directory
+
+ * --configstringalias: --c
+   
+   Path to Wrangler configuration file
+
+ * --envstringalias: --e
+   
+   Environment to use for operations, and for selecting .env and .dev.vars files
+
+ * --env-filestring
+   
+   Path to an .env file to load - can be specified multiple times - values from
+   earlier files are overridden by values in later files
+
+ * --install-skillsbooleandefault: false
+   
+   Install Cloudflare skills for detected AI coding agents before running the
+   command
+
+ * --profilestring
+   
+   Use a specific auth profile
+
+
+PAGES PROJECT DELETE
+
+Delete a Cloudflare Pages project
+
+npmyarnpnpm
+
+npx wrangler pages project delete <PROJECT-NAME>
+
+yarn wrangler pages project delete <PROJECT-NAME>
+
+pnpm wrangler pages project delete <PROJECT-NAME>
+
+ * <PROJECT-NAME>stringrequired
+   
+   The name of your Pages project
+
+ * --yesbooleanalias: --y
+   
+   Answer "yes" to confirm project deletion
+
+Global flags
+
+ * --vbooleanalias: --version
+   
+   Show version number
+
+ * --cwdstring
+   
+   Run as if Wrangler was started in the specified directory instead of the
+   current working directory
+
+ * --configstringalias: --c
+   
+   Path to Wrangler configuration file
+
+ * --envstringalias: --e
+   
+   Environment to use for operations, and for selecting .env and .dev.vars files
+
+ * --env-filestring
+   
+   Path to an .env file to load - can be specified multiple times - values from
+   earlier files are overridden by values in later files
+
+ * --install-skillsbooleandefault: false
+   
+   Install Cloudflare skills for detected AI coding agents before running the
+   command
+
+ * --profilestring
+   
+   Use a specific auth profile
+
+
+PAGES DEPLOYMENT LIST
+
+List deployments in your Cloudflare Pages project
+
+npmyarnpnpm
+
+npx wrangler pages deployment list
+
+yarn wrangler pages deployment list
+
+pnpm wrangler pages deployment list
+
+ * --project-namestring
+   
+   The name of the project you would like to list deployments for
+
+ * --environmentstring
+   
+   Environment type to list deployments for
+
+ * --jsonbooleandefault: false
+   
+   Return output as JSON
+
+Global flags
+
+ * --vbooleanalias: --version
+   
+   Show version number
+
+ * --cwdstring
+   
+   Run as if Wrangler was started in the specified directory instead of the
+   current working directory
+
+ * --configstringalias: --c
+   
+   Path to Wrangler configuration file
+
+ * --envstringalias: --e
+   
+   Environment to use for operations, and for selecting .env and .dev.vars files
+
+ * --env-filestring
+   
+   Path to an .env file to load - can be specified multiple times - values from
+   earlier files are overridden by values in later files
+
+ * --install-skillsbooleandefault: false
+   
+   Install Cloudflare skills for detected AI coding agents before running the
+   command
+
+ * --profilestring
+   
+   Use a specific auth profile
+
+
+PAGES DEPLOYMENT TAIL
+
+Start a tailing session for a project's deployment and livestream logs from your
+Functions
+
+npmyarnpnpm
+
+npx wrangler pages deployment tail [DEPLOYMENT]
+
+yarn wrangler pages deployment tail [DEPLOYMENT]
+
+pnpm wrangler pages deployment tail [DEPLOYMENT]
+
+ * [DEPLOYMENT]string
+   
+   (Optional) ID or URL of the deployment to tail. Specify by environment if
+   deployment ID is unknown.
+
+ * --project-namestring
+   
+   The name of the project you would like to tail
+
+ * --environmentstringdefault: production
+   
+   When not providing a specific deployment ID, specifying environment will grab
+   the latest production or preview deployment
+
+ * --formatstring
+   
+   The format of log entries
+
+ * --status"ok" | "error" | "canceled"
+   
+   Filter by invocation status
+
+ * --headerstring
+   
+   Filter by HTTP header
+
+ * --methodstring
+   
+   Filter by HTTP method
+
+ * --searchstring
+   
+   Filter by a text match in console.log messages
+
+ * --sampling-ratenumber
+   
+   Adds a percentage of requests to log sampling rate
+
+ * --ipstring
+   
+   Filter by the IP address the request originates from. Use "self" to filter
+   for your own IP
+
+Global flags
+
+ * --vbooleanalias: --version
+   
+   Show version number
+
+ * --cwdstring
+   
+   Run as if Wrangler was started in the specified directory instead of the
+   current working directory
+
+ * --configstringalias: --c
+   
+   Path to Wrangler configuration file
+
+ * --envstringalias: --e
+   
+   Environment to use for operations, and for selecting .env and .dev.vars files
+
+ * --env-filestring
+   
+   Path to an .env file to load - can be specified multiple times - values from
+   earlier files are overridden by values in later files
+
+ * --install-skillsbooleandefault: false
+   
+   Install Cloudflare skills for detected AI coding agents before running the
+   command
+
+ * --profilestring
+   
+   Use a specific auth profile
+
+
+PAGES DEPLOYMENT DELETE
+
+Delete a deployment in your Cloudflare Pages project
+
+npmyarnpnpm
+
+npx wrangler pages deployment delete <DEPLOYMENT-ID>
+
+yarn wrangler pages deployment delete <DEPLOYMENT-ID>
+
+pnpm wrangler pages deployment delete <DEPLOYMENT-ID>
+
+ * <DEPLOYMENT-ID>stringrequired
+   
+   The ID of the deployment to delete
+
+ * --project-namestring
+   
+   The name of the project the deployment belongs to
+
+ * --forcebooleanalias: --fdefault: false
+   
+   Delete even if the deployment has an active alias
+
+Global flags
+
+ * --vbooleanalias: --version
+   
+   Show version number
+
+ * --cwdstring
+   
+   Run as if Wrangler was started in the specified directory instead of the
+   current working directory
+
+ * --configstringalias: --c
+   
+   Path to Wrangler configuration file
+
+ * --envstringalias: --e
+   
+   Environment to use for operations, and for selecting .env and .dev.vars files
+
+ * --env-filestring
+   
+   Path to an .env file to load - can be specified multiple times - values from
+   earlier files are overridden by values in later files
+
+ * --install-skillsbooleandefault: false
+   
+   Install Cloudflare skills for detected AI coding agents before running the
+   command
+
+ * --profilestring
+   
+   Use a specific auth profile
+
+
+PAGES DEPLOY
+
+Deploy a directory of static assets as a Pages deployment
+
+npmyarnpnpm
+
+npx wrangler pages deploy [DIRECTORY]
+
+yarn wrangler pages deploy [DIRECTORY]
+
+pnpm wrangler pages deploy [DIRECTORY]
+
+ * [DIRECTORY]string
+   
+   The directory of static files to upload
+
+ * --project-namestring
+   
+   The name of the project you want to deploy to
+
+ * --branchstring
+   
+   The name of the branch you want to deploy to
+
+ * --commit-hashstring
+   
+   The SHA to attach to this deployment
+
+ * --commit-messagestring
+   
+   The commit message to attach to this deployment
+
+ * --commit-dirtyboolean
+   
+   Whether or not the workspace should be considered dirty for this deployment
+
+ * --skip-cachingboolean
+   
+   Skip asset caching which speeds up builds
+
+ * --no-bundleboolean
+   
+   Whether to run bundling on_worker.jsbefore deploying
+
+ * --upload-source-mapsbooleandefault: false
+   
+   Whether to upload any server-side sourcemaps with this deployment
+
+Global flags
+
+ * --vbooleanalias: --version
+   
+   Show version number
+
+ * --cwdstring
+   
+   Run as if Wrangler was started in the specified directory instead of the
+   current working directory
+
+ * --configstringalias: --c
+   
+   Path to Wrangler configuration file
+
+ * --envstringalias: --e
+   
+   Environment to use for operations, and for selecting .env and .dev.vars files
+
+ * --env-filestring
+   
+   Path to an .env file to load - can be specified multiple times - values from
+   earlier files are overridden by values in later files
+
+ * --install-skillsbooleandefault: false
+   
+   Install Cloudflare skills for detected AI coding agents before running the
+   command
+
+ * --profilestring
+   
+   Use a specific auth profile
+
+
+PAGES SECRET PUT
+
+Create or update a secret variable for a Pages project
+
+npmyarnpnpm
+
+npx wrangler pages secret put <KEY>
+
+yarn wrangler pages secret put <KEY>
+
+pnpm wrangler pages secret put <KEY>
+
+ * <KEY>stringrequired
+   
+   The variable name to be accessible in the Pages project
+
+ * --project-namestringaliases: --project
+   
+   The name of your Pages project
+
+Global flags
+
+ * --vbooleanalias: --version
+   
+   Show version number
+
+ * --cwdstring
+   
+   Run as if Wrangler was started in the specified directory instead of the
+   current working directory
+
+ * --configstringalias: --c
+   
+   Path to Wrangler configuration file
+
+ * --envstringalias: --e
+   
+   Environment to use for operations, and for selecting .env and .dev.vars files
+
+ * --env-filestring
+   
+   Path to an .env file to load - can be specified multiple times - values from
+   earlier files are overridden by values in later files
+
+ * --install-skillsbooleandefault: false
+   
+   Install Cloudflare skills for detected AI coding agents before running the
+   command
+
+ * --profilestring
+   
+   Use a specific auth profile
+
+
+PAGES SECRET BULK
+
+Bulk upload secrets for a Pages project
+
+npmyarnpnpm
+
+npx wrangler pages secret bulk [FILE]
+
+yarn wrangler pages secret bulk [FILE]
+
+pnpm wrangler pages secret bulk [FILE]
+
+ * [FILE]string
+   
+   The file of key-value pairs to upload, as JSON in form {"key": value, ...} or
+   .dev.vars file in the form KEY=VALUE
+
+ * --project-namestringaliases: --project
+   
+   The name of your Pages project
+
+Global flags
+
+ * --vbooleanalias: --version
+   
+   Show version number
+
+ * --cwdstring
+   
+   Run as if Wrangler was started in the specified directory instead of the
+   current working directory
+
+ * --configstringalias: --c
+   
+   Path to Wrangler configuration file
+
+ * --envstringalias: --e
+   
+   Environment to use for operations, and for selecting .env and .dev.vars files
+
+ * --env-filestring
+   
+   Path to an .env file to load - can be specified multiple times - values from
+   earlier files are overridden by values in later files
+
+ * --install-skillsbooleandefault: false
+   
+   Install Cloudflare skills for detected AI coding agents before running the
+   command
+
+ * --profilestring
+   
+   Use a specific auth profile
+
+
+PAGES SECRET DELETE
+
+Delete a secret variable from a Pages project
+
+npmyarnpnpm
+
+npx wrangler pages secret delete <KEY>
+
+yarn wrangler pages secret delete <KEY>
+
+pnpm wrangler pages secret delete <KEY>
+
+ * <KEY>stringrequired
+   
+   The variable name to be accessible in the Pages project
+
+ * --project-namestringaliases: --project
+   
+   The name of your Pages project
+
+Global flags
+
+ * --vbooleanalias: --version
+   
+   Show version number
+
+ * --cwdstring
+   
+   Run as if Wrangler was started in the specified directory instead of the
+   current working directory
+
+ * --configstringalias: --c
+   
+   Path to Wrangler configuration file
+
+ * --envstringalias: --e
+   
+   Environment to use for operations, and for selecting .env and .dev.vars files
+
+ * --env-filestring
+   
+   Path to an .env file to load - can be specified multiple times - values from
+   earlier files are overridden by values in later files
+
+ * --install-skillsbooleandefault: false
+   
+   Install Cloudflare skills for detected AI coding agents before running the
+   command
+
+ * --profilestring
+   
+   Use a specific auth profile
+
+
+PAGES SECRET LIST
+
+List all secrets for a Pages project
+
+npmyarnpnpm
+
+npx wrangler pages secret list
+
+yarn wrangler pages secret list
+
+pnpm wrangler pages secret list
+
+ * --project-namestringaliases: --project
+   
+   The name of your Pages project
+
+Global flags
+
+ * --vbooleanalias: --version
+   
+   Show version number
+
+ * --cwdstring
+   
+   Run as if Wrangler was started in the specified directory instead of the
+   current working directory
+
+ * --configstringalias: --c
+   
+   Path to Wrangler configuration file
+
+ * --envstringalias: --e
+   
+   Environment to use for operations, and for selecting .env and .dev.vars files
+
+ * --env-filestring
+   
+   Path to an .env file to load - can be specified multiple times - values from
+   earlier files are overridden by values in later files
+
+ * --install-skillsbooleandefault: false
+   
+   Install Cloudflare skills for detected AI coding agents before running the
+   command
+
+ * --profilestring
+   
+   Use a specific auth profile
+
+
+PAGES DOWNLOAD CONFIG
+
+
+Experimental
+
+Download your Pages project config as a Wrangler configuration file
+
+npmyarnpnpm
+
+npx wrangler pages download config [PROJECTNAME]
+
+yarn wrangler pages download config [PROJECTNAME]
+
+pnpm wrangler pages download config [PROJECTNAME]
+
+ * [PROJECTNAME]string
+   
+   The Pages project to download
+
+ * --forceboolean
+   
+   Overwrite an existing Wrangler configuration file without prompting
+
+Global flags
+
+ * --vbooleanalias: --version
+   
+   Show version number
+
+ * --cwdstring
+   
+   Run as if Wrangler was started in the specified directory instead of the
+   current working directory
+
+ * --configstringalias: --c
+   
+   Path to Wrangler configuration file
+
+ * --envstringalias: --e
+   
+   Environment to use for operations, and for selecting .env and .dev.vars files
+
+ * --env-filestring
+   
+   Path to an .env file to load - can be specified multiple times - values from
+   earlier files are overridden by values in later files
+
+ * --install-skillsbooleandefault: false
+   
+   Install Cloudflare skills for detected AI coding agents before running the
+   command
+
+ * --profilestring
+   
+   Use a specific auth profile
+
+PreviousKV [./wrangler-kv-2.txt]NextQueues [./wrangler-queues-2.txt]
+
+Was this helpful?
+
+YesNo
+Edit page
+[https://github.com/cloudflare/cloudflare-docs/edit/production/src/content/docs/workers/wrangler/commands/pages.mdx]Report
+issue [https://github.com/cloudflare/cloudflare-docs/issues/new/choose]

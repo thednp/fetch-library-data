@@ -1,0 +1,295 @@
+1.  Introduction
+      1. What is Lit? [./lit-docs.txt]
+      2. Getting Started [./lit-getting-started.txt]
+
+ 2.  Components
+      1. Overview [./lit-overview.txt]
+      2. Defining [./lit-defining.txt]
+      3. Rendering [./lit-rendering.txt]
+      4. Reactive properties [./lit-properties.txt]
+      5. Styles [./lit-styles.txt]
+      6. Lifecycle [./lit-lifecycle.txt]
+      7. Shadow DOM [./lit-shadow-dom.txt]
+      8. Events [./lit-events.txt]
+      9. Decorators [./lit-decorators.txt]
+
+ 3.  Templates
+      1. Overview [./lit-overview-2.txt]
+      2. Expressions [./lit-expressions.txt]
+      3. Conditionals [./lit-conditionals.txt]
+      4. Lists [./lit-lists.txt]
+      5. Built-in directives [./lit-directives.txt]
+      6. Custom directives [./lit-custom-directives.txt]
+
+ 4.  Composition
+      1. Overview [./lit-overview-3.txt]
+      2. Component composition [./lit-component-composition.txt]
+      3. Mixins [./lit-mixins.txt]
+      4. Controllers [./lit-controllers.txt]
+
+ 5.  Managing Data
+      1. Context [./lit-context.txt]
+      2. Async Tasks [./lit-task.txt]
+      3. Signals [./lit-signals.txt]
+
+ 6.  Tools and workflows
+      1. Overview [./lit-overview-4.txt]
+      2. Requirements [./lit-requirements.txt]
+      3. Development [./lit-development.txt]
+      4. Testing [./lit-testing.txt]
+      5. Publishing [./lit-publishing.txt]
+      6. Production [./lit-production.txt]
+      7. Starter kits [./lit-starter-kits.txt]
+      8. Adding Lit [./lit-adding-lit.txt]
+
+ 7.  Server rendering
+      1. Overview [./lit-overview-5.txt]
+      2. Server usage [./lit-server-usage.txt]
+      3. Client usage [./lit-client-usage.txt]
+      4. Authoring components [./lit-authoring.txt]
+      5. DOM emulation [./lit-dom-emulation.txt]
+
+ 8.  Frameworks
+      1. React [./lit-react.txt]
+
+ 9.  Localization
+      1. Overview [./lit-overview-6.txt]
+      2. Runtime mode [./lit-runtime-mode.txt]
+      3. Transform mode [./lit-transform-mode.txt]
+      4. CLI and config [./lit-cli-and-config.txt]
+      5. Best practices [./lit-best-practices.txt]
+
+ 10. API
+      1.  LitElement [./lit-litelement.txt]
+      2.  ReactiveElement [./lit-reactiveelement.txt]
+      3.  Templates [./lit-templates.txt]
+      4.  Styles [./lit-styles-2.txt]
+      5.  Decorators [./lit-decorators-2.txt]
+      6.  Directives [./lit-directives-2.txt]
+      7.  Custom directives [./lit-custom-directives-2.txt]
+      8.  Static HTML [./lit-static-html.txt]
+      9.  Controllers [./lit-controllers-2.txt]
+      10. Misc [./lit-misc.txt]
+
+ 11. Releases
+      1. Lit 3 upgrade guide [./lit-upgrade.txt]
+
+ 12. Related libraries
+      1. Standalone lit-html [./lit-standalone-templates.txt]
+      2. Lit Labs [./lit-labs.txt]
+
+ 13. Resources
+      1. Community [./lit-community.txt]
+
+
+CONTENTS: LOCALIZATION CLI AND CONFIG [./lit-cli-and-config.txt]
+
+ 1. CLI [./lit-cli-and-config.txt]
+    1. Commands [./lit-cli-and-config.txt]
+    2. Flags [./lit-cli-and-config.txt]
+ 2. Config file [./lit-cli-and-config.txt]
+    1. General settings [./lit-cli-and-config.txt]
+    2. Runtime mode settings [./lit-cli-and-config.txt]
+    3. Transform mode settings [./lit-cli-and-config.txt]
+    4. XLIFF mode settings [./lit-cli-and-config.txt]
+    5. XLB mode settings [./lit-cli-and-config.txt]
+
+
+LOCALIZATION CLI AND CONFIG
+
+
+CONTENTS
+
+ 1. CLI [./lit-cli-and-config.txt]
+    1. Commands [./lit-cli-and-config.txt]
+    2. Flags [./lit-cli-and-config.txt]
+ 2. Config file [./lit-cli-and-config.txt]
+    1. General settings [./lit-cli-and-config.txt]
+    2. Runtime mode settings [./lit-cli-and-config.txt]
+    3. Transform mode settings [./lit-cli-and-config.txt]
+    4. XLIFF mode settings [./lit-cli-and-config.txt]
+    5. XLB mode settings [./lit-cli-and-config.txt]
+
+
+CLI
+
+Permalink to “CLI” [./lit-cli-and-config.txt]
+
+
+        
+          
+lit-localize command [--flags]
+        
+
+
+
+COMMANDS
+
+Permalink to “Commands” [./lit-cli-and-config.txt]
+
+
+COMMAND   DESCRIPTION
+extract   Extractmsgcalls from all input files and create or update
+          XLIFF (.xlf) files.
+build     Incorporate translations back into your app using the
+          configuredmode [./lit-overview-6.txt].
+
+
+FLAGS
+
+Permalink to “Flags” [./lit-cli-and-config.txt]
+
+
+FLAG       DESCRIPTION
+--help     Display help about usage.
+--config   Path to JSONconfig file [./lit-cli-and-config.txt]. Defaults
+           to./lit-localize.json
+
+
+CONFIG FILE
+
+Permalink to “Config file” [./lit-cli-and-config.txt]
+
+
+GENERAL SETTINGS
+
+Permalink to “General settings” [./lit-cli-and-config.txt]
+
+All file paths are relative to the location of the config file.
+
+sourceLocale string
+
+Required
+
+Locale code that templates in the source code are written in.
+
+targetLocales string[]
+
+Required (can be empty)
+
+Locale codes that templates will be localized to.
+
+inputFiles string[]
+
+Required unlesstsConfigis specified
+
+Array of filenames orglob
+[https://github.com/mrmlnc/fast-glob#pattern-syntax]patterns matching the
+JavaScript or TypeScript files to extract messages from.
+
+If bothtsConfigandinputFilesare specified, theninputFilestakes precedence.
+
+tsConfig string
+
+Required unlessinputFilesis specified
+
+Path to atsconfig.jsonorjsconfig.jsonfile that describes the JavaScript or
+TypeScript files from which messages will be extracted, and also the compiler
+options that will be used when building for transform mode.
+
+If bothtsConfigandinputFilesare specified, theninputFilestakes precedence.
+
+output.mode "transform" | "runtime"
+
+Required
+
+What kind of output should be produced. Seemodes [./lit-overview-6.txt].
+
+output.localeCodesModule string
+
+Optional
+
+Filepath for a generated JavaScript or TypeScript module that
+exportssourceLocale,targetLocales, andallLocalesusing the locale codes from your
+config file. Use to keep your config file and client config in sync.
+
+This path should end with either".js"or".ts". If it ends with".js"it will be
+emitted as a JavaScript module. If it ends with".ts"it will be emitted as a
+TypeScript module.
+
+interchange.format "xliff" | "xlb"
+
+Required
+
+Data format to be consumed by your localization process. Options:
+
+ * "xliff":XLIFF 1.2
+   [https://docs.oasis-open.org/xliff/v1.2/os/xliff-core.html]XML format
+ * "xlb": Google-internal XML format
+
+
+
+
+RUNTIME MODE SETTINGS
+
+Permalink to “Runtime mode settings” [./lit-cli-and-config.txt]
+output.outputDir string
+
+Required
+
+Output directory for generated modules. A<locale>.[js|ts]file is generated for
+eachtargetLocale. Each file is a module that exports the translations for that
+locale, keyed by message ID.
+
+output.language "js" | "ts"
+
+Defaults to"js", or"ts"iftsConfigwas specified.
+
+Language to generate modules in.
+
+
+TRANSFORM MODE SETTINGS
+
+Permalink to “Transform mode settings” [./lit-cli-and-config.txt]
+output.outputDir string
+
+Required unlesstsConfigis specified, in which case it defaults to that
+file'soutDir. If both are specified, this field takes precedence.
+
+Output directory for generated modules. A subdirectory is created for each
+locale within this directory, each containing a full build of the project for
+that locale.
+
+
+XLIFF MODE SETTINGS
+
+Permalink to “XLIFF mode settings” [./lit-cli-and-config.txt]
+interchange.xliffDir string
+
+Required with"mode": "xliff"
+
+Directory on disk to read/write.xlfXML files. For each target locale, the
+path<xliffDir>/<locale>.xlfwill be used.
+
+interchange.placeholderStyle "x" | "ph"
+
+Defaults to"x"
+
+How to represent placeholders containing HTML markup and dynamic expressions.
+Different localization tools and services have varying support for placeholder
+syntax.
+
+
+XLB MODE SETTINGS
+
+Permalink to “XLB mode settings” [./lit-cli-and-config.txt]
+interchange.outputFile string
+
+Required with"mode": "xlb"
+
+Output path for XLB XML file that will be created containing all messages
+extracted from the source. E.g."data/localization/en.xlb".
+
+interchange.translationsGlob string
+
+Required with"mode": "xlb"
+
+Glob [https://github.com/mrmlnc/fast-glob#pattern-syntax]pattern of XLB XML
+files to read from disk containing translated messages.
+E.g."data/localization/*.xlb".
+
+Edit this page
+[https://github.com/lit/lit.dev/edit/main/packages/lit-dev-content/./site/docs/v3/localization/cli-and-config.md]
+
+PreviousTransform localization mode [./lit-transform-mode.txt]NextLocalization
+best practices [./lit-best-practices.txt]

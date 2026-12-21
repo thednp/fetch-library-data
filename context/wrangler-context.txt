@@ -1,0 +1,284 @@
+1. Home [./wrangler-index.txt]
+ 2. /Workers [./wrangler-workers.txt]
+ 3. /Runtime APIs [./wrangler-runtime-apis.txt]
+ 4. /Context (ctx)
+
+
+CONTEXT (CTX)
+
+Last updatedNov 18, 2026Copy as MarkdownView as Markdown [index.md]Agent setup
+[./wrangler-agent-setup.txt]
+OverviewpropsexportsSpecifying ctx.props when using ctx.exportsTypeScript types
+for ctx.exports and ctx.propstracingwaitUntilpassThroughOnException
+
+
+The Context API provides methods to manage the lifecycle of your Worker or
+Durable Object.
+
+Context is exposed via the following places:
+
+ * As the third parameter in allhandlers [./wrangler-handlers.txt], including
+   thefetch()handler [./wrangler-fetch-2.txt]. (fetch(request, env, ctx))
+ * As a class property of theWorkerEntrypointclass
+   [./wrangler-rpc-2.txt](this.ctx)
+
+Note that the Context API is available strictly in stateless contexts, that is,
+notDurable Objects [https://developers.cloudflare.com/durable-objects/].
+However, Durable Objects have a different object, theDurable Object State
+[https://developers.cloudflare.com/durable-objects/api/state/], which is
+available asthis.ctxinside a Durable Object class, and provides some of the same
+functionality as the Context API.
+
+
+PROPS
+
+./wrangler-context.txt
+
+ctx.propsprovides a way to pass additional configuration to a worker based on
+the context in which it was invoked. For example, when your Worker is called by
+another Worker,ctx.propscan provide information about the calling worker.
+
+For example, imagine that you are configuring a Worker called "frontend-worker",
+which must talk to another Worker called "doc-worker" in order to manipulate
+documents. You might configure "frontend-worker" with aService Binding
+[./wrangler-service-bindings.txt]like:
+
+{	"services": [		{			"binding": "DOC_SERVICE",			"service": "doc-worker",			"entrypoint": "DocServiceApi",			"props": {				"clientId": "frontend-worker",				"permissions": [					"read",					"write"				]			}		}	]}
+
+[[services]]binding = "DOC_SERVICE"service = "doc-worker"entrypoint = "DocServiceApi"  [services.props]  clientId = "frontend-worker"  permissions = [ "read", "write" ]
+
+Now frontend-worker can make calls to doc-worker with code
+likeenv.DOC_SERVICE.getDoc(id). This will make aRemote Procedure Call
+[./wrangler-rpc.txt]invoking the methodgetDoc()of the classDocServiceApi,
+aWorkerEntrypointclass [./wrangler-rpc-2.txt]exported by doc-worker.
+
+The configuration contains apropsvalue. This in an arbitrary JSON value. When
+theDOC_SERVICEbinding is used, theDocServiceApiinstance receiving the call will
+be able to access thispropsvalue asthis.ctx.props. Here, we've configuredpropsto
+specify that the call comes from frontend-worker, and that it should be allowed
+to read and write documents. However, the contents ofpropscan be anything you
+want.
+
+The Workers platform is designed to ensure thatctx.propscan only be set by
+someone who has permission to edit and deploy the worker to which it is being
+delivered. This means that you can trust that the content ofctx.propsis
+authentic. There is no need to use secret keys or cryptographic signatures in
+actx.propsvalue.
+
+ctx.propscan also be used to configure an RPC interface to represent
+aspecificresource, thus creating a "custom binding". For example, we could
+configure a Service Binding to our "doc-worker" which grants access only to a
+specific document:
+
+{	"services": [		{			"binding": "FOO_DOCUMENT",			"service": "doc-worker",			"entrypoint": "DocumentApi",			"props": {				"docId": "e366592caec1d88dff724f74136b58b5",				"permissions": [					"read",					"write"				]			}		}	]}
+
+[[services]]binding = "FOO_DOCUMENT"service = "doc-worker"entrypoint = "DocumentApi"  [services.props]  docId = "e366592caec1d88dff724f74136b58b5"  permissions = [ "read", "write" ]
+
+Here, we've placed adocIdproperty inctx.props. TheDocumentApiclass could be
+designed to provide an API to the specific document identified
+byctx.props.docId, and enforcing the given permissions.
+
+
+EXPORTS
+
+./wrangler-context.txt
+
+Compatibility flag required
+
+To usectx.exports, you must usetheenable_ctx_exportscompatibility flag
+[./wrangler-compatibility-flags.txt].
+
+ctx.exportsprovides automatically-configured "loopback" bindings for all of your
+top-level exports.
+
+ * For each top-level export thatextends WorkerEntrypoint(or simply implements a
+   fetch handler),ctx.exportsautomatically contains aService Binding
+   [./wrangler-service-bindings.txt].
+ * For each top-level export thatextends DurableObject(and which has been
+   configured with storage via amigration
+   [https://developers.cloudflare.com/durable-objects/reference/durable-objects-migrations/]),ctx.exportsautomatically
+   contains aDurable Object namespace binding
+   [https://developers.cloudflare.com/durable-objects/api/namespace/].
+ * For each top-level export thatextends WorkflowEntrypoint(and which has been
+   declared as a Workflow in theexports [./wrangler-configuration-8.txt]field of
+   your Wrangler configuration),ctx.exportsautomatically contains aWorkflow
+   binding
+   [https://developers.cloudflare.com/workflows/build/workers-api/#workflow].
+   Refer toCall a Workflow throughctx.exports
+   [https://developers.cloudflare.com/workflows/build/workers-api/#call-a-workflow-through-ctxexports].
+
+For example:
+
+import { WorkerEntrypoint } from "cloudflare:workers";export class Greeter extends WorkerEntrypoint {	greet(name) {		return `Hello, ${name}!`;	}}export default {	async fetch(request, env, ctx) {		let greeting = await ctx.exports.Greeter.greet("World");		return new Response(greeting);	},};
+
+In this example, the default fetch handler calls theGreeterclass over RPC, like
+how you'd use a Service Binding. However, there is no external configuration
+required.ctx.exportsis populatedautomaticallyfrom your top-level imports.
+
+
+SPECIFYINGCTX.PROPSWHEN USINGCTX.EXPORTS
+
+./wrangler-context.txt
+
+Loopback Service Bindings inctx.exportshave an extra capability that regular
+Service Bindings do not: the caller can specify the value ofctx.propsthat should
+be delivered to the callee.
+
+import { WorkerEntrypoint } from "cloudflare:workers";export class Greeter extends WorkerEntrypoint {	greet(name) {		return `${this.ctx.props.greeting}, ${name}!`;	}}export default {	async fetch(request, env, ctx) {		// Make a custom greeter that uses the greeting "Welcome".		let greeter = ctx.exports.Greeter({ props: { greeting: "Welcome" } });		// Greet the world. Returns "Welcome, World!"		let greeting = await greeter.greet("World");		return new Response(greeting);	},};
+
+import { WorkerEntrypoint } from "cloudflare:workers";type Props = {	greeting: string;};export class Greeter extends WorkerEntrypoint<Env, Props> {	greet(name) {		return `${this.ctx.props.greeting}, ${name}!`;	}}export default {	async fetch(request, env, ctx) {		// Make a custom greeter that uses the greeting "Welcome".		let greeter = ctx.exports.Greeter({ props: { greeting: "Welcome" } });		// Greet the world. Returns "Welcome, World!"		let greeting = await greeter.greet("World");		return new Response(greeting);	},} satisfies ExportedHandler<Env>;
+
+Specifying props dynamically is permitted in this case because the caller is the
+same Worker, and thus can be presumed to be trusted to specify any props. The
+ability to customize props is particularly useful when the resulting binding is
+to be passed to another Worker over RPC or used in theenvof adynamically-loaded
+worker [https://developers.cloudflare.com/dynamic-workers/].
+
+Note thatpropsvalues specified in this way are allowed to contain any
+"persistently" serializable type. This includes all basicstructured cloneable
+data types↗︎
+[https://developer.mozilla.org/en-US/docs/Web/API/Web_Workers_API/Structured_clone_algorithm].
+It also includes Service Bindings themselves: you can place a Service Binding
+into thepropsof another Service Binding.
+
+
+TYPESCRIPT TYPES FORCTX.EXPORTSANDCTX.PROPS
+
+./wrangler-context.txt
+
+If using TypeScript, you should usethewrangler typescommand
+[./wrangler-workers-3.txt]to auto-generate types for your project. The generated
+types will ensurectx.exportsis typed correctly.
+
+When declaring an entrypoint class that acceptsprops, make sure to declare it
+asextends WorkerEntrypoint<Env, Props>, wherePropsis the type ofctx.props. See
+the example above.
+
+
+TRACING
+
+./wrangler-context.txt
+
+ctx.tracingprovides access to thecustom spans API
+[./wrangler-custom-spans.txt]for creating user-defined trace spans. This is the
+same object available viaimport { tracing } from "cloudflare:workers".
+
+Tracing must be enabled [./wrangler-traces.txt]on your Worker for spans to be
+recorded.
+
+export default {	async fetch(request, env, ctx) {		return ctx.tracing.enterSpan("handleRequest", async (span) => {			span.setAttribute("url.path", new URL(request.url).pathname);			const data = await env.MY_KV.get("key");			return new Response(data);		});	},};
+
+For full API details, refer toCustom spans [./wrangler-custom-spans.txt].
+
+
+WAITUNTIL
+
+./wrangler-context.txt
+
+ctx.waitUntil()extends the lifetime of your Worker, allowing you to perform work
+without blocking returning a response, and that may continue after a response is
+returned. It accepts aPromise, which the Workers runtime will continue
+executing, even after a response has been returned by the Worker'shandler
+[./wrangler-handlers.txt].
+
+Background work needs `await` or `waitUntil()`
+
+An async call that is neither awaited nor passed toctx.waitUntil()can be
+canceled when the invocation ends — dropping logs, leaving writes unfinished, or
+failing silently.
+
+Usectx.waitUntil()for work that can run after the response is sent, such as
+logging, analytics, or cache writes, as long as the work can finish within
+thewaitUntil()time limit. If the client is still receiving the response,
+including a streamed response body, the Worker invocation remains active
+withoutctx.waitUntil(). If your response depends on the work,awaitthe work
+before returning the response or stream the response as the work completes.
+
+waitUntilis commonly used to:
+
+ * Fire off events to external analytics providers. (note that when you
+   useWorkers Analytics Engine [./wrangler-analytics-engine.txt], you do not
+   need to usewaitUntil)
+ * Put items into cache using theCache API [./wrangler-cache.txt]
+
+`waitUntil` has a 30-second time limit after invocation end
+
+For HTTP-triggered Workers,ctx.waitUntil()can extend execution for up to 30
+seconds after the response is sent or the client disconnects. This is not a
+limit on the total wall time of an HTTP request. This time limit is shared
+across allwaitUntil()calls within the same request. If any Promises have not
+settled after 30 seconds, they are canceled. WhenwaitUntiltasks are canceled,
+the following warning will be logged toWorkers Logs
+[./wrangler-workers-logs.txt]and any attachedTail Workers
+[./wrangler-tail-workers.txt]:waitUntil() tasks did not complete within the
+allowed time after invocation end and have been cancelled.
+
+If the work cannot finish within thewaitUntil()time limit, send messages to
+aQueue [https://developers.cloudflare.com/queues/]and process them in a separate
+consumer Worker. Queues provide reliable delivery and automatic retries.
+
+Alternatives to waitUntil
+
+If you are usingwaitUntil()to emit logs or exceptions, we recommend usingTail
+Workers [./wrangler-tail-workers.txt]instead. Even if your Worker throws an
+uncaught exception, the Tail Worker will execute, ensuring that you can emit
+logs or exceptions regardless of the Worker's invocation status.
+
+Cloudflare Queues [https://developers.cloudflare.com/queues/]is purpose-built
+for performing work out-of-band, without blocking returning a response back to
+the client Worker.
+
+`waitUntil` in Durable Objects
+
+Do not usewaitUntil()to keep a Durable Object alive during normal request or RPC
+handling. Durable Objects remain active while they are handling requests, RPC
+calls, response streams, WebSockets, or pending
+I/O.DurableObjectState.waitUntil()
+[https://developers.cloudflare.com/durable-objects/api/state/#waituntil]exists
+for API compatibility and is not needed for this behavior.
+
+You can callwaitUntil()multiple times. Similar toPromise.allSettled, even if a
+promise passed to onewaitUntilcall is rejected, promises passed to
+otherwaitUntil()calls will still continue to execute.
+
+For example:
+
+export default {	async fetch(request, env, ctx) {		// Forward / proxy original request		let res = await fetch(request);		// Add custom header(s)		res = new Response(res.body, res);		res.headers.set("x-foo", "bar");		// Cache the response		// NOTE: Does NOT block / wait		ctx.waitUntil(caches.default.put(request, res.clone()));		// Done		return res;	},};
+
+
+PASSTHROUGHONEXCEPTION
+
+./wrangler-context.txt
+
+Reuse of body
+
+The Workers runtime uses streaming for request and response bodies. It does not
+buffer the body. If an exception occurs after the body has been
+consumed,passThroughOnException()cannot send the body again.
+
+For a Worker that proxies requests to an origin, avoid relying on the runtime
+fallback when the originfetch()fails. If the originfetch()throws after consuming
+the request body, the fallback request may reach your origin without the
+original body and fail with an unrelated4xxerror. Catch origin fetch errors and
+return a5xxresponse instead.
+
+This protects against uncaught code exceptions. It does not mitigate failures
+such as exceeding CPU or memory limits.
+
+ThepassThroughOnExceptionmethod allows a Worker tofail open↗︎
+[https://community.microfocus.com/cyberres/b/sws-22/posts/security-fundamentals-part-1-fail-open-vs-fail-closed],
+and pass a request through to an origin server when a Worker throws an unhandled
+exception. This can be useful when using Workers as a layer in front of an
+existing service, allowing the service behind the Worker to handle any
+unexpected error cases that arise in your Worker.
+
+export default {	async fetch(request, env, ctx) {		ctx.passThroughOnException();		try {			return await fetch(request);		} catch (error) {			console.error("Origin fetch failed", error);			return new Response("Bad Gateway", { status: 502 });		}	},};
+
+PreviousConsole [./wrangler-console.txt]NextEncoding [./wrangler-encoding.txt]
+
+Was this helpful?
+
+YesNo
+Edit page
+[https://github.com/cloudflare/cloudflare-docs/edit/production/src/content/docs/workers/runtime-apis/context.mdx]Report
+issue [https://github.com/cloudflare/cloudflare-docs/issues/new/choose]

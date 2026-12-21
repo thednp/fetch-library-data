@@ -1,0 +1,21 @@
+{
+  "name": "zod",
+  "version": "4.6.7",
+  "pages": [
+    "zod-index.txt",
+    "zod-basics.txt",
+    "zod-api.txt",
+    "zod-error-customization.txt",
+    "zod-error-formatting.txt",
+    "zod-metadata.txt",
+    "zod-json-schema.txt",
+    "zod-codecs.txt",
+    "zod-compile.txt",
+    "zod-ecosystem.txt",
+    "zod-library-authors.txt",
+    "zod-mini.txt",
+    "zod-core.txt",
+    "zod-v4.txt",
+    "zod-changelog.txt"
+  ]
+}

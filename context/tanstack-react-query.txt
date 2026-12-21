@@ -1,0 +1,21 @@
+@tanstack/react-query
+
+version: 5.108.7
+
+last updated: 2026-12-09T19:13:36.253Z
+
+--------------------------------------------------------------------------------
+
+## Pages
+
+- [Overview | TanStack Query React Docs](./tanstack-react-query-overview.txt) — https://tanstack.com/query/latest/docs/framework/react/overview
+- [Important Defaults | TanStack Query React Docs](./tanstack-react-query-important-defaults.txt) — https://tanstack.com/query/latest/docs/framework/react/guides/important-defaults
+- [@tanstack/react-query | TanStack Query React Docs](./tanstack-react-query-index.txt) — https://tanstack.com/query/latest/docs/framework/react/reference/index
+- [Installation | TanStack Query React Docs](./tanstack-react-query-installation.txt) — https://tanstack.com/query/latest/docs/framework/react/installation
+- [Quick Start | TanStack Query React Docs](./tanstack-react-query-quick-start.txt) — https://tanstack.com/query/latest/docs/framework/react/quick-start
+- [Devtools | TanStack Query React Docs](./tanstack-react-query-devtools.txt) — https://tanstack.com/query/latest/docs/framework/react/devtools
+- [Comparison | React Query vs SWR vs Apollo vs RTK Query vs React Router | TanStack Query React Docs](./tanstack-react-query-comparison.txt) — https://tanstack.com/query/latest/docs/framework/react/comparison
+- [TypeScript | TanStack Query React Docs](./tanstack-react-query-typescript.txt) — https://tanstack.com/query/latest/docs/framework/react/typescript
+- [GraphQL | TanStack Query React Docs](./tanstack-react-query-graphql.txt) — https://tanstack.com/query/latest/docs/framework/react/graphql
+- [React Native | TanStack Query React Docs](./tanstack-react-query-react-native.txt) — https://tanstack.com/query/latest/docs/framework/react/react-native
+- [Professional Workshops | TanStack](./tanstack-react-query-workshops.txt) — https://tanstack.com/workshops

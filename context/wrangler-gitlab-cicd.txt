@@ -1,0 +1,118 @@
+1. Home [./wrangler-index.txt]
+ 2. /Workers [./wrangler-workers.txt]
+ 3. / …
+    CI/CD [./wrangler-ci-cd.txt]
+ 4. /External CI/CD [./wrangler-external-cicd.txt]
+ 5. /GitLab CI/CD
+
+
+GITLAB CI/CD
+
+Last updatedApr 30, 2026Copy as MarkdownView as Markdown [index.md]Agent setup
+[./wrangler-agent-setup.txt]
+Overview1. AuthenticationCloudflare account IDAPI token2. Set up CIGitLab
+Pipelines
+
+
+You can deploy Workers withGitLab CI/CD↗︎
+[https://docs.gitlab.com/ee/ci/pipelines/index.html]. Here is how you can set up
+your Gitlab CI/CD pipeline.
+
+
+1. AUTHENTICATION
+
+./wrangler-gitlab-cicd.txt
+
+When running Wrangler locally, authentication to the Cloudflare API happens via
+thewrangler login [./wrangler-general.txt]command, which initiates an
+interactive authentication flow. Since CI/CD environments are non-interactive,
+Wrangler requires aCloudflare API token
+[https://developers.cloudflare.com/fundamentals/api/get-started/create-token/]andaccount
+ID
+[https://developers.cloudflare.com/fundamentals/account/find-account-and-zone-ids/]to
+authenticate with the Cloudflare API.
+
+
+CLOUDFLARE ACCOUNT ID
+
+./wrangler-gitlab-cicd.txt
+
+To find your Cloudflare account ID, refer toFind account and zone IDs
+[https://developers.cloudflare.com/fundamentals/account/find-account-and-zone-ids/].
+
+
+API TOKEN
+
+./wrangler-gitlab-cicd.txt
+
+To create an API token to authenticate Wrangler in your CI job:
+
+ 1. In the Cloudflare dashboard, go to theAccount API tokenspage.
+    
+    Go toAccount API tokens ↗
+    [https://dash.cloudflare.com/?to=/:account/api-tokens]
+
+ 2. SelectCreate Token.
+
+ 3. UnderPermission policies, open theCustomdropdown and selectEdit Cloudflare
+    Workers.
+
+ 4. Customize your token name.
+
+ 5. Scope your token.
+
+You will need to choose the account and zone resources that the generated API
+token will have access to. We recommend scoping these down as much as possible
+to limit the access of your token. For example, if you have access to three
+different Cloudflare accounts, you should restrict the generated API token to
+only the account on which you will be deploying a Worker.
+
+
+2. SET UP CI
+
+./wrangler-gitlab-cicd.txt
+
+The method for running Wrangler in your CI/CD environment will depend on the
+specific setup for your project (whether you use GitHub Actions/Jenkins/GitLab
+or something else entirely).
+
+To set up your CI:
+
+ 1. Go to your CI platform and add the following as secrets:
+
+ * CLOUDFLARE_ACCOUNT_ID: Set to theCloudflare account ID
+   [./wrangler-gitlab-cicd.txt]for the account on which you want to deploy your
+   Worker.
+ * CLOUDFLARE_API_TOKEN: Set to theCloudflare API token you generated
+   [./wrangler-gitlab-cicd.txt].
+
+Caution
+
+Don't store the value ofCLOUDFLARE_API_TOKENin your repository, as it gives
+access to deploy Workers on your account. Instead, you should utilize your CI/CD
+provider's support for storing secrets.
+
+ 1. Create a workflow that will be responsible for deploying the Worker. This
+    workflow should runwrangler deploy. Review an exampleGitHub Actions↗︎
+    [https://docs.github.com/en/actions/using-workflows/about-workflows]workflow
+    in the following section.
+
+
+GITLAB PIPELINES
+
+./wrangler-gitlab-cicd.txt
+
+Refer toGitLab's blog↗︎
+[https://about.gitlab.com/blog/2022/11/21/deploy-remix-with-gitlab-and-cloudflare/]for
+an example pipeline. Under thescriptkey, replacenpm run deploywithnpx wrangler
+deploy [./wrangler-general.txt].
+
+PreviousGitHub Actions [./wrangler-github-actions.txt]NextOverview
+[./wrangler-cache-2.txt]
+
+Was this helpful?
+
+YesNo
+Edit page
+[https://github.com/cloudflare/cloudflare-docs/edit/production/src/content/docs/workers/ci-cd/external-cicd/gitlab-cicd.mdx]Report
+issue [https://github.com/cloudflare/cloudflare-docs/issues/new/choose]

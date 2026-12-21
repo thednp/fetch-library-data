@@ -1,0 +1,448 @@
+1.  Introduction
+      1. What is Lit? [./lit-docs.txt]
+      2. Getting Started [./lit-getting-started.txt]
+
+ 2.  Components
+      1. Overview [./lit-overview.txt]
+      2. Defining [./lit-defining.txt]
+      3. Rendering [./lit-rendering.txt]
+      4. Reactive properties [./lit-properties.txt]
+      5. Styles [./lit-styles.txt]
+      6. Lifecycle [./lit-lifecycle.txt]
+      7. Shadow DOM [./lit-shadow-dom.txt]
+      8. Events [./lit-events.txt]
+      9. Decorators [./lit-decorators.txt]
+
+ 3.  Templates
+      1. Overview [./lit-overview-2.txt]
+      2. Expressions [./lit-expressions.txt]
+      3. Conditionals [./lit-conditionals.txt]
+      4. Lists [./lit-lists.txt]
+      5. Built-in directives [./lit-directives.txt]
+      6. Custom directives [./lit-custom-directives.txt]
+
+ 4.  Composition
+      1. Overview [./lit-overview-3.txt]
+      2. Component composition [./lit-component-composition.txt]
+      3. Mixins [./lit-mixins.txt]
+      4. Controllers [./lit-controllers.txt]
+
+ 5.  Managing Data
+      1. Context [./lit-context.txt]
+      2. Async Tasks [./lit-task.txt]
+      3. Signals [./lit-signals.txt]
+
+ 6.  Tools and workflows
+      1. Overview [./lit-overview-4.txt]
+      2. Requirements [./lit-requirements.txt]
+      3. Development [./lit-development.txt]
+      4. Testing [./lit-testing.txt]
+      5. Publishing [./lit-publishing.txt]
+      6. Production [./lit-production.txt]
+      7. Starter kits [./lit-starter-kits.txt]
+      8. Adding Lit [./lit-adding-lit.txt]
+
+ 7.  Server rendering
+      1. Overview [./lit-overview-5.txt]
+      2. Server usage [./lit-server-usage.txt]
+      3. Client usage [./lit-client-usage.txt]
+      4. Authoring components [./lit-authoring.txt]
+      5. DOM emulation [./lit-dom-emulation.txt]
+
+ 8.  Frameworks
+      1. React [./lit-react.txt]
+
+ 9.  Localization
+      1. Overview [./lit-overview-6.txt]
+      2. Runtime mode [./lit-runtime-mode.txt]
+      3. Transform mode [./lit-transform-mode.txt]
+      4. CLI and config [./lit-cli-and-config.txt]
+      5. Best practices [./lit-best-practices.txt]
+
+ 10. API
+      1.  LitElement [./lit-litelement.txt]
+      2.  ReactiveElement [./lit-reactiveelement.txt]
+      3.  Templates [./lit-templates.txt]
+      4.  Styles [./lit-styles-2.txt]
+      5.  Decorators [./lit-decorators-2.txt]
+      6.  Directives [./lit-directives-2.txt]
+      7.  Custom directives [./lit-custom-directives-2.txt]
+      8.  Static HTML [./lit-static-html.txt]
+      9.  Controllers [./lit-controllers-2.txt]
+      10. Misc [./lit-misc.txt]
+
+ 11. Releases
+      1. Lit 3 upgrade guide [./lit-upgrade.txt]
+
+ 12. Related libraries
+      1. Standalone lit-html [./lit-standalone-templates.txt]
+      2. Lit Labs [./lit-labs.txt]
+
+ 13. Resources
+      1. Community [./lit-community.txt]
+
+
+CONTENTS: DECORATORS [./lit-decorators.txt]
+
+ 1. Built-in decorators [./lit-decorators.txt]
+ 2. Importing decorators [./lit-decorators.txt]
+ 3. Enabling decorators [./lit-decorators.txt]
+    1. Using decorators with TypeScript [./lit-decorators.txt]
+    2. Using decorators with Babel [./lit-decorators.txt]
+ 4. Decorator versions [./lit-decorators.txt]
+    1. Earlier decorator proposals [./lit-decorators.txt]
+    2. Standard decorators [./lit-decorators.txt]
+    3. Compiler output considerations [./lit-decorators.txt]
+
+
+DECORATORS
+
+
+CONTENTS
+
+ 1. Built-in decorators [./lit-decorators.txt]
+ 2. Importing decorators [./lit-decorators.txt]
+ 3. Enabling decorators [./lit-decorators.txt]
+    1. Using decorators with TypeScript [./lit-decorators.txt]
+    2. Using decorators with Babel [./lit-decorators.txt]
+ 4. Decorator versions [./lit-decorators.txt]
+    1. Earlier decorator proposals [./lit-decorators.txt]
+    2. Standard decorators [./lit-decorators.txt]
+    3. Compiler output considerations [./lit-decorators.txt]
+
+Decorators are functions that can be used to declaratively annotate and modify
+the behavior of classes.
+
+Lit provides a set of optional decorators that enable declarative APIs for
+things like registering elements, defining reactive properties and query
+properties, or adding event options to event handler methods.
+
+For example, the@customElementand@property()decorators let you register a custom
+element and define a reactive property in a compact, declarative way:
+
+
+        
+          
+@customElement('my-element')
+          
+exportclassMyElementextendsLitElement{
+          
+
+
+          
+@property()
+          
+greeting='Welcome';
+          
+
+
+          
+}
+        
+
+
+
+
+Lit supports two different versions of the JavaScript decorators proposal – an
+early version supported by TypeScript that we refer to asexperimental
+decoratorsand a new and final version we refer to asstandard decorators.
+
+There are some small differences in usage between the two proposals (standard
+decorators often require theaccessorkeyword). Our code samples are written for
+experimental decorators because we recommend them for production at the moment.
+
+SeeDecorator versions [./lit-decorators.txt]for more details.
+
+
+BUILT-IN DECORATORS
+
+Permalink to “Built-in decorators” [./lit-decorators.txt]
+
+DECORATOR                                         SUMMARY                                                       MORE INFO
+@customElement [./lit-decorators-2.txt]           Defines a custom element.                                     Defining [./lit-defining.txt]
+@eventOptions [./lit-decorators-2.txt]            Adds event listener options.                                  Events [./lit-events.txt]
+@property [./lit-decorators-2.txt]                Defines a public property.                                    Properties [./lit-properties.txt]
+@state [./lit-decorators-2.txt]                   Defines a private state property                              Properties [./lit-properties.txt]
+@query [./lit-decorators-2.txt]                   Defines a property that returns an element in the component   Shadow DOM [./lit-shadow-dom.txt]
+                                                  template.
+@queryAll [./lit-decorators-2.txt]                Defines a property that returns a list of elements in the     Shadow DOM [./lit-shadow-dom.txt]
+                                                  component template.
+@queryAsync [./lit-decorators-2.txt]              Defines a property that returns a promise that resolves to    Shadow DOM [./lit-shadow-dom.txt]
+                                                  an element in the component template.
+@queryAssignedElements [./lit-decorators-2.txt]   Defines a property that returns the child elements assigned   Shadow DOM [./lit-shadow-dom.txt]
+                                                  to a specific slot.
+@queryAssignedNodes [./lit-decorators-2.txt]      Defines a property that returns the child nodes assigned to   Shadow DOM [./lit-shadow-dom.txt]
+                                                  a specific slot.
+
+
+IMPORTING DECORATORS
+
+Permalink to “Importing decorators” [./lit-decorators.txt]
+
+You can import all of the Lit decorators via thelit/decorators.jsmodule:
+
+
+        
+          
+import{customElement,property,eventOptions,query}from'lit/decorators.js';
+        
+
+
+To reduce the amount of code needed to run the component, decorators can be
+imported individually into component code. All decorators are available
+atlit/decorators/<decorator-name>.js. For example,
+
+
+        
+          
+import{customElement}from'lit/decorators/custom-element.js';
+          
+import{eventOptions}from'lit/decorators/event-options.js';
+        
+
+
+
+ENABLING DECORATORS
+
+Permalink to “Enabling decorators” [./lit-decorators.txt]
+
+To use decorators, you need to build your code with a compiler such asTypeScript
+[./lit-decorators.txt]orBabel [./lit-decorators.txt].
+
+In the future when decorators are supported natively in browsers, this will no
+longer be necessary
+
+
+USING DECORATORS WITH TYPESCRIPT
+
+Permalink to “Using decorators with TypeScript” [./lit-decorators.txt]
+
+TypeScript supports both experimental decorators and standard decorators. We
+recommend that TypeScript developers use experimental decorators for now
+foroptimal compiler output [./lit-decorators.txt]. If your project requires
+using standard decorators or setting"useDefineForClassFields": true, skip down
+tomigrating to standard decorators [./lit-decorators.txt].
+
+To use experimental decorators you must enable theexperimentalDecoratorscompiler
+option.
+
+You should also ensure that theuseDefineForClassFieldssetting isfalse. This is
+only required whentargetis set toES2022or greater, but it is recommended to
+explicitly set this tofalse. This is needed toavoid issues with class fields
+when declaring properties [./lit-properties.txt].
+
+
+        
+          
+// tsconfig.json
+          
+{
+          
+"compilerOptions":{
+          
+"experimentalDecorators":true,
+          
+"useDefineForClassFields":false,
+          
+}
+          
+}
+        
+
+
+EnablingemitDecoratorMetadatais not required and not recommended.
+
+MIGRATING TYPESCRIPT EXPERIMENTAL DECORATORS TO STANDARD DECORATORS
+
+Permalink to “Migrating TypeScript experimental decorators to standard
+decorators” [./lit-decorators.txt]
+
+Lit decorators are designed to supportstandard decorator syntax
+[./lit-decorators.txt](usingaccessoron class field decorators) with TypeScript's
+experimental decorator mode.
+
+This allows incremental migration off of experimental decorators starting with
+the addition of theaccessorkeyword to decorated properties without a change of
+behavior. Once all decorated class field use theaccessorkeyword, you can change
+your compiler options to complete the migration to standard decorators:
+
+
+        
+          
+// tsconfig.json
+          
+{
+          
+"compilerOptions":{
+          
+"experimentalDecorators":false,// default for TypeScript 5.0 and up
+          
+"useDefineForClassFields":true,// default when "target" is "ES2022" or higher
+          
+}
+          
+}
+        
+
+
+Note: Theaccessorkeyword was introduced in TypeScript 4.9 and standard
+decorators with metadata require TypeScript ≥5.2.
+
+
+USING DECORATORS WITH BABEL
+
+Permalink to “Using decorators with Babel” [./lit-decorators.txt]
+
+Babel [https://babeljs.io/docs/en/]supports standard decorators with
+the@babel/plugin-proposal-decorators
+[https://babeljs.io/docs/en/babel-plugin-proposal-decorators]plugin as of
+version 7.23. Babel does not support TypeScript experimental decorators, so you
+must use Lit decorators withstandard decorator syntax
+[./lit-decorators.txt]using theaccessorkeyword on decorated class fields.
+
+Enable decorators by adding@babel/plugin-proposal-decorators
+[https://babeljs.io/docs/en/babel-plugin-proposal-decorators]with these Babel
+configuration settings:
+
+
+        
+          
+// babel.config.json
+          
+{
+          
+"plugins":[
+          
+["@babel/plugin-proposal-decorators",{"version":"2023-05"}]
+          
+]
+          
+}
+        
+
+
+Note: Lit decorators only work with"version": "2023-05". Other versions,
+including the formerly supported"2018-09", are not supported.
+
+
+DECORATOR VERSIONS
+
+Permalink to “Decorator versions” [./lit-decorators.txt]
+
+Decorators are astage 3 proposal
+[https://github.com/tc39/proposal-decorators]for addition to the ECMAScript
+standard. Compilers likeBabel [https://babeljs.io/]andTypeScript
+[https://www.typescriptlang.org/]support decorators, though no browsers have
+implemented them yet. Lit decorators work with Babel and TypeScript, and will
+work in browsers when they implement them natively.
+
+
+
+What does stage 3 mean?
+
+It means that the specification text is complete, and ready for browsers to
+implement. Once the specification has been implemented in multiple browsers, it
+can move to the final stage, stage 4, and be added to the ECMAScript standard. A
+stage 3 proposal will only change if critical issues are discovered during
+implementation.
+
+
+EARLIER DECORATOR PROPOSALS
+
+Permalink to “Earlier decorator proposals” [./lit-decorators.txt]
+
+Before the TC39 proposal reached stage 3, compilers implemented earlier versions
+of the decorator specification.
+
+Most notable of these isTypeScript'sexperimental decorators
+[https://www.typescriptlang.org/docs/handbook/decorators.html]which Lit has
+supported since its inception and is our current recommendation for use.
+
+Babel has also supported different versions of the specification over time as
+can be seen from the"version"option of the decorator plugin
+[https://babeljs.io/docs/babel-plugin-proposal-decorators#version]. In the past,
+Lit 2 has supported the"2018-09"version for Babel users but that has now been
+dropped in favor of thestandard"2023-05"version described below.
+
+
+STANDARD DECORATORS
+
+Permalink to “Standard decorators” [./lit-decorators.txt]
+
+Standard decoratorsis the version of decorators that has reached Stage 3
+consensus at TC39, the body that defines ECMAScript/JavaScript.
+
+Standard decorators are supported in TypeScript and Babel, with native browser
+coming in the near future.
+
+The biggest difference between standard decorators and experimental decorators
+is that, for performance reasons, standard decorators cannot change thekindof a
+class member – fields, accessors, and methods – being decorated and replaced,
+and will only produce the same kind of member.
+
+Since many Lit decorators generate accessors, this means that the decorators
+need to be applied to accessors, not class fields.
+
+To make this convenient, the standard decorator specification adds
+theaccessorkeyword to declare "auto-accessors":
+
+
+        
+          
+classMyClass{
+          
+  accessor foo=42;
+          
+}
+        
+
+
+Auto-accessors create a getter and setter pair that read and write from a
+private field. Decorators can then wrap these getters and setters.
+
+Lit decorators that work on class fields with experimental decorators – such
+as@property(),@state(),@query(), etc. – must be applied to accessors or
+auto-accessors with standard decorators:
+
+
+        
+          
+@customElement('my-element')
+          
+exportclassMyElementextendsLitElement{
+          
+
+
+          
+@property()
+          
+  accessor greeting='Welcome';
+          
+
+
+          
+}
+        
+
+
+
+COMPILER OUTPUT CONSIDERATIONS
+
+Permalink to “Compiler output considerations” [./lit-decorators.txt]
+
+Compiler output for standard decorators is unfortunately large due to the need
+to generate the accessors, private storage, and other objects that are part of
+the decorators API.
+
+So we recommend that users who wish to use decorators, if possible, use
+TypeScript experimental decorators for now.
+
+In the future the Lit team plans on adding decorator transforms to our optional
+Lit Compiler in order to compile standard decorators to a more compact compiler
+output. Native browser support will also eliminate the need for any compiler
+transforms at all.
+
+Edit this page
+[https://github.com/lit/lit.dev/edit/main/packages/lit-dev-content/./site/docs/v3/components/decorators.md]
+
+PreviousEvents [./lit-events.txt]NextTemplates overview [./lit-overview-2.txt]

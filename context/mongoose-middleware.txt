@@ -1,0 +1,643 @@
+MIDDLEWARE [./mongoose-middleware.txt]
+
+https://github.com/Automattic/mongoose/edit/master/docs/middleware.md
+https://localizejs.com/?utm_campaign=Mongoose&utm_source=mongoose&utm_medium=banner
+
+Middleware (also called pre and posthooks) are functions which are passed
+control during execution of asynchronous functions. Middleware is specified on
+the schema level and is useful for writingplugins [./mongoose-plugins.txt].
+
+ * Types of Middleware [./mongoose-middleware.txt]
+ * Pre [./mongoose-middleware.txt]
+ * Errors in Pre Hooks [./mongoose-middleware.txt]
+ * Post [./mongoose-middleware.txt]
+ * Asynchronous Post Hooks [./mongoose-middleware.txt]
+ * Define Middleware Before Compiling Models [./mongoose-middleware.txt]
+ * Save/Validate Hooks [./mongoose-middleware.txt]
+ * Accessing Parameters in Middleware [./mongoose-middleware.txt]
+ * Naming Conflicts [./mongoose-middleware.txt]
+ * Notes on findAndUpdate() and Query Middleware [./mongoose-middleware.txt]
+ * Error Handling Middleware [./mongoose-middleware.txt]
+ * Aggregation Hooks [./mongoose-middleware.txt]
+ * Synchronous Hooks [./mongoose-middleware.txt]
+ * Skipping Middleware [./mongoose-middleware.txt]
+
+
+TYPES OF MIDDLEWARE [./mongoose-middleware.txt]
+
+Mongoose has 4 types of middleware: document middleware, model middleware,
+aggregate middleware, and query middleware.
+
+Document middleware is supported for the following document functions. In
+Mongoose, a document is an instance of aModelclass. In document middleware
+functions,thisrefers to the document. To access the model, usethis.constructor.
+
+ * validate [./mongoose-document.txt]
+ * save [./mongoose-model.txt]
+ * updateOne [./mongoose-document.txt]
+ * deleteOne [./mongoose-model.txt]
+ * init [./mongoose-document.txt](note: init hooks aresynchronous
+   [./mongoose-middleware.txt])
+
+Query middleware is supported for the following Query functions. Query
+middleware executes when you callexec()orthen()on a Query object, orawaiton a
+Query object. In query middleware functions,thisrefers to the query.
+
+ * countDocuments [./mongoose-query.txt]
+ * deleteMany [./mongoose-query.txt]
+ * deleteOne [./mongoose-query.txt]
+ * distinct [./mongoose-query.txt]
+ * estimatedDocumentCount [./mongoose-query.txt]
+ * find [./mongoose-query.txt]
+ * findOne [./mongoose-query.txt]
+ * findOneAndDelete [./mongoose-query.txt]
+ * findOneAndReplace [./mongoose-query.txt]
+ * findOneAndUpdate [./mongoose-query.txt]
+ * replaceOne [./mongoose-query.txt]
+ * updateOne [./mongoose-query.txt]
+ * updateMany [./mongoose-query.txt]
+ * validate [./mongoose-validation.txt]
+
+Aggregate middleware is forMyModel.aggregate(). Aggregate middleware executes
+when you callexec()on an aggregate object. In aggregate middleware,thisrefers to
+theaggregation object [./mongoose-model.txt].
+
+ * aggregate [./mongoose-model.txt]
+
+Model middleware is supported for the following model functions. Don't confuse
+model middleware and document middleware: model middleware hooks
+intostaticfunctions on aModelclass, document middleware hooks intomethodson
+aModelclass. In model middleware functions,thisrefers to the model.
+
+ * bulkWrite [./mongoose-model.txt]
+ * createCollection [./mongoose-model.txt]
+ * insertMany [./mongoose-model.txt]
+
+Here are the possible strings that can be passed topre()
+
+ * aggregate
+ * bulkWrite
+ * countDocuments
+ * createCollection
+ * deleteMany
+ * deleteOne
+ * distinct
+ * estimatedDocumentCount
+ * find
+ * findOne
+ * findOneAndDelete
+ * findOneAndReplace
+ * findOneAndUpdate
+ * init
+ * insertMany
+ * replaceOne
+ * save
+ * updateMany
+ * updateOne
+ * validate
+
+All middleware types support pre and post hooks. How pre and post hooks work is
+described in more detail below.
+
+Note:Mongoose registersupdateOnemiddleware onQuery.prototype.updateOne()by
+default. This means that
+bothdoc.updateOne()andModel.updateOne()triggerupdateOnehooks, butthisrefers to a
+query, not a document. To registerupdateOnemiddleware as document middleware,
+useschema.pre('updateOne', { document: true, query: false }).
+
+Note:LikeupdateOne, Mongoose registersdeleteOnemiddleware
+onQuery.prototype.deleteOneby default. That means thatModel.deleteOne()will
+triggerdeleteOnehooks, andthiswill refer to a query.
+However,doc.deleteOne()doesnotfiredeleteOnequery middleware for legacy reasons.
+To registerdeleteOnemiddleware as document middleware,
+useschema.pre('deleteOne', { document: true, query: false }).
+
+Note:Thecreate() [./mongoose-model.txt]function firessave()hooks.
+
+Note:Query middlewares are not executed on subdocuments.
+
+const childSchema = new mongoose.Schema({
+  name: String
+});
+
+const mainSchema = new mongoose.Schema({
+  child: [childSchema]
+});
+
+mainSchema.pre('findOneAndUpdate', function() {
+  console.log('Middleware on parent document'); // Will be executed
+});
+
+childSchema.pre('findOneAndUpdate', function() {
+  console.log('Middleware on subdocument'); // Will not be executed
+});
+
+
+PRE [./mongoose-middleware.txt]
+
+Pre middleware functions are executed one after another.
+
+const schema = newSchema({ /* ... */ });
+schema.pre('save', function() {
+  // do stuff
+});
+
+You can also use a function that returns a promise, including async functions.
+Mongoose will wait until the promise resolves to move on to the next middleware.
+
+schema.pre('save', function() {
+  returndoStuff().
+    then(() =>doMoreStuff());
+});
+
+// Or, using async functions
+schema.pre('save', asyncfunction() {
+  awaitdoStuff();
+  awaitdoMoreStuff();
+});
+
+schema.pre('save', function() {
+  // Will execute **after** `await doMoreStuff()` is done
+});
+
+
+USE CASES [./mongoose-middleware.txt]
+
+Middleware is useful for atomizing model logic. Here are some other ideas:
+
+ * complex validation
+ * removing dependent documents (removing a user removes all their blogposts)
+ * asynchronous defaults
+ * asynchronous tasks that a certain action triggers
+ * updating denormalized data on other documents
+ * saving change records
+
+
+ERRORS IN PRE HOOKS [./mongoose-middleware.txt]
+
+If any pre hook errors out, mongoose will not execute subsequent middleware or
+the hooked function. Mongoose will instead pass an error to the callback and/or
+reject the returned promise. There are several ways to report an error in
+middleware:
+
+schema.pre('save', function() {
+  const err = newError('something went wrong');
+  throw err;
+});
+
+schema.pre('save', function() {
+  // You can also return a promise that rejectsreturnnewPromise((resolve, reject) => {
+    reject(newError('something went wrong'));
+  });
+});
+
+schema.pre('save', function() {
+  // You can also throw a synchronous errorthrownewError('something went wrong');
+});
+
+schema.pre('save', asyncfunction() {
+  awaitPromise.resolve();
+  // You can also throw an error in an `async` functionthrownewError('something went wrong');
+});
+
+// later...// Changes will not be persisted to MongoDB because a pre hook errored outtry {
+  await myDoc.save();
+} catch (err) {
+  console.log(err.message); // something went wrong
+}
+
+
+POST MIDDLEWARE [./mongoose-middleware.txt]
+
+post [api.html#schema_Schema-post]middleware are executedafterthe hooked method
+and all of itspremiddleware have completed.
+
+schema.post('init', function(doc) {
+  console.log('%s has been initialized from the db', doc._id);
+});
+schema.post('validate', function(doc) {
+  console.log('%s has been validated (but not saved yet)', doc._id);
+});
+schema.post('save', function(doc) {
+  console.log('%s has been saved', doc._id);
+});
+schema.post('deleteOne', function(doc) {
+  console.log('%s has been deleted', doc._id);
+});
+
+
+ASYNCHRONOUS POST HOOKS [./mongoose-middleware.txt]
+
+If your post hook function takes at least 2 parameters, mongoose will assume the
+second parameter is anext()function that you will call to trigger the next
+middleware in the sequence.
+
+// Takes 2 parameters: this is an asynchronous post hook
+schema.post('save', function(doc, next) {
+  setTimeout(function() {
+    console.log('post1');
+    // Kick off the second post hooknext();
+  }, 10);
+});
+
+// Will not execute until the first middleware calls `next()`
+schema.post('save', function(doc, next) {
+  console.log('post2');
+  next();
+});
+
+You can also pass an async function topost(). If you pass an async function that
+takes at least 2 parameters, you are still responsible for callingnext().
+However, you can also pass in an async function that takes less than 2
+parameters, and Mongoose will wait for the promise to resolve.
+
+schema.post('save', asyncfunction(doc) {
+  awaitnewPromise(resolve =>setTimeout(resolve, 1000));
+  console.log('post1');
+  // If less than 2 parameters, no need to call `next()`
+});
+
+schema.post('save', asyncfunction(doc, next) {
+  awaitnewPromise(resolve =>setTimeout(resolve, 1000));
+  console.log('post1');
+  // If there's a `next` parameter, you need to call `next()`.next();
+});
+
+
+DEFINE MIDDLEWARE BEFORE COMPILING MODELS [./mongoose-middleware.txt]
+
+Callingpre()orpost()aftercompiling a model [./mongoose-models.txt]doesnotwork in
+Mongoose in general. For example, the belowpre('save')middleware will not fire.
+
+const schema = new mongoose.Schema({ name: String });
+
+// Compile a model from the schemaconstUser = mongoose.model('User', schema);
+
+// Mongoose will **not** call the middleware function, because// this middleware was defined after the model was compiled
+schema.pre('save', () =>console.log('Hello from pre save'));
+
+const user = newUser({ name: 'test' });
+user.save();
+
+This means that you must add all middleware andplugins
+[./mongoose-plugins.txt]beforecallingmongoose.model() [./mongoose-mongoose.txt].
+The below script will print out "Hello from pre save":
+
+const schema = new mongoose.Schema({ name: String });
+// Mongoose will call this middleware function, because this script adds// the middleware to the schema before compiling the model.
+schema.pre('save', () =>console.log('Hello from pre save'));
+
+// Compile a model from the schemaconstUser = mongoose.model('User', schema);
+
+const user = newUser({ name: 'test' });
+user.save();
+
+As a consequence, be careful about exporting Mongoose models from the same file
+that you define your schema. If you choose to use this pattern, you must
+defineglobal plugins [./mongoose-mongoose.txt]beforecallingrequire()on your
+model file.
+
+const schema = new mongoose.Schema({ name: String });
+
+// Once you `require()` this file, you can no longer add any middleware// to this schema.module.exports = mongoose.model('User', schema);
+
+
+SAVE/VALIDATE HOOKS [./mongoose-middleware.txt]
+
+Thesave()function triggersvalidate()hooks, because mongoose has a
+built-inpre('save')hook that callsvalidate(). This means that
+allpre('validate')andpost('validate')hooks get calledbeforeanypre('save')hooks.
+
+schema.pre('validate', function() {
+  console.log('this gets printed first');
+});
+schema.post('validate', function() {
+  console.log('this gets printed second');
+});
+schema.pre('save', function() {
+  console.log('this gets printed third');
+});
+schema.post('save', function() {
+  console.log('this gets printed fourth');
+});
+
+
+ACCESSING PARAMETERS IN MIDDLEWARE [./mongoose-middleware.txt]
+
+Mongoose provides 2 ways to get information about the function call that
+triggered the middleware. For query middleware, we recommend usingthis, which
+will be aMongoose Query instance [./mongoose-query.txt].
+
+const userSchema = newSchema({ name: String, age: Number });
+userSchema.pre('findOneAndUpdate', function() {
+  console.log(this.getFilter()); // { name: 'John' }console.log(this.getUpdate()); // { age: 30 }
+});
+constUser = mongoose.model('User', userSchema);
+
+awaitUser.findOneAndUpdate({ name: 'John' }, { $set: { age: 30 } });
+
+Mongoose also passes the 1st parameter to the hooked function, likesave(), as
+the 1st argument to yourpre('save')function. You should use the argument to get
+access to thesave()call'soptions, because Mongoose documents don't store all the
+options you can pass tosave().
+
+const userSchema = newSchema({ name: String, age: Number });
+userSchema.pre('save', function(options) {
+  options.validateModifiedOnly; // true
+});
+constUser = mongoose.model('User', userSchema);
+
+const doc = newUser({ name: 'John', age: 30 });
+await doc.save({ validateModifiedOnly: true });
+
+
+NAMING CONFLICTS [./mongoose-middleware.txt]
+
+Mongoose has both query and document hooks fordeleteOne().
+
+schema.pre('deleteOne', function() { console.log('Removing!'); });
+
+// Does **not** print "Removing!". Document middleware for `deleteOne` is not executed by defaultawait doc.deleteOne();
+
+// Prints "Removing!"awaitModel.deleteOne();
+
+You can pass options toSchema.pre() [api.html#schema_Schema-pre]andSchema.post()
+[api.html#schema_Schema-post]to switch whether Mongoose calls
+yourdeleteOne()hook forDocument.prototype.deleteOne()
+[./mongoose-model.txt]orQuery.prototype.deleteOne() [./mongoose-query.txt]. Note
+here that you need to set bothdocumentandqueryproperties in the passed object:
+
+// Only document middleware
+schema.pre('deleteOne', { document: true, query: false }, function() {
+  console.log('Deleting doc!');
+});
+
+// Only query middleware. This will get called when you do `Model.deleteOne()`// but not `doc.deleteOne()`.
+schema.pre('deleteOne', { query: true, document: false }, function() {
+  console.log('Deleting!');
+});
+
+Mongoose also has both query and document hooks forvalidate().
+UnlikedeleteOneandupdateOne,validatemiddleware applies
+toDocument.prototype.validateby default.
+
+const schema = new mongoose.Schema({ name: String });
+schema.pre('validate', function() {
+  console.log('Document validate');
+});
+schema.pre('validate', { query: true, document: false }, function() {
+  console.log('Query validate');
+});
+constTest = mongoose.model('Test', schema);
+
+const doc = newTest({ name: 'foo' });
+
+// Prints "Document validate"await doc.validate();
+
+// Prints "Query validate"awaitTest.find().validate();
+
+
+NOTES ONFINDANDUPDATE()AND QUERY MIDDLEWARE [./mongoose-middleware.txt]
+
+Pre and postsave()hooks arenotexecuted onupdate(),findOneAndUpdate(), etc. You
+can see a more detailed discussion why inthis GitHub issue
+[https://github.com/Automattic/mongoose/issues/964]. Mongoose 4.0 introduced
+distinct hooks for these functions.
+
+schema.pre('find', function() {
+  console.log(thisinstanceof mongoose.Query); // truethis.start = Date.now();
+});
+
+schema.post('find', function(result) {
+  console.log(thisinstanceof mongoose.Query); // true// prints returned documentsconsole.log('find() returned ' + JSON.stringify(result));
+  // prints number of milliseconds the query tookconsole.log('find() took ' + (Date.now() - this.start) + ' milliseconds');
+});
+
+Query middleware differs from document middleware in a subtle but important way:
+in document middleware,thisrefers to the document being updated. In query
+middleware, mongoose doesn't necessarily have a reference to the document being
+updated, sothisrefers to thequeryobject rather than the document being updated.
+
+For instance, if you wanted to add anupdatedAttimestamp to everyupdateOne()call,
+you would use the following pre hook.
+
+schema.pre('updateOne', function() {
+  this.set({ updatedAt: newDate() });
+});
+
+Youcannotaccess the document being updated
+inpre('updateOne')orpre('findOneAndUpdate')query middleware. If you need to
+access the document that will be updated, you need to execute an explicit query
+for the document.
+
+schema.pre('findOneAndUpdate', asyncfunction() {
+  const docToUpdate = awaitthis.model.findOne(this.getQuery());
+  console.log(docToUpdate); // The document that `findOneAndUpdate()` will modify
+});
+
+However, if you definepre('updateOne')document middleware,thiswill be the
+document being updated. That's becausepre('updateOne')document middleware hooks
+intoDocument#updateOne() [./mongoose-document.txt]rather thanQuery#updateOne().
+
+schema.pre('updateOne', { document: true, query: false }, function() {
+  console.log('Updating');
+});
+constModel = mongoose.model('Test', schema);
+
+const doc = newModel();
+await doc.updateOne({ $set: { name: 'test' } }); // Prints "Updating"// Doesn't print "Updating", because `Query#updateOne()` doesn't fire// document middleware.awaitModel.updateOne({}, { $set: { name: 'test' } });
+
+
+ERROR HANDLING MIDDLEWARE [./mongoose-middleware.txt]
+
+Middleware execution normally stops the first time a piece of middleware throws
+an error, or returns a promise that rejects. However, there is a special kind of
+post middleware called "error handling middleware" that executes specifically
+when an error occurs. Error handling middleware is useful for reporting errors
+and making error messages more readable.
+
+Error handling middleware is defined as middleware that takes one extra
+parameter: the 'error' that occurred as the first parameter to the function.
+Error handling middleware can then transform the error however you want.
+
+const schema = newSchema({
+  name: {
+    type: String,
+    // Will trigger a MongoServerError with code 11000 when// you save a duplicateunique: true
+  }
+});
+
+// Handler **must** take 3 parameters: the error that occurred, the document// in question, and the `next()` function
+schema.post('save', function(error, doc, next) {
+  if (error.name === 'MongoServerError' && error.code === 11000) {
+    next(newError('There was a duplicate key error'));
+  } else {
+    next();
+  }
+});
+
+// Will trigger the `post('save')` error handlerPerson.create([{ name: 'Axl Rose' }, { name: 'Axl Rose' }]);
+
+Error handling middleware also works with query middleware. You can also define
+a postupdate()hook that will catch MongoDB duplicate key errors.
+
+// The same E11000 error can occur when you call `updateOne()`// This function **must** take exactly 3 parameters.
+
+schema.post('updateOne', function(error, res, next) {
+  if (error.name === 'MongoServerError' && error.code === 11000) {
+    thrownewError('There was a duplicate key error');
+  } else {
+    next();
+  }
+});
+
+const people = [{ name: 'Axl Rose' }, { name: 'Slash' }];
+awaitPerson.create(people);
+
+// Throws "There was a duplicate key error"awaitPerson.updateOne({ name: 'Slash' }, { $set: { name: 'Axl Rose' } });
+
+Error handling middleware can transform an error, but it can't remove the error.
+Even if the error handling middleware succeeds, the function call will still
+error out.
+
+
+AGGREGATION HOOKS [./mongoose-middleware.txt]
+
+You can also define hooks for theModel.aggregate()function
+[./mongoose-model.txt]. In aggregation middleware functions,thisrefers to
+theMongooseAggregateobject [./mongoose-aggregate.txt]. For example, suppose
+you're implementing soft deletes on aCustomermodel by adding
+anisDeletedproperty. To make sureaggregate()calls only look at customers that
+aren't soft deleted, you can use the below middleware to add a$matchstage
+[./mongoose-aggregate.txt]to the beginning of eachaggregation pipeline
+[https://www.mongodb.com/docs/manual/core/aggregation-pipeline/].
+
+customerSchema.pre('aggregate', function() {
+  // Add a $match stage to the beginning of each pipeline.this.pipeline().unshift({ $match: { isDeleted: { $ne: true } } });
+});
+
+TheAggregate#pipeline()function [./mongoose-aggregate.txt]lets you access the
+MongoDB aggregation pipeline that Mongoose will send to the MongoDB server. It
+is useful for adding stages to the beginning of the pipeline from middleware.
+
+
+SYNCHRONOUS HOOKS [./mongoose-middleware.txt]
+
+Certain Mongoose hooks are synchronous, which means they donotsupport functions
+that return promises. Currently, onlyinithooks are synchronous, because
+theinit()function [./mongoose-document.txt]is synchronous. Below is an example
+of using pre and post init hooks.
+
+const schema = newSchema({ title: String, loadedAt: Date });
+
+schema.pre('init', pojo => {
+  assert.equal(pojo.constructor.name, 'Object'); // Plain object before init
+});
+
+const now = newDate();
+schema.post('init', doc => {
+  assert.ok(doc instanceof mongoose.Document); // Mongoose doc after init
+  doc.loadedAt = now;
+});
+
+constTest = db.model('Test', schema);
+
+returnTest.create({ title: 'Casino Royale' }).
+  then(doc =>Test.findById(doc)).
+  then(doc => assert.equal(doc.loadedAt.valueOf(), now.valueOf()));
+
+To report an error in an init hook, you must throw asynchronouserror. Unlike all
+other middleware, init middleware doesnothandle promise rejections.
+
+const schema = newSchema({ title: String });
+
+const swallowedError = newError('will not show');
+// init hooks do **not** handle async errors or any sort of async behavior
+schema.pre('init', () =>Promise.reject(swallowedError));
+schema.post('init', () => { throwError('will show'); });
+
+constTest = db.model('Test', schema);
+
+returnTest.create({ title: 'Casino Royale' }).
+  then(doc =>Test.findById(doc)).
+  catch(error => assert.equal(error.message, 'will show'));
+
+
+SKIPPING MIDDLEWARE [./mongoose-middleware.txt]
+
+You can skip user-defined middleware using themiddlewareoption. This is useful
+for performance-critical operations or when you need to bypass hooks
+temporarily.
+
+
+SKIP ALL USER MIDDLEWARE [./mongoose-middleware.txt]
+
+Passmiddleware: falseto skip all user-defined pre and post hooks:
+
+// Skip all user middleware on saveawait doc.save({ middleware: false });
+
+// Skip all user middleware on queriesawaitModel.find({}, null, { middleware: false });
+awaitModel.updateOne({}, { name: 'test' }, { middleware: false });
+awaitModel.find().cursor({ middleware: false }).eachAsync(doc => {
+  // process doc
+});
+
+// Skip all user middleware on aggregationawaitModel.aggregate([]).option({ middleware: false });
+awaitModel.aggregate([]).cursor({ middleware: false }).eachAsync(doc => {
+  // process doc
+});
+
+Aggregation cursors runpre('aggregate')hooks when creating the cursor, but do
+not runpost('aggregate')hooks. For aggregation cursors,middleware:
+falseskipspre('aggregate')hooks.
+
+
+SKIP ONLY PRE OR POST HOOKS [./mongoose-middleware.txt]
+
+You can selectively skip only pre or post hooks:
+
+// Skip only pre hooks, post hooks still runawait doc.save({ middleware: { pre: false } });
+
+// Skip only post hooks, pre hooks still runawaitModel.find({}, null, { middleware: { post: false } });
+
+
+SKIP MIDDLEWARE FOR CUSTOM STATICS AND METHODS [./mongoose-middleware.txt]
+
+Custom statics and methods support themiddlewareoption as well, but require an
+explicit opt-in: setsupportsMiddlewareOption = trueon the function. When a
+static or method opts in, Mongoose readsmiddlewarefrom the last argument if it
+is a plain object, and ignores every other property, so the same object can
+carry options meant for the static or method itself:
+
+schema.statics.queueEmail = asyncfunction(to, emailOptions, options = {}) {
+  if (options.dryRun) {
+    return;
+  }
+  await emailQueue.add({ to, priority: emailOptions.priority, retries: emailOptions.maxRetries });
+};
+schema.statics.queueEmail.supportsMiddlewareOption = true;
+schema.pre('queueEmail', function() {
+  // user-defined middleware, for example rate limiting or audit logging
+});
+
+awaitUser.queueEmail('test@example.com', { priority: 'high', maxRetries: 3 }, {
+  middleware: false, // skip Mongoose middleware for this calldryRun: true// consumed by `queueEmail()` itself, ignored by Mongoose
+});
+
+Because custom statics and methods can have arbitrary signatures, Mongoose only
+reads themiddlewareoption from functions that setsupportsMiddlewareOption. This
+avoids conflicts with statics and methods whose last argument has an
+unrelatedmiddlewareproperty.Tip:reserve the last parameter for an options object
+and default it to an empty object (options = {}) as in the example above. That
+way there is always an options object, and a data argument with its
+ownmiddlewareproperty is never the last argument.
+
+Note:Built-in Mongoose middleware (timestamps, validation, etc.) always runs
+regardless of this option. Only user-defined middleware registered
+viaschema.pre()andschema.post()is skipped.
+
+
+NEXT UP [./mongoose-middleware.txt]
+
+Now that we've covered middleware, let's take a look at Mongoose's approach to
+faking JOINs with its querypopulation [./mongoose-populate.txt]helper.

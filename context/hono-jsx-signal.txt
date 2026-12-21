@@ -1,0 +1,157 @@
+SIGNALSEXPERIMENTAL ./hono-jsx-signal.txt
+
+hono/jsx/signalbrings signals to Hono's JSX. A signal holds a value, and what
+reads it is updated when the value changes. It works on the server
+withhono/jsxand on the client withhono/jsx/dom.
+
+On the client, we recommend signals rather than hooks such asuseState(). They
+are small, and they update only the part of the page that reads the value.
+
+From v5, we do not add new features to the hooks. If signals work well, the
+hooks that a signal can replace may be deprecated in the future. Seethe
+discussion [https://github.com/honojs/hono/issues/5706].
+
+WARNING
+
+hono/jsx/signalis experimental. The behavior in a component might be changed in
+5.x.
+
+
+USAGE ./hono-jsx-signal.txt
+
+tsx
+
+import { render } from 'hono/jsx/dom'import { signal, computed } from 'hono/jsx/signal'const count = signal(0)const double = computed(() => count.value * 2)function Counter() {  return (    <div>      <p>        {count} x 2 = {double}      </p>      <button onClick={() => count.value++}>Increment</button>    </div>  )}render(<Counter />, document.getElementById('root')!)
+
+
+PASSING A SIGNAL AND READING.VALUE ./hono-jsx-signal.txt
+
+There are two ways to use a signal in JSX, and they update the page differently.
+
+If you pass the signal as it is, only the text or the attribute is updated. The
+component does not run again.
+
+tsx
+
+const name = signal('Hono')const disabled = signal(false)function Form() {  return (    <div>      <p>Hello {name}</p>      <button disabled={disabled}>Send</button>    </div>  )}
+
+If you read.valuein a component, the component is rendered again when the value
+changes. Use it when the structure depends on the value.
+
+tsx
+
+const user = signal<User | null>(null)function Header() {  return user.value ? (    <p>{user.value.name}</p>  ) : (    <a href='/login'>Login</a>  )}
+
+
+API ./hono-jsx-signal.txt
+
+
+SIGNAL() ./hono-jsx-signal.txt
+
+Creates a signal. Read and write the value with.value.
+
+ts
+
+const count = signal(0)count.value++
+
+peek()reads the value without tracking it.subscribe()calls the function with the
+current value and whenever it changes, and returns a function to stop it.
+
+ts
+
+count.peek() // 1const unsubscribe = count.subscribe((value) => console.log(value))
+
+
+COMPUTED() ./hono-jsx-signal.txt
+
+Creates a read-only signal from other signals. It is calculated again only when
+a signal it read changes.
+
+ts
+
+const double = computed(() => count.value * 2)
+
+
+EFFECT() ./hono-jsx-signal.txt
+
+Runs the function, and runs it again when a signal it read changes. If the
+function returns a function, it is called before the next run and when the
+effect is disposed.effect()returns a function to dispose it.
+
+ts
+
+const dispose = effect(() => {  document.title = `Count: ${count.value}`})
+
+
+BATCH() ./hono-jsx-signal.txt
+
+Changes in the function are applied together, so an effect or a component that
+reads them runs once.
+
+ts
+
+batch(() => {  first.value = 'Hono'  last.value = 'Framework'})
+
+
+UNTRACKED() ./hono-jsx-signal.txt
+
+Reads signals in the function without tracking them.
+
+ts
+
+effect(() => {  console.log(    count.value,    untracked(() => other.value)  )})
+
+
+SIGNALS IN A COMPONENT ./hono-jsx-signal.txt
+
+You can callsignal(),computed(),effect()andsubscribe()in a component. They are
+created once for the component and kept across renders, and the effects are
+disposed when the component is unmounted.
+
+tsx
+
+function Counter() {  const count = signal(0)  return <button onClick={() => count.value++}>{count}</button>}
+
+They are matched by the order of the calls, so call them in the same order in
+every render. Do not call them in a condition or a loop. If the order changes,
+an error is thrown.
+
+
+ON THE SERVER ./hono-jsx-signal.txt
+
+A signal is rendered as its current value.
+
+tsx
+
+const title = signal('Hello')app.get('/', (c) => c.html(<h1>{title}</h1>))
+
+effect()in a component does not run on the server.
+
+
+A SIGNAL CREATED OUTSIDE A COMPONENT ./hono-jsx-signal.txt
+
+A signal created outside a component, such as one at the module level, is shared
+by all requests. So the server render reads it as it was created, and ignores a
+value written to it. A warning is logged once when a written value is ignored.
+
+tsx
+
+const count = signal(0)app.get('/', (c) => {  count.value++ // ignored in the server render  return c.html(<p>{count}</p>) // <p>0</p>})
+
+Write to it only in the browser. For a value of one request, create the signal
+in a component.
+
+Acomputed()created outside a component is computed from the values as they were
+created.
+
+In an async component, a signal created afterawaitis treated in the same way.
+Create it beforeawait.
+
+
+LIMITATIONS ./hono-jsx-signal.txt
+
+ * A signal in astyleobject, such asstyle={{ color: sig }}, is not supported.
+   Passsig.value.
+ * With theprecompileJSX transform of Deno, a signal passed to a boolean
+   attribute, such asdisabled={sig}, is always rendered. Passsig.value.
+ * In an async component, aneffect()afterawaitruns on the server.

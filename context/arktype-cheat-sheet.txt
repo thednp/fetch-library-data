@@ -1,0 +1,380 @@
+1. ArkType [./arktype-setup.txt]
+ 2. Get started
+
+
+CHEAT SHEET
+
+Copy page
+View as Markdown/docs/cheat-sheet.md
+[https://arktype.io/docs/cheat-sheet.md]Open in Claudeask about this page
+[https://claude.ai/new?q=Read+https%3A%2F%2Farktype.io%2Fdocs%2Fcheat-sheet.md%2C+I+want+to+ask+questions+about+it.]Open
+in ChatGPTask about this page
+[https://chatgpt.com/?prompt=Read+https%3A%2F%2Farktype.io%2Fdocs%2Fcheat-sheet.md%2C+I+want+to+ask+questions+about+it.&hints=search]Open
+in Cursoradd as context
+[https://cursor.com/link/prompt?text=Read+https%3A%2F%2Farktype.io%2Fdocs%2Fcheat-sheet.md%2C+I+want+to+ask+questions+about+it.]
+
+ArkType's most common syntax, patterns and gotchas on one page.
+
+A quick reference for ArkType's most common patterns. Theskill for agents
+[./arktype-agents.txt]covers the same ground.
+
+
+SYNTAX KINDS
+
+ArkType offers several ways to define the same type. Use whichever fits your
+context.
+
+copied
+
+import { type } from "arktype"// string expression, the most conciseconstconst StringSyntax: Type<string | number>StringSyntax = type("string | number")// tuple expression, for operands that aren't stringsconstconst TupleSyntax: Type<string | number>TupleSyntax = type(["string", "|", "number"])// chained, to compose existing typesconstconst Chained: Type<string | number>Chained = type("string").or("number")
+
+
+KEYWORDS
+
+Keywords follow atypescriptType.constraint.subconstraintpattern. SeeKeywords
+[./arktype-keywords.txt]for the full list.
+
+copied
+
+// string keywordstype("string.email") // email addresstype("string.uuid") // UUIDtype("string.url") // parsable URLtype("string.url.http") // http:// or https:// URLtype("string.nonblank") // non-whitespace string (without trimming)type("string.boolean") // "true" | "false"type("string.boolean.parse") // morph: "true" | "false" → booleantype("string.date.iso.date") // calendar-valid YYYY-MM-DD date stringtype("string.trim") // morph: trims whitespacetype("string.json.parse") // morph: string → parsed JSONtype("string.date.parse") // morph: string → Date// number keywordstype("number.integer") // whole numberstype("number.safe") // between MIN_SAFE_INTEGER and MAX_SAFE_INTEGER, not necessarily an integertype("number.epoch") // integer ms timestamp a Date can hold
+
+numberrejectsNaN,Infinityand-Infinity.
+Addnumber.NaN,number.Infinityornumber.NegativeInfinityto allow them.
+
+
+OPERATORS
+
+copied
+
+type("string | number") // uniontype("string.email & /@arktype\\.io$/") // intersectiontype("number > 0") // exclusive mintype("number >= 0") // inclusive mintype("string <= 255") // max lengthtype("number != 0") // excludes 0type("number % 2") // divisible by 2
+
+
+OBJECTS
+
+copied
+
+const
+                  
+
+const User: Type<{    name: string;    age: Default<number, 0>;    roles: Default<string[], ["member"]>;    email?: string;}>
+User=type({name:"string","email?":"string.email",// optional: '?' goes on the keyage:"number>=0=0",// defaultable, so optional in the inputroles:"string[]=['member']"// fresh array per call for unit-literal defaults})// index signatures (Record types)const
+                  
+
+const Env: Type<{    [x: string]: string;}>
+Env=type({"[string]":"string"// Record<string, string>})// undeclared keys are allowed by default; reject or remove themconst
+                  
+
+const Strict: Type<{    name: string;}>
+Strict=type({"+":"reject",name:"string"})const
+                  
+
+const Stripped: Type<{    name: string;}>
+Stripped=type({"+":"delete",name:"string"})
+
+
+ARRAYS AND TUPLES
+
+copied
+
+constconst Strings: Type<string[]>Strings = type("string[]") // string expressionconstconst Numbers: Type<number[]>Numbers = type.number.array() // chained// tuples: fixed length, a type per positionconstconst Pair: Type<[string, number]>Pair = type(["string", "number"])// type([X]) is a 1-element tuple, not an arrayconst
+                  
+
+const Item: Type<{    id: string;}>
+Item=type({id:"string"})const
+                  
+
+const Wrong: Type<[{    id: string;}]>
+Wrong=type([
+                  
+
+const Item: Type<{    id: string;}>
+Item])// tuple of exactly [Item]const
+                  
+
+const Right: Type<{    id: string;}[]>
+Right=
+                  
+
+const Item: Type<{    id: string;}>
+Item.array()// Item[]// readonlyconstconstIds:Type<readonlystring[]>Ids=type("string[]").readonly()// readonly string[]
+
+
+ENUMERATIONS
+
+copied
+
+constconst Role: Type<"admin" | "member">Role = type("'admin' | 'member'") // literals need their own quotesconstconst Size: Type<1 | 2 | 3>Size = type.enumerated(1, 2, 3)enum Color {	Red = "red",	Blue = "blue"}constconst ColorValue: Type<Color>ColorValue = type.valueOf(Color)
+
+
+COMPOSITION
+
+copied
+
+const
+                  
+
+const Device: Type<{    platform: "android" | "ios";    version?: string;}>
+Device=type({platform:"'android'|'ios'","version?":"string"})// reference in another type by passing it directlyconst
+                  
+
+const User: Type<{    name: string;    device: {        platform: "android" | "ios";        version?: string;    };}>
+User=type({name:"string",device:
+                  
+
+const Device: Type<{    platform: "android" | "ios";    version?: string;}>
+Device})// fluent compositionconst
+                  
+
+const Admin: Type<{    name: string;    device: {        platform: "android" | "ios";        version?: string;    };    role: "admin";}>
+Admin=
+                  
+
+const User: Type<{    name: string;    device: {        platform: "android" | "ios";        version?: string;    };}>
+User.and({role:"'admin'"})const
+                  
+
+const Guest: Type<{    name: string;} | {    token: string;}>
+Guest=type({name:"string"}).or({token:"string"})const
+                  
+
+const Draft: Type<{    name?: string;    device?: {        platform: "android" | "ios";        version?: string;    };}>
+Draft=
+                  
+
+const User: Type<{    name: string;    device: {        platform: "android" | "ios";        version?: string;    };}>
+User.partial()const
+                  
+
+const OptionalName: Type<{    device: {        platform: "android" | "ios";        version?: string;    };    name?: string;}>
+OptionalName=
+                  
+
+const User: Type<{    name: string;    device: {        platform: "android" | "ios";        version?: string;    };}>
+User.partial("name")const
+                  
+
+const Name: Type<{    name: string;}>
+Name=
+                  
+
+const User: Type<{    name: string;    device: {        platform: "android" | "ios";        version?: string;    };}>
+User.pick("name")
+
+
+RECURSIVE TYPES
+
+copied
+
+import { scope } from "arktype"// a type that refers to itselfconst
+                  
+
+const TreeNode: Type<{    value: number;    children: ...[];}>
+TreeNode=type({value:"number",children:"this[]"})// types that refer to each other, in a scopeconst
+                  
+
+const types: Module<{    User: {        name: string;        posts?: {            title: string;            author: ...;        }[];    };    Post: {        title: string;        author: ...;    };}>
+types=scope({User:{name:"string","posts?":"Post[]"},Post:{title:"string",author:"User"}}).export()const
+                  
+
+const post: {    title: string;    author: {        name: string;        posts?: {            title: string;            author: ...;        }[];    };} | ArkErrors
+post=
+                  
+
+const types: Module<{    User: {        name: string;        posts?: {            title: string;            author: ...;        }[];    };    Post: {        title: string;        author: ...;    };}>
+types.Post({title:"Hello",author:{name:"Ada"}})
+
+Pass{ ambient: {} }(or aModule/ record ofTypes,Generics andModules) as the
+second argument toscopeortype.moduleto opt out of ArkType's default keywords or
+restrict a DSL scope's vocabulary. SeeAmbient [./arktype-scopes.txt].
+
+
+MORPHS AND PIPES
+
+copied
+
+// .to(): parse, then validate the outputconstconst parsePort: Type<(In: string) => To<number>>parsePort = type("string.integer.parse").to("0 < number <= 65535")// .pipe(): validate, then transformconstconst toUpper: Type<(In: string) => Out<string>>toUpper = type("string").pipe(s => s.toUpperCase())// built-in parse morphsconstconst parseDate: Type<(In: string) => To<Date>>parseDate = type("string.date.parse") // string → Dateconstconst parseJson: Type<(In: string) => To<Json>>parseJson = type("string.json.parse") // string → parsed JSONconstconst trim: Type<(In: string) => To<string>>trim = type("string.trim") // string → trimmed string
+
+
+CUSTOM RULES
+
+Use.narrow()only for what built-in constraints can't express, like a rule across
+keys. A length, range or pattern takes its message as a constraint method's last
+argument instead.
+
+copied
+
+const
+                  
+
+const Signup: Type<{    password: string;    confirmPassword: string;}>
+Signup=type({password:"string>=8",confirmPassword:"string"}).narrow((data,ctx)=>data.password===data.confirmPassword||ctx.reject({message:"Passwords must match",// from the value being narrowedrelativePath:["confirmPassword"]}))
+
+
+ERROR MESSAGES
+
+ 1. Start with ArkType's built-in messages. They're specific and compose across
+    unions:"string.email | string.uuid"readsmust be an email address or a UUID.
+ 2. Use.describe()for your ownmust be ...wording, which still composes.
+ 3. Use.label("Unit price")in place of a message that would only name the
+    field:Unit price must be positive.
+ 4. Pass a sentence to a constraint method for that check, or to.message()for a
+    whole Type, a keyword or a union.
+ 5. Save.narrow()for rules built-in constraints can't express.
+
+copied
+
+const
+                  
+
+const Signup: Type<{    password: string;    email: string;    age: number;    seats: number;}>
+Signup=type({// custom sentences per constraint, chainedpassword:type.string.atLeastLength(8,"Use 8 or more characters").matching(/[0-9]/,"Include a number"),// a sentence for every failure, a missing key's includedemail:type("string.email").message("Enter a valid email"),// what the value must be, after "must be", so it composes in unionsage:type("number>=18").describe("an adult's age"),// the field's name before every built-in message, in place of a// message like "Seats must be at most 10"seats:type("1<=number.integer<=10").label("Seats")})const
+                  
+
+const out: ArkErrors | {    password: string;    email: string;    age: number;    seats: number;}
+out=Signup({password:"short",email:"x",age:3,seats:12})if(
+                  
+
+const out: ArkErrors | {    password: string;    email: string;    age: number;    seats: number;}
+outinstanceoftype.errors){// password: Include a number// password: Use 8 or more characters// email: Enter a valid email// age must be an adult's age// Seats must be at most 10console.error(constout:ArkErrorsout.summary)// without paths, e.g. to show beside each field:// ["Include a number", "Use 8 or more characters", "Enter a valid email", "must be an adult's age", "Seats must be at most 10"]constout:ArkErrorsout.issues.map(issue=>issue.message)}
+
+
+MATCHING
+
+copied
+
+import { match } from "arktype"constconst sizeOf: Match<unknown, [(In: string) => number, (In: number) => number]>sizeOf = match({	string: s => s.length,	number: n => n,	default: "assert"})
+                  
+
+const sizeOf: Match<"abc">(data: "abc") => number
+sizeOf("abc")// 3
+
+
+TYPE INFERENCE
+
+copied
+
+const
+                  
+
+const User: Type<{    name: string;    age?: number;}>
+User=type({name:"string","age?":"number"})// extract the TypeScript typetype
+                  
+
+type User = {    name: string;    age?: number;}
+User=typeof
+                  
+
+const User: Type<{    name: string;    age?: number;}>
+User.infer// { name: string; age?: number }
+
+
+ERROR HANDLING
+
+copied
+
+const
+                  
+
+const User: Type<{    name: string;    age?: number;}>
+User=type({name:"string","age?":"number"})const
+                  
+
+const out: {    name: string;    age?: number;} | ArkErrors
+out=User({name:"Alan",age:"not a number"})if(
+                  
+
+const out: {    name: string;    age?: number;} | ArkErrors
+outinstanceoftype.errors){// ArkErrors: age must be a numberconsole.error(constout:ArkErrorsout.summary)// plain objects, each with its path, code and messageconstout:ArkErrorsout.issues[0].path}else{// out is typed as { name: string; age?: number }console.log(
+                  
+
+const out: {    name: string;    age?: number;}
+out.name)}// returns the validated data or throwsconst
+                  
+
+const user: {    name: string;    age?: number;}
+user=
+                  
+
+const User: Type<{    name: string;    age?: number;}>
+User.assert({name:"Alan"})
+
+
+INTEROP
+
+copied
+
+// a Standard Schema, accepted by tRPC, Hono, oRPC, the MCP SDK from v2 and others
+                  
+
+const User: Type<{    name: string;    age?: number;}>
+User["~standard"]// { $schema: "...", type: "object", properties: { ... }, required: ["name"] }
+                  
+
+const User: Type<{    name: string;    age?: number;}>
+User.toJsonSchema()
+
+copied
+
+// a JSON Schema or a Zod schema as a Type, to validate with or compareconst
+                  
+
+const V1: Type<{    id: string;    age: number;}>
+V1=fromJsonSchema(z.object({id:z.string(),age:z.number()}))const
+                  
+
+const V2: Type<{    id: string;    age?: number;}>
+V2=fromJsonSchema({type:"object",properties:{id:{type:"string"},age:{type:"number"}},required:["id"]})
+                  
+
+const V1: Type<{    id: string;    age: number;}>
+V1.extends(
+                  
+
+const V2: Type<{    id: string;    age?: number;}>
+V2)// true: V2 accepts everything V1 did
+
+Type methods take definitions, so pass a JSON Schema throughfromJsonSchemabefore
+comparing it. SeeCompare schemas [./arktype-compare.txt].
+
+Global configuration goes throughconfigurefromarktype/config, in a file imported
+before anything creates a Type. SeeConfiguration [./arktype-configuration.txt].
+
+
+PRECOMPILE
+
+copied
+
+// vite.config.ts: every Type becomes a standalone validator at build timeexport default {	plugins: [precompile.vite()]}
+
+
+COMMON GOTCHAS
+
+MISTAKE                                                       FIX
+name: "string | undefined"for optional                        Use"name?": "string":?goes on thekey
+type([Schema])for arrays                                      UseSchema.array(): brackets create tuples
+type(`${Schema}[]`)                                           UseSchema.array()or[Schema, "[]"], never interpolate a Type
+"Record<string, T>"withTa variable                            Usetype.Record("string", T)or{ "[string]": T }
+type("number = 0")                                            Defaults only work as object values or tuple elements
+out[0]orout.map(...)on errors                                 Useout.issues[0]orout.issues.map(...)
+.describe("Enter a valid email"), which readsmust be Enter…   Pass a sentence to.message("Enter a valid
+                                                              email")orctx.reject({ message })
+ctx.reject({ path: ["key"] })on a nested object               UserelativePath: ["key"];pathis from the root of the data
+.merge()or.pick()on an object with a.narrow()                 Derive from the object before its.narrow(), which they'd
+                                                              drop, then add the narrow
+.narrow(v => v.tags.length > 0)on the object                  Put the check on the value:tags:
+                                                              Tag.array().atLeastLength(1, "Add a tag")
+.narrow(s => s.trim() !== "")for a non-blank string           type("string.nonblank"), which keeps the value as it is
+type.string.atLeastLength(1, "Required")on a field that       type("string > 0").message("Required"), whose message
+startsundefined                                               covers""andundefined
+Mutating the argument in.pipe                                 Return a new value; a morph receives the caller's data, not
+                                                              a copy
+type User = typeof Schema.t                                   Usetypeof Schema.inferfor the output type
+Precompiled:User.pick(...keys)withkeysknown only at runtime   A Type per case, composed from static values:const Admin =
+                                                              User.and({ role: "'admin'" })
+Precompiled:type()from a runtime value                        Make it static, or mark it// @ark-runtimeif it's only known
+                                                              at runtime
+
+PreviousMorphs [./arktype-morphs-and-more.txt]NextAgents [./arktype-agents.txt]
+Edit this page on GitHub
+[https://github.com/arktypeio/arktype/edit/main/ark/docs/content/docs/(arktype)/cheat-sheet.mdx]View
+as Markdown [https://arktype.io/docs/cheat-sheet.md]UpdatedNov 27, 2026

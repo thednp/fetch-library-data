@@ -1,0 +1,545 @@
+1. Home [./wrangler-index.txt]
+ 2. /AI Search [https://developers.cloudflare.com/ai-search/]
+ 3. / …
+    API
+ 4. /Search
+ 5. /Workers binding
+
+
+WORKERS BINDING
+
+Last updatedDec 8, 2026Copy as MarkdownView as Markdown [index.md]Agent setup
+[./wrangler-agent-setup.txt]
+OverviewConfigure the bindingNamespace bindingInstance bindingInstance
+methodssearch()chatCompletions()Namespace methodssearch()chatCompletions()Local
+development
+
+
+Workers [./wrangler-workers.txt]provides a serverless execution environment that
+allows you to create new applications or augment existing ones. Use aWorkers
+binding [./wrangler-bindings.txt]to search and chat with your AI Search
+instances from a Cloudflare Worker.
+
+
+CONFIGURE THE BINDING
+
+./wrangler-workers-binding.txt
+
+To use AI Search with Workers, add an AI Search binding to your Worker
+configuration (cloudflare.config.ts [./wrangler-cloudflare-config.txt]or
+yourWrangler configuration [./wrangler-configuration-8.txt]). AI Search provides
+two types of bindings:
+
+ * Namespace binding
+   (bindings.aiSearchNamespace()incloudflare.config.ts,ai_search_namespacesin
+   Wrangler)
+ * Instance binding (bindings.aiSearch()incloudflare.config.ts,ai_searchin
+   Wrangler)
+
+Note
+
+AI Search bindings require a compatibility date of2026-03-27or later.
+
+
+NAMESPACE BINDING
+
+./wrangler-workers-binding.txt
+
+Access all instances within anamespace
+[https://developers.cloudflare.com/ai-search/concepts/namespaces/]. You can get,
+create, list, and delete instances at runtime.
+
+cloudflare.config.tsts
+
+import { bindings, defineConfig } from "cf/config";import * as entrypoint from "./src/index.ts" with { type: "cf-worker" };export default defineConfig({  worker: {  	name: "my-worker",  	entrypoint,  	// Set this to today's date  	compatibilityDate: "2026-12-09",  	env: {  		AI_SEARCH: bindings.aiSearchNamespace({  			namespace: "my-namespace",  		}),  	},  },});
+
+{  "$schema": "./node_modules/wrangler/config-schema.json",  // Set this to today's date  "compatibility_date": "2026-12-09",  "ai_search_namespaces": [    {      "binding": "AI_SEARCH",      "namespace": "my-namespace"    }  ]}
+
+# Set this to today's datecompatibility_date = "2026-12-09"[[ai_search_namespaces]]binding = "AI_SEARCH"namespace = "my-namespace"
+
+OPTION       TYPE      REQUIRED   DESCRIPTION
+namespace    string    Yes        Thenamespace
+                                  [https://developers.cloudflare.com/ai-search/concepts/namespaces/]to
+                                  bind to. Adefaultnamespace exists for every account. The
+                                  namespace must exist at deploy time.
+dev.remote   boolean   No         Set totrue(dev: { remote: true }) to proxy requests to your
+                                  remote AI Search namespace during local development withcf
+                                  dev.
+
+FIELD       TYPE      REQUIRED   DESCRIPTION
+binding     string    Yes        The variable name available onenv. For
+                                 example,"AI_SEARCH"makes it accessible asenv.AI_SEARCH.
+namespace   string    Yes        Thenamespace
+                                 [https://developers.cloudflare.com/ai-search/concepts/namespaces/]to
+                                 bind to. Adefaultnamespace is created automatically for
+                                 every account. If the namespace does not exist, Wrangler
+                                 creates it on deploy.
+remote      boolean   No         Set totruefor local development withwrangler dev.
+
+
+INSTANCE BINDING
+
+./wrangler-workers-binding.txt
+
+Bind directly to a single instance in thedefaultnamespace. Use this when you
+know which instance you need at deploy time.
+
+cloudflare.config.tsts
+
+import { bindings, defineConfig } from "cf/config";import * as entrypoint from "./src/index.ts" with { type: "cf-worker" };export default defineConfig({  worker: {  	name: "my-worker",  	entrypoint,  	// Set this to today's date  	compatibilityDate: "2026-12-09",  	env: {  		MY_SEARCH: bindings.aiSearch({  			name: "my-instance",  		}),  	},  },});
+
+{  "$schema": "./node_modules/wrangler/config-schema.json",  // Set this to today's date  "compatibility_date": "2026-12-09",  "ai_search": [    {      "binding": "MY_SEARCH",      "instance_name": "my-instance"    }  ]}
+
+# Set this to today's datecompatibility_date = "2026-12-09"[[ai_search]]binding = "MY_SEARCH"instance_name = "my-instance"
+
+OPTION       TYPE      REQUIRED   DESCRIPTION
+name         string    Yes        The name of the AI Search instance. Must exist in
+                                  thedefaultnamespace at deploy time.
+dev.remote   boolean   No         Set totrue(dev: { remote: true }) to proxy requests to your
+                                  remote AI Search instance during local development withcf
+                                  dev.
+
+FIELD           TYPE      REQUIRED   DESCRIPTION
+binding         string    Yes        The variable name available onenv. For
+                                     example,"MY_SEARCH"makes it accessible asenv.MY_SEARCH.
+instance_name   string    Yes        The name of the AI Search instance. Must exist in the
+                                     default namespace at deploy time.
+remote          boolean   No         Set totruefor local development withwrangler dev.
+
+
+INSTANCE METHODS
+
+./wrangler-workers-binding.txt
+
+The following methods are available on both namespace and instance bindings.
+With the namespace binding, call methods on the handle returned byget(). With
+the instance binding, call methods directly on the binding (for
+example,env.MY_SEARCH.search()).
+
+The examples below use the namespace binding.
+
+
+SEARCH()
+
+./wrangler-workers-binding.txt
+
+Search for relevant content chunks from your indexed data source. Returns scored
+chunks with source references.
+
+const instance = env.AI_SEARCH.get("my-instance");const results = await instance.search({	messages: [{ role: "user", content: "What is Cloudflare?" }],});
+
+PARAMETERS
+
+./wrangler-workers-binding.txt
+
+The Workers binding accepts string values formessages[].content. To send image
+or file content parts, use theREST API
+[https://developers.cloudflare.com/ai-search/api/search/rest-api/]or apublic
+endpoint
+[https://developers.cloudflare.com/ai-search/api/search/public-endpoint/].
+
+messagesarrayrequired
+
+An array of message objects representing the conversation. Each message has
+aroleandcontentfield.
+
+ * rolestringrequired
+   * The role of the message sender. Valid
+     values:system,developer,user,assistant,tool.
+ * contentstring | arrayrequired
+   * The message content. Use a string for text, or an array
+     containingtext,image_url, andfileparts.
+   * Atextpart containstext. Animage_urlpart contains anhttps://URL or
+     adata:image/<subtype>;base64,...URI.
+   * Afilepart containsfile_dataas adata:<mime>;base64,...URI and afilename. The
+     decoded file can be up to 10 MiB.
+
+--------------------------------------------------------------------------------
+
+querystringoptional
+
+A simple text query string. Alternative tomessages. Provide
+eitherqueryormessages, not both.
+
+--------------------------------------------------------------------------------
+
+ai_search_optionsobjectoptional
+
+Configuration options for the search operation.
+
+ * custom_metadataobjectoptional
+   
+   * Adds up to two string, number, or boolean entries to AI Gateway logs. The
+     keysai-search,task,origin, and keys beginning withcf.are reserved.
+
+ * retrievalobjectoptional
+   
+   * retrieval_typestringoptional
+     * The type of retrieval to perform. Valid values:vector,keyword,hybrid.
+       Defaults tohybrid.
+   * match_thresholdnumberoptional
+     * The minimum match score required for a result to be considered a match.
+       Must be between0and1. Defaults to0.4.
+   * max_num_resultsintegeroptional
+     * The maximum number of results to return. Must be between1and50. Defaults
+       to10.
+   * filtersobjectoptional
+     * Filter search results based on metadata. Supports comparison filters
+       (eq,ne,gt,gte,lt,lte) and compound filters (and,or). For more details,
+       refer toMetadata filtering
+       [https://developers.cloudflare.com/ai-search/configuration/retrieval/filtering/].
+   * context_expansionintegeroptional
+     * The number of surrounding chunks to include for additional context. Must
+       be between0and3. Defaults to0.
+   * fusion_methodstringoptional
+     * Controls how vector and keyword scores are combined when using hybrid
+       retrieval. Valid values:rrf(Reciprocal Rank Fusion),max(takes the maximum
+       score). Defaults to the instance-level setting.
+   * keyword_match_modestringoptional
+     * Controls how keyword (BM25) matching selects candidate
+       documents.andrequires all terms to match.orrequires any term to match.
+       Defaults toand.
+   * boost_byarrayoptional
+     * Boost results by metadata fields. Maximum 3 items. Each item has:
+       * fieldstringrequired- The metadata field name to boost by (for
+         example,timestamp). Maximum 64 characters.
+       * directionstringoptional- The boost direction. Valid
+         values:asc,desc,exists,not_exists. Defaults toascfor numeric fields
+         andexistsfor text fields.
+   * metadata_onlybooleanoptional
+     * Return only metadata for each chunk without the text content.
+   * return_on_failurebooleanoptional
+     * Whether to return partial results if some processing steps fail. Defaults
+       totrue.
+
+ * query_rewriteobjectoptional
+   
+   * enabledbooleanoptional
+     * Rewrites the query to improve retrieval accuracy. Defaults tofalse.
+   * modelstringoptional
+     * The model to use for query rewriting.
+   * rewrite_promptstringoptional
+     * A custom prompt to guide query rewriting.
+
+ * rerankingobjectoptional
+   
+   * enabledbooleanoptional
+     * Reorders retrieved results based on semantic relevance using a reranking
+       model. Defaults tofalse.
+   * modelstringoptional
+     * The reranking model to use. Valid value:@cf/baai/bge-reranker-base.
+   * match_thresholdnumberoptional
+     * The minimum score for reranked results. Must be between0and1. Defaults
+       to0.4.
+
+ * cacheobjectoptional
+   
+   * enabledbooleanoptional
+     * Override the instance-level cache setting for this request.
+   * cache_thresholdstringoptional
+     * The similarity threshold for cache hits. Valid
+       values:super_strict_match,close_enough,flexible_friend,anything_goes.
+
+RESPONSE
+
+./wrangler-workers-binding.txt
+
+The response contains the following fields:
+
+FIELD                                      TYPE     DESCRIPTION
+query_kind                                 string   The query input type:text,image, ormultimodal.
+search_query                               string   The query used for the search. Omitted for image-only
+                                                    queries.
+chunks                                     array    An array of matching content chunks.
+chunks[].id                                string   The unique identifier for the chunk.
+chunks[].type                              string   The type of content, typicallytext.
+chunks[].score                             number   The overall match score between 0 and 1.
+chunks[].text                              string   The text content of the chunk.
+chunks[].item                              object   Information about the source item.
+chunks[].item.key                          string   The file path or URL of the source document.
+chunks[].item.timestamp                    number   Unix timestamp of when the item was last modified.
+chunks[].item.metadata                     object   Custom metadata associated with the source item.
+chunks[].scoring_details                   object   Breakdown of how the chunk was scored.
+chunks[].scoring_details.vector_score      number   The semantic similarity score (0 to 1).
+chunks[].scoring_details.keyword_score     number   The keyword (BM25) match score. Present when using hybrid or
+                                                    keyword retrieval.
+chunks[].scoring_details.keyword_rank      number   The keyword rank position.
+chunks[].scoring_details.vector_rank       number   The vector rank position.
+chunks[].scoring_details.reranking_score   number   The reranking score (0 to 1). Present when reranking is
+                                                    enabled.
+chunks[].scoring_details.fusion_method     string   The fusion method used (rrformax). Present when using hybrid
+                                                    retrieval.
+
+
+CHATCOMPLETIONS()
+
+./wrangler-workers-binding.txt
+
+Generate chat completions using your AI Search instance as context. This method
+retrieves relevant content and uses it to generate a response.
+
+const instance = env.AI_SEARCH.get("my-instance");const response = await instance.chatCompletions({	messages: [		{ role: "system", content: "You are a helpful documentation assistant." },		{ role: "user", content: "What is Cloudflare?" },	],	model: "@cf/meta/llama-3.3-70b-instruct-fp8-fast",	ai_search_options: {		retrieval: {			max_num_results: 5,		},		query_rewrite: {			enabled: true,		},	},});
+
+STREAM RESPONSES
+
+./wrangler-workers-binding.txt
+
+Setstream: trueto receive responses as Server-Sent Events (SSE) as they are
+generated:
+
+const instance = env.AI_SEARCH.get("my-instance");const stream = await instance.chatCompletions({	messages: [{ role: "user", content: "What is Cloudflare?" }],	stream: true,});return new Response(stream, {	headers: {		"content-type": "text/event-stream",		"cache-control": "no-cache",	},});
+
+Whenstreamis enabled, the method returns aReadableStreamof SSE events. Each
+event contains a JSON object withchoices[0].delta.contentfor incremental text.
+The stream ends with adata: [DONE]event.
+
+PARAMETERS
+
+./wrangler-workers-binding.txt
+
+messagesarrayrequired
+
+An array of message objects representing the conversation. Each message has
+aroleandcontentfield.
+
+ * rolestringrequired
+   * The role of the message sender. Valid
+     values:system,developer,user,assistant,tool.
+ * contentstring | arrayrequired
+   * The message content. Use a string for text, or an array
+     containingtext,image_url, andfileparts.
+   * Atextpart containstext. Animage_urlpart contains anhttps://URL or
+     adata:image/<subtype>;base64,...URI.
+   * Afilepart containsfile_dataas adata:<mime>;base64,...URI and afilename. The
+     decoded file can be up to 10 MiB.
+
+--------------------------------------------------------------------------------
+
+modelstringoptional
+
+The text-generation model used to generate responses. Defaults to the generation
+model configured in the AI Search instance settings. For a list of supported
+models, refer toSupported models
+[https://developers.cloudflare.com/ai-search/configuration/models/supported-models/].
+
+--------------------------------------------------------------------------------
+
+streambooleanoptional
+
+Returns a stream of results as they are generated. When enabled, returns
+aResponseobject with a readable stream. Defaults tofalse.
+
+--------------------------------------------------------------------------------
+
+ai_search_optionsobjectoptional
+
+Configuration options for the search and generation operation.
+
+ * custom_metadataobjectoptional
+   
+   * Adds up to two string, number, or boolean entries to AI Gateway logs. The
+     keysai-search,task,origin, and keys beginning withcf.are reserved.
+
+ * retrievalobjectoptional
+   
+   * retrieval_typestringoptional
+     * The type of retrieval to perform. Valid values:vector,keyword,hybrid.
+       Defaults tohybrid.
+   * match_thresholdnumberoptional
+     * The minimum match score required for a result to be considered a match.
+       Must be between0and1. Defaults to0.4.
+   * max_num_resultsintegeroptional
+     * The maximum number of results to return. Must be between1and50. Defaults
+       to10.
+   * filtersobjectoptional
+     * Filter search results based on metadata. Supports comparison filters
+       (eq,ne,gt,gte,lt,lte) and compound filters (and,or). For more details,
+       refer toMetadata filtering
+       [https://developers.cloudflare.com/ai-search/configuration/retrieval/filtering/].
+   * context_expansionintegeroptional
+     * The number of surrounding chunks to include for additional context. Must
+       be between0and3. Defaults to0.
+   * fusion_methodstringoptional
+     * Controls how vector and keyword scores are combined when using hybrid
+       retrieval. Valid values:rrf(Reciprocal Rank Fusion),max(takes the maximum
+       score). Defaults to the instance-level setting.
+   * keyword_match_modestringoptional
+     * Controls how keyword (BM25) matching selects candidate
+       documents.andrequires all terms to match.orrequires any term to match.
+       Defaults toand.
+   * boost_byarrayoptional
+     * Boost results by metadata fields. Maximum 3 items. Each item has:
+       * fieldstringrequired- The metadata field name to boost by (for
+         example,timestamp). Maximum 64 characters.
+       * directionstringoptional- The boost direction. Valid
+         values:asc,desc,exists,not_exists. Defaults toascfor numeric fields
+         andexistsfor text fields.
+   * metadata_onlybooleanoptional
+     * Return only metadata for each chunk without the text content.
+   * return_on_failurebooleanoptional
+     * Whether to return partial results if some processing steps fail. Defaults
+       totrue.
+
+ * query_rewriteobjectoptional
+   
+   * enabledbooleanoptional
+     * Rewrites the query to improve retrieval accuracy. Defaults tofalse.
+   * modelstringoptional
+     * The model to use for query rewriting.
+   * rewrite_promptstringoptional
+     * A custom prompt to guide query rewriting.
+
+ * rerankingobjectoptional
+   
+   * enabledbooleanoptional
+     * Reorders retrieved results based on semantic relevance using a reranking
+       model. Defaults tofalse.
+   * modelstringoptional
+     * The reranking model to use. Valid value:@cf/baai/bge-reranker-base.
+   * match_thresholdnumberoptional
+     * The minimum score for reranked results. Must be between0and1. Defaults
+       to0.4.
+
+ * cacheobjectoptional
+   
+   * enabledbooleanoptional
+     * Override the instance-level cache setting for this request.
+   * cache_thresholdstringoptional
+     * The similarity threshold for cache hits. Valid
+       values:super_strict_match,close_enough,flexible_friend,anything_goes.
+
+RESPONSE (NON-STREAMING)
+
+./wrangler-workers-binding.txt
+
+FIELD                       TYPE     DESCRIPTION
+id                          string   Unique identifier for the completion.
+object                      string   Alwayschat.completion.
+created                     number   Unix timestamp of when the completion was created.
+model                       string   The model used to generate the response.
+choices                     array    Array of completion choices.
+choices[].message.role      string   Alwaysassistant.
+choices[].message.content   string   The generated response text.
+choices[].finish_reason     string   Why the model stopped generating. Typicallystop.
+usage.prompt_tokens         number   Number of tokens in the prompt.
+usage.completion_tokens     number   Number of tokens in the generated response.
+usage.total_tokens          number   Total tokens used.
+chunks                      array    The source chunks used as context. Same format as thesearch
+                                     response [./wrangler-workers-binding.txt].
+
+RESPONSE (STREAMING)
+
+./wrangler-workers-binding.txt
+
+Whenstream: true, the method returns aReadableStreamof Server-Sent Events. The
+retrieved chunks are sent first as achunksevent, followed by the streamed
+response.
+
+event: chunksdata: [{"id":"chunk-001","type":"text","score":0.85,"text":"...","item":{"key":"about-cloudflare.md","timestamp":1775925540000},"scoring_details":{"vector_score":0.85}}]data: {"id":"id-1776072781845","created":1776072781,"model":"@cf/meta/llama-3.3-70b-instruct-fp8-fast","object":"chat.completion.chunk","choices":[{"index":0,"delta":{"content":" document"}}]}data: {"id":"id-1776072781845","created":1776072781,"model":"@cf/meta/llama-3.3-70b-instruct-fp8-fast","object":"chat.completion.chunk","choices":[{"index":0,"delta":{"content":" you provided doesn"}}]}data: {"id":"id-1776072781845","created":1776072781,"model":"@cf/meta/llama-3.3-70b-instruct-fp8-fast","object":"chat.completion.chunk","choices":[{"index":0,"delta":{"content":"'t contain"}}]}data: {"id":"id-1776072781845","created":1776072781,"model":"@cf/meta/llama-3.3-70b-instruct-fp8-fast","object":"chat.completion.chunk","choices":[{"index":0,"delta":{"content":" information"}}]}data: [DONE]
+
+
+NAMESPACE METHODS
+
+./wrangler-workers-binding.txt
+
+The following methods are only available when using the namespace binding
+(bindings.aiSearchNamespace()incloudflare.config.ts,ai_search_namespacesin
+Wrangler). Search and chat across multiple instances in a single call using the
+namespace handle directly (env.AI_SEARCH).
+
+
+SEARCH()
+
+./wrangler-workers-binding.txt
+
+Passinstance_idsinai_search_optionsto specify which instances to query. Results
+are merged and ranked, and each chunk includes aninstance_idfield identifying
+which instance it came from.
+
+const results = await env.AI_SEARCH.search({	messages: [{ role: "user", content: "What is Cloudflare?" }],	ai_search_options: {		instance_ids: ["product-docs", "customer-abc123"],	},});
+
+PARAMETERS
+
+./wrangler-workers-binding.txt
+
+Same asinstance-level search [./wrangler-workers-binding.txt], with one
+additional required field:
+
+PARAMETER                        TYPE     REQUIRED   DESCRIPTION
+ai_search_options                object   Yes        Required for namespace-level search.
+ai_search_options.instance_ids   array    Yes        Instance IDs to search across. Minimum 1, maximum 10.
+
+RESPONSE
+
+./wrangler-workers-binding.txt
+
+Same asinstance-level search [./wrangler-workers-binding.txt], with additional
+fields:
+
+FIELD                  TYPE     DESCRIPTION
+chunks[].instance_id   string   The instance this chunk came from.
+errors                 array    Per-instance errors if any instances failed. Each object
+                                hasinstance_idandmessage.
+
+
+CHATCOMPLETIONS()
+
+./wrangler-workers-binding.txt
+
+Generate chat completions using context retrieved from multiple instances.
+
+const response = await env.AI_SEARCH.chatCompletions({	messages: [{ role: "user", content: "What is Cloudflare?" }],	ai_search_options: {		instance_ids: ["product-docs", "customer-abc123"],	},});
+
+Streaming is supported withstream: true.
+
+PARAMETERS
+
+./wrangler-workers-binding.txt
+
+Same asinstance-level chat completions [./wrangler-workers-binding.txt], with
+one additional required field:
+
+PARAMETER                        TYPE     REQUIRED   DESCRIPTION
+ai_search_options                object   Yes        Required for namespace-level chat completions.
+ai_search_options.instance_ids   array    Yes        Instance IDs to search across. Minimum 1, maximum 10.
+
+RESPONSE
+
+./wrangler-workers-binding.txt
+
+Same asinstance-level chat completions [./wrangler-workers-binding.txt], with
+additional fields on each chunk:
+
+FIELD                  TYPE     DESCRIPTION
+chunks[].instance_id   string   The instance this chunk came from.
+errors                 array    Per-instance errors if any instances failed. Each object
+                                hasinstance_idandmessage.
+
+
+LOCAL DEVELOPMENT
+
+./wrangler-workers-binding.txt
+
+Local development is supported by proxying requests to your deployed AI Search
+instance. Enable remote mode on your binding (dev: { remote: true
+}incloudflare.config.ts, orremote = truein Wrangler) for local development
+withcf devorwrangler dev:
+
+cloudflare.config.tsts
+
+import { bindings, defineConfig } from "cf/config";import * as entrypoint from "./src/index.ts" with { type: "cf-worker" };export default defineConfig({worker: {	name: "my-worker",	entrypoint,	// Set this to today's date	compatibilityDate: "2026-12-09",	env: {		MY_SEARCH: bindings.aiSearch({			name: "my-instance",			dev: { remote: true },		}),	},},});
+
+{  "$schema": "./node_modules/wrangler/config-schema.json",  "ai_search": [    {      "binding": "MY_SEARCH",      "instance_name": "my-instance",      "remote": true    }  ]}
+
+[[ai_search]]binding = "MY_SEARCH"instance_name = "my-instance"remote = true
+
+PreviousTerraform
+[https://developers.cloudflare.com/ai-search/api/instances/terraform/]NextREST
+API [https://developers.cloudflare.com/ai-search/api/search/rest-api/]
+
+Was this helpful?
+
+YesNo
+Edit page
+[https://github.com/cloudflare/cloudflare-docs/edit/production/src/content/docs/ai-search/api/search/workers-binding.mdx]Report
+issue [https://github.com/cloudflare/cloudflare-docs/issues/new/choose]

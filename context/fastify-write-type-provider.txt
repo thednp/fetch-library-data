@@ -1,0 +1,160 @@
+version
+latest
+(v5.12.8)v5.12.8v5.11.3v5.10.0v5.9.0v5.8.5v5.7.4v5.6.2v5.5.0v5.4.0v5.3.3v5.2.2v5.1.0v5.0.0v4.29.1v3.29.5
+Search⌘K
+
+Overview
+
+ * Introduction [./fastify-latest.txt]
+
+Guides
+
+ * Guides [./fastify-guides.txt]
+ * Getting Started [./fastify-getting-started.txt]
+ * Recommendations [./fastify-recommendations.txt]
+ * Database [./fastify-database.txt]
+ * Testing [./fastify-testing.txt]
+ * How to write a good plugin [./fastify-write-plugin.txt]
+ * Should you use Fastify in a serverless platform? [./fastify-serverless.txt]
+ * V5 Migration Guide [./fastify-migration-guide-v5.txt]
+ * V4 Migration Guide [./fastify-migration-guide-v4.txt]
+ * V3 Migration Guide [./fastify-migration-guide-v3.txt]
+ * Benchmarking [./fastify-benchmarking.txt]
+ * Detecting When Clients Abort [./fastify-detecting-when-clients-abort.txt]
+ * Fluent Schema [./fastify-fluent-schema.txt]
+ * History behind prototype poisoning [./fastify-prototype-poisoning.txt]
+ * Ecosystem [./fastify-ecosystem.txt]
+ * Contributing To Fastify [./fastify-contributing.txt]
+ * Fastify Style Guide [./fastify-style-guide.txt]
+ * Delay Accepting Requests [./fastify-delay-accepting-requests.txt]
+ * How to write your own type provider [./fastify-write-type-provider.txt]
+ * The hitchhiker's guide to plugins [./fastify-plugins-guide.txt]
+
+Reference
+
+ * Reference [./fastify-reference.txt]
+ * Content-Type Parser [./fastify-contenttypeparser.txt]
+ * Decorators [./fastify-decorators.txt]
+ * Encapsulation [./fastify-encapsulation.txt]
+ * Errors [./fastify-errors.txt]
+ * Factory [./fastify-server.txt]
+ * Hooks [./fastify-hooks.txt]
+ * HTTP/2 [./fastify-http2.txt]
+ * Lifecycle [./fastify-lifecycle.txt]
+ * Logging [./fastify-logging.txt]
+ * Long Term Support [./fastify-lts.txt]
+ * Middleware [./fastify-middleware.txt]
+ * Plugins [./fastify-plugins.txt]
+ * Reply [./fastify-reply.txt]
+ * Request [./fastify-request.txt]
+ * Routes [./fastify-routes.txt]
+ * Technical Principles [./fastify-principles.txt]
+ * Type Providers [./fastify-type-providers.txt]
+ * TypeScript [./fastify-typescript.txt]
+ * Validation and Serialization [./fastify-validation-and-serialization.txt]
+ * Warnings [./fastify-warnings.txt]
+
+Select documentation version
+latest
+(v5.12.8)v5.12.8v5.11.3v5.10.0v5.9.0v5.8.5v5.7.4v5.6.2v5.5.0v5.4.0v5.3.3v5.2.2v5.1.0v5.0.0v4.29.1v3.29.5
+Search
+Navigation
+
+Overview
+
+ * Introduction [./fastify-latest.txt]
+
+Guides
+
+ * Guides [./fastify-guides.txt]
+ * Getting Started [./fastify-getting-started.txt]
+ * Recommendations [./fastify-recommendations.txt]
+ * Database [./fastify-database.txt]
+ * Testing [./fastify-testing.txt]
+ * How to write a good plugin [./fastify-write-plugin.txt]
+ * Should you use Fastify in a serverless platform? [./fastify-serverless.txt]
+ * V5 Migration Guide [./fastify-migration-guide-v5.txt]
+ * V4 Migration Guide [./fastify-migration-guide-v4.txt]
+ * V3 Migration Guide [./fastify-migration-guide-v3.txt]
+ * Benchmarking [./fastify-benchmarking.txt]
+ * Detecting When Clients Abort [./fastify-detecting-when-clients-abort.txt]
+ * Fluent Schema [./fastify-fluent-schema.txt]
+ * History behind prototype poisoning [./fastify-prototype-poisoning.txt]
+ * Ecosystem [./fastify-ecosystem.txt]
+ * Contributing To Fastify [./fastify-contributing.txt]
+ * Fastify Style Guide [./fastify-style-guide.txt]
+ * Delay Accepting Requests [./fastify-delay-accepting-requests.txt]
+ * How to write your own type provider [./fastify-write-type-provider.txt]
+ * The hitchhiker's guide to plugins [./fastify-plugins-guide.txt]
+
+Reference
+
+ * Reference [./fastify-reference.txt]
+ * Content-Type Parser [./fastify-contenttypeparser.txt]
+ * Decorators [./fastify-decorators.txt]
+ * Encapsulation [./fastify-encapsulation.txt]
+ * Errors [./fastify-errors.txt]
+ * Factory [./fastify-server.txt]
+ * Hooks [./fastify-hooks.txt]
+ * HTTP/2 [./fastify-http2.txt]
+ * Lifecycle [./fastify-lifecycle.txt]
+ * Logging [./fastify-logging.txt]
+ * Long Term Support [./fastify-lts.txt]
+ * Middleware [./fastify-middleware.txt]
+ * Plugins [./fastify-plugins.txt]
+ * Reply [./fastify-reply.txt]
+ * Request [./fastify-request.txt]
+ * Routes [./fastify-routes.txt]
+ * Technical Principles [./fastify-principles.txt]
+ * Type Providers [./fastify-type-providers.txt]
+ * TypeScript [./fastify-typescript.txt]
+ * Validation and Serialization [./fastify-validation-and-serialization.txt]
+ * Warnings [./fastify-warnings.txt]
+
+On this page
+ * How to write your own type provider [./fastify-write-type-provider.txt]
+ * Type Contravariance [./fastify-write-type-provider.txt]
+
+docs [./fastify-latest.txt]latest/Guides/Write-Type-Provider
+
+
+
+HOW TO WRITE YOUR OWN TYPE PROVIDER
+
+Things to keep in mind when implementing a customtype provider
+[./fastify-type-providers.txt]:
+
+
+TYPE CONTRAVARIANCE
+
+Whereas exhaustive type narrowing checks normally rely onneverto represent an
+unreachable state, reduction in type provider interfaces should only be done up
+tounknown.
+
+The reasoning is that certain methods ofFastifyInstanceare contravariant
+onTypeProvider, which can lead to TypeScript surfacing assignability issues
+unless the custom type provider interface is substitutable
+withFastifyTypeProviderDefault.
+
+For example,FastifyTypeProviderDefaultwill not be assignable to the following:
+
+export interface NotSubstitutableTypeProvider extends FastifyTypeProvider {   // bad, nothing is assignable to `never` (except for itself)  validator: this['schema'] extends /** custom check here**/ ? /** narrowed type here **/ : never;  serializer: this['schema'] extends /** custom check here**/ ? /** narrowed type here **/ : never;}
+
+Unless changed to:
+
+export interface SubstitutableTypeProvider extends FastifyTypeProvider {  // good, anything can be assigned to `unknown`  validator: this['schema'] extends /** custom check here**/ ? /** narrowed type here **/ : unknown;  serializer: this['schema'] extends /** custom check here**/ ? /** narrowed type here **/ : unknown;}
+
+← Previous
+Delay Accepting Requests
+[./fastify-delay-accepting-requests.txt] Next →
+The hitchhiker's guide to plugins
+[./fastify-plugins-guide.txt]
+Reading time 1 min read
+View as Markdown [https://fastify.dev/docs/latest/Guides/Write-Type-Provider.md]
+Contribute Edit this page
+[https://github.com/fastify/fastify/edit/main/docs/Guides/Write-Type-Provider.md]
+
+On this page
+
+ * How to write your own type provider [./fastify-write-type-provider.txt]
+ * Type Contravariance [./fastify-write-type-provider.txt]

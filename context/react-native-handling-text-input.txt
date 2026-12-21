@@ -1,0 +1,41 @@
+HANDLING TEXT INPUT
+
+TextInput [https://reactnative.dev/docs/textinput]is aCore Component
+[./react-native-intro-react-native-components.txt]that allows the user to enter
+text. It has anonChangeTextprop that takes a function to be called every time
+the text changed, and anonSubmitEditingprop that takes a function to be called
+when the text is submitted.
+
+For example, let's say that as the user types, you're translating their words
+into a different language. In this new language, every single word is written
+the same way: 🍕. So the sentence "Hello there Bob" would be translated as "🍕
+🍕 🍕".
+
+
+
+In this example, we storetextin the state, because it changes over time.
+
+There are a lot more things you might want to do with a text input. For example,
+you could validate the text inside while the user types. For more detailed
+examples, see theReact docs on controlled components
+[https://react.dev/reference/react-dom/components/input#controlling-an-input-with-a-state-variable],
+or thereference docs for TextInput [https://reactnative.dev/docs/textinput].
+
+ATextInputis one of many ways for the user to interact with your app. For
+examples of other ways to handle input, see the documentation onhow to handle
+touches [https://reactnative.dev/docs/handling-touches].
+
+Now, let's take a look atScrollView [./react-native-using-a-scrollview.txt],
+another Core Component.
+
+Edit page for next release
+[https://github.com/react/react-native-website/edit/main/docs/handling-text-input.md]Edit
+page for current release
+[https://github.com/react/react-native-website/edit/main/website/versioned_docs/version-0.89/handling-text-input.md]
+Last updatedonDec 9, 2026
+Previous
+React Fundamentals
+[./react-native-intro-react.txt]
+Next
+Using a ScrollView
+[./react-native-using-a-scrollview.txt]

@@ -1,0 +1,220 @@
+1. Home [./wrangler-index.txt]
+ 2. /Workers [./wrangler-workers.txt]
+ 3. /Versions & deployments [./wrangler-versions-and-deployments.txt]
+ 4. /Version URLs
+
+
+VERSION URLS
+
+Last updatedNov 19, 2026Copy as MarkdownView as Markdown [index.md]Agent setup
+[./wrangler-agent-setup.txt]
+OverviewURL formatVersion URLsView Version URLs with WranglerView Version URLs
+in the dashboardAliased Version URLsManage access to Version URLsEnable or
+disable Version URLsFrom the dashboardFrom Wrangler configLimitsLimitations
+
+
+Version URLs, previously called preview URLs, let you access an uploaded version
+of your Worker before deploying it to production. A Version URL uses that Worker
+version's existing configuration and resources instead of creating a separate
+environment.
+
+Version URLs are not Previews
+
+A Version URL runs one uploaded version against your production resources, and
+it is deleted with its version underversion retention
+[./wrangler-versions-and-deployments.txt]. For branches and pull requests,
+usePreviews [./wrangler-previews.txt], which have their own variables, secrets,
+bindings, and URL. For which resources are isolated, refer toResources and
+isolation [./wrangler-resources.txt].
+
+This is useful for testing a specific version directly. To test the version with
+your zone's performance or security settings, useversion overrides
+[./wrangler-version-overrides.txt].
+
+For isolated branch or pull request testing, usePreviews
+[./wrangler-previews.txt]. To compare Previews, Version URLs, and Wrangler
+environments, refer toCompare workflows [./wrangler-compare-workflows.txt].
+
+
+URL FORMAT
+
+./wrangler-version-urls.txt
+
+Version URLs use this format:
+
+<version-prefix>-<worker-name>.<subdomain>.workers.dev
+
+Aliased Version URLs use this format:
+
+<alias>-<worker-name>.<subdomain>.workers.dev
+
+
+VERSION URLS
+
+./wrangler-version-urls.txt
+
+Every time you create a newversion [./wrangler-versions-and-deployments.txt]of
+your Worker, Cloudflare can generate a unique Version URL for that version.
+
+New versions are created when you run:
+
+ * wrangler deploy [./wrangler-workers-3.txt]
+ * wrangler versions upload [./wrangler-workers-3.txt]
+ * Dashboard code edits that save a new version
+
+If Version URLs are enabled, the URL is public and available after version
+creation.
+
+
+VIEW VERSION URLS WITH WRANGLER
+
+./wrangler-version-urls.txt
+
+Thewrangler versions upload [./wrangler-workers-3.txt]command uploads a new
+version of your Worker and returns a Version URL for that version.
+
+npx wrangler versions upload
+
+
+VIEW VERSION URLS IN THE DASHBOARD
+
+./wrangler-version-urls.txt
+
+ 1. In the Cloudflare dashboard, go toWorkers & Pages.
+    
+    Go toWorkers & Pages ↗
+    [https://dash.cloudflare.com/?to=/:account/workers-and-pages]
+
+ 2. Select your Worker.
+
+ 3. Go toDeployments.
+
+ 4. Find the version you want to test.
+
+
+ALIASED VERSION URLS
+
+./wrangler-version-urls.txt
+
+Aliased Version URLs let you assign a readable alias to a specific Worker
+version. This can be useful when you want a readable URL for a manually uploaded
+version. An aliased Version URL runs against your production resources, and it
+stops working when its version is deleted underversion retention
+[./wrangler-versions-and-deployments.txt]. For branches and pull requests,
+usePreviews [./wrangler-previews.txt]instead.
+
+Create an alias during version upload with--preview-alias:
+
+npx wrangler versions upload --preview-alias staging
+
+The alias points at the version uploaded by that command:
+
+staging-<worker-name>.<subdomain>.workers.dev
+
+Aliases may only be created during version upload.
+
+
+MANAGE ACCESS TO VERSION URLS
+
+./wrangler-version-urls.txt
+
+When enabled, Version URLs are publicly available. To require visitors to sign
+in, useCloudflare Access [./wrangler-cloudflare-access.txt].
+
+Access can protect Version URLs for one Worker or every Worker in an account.
+You can also protect both production and version deployments.
+
+To use details about the signed-in user in your Worker, read theuser identity
+[https://developers.cloudflare.com/cloudflare-one/access-controls/applications/http-apps/authorization-cookie/application-token/#user-identity]from
+the validated JSON Web Token (JWT) or the/cdn-cgi/access/get-identityendpoint.
+
+
+ENABLE OR DISABLE VERSION URLS
+
+./wrangler-version-urls.txt
+
+When no Version URL setting exists, Version URLs follow the same default as
+yourworkers.devroute:
+
+ * Ifworkers_devis enabled, Version URLs are enabled by default.
+ * Ifworkers_devis disabled, Version URLs are disabled by default.
+ * Disabling Version URLs disables routing to Version URLs and aliased Version
+   URLs.
+
+
+FROM THE DASHBOARD
+
+./wrangler-version-urls.txt
+ 1. In the Cloudflare dashboard, go toWorkers & Pages.
+ 2. Select your Worker.
+ 3. Go toSettings>Domains & Routes.
+ 4. FindVersion URLs.
+ 5. SelectEnableorDisable.
+
+
+FROM WRANGLER CONFIG
+
+./wrangler-version-urls.txt
+
+To enable Version URLs, addpreview_urlsto your Wrangler config:
+
+Note
+
+The Wrangler configuration field is still namedpreview_urls.
+
+{  "preview_urls": true}
+
+preview_urls = true
+
+To disable Version URLs:
+
+{  "preview_urls": false}
+
+preview_urls = false
+
+Ifpreview_urlsis omitted, Wrangler does not change an existing Version URL
+setting. Setpreview_urlsexplicitly to change it.
+
+
+LIMITS
+
+./wrangler-version-urls.txt
+ * Aliases may only be created during version upload.
+ * Aliases must use only lowercase letters, numbers, and dashes.
+ * Aliases must begin with a lowercase letter.
+ * The alias and Worker name combined with a dash must not exceed 63 characters
+   due to DNS label limits.
+ * Only the 1000 most recently deployed aliases are retained. When a new alias
+   is created beyond this limit, the least recently deployed alias is deleted.
+ * A Version URL and any aliases pointing to it stop working when the version is
+   deleted underversion retention [./wrangler-versions-and-deployments.txt]. An
+   alias does not prevent its version from being deleted. For URLs that keep
+   working, usePreviews [./wrangler-compare-workflows.txt].
+
+
+LIMITATIONS
+
+./wrangler-version-urls.txt
+ * Version URLs are not generated for Workers that implement aDurable Object
+   [https://developers.cloudflare.com/durable-objects/], includingContainers
+   [https://developers.cloudflare.com/containers/]andSandbox
+   [https://developers.cloudflare.com/sandbox/]Workers. To test Durable Objects
+   in isolation, usePreviews [./wrangler-previews.txt]. For Containers testing
+   options, refer toDeploy Containers
+   [https://developers.cloudflare.com/containers/guides/deploy/#before-production].
+ * Version URLs are not generated forWorkers for Platforms
+   [./wrangler-workers-for-platforms-3.txt]user Workers
+   [https://developers.cloudflare.com/cloudflare-for-platforms/workers-for-platforms/how-workers-for-platforms-works/#user-workers].
+ * You cannot configure Version URLs to run on a subdomain other thanworkers.dev
+   [./wrangler-workers-dev.txt].
+ * You cannot view logs for Version URLs with Workers Logs, Wrangler tail, or
+   Logpush.
+
+PreviousRollbacks [./wrangler-rollbacks.txt]NextOverview [./wrangler-ci-cd.txt]
+
+Was this helpful?
+
+YesNo
+Edit page
+[https://github.com/cloudflare/cloudflare-docs/edit/production/src/content/docs/workers/versions-and-deployments/version-urls.mdx]Report
+issue [https://github.com/cloudflare/cloudflare-docs/issues/new/choose]

@@ -1,0 +1,129 @@
+ComputeIntroduction
+Copy
+
+
+PRISMA COMPUTE
+
+Deploy TypeScript services alongside Prisma Postgres, with hosting and previews
+managed together; a preview can have its own databases.
+
+Prisma Compute hosts TypeScript apps (Node.js, Bun or Next.js) next to Prisma
+Postgres in one project. Generally available since August 2026. Free plan, no
+credit card. Any Postgres client works; Prisma ORM is optional.
+
+Once youset up deploy on push
+[https://www.prisma.io/docs/compute/deploy-on-push], every pushed branch other
+than the default one gets an isolated preview environment: its own services,
+environment variables and, for databases declared in thePrisma Composer
+[./prisma-composer.txt]module, its own newPrisma Postgres
+[./prisma-postgres.txt]database; production data is not copied. A push to the
+default branch deploys production. Compute works with any supported TypeScript
+framework; see theframework guides [./prisma-guides.txt].
+
+Prisma Compute is unrelated to Palo Alto Networks' Prisma Cloud.
+
+These docs use the Prisma CLI, run asnpx prisma@latest. Deployments come from
+thedeploycommand [https://www.prisma.io/docs/cli/deploy]for aPrisma Composer
+[./prisma-composer.txt]app, from a git push once youset up deploy on push
+[https://www.prisma.io/docs/compute/deploy-on-push], or from theConsole
+[https://pris.ly/pdp]. SeeDeployments
+[https://www.prisma.io/docs/compute/deployments]for details.
+
+
+GET STARTED [./prisma-compute.txt]
+
+
+DEPLOY YOUR FIRST SERVICE
+
+Sign in, deploy a Composer app, and set up deploys on push.
+
+[https://www.prisma.io/docs/compute/getting-started]
+
+
+
+DEPLOY QUICKSTART
+
+The short path: declare a new app or bring one you have, then deploy it with
+Composer.
+
+[./prisma-deploy.txt]
+
+Declare your app withPrisma Composer [./prisma-composer.txt], whether it has one
+service or several: you describe each service and the databases it depends on in
+TypeScript, and one deploy provisions them together.
+
+
+THE MODEL [./prisma-compute.txt]
+
+Compute organizes everything into a few resources:
+
+ * Aprojectgroups one product or codebase.
+ * Abranchmaps to a Git branch in the linked repository. Each branch is an
+   isolated environment with its own services, environment variables, and
+   deployments, and can have its own database.
+ * Aserviceis an HTTP application, such as a frontend or backend. Each deploy of
+   a service creates aversion. One version is live at a time.
+
+The default Git branch (usuallymain) is theproductionbranch. Every other branch
+is apreviewbranch with its own Compute resources: services, deployments, and
+environment variables. Databases declared in the Composer module are created new
+for each preview; for a database the app reaches throughDATABASE_URL, data
+isolation is yours to configure. A preview deploy reads the preview-scoped
+variables. If preview work must not touch production data, point the
+previewDATABASE_URLat a non-production database. SeeEnvironment variables
+[https://www.prisma.io/docs/compute/environment-variables]for details. After
+youset up deploy on push [https://www.prisma.io/docs/compute/deploy-on-push],
+pushing to a branch deploys that branch from your repository's GitHub Actions.
+
+The animation below shows how a project, its branches, and their infrastructure
+fit together, and how each branch's variables resolve by scope:
+
+
+How Compute organizes resources and isolates branchesStep1of3
+
+Your first deploy creates the project, its default production branch, and the
+infrastructure that runs it: an app, a database, and its production-scoped
+variables.
+1. First deploy2. Branch off3. Many branches
+
+For the full picture, seeEnvironments
+[https://www.prisma.io/docs/compute/branching].
+
+
+CLI AND CONSOLE [./prisma-compute.txt]
+
+Use theCLIfor anything you want to repeat: local development, CI, and agent
+workflows. Every command supports a--jsonflag that switches its output to
+machine-readable JSON, so scripts and agents can parse results instead of
+scraping terminal text.
+
+Use theConsole [https://pris.ly/pdp]to view and manage projects, branches,
+services, and deployments in a browser instead of running commands.
+
+
+WHAT TO READ NEXT [./prisma-compute.txt]
+
+Once you have deployed something, readDeployments
+[https://www.prisma.io/docs/compute/deployments]for logs, promoting, and rolling
+back, andEnvironment variables
+[https://www.prisma.io/docs/compute/environment-variables]for configuration per
+scope.Object storage [https://www.prisma.io/docs/compute/object-storage]covers
+S3-compatible Object Store buckets, next to your databases in the same project.
+TheCLI reference [./prisma-cli.txt]documents every command and flag. For what
+Compute can and can't do, read theknown limitations
+[https://www.prisma.io/docs/compute/limitations].
+
+Comparing hosts?App hosting platforms with managed Postgres compared (2026)
+[https://www.prisma.io/blog/app-hosting-platforms-with-managed-postgres-2026]puts
+Prisma Compute next to other app hosts with managed Postgres, andNeon
+alternatives with app hosting and Postgres in one place
+[https://www.prisma.io/blog/neon-vs-prisma-postgres-app-hosting-in-one-place]covers
+moving an app whose database is on Neon.
+
+Getting startedDeploy your first Prisma Compute app with the unified Prisma CLI,
+then connect GitHub to deploy on every push.
+[https://www.prisma.io/docs/compute/getting-started]
+Edit this page on GitHub
+[https://github.com/prisma/docs/edit/main/apps/docs/content/docs/compute/index.mdx]
+
+Updated

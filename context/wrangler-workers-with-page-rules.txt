@@ -1,0 +1,263 @@
+1. Home [./wrangler-index.txt]
+ 2. /Workers [./wrangler-workers.txt]
+ 3. /Configuration [./wrangler-configuration.txt]
+ 4. /Page Rules
+
+
+PAGE RULES
+
+Last updatedApr 23, 2026Copy as MarkdownView as Markdown [index.md]Agent setup
+[./wrangler-agent-setup.txt]
+OverviewPage Rules with WorkersAffected Page RulesAlways Use HTTPSAutomatic
+HTTPS RewritesBrowser Cache TTLBrowser Integrity CheckCache Deception ArmorCache
+LevelDisable ZarazEdge Cache TTLEmail ObfuscationForwarding URLIP Geolocation
+HeaderOrigin Cache ControlRocket LoaderSecurity LevelSSL
+
+
+Page Rules trigger certain actions whenever a request matches one of the URL
+patterns you define. You can define a page rule to trigger one or more actions
+whenever a certain URL pattern is matched. Refer toPage Rules
+[https://developers.cloudflare.com/rules/page-rules/]to learn more about
+configuring Page Rules.
+
+
+PAGE RULES WITH WORKERS
+
+./wrangler-workers-with-page-rules.txt
+
+Cloudflare acts as areverse proxy↗︎
+[https://www.cloudflare.com/learning/what-is-cloudflare/]to provide services,
+like Page Rules, to Internet properties. Your application's traffic will pass
+through a Cloudflare data center that is closest to the visitor. There are
+hundreds of these around the world, each of which are capable of running
+services like Workers and Page Rules. If your application is built on Workers
+and/or Pages, theCloudflare global network↗︎
+[https://www.cloudflare.com/learning/serverless/glossary/what-is-edge-computing/]acts
+as your origin server and responds to requests directly from the Cloudflare
+global network.
+
+When using Page Rules with Workers, the following workflow is applied.
+
+ 1. Request arrives at Cloudflare data center.
+ 2. Cloudflare decides if this request is a Worker route. Because this is a
+    Worker route, Cloudflare evaluates and disabled a number of features,
+    including some that would be set by Page Rules.
+ 3. Page Rules run as part of normal request processing with some features now
+    disabled.
+ 4. Worker executes.
+ 5. Worker makes a same-zone or other-zone subrequest. Because this is a Worker
+    route, Cloudflare disables a number of features, including some that would
+    be set by Page Rules.
+
+Page Rules are evaluated both at the client-to-Worker request stage (step 2) and
+the Worker subrequest stage (step 5).
+
+If you are experiencing Page Rule errors when running Workers, contact your
+Cloudflare account team orCloudflare Support
+[https://developers.cloudflare.com/support/contacting-cloudflare-support/].
+
+
+AFFECTED PAGE RULES
+
+./wrangler-workers-with-page-rules.txt
+
+The following Page Rules may not work as expected when an incoming request is
+matched to a Worker route:
+
+ * Always Online
+ * Always Use HTTPS [./wrangler-workers-with-page-rules.txt]
+ * Automatic HTTPS Rewrites [./wrangler-workers-with-page-rules.txt]
+ * Browser Cache TTL [./wrangler-workers-with-page-rules.txt]
+ * Browser Integrity Check [./wrangler-workers-with-page-rules.txt]
+ * Cache Deception Armor [./wrangler-workers-with-page-rules.txt]
+ * Cache Level [./wrangler-workers-with-page-rules.txt]
+ * Disable Apps
+ * Disable Zaraz [./wrangler-workers-with-page-rules.txt]
+ * Edge Cache TTL [./wrangler-workers-with-page-rules.txt]
+ * Email Obfuscation [./wrangler-workers-with-page-rules.txt]
+ * Forwarding URL [./wrangler-workers-with-page-rules.txt]
+ * Host Header Override
+ * IP Geolocation Header [./wrangler-workers-with-page-rules.txt]
+ * Origin Cache Control [./wrangler-workers-with-page-rules.txt]
+ * Rocket Loader [./wrangler-workers-with-page-rules.txt]
+ * Security Level [./wrangler-workers-with-page-rules.txt]
+ * SSL [./wrangler-workers-with-page-rules.txt]
+
+This is because the default setting of these Page Rules will be disabled when
+Cloudflare recognizes that the request is headed to a Worker.
+
+Testing
+
+Due to ongoing changes to the Workers runtime, detailed documentation on how
+these rules will be affected are updated following testing.
+
+To learn what these Page Rules do, refer toPage Rules
+[https://developers.cloudflare.com/rules/page-rules/].
+
+Same zone versus other zone
+
+A same zone subrequest is a request the Worker makes to an orange-clouded
+hostname in the same zone the Worker runs on. Depending on your DNS
+configuration, any request that falls outside that definition may be considered
+an other zone request by the Cloudflare network.
+
+
+ALWAYS USE HTTPS
+
+./wrangler-workers-with-page-rules.txt
+
+SOURCE   TARGET       BEHAVIOR
+Client   Worker       Rule Respected
+Worker   Same Zone    Rule Ignored
+Worker   Other Zone   Rule Ignored
+
+
+AUTOMATIC HTTPS REWRITES
+
+./wrangler-workers-with-page-rules.txt
+
+SOURCE   TARGET       BEHAVIOR
+Client   Worker       Rule Ignored
+Worker   Same Zone    Rule Respected
+Worker   Other Zone   Rule Ignored
+
+
+BROWSER CACHE TTL
+
+./wrangler-workers-with-page-rules.txt
+
+SOURCE   TARGET       BEHAVIOR
+Client   Worker       Rule Ignored
+Worker   Same Zone    Rule Respected
+Worker   Other Zone   Rule Ignored
+
+
+BROWSER INTEGRITY CHECK
+
+./wrangler-workers-with-page-rules.txt
+
+SOURCE   TARGET       BEHAVIOR
+Client   Worker       Rule Respected
+Worker   Same Zone    Rule Ignored
+Worker   Other Zone   Rule Ignored
+
+
+CACHE DECEPTION ARMOR
+
+./wrangler-workers-with-page-rules.txt
+
+SOURCE   TARGET       BEHAVIOR
+Client   Worker       Rule Respected
+Worker   Same Zone    Rule Respected
+Worker   Other Zone   Rule Ignored
+
+
+CACHE LEVEL
+
+./wrangler-workers-with-page-rules.txt
+
+SOURCE   TARGET       BEHAVIOR
+Client   Worker       Rule Respected
+Worker   Same Zone    Rule Respected
+Worker   Other Zone   Rule Ignored
+
+
+DISABLE ZARAZ
+
+./wrangler-workers-with-page-rules.txt
+
+SOURCE   TARGET       BEHAVIOR
+Client   Worker       Rule Respected
+Worker   Same Zone    Rule Respected
+Worker   Other Zone   Rule Ignored
+
+
+EDGE CACHE TTL
+
+./wrangler-workers-with-page-rules.txt
+
+SOURCE   TARGET       BEHAVIOR
+Client   Worker       Rule Respected
+Worker   Same Zone    Rule Respected
+Worker   Other Zone   Rule Ignored
+
+
+EMAIL OBFUSCATION
+
+./wrangler-workers-with-page-rules.txt
+
+SOURCE   TARGET       BEHAVIOR
+Client   Worker       Rule Ignored
+Worker   Same Zone    Rule Respected
+Worker   Other Zone   Rule Ignored
+
+
+FORWARDING URL
+
+./wrangler-workers-with-page-rules.txt
+
+SOURCE   TARGET       BEHAVIOR
+Client   Worker       Rule Ignored
+Worker   Same Zone    Rule Respected
+Worker   Other Zone   Rule Ignored
+
+
+IP GEOLOCATION HEADER
+
+./wrangler-workers-with-page-rules.txt
+
+SOURCE   TARGET       BEHAVIOR
+Client   Worker       Rule Respected
+Worker   Same Zone    Rule Respected
+Worker   Other Zone   Rule Ignored
+
+
+ORIGIN CACHE CONTROL
+
+./wrangler-workers-with-page-rules.txt
+
+SOURCE   TARGET       BEHAVIOR
+Client   Worker       Rule Respected
+Worker   Same Zone    Rule Respected
+Worker   Other Zone   Rule Ignored
+
+
+ROCKET LOADER
+
+./wrangler-workers-with-page-rules.txt
+
+SOURCE   TARGET       BEHAVIOR
+Client   Worker       Rule Ignored
+Worker   Same Zone    Rule Ignored
+Worker   Other Zone   Rule Ignored
+
+
+SECURITY LEVEL
+
+./wrangler-workers-with-page-rules.txt
+
+SOURCE   TARGET       BEHAVIOR
+Client   Worker       Rule Respected
+Worker   Same Zone    Rule Ignored
+Worker   Other Zone   Rule Ignored
+
+
+SSL
+
+./wrangler-workers-with-page-rules.txt
+
+SOURCE   TARGET       BEHAVIOR
+Client   Worker       Rule Respected
+Worker   Same Zone    Rule Respected
+Worker   Other Zone   Rule Ignored
+
+PreviousMultipart upload metadata
+[./wrangler-multipart-upload-metadata.txt]NextPlacement
+[./wrangler-placement.txt]
+
+Was this helpful?
+
+YesNo
+Edit page
+[https://github.com/cloudflare/cloudflare-docs/edit/production/src/content/docs/workers/configuration/workers-with-page-rules.mdx]Report
+issue [https://github.com/cloudflare/cloudflare-docs/issues/new/choose]

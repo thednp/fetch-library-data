@@ -1,0 +1,431 @@
+On this page
+
+
+SHARING CONFIGURATIONS
+
+In case you have many different projects, it can be helpful to have ashared
+configurationwhich can be used in all of them, instead of copy-pasting the same
+config for every project.
+
+This page explains how to create, publish and consume a shareable config.
+
+
+CREATING A SHAREABLE CONFIG ./prettier-sharing-configurations.txt
+
+Shareable configs are justnpm packages
+[https://docs.npmjs.com/about-packages-and-modules#about-packages]that export a
+singleprettier config file [./prettier-configuration.txt].
+
+Before we start, make sure you have:
+
+ * An account fornpmjs.com [https://www.npmjs.com/]to publish the package
+ * Basic understanding abouthow to create a Node.js module
+   [https://docs.npmjs.com/creating-node-js-modules]
+
+First, create a new package. We recommend creating ascoped package
+[https://docs.npmjs.com/cli/v10/using-npm/scope]with the
+name@username/prettier-config.
+
+A minimal package should have at least two files. Apackage.jsonfor the package
+configuration and anindex.jswhich holds the shared prettier configuration
+object:
+
+
+                    
+prettier-config/
+
+                    
+├── index.js
+
+                    
+└── package.json
+
+
+
+Examplepackage.json:
+
+package.json
+
+
+                    
+{
+
+                    
+"name":"@username/prettier-config",
+
+                    
+"version":"1.0.0",
+
+                    
+"description":"My personal Prettier config",
+
+                    
+"type":"module",
+
+                    
+"exports":"./index.js",
+
+                    
+"license":"MIT",
+
+                    
+"publishConfig":{
+
+                    
+"access":"public"
+
+                    
+},
+
+                    
+"peerDependencies":{
+
+                    
+"prettier":">=3.0.0"
+
+                    
+},
+
+                    
+"devDependencies":{
+
+                    
+"prettier":"3.10.2"
+
+                    
+}
+
+                    
+}
+
+
+
+index.jsis where you put the shared configuration. This file just exports
+aregular prettier configuration [./prettier-configuration.txt]with the same
+syntax and same options:
+
+index.js
+
+
+                    
+/**
+
+                    
+ * @see https://prettier.io/docs/configuration
+
+                    
+ * @type{import("prettier").Config}
+
+                    
+ */
+
+                    
+const config ={
+
+                    
+trailingComma:"es5",
+
+                    
+tabWidth:4,
+
+                    
+singleQuote:true,
+
+                    
+};
+
+                    
+
+
+                    
+exportdefault config;
+
+
+
+An example shared configuration repository is availablehere
+[https://github.com/azz/prettier-config].
+
+
+PUBLISHING A SHAREABLE CONFIG ./prettier-sharing-configurations.txt
+
+Once you are ready, you canpublish your package to npm
+[https://docs.npmjs.com/creating-and-publishing-scoped-public-packages#publishing-scoped-public-packages]:
+
+
+                    
+npm publish
+
+
+
+
+USING A SHAREABLE CONFIG ./prettier-sharing-configurations.txt
+
+You first need to install your published configuration, for example:
+
+ * npm
+ * yarn
+ * pnpm
+ * bun
+ * deno
+ * vlt
+
+
+                          
+npminstall --save-dev @username/prettier-config
+
+
+
+
+                          
+yarnadd--dev @username/prettier-config
+
+
+
+
+                          
+pnpmadd --save-dev @username/prettier-config
+
+
+
+
+                          
+bun add--dev @username/prettier-config
+
+
+
+
+                          
+deno install--dev @username/prettier-config
+
+
+
+
+                          
+vlt install --save-dev @username/prettier-config
+
+
+
+Then, you can reference it in yourpackage.json:
+
+package.json
+
+
+                    
+{
+
+                    
+"name":"my-cool-library",
+
+                    
+"version":"1.0.0",
+
+                    
+"prettier":"@username/prettier-config"
+
+                    
+}
+
+
+
+If you don’t want to usepackage.json, you can use any of the supported
+extensions to export a string, e.g..prettierrc:
+
+.prettierrc
+
+
+                    
+"@company/prettier-config"
+
+
+
+
+EXTENDING A SHAREABLE CONFIG ./prettier-sharing-configurations.txt
+
+Toextendthe configuration to overwrite some properties from the shared
+configuration, import the file in aprettier.config.mjsfile and export the
+modifications, e.g:
+
+prettier.config.mjs
+
+
+                    
+importusernamePrettierConfigfrom"@username/prettier-config";
+
+                    
+
+
+                    
+/**
+
+                    
+ * @see https://prettier.io/docs/configuration
+
+                    
+ * @type{import("prettier").Config}
+
+                    
+ */
+
+                    
+const config ={
+
+                    
+...usernamePrettierConfig,
+
+                    
+semi:false,
+
+                    
+};
+
+                    
+
+
+                    
+exportdefault config;
+
+
+
+
+OTHER EXAMPLES ./prettier-sharing-configurations.txt
+
+
+INCLUDE PLUGINS IN SHAREABLE CONFIGURATIONS
+./prettier-sharing-configurations.txt
+
+In case you want to useplugins [./prettier-plugins.txt]in your shared
+configuration, you need to declare those plugins in the config file'spluginarray
+and asdependenciesinpackage.json:
+
+index.js
+
+
+                    
+import*as prettierPluginOxcfrom"@prettier/plugin-oxc";
+
+                    
+
+
+                    
+/**
+
+                    
+ * @see https://prettier.io/docs/configuration
+
+                    
+ * @type{import("prettier").Config}
+
+                    
+ */
+
+                    
+const config ={
+
+                    
+singleQuote:true,
+
+                    
+plugins:[prettierPluginOxc],
+
+                    
+};
+
+                    
+
+
+                    
+exportdefault config;
+
+
+
+package.json
+
+
+                    
+{
+
+                    
+ "name": "@username/prettier-config",
+
+                    
+ "version": "1.0.0",
+
+                    
+ "description": "My personal Prettier config",
+
+                    
+ "type": "module",
+
+                    
+ "exports": "./index.js",
+
+                    
+ "license": "MIT",
+
+                    
+ "publishConfig": {
+
+                    
+   "access": "public"
+
+                    
+ },
+
+                    
++  "dependencies": {
+
+                    
++    "@prettier/plugin-oxc": "0.1.2"
+
+                    
++  },
+
+                    
+ "peerDependencies": {
+
+                    
+   "prettier": ">=3.0.0"
+
+                    
+ },
+
+                    
+ "devDependencies": {
+
+                    
+   "prettier": "3.10.2"
+
+                    
+ }
+
+                    
+}
+
+
+
+An example repository can be foundhere
+[https://github.com/kachkaev/routine-npm-packages/tree/bc3e658f88c0b41beb118c7a1b9b91ec647f8478/packages/prettier-config]
+
+Note:You can usepeerDependencies
+[https://docs.npmjs.com/cli/v10/configuring-npm/package-json#peerdependencies]instead
+ofdependencies
+[https://docs.npmjs.com/cli/v10/configuring-npm/package-json#dependencies]. To
+learn about their differences, you can readthis blog post from Domenic Denicola
+about peer dependencies [https://nodejs.org/en/blog/npm/peer-dependencies]
+
+Edit this page
+[https://github.com/prettier/prettier/edit/main/docs/sharing-configurations.md]
+
+Previous
+Configuration File
+[./prettier-configuration.txt]
+Next
+Editor Integration
+[./prettier-editors.txt]
+ * Creating a Shareable Config [./prettier-sharing-configurations.txt]
+ * Publishing a Shareable Config [./prettier-sharing-configurations.txt]
+ * Using a Shareable Config [./prettier-sharing-configurations.txt]
+   * Extending a Shareable Config [./prettier-sharing-configurations.txt]
+ * Other examples [./prettier-sharing-configurations.txt]
+   * Include Plugins in Shareable Configurations
+     [./prettier-sharing-configurations.txt]

@@ -1,0 +1,1374 @@
+SCHEMA
+
+https://github.com/Automattic/mongoose/edit/master/lib/schema.js
+Mongoose [./mongoose-mongoose.txt]
+Schema [./mongoose-schema.txt]
+ * Schema() [./mongoose-schema.txt]
+ * Schema.Types [./mongoose-schema.txt]
+ * Schema.create [./mongoose-schema.txt]
+ * Schema.indexTypes [./mongoose-schema.txt]
+ * Schema.prototype.add() [./mongoose-schema.txt]
+ * Schema.prototype.alias() [./mongoose-schema.txt]
+ * Schema.prototype.childSchemas [./mongoose-schema.txt]
+ * Schema.prototype.clearIndexes() [./mongoose-schema.txt]
+ * Schema.prototype.clone() [./mongoose-schema.txt]
+ * Schema.prototype.discriminator() [./mongoose-schema.txt]
+ * Schema.prototype.eachPath() [./mongoose-schema.txt]
+ * Schema.prototype.encryptionType() [./mongoose-schema.txt]
+ * Schema.prototype.get() [./mongoose-schema.txt]
+ * Schema.prototype.index() [./mongoose-schema.txt]
+ * Schema.prototype.indexes() [./mongoose-schema.txt]
+ * Schema.prototype.loadClass() [./mongoose-schema.txt]
+ * Schema.prototype.method() [./mongoose-schema.txt]
+ * Schema.prototype.obj [./mongoose-schema.txt]
+ * Schema.prototype.omit() [./mongoose-schema.txt]
+ * Schema.prototype.path() [./mongoose-schema.txt]
+ * Schema.prototype.pathType() [./mongoose-schema.txt]
+ * Schema.prototype.paths [./mongoose-schema.txt]
+ * Schema.prototype.pick() [./mongoose-schema.txt]
+ * Schema.prototype.plugin() [./mongoose-schema.txt]
+ * Schema.prototype.post() [./mongoose-schema.txt]
+ * Schema.prototype.pre() [./mongoose-schema.txt]
+ * Schema.prototype.queryHelper() [./mongoose-schema.txt]
+ * Schema.prototype.queue() [./mongoose-schema.txt]
+ * Schema.prototype.remove() [./mongoose-schema.txt]
+ * Schema.prototype.removeIndex() [./mongoose-schema.txt]
+ * Schema.prototype.removeVirtual() [./mongoose-schema.txt]
+ * Schema.prototype.requiredPaths() [./mongoose-schema.txt]
+ * Schema.prototype.searchIndex() [./mongoose-schema.txt]
+ * Schema.prototype.set() [./mongoose-schema.txt]
+ * Schema.prototype.static() [./mongoose-schema.txt]
+ * Schema.prototype.toJSONSchema() [./mongoose-schema.txt]
+ * Schema.prototype.virtual() [./mongoose-schema.txt]
+ * Schema.prototype.virtualpath() [./mongoose-schema.txt]
+ * Schema.prototype.virtuals [./mongoose-schema.txt]
+ * Schema.reserved [./mongoose-schema.txt]
+ * buildNestedPath() [./mongoose-schema.txt]
+
+Connection [./mongoose-connection.txt]
+Document [./mongoose-document.txt]
+Model [./mongoose-model.txt]
+Query [./mongoose-query.txt]
+QueryCursor [querycursor.html]
+Aggregate [./mongoose-aggregate.txt]
+AggregationCursor [aggregationcursor.html]
+SchemaType [./mongoose-schematype.txt]
+VirtualType [./mongoose-virtualtype.txt]
+Error [error.html]
+SchemaArray [schemaarray.html]
+SchemaDocumentArray [schemadocumentarray.html]
+SchemaSubdocument [schemasubdocument.html]
+SchemaBoolean [schemaboolean.html]
+SchemaBuffer [schemabuffer.html]
+SchemaNumber [schemanumber.html]
+SchemaObjectId [schemaobjectid.html]
+SchemaString [schemastring.html]
+SchemaUuid [schemauuid.html]
+DocumentArray [documentarray.html]
+Subdocument [subdocument.html]
+ArraySubdocument [arraysubdocument.html]
+Buffer [buffer.html]
+Decimal128 [decimal128.html]
+Map [map.html]
+Array [array.html]
+Uuid [uuid.html]
+ * Schema() [./mongoose-schema.txt]
+ * Schema.Types [./mongoose-schema.txt]
+ * Schema.create [./mongoose-schema.txt]
+ * Schema.indexTypes [./mongoose-schema.txt]
+ * Schema.prototype.add() [./mongoose-schema.txt]
+ * Schema.prototype.alias() [./mongoose-schema.txt]
+ * Schema.prototype.childSchemas [./mongoose-schema.txt]
+ * Schema.prototype.clearIndexes() [./mongoose-schema.txt]
+ * Schema.prototype.clone() [./mongoose-schema.txt]
+ * Schema.prototype.discriminator() [./mongoose-schema.txt]
+ * Schema.prototype.eachPath() [./mongoose-schema.txt]
+ * Schema.prototype.encryptionType() [./mongoose-schema.txt]
+ * Schema.prototype.get() [./mongoose-schema.txt]
+ * Schema.prototype.index() [./mongoose-schema.txt]
+ * Schema.prototype.indexes() [./mongoose-schema.txt]
+ * Schema.prototype.loadClass() [./mongoose-schema.txt]
+ * Schema.prototype.method() [./mongoose-schema.txt]
+ * Schema.prototype.obj [./mongoose-schema.txt]
+ * Schema.prototype.omit() [./mongoose-schema.txt]
+ * Schema.prototype.path() [./mongoose-schema.txt]
+ * Schema.prototype.pathType() [./mongoose-schema.txt]
+ * Schema.prototype.paths [./mongoose-schema.txt]
+ * Schema.prototype.pick() [./mongoose-schema.txt]
+ * Schema.prototype.plugin() [./mongoose-schema.txt]
+ * Schema.prototype.post() [./mongoose-schema.txt]
+ * Schema.prototype.pre() [./mongoose-schema.txt]
+ * Schema.prototype.queryHelper() [./mongoose-schema.txt]
+ * Schema.prototype.queue() [./mongoose-schema.txt]
+ * Schema.prototype.remove() [./mongoose-schema.txt]
+ * Schema.prototype.removeIndex() [./mongoose-schema.txt]
+ * Schema.prototype.removeVirtual() [./mongoose-schema.txt]
+ * Schema.prototype.requiredPaths() [./mongoose-schema.txt]
+ * Schema.prototype.searchIndex() [./mongoose-schema.txt]
+ * Schema.prototype.set() [./mongoose-schema.txt]
+ * Schema.prototype.static() [./mongoose-schema.txt]
+ * Schema.prototype.toJSONSchema() [./mongoose-schema.txt]
+ * Schema.prototype.virtual() [./mongoose-schema.txt]
+ * Schema.prototype.virtualpath() [./mongoose-schema.txt]
+ * Schema.prototype.virtuals [./mongoose-schema.txt]
+ * Schema.reserved [./mongoose-schema.txt]
+ * buildNestedPath() [./mongoose-schema.txt]
+
+--------------------------------------------------------------------------------
+
+
+SCHEMA() [./mongoose-schema.txt]
+
+PARAMETERS:
+
+ * [definition]«object|Schema|Array»Can be one of: object describing schema
+   paths, or schema to copy, or array of objects and schemas
+ * [options]«object»
+
+INHERITS:
+
+ * «NodeJS EventEmitter» [https://nodejs.org/api/events.html#class-eventemitter]
+
+Schema constructor.
+
+EXAMPLE: [./mongoose-schema.txt]
+
+const child = newSchema({ name: String });
+const schema = newSchema({ name: String, age: Number, children: [child] });
+constTree = mongoose.model('Tree', schema);
+
+// setting schema optionsnewSchema({ name: String }, { id: false, autoIndex: false })
+
+OPTIONS: [./mongoose-schema.txt]
+
+ * autoIndex [./mongoose-guide.txt]: bool - defaults to null (which means use
+   the connection's autoIndex option)
+ * autoCreate [./mongoose-guide.txt]: bool - defaults to null (which means use
+   the connection's autoCreate option)
+ * bufferCommands [./mongoose-guide.txt]: bool - defaults to true
+ * bufferTimeoutMS [./mongoose-guide.txt]: number - defaults to 10000 (10
+   seconds). IfbufferCommandsis enabled, the amount of time Mongoose will wait
+   for connectivity to be established before erroring out.
+ * capped [./mongoose-guide.txt]: bool | number | object - defaults to false
+ * collection [./mongoose-guide.txt]: string - no default
+ * discriminatorKey [./mongoose-guide.txt]: string - defaults to__t
+ * id [./mongoose-guide.txt]: bool - defaults to true
+ * _id [./mongoose-guide.txt]: bool - defaults to true
+ * minimize [./mongoose-guide.txt]: bool - controlsdocument#toObject
+   [./mongoose-document.txt]behavior when called manually - defaults to true
+ * read [./mongoose-guide.txt]: string
+ * readConcern [./mongoose-guide.txt]: object - defaults to null, use to set a
+   defaultread concern
+   [https://www.mongodb.com/docs/manual/reference/read-concern/]for all queries.
+ * writeConcern [./mongoose-guide.txt]: object - defaults to null, use to
+   overridethe MongoDB server's default write concern settings
+   [https://www.mongodb.com/docs/manual/reference/write-concern/]
+ * shardKey [./mongoose-guide.txt]: object - defaults tonull
+ * strict [./mongoose-guide.txt]: bool - defaults to true
+ * strictQuery [./mongoose-guide.txt]: bool - defaults to false
+ * strictRead [./mongoose-guide.txt]: bool or 'throw' - defaults to false. If
+   set totrue, fields not in the schema will be stripped when hydrating
+   documents from MongoDB. If set to'throw', an error will be thrown when a
+   field not in the schema is encountered during document hydration.
+ * toJSON [./mongoose-guide.txt]- object - no default
+ * toObject [./mongoose-guide.txt]- object - no default
+ * typeKey [./mongoose-guide.txt]- string - defaults to 'type'
+ * validateBeforeSave [./mongoose-guide.txt]- bool - defaults totrue
+ * validateModifiedOnly [./mongoose-document.txt]- bool - defaults tofalse
+ * versionKey [./mongoose-guide.txt]: string or object - defaults to "__v"
+ * optimisticConcurrency [./mongoose-guide.txt]: bool or string[] or { exclude:
+   string[] } - defaults to false. Set to true to enableoptimistic concurrency
+   [https://thecodebarbarian.com/whats-new-in-mongoose-5-10-optimistic-concurrency.html]for
+   all fields. Set to a string array to enable optimistic concurrency only for
+   the specified fields; note that thisreplacesthe default array versioning
+   behavior. Set to{ exclude: string[] }to enable optimistic concurrency for all
+   fields except the specified ones; this also replaces the default array
+   versioning. Paths may include the map wildcard$*, like'settings.$*', to match
+   all keys of a map.
+ * collation [./mongoose-guide.txt]: object - defaults to null (which means use
+   no collation)
+ * timeseries [./mongoose-guide.txt]: object - defaults to null (which means
+   this schema's collection won't be a timeseries collection)
+ * selectPopulatedPaths [./mongoose-guide.txt]: boolean - defaults totrue
+ * skipVersioning [./mongoose-guide.txt]: object - paths to exclude from
+   versioning
+ * timestamps [./mongoose-guide.txt]: object or boolean - defaults tofalse. If
+   true, Mongoose addscreatedAtandupdatedAtproperties to your schema and manages
+   those properties for you.
+ * pluginTags [./mongoose-guide.txt]: array of strings - defaults toundefined.
+   If set and plugin called withtagsoption, will only apply that plugin to
+   schemas with a matching tag.
+ * virtuals
+   [https://mongoosejs.com/docs/tutorials/virtuals.html#virtuals-via-schema-options]:
+   object - virtuals to define, alias for.virtual [./mongoose-schema.txt]
+ * [collectionOptions]: object with options passed tocreateCollection()
+   [https://www.mongodb.com/docs/manual/reference/method/db.createCollection/]when
+   callingModel.createCollection()orautoCreateset to true.
+ * [encryptionType]: the encryption type for the schema. Valid options
+   arecsfleorqueryableEncryption.
+   Seehttps://mongoosejs.com/docs/field-level-encryption.html
+   [https://mongoosejs.com/docs/field-level-encryption.html].
+ * [lean]: boolean - set to true to make all queries uselean
+   [https://mongoosejs.com/docs/tutorials/lean.html]by default. Defaults to
+   false.
+ * defaultSort [./mongoose-guide.txt]: string, object, array, or map - defaults
+   toundefined. The sort to use for queries that don't specify a sort,
+   likefind(),findOne(), andfindOneAndUpdate(). Does not apply
+   toupdateOne()andreplaceOne()for compatibility with MongoDB < 8.0.
+
+OPTIONS FOR NESTED SCHEMAS: [./mongoose-schema.txt]
+
+ * excludeIndexes: bool - defaults tofalse. Iftrue, skip building indexes on
+   this schema's paths.
+
+NOTE: [./mongoose-schema.txt]
+
+When nesting schemas, (childrenin the example above), always declare the child
+schema first before passing it into its parent.
+
+--------------------------------------------------------------------------------
+
+
+SCHEMA.TYPES [./mongoose-schema.txt]
+
+TYPE:
+
+ * «property»
+
+The various built-in Mongoose Schema Types.
+
+EXAMPLE: [./mongoose-schema.txt]
+
+const mongoose = require('mongoose');
+constObjectId = mongoose.Schema.Types.ObjectId;
+
+TYPES: [./mongoose-schema.txt]
+
+ * String [./mongoose-schematypes.txt]
+ * Number [./mongoose-schematypes.txt]
+ * Boolean [./mongoose-schematypes.txt]| Bool
+ * Array [./mongoose-schematypes.txt]
+ * Buffer [./mongoose-schematypes.txt]
+ * Date [./mongoose-schematypes.txt]
+ * ObjectId [./mongoose-schematypes.txt]| Oid
+ * Mixed [./mongoose-schematypes.txt]
+ * UUID [./mongoose-schematypes.txt]
+ * BigInt [./mongoose-schematypes.txt]
+ * [Double] (https://mongoosejs.com/docs/schematypes.html#double
+   [./mongoose-schematypes.txt])
+ * Int32 [./mongoose-schematypes.txt]
+
+Using this exposed access to theMixedSchemaType, we can use them in our schema.
+
+constMixed = mongoose.Schema.Types.Mixed;
+new mongoose.Schema({ _user: Mixed })
+
+--------------------------------------------------------------------------------
+
+
+SCHEMA.CREATE [./mongoose-schema.txt]
+
+PARAMETERS:
+
+ * definition«object»
+ * [options]«object»
+
+RETURNS:
+
+ * «Schema»the new schema
+
+TYPE:
+
+ * «property»
+
+Creates a new schema with the given definition and options. Equivalent tonew
+Schema(definition, options).
+
+Schema.create()is primarily useful for automatic schema type inference in
+TypeScript.
+
+EXAMPLE: [./mongoose-schema.txt]
+
+const schema = Schema.create({ name: String }, { toObject: { virtuals: true } });
+// Equivalent:const schema2 = newSchema({ name: String }, { toObject: { virtuals: true } });
+
+--------------------------------------------------------------------------------
+
+
+SCHEMA.INDEXTYPES [./mongoose-schema.txt]
+
+TYPE:
+
+ * «property»
+
+The allowed index types
+
+--------------------------------------------------------------------------------
+
+
+SCHEMA.PROTOTYPE.ADD() [./mongoose-schema.txt]
+
+PARAMETERS:
+
+ * obj«object|Schema»plain object with paths to add, or another schema
+ * [prefix]«string»path to prefix the newly added paths with
+
+RETURNS:
+
+ * «Schema»the Schema instance
+
+Adds key path / schema type pairs to this schema.
+
+EXAMPLE: [./mongoose-schema.txt]
+
+constToySchema = newSchema();
+ToySchema.add({ name: 'string', color: 'string', price: 'number' });
+
+constTurboManSchema = newSchema();
+// You can also `add()` another schema and copy over all paths, virtuals,// getters, setters, indexes, methods, and statics.TurboManSchema.add(ToySchema).add({ year: Number });
+
+--------------------------------------------------------------------------------
+
+
+SCHEMA.PROTOTYPE.ALIAS() [./mongoose-schema.txt]
+
+PARAMETERS:
+
+ * path«string»real path to alias
+ * alias«string|Array[string]»the path(s) to use as an alias forpath
+
+RETURNS:
+
+ * «Schema»the Schema instance
+
+Add an alias forpath. This means getting or setting thealiasis equivalent to
+getting or setting thepath.
+
+EXAMPLE: [./mongoose-schema.txt]
+
+const toySchema = newSchema({ n: String });
+
+// Make 'name' an alias for 'n'
+toySchema.alias('n', 'name');
+
+constToy = mongoose.model('Toy', toySchema);
+const turboMan = newToy({ n: 'Turbo Man' });
+
+turboMan.name; // 'Turbo Man'
+turboMan.n; // 'Turbo Man'
+
+turboMan.name = 'Turbo Man Action Figure';
+turboMan.n; // 'Turbo Man Action Figure'await turboMan.save(); // Saves { _id: ..., n: 'Turbo Man Action Figure' }
+
+--------------------------------------------------------------------------------
+
+
+SCHEMA.PROTOTYPE.CHILDSCHEMAS [./mongoose-schema.txt]
+
+TYPE:
+
+ * «property»
+
+Array of child schemas (from document arrays and single nested subdocs) and
+their corresponding compiled models. Each element of the array is an object with
+2 properties:schemaandmodel.
+
+This property is typically only useful for plugin authors and advanced users.
+You do not need to interact with this property at all to use mongoose.
+
+--------------------------------------------------------------------------------
+
+
+SCHEMA.PROTOTYPE.CLEARINDEXES() [./mongoose-schema.txt]
+
+RETURNS:
+
+ * «Schema»the Schema instance
+
+Remove all indexes from this schema.
+
+clearIndexes only removes indexes from your schema object. Doesnotaffect the
+indexes in MongoDB.
+
+EXAMPLE: [./mongoose-schema.txt]
+
+constToySchema = newSchema({ name: String, color: String, price: Number });
+ToySchema.index({ name: 1 });
+ToySchema.index({ color: 1 });
+
+// Remove all indexes on this schemaToySchema.clearIndexes();
+
+ToySchema.indexes(); // []
+
+--------------------------------------------------------------------------------
+
+
+SCHEMA.PROTOTYPE.CLONE() [./mongoose-schema.txt]
+
+RETURNS:
+
+ * «Schema»the cloned schema
+
+Returns a deep copy of the schema
+
+EXAMPLE: [./mongoose-schema.txt]
+
+const schema = newSchema({ name: String });
+const clone = schema.clone();
+clone === schema; // false
+clone.path('name'); // SchemaString { ... }
+
+--------------------------------------------------------------------------------
+
+
+SCHEMA.PROTOTYPE.DISCRIMINATOR() [./mongoose-schema.txt]
+
+PARAMETERS:
+
+ * name«string»the name of the discriminator
+ * schema«Schema»the discriminated Schema
+ * [options]«object»discriminator options
+    * [options.value]«string»the string stored in thediscriminatorKeyproperty.
+      If not specified, Mongoose uses thenameparameter.
+
+    * [options.clone=true]«boolean»By default,discriminator()clones the
+      givenschema. Set tofalseto skip cloning.
+
+    * [options.overwriteModels=false]«boolean»by default, Mongoose does not
+      allow you to define a discriminator with the same name as another
+      discriminator. Set this to allow overwriting discriminators with the same
+      name.
+
+    * [options.mergeHooks=true]«boolean»By default, Mongoose merges the base
+      schema's hooks with the discriminator schema's hooks. Set this option
+      tofalseto make Mongoose use the discriminator schema's hooks instead.
+
+    * [options.mergePlugins=true]«boolean»By default, Mongoose merges the base
+      schema's plugins with the discriminator schema's plugins. Set this option
+      tofalseto make Mongoose use the discriminator schema's plugins instead.
+
+RETURNS:
+
+ * «Schema»the Schema instance
+
+Inherit a Schema by applying a discriminator on an existing Schema.
+
+EXAMPLE: [./mongoose-schema.txt]
+
+const eventSchema = new mongoose.Schema({ timestamp: Date }, { discriminatorKey: 'kind' });
+
+const clickedEventSchema = new mongoose.Schema({ element: String }, { discriminatorKey: 'kind' });
+constClickedModel = eventSchema.discriminator('clicked', clickedEventSchema);
+
+constEvent = mongoose.model('Event', eventSchema);
+
+Event.discriminators['clicked']; // Model { clicked }const doc = awaitEvent.create({ kind: 'clicked', element: '#hero' });
+doc.element; // '#hero'
+doc instanceofClickedModel; // true
+
+--------------------------------------------------------------------------------
+
+
+SCHEMA.PROTOTYPE.EACHPATH() [./mongoose-schema.txt]
+
+PARAMETERS:
+
+ * fn«Function»callback function
+
+RETURNS:
+
+ * «Schema»this
+
+Iterates the schemas paths similar to Array#forEach.
+
+The callback is passed the pathname and the schemaType instance.
+
+EXAMPLE: [./mongoose-schema.txt]
+
+const userSchema = newSchema({ name: String, registeredAt: Date });
+userSchema.eachPath((pathname, schematype) => {
+  // Prints twice:// name SchemaString { ... }// registeredAt SchemaDate { ... }console.log(pathname, schematype);
+});
+
+--------------------------------------------------------------------------------
+
+
+SCHEMA.PROTOTYPE.ENCRYPTIONTYPE() [./mongoose-schema.txt]
+
+PARAMETERS:
+
+ * encryptionType«'csfle' | 'queryableEncryption' | null | undefined»plain
+   object with paths to add, or another schema
+
+Sets the encryption type of the schema, if a value is provided, otherwise
+returns the encryption type.
+
+--------------------------------------------------------------------------------
+
+
+SCHEMA.PROTOTYPE.GET() [./mongoose-schema.txt]
+
+PARAMETERS:
+
+ * key«string»The name of the Option to get the current value for
+
+RETURNS:
+
+ * «any»the option's value
+
+Gets a schema option.
+
+EXAMPLE: [./mongoose-schema.txt]
+
+schema.get('strict'); // true
+schema.set('strict', false);
+schema.get('strict'); // false
+
+--------------------------------------------------------------------------------
+
+
+SCHEMA.PROTOTYPE.INDEX() [./mongoose-schema.txt]
+
+PARAMETERS:
+
+ * fields«object»The Fields to index, with the order, available values:1 | -1 |
+   '2d' | '2dsphere' | 'geoHaystack' | 'hashed' | 'text'
+ * [options]«object»Options to pass toMongoDB driver'screateIndex()function
+   [https://mongodb.github.io/node-mongodb-native/7.0/classes/Collection.html#createIndex]
+    * [options.expires=null]«string|number»Mongoose-specific syntactic sugar,
+      usesms [https://www.npmjs.com/package/ms]to convertexpiresoption into
+      seconds for theexpireAfterSecondsin the above link.
+
+    * [options.language_override=null]«string»Tells mongodb to use the specified
+      field instead oflanguagefor parsing text indexes.
+
+Defines an index (most likely compound) for this schema.
+
+EXAMPLE: [./mongoose-schema.txt]
+
+schema.index({ first: 1, last: -1 })
+
+--------------------------------------------------------------------------------
+
+
+SCHEMA.PROTOTYPE.INDEXES() [./mongoose-schema.txt]
+
+RETURNS:
+
+ * «Array»list of indexes defined in the schema
+
+Returns a list of indexes that this schema declares, viaschema.index()or
+byindex: truein a path's options. Indexes are expressed as an array[spec,
+options].
+
+EXAMPLE: [./mongoose-schema.txt]
+
+const userSchema = newSchema({
+  email: { type: String, required: true, unique: true },
+  registeredAt: { type: Date, index: true }
+});
+
+// [ [ { email: 1 }, { unique: true } ],//   [ { registeredAt: 1 }, {} ] ]
+userSchema.indexes();
+
+Plugins [./mongoose-plugins.txt]can use the return value of this function to
+modify a schema's indexes. For example, the below plugin makes every index
+unique by default.
+
+functionmyPlugin(schema) {
+  for (const index of schema.indexes()) {
+    if (index[1].unique === undefined) {
+      index[1].unique = true;
+    }
+  }
+}
+
+--------------------------------------------------------------------------------
+
+
+SCHEMA.PROTOTYPE.LOADCLASS() [./mongoose-schema.txt]
+
+PARAMETERS:
+
+ * model«Function»The Class to load
+ * [virtualsOnly]«boolean»if truthy, only pulls virtuals from the class, not
+   methods or statics
+
+Loads an ES6 class into a schema. Mapssetters
+[https://developer.mozilla.org/en-US/docs/Web/JavaScript/Reference/Functions/set]+getters
+[https://developer.mozilla.org/en-US/docs/Web/JavaScript/Reference/Functions/get],static
+methods
+[https://developer.mozilla.org/en-US/docs/Web/JavaScript/Reference/Classes/static],
+andinstance methods
+[https://developer.mozilla.org/en-US/docs/Web/JavaScript/Reference/Classes#Class_body_and_method_definitions]to
+schemavirtuals [./mongoose-guide.txt],statics [./mongoose-guide.txt], andmethods
+[./mongoose-guide.txt].
+
+EXAMPLE: [./mongoose-schema.txt]
+
+const md5 = require('md5');
+const userSchema = newSchema({ email: String });
+classUserClass {
+  // `gravatarImage` becomes a virtualgetgravatarImage() {
+    const hash = md5(this.email.toLowerCase());
+    return`https://www.gravatar.com/avatar/${hash}`;
+  }
+
+  // `getProfileUrl()` becomes a document methodgetProfileUrl() {
+    return`https://mysite.com/${this.email}`;
+  }
+
+  // `findByEmail()` becomes a staticstaticfindByEmail(email) {
+    returnthis.findOne({ email });
+  }
+}
+
+// `schema` will now have a `gravatarImage` virtual, a `getProfileUrl()` method,// and a `findByEmail()` static
+userSchema.loadClass(UserClass);
+
+--------------------------------------------------------------------------------
+
+
+SCHEMA.PROTOTYPE.METHOD() [./mongoose-schema.txt]
+
+PARAMETERS:
+
+ * name«string|object»The Method Name for a single function, or an Object of
+   "string-function" pairs.
+ * [fn]«Function»The Function in a single-function definition.
+
+SEE:
+
+ * Skip Middleware [./mongoose-middleware.txt]
+
+Adds an instance method to documents constructed from Models compiled from this
+schema.
+
+EXAMPLE: [./mongoose-schema.txt]
+
+const schema = kittySchema = newSchema(..);
+
+schema.method('meow', function () {
+  console.log('meeeeeoooooooooooow');
+})
+
+constKitty = mongoose.model('Kitty', schema);
+
+const fizz = newKitty;
+fizz.meow(); // meeeeeooooooooooooow
+
+If a hash of name/fn pairs is passed as the only argument, each name/fn pair
+will be added as methods.
+
+schema.method({
+    purr: function () {}
+  , scratch: function () {}
+});
+
+// laterconst fizz = newKitty;
+fizz.purr();
+fizz.scratch();
+
+NOTE:Schema.method()adds instance methods to theSchema.methodsobject. You can
+also add instance methods directly to theSchema.methodsobject as seen in
+theguide [./mongoose-guide.txt]
+
+If the method has hooks registered viaschema.pre('meow')orschema.post('meow'),
+you can allow callers to skip them for a single call by
+settingsupportsMiddlewareOption = trueon the function:
+
+schema.method('meow', function(options = {}) {
+  console.log('meeeeeoooooooooooow');
+});
+schema.methods.meow.supportsMiddlewareOption = true;
+
+// Skips `pre('meow')` and `post('meow')` hooksawait fizz.meow({ middleware: false });
+
+--------------------------------------------------------------------------------
+
+
+SCHEMA.PROTOTYPE.OBJ [./mongoose-schema.txt]
+
+TYPE:
+
+ * «property»
+
+The original object passed to the schema constructor
+
+EXAMPLE: [./mongoose-schema.txt]
+
+const schema = newSchema({ a: String }).add({ b: String });
+schema.obj; // { a: String }
+
+--------------------------------------------------------------------------------
+
+
+SCHEMA.PROTOTYPE.OMIT() [./mongoose-schema.txt]
+
+PARAMETERS:
+
+ * paths«Array[string]»List of Paths to omit for the new Schema
+ * [options]«object»Options to pass to the new Schema Constructor (same asnew
+   Schema(.., Options)). Defaults tothis.optionsif not set.
+
+RETURNS:
+
+ * «Schema»
+
+Returns a new schema that has thepathsfrom the original schema, minus the
+omitted ones.
+
+This method is analogous toLodash'somit()function
+[https://lodash.com/docs/#omit]for Mongoose schemas.
+
+EXAMPLE: [./mongoose-schema.txt]
+
+const schema = Schema({ name: String, age: Number });
+// Creates a new schema omitting the `age` pathconst newSchema = schema.omit(['age']);
+
+newSchema.path('name'); // SchemaString { ... }
+newSchema.path('age'); // undefined
+
+--------------------------------------------------------------------------------
+
+
+SCHEMA.PROTOTYPE.PATH() [./mongoose-schema.txt]
+
+PARAMETERS:
+
+ * path«string»The name of the Path to get / set
+ * [obj]«object»The Type to set the path to, if provided the path will be SET,
+   otherwise the path will be GET
+
+Gets/sets schema paths.
+
+Sets a path (if arity 2) Gets a path (if arity 1)
+
+EXAMPLE: [./mongoose-schema.txt]
+
+schema.path('name') // returns a SchemaType
+schema.path('name', Number) // changes the schemaType of `name` to Number
+
+--------------------------------------------------------------------------------
+
+
+SCHEMA.PROTOTYPE.PATHTYPE() [./mongoose-schema.txt]
+
+PARAMETERS:
+
+ * path«string»
+
+RETURNS:
+
+ * «string»
+
+Returns the pathType ofpathfor this schema.
+
+Given a path, returns whether it is a real, virtual, nested, or ad-hoc/undefined
+path.
+
+EXAMPLE: [./mongoose-schema.txt]
+
+const s = newSchema({ name: String, nested: { foo: String } });
+s.virtual('foo').get(() =>42);
+s.pathType('name'); // "real"
+s.pathType('nested'); // "nested"
+s.pathType('foo'); // "virtual"
+s.pathType('fail'); // "adhocOrUndefined"
+
+--------------------------------------------------------------------------------
+
+
+SCHEMA.PROTOTYPE.PATHS [./mongoose-schema.txt]
+
+TYPE:
+
+ * «property»
+
+The paths defined on this schema. The keys are the top-level paths in this
+schema, and the values are instances of the SchemaType class.
+
+EXAMPLE: [./mongoose-schema.txt]
+
+const schema = newSchema({ name: String }, { _id: false });
+schema.paths; // { name: SchemaString { ... } }
+
+schema.add({ age: Number });
+schema.paths; // { name: SchemaString { ... }, age: SchemaNumber { ... } }
+
+--------------------------------------------------------------------------------
+
+
+SCHEMA.PROTOTYPE.PICK() [./mongoose-schema.txt]
+
+PARAMETERS:
+
+ * paths«Array[string]»List of Paths to pick for the new Schema
+ * [options]«object»Options to pass to the new Schema Constructor (same asnew
+   Schema(.., Options)). Defaults tothis.optionsif not set.
+
+RETURNS:
+
+ * «Schema»
+
+Returns a new schema that has the pickedpathsfrom this schema.
+
+This method is analogous toLodash'spick()function
+[https://lodash.com/docs/4.17.15#pick]for Mongoose schemas.
+
+EXAMPLE: [./mongoose-schema.txt]
+
+const schema = Schema({ name: String, age: Number });
+// Creates a new schema with the same `name` path as `schema`,// but no `age` path.const newSchema = schema.pick(['name']);
+
+newSchema.path('name'); // SchemaString { ... }
+newSchema.path('age'); // undefined
+
+--------------------------------------------------------------------------------
+
+
+SCHEMA.PROTOTYPE.PLUGIN() [./mongoose-schema.txt]
+
+PARAMETERS:
+
+ * plugin«Function»The Plugin's callback
+ * [opts]«object»Options to pass to the plugin
+    * [opts.deduplicate=false]«boolean»If true, ignore duplicate plugins
+      (samefnargument using===)
+
+SEE:
+
+ * plugins [./mongoose-plugins.txt]
+
+Registers a plugin for this schema.
+
+EXAMPLE: [./mongoose-schema.txt]
+
+const s = newSchema({ name: String });
+s.plugin(schema =>console.log(schema.path('name').path));
+mongoose.model('Test', s); // Prints 'name'
+
+Or with Options:
+
+const s = newSchema({ name: String });
+s.plugin((schema, opts) =>console.log(opts.text, schema.path('name').path), { text: "Schema Path Name:" });
+mongoose.model('Test', s); // Prints 'Schema Path Name: name'
+
+--------------------------------------------------------------------------------
+
+
+SCHEMA.PROTOTYPE.POST() [./mongoose-schema.txt]
+
+PARAMETERS:
+
+ * methodName«string|RegExp|Array[string]»The method name or regular expression
+   to match method name
+ * [options]«object»
+    * [options.document]«boolean»Ifnameis a hook for both document and query
+      middleware, set totrueto run on document middleware.
+
+    * [options.query]«boolean»Ifnameis a hook for both document and query
+      middleware, set totrueto run on query middleware.
+
+ * fn«Function»callback
+
+SEE:
+
+ * middleware [./mongoose-middleware.txt]
+ * kareem [https://npmjs.org/package/kareem]
+
+Defines a post hook for the document
+
+const schema = newSchema(..);
+schema.post('save', function (doc) {
+  console.log('this fired after a document was saved');
+});
+
+schema.post('find', function(docs) {
+  console.log('this fired after you ran a find query');
+});
+
+schema.post(/Many$/, function(res) {
+  console.log('this fired after you ran `updateMany()` or `deleteMany()`');
+});
+
+constModel = mongoose.model('Model', schema);
+
+const m = newModel(..);
+await m.save();
+console.log('this fires after the `post` hook');
+
+await m.find();
+console.log('this fires after the post find hook');
+
+--------------------------------------------------------------------------------
+
+
+SCHEMA.PROTOTYPE.PRE() [./mongoose-schema.txt]
+
+PARAMETERS:
+
+ * methodName«string|RegExp|Array[string]»The method name or regular expression
+   to match method name
+ * [options]«object»
+    * [options.document]«boolean»Ifnameis a hook for both document and query
+      middleware, set totrueto run on document middleware. For example,
+      setoptions.documenttotrueto apply this hook toDocument#deleteOne()rather
+      thanQuery#deleteOne().
+
+    * [options.query]«boolean»Ifnameis a hook for both document and query
+      middleware, set totrueto run on query middleware.
+
+ * callback«Function»
+
+Defines a pre hook for the model.
+
+EXAMPLE: [./mongoose-schema.txt]
+
+const toySchema = newSchema({ name: String, created: Date });
+
+toySchema.pre('save', function() {
+  if (!this.created) this.created = newDate;
+});
+
+toySchema.pre('validate', function() {
+  if (this.name !== 'Woody') this.name = 'Woody';
+});
+
+// Equivalent to calling `pre()` on `find`, `findOne`, `findOneAndUpdate`.
+toySchema.pre(/^find/, function() {
+  console.log(this.getFilter());
+});
+
+// Equivalent to calling `pre()` on `updateOne`, `findOneAndUpdate`.
+toySchema.pre(['updateOne', 'findOneAndUpdate'], function() {
+  console.log(this.getFilter());
+});
+
+toySchema.pre('deleteOne', function() {
+  // Runs when you call `Toy.deleteOne()`
+});
+
+toySchema.pre('deleteOne', { document: true }, function() {
+  // Runs when you call `doc.deleteOne()`
+});
+
+--------------------------------------------------------------------------------
+
+
+SCHEMA.PROTOTYPE.QUERYHELPER() [./mongoose-schema.txt]
+
+PARAMETERS:
+
+ * name«string»The query helper name.
+ * fn«Function»The query helper function.
+
+RETURNS:
+
+ * «Schema»this
+
+Adds a query helper to this schema. Equivalent toschema.query[name] = fn.
+
+EXAMPLE: [./mongoose-schema.txt]
+
+schema.queryHelper('byName', function(name) {
+  returnthis.where({ name });
+});
+constTest = mongoose.model('Test', schema);
+awaitTest.find().byName('John'); // Equivalent to `Test.find({ name: 'John' })`
+
+--------------------------------------------------------------------------------
+
+
+SCHEMA.PROTOTYPE.QUEUE() [./mongoose-schema.txt]
+
+PARAMETERS:
+
+ * name«string»name of the document method to call later
+ * args«Array»arguments to pass to the method
+
+Adds a method call to the queue.
+
+EXAMPLE: [./mongoose-schema.txt]
+
+schema.methods.print = function() { console.log(this); };
+schema.queue('print', []); // Print the doc every one is instantiatedconstModel = mongoose.model('Test', schema);
+newModel({ name: 'test' }); // Prints '{"_id": ..., "name": "test" }'
+
+--------------------------------------------------------------------------------
+
+
+SCHEMA.PROTOTYPE.REMOVE() [./mongoose-schema.txt]
+
+PARAMETERS:
+
+ * path«string|Array»The Path(s) to remove
+
+RETURNS:
+
+ * «Schema»the Schema instance
+
+Removes the givenpath(or [paths]).
+
+EXAMPLE: [./mongoose-schema.txt]
+
+const schema = newSchema({ name: String, age: Number });
+schema.remove('name');
+schema.path('name'); // Undefined
+schema.path('age'); // SchemaNumber { ... }
+
+Or as a Array:
+
+schema.remove(['name', 'age']);
+schema.path('name'); // Undefined
+schema.path('age'); // Undefined
+
+--------------------------------------------------------------------------------
+
+
+SCHEMA.PROTOTYPE.REMOVEINDEX() [./mongoose-schema.txt]
+
+PARAMETERS:
+
+ * index«object|string»name or index specification
+
+RETURNS:
+
+ * «Schema»the Schema instance
+
+Remove an index by name or index specification.
+
+removeIndex only removes indexes from your schema object. Doesnotaffect the
+indexes in MongoDB.
+
+EXAMPLE: [./mongoose-schema.txt]
+
+constToySchema = newSchema({ name: String, color: String, price: Number });
+
+// Add a new index on { name, color }ToySchema.index({ name: 1, color: 1 });
+
+// Remove index on { name, color }// Keep in mind that order matters! `removeIndex({ color: 1, name: 1 })` won't remove the indexToySchema.removeIndex({ name: 1, color: 1 });
+
+// Add an index with a custom nameToySchema.index({ color: 1 }, { name: 'my custom index name' });
+// Remove index by nameToySchema.removeIndex('my custom index name');
+
+--------------------------------------------------------------------------------
+
+
+SCHEMA.PROTOTYPE.REMOVEVIRTUAL() [./mongoose-schema.txt]
+
+PARAMETERS:
+
+ * path«string|Array»The virtual path(s) to remove.
+
+Removes the given virtual or virtuals from the schema.
+
+--------------------------------------------------------------------------------
+
+
+SCHEMA.PROTOTYPE.REQUIREDPATHS() [./mongoose-schema.txt]
+
+PARAMETERS:
+
+ * invalidate«boolean»Refresh the cache
+
+RETURNS:
+
+ * «Array»
+
+Returns an Array of path strings that are required by this schema.
+
+EXAMPLE: [./mongoose-schema.txt]
+
+const s = newSchema({
+  name: { type: String, required: true },
+  age: { type: String, required: true },
+  notes: String
+});
+s.requiredPaths(); // [ 'age', 'name' ]
+
+--------------------------------------------------------------------------------
+
+
+SCHEMA.PROTOTYPE.SEARCHINDEX() [./mongoose-schema.txt]
+
+PARAMETERS:
+
+ * description«object»index options, includingnameanddefinition
+ * description.name«string»
+ * description.definition«object»
+
+RETURNS:
+
+ * «Schema»the Schema instance
+
+Add anAtlas search index
+[https://www.mongodb.com/docs/atlas/atlas-search/create-index/]that Mongoose
+will create usingModel.createSearchIndex(). This function only works when
+connected to MongoDB Atlas.
+
+EXAMPLE: [./mongoose-schema.txt]
+
+constToySchema = newSchema({ name: String, color: String, price: Number });
+ToySchema.searchIndex({ name: 'test', definition: { mappings: { dynamic: true } } });
+
+--------------------------------------------------------------------------------
+
+
+SCHEMA.PROTOTYPE.SET() [./mongoose-schema.txt]
+
+PARAMETERS:
+
+ * key«string»The name of the option to set the value to
+ * [value]«object»The value to set the option to, if not passed, the option will
+   be reset to default
+ * [tags]«Array[string]»tags to add to read preference if key === 'read'
+
+SEE:
+
+ * Schema [./mongoose-schema.txt]
+
+Sets a schema option.
+
+EXAMPLE: [./mongoose-schema.txt]
+
+schema.set('strict'); // 'true' by default
+schema.set('strict', false); // Sets 'strict' to false
+schema.set('strict'); // 'false'
+
+--------------------------------------------------------------------------------
+
+
+SCHEMA.PROTOTYPE.STATIC() [./mongoose-schema.txt]
+
+PARAMETERS:
+
+ * name«string|object»The Method Name for a single function, or an Object of
+   "string-function" pairs.
+ * [fn]«Function»The Function in a single-function definition.
+
+SEE:
+
+ * Statics [./mongoose-guide.txt]
+ * Skip Middleware [./mongoose-middleware.txt]
+
+Adds static "class" methods to Models compiled from this schema.
+
+EXAMPLE: [./mongoose-schema.txt]
+
+const schema = newSchema(..);
+// Equivalent to `schema.statics.findByName = function(name) {}`;
+schema.static('findByName', function(name) {
+  returnthis.find({ name: name });
+});
+
+constDrink = mongoose.model('Drink', schema);
+awaitDrink.findByName('LaCroix');
+
+If a hash of name/fn pairs is passed as the only argument, each name/fn pair
+will be added as methods.
+
+schema.static({
+    findByName: function () {..}
+  , findByCost: function () {..}
+});
+
+constDrink = mongoose.model('Drink', schema);
+awaitDrink.findByName('LaCroix');
+awaitDrink.findByCost(3);
+
+If a hash of name/fn pairs is passed as the only argument, each name/fn pair
+will be added as statics.
+
+If the static has hooks registered
+viaschema.pre('findByName')orschema.post('findByName'), you can allow callers to
+skip them for a single call by settingsupportsMiddlewareOption = trueon the
+function:
+
+schema.static('findByName', function(name, options = {}) {
+  returnthis.find({ name: name });
+});
+schema.statics.findByName.supportsMiddlewareOption = true;
+
+// Skips `pre('findByName')` and `post('findByName')` hooksawaitDrink.findByName('LaCroix', { middleware: false });
+
+--------------------------------------------------------------------------------
+
+
+SCHEMA.PROTOTYPE.TOJSONSCHEMA() [./mongoose-schema.txt]
+
+PARAMETERS:
+
+ * [options]«object»
+    * [options.useBsonType=false]«boolean»if true, specify each path's type
+      usingbsonTyperather thantypefor MongoDB $jsonSchema support
+
+Returns a JSON schema representation of this Schema.
+
+By default, returns normalJSON schema representation
+[https://json-schema.org/learn/getting-started-step-by-step], which is not
+typically what you want to use withMongoDB's$jsonSchemacollection option
+[https://www.mongodb.com/docs/manual/core/schema-validation/specify-json-schema/].
+Use theuseBsonType: trueoption to return MongoDB$jsonSchemasyntax instead.
+
+In addition to types,jsonSchema()supports the following Mongoose validators:
+
+ * enumfor strings and numbers
+
+EXAMPLE: [./mongoose-schema.txt]
+
+const schema = newSchema({ name: String });
+// { required: ['_id'], properties: { name: { type: ['string', 'null'] }, _id: { type: 'string' } } }
+schema.toJSONSchema();
+
+// { required: ['_id'], properties: { name: { bsonType: ['string', 'null'] }, _id: { bsonType: 'objectId' } } }
+schema.toJSONSchema({ useBsonType: true });
+
+--------------------------------------------------------------------------------
+
+
+SCHEMA.PROTOTYPE.VIRTUAL() [./mongoose-schema.txt]
+
+PARAMETERS:
+
+ * name«string»The name of the Virtual
+ * [options]«object»
+    * [options.ref]«string|Model»model name or model instance. Marks this as
+      apopulate virtual [./mongoose-populate.txt].
+
+    * [options.localField]«string|Function»Required for populate virtuals.
+      Seepopulate virtual docs [./mongoose-populate.txt]for more information.
+
+    * [options.foreignField]«string|Function»Required for populate virtuals.
+      Seepopulate virtual docs [./mongoose-populate.txt]for more information.
+
+    * [options.justOne=false]«boolean|Function»Only works with populate
+      virtuals. Iftruthy [https://masteringjs.io/tutorials/fundamentals/truthy],
+      will be a single doc ornull. Otherwise, the populate virtual will be an
+      array.
+
+    * [options.count=false]«boolean»Only works with populate virtuals. Iftruthy
+      [https://masteringjs.io/tutorials/fundamentals/truthy], this populate
+      virtual will contain the number of documents rather than the documents
+      themselves when youpopulate().
+
+    * [options.get=null]«Function|null»Adds agetter
+      [https://mongoosejs.com/docs/tutorials/getters-setters.html]to this
+      virtual to transform the populated doc.
+
+    * [options.match=null]«object|Function»Apply a defaultmatchoption to
+      populate [./mongoose-populate.txt], adding an additional filter to the
+      populate query.
+
+    * [options.applyToArray=false]«boolean»If true and the givennameis a direct
+      child of an array, apply the virtual to the array rather than the
+      elements.
+
+RETURNS:
+
+ * «VirtualType»
+
+Creates a virtual type with the given name.
+
+--------------------------------------------------------------------------------
+
+
+SCHEMA.PROTOTYPE.VIRTUALPATH() [./mongoose-schema.txt]
+
+PARAMETERS:
+
+ * name«string»The name of the Virtual to get
+
+RETURNS:
+
+ * «VirtualType,null»
+
+Returns the virtual type with the givenname.
+
+--------------------------------------------------------------------------------
+
+
+SCHEMA.PROTOTYPE.VIRTUALS [./mongoose-schema.txt]
+
+TYPE:
+
+ * «property»
+
+Object containing all virtuals defined on this schema. The objects' keys are the
+virtual paths and values are instances ofVirtualType.
+
+This property is typically only useful for plugin authors and advanced users.
+You do not need to interact with this property at all to use mongoose.
+
+EXAMPLE: [./mongoose-schema.txt]
+
+const schema = newSchema({});
+schema.virtual('answer').get(() =>42);
+
+console.log(schema.virtuals); // { answer: VirtualType { path: 'answer', ... } }console.log(schema.virtuals['answer'].getters[0].call()); // 42
+
+--------------------------------------------------------------------------------
+
+
+SCHEMA.RESERVED [./mongoose-schema.txt]
+
+TYPE:
+
+ * «property»
+
+Reserved document keys.
+
+Keys in this object are names that are warned in schema declarations because
+they have the potential to break Mongoose/ Mongoose plugins functionality. If
+you create a schema usingnew Schema()with one of these property names, Mongoose
+will log a warning.
+
+ * _posts
+ * _pres
+ * collection
+ * emit
+ * errors
+ * get
+ * init
+ * isModified
+ * isNew
+ * listeners
+ * modelName
+ * on
+ * once
+ * populated
+ * prototype
+ * remove
+ * removeListener
+ * save
+ * schema
+ * toObject
+ * validate
+
+NOTE:Use of these terms as method names is permitted, but play at your own risk,
+as they may be existing mongoose document methods you are stomping on.
+
+const schema = newSchema(..);
+ schema.methods.init = function () {} // potentially breaking
+
+--------------------------------------------------------------------------------
+
+
+BUILDNESTEDPATH() [./mongoose-schema.txt]
+
+PARAMETERS:
+
+ * path«Array[string]»array of path components
+ * object«object»the object in which to build a JSON schema ofpath's properties
+ * value«object»the value to associate with the path in object
+
+schemaMaps are JSON schemas, which use the following structure to represent
+objects: { field: { bsonType: 'object', properties: { ... } } }
+
+for example, a schema that looks like this{ a: { b: int32 } }would be encoded
+as{ a: { bsonType: 'object', properties: { b: < encryption configuration > } } }
+
+This function takes an array of path segments, an output object (that gets
+mutated) and a value to be associated with the full path, and constructs a valid
+CSFLE JSON schema path for the object. This works for deeply nested properties
+as well.

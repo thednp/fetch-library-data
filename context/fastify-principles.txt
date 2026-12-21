@@ -1,0 +1,237 @@
+version
+latest
+(v5.12.8)v5.12.8v5.11.3v5.10.0v5.9.0v5.8.5v5.7.4v5.6.2v5.5.0v5.4.0v5.3.3v5.2.2v5.1.0v5.0.0v4.29.1v3.29.5
+Search⌘K
+
+Overview
+
+ * Introduction [./fastify-latest.txt]
+
+Guides
+
+ * Guides [./fastify-guides.txt]
+ * Getting Started [./fastify-getting-started.txt]
+ * Recommendations [./fastify-recommendations.txt]
+ * Database [./fastify-database.txt]
+ * Testing [./fastify-testing.txt]
+ * How to write a good plugin [./fastify-write-plugin.txt]
+ * Should you use Fastify in a serverless platform? [./fastify-serverless.txt]
+ * V5 Migration Guide [./fastify-migration-guide-v5.txt]
+ * V4 Migration Guide [./fastify-migration-guide-v4.txt]
+ * V3 Migration Guide [./fastify-migration-guide-v3.txt]
+ * Benchmarking [./fastify-benchmarking.txt]
+ * Detecting When Clients Abort [./fastify-detecting-when-clients-abort.txt]
+ * Fluent Schema [./fastify-fluent-schema.txt]
+ * History behind prototype poisoning [./fastify-prototype-poisoning.txt]
+ * Ecosystem [./fastify-ecosystem.txt]
+ * Contributing To Fastify [./fastify-contributing.txt]
+ * Fastify Style Guide [./fastify-style-guide.txt]
+ * Delay Accepting Requests [./fastify-delay-accepting-requests.txt]
+ * How to write your own type provider [./fastify-write-type-provider.txt]
+ * The hitchhiker's guide to plugins [./fastify-plugins-guide.txt]
+
+Reference
+
+ * Reference [./fastify-reference.txt]
+ * Content-Type Parser [./fastify-contenttypeparser.txt]
+ * Decorators [./fastify-decorators.txt]
+ * Encapsulation [./fastify-encapsulation.txt]
+ * Errors [./fastify-errors.txt]
+ * Factory [./fastify-server.txt]
+ * Hooks [./fastify-hooks.txt]
+ * HTTP/2 [./fastify-http2.txt]
+ * Lifecycle [./fastify-lifecycle.txt]
+ * Logging [./fastify-logging.txt]
+ * Long Term Support [./fastify-lts.txt]
+ * Middleware [./fastify-middleware.txt]
+ * Plugins [./fastify-plugins.txt]
+ * Reply [./fastify-reply.txt]
+ * Request [./fastify-request.txt]
+ * Routes [./fastify-routes.txt]
+ * Technical Principles [./fastify-principles.txt]
+ * Type Providers [./fastify-type-providers.txt]
+ * TypeScript [./fastify-typescript.txt]
+ * Validation and Serialization [./fastify-validation-and-serialization.txt]
+ * Warnings [./fastify-warnings.txt]
+
+Select documentation version
+latest
+(v5.12.8)v5.12.8v5.11.3v5.10.0v5.9.0v5.8.5v5.7.4v5.6.2v5.5.0v5.4.0v5.3.3v5.2.2v5.1.0v5.0.0v4.29.1v3.29.5
+Search
+Navigation
+
+Overview
+
+ * Introduction [./fastify-latest.txt]
+
+Guides
+
+ * Guides [./fastify-guides.txt]
+ * Getting Started [./fastify-getting-started.txt]
+ * Recommendations [./fastify-recommendations.txt]
+ * Database [./fastify-database.txt]
+ * Testing [./fastify-testing.txt]
+ * How to write a good plugin [./fastify-write-plugin.txt]
+ * Should you use Fastify in a serverless platform? [./fastify-serverless.txt]
+ * V5 Migration Guide [./fastify-migration-guide-v5.txt]
+ * V4 Migration Guide [./fastify-migration-guide-v4.txt]
+ * V3 Migration Guide [./fastify-migration-guide-v3.txt]
+ * Benchmarking [./fastify-benchmarking.txt]
+ * Detecting When Clients Abort [./fastify-detecting-when-clients-abort.txt]
+ * Fluent Schema [./fastify-fluent-schema.txt]
+ * History behind prototype poisoning [./fastify-prototype-poisoning.txt]
+ * Ecosystem [./fastify-ecosystem.txt]
+ * Contributing To Fastify [./fastify-contributing.txt]
+ * Fastify Style Guide [./fastify-style-guide.txt]
+ * Delay Accepting Requests [./fastify-delay-accepting-requests.txt]
+ * How to write your own type provider [./fastify-write-type-provider.txt]
+ * The hitchhiker's guide to plugins [./fastify-plugins-guide.txt]
+
+Reference
+
+ * Reference [./fastify-reference.txt]
+ * Content-Type Parser [./fastify-contenttypeparser.txt]
+ * Decorators [./fastify-decorators.txt]
+ * Encapsulation [./fastify-encapsulation.txt]
+ * Errors [./fastify-errors.txt]
+ * Factory [./fastify-server.txt]
+ * Hooks [./fastify-hooks.txt]
+ * HTTP/2 [./fastify-http2.txt]
+ * Lifecycle [./fastify-lifecycle.txt]
+ * Logging [./fastify-logging.txt]
+ * Long Term Support [./fastify-lts.txt]
+ * Middleware [./fastify-middleware.txt]
+ * Plugins [./fastify-plugins.txt]
+ * Reply [./fastify-reply.txt]
+ * Request [./fastify-request.txt]
+ * Routes [./fastify-routes.txt]
+ * Technical Principles [./fastify-principles.txt]
+ * Type Providers [./fastify-type-providers.txt]
+ * TypeScript [./fastify-typescript.txt]
+ * Validation and Serialization [./fastify-validation-and-serialization.txt]
+ * Warnings [./fastify-warnings.txt]
+
+On this page
+ * “Zero” Overhead in Production [./fastify-principles.txt]
+ * “Good” Developer Experience [./fastify-principles.txt]
+ * Works great for small and big projects alike [./fastify-principles.txt]
+ * Easy to migrate to microservices (or even serverless) and back
+   [./fastify-principles.txt]
+ * Security and Data Validation [./fastify-principles.txt]
+ * If something could be a plugin, it likely should [./fastify-principles.txt]
+ * Easily testable [./fastify-principles.txt]
+ * Do not monkeypatch core [./fastify-principles.txt]
+ * Semantic Versioning and Long Term Support [./fastify-principles.txt]
+ * Specification adherence [./fastify-principles.txt]
+
+docs [./fastify-latest.txt]latest/Reference/Principles
+
+
+
+TECHNICAL PRINCIPLES
+
+Every decision in the Fastify framework and its official plugins is guided by
+the following technical principles:
+
+ 1.  “Zero” overhead in production
+ 2.  “Good” developer experience
+ 3.  Works great for small & big projects alike
+ 4.  Easy to migrate to microservices (or even serverless) and back
+ 5.  Security & data validation
+ 6.  If something could be a plugin, it likely should be
+ 7.  Easily testable
+ 8.  Do not monkeypatch core
+ 9.  Semantic versioning & Long Term Support
+ 10. Specification adherence
+
+
+“ZERO” OVERHEAD IN PRODUCTION
+
+Fastify aims to implement features with minimal overhead. This is achieved by
+using fast algorithms, data structures, and JavaScript-specific features.
+
+Since JavaScript does not offer zero-overhead data structures, this principle
+can conflict with providing a great developer experience and additional
+features, as these usually incur some overhead.
+
+
+“GOOD” DEVELOPER EXPERIENCE
+
+Fastify aims to provide the best developer experience at its performance point.
+It offers a great out-of-the-box experience that is flexible enough to adapt to
+various situations.
+
+For example, binary addons are forbidden because most JavaScript developers do
+not have access to a compiler.
+
+
+WORKS GREAT FOR SMALL AND BIG PROJECTS ALIKE
+
+Most applications start small and become more complex over time. Fastify aims to
+grow with this complexity, providing advanced features to structure codebases.
+
+
+EASY TO MIGRATE TO MICROSERVICES (OR EVEN SERVERLESS) AND BACK
+
+Route deployment should not matter. The framework should “just work”.
+
+
+SECURITY AND DATA VALIDATION
+
+A web framework is the first point of contact with untrusted data and must act
+as the first line of defense for the system.
+
+
+IF SOMETHING COULD BE A PLUGIN, IT LIKELY SHOULD
+
+Recognizing the infinite use cases for an HTTP framework, catering to all in a
+single module would make the codebase unmaintainable. Therefore, hooks and
+options are provided to customize the framework as needed.
+
+
+EASILY TESTABLE
+
+Testing Fastify applications should be a first-class concern.
+
+
+DO NOT MONKEYPATCH CORE
+
+Monkeypatching Node.js APIs or installing globals that alter the runtime makes
+building modular applications harder and limits Fastify’s use cases. Other
+frameworks do this; Fastify does not.
+
+
+SEMANTIC VERSIONING AND LONG TERM SUPPORT
+
+A clearLong Term Support strategy is provided [./fastify-lts.txt]to inform
+developers when to upgrade.
+
+
+SPECIFICATION ADHERENCE
+
+In doubt, we chose the strict behavior as defined by the relevant
+Specifications.
+
+← Previous
+Routes
+[./fastify-routes.txt] Next →
+Type Providers
+[./fastify-type-providers.txt]
+Reading time 2 min read
+View as Markdown [https://fastify.dev/docs/latest/Reference/Principles.md]
+Contribute Edit this page
+[https://github.com/fastify/fastify/edit/main/docs/Reference/Principles.md]
+
+On this page
+
+ * “Zero” Overhead in Production [./fastify-principles.txt]
+ * “Good” Developer Experience [./fastify-principles.txt]
+ * Works great for small and big projects alike [./fastify-principles.txt]
+ * Easy to migrate to microservices (or even serverless) and back
+   [./fastify-principles.txt]
+ * Security and Data Validation [./fastify-principles.txt]
+ * If something could be a plugin, it likely should [./fastify-principles.txt]
+ * Easily testable [./fastify-principles.txt]
+ * Do not monkeypatch core [./fastify-principles.txt]
+ * Semantic Versioning and Long Term Support [./fastify-principles.txt]
+ * Specification adherence [./fastify-principles.txt]

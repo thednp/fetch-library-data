@@ -1,0 +1,4 @@
+# fetch-library-data
+
+Entry points: fetch-library-data.mjs cli.mjs.
+See AGENTS.md for commands and conventions.

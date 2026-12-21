@@ -1,0 +1,162 @@
+1. Attest [./arktype-attest.txt]
+
+
+GETTING STARTED
+
+Copy page
+View as Markdown/docs/attest.md [https://arktype.io/docs/attest.md]Open in
+Claudeask about this page
+[https://claude.ai/new?q=Read+https%3A%2F%2Farktype.io%2Fdocs%2Fattest.md%2C+I+want+to+ask+questions+about+it.]Open
+in ChatGPTask about this page
+[https://chatgpt.com/?prompt=Read+https%3A%2F%2Farktype.io%2Fdocs%2Fattest.md%2C+I+want+to+ask+questions+about+it.&hints=search]Open
+in Cursoradd as context
+[https://cursor.com/link/prompt?text=Read+https%3A%2F%2Farktype.io%2Fdocs%2Fattest.md%2C+I+want+to+ask+questions+about+it.]
+
+Install attest and run its setup and teardown around your tests.
+
+Attest is a testing library that makes your TypeScript types available at
+runtime. A test can assert on a value's type, the type errors and completions of
+an expression, and the type instantiations a block costs, next to ordinary value
+assertions. Assertions work from Vitest, Mocha, Jest or any runner with global
+setup and teardown hooks.
+
+Benches run as plain scripts. They report how many type instantiations a block
+contributes, which is deterministic for a given TypeScript version, and how long
+a call takes.
+
+ArkType uses attest to check that its runtime parser and its types agree, and to
+keep its editor performance from regressing.
+
+
+INSTALLATION
+
+pnpmnpmyarnbun
+copied
+
+pnpm install -D @ark/attest
+
+npm install -D @ark/attest
+
+yarn add -D @ark/attest
+
+bun add -D @ark/attest
+
+info
+
+attest is still in alpha, so its API can change between minor versions. Your
+feedback will help us iterate toward a stable 1.0.
+
+If you're upgrading,Upgrading [./arktype-upgrading.txt]lists the changes to
+benches.
+
+
+GLOBAL SETUP
+
+Type assertions needsetupto run once before your tests andteardownonce after
+them.
+
+setuptype-checks your project once and writes what eachattestcall needs, like
+its argument's type and the type errors in it, to.attest/assertions.json.
+Assertions read that file rather than starting TypeScript in every test
+worker.teardown(also exported ascleanup) writes the snapshots your tests
+populated or updated back into your source files when the run exits.
+
+Add.attestto your.gitignore.
+
+
+VITEST
+
+vitest.config.tscopied
+
+import { defineConfig } from "vitest/config"export default defineConfig({	test: {		globalSetup: ["setupVitest.ts"]	}})
+
+setupVitest.tscopied
+
+import { setup } from "@ark/attest"// setup returns teardown, which Vitest calls after the last testexport default () => setup({})
+
+Vitest rejects command-line flags it doesn't know, so pass attestoptions
+[https://arktype.io/docs/attest/options]to it asATTEST_environment variables.
+Its own-uflag works, and updates attest's snapshots along with Vitest's.
+
+
+MOCHA
+
+package.jsoncopied
+
+"mocha": {	"require": "./setupMocha.ts"}
+
+setupMocha.tscopied
+
+import { setup, teardown } from "@ark/attest"export const mochaGlobalSetup = () => setup({})export const mochaGlobalTeardown = teardown
+
+
+JEST
+
+jest.config.jscopied
+
+export default {	globalSetup: "./setupJest.ts",	globalTeardown: "./teardownJest.ts"}
+
+setupJest.tscopied
+
+import { setup } from "@ark/attest"export default () => setup({})
+
+teardownJest.tscopied
+
+import { teardown } from "@ark/attest"export default teardown
+
+@ark/attestis an ES module, so Jest has to run with ES module support, e.g.
+ts-jest withuseESMandNODE_OPTIONS=--experimental-vm-modules.
+
+
+BUN
+
+setupBun.tscopied
+
+import { setup } from "@ark/attest"setup({})
+
+copied
+
+bun test --preload ./setupBun.ts
+
+You can also list the file underpreloadin the[test]section ofbunfig.toml.
+
+Underbun test, assertions compare against existing snapshots, but new or updated
+snapshots aren't written: attest writes them when the process exits, andbun
+testdoesn't emit Node'sexitevent.
+
+
+ITERATING QUICKLY
+
+Type-checking the project is the slow part ofsetup. Two options cut it down:
+
+ * skipTypes [https://arktype.io/docs/attest/options#skiptypes]skips the check
+   along with every type assertion, for when you're only changing runtime code.
+ * onlyNamedTestFiles
+   [https://arktype.io/docs/attest/options#onlynamedtestfiles]checks only the
+   test files you name on the command line.
+
+
+TYPESCRIPT VERSIONS
+
+Attest analyzes your project with whichevertypescriptit resolves, which is
+normally your own install since it's a peer dependency. To test several
+versions, run your suite once per version, e.g. in a CI matrix that installs
+each one.
+
+TypeScript 7.1+ is supported through its native API. 7.0.x throws an error
+asking you to upgrade. Under TypeScript 7:
+
+ * Instantiation counts come from runningtsc --extendedDiagnostics
+   --singleThreadedper bench.tscfully checks a bench's dependencies before
+   measuring it, so work the bench shares with them isn't counted, and counts
+   can run lower than on TypeScript 5 or 6. Re-record bench baselines when you
+   switch.
+ * Type strings, union ordering and error elaboration can differ, so some
+   snapshots need updating when you switch.
+ * Benches write temporary.attest-*copies beside their source files while
+   measuring, so the source directory has to be writable.
+
+NextAssertions [https://arktype.io/docs/attest/assertions]
+Edit this page on GitHub
+[https://github.com/arktypeio/arktype/edit/main/ark/docs/content/docs/attest/index.mdx]View
+as Markdown [https://arktype.io/docs/attest.md]UpdatedOct 15, 2026

@@ -1,0 +1,155 @@
+1. Home [./wrangler-index.txt]
+ 2. /Workers [./wrangler-workers.txt]
+ 3. / …
+    CI/CD [./wrangler-ci-cd.txt]
+ 4. /Builds [./wrangler-builds.txt]
+ 5. /Advanced setups
+
+
+ADVANCED SETUPS
+
+Last updatedSep 22, 2026Copy as MarkdownView as Markdown [index.md]Agent setup
+[./wrangler-agent-setup.txt]
+OverviewMonoreposGetting StartedExampleWrangler EnvironmentsExample
+
+
+
+MONOREPOS
+
+./wrangler-advanced-setups.txt
+
+A monorepo is a single repository that contains multiple applications. This
+setup can be useful for a few reasons:
+
+ * Simplified dependency management: Manage dependencies across all your workers
+   and shared packages from a single place using tools likepnpm workspaces↗︎
+   [https://pnpm.io/workspaces]andsyncpack↗︎ [https://syncpack.dev/].
+ * Code sharing and reuse: Easily create and share common logic, types, and
+   utilities between workers by creating shared packages.
+ * Atomic commits: Changes affecting multiple workers or shared libraries can be
+   committed together, making the history easier to understand and reducing the
+   risk of inconsistencies.
+ * Consistent tooling: Apply the same build, test, linting, and formatting
+   configurations (e.g., viaTurborepo↗︎ [https://turborepo.com]for task
+   orchestration and shared configs inpackages/) across all projects, ensuring
+   consistent tooling and code quality across Workers.
+ * Easier refactoring: Refactoring code that spans multiple Workers or shared
+   packages is significantly easier within a single repository.
+
+EXAMPLE WORKERS MONOREPOS:
+
+./wrangler-advanced-setups.txt
+ * cloudflare/mcp-server-cloudflare↗︎
+   [https://github.com/cloudflare/mcp-server-cloudflare]
+ * jahands/workers-monorepo-template↗︎
+   [https://github.com/jahands/workers-monorepo-template]
+ * cloudflare/templates↗︎ [https://github.com/cloudflare/templates]
+ * cloudflare/workers-sdk↗︎ [https://github.com/cloudflare/workers-sdk]
+
+
+GETTING STARTED
+
+./wrangler-advanced-setups.txt
+
+To set up a monorepo workflow:
+
+ 1. Find the Workers associated with your project in theWorkers & Pages
+    Dashboard↗︎ [https://dash.cloudflare.com].
+ 2. Connect your monorepo to each Worker in the repository.
+ 3. Set the root directory for each Worker to specify the location of
+    itswrangler.jsoncand where build and deploy commands should run.
+ 4. Optionally, configure unique build and deploy commands for each Worker.
+ 5. Optionally, configurebuild watch paths [./wrangler-build-watch-paths.txt]for
+    each Worker to monitor specific paths for changes.
+
+When a new commit is made to the monorepo, a new build and deploy will trigger
+for each Worker if the change is within each of its included watch paths. You
+can also check on the status of each build associated with your repository
+within GitHub withcheck runs [./wrangler-github-integration.txt]or within GitLab
+withcommit statuses [./wrangler-gitlab-integration.txt].
+
+
+EXAMPLE
+
+./wrangler-advanced-setups.txt
+
+In the exampleecommerce-monorepo, a Workers project should be created
+forproduct-service,order-service, andnotification-service.
+
+A Git connection toecommerce-monoreposhould be added in all of the Workers
+projects. If you are using a monorepo tool, such asTurborepo↗︎
+[https://turbo.build/], you can configure a different deploy command for each
+Worker, for example,turbo deploy -F product-service.
+
+Set the root directory of each Worker to where its Wrangler configuration file
+is located. For example, forproduct-service, the root directory should
+be/workers/product-service/. Optionally, you can addbuild watch paths
+[./wrangler-build-watch-paths.txt]to optimize your builds.
+
+When a new commit is made toecommerce-monorepo, a build and deploy will be
+triggered for each of the Workers if the change is within its included watch
+paths using the configured commands for that Worker.
+
+ * ecommerce-monorepo/
+   * workers/
+     * product-service/
+       * src/
+       * wrangler.jsonc
+     * order-service/
+       * src/
+       * wrangler.jsonc
+     * notification-service/
+       * src/
+       * wrangler.jsonc
+   * packages/
+     * schema/
+   * README.md
+
+
+WRANGLER ENVIRONMENTS
+
+./wrangler-advanced-setups.txt
+
+You can useWrangler Environments [./wrangler-environments.txt]with Workers
+Builds by completing the following steps:
+
+ 1. Deploy via Wrangler [./wrangler-general.txt]to create the Workers for your
+    environments on the Dashboard, if you do not already have them.
+ 2. Find the Workers for your environments. They are typically named[name of
+    Worker] - [environment name].
+ 3. Connect your repository to each of the Workers for your environment.
+ 4. In each of the Workers, edit your Wrangler commands to include the flag--env
+    <environment-name>in the build configurations for both the deploy command
+    and thePreview command [./wrangler-configuration-4.txt](if applicable
+    [./wrangler-build-branches.txt]).
+
+When a new commit is detected in the repository, a new build/deploy will trigger
+for each associated Worker.
+
+
+EXAMPLE
+
+./wrangler-advanced-setups.txt
+
+Imagine you have a Worker namedmy-worker, and you want to set up two
+environmentsstagingandproductionset in thewrangler.jsonc. If you have not
+already, you can deploymy-workerfor each environment using the commandswrangler
+deploy --env stagingandwrangler deploy --env production.
+
+In your Cloudflare Dashboard, you should find the two
+Workersmy-worker-stagingandmy-worker-production. Then, connect the Git
+repository for the Worker,my-worker, to both of the environment Workers. In the
+build configurations of each environment Worker, edit the deploy commands to
+benpx wrangler deploy --env stagingandnpx wrangler deploy --env productionand
+the Preview commands to benpx wrangler preview --env stagingandnpx wrangler
+preview --env productionrespectively.
+
+PreviousDeploy Hooks [./wrangler-deploy-hooks.txt]NextEvent subscriptions
+[./wrangler-event-subscriptions.txt]
+
+Was this helpful?
+
+YesNo
+Edit page
+[https://github.com/cloudflare/cloudflare-docs/edit/production/src/content/docs/workers/ci-cd/builds/advanced-setups.mdx]Report
+issue [https://github.com/cloudflare/cloudflare-docs/issues/new/choose]

@@ -1,0 +1,615 @@
+1. ArkType [./arktype-setup.txt]
+ 2. Definitions
+
+
+EXPRESSIONS
+
+Copy page
+View as Markdown/docs/expressions.md
+[https://arktype.io/docs/expressions.md]Open in Claudeask about this page
+[https://claude.ai/new?q=Read+https%3A%2F%2Farktype.io%2Fdocs%2Fexpressions.md%2C+I+want+to+ask+questions+about+it.]Open
+in ChatGPTask about this page
+[https://chatgpt.com/?prompt=Read+https%3A%2F%2Farktype.io%2Fdocs%2Fexpressions.md%2C+I+want+to+ask+questions+about+it.&hints=search]Open
+in Cursoradd as context
+[https://cursor.com/link/prompt?text=Read+https%3A%2F%2Farktype.io%2Fdocs%2Fexpressions.md%2C+I+want+to+ask+questions+about+it.]
+
+Combine, refine, transform and annotate types with operators like unions,
+intersections, narrows, pipes, brands and metadata.
+
+An expression combines or modifies other definitions. Most expressions can be
+written four ways:
+
+ * string: embedded in a string definition, like"string | number"
+ * fluent: a method on aType, liketype.string.or(type.number)
+ * tuple: an array definition, like["string", "|", "number"]
+ * args: the same elements passed totypeas arguments, liketype("string", "|",
+   "number")
+
+They're interchangeable, so use whichever reads best. Where an operand is a
+function or a value like a symbol, use the fluent, tuple or args form.
+
+EXPRESSION                                 STRING            FLUENT                   TUPLE / ARGS
+intersection [./arktype-expressions.txt]   "a & b"           .and(b)                  [a, "&", b]
+union [./arktype-expressions.txt]          "a | b"           .or(b)                   [a, "|", b]
+array [./arktype-objects.txt]              "a[]"             .array()                 [a, "[]"]
+keyof [./arktype-objects.txt]              "keyof a"         .keyof()                 ["keyof", a]
+brand [./arktype-expressions.txt]          "a#name"          .brand("name")           
+narrow [./arktype-expressions.txt]                           .narrow(fn)              [a, ":", fn]
+filter [./arktype-expressions.txt]                           .filter(fn)              
+pipe [./arktype-expressions.txt]                             .pipe(fn)                [a, "=>", fn]
+to [./arktype-expressions.txt]             "a |> b"          .to(b)                   [a, "|>", b]
+unit [./arktype-expressions.txt]           a literal,"'a'"   type.unit(value)         ["===", value]
+meta [./arktype-expressions.txt]                             .configure(meta)         [a, "@", meta]
+instanceof [./arktype-objects.txt]                           type.instanceOf(Class)   ["instanceof", Class]
+
+Optional (?), defaultable (=) and spread (...) definitions only apply to
+properties and tuple elements. They're covered on theobjects
+[./arktype-objects.txt]page.
+
+
+INTERSECTION
+
+Like its TypeScript counterpart, an intersection creates aTypethat enforces the
+constraints of both operands.
+
+stringfluenttupleargs
+copied
+
+
+
+
+
+
+
+
+
+warningTo combine properties, merge instead
+
+Intersecting objects is more work to compute thanmerging
+[./arktype-objects.txt]them, both when the type is created and in your editor.
+Unless you need overlapping keys' values intersected, merge.
+
+
+N-ARY
+
+type.andintersects any number of definitions:
+
+copied
+
+// Type<{ foo: string; bar: number; baz: string }>const
+                  
+
+const FooBarBaz: Type<{    foo: string;    bar: number;    baz: string;}>
+FooBarBaz=type.and({foo:"string"},{bar:"number"},{baz:"string"})
+
+
+UNION
+
+A union allows a value that satisfies either operand. ArkType discriminates
+unions automatically: where a value like its type or a literal key tells the
+branches apart, it checks that first instead of trying each branch, which keeps
+validation fast and errors specific. Where the discriminant can't place data,
+like a number where every branch is an object, each branch reports its own
+error, as in an undiscriminated union.
+
+stringfluenttupleargs
+copied
+
+
+
+
+
+
+
+
+
+When no branch matches the discriminant, like a value of the wrong type here,
+the error's code isdiscriminant. Seeerrors [./arktype-errors.txt]for the fields
+it carries.
+
+
+N-ARY
+
+type.orunions any number of definitions:
+
+copied
+
+// Type<string | number | { key: unknown }>const
+                  
+
+const Union: Type<string | number | {    key: unknown;}>
+Union=type.or(type.string,"number", {key:"unknown"})
+
+warningA union that could transform the same input in different ways throws a
+ParseError
+
+copied
+
+// operands overlap, but neither transforms dataconstconst Okay: Type<number>Okay = type("number > 0").or("number < 10")// an operand transforms data, but the inputs don't overlapconst
+                      
+
+const AlsoOkay: Type<((In: string) => To<number>) | {    box: string;}>
+AlsoOkay=type("string.numeric.parse").or({box:"string"})// ParseError: An unordered union of a type including a morph and a type with overlapping input is indeterminateconst
+                      
+
+const Bad: Type<{    box: (In: string) => To<number>;} | {    box: string;}>
+Bad=type({box:"string.numeric.parse"}).or({box:"string"})
+
+To fix it, make the inputs disjoint, e.g. by narrowing a morph's input, or pipe
+the union of their inputs to a single morph:
+
+copied
+
+// only numeric strings are parsed, so no input reaches two branchesconstconst Narrowed: Type<number | ((In: string) => To<number>) | null>Narrowed = type("string.numeric.parse | number | null")// one morph decides how to transform each inputconstconst Piped: Type<(In: unknown) => Out<number | null>>Piped = type("unknown").pipe(v => (v === null ? v : Number(v)))
+
+Why this isn't allowed
+
+Badsays two things about the same input:
+
+ * ifboxis a string, parse it as a number
+ * ifboxis a string, keep it as a string
+
+The order of a union's branches doesn't affect its result, so there's no way to
+choose between them. The same applies when the transformed keys differ:type({ a:
+"string.numeric.parse" }).or({ b: "string.numeric.parse" })throws too, since an
+input like{ a: "1", b: "2" }matches both branches and each would parse a
+different key.
+
+
+EXTRACT / EXCLUDE
+
+.extract()keeps the branches of a union that are assignable to a definition,
+and.exclude()removes them, like TypeScript'sExtractandExclude:
+
+copied
+
+constconst Primitive: Type<string | number | boolean>Primitive = type("string | number | boolean")// Type<number | boolean>constconst NumberOrBoolean: Type<number | boolean>NumberOrBoolean =const Primitive: Type<string | number | boolean>Primitive.extract("number | boolean")// Type<number | boolean>constconst NotString: Type<number | boolean>NotString =const Primitive: Type<string | number | boolean>Primitive.exclude("string")
+
+In a definition, use theExtractandExcludegenerics [./arktype-generics.txt],
+e.g."Exclude<'a' | 'b' | 0, string>".
+
+
+BRAND
+
+A brand adds a type-only tag to a type, so the only values that satisfy it are
+those you validated with it.
+
+stringfluent
+copied
+
+
+
+
+
+A brand changes nothing at runtime. TheBrandtype it infers is exported
+fromarktype.
+
+For more on branding in general, seethis article
+[https://www.learningtypescript.com/articles/branded-types]byJosh Goldberg
+[https://github.com/joshuakgoldberg].
+
+
+NARROW
+
+A narrow adds custom validation to a type. Returntrueto accept the value, or
+callctx.mustBe()orctx.reject()to reject it with a message. Theintro
+[./arktype-adding-constraints.txt]walks through an example.
+
+Use.narrowonly for conditions ArkType's built-in constraints can't express, like
+cross-field checks or custom rules. If your only goal is a custom error message
+on a length, range, divisor or pattern check, pass it to thechained constraint
+method [./arktype-type-api.txt]instead (seeError messages
+[./arktype-configuration.txt]).
+
+fluenttupleargs
+copied
+
+
+
+
+
+
+
+ctx.reject()also takes the parts of an error: what wasexpected, or amessagein
+place of "must beexpected", and arelativePaththat reports it at a key of the
+value being narrowed:
+
+copied
+
+const
+                  
+
+const Form: Type<{    password: string;    confirmPassword: string;}>
+Form=type({password:"string",confirmPassword:"string"}).narrow((data,ctx)=>data.password===data.confirmPassword||ctx.reject({message:"Passwords must match",relativePath:["confirmPassword"]}))// ArkErrors: confirmPassword: Passwords must matchForm({password:"arktype",confirmPassword:"artkype"})// ArkErrors: [0].confirmPassword: Passwords must match
+                  
+
+const Form: Type<{    password: string;    confirmPassword: string;}>
+Form.array()([{password:"arktype",confirmPassword:"artkype"}])
+
+pathsets the error's whole path from the root of the data instead, so
+preferrelativePath, which stays right when the Type is nested in another.
+
+A narrow is called on each literal its Type allows, liketrue,nullor'a', when the
+Type is defined, and a literal it rejects is removed from the
+Type.type("boolean").narrow(b => b)istrue, sofalsereadsmust be truerather than
+what the narrow says. To give a literal its own text, give the Type amessage
+[./arktype-configuration.txt]instead:type("true").message("Accept the terms").
+
+If a narrow's return type is a type predicate, theTypeinfers it:
+
+copied
+
+// Type<`ark${string}`>constconst ArkString: Type<`ark${string}`>ArkString = type("string").narrow(	(data, ctx): data is `ark${string}` =>		data.startsWith("ark") || ctx.mustBe("a string starting with 'ark'"))
+
+Thetraversal API [./arktype-traversal-api.txt]documents everythingctxcan do.
+
+
+FILTER
+
+filteris likenarrow, but checks a type'sinputinstead of its output. The
+difference matters when the type transforms its input:
+
+ * narrowchecks theoutput, after morphs run
+ * filterchecks theinput, before morphs run
+
+copied
+
+constconst ShortNumeric: Type<(In: string) => To<number>>ShortNumeric = type("string.numeric.parse").filter(	// s is the input string, not the parsed number	(s, ctx) => s.length <= 10 || ctx.mustBe("at most 10 characters"))// 123ShortNumeric("123")// ArkErrors: must be at most 10 charactersShortNumeric("12345678901")
+
+Likenarrow, a type predicate returned by a filter is inferred, here as the
+type's input.
+
+
+PIPE
+
+A pipe transforms data after it is validated, through one or more functions
+calledmorphs. Theintro [./arktype-morphs-and-more.txt]walks through examples.
+
+fluenttupleargs
+copied
+
+
+
+
+
+
+
+A morph receives the validated value itself rather than a copy, so a morph that
+mutates its argument mutates the caller's data. ArkType's own transforms, like
+defaults, copy each object they change and share every untransformed value with
+the input, and input nothing transforms is returned as is. The exception is an
+instance of a builtin class, like aDate,Mapor function, which keeps its state in
+internal slots and is transformed in place.mutatesInput
+[./arktype-configuration.txt]writes transforms into the data instead.
+
+copied
+
+const
+                  
+
+const T: Type<{    a: (In: string) => To<string>;    b: {        c: string;    };}>
+T=type({a:"string.trim",b:{c:"string"}})const
+                  
+
+const input: {    a: string;    b: {        c: string;    };}
+input={a:"x",b:{c:"y"}}const
+                  
+
+const out: {    a: string;    b: {        c: string;    };}
+out=
+                  
+
+const T: Type<{    a: (In: string) => To<string>;    b: {        c: string;    };}>
+T.assert(
+                  
+
+const input: {    a: string;    b: {        c: string;    };}
+input)
+                  
+
+const out: {    a: string;    b: {        c: string;    };}
+out===
+                  
+
+const input: {    a: string;    b: {        c: string;    };}
+input// false
+                  
+
+const out: {    a: string;    b: {        c: string;    };}
+out.b===
+                  
+
+const input: {    a: string;    b: {        c: string;    };}
+input.b// true
+
+
+TO
+
+A morph can returnArkErrorsto fail validation, so aTypeworks as a morph: it
+validates the previous output. Thetooperator pipes to a definition without
+wrapping it intype:
+
+stringfluenttupleargs
+copied
+
+
+
+
+
+
+
+
+
+.to("number % 2")is the same as.pipe(type("number % 2")).
+
+
+N-ARY
+
+.pipe()accepts any number of morphs and types.type.pipe()does the same without
+aTypeto start from:
+
+copied
+
+// Type<(In: string) => To<string>>constconst TrimStartNonEmpty: Type<(In: string) => To<string>>TrimStartNonEmpty = type.pipe(	type.string,	s => s.trimStart(),	type.string.atLeastLength(1))// ArkErrors: must be non-emptyTrimStartNonEmpty("   ")
+
+
+UNIT
+
+Aliteral [./arktype-primitives.txt]is the simplest way to allow one exact
+primitive value. To allow a value a string can't embed, like asymbol,
+usetype.unitor===:
+
+fluenttupleargs
+copied
+
+
+
+
+
+
+
+
+ENUMERATED
+
+type.enumeratedallows any of a list of values. With one value, it's the same
+astype.unit.
+
+fluenttupleargs
+copied
+
+
+
+
+
+
+
+
+VALUEOF
+
+type.valueOfallows the values of a TypeScriptenumor an enum-like object:
+
+copied
+
+enum TsEnum {	numeric = 1}// Type<TsEnum.numeric>constconst EnumType: Type<TsEnum.numeric>EnumType = type.valueOf(TsEnum)
+
+It is almost the same astype.enumerated(...Object.values(o)). The difference is
+an entry whose key is another entry's numeric value, mapping back to that
+entry's key. That's how TypeScript compiles a numericenum, sovalueOfskips the
+reverse entry:
+
+copied
+
+// what TsEnum compiles toconst
+                  
+
+const equivalentObject: {    readonly numeric: 1;    readonly "1": "numeric";}
+equivalentObject={numeric:1,"1":"numeric"}as
+                  
+
+type const = {    readonly numeric: 1;    readonly "1": "numeric";}
+const// allows only 1, though it infers Type<1 | "numeric">constconstEquivalentType:Type<1|"numeric">EquivalentType=type.valueOf(
+                  
+
+const equivalentObject: {    readonly numeric: 1;    readonly "1": "numeric";}
+equivalentObject)
+
+infoPrefer enumerated
+
+TypeScript is moving away from features that emit JavaScript, likeenum,
+which--erasableSyntaxOnly
+[https://www.typescriptlang.org/tsconfig/#erasableSyntaxOnly]disallows.type.valueOfis
+for code that already usesenum. Otherwise, list values withtype.enumerated
+[./arktype-expressions.txt]or a literal union.
+
+
+FN
+
+type.fnwraps a function so its parameters, and optionally its return value, are
+validated when it's called. Parameters use tuple syntax. Put a return type
+after":".
+
+copied
+
+
+const
+                  
+
+const len: TypedFn<(s: string | unknown[]) => number, {}, {    returns: number;}>
+len=type.fn("string|unknown[]",":","number")(s=>s.length)
+                  
+
+const len: TypedFn(s: string | unknown[]) => number
+len("foo")// 3
+                  
+
+const len: TypedFn(s: string | unknown[]) => number
+len([1,2])// 2// TraversalError: [0] must be a string or an array
+                  
+
+const len: TypedFn(s: string | unknown[]) => number
+len(true)
+        
+
+Argument of type 'boolean' is not assignable to parameter of type 'string | unknown[]'.
+
+
+The result is aTypedFn, which is introspectable:
+
+copied
+
+const
+                  
+
+const len: TypedFn<(s: string | unknown[]) => number, {}, {    returns: number;}>
+len=type.fn("string|unknown[]",":","number")(s=>s.length)
+                  
+
+const len: TypedFn<(s: string | unknown[]) => number, {}, {    returns: number;}>
+len.expression// "(string | Array) => number"
+                  
+
+const len: TypedFn<(s: string | unknown[]) => number, {}, {    returns: number;}>
+len.params.expression// "[string | Array]"
+                  
+
+const len: TypedFn<(s: string | unknown[]) => number, {}, {    returns: number;}>
+len.returns.expression// "number"
+
+Parameters can be defaultable, optional or variadic:
+
+copied
+
+const
+                  
+
+const greet: TypedFn<(name?: string | undefined) => string, {}, {    params: [Default<string, "world">];}>
+greet=type.fn("string='world'")(name=>`Hello,${name}!`)
+                  
+
+const greet: TypedFn(name?: string | undefined) => string
+greet()// "Hello, world!"constconstjoin:TypedFn<(...args:string[])=>string,{}>join=type.fn("...","string[]")((...parts)=>parts.join(","))
+                  
+
+const join: TypedFn(...args: string[]) => string
+join("a","b")// "a,b"
+
+Without a return type, the return type is inferred from the implementation and
+not validated.
+
+
+META
+
+Metadata attaches information to a type. ArkType reads some of it,
+likedescription, which error messages use. You can read the rest from the
+type'smeta.
+
+fluenttupleargs
+copied
+
+
+
+
+
+
+
+An object definition can hold its own metadata under an"@"key:
+
+copied
+
+const
+                  
+
+const User: Type<{    name: string;}>
+User=type({"@":"auser",name:"string"})// ArkErrors: must be a userUser(5)
+
+A configured description, like any message you configure, takes precedence over
+thelocale [./arktype-i18n.txt], so it isn't translated.
+
+Thekeywordkey is reserved: built-in keywords setmeta.keywordto their name so a
+locale can find their phrase, and configuring a description removes it. Name
+your own metadata something else.
+
+To configure only some of a type's nodes, pass a selector after the metadata:
+
+fluenttupleargs
+copied
+
+
+
+
+
+
+
+Selectors are documented withselect
+[https://arktype.io/docs/internals/nodes#select].
+
+
+CAST
+
+A cast changes how aTypeis inferred without changing what it validates:
+
+stringfluent
+copied
+
+
+
+
+
+
+PARENTHETICAL
+
+Operators have the same precedence as in TypeScript, and parentheses group them
+the same way:
+
+copied
+
+// Type<{ stringOrNumbers: string | number[]; stringsOrNumbers: (string | number)[] }>const
+                  
+
+const Groups: Type<{    stringOrNumbers: string | number[];    stringsOrNumbers: (string | number)[];}>
+Groups=type({stringOrNumbers:"string|number[]",stringsOrNumbers:"(string|number)[]"})
+
+
+THIS
+
+thisreferences the root of the definition it's in, which makes the type
+recursive:
+
+copied
+
+const
+                  
+
+const DisappointingGift: Type<{    label: string;    box?: ...;}>
+DisappointingGift=type({label:"string","box?":"this"})const
+                  
+
+const out: {    label: string;    box?: ...;} | ArkErrors
+out=DisappointingGift({label:"foo",box:{label:"bar",box:{}}})if(
+                  
+
+const out: {    label: string;    box?: ...;} | ArkErrors
+outinstanceoftype.errors){// ArkErrors: box.box.label must be a string (was missing)console.error(constout:ArkErrorsout.summary)}else{// narrowed inference to arbitrary depthconsole.log(
+                  
+
+const out: {    label: string;    box?: ...;}
+out.box?.box?.label)label:string|undefined}
+
+In a scope,thisis aParseError. Reference the alias by name instead, as described
+incyclic types [./arktype-scopes.txt]:
+
+copied
+
+const
+                  
+
+const types: Module<{    DisappointingGift: {        label: string;        box?: ...;    };}>
+types=scope({DisappointingGift:{label:"string","box?":"DisappointingGift"}}).export()
+
+Define recursive Types once at module scope so they aren't recreated on each
+call.
+
+PreviousKeywords [./arktype-keywords.txt]NextMatch [./arktype-match.txt]
+Edit this page on GitHub
+[https://github.com/arktypeio/arktype/edit/main/ark/docs/content/docs/(arktype)/expressions/index.mdx]View
+as Markdown [https://arktype.io/docs/expressions.md]UpdatedNov 27, 2026

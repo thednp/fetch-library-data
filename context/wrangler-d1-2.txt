@@ -1,0 +1,44 @@
+1. Home [./wrangler-index.txt]
+ 2. /Workers [./wrangler-workers.txt]
+ 3. / …
+    Testing [./wrangler-testing.txt]Miniflare [./wrangler-miniflare.txt]
+ 4. /Storage
+ 5. /D1
+
+
+D1
+
+Last updatedJan 28, 2026Copy as MarkdownView as Markdown [index.md]Agent setup
+[./wrangler-agent-setup.txt]
+OverviewDatabasesWorking with D1 Databases
+
+ * D1 Reference [./wrangler-d1.txt]
+
+
+DATABASES
+
+./wrangler-d1-2.txt
+
+Specify D1 Databases to add to your environment as follows:
+
+const mf = new Miniflare({	d1Databases: {		DB: "xxxxxxxx-xxxx-xxxx-xxxx-xxxxxxxxxxxx",	},});
+
+
+WORKING WITH D1 DATABASES
+
+./wrangler-d1-2.txt
+
+For testing, it can be useful to put/get data from D1 storage bound to a Worker.
+You can do this with thegetD1Databasemethod:
+
+const db = await mf.getD1Database("DB");const stmt = await db.prepare("<Query>");const returnValue = await stmt.run();return Response.json(returnValue.results);
+
+PreviousCache [./wrangler-cache-3.txt]NextDurable Objects
+[./wrangler-durable-objects.txt]
+
+Was this helpful?
+
+YesNo
+Edit page
+[https://github.com/cloudflare/cloudflare-docs/edit/production/src/content/docs/workers/testing/miniflare/storage/d1.md]Report
+issue [https://github.com/cloudflare/cloudflare-docs/issues/new/choose]

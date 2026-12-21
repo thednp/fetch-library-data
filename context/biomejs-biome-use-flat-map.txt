@@ -1,0 +1,239 @@
+USEFLATMAP (JAVASCRIPT)
+
+LanguageJavaScript (and super languages)
+
+
+SUMMARY
+
+Section titled “Summary” [./biomejs-biome-use-flat-map.txt]
+ * Rule available since:v1.0.0
+ * Diagnostic Category:lint/complexity/useFlatMap
+   [https://biomejs.dev/reference/diagnostics#diagnostic-category]
+ * This rule isrecommended, meaning it is enabled by default.
+ * This rule has asafe [https://biomejs.dev/linter/#safe-fixes]fix.
+ * The default severity of this rule isinformation
+   [https://biomejs.dev/reference/diagnostics#information].
+ * Sources:
+   * Same asunicorn/prefer-array-flat-map
+     [https://github.com/sindresorhus/eslint-plugin-unicorn/blob/main/docs/rules/prefer-array-flat-map.md]
+   * Same asmap_flatten
+     [https://rust-lang.github.io/rust-clippy/master/#map_flatten]
+
+
+HOW TO CONFIGURE
+
+Section titled “How to configure” [./biomejs-biome-use-flat-map.txt]
+biome.json
+
+
+              
+
+                
+
+                
+{
+              
+              
+
+                
+
+                
+"linter": {
+              
+              
+
+                
+
+                
+"rules": {
+              
+              
+
+                
+
+                
+"complexity": {
+              
+              
+
+                
+
+                
+"useFlatMap": "error"
+              
+              
+
+                
+
+                
+}
+              
+              
+
+                
+
+                
+}
+              
+              
+
+                
+
+                
+}
+              
+              
+
+                
+
+                
+}
+              
+
+
+
+
+
+DESCRIPTION
+
+Section titled “Description” [./biomejs-biome-use-flat-map.txt]
+
+Promotes the use of.flatMap()whenmap().flat()are used together.
+
+Using.flatMap()instead ofmap().flat()avoids the creation of an intermediate
+array.
+
+
+EXAMPLES
+
+Section titled “Examples” [./biomejs-biome-use-flat-map.txt]
+
+
+INVALID
+
+Section titled “Invalid” [./biomejs-biome-use-flat-map.txt]
+
+
+              
+
+                
+
+                
+const array = ["split", "the text", "into words"];
+              
+              
+
+                
+
+                
+array.map(sentence=>sentence.split('')).flat();
+              
+
+
+
+
+code-block.js:2:1 lint/complexity/useFlatMap./biomejs-biome-use-flat-map.txt FIXABLE  ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
+
+ℹThe call chain .map().flat() can be replaced with a single .flatMap() call.
+
+1 │ const array = ["split", "the text", "into words"];
+>2 │ array.map(sentence => sentence.split(' ')).flat();
+   │ ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+3 │ 
+
+ℹUsing .flatMap() avoids the creation of an intermediate array.
+
+ℹSafe fix: Replace the chain with .flatMap().
+
+11 │   const array = ["split", "the text", "into words"];
+2 │ -array.map(sentence·=>·sentence.split('·')).flat();
+2 │ +array.flatMap(sentence·=>·sentence.split('·'));
+33 │ 
+
+
+
+
+              
+
+                
+
+                
+const array = ["split", "the text", "into words"];
+              
+              
+
+                
+
+                
+array.map(sentence=>sentence.split('')).flat(1);
+              
+
+
+
+
+code-block.js:2:1 lint/complexity/useFlatMap./biomejs-biome-use-flat-map.txt FIXABLE  ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
+
+ℹThe call chain .map().flat() can be replaced with a single .flatMap() call.
+
+1 │ const array = ["split", "the text", "into words"];
+>2 │ array.map(sentence => sentence.split(' ')).flat(1);
+   │ ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+3 │ 
+
+ℹUsing .flatMap() avoids the creation of an intermediate array.
+
+ℹSafe fix: Replace the chain with .flatMap().
+
+11 │   const array = ["split", "the text", "into words"];
+2 │ -array.map(sentence·=>·sentence.split('·')).flat(1);
+2 │ +array.flatMap(sentence·=>·sentence.split('·'));
+33 │ 
+
+
+
+
+VALID
+
+Section titled “Valid” [./biomejs-biome-use-flat-map.txt]
+
+
+              
+
+                
+
+                
+const array = ["split", "the text", "into words"];
+              
+              
+
+                
+
+                
+array.map(sentence=>sentence.split('')).flat(2);
+              
+
+
+
+
+
+RELATED LINKS
+
+Section titled “Related links” [./biomejs-biome-use-flat-map.txt]
+ * Disable a rule [https://biomejs.dev/linter/#disable-a-rule]
+ * Configure the code fix [https://biomejs.dev/linter#configure-the-code-fix]
+ * Rule options [https://biomejs.dev/linter/#rule-options]
+ * Source Code (Edit this Page)
+   [https://github.com/biomejs/biome/blob/main/crates/biome_js_analyze/src/lint/complexity/use_flat_map.rs]
+ * Test Cases
+   [https://github.com/biomejs/biome/blob/main/crates/biome_js_analyze/tests/specs/complexity/useFlatMap]
+ * Try in the playground
+   [https://biomejs.dev/playground/?lintRules=useFlatMap&assistActions=none&language=js#code=YwBvAG4AcwB0ACAAYQByAHIAYQB5ACAAPQAgAFsAIgBzAHAAbABpAHQAIgAsACAAIgB0AGgAZQAgAHQAZQB4AHQAIgAsACAAIgBpAG4AdABvACAAdwBvAHIAZABzACIAXQA7AAoAYQByAHIAYQB5AC4AbQBhAHAAKABzAGUAbgB0AGUAbgBjAGUAIAA9AD4AIABzAGUAbgB0AGUAbgBjAGUALgBzAHAAbABpAHQAKAAnACAAJwApACkALgBmAGwAYQB0ACgAKQA7AAoA]
+
+
+
+Sponsored by
+
+https://depot.devhttps://codspeed.io/docs
+
+© 2023-presentBiome developers and contributors
+[./biomejs-biome-people-and-credits.txt].

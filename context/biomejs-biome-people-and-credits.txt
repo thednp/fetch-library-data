@@ -1,0 +1,699 @@
+PEOPLE AND CREDITS
+
+Biome is built by its core contributors, maintainers, and community, and
+contains code inspired by or forked from other open-source projects.
+
+
+CORE CONTRIBUTORS
+
+Section titled “Core contributors” [./biomejs-biome-people-and-credits.txt]
+ * @arendjr [https://github.com/arendjr]
+ * @conaclos [https://github.com/conaclos]
+ * @denbezrukov [https://github.com/denbezrukov]
+ * @dyc3 [https://github.com/dyc3]
+ * @ematipico [https://github.com/ematipico]
+ * @netail [https://github.com/netail]
+ * @nhedger [https://github.com/nhedger]
+ * @siketyan [https://github.com/siketyan]
+ * @unvalley [https://github.com/unvalley]
+
+
+MAINTAINERS
+
+Section titled “Maintainers” [./biomejs-biome-people-and-credits.txt]
+ * @chansuke [https://github.com/chansuke]
+ * @fireairforce [https://github.com/fireairforce]
+ * @l0ngvh [https://github.com/l0ngvh]
+ * @mdevils [https://github.com/mdevils]
+ * @SuperchupuDev [https://github.com/SuperchupuDev]
+
+
+LOGO CREATOR
+
+Section titled “Logo creator” [./biomejs-biome-people-and-credits.txt]
+Alexandru-Ștefan Gârleanu [https://github.com/ugudango]
+
+
+CODE CONTRIBUTORS
+
+ * https://github.com/biomejs/biome/commits?author=sebmck
+ * https://github.com/biomejs/biome/commits?author=MichaReiser
+ * https://github.com/biomejs/biome/commits?author=leops
+ * https://github.com/biomejs/biome/commits?author=Sec-ant
+ * https://github.com/biomejs/biome/commits?author=xunilrj
+ * https://github.com/biomejs/biome/commits?author=yassere
+ * https://github.com/biomejs/biome/commits?author=IWANABETHATGUY
+ * https://github.com/biomejs/biome/commits?author=jfmcdowell
+ * https://github.com/biomejs/biome/commits?author=diokey
+ * https://github.com/biomejs/biome/commits?author=yeonjuan
+ * https://github.com/biomejs/biome/commits?author=nissy-dev
+ * https://github.com/biomejs/biome/commits?author=EduardoLopes
+ * https://github.com/biomejs/biome/commits?author=ooflorent
+ * https://github.com/biomejs/biome/commits?author=jer3m01
+ * https://github.com/biomejs/biome/commits?author=faultyserver
+ * https://github.com/biomejs/biome/commits?author=togami2864
+ * https://github.com/biomejs/biome/commits?author=victor-teles
+ * https://github.com/biomejs/biome/commits?author=bitpshr
+ * https://github.com/biomejs/biome/commits?author=macovedj
+ * https://github.com/biomejs/biome/commits?author=SzymCode
+ * https://github.com/biomejs/biome/commits?author=ah-yu
+ * https://github.com/biomejs/biome/commits?author=minht11
+ * https://github.com/biomejs/biome/commits?author=kaioduarte
+ * https://github.com/biomejs/biome/commits?author=webdevbynight
+ * https://github.com/biomejs/biome/commits?author=vasucp1207
+ * https://github.com/biomejs/biome/commits?author=JamBalaya56562
+ * https://github.com/biomejs/biome/commits?author=lucasweng
+ * https://github.com/biomejs/biome/commits?author=vladimir-ivanov
+ * https://github.com/biomejs/biome/commits?author=Jayllyz
+ * https://github.com/biomejs/biome/commits?author=Boshen
+ * https://github.com/biomejs/biome/commits?author=tidefield
+ * https://github.com/biomejs/biome/commits?author=luckydye
+ * https://github.com/biomejs/biome/commits?author=Kelbie
+ * https://github.com/biomejs/biome/commits?author=yanthomasdev
+ * https://github.com/biomejs/biome/commits?author=mattcompiles
+ * https://github.com/biomejs/biome/commits?author=minseong0324
+ * https://github.com/biomejs/biome/commits?author=VictorHom
+ * https://github.com/biomejs/biome/commits?author=JustBeYou
+ * https://github.com/biomejs/biome/commits?author=95th
+ * https://github.com/biomejs/biome/commits?author=jamiebuilds
+ * https://github.com/biomejs/biome/commits?author=1ntEgr8
+ * https://github.com/biomejs/biome/commits?author=ryan-m-walker
+ * https://github.com/biomejs/biome/commits?author=kaykdm
+ * https://github.com/biomejs/biome/commits?author=TaKO8Ki
+ * https://github.com/biomejs/biome/commits?author=johncarmack1984
+ * https://github.com/biomejs/biome/commits?author=iaravindreddyp
+ * https://github.com/biomejs/biome/commits?author=Bertie690
+ * https://github.com/biomejs/biome/commits?author=zinyando
+ * https://github.com/biomejs/biome/commits?author=yangshun
+ * https://github.com/biomejs/biome/commits?author=xin2017338
+ * https://github.com/biomejs/biome/commits?author=Gumichocopengin8
+ * https://github.com/biomejs/biome/commits?author=dfedoryshchev
+ * https://github.com/biomejs/biome/commits?author=Mokto
+ * https://github.com/biomejs/biome/commits?author=tt-a1i
+ * https://github.com/biomejs/biome/commits?author=mehm8128
+ * https://github.com/biomejs/biome/commits?author=vibbix
+ * https://github.com/biomejs/biome/commits?author=anthonyshew
+ * https://github.com/biomejs/biome/commits?author=pkallos
+ * https://github.com/biomejs/biome/commits?author=bushuai
+ * https://github.com/biomejs/biome/commits?author=ktfth
+ * https://github.com/biomejs/biome/commits?author=Dotify71
+ * https://github.com/biomejs/biome/commits?author=ernieMrtnz
+ * https://github.com/biomejs/biome/commits?author=nikeee
+ * https://github.com/biomejs/biome/commits?author=wgardiner
+ * https://github.com/biomejs/biome/commits?author=saberoueslati
+ * https://github.com/biomejs/biome/commits?author=kalleep
+ * https://github.com/biomejs/biome/commits?author=faultyserverless
+ * https://github.com/biomejs/biome/commits?author=jiwon79
+ * https://github.com/biomejs/biome/commits?author=mdm317
+ * https://github.com/biomejs/biome/commits?author=DerTimonius
+ * https://github.com/biomejs/biome/commits?author=ruidosujeira
+ * https://github.com/biomejs/biome/commits?author=luisherranz
+ * https://github.com/biomejs/biome/commits?author=cr7pt0gr4ph7
+ * https://github.com/biomejs/biome/commits?author=Th3S4mur41
+ * https://github.com/biomejs/biome/commits?author=jonahsnider
+ * https://github.com/biomejs/biome/commits?author=ikeryo1182
+ * https://github.com/biomejs/biome/commits?author=bc-m
+ * https://github.com/biomejs/biome/commits?author=ImBIOS
+ * https://github.com/biomejs/biome/commits?author=mrkldshv
+ * https://github.com/biomejs/biome/commits?author=sterliakov
+ * https://github.com/biomejs/biome/commits?author=ff1451
+ * https://github.com/biomejs/biome/commits?author=taga3s
+ * https://github.com/biomejs/biome/commits?author=cpojer
+ * https://github.com/biomejs/biome/commits?author=anonrig
+ * https://github.com/biomejs/biome/commits?author=Javimtib92
+ * https://github.com/biomejs/biome/commits?author=antonk52
+ * https://github.com/biomejs/biome/commits?author=thecodrr
+ * https://github.com/biomejs/biome/commits?author=magic-akari
+ * https://github.com/biomejs/biome/commits?author=morinokami
+ * https://github.com/biomejs/biome/commits?author=Vivalldi
+ * https://github.com/biomejs/biome/commits?author=levrik
+ * https://github.com/biomejs/biome/commits?author=matvp91
+ * https://github.com/biomejs/biome/commits?author=fujiyamaorange
+ * https://github.com/biomejs/biome/commits?author=noritaka1166
+ * https://github.com/biomejs/biome/commits?author=strager
+ * https://github.com/biomejs/biome/commits?author=drwpow
+ * https://github.com/biomejs/biome/commits?author=printfn
+ * https://github.com/biomejs/biome/commits?author=eryue0220
+ * https://github.com/biomejs/biome/commits?author=jloleysens
+ * https://github.com/biomejs/biome/commits?author=UsamaHameed
+ * https://github.com/biomejs/biome/commits?author=branberry
+ * https://github.com/biomejs/biome/commits?author=harxki
+ * https://github.com/biomejs/biome/commits?author=bhbs
+ * https://github.com/biomejs/biome/commits?author=uncenter
+ * https://github.com/biomejs/biome/commits?author=dibashthapa
+ * https://github.com/biomejs/biome/commits?author=Malix-Labs
+ * https://github.com/biomejs/biome/commits?author=tunamaguro
+ * https://github.com/biomejs/biome/commits?author=matvasenin
+ * https://github.com/biomejs/biome/commits?author=okineadev
+ * https://github.com/biomejs/biome/commits?author=daniel-macovei-kr
+ * https://github.com/biomejs/biome/commits?author=Levieber
+ * https://github.com/biomejs/biome/commits?author=vidigoat
+ * https://github.com/biomejs/biome/commits?author=andersk
+ * https://github.com/biomejs/biome/commits?author=jelly
+ * https://github.com/biomejs/biome/commits?author=regseb
+ * https://github.com/biomejs/biome/commits?author=morgante
+ * https://github.com/biomejs/biome/commits?author=magsout
+ * https://github.com/biomejs/biome/commits?author=Princesseuh
+ * https://github.com/biomejs/biome/commits?author=CodyCahoon
+ * https://github.com/biomejs/biome/commits?author=Naturalclar
+ * https://github.com/biomejs/biome/commits?author=NicholasLYang
+ * https://github.com/biomejs/biome/commits?author=mzbac
+ * https://github.com/biomejs/biome/commits?author=rzig
+ * https://github.com/biomejs/biome/commits?author=chocky335
+ * https://github.com/biomejs/biome/commits?author=kedevked
+ * https://github.com/biomejs/biome/commits?author=rriski
+ * https://github.com/biomejs/biome/commits?author=ndresx
+ * https://github.com/biomejs/biome/commits?author=notmd
+ * https://github.com/biomejs/biome/commits?author=hirehamir
+ * https://github.com/biomejs/biome/commits?author=latin-1
+ * https://github.com/biomejs/biome/commits?author=JohannesIBK
+ * https://github.com/biomejs/biome/commits?author=seitarof
+ * https://github.com/biomejs/biome/commits?author=IxxyDev
+ * https://github.com/biomejs/biome/commits?author=matanshavit
+ * https://github.com/biomejs/biome/commits?author=dieegofrr
+ * https://github.com/biomejs/biome/commits?author=lutaok
+ * https://github.com/biomejs/biome/commits?author=Bryasxin
+ * https://github.com/biomejs/biome/commits?author=weblancaster
+ * https://github.com/biomejs/biome/commits?author=malobre
+ * https://github.com/biomejs/biome/commits?author=Joshuabaker2
+ * https://github.com/biomejs/biome/commits?author=wojtekmaj
+ * https://github.com/biomejs/biome/commits?author=ryota-murakami
+ * https://github.com/biomejs/biome/commits?author=jk-gan
+ * https://github.com/biomejs/biome/commits?author=XiNiHa
+ * https://github.com/biomejs/biome/commits?author=estevanmaito
+ * https://github.com/biomejs/biome/commits?author=DaniGuardiola
+ * https://github.com/biomejs/biome/commits?author=connorjburton
+ * https://github.com/biomejs/biome/commits?author=sreetamdas
+ * https://github.com/biomejs/biome/commits?author=emmatown
+ * https://github.com/biomejs/biome/commits?author=wanghaoPolar
+ * https://github.com/biomejs/biome/commits?author=santichausis
+ * https://github.com/biomejs/biome/commits?author=oki07
+ * https://github.com/biomejs/biome/commits?author=hknsh
+ * https://github.com/biomejs/biome/commits?author=JacquesLeupin
+ * https://github.com/biomejs/biome/commits?author=GBra-4-669
+ * https://github.com/biomejs/biome/commits?author=Punisheroot
+ * https://github.com/biomejs/biome/commits?author=shoaibkh4n
+ * https://github.com/biomejs/biome/commits?author=Kazuhiro-Mimaki
+ * https://github.com/biomejs/biome/commits?author=rahuld109
+ * https://github.com/biomejs/biome/commits?author=m1handr
+ * https://github.com/biomejs/biome/commits?author=mrazauskas
+ * https://github.com/biomejs/biome/commits?author=realtimetodie
+ * https://github.com/biomejs/biome/commits?author=subotac
+ * https://github.com/biomejs/biome/commits?author=emilyinure
+ * https://github.com/biomejs/biome/commits?author=JeetuSuthar
+ * https://github.com/biomejs/biome/commits?author=WaterWhisperer
+ * https://github.com/biomejs/biome/commits?author=ryumasai
+ * https://github.com/biomejs/biome/commits?author=ptkagori
+ * https://github.com/biomejs/biome/commits?author=soconnor-seeq
+ * https://github.com/biomejs/biome/commits?author=abossenbroek
+ * https://github.com/biomejs/biome/commits?author=castarco
+ * https://github.com/biomejs/biome/commits?author=lanker
+ * https://github.com/biomejs/biome/commits?author=cormacrelf
+ * https://github.com/biomejs/biome/commits?author=setchy
+ * https://github.com/biomejs/biome/commits?author=mvanhorn
+ * https://github.com/biomejs/biome/commits?author=u1aryz
+ * https://github.com/biomejs/biome/commits?author=s-mark-holmes-ii
+ * https://github.com/biomejs/biome/commits?author=tatchi
+ * https://github.com/biomejs/biome/commits?author=yuzima
+ * https://github.com/biomejs/biome/commits?author=mldangelo
+ * https://github.com/biomejs/biome/commits?author=msdlisper
+ * https://github.com/biomejs/biome/commits?author=Yuiki
+ * https://github.com/biomejs/biome/commits?author=tim-we
+ * https://github.com/biomejs/biome/commits?author=jakeleventhal
+ * https://github.com/biomejs/biome/commits?author=Spice-Z
+ * https://github.com/biomejs/biome/commits?author=jeysal
+ * https://github.com/biomejs/biome/commits?author=yukukotani
+ * https://github.com/biomejs/biome/commits?author=e965
+ * https://github.com/biomejs/biome/commits?author=ianzone
+ * https://github.com/biomejs/biome/commits?author=cyphernull
+ * https://github.com/biomejs/biome/commits?author=andywampir
+ * https://github.com/biomejs/biome/commits?author=dufu1991
+ * https://github.com/biomejs/biome/commits?author=stefanuros
+ * https://github.com/biomejs/biome/commits?author=GunseiKPaseri
+ * https://github.com/biomejs/biome/commits?author=simonxabris
+ * https://github.com/biomejs/biome/commits?author=MeGaNeKoS
+ * https://github.com/biomejs/biome/commits?author=nemuvski
+ * https://github.com/biomejs/biome/commits?author=FrankFMY
+ * https://github.com/biomejs/biome/commits?author=n-gude
+ * https://github.com/biomejs/biome/commits?author=kyu08
+ * https://github.com/biomejs/biome/commits?author=Yash-Singh1
+ * https://github.com/biomejs/biome/commits?author=charmingjae
+ * https://github.com/biomejs/biome/commits?author=po4tion
+ * https://github.com/biomejs/biome/commits?author=GiveMe-A-Name
+ * https://github.com/biomejs/biome/commits?author=MaxtuneLee
+ * https://github.com/biomejs/biome/commits?author=K-tecchan
+ * https://github.com/biomejs/biome/commits?author=jp-knj
+ * https://github.com/biomejs/biome/commits?author=localhost25565
+ * https://github.com/biomejs/biome/commits?author=LouisLau-art
+ * https://github.com/biomejs/biome/commits?author=risu729
+ * https://github.com/biomejs/biome/commits?author=ToBinio
+ * https://github.com/biomejs/biome/commits?author=raashish1601
+ * https://github.com/biomejs/biome/commits?author=ryo-ebata
+ * https://github.com/biomejs/biome/commits?author=astrochemx
+ * https://github.com/biomejs/biome/commits?author=aviraldua93
+ * https://github.com/biomejs/biome/commits?author=diluuuu10
+ * https://github.com/biomejs/biome/commits?author=ashokram-si
+ * https://github.com/biomejs/biome/commits?author=akx
+ * https://github.com/biomejs/biome/commits?author=hytromo
+ * https://github.com/biomejs/biome/commits?author=notpeter
+ * https://github.com/biomejs/biome/commits?author=eMerzh
+ * https://github.com/biomejs/biome/commits?author=panckreous
+ * https://github.com/biomejs/biome/commits?author=torifat
+ * https://github.com/biomejs/biome/commits?author=zbycz
+ * https://github.com/biomejs/biome/commits?author=nstepien
+ * https://github.com/biomejs/biome/commits?author=ipanasenko
+ * https://github.com/biomejs/biome/commits?author=JaCoB1123
+ * https://github.com/biomejs/biome/commits?author=bmish
+ * https://github.com/biomejs/biome/commits?author=simon04
+ * https://github.com/biomejs/biome/commits?author=davidnormo
+ * https://github.com/biomejs/biome/commits?author=AMDphreak
+ * https://github.com/biomejs/biome/commits?author=AlbinoGeek
+ * https://github.com/biomejs/biome/commits?author=gie3d
+ * https://github.com/biomejs/biome/commits?author=souporserious
+ * https://github.com/biomejs/biome/commits?author=kenrick95
+ * https://github.com/biomejs/biome/commits?author=woliveiras
+ * https://github.com/biomejs/biome/commits?author=kandros
+ * https://github.com/biomejs/biome/commits?author=MatteoGabriele
+ * https://github.com/biomejs/biome/commits?author=tylerlaprade
+ * https://github.com/biomejs/biome/commits?author=ternaus
+ * https://github.com/biomejs/biome/commits?author=pradel
+ * https://github.com/biomejs/biome/commits?author=walkerdb
+ * https://github.com/biomejs/biome/commits?author=Faizanq
+ * https://github.com/biomejs/biome/commits?author=t-shiratori
+ * https://github.com/biomejs/biome/commits?author=emab
+ * https://github.com/biomejs/biome/commits?author=antoine-amara
+ * https://github.com/biomejs/biome/commits?author=mongolyy
+ * https://github.com/biomejs/biome/commits?author=hrishikesh-k
+ * https://github.com/biomejs/biome/commits?author=dibenso
+ * https://github.com/biomejs/biome/commits?author=mujpao
+ * https://github.com/biomejs/biome/commits?author=Shyam-Chen
+ * https://github.com/biomejs/biome/commits?author=sergeypriakhin
+ * https://github.com/biomejs/biome/commits?author=sakit0
+ * https://github.com/biomejs/biome/commits?author=chungweileong94
+ * https://github.com/biomejs/biome/commits?author=keita-hino
+ * https://github.com/biomejs/biome/commits?author=bernard-lin
+ * https://github.com/biomejs/biome/commits?author=cqh963852
+ * https://github.com/biomejs/biome/commits?author=Zelys-DFKH
+ * https://github.com/biomejs/biome/commits?author=coderfee
+ * https://github.com/biomejs/biome/commits?author=zuisong
+ * https://github.com/biomejs/biome/commits?author=hangaoke1
+ * https://github.com/biomejs/biome/commits?author=viraxslot
+ * https://github.com/biomejs/biome/commits?author=pattrickrice
+ * https://github.com/biomejs/biome/commits?author=omasakun
+ * https://github.com/biomejs/biome/commits?author=faizkhairi
+ * https://github.com/biomejs/biome/commits?author=cola119
+ * https://github.com/biomejs/biome/commits?author=luislobo9b
+ * https://github.com/biomejs/biome/commits?author=Damix48
+ * https://github.com/biomejs/biome/commits?author=botoxparty
+ * https://github.com/biomejs/biome/commits?author=spanishpear
+ * https://github.com/biomejs/biome/commits?author=alissonlauffer
+ * https://github.com/biomejs/biome/commits?author=ashnewmanjones
+ * https://github.com/biomejs/biome/commits?author=gc
+ * https://github.com/biomejs/biome/commits?author=terror
+ * https://github.com/biomejs/biome/commits?author=kerolloz
+ * https://github.com/biomejs/biome/commits?author=huangtiandi1999
+ * https://github.com/biomejs/biome/commits?author=ViniciusDev26
+ * https://github.com/biomejs/biome/commits?author=tobifroe
+ * https://github.com/biomejs/biome/commits?author=otkrickey
+ * https://github.com/biomejs/biome/commits?author=thunfisch987
+ * https://github.com/biomejs/biome/commits?author=BangDori
+ * https://github.com/biomejs/biome/commits?author=arneesh
+ * https://github.com/biomejs/biome/commits?author=carlosrobert0
+ * https://github.com/biomejs/biome/commits?author=stathis-alexander
+ * https://github.com/biomejs/biome/commits?author=yuya-okuse
+ * https://github.com/biomejs/biome/commits?author=kortin99
+ * https://github.com/biomejs/biome/commits?author=BackupMiles
+ * https://github.com/biomejs/biome/commits?author=rmehri01
+ * https://github.com/biomejs/biome/commits?author=You-saku
+ * https://github.com/biomejs/biome/commits?author=abidjappie
+ * https://github.com/biomejs/biome/commits?author=yoshi2no
+ * https://github.com/biomejs/biome/commits?author=thescripted
+ * https://github.com/biomejs/biome/commits?author=toririm
+ * https://github.com/biomejs/biome/commits?author=steve4650
+ * https://github.com/biomejs/biome/commits?author=errmayank
+ * https://github.com/biomejs/biome/commits?author=caffeinateoften
+ * https://github.com/biomejs/biome/commits?author=eyubkh
+ * https://github.com/biomejs/biome/commits?author=baeseokjae
+ * https://github.com/biomejs/biome/commits?author=MustafaKemal0146
+ * https://github.com/biomejs/biome/commits?author=PFiS1737
+ * https://github.com/biomejs/biome/commits?author=florian-lefebvre
+ * https://github.com/biomejs/biome/commits?author=Suto-Michimasa
+ * https://github.com/biomejs/biome/commits?author=ekusiadadus
+ * https://github.com/biomejs/biome/commits?author=2-NOW
+ * https://github.com/biomejs/biome/commits?author=phibkro
+ * https://github.com/biomejs/biome/commits?author=gggchaseggg
+ * https://github.com/biomejs/biome/commits?author=PranavAchar01
+ * https://github.com/biomejs/biome/commits?author=Ojoxux
+ * https://github.com/biomejs/biome/commits?author=ongyuxing
+ * https://github.com/biomejs/biome/commits?author=shm11C3
+ * https://github.com/biomejs/biome/commits?author=solithcy
+ * https://github.com/biomejs/biome/commits?author=Kenzo-Wada
+ * https://github.com/biomejs/biome/commits?author=ddanielsantos
+ * https://github.com/biomejs/biome/commits?author=satojin219
+ * https://github.com/biomejs/biome/commits?author=Yshuro
+ * https://github.com/biomejs/biome/commits?author=mkosei
+ * https://github.com/biomejs/biome/commits?author=rodrigosdev
+ * https://github.com/biomejs/biome/commits?author=arkriny
+ * https://github.com/biomejs/biome/commits?author=dy0gu
+ * https://github.com/biomejs/biome/commits?author=thejackshelton
+ * https://github.com/biomejs/biome/commits?author=scs0209
+ * https://github.com/biomejs/biome/commits?author=NavpreetSSidhu
+ * https://github.com/biomejs/biome/commits?author=ritoban23
+ * https://github.com/biomejs/biome/commits?author=1678092075
+ * https://github.com/biomejs/biome/commits?author=Austin1serb
+ * https://github.com/biomejs/biome/commits?author=nkoji21
+ * https://github.com/biomejs/biome/commits?author=turbocrime
+ * https://github.com/biomejs/biome/commits?author=Aqu1bp
+ * https://github.com/biomejs/biome/commits?author=WuMingDao
+ * https://github.com/biomejs/biome/commits?author=FrederickStempfle
+ * https://github.com/biomejs/biome/commits?author=ninglinLiu
+ * https://github.com/biomejs/biome/commits?author=pranavchoudhary-tech
+ * https://github.com/biomejs/biome/commits?author=xsourabhsharma
+ * https://github.com/biomejs/biome/commits?author=erenbati
+ * https://github.com/biomejs/biome/commits?author=henrybrewer00-dotcom
+ * https://github.com/biomejs/biome/commits?author=Maximiliano-Zeballos
+ * https://github.com/biomejs/biome/commits?author=anaisbetts
+ * https://github.com/biomejs/biome/commits?author=davidbgk
+ * https://github.com/biomejs/biome/commits?author=monmon
+ * https://github.com/biomejs/biome/commits?author=mountainash
+ * https://github.com/biomejs/biome/commits?author=bugeats
+ * https://github.com/biomejs/biome/commits?author=dandv
+ * https://github.com/biomejs/biome/commits?author=johnlindquist
+ * https://github.com/biomejs/biome/commits?author=roblillack
+ * https://github.com/biomejs/biome/commits?author=frodeaa
+ * https://github.com/biomejs/biome/commits?author=danielsarsi
+ * https://github.com/biomejs/biome/commits?author=j0k3r
+ * https://github.com/biomejs/biome/commits?author=gjoseph
+ * https://github.com/biomejs/biome/commits?author=Daniel15
+ * https://github.com/biomejs/biome/commits?author=OzzyCzech
+ * https://github.com/biomejs/biome/commits?author=hsz
+ * https://github.com/biomejs/biome/commits?author=cristianl
+ * https://github.com/biomejs/biome/commits?author=freeatnet
+ * https://github.com/biomejs/biome/commits?author=ThiefMaster
+ * https://github.com/biomejs/biome/commits?author=BoltsJ
+ * https://github.com/biomejs/biome/commits?author=nikosalonen
+ * https://github.com/biomejs/biome/commits?author=samtsai
+ * https://github.com/biomejs/biome/commits?author=cheshrkat
+ * https://github.com/biomejs/biome/commits?author=Angelfire
+ * https://github.com/biomejs/biome/commits?author=si14
+ * https://github.com/biomejs/biome/commits?author=delucis
+ * https://github.com/biomejs/biome/commits?author=antleblanc
+ * https://github.com/biomejs/biome/commits?author=oodamien
+ * https://github.com/biomejs/biome/commits?author=Pascalmh
+ * https://github.com/biomejs/biome/commits?author=afc163
+ * https://github.com/biomejs/biome/commits?author=ChristopherBiscardi
+ * https://github.com/biomejs/biome/commits?author=dlecan
+ * https://github.com/biomejs/biome/commits?author=NumberOneBot
+ * https://github.com/biomejs/biome/commits?author=PowerSupply
+ * https://github.com/biomejs/biome/commits?author=TheAlexLichter
+ * https://github.com/biomejs/biome/commits?author=Danielku15
+ * https://github.com/biomejs/biome/commits?author=forivall
+ * https://github.com/biomejs/biome/commits?author=remcohaszing
+ * https://github.com/biomejs/biome/commits?author=benjamincburns
+ * https://github.com/biomejs/biome/commits?author=Wroud
+ * https://github.com/biomejs/biome/commits?author=jsejcksn
+ * https://github.com/biomejs/biome/commits?author=scarlac
+ * https://github.com/biomejs/biome/commits?author=OliverJAsh
+ * https://github.com/biomejs/biome/commits?author=alewin
+ * https://github.com/biomejs/biome/commits?author=iwollmann
+ * https://github.com/biomejs/biome/commits?author=autarc
+ * https://github.com/biomejs/biome/commits?author=Aeolun
+ * https://github.com/biomejs/biome/commits?author=mrnugget
+ * https://github.com/biomejs/biome/commits?author=benfrain
+ * https://github.com/biomejs/biome/commits?author=Kesin11
+ * https://github.com/biomejs/biome/commits?author=artanik
+ * https://github.com/biomejs/biome/commits?author=MacFJA
+ * https://github.com/biomejs/biome/commits?author=maxdeviant
+ * https://github.com/biomejs/biome/commits?author=liuzhaowei55
+ * https://github.com/biomejs/biome/commits?author=mrh-is
+ * https://github.com/biomejs/biome/commits?author=vitallium
+ * https://github.com/biomejs/biome/commits?author=edvardchen
+ * https://github.com/biomejs/biome/commits?author=aldahick
+ * https://github.com/biomejs/biome/commits?author=38elements
+ * https://github.com/biomejs/biome/commits?author=avens19
+ * https://github.com/biomejs/biome/commits?author=blfpd
+ * https://github.com/biomejs/biome/commits?author=michalvankodev
+ * https://github.com/biomejs/biome/commits?author=ffMathy
+ * https://github.com/biomejs/biome/commits?author=xnuk
+ * https://github.com/biomejs/biome/commits?author=polyzen
+ * https://github.com/biomejs/biome/commits?author=araphiel
+ * https://github.com/biomejs/biome/commits?author=arturalkaim
+ * https://github.com/biomejs/biome/commits?author=haydenbleasel
+ * https://github.com/biomejs/biome/commits?author=asmockler
+ * https://github.com/biomejs/biome/commits?author=datalek
+ * https://github.com/biomejs/biome/commits?author=besya
+ * https://github.com/biomejs/biome/commits?author=silverstein
+ * https://github.com/biomejs/biome/commits?author=damianfrizzi
+ * https://github.com/biomejs/biome/commits?author=ftonato
+ * https://github.com/biomejs/biome/commits?author=yor-so
+ * https://github.com/biomejs/biome/commits?author=azat-io
+ * https://github.com/biomejs/biome/commits?author=bnjjj
+ * https://github.com/biomejs/biome/commits?author=brandonmcconnell
+ * https://github.com/biomejs/biome/commits?author=roadsidev
+ * https://github.com/biomejs/biome/commits?author=Geenzo
+ * https://github.com/biomejs/biome/commits?author=ChiefORZ
+ * https://github.com/biomejs/biome/commits?author=JUSTIVE
+ * https://github.com/biomejs/biome/commits?author=richardtorres314
+ * https://github.com/biomejs/biome/commits?author=jeremyhon
+ * https://github.com/biomejs/biome/commits?author=PaulRBerg
+ * https://github.com/biomejs/biome/commits?author=crutchcorn
+ * https://github.com/biomejs/biome/commits?author=leno3s
+ * https://github.com/biomejs/biome/commits?author=addisoncrump
+ * https://github.com/biomejs/biome/commits?author=myx0m0p
+ * https://github.com/biomejs/biome/commits?author=Zaczero
+ * https://github.com/biomejs/biome/commits?author=antfu
+ * https://github.com/biomejs/biome/commits?author=jsardev
+ * https://github.com/biomejs/biome/commits?author=antogyn
+ * https://github.com/biomejs/biome/commits?author=yandi-banyu
+ * https://github.com/biomejs/biome/commits?author=quanru
+ * https://github.com/biomejs/biome/commits?author=MakakWasTaken
+ * https://github.com/biomejs/biome/commits?author=octoshikari
+ * https://github.com/biomejs/biome/commits?author=tyleralbee
+ * https://github.com/biomejs/biome/commits?author=konojunya
+ * https://github.com/biomejs/biome/commits?author=amousa11
+ * https://github.com/biomejs/biome/commits?author=benceHornyak
+ * https://github.com/biomejs/biome/commits?author=ArvinQi
+ * https://github.com/biomejs/biome/commits?author=David-Else
+ * https://github.com/biomejs/biome/commits?author=bechir
+ * https://github.com/biomejs/biome/commits?author=sasurau4
+ * https://github.com/biomejs/biome/commits?author=bytemain
+ * https://github.com/biomejs/biome/commits?author=andrew-hesse
+ * https://github.com/biomejs/biome/commits?author=APshenkin
+ * https://github.com/biomejs/biome/commits?author=illright
+ * https://github.com/biomejs/biome/commits?author=Alexandrsv
+ * https://github.com/biomejs/biome/commits?author=itaditya
+ * https://github.com/biomejs/biome/commits?author=aminya
+ * https://github.com/biomejs/biome/commits?author=tyndria
+ * https://github.com/biomejs/biome/commits?author=mrdulin
+ * https://github.com/biomejs/biome/commits?author=Sayakie
+ * https://github.com/biomejs/biome/commits?author=rfberaldo
+ * https://github.com/biomejs/biome/commits?author=xeho91
+ * https://github.com/biomejs/biome/commits?author=coka-stefan
+ * https://github.com/biomejs/biome/commits?author=christymcgrory
+ * https://github.com/biomejs/biome/commits?author=afonsojramos
+ * https://github.com/biomejs/biome/commits?author=bioleyl
+ * https://github.com/biomejs/biome/commits?author=adriencaccia
+ * https://github.com/biomejs/biome/commits?author=ahaoboy
+ * https://github.com/biomejs/biome/commits?author=arienshibani
+ * https://github.com/biomejs/biome/commits?author=bohdanbirdie
+ * https://github.com/biomejs/biome/commits?author=oppiliappan
+ * https://github.com/biomejs/biome/commits?author=andrewangelle
+ * https://github.com/biomejs/biome/commits?author=its4zahoor
+ * https://github.com/biomejs/biome/commits?author=billthebuilder
+ * https://github.com/biomejs/biome/commits?author=FalkZ
+ * https://github.com/biomejs/biome/commits?author=mpeterdev
+ * https://github.com/biomejs/biome/commits?author=TXWSLYF
+ * https://github.com/biomejs/biome/commits?author=CommanderStorm
+ * https://github.com/biomejs/biome/commits?author=halil-pan
+ * https://github.com/biomejs/biome/commits?author=kitcat-dev
+ * https://github.com/biomejs/biome/commits?author=katungi
+ * https://github.com/biomejs/biome/commits?author=jongwan56
+ * https://github.com/biomejs/biome/commits?author=CDGardner
+ * https://github.com/biomejs/biome/commits?author=ukqfhf
+ * https://github.com/biomejs/biome/commits?author=Arctomachine
+ * https://github.com/biomejs/biome/commits?author=wtto00
+ * https://github.com/biomejs/biome/commits?author=bastiendmt
+ * https://github.com/biomejs/biome/commits?author=Jiralite
+ * https://github.com/biomejs/biome/commits?author=MindTooth
+ * https://github.com/biomejs/biome/commits?author=noftaly
+ * https://github.com/biomejs/biome/commits?author=HonkingGoose
+ * https://github.com/biomejs/biome/commits?author=BennyHinrichs
+ * https://github.com/biomejs/biome/commits?author=ARiyou2000
+ * https://github.com/biomejs/biome/commits?author=satotek
+ * https://github.com/biomejs/biome/commits?author=bavalpey
+ * https://github.com/biomejs/biome/commits?author=maxchang3
+ * https://github.com/biomejs/biome/commits?author=9romise
+ * https://github.com/biomejs/biome/commits?author=nopeless
+ * https://github.com/biomejs/biome/commits?author=jsparkdev
+ * https://github.com/biomejs/biome/commits?author=akash1412
+ * https://github.com/biomejs/biome/commits?author=Bishwas-py
+ * https://github.com/biomejs/biome/commits?author=amasotti
+ * https://github.com/biomejs/biome/commits?author=Azarattum
+ * https://github.com/biomejs/biome/commits?author=troyizzle
+ * https://github.com/biomejs/biome/commits?author=playhardgopro
+ * https://github.com/biomejs/biome/commits?author=ajkachnic
+ * https://github.com/biomejs/biome/commits?author=jackTabsCode
+ * https://github.com/biomejs/biome/commits?author=ManuPerezDev
+ * https://github.com/biomejs/biome/commits?author=thilllon
+ * https://github.com/biomejs/biome/commits?author=mochi-sann
+ * https://github.com/biomejs/biome/commits?author=alexanderniebuhr
+ * https://github.com/biomejs/biome/commits?author=shulandmimi
+ * https://github.com/biomejs/biome/commits?author=FelixLgr
+ * https://github.com/biomejs/biome/commits?author=avshalomt2
+ * https://github.com/biomejs/biome/commits?author=rnkln
+ * https://github.com/biomejs/biome/commits?author=marschattha
+ * https://github.com/biomejs/biome/commits?author=ryoheinan
+ * https://github.com/biomejs/biome/commits?author=danspinola
+ * https://github.com/biomejs/biome/commits?author=alexrudd2
+ * https://github.com/biomejs/biome/commits?author=jamesliu4c
+ * https://github.com/biomejs/biome/commits?author=ediezindell
+ * https://github.com/biomejs/biome/commits?author=light-planck
+ * https://github.com/biomejs/biome/commits?author=arch-fan
+ * https://github.com/biomejs/biome/commits?author=zouc4nan
+ * https://github.com/biomejs/biome/commits?author=Andrew-Chen-Wang
+ * https://github.com/biomejs/biome/commits?author=Makonede
+ * https://github.com/biomejs/biome/commits?author=4strodev
+ * https://github.com/biomejs/biome/commits?author=taberoajorge
+ * https://github.com/biomejs/biome/commits?author=mcecode
+ * https://github.com/biomejs/biome/commits?author=Willem-Jaap
+ * https://github.com/biomejs/biome/commits?author=mezotv
+ * https://github.com/biomejs/biome/commits?author=ivanesmantovich
+ * https://github.com/biomejs/biome/commits?author=jake8655
+ * https://github.com/biomejs/biome/commits?author=musjj
+ * https://github.com/biomejs/biome/commits?author=chrisgrieser
+ * https://github.com/biomejs/biome/commits?author=michaelnji
+ * https://github.com/biomejs/biome/commits?author=quadratz
+ * https://github.com/biomejs/biome/commits?author=haraldreingruber-dedalus
+ * https://github.com/biomejs/biome/commits?author=birkskyum
+ * https://github.com/biomejs/biome/commits?author=spacexim
+ * https://github.com/biomejs/biome/commits?author=washbin
+ * https://github.com/biomejs/biome/commits?author=darricheng
+ * https://github.com/biomejs/biome/commits?author=AshutoshNanaware
+ * https://github.com/biomejs/biome/commits?author=torabit
+ * https://github.com/biomejs/biome/commits?author=ryu1013-job
+ * https://github.com/biomejs/biome/commits?author=bedros-p
+ * https://github.com/biomejs/biome/commits?author=familyboat
+ * https://github.com/biomejs/biome/commits?author=jackshunn
+ * https://github.com/biomejs/biome/commits?author=officialasishkumar
+ * https://github.com/biomejs/biome/commits?author=2tsoftwareapp
+ * https://github.com/biomejs/biome/commits?author=ryohiy
+ * https://github.com/biomejs/biome/commits?author=Dima-Bulavenko
+ * https://github.com/biomejs/biome/commits?author=satoru2727
+ * https://github.com/biomejs/biome/commits?author=sanoojes
+ * https://github.com/biomejs/biome/commits?author=Astrolaxis
+ * https://github.com/biomejs/biome/commits?author=corvid-agent
+ * https://github.com/biomejs/biome/commits?author=EdmundJi
+ * https://github.com/biomejs/biome/commits?author=BTF-Kabir-2020
+ * https://github.com/biomejs/biome/commits?author=cbstns
+ * https://github.com/biomejs/biome/commits?author=andreluiz901
+ * https://github.com/biomejs/biome/commits?author=AvaYnE2
+ * https://github.com/biomejs/biome/commits?author=ridwanyinus
+ * https://github.com/biomejs/biome/commits?author=Its4Nik
+ * https://github.com/biomejs/biome/commits?author=atharv1205
+ * https://github.com/biomejs/biome/commits?author=dogxii
+ * https://github.com/biomejs/biome/commits?author=radovanovic-stevan
+ * https://github.com/biomejs/biome/commits?author=minagishl
+ * https://github.com/biomejs/biome/commits?author=sunsunmonkey
+ * https://github.com/biomejs/biome/commits?author=Athish2002
+ * https://github.com/biomejs/biome/commits?author=mangod12
+ * https://github.com/biomejs/biome/commits?author=blaze-d83
+ * https://github.com/biomejs/biome/commits?author=RaphaelFakhri
+ * https://github.com/biomejs/biome/commits?author=ANKANJAGTAP
+ * https://github.com/biomejs/biome/commits?author=tomo-x7
+ * https://github.com/biomejs/biome/commits?author=AkashNaickar
+ * https://github.com/biomejs/biome/commits?author=Copilot
+ * https://github.com/biomejs/biome/commits?author=Bsibz
+ * https://github.com/biomejs/biome/commits?author=ayaangazali
+ * https://github.com/biomejs/biome/commits?author=rksvc
+ * https://github.com/biomejs/biome/commits?author=unusdon
+ * https://github.com/biomejs/biome/commits?author=realknove
+ * https://github.com/biomejs/biome/commits?author=c-tonneslan
+ * https://github.com/biomejs/biome/commits?author=zkasuran
+
+
+ACKNOWLEDGEMENTS
+
+Section titled “Acknowledgements” [./biomejs-biome-people-and-credits.txt]
+
+Biome contains code that is heavily inspired by other projects, adapted to
+Biome’s language and infrastructure.
+
+ * Prettier [https://github.com/prettier/prettier/]
+   * LICENSE
+     [https://github.com/biomejs/biome/blob/main/crates/biome_js_formatter/LICENSE]
+
+
+FORKS
+
+Section titled “Forks” [./biomejs-biome-people-and-credits.txt]
+
+Biome is a community fork ofRome Tools [https://github.com/rome/tools].Rome
+ToolsandBiomeare licensed under the MIT license.
+
+Biome contains code forked from other projects. This code has been transformed
+in some way, and sometimes substantially rewritten.
+
+ * crates/biome_diagnostics
+   [https://github.com/biomejs/biome/tree/main/crates/biome_diagnostics]
+   
+   * Original:rslint/rslint_errors
+     [https://github.com/rslint/rslint/tree/master/crates/rslint_errors]
+   * License: MIT
+
+ * crates/biome_console/src/codespan
+   [https://github.com/biomejs/biome/tree/main/crates/biome_console]
+   
+   * Original:brendanzab/codespan [https://github.com/brendanzab/codespan]
+   * License: Apache License, Version 2.0
+
+ * crates/biome_js_parser
+   [https://github.com/biomejs/biome/tree/main/crates/biome_js_parser]
+   
+   * Original:rslint/rslint_parser
+     [https://github.com/rslint/rslint/tree/master/crates/rslint_parser]
+   * License: MIT
+
+ * crates/biome_js_parser/lexer
+   [https://github.com/biomejs/biome/tree/main/crates/biome_js_parser/src/lexer]
+   
+   * Original:rslint/rslint_lexer
+     [https://github.com/rslint/rslint/tree/master/crates/rslint_lexer]
+   * License: MIT
+
+ * crates/biome_js_syntax
+   [https://github.com/biomejs/biome/tree/main/crates/biome_js_syntax]
+   
+   * Original:rslint/rslint_syntax
+     [https://github.com/rslint/rslint/tree/master/crates/rslint_syntax]
+   * License: MIT
+
+ * crates/biome_text_edit
+   [https://github.com/biomejs/biome/tree/main/crates/biome_text_edit]
+   
+   * Original:rslint/rslint_text_edit
+     [https://github.com/rslint/rslint/tree/master/crates/rslint_text_edit]
+   * License: MIT
+
+ * crates/biome_rowan
+   [https://github.com/biomejs/biome/tree/main/crates/biome_rowan]
+   
+   * Original:rust-analyzer/rowan [https://github.com/rust-analyzer/rowan]
+   * License: Apache License, Version 2.0
+
+ * crates/biome_text_size
+   [https://github.com/biomejs/biome/tree/main/crates/biome_text_size]
+   
+   * Original:rust-analyzer/text-size
+     [https://github.com/rust-analyzer/text-size]
+   * License: Apache License, Version 2.0 or MIT
+
+Edit page
+[https://github.com/biomejs/website/edit/main/src/content/docs/en/internals/people-and-credits.mdx]
+
+
+Sponsored by
+
+https://depot.devhttps://codspeed.io/docs
+
+© 2023-presentBiome developers and contributors
+[./biomejs-biome-people-and-credits.txt].

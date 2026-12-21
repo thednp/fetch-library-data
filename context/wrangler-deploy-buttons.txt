@@ -1,0 +1,261 @@
+1. Home [./wrangler-index.txt]
+ 2. /Workers [./wrangler-workers.txt]
+ 3. /Platform [./wrangler-platform.txt]
+ 4. /Deploy to Cloudflare buttons
+
+
+DEPLOY TO CLOUDFLARE BUTTONS
+
+Last updatedDec 8, 2026Copy as MarkdownView as Markdown [index.md]Agent setup
+[./wrangler-agent-setup.txt]
+OverviewWhat are Deploy to Cloudflare buttons?How to Set Up Deploy to Cloudflare
+buttonsAutomatic resource provisioningWorker environment variables and
+secretsRepositories that use cfBest practicesLimitations
+
+
+If you're building a Workers application and would like to share it with other
+developers, you can embed a Deploy to Cloudflare button in your README, blog
+post, or documentation to enable others to quickly deploy your application on
+their own Cloudflare account. Deploy to Cloudflare buttons eliminate the need
+for complex setup, allowing developers to get started with your public GitHub or
+GitLab repository in just a few clicks.
+
+https://deploy.workers.cloudflare.com/?url=https://github.com/cloudflare/templates/tree/main/saas-admin-template
+
+
+WHAT ARE DEPLOY TO CLOUDFLARE BUTTONS?
+
+./wrangler-deploy-buttons.txt
+
+Deploy to Cloudflare buttons simplify the deployment of a Workers application by
+enabling Cloudflare to:
+
+ * Clone a Git repository: Cloudflare clones your source repository into the
+   user's GitHub/GitLab account where they can continue development after
+   deploying.
+ * Configure a project: Your users can customize key details such as repository
+   name, Worker name, and required resource names in a single setup page with
+   customizations reflected in the newly created Git repository.
+ * Build & deploy: Cloudflare builds the application usingWorkers Builds
+   [./wrangler-builds.txt]and deploys it to the Cloudflare network. Any required
+   resources are automatically provisioned and bound to the Worker without
+   additional setup.
+
+
+HOW TO SET UP DEPLOY TO CLOUDFLARE BUTTONS
+
+./wrangler-deploy-buttons.txt
+
+Deploy to Cloudflare buttons can be embedded anywhere developers might want to
+launch your project. To add a Deploy to Cloudflare button, copy the following
+snippet and replace the Git repository URL with your project's URL. You can also
+optionally specify a subdirectory.
+
+[![Deploy to Cloudflare](https://deploy.workers.cloudflare.com/button)](https://deploy.workers.cloudflare.com/?url=<your git repo URL>)
+
+<a href="https://deploy.workers.cloudflare.com/?url=<YOUR_REPO_URL>"><img src="https://deploy.workers.cloudflare.com/button" alt="Deploy to Cloudflare"/></a>
+
+https://deploy.workers.cloudflare.com/?url=<YOUR_REPO_URL>
+
+If you have already deployed your application using Workers Builds, you can
+generate a Deploy to Cloudflare button directly from the Cloudflare dashboard by
+selecting the share button (located within your Worker details) and copying the
+provided snippet.
+
+Once you have your snippet, you can paste this wherever you would like your
+button to be displayed.
+
+
+AUTOMATIC RESOURCE PROVISIONING
+
+./wrangler-deploy-buttons.txt
+
+If your Worker application requires Cloudflare resources, they will be
+automatically provisioned as part of the deployment. Currently, supported
+resources include:
+
+ * Storage:KV namespaces [https://developers.cloudflare.com/kv/],D1 databases
+   [./wrangler-d1.txt],R2 buckets
+   [https://developers.cloudflare.com/r2/],Hyperdrive
+   [./wrangler-hyperdrive.txt],Vectorize databases [./wrangler-vectorize.txt],
+   andSecrets Store Secrets [https://developers.cloudflare.com/secrets-store/]
+ * Compute:Durable Objects
+   [https://developers.cloudflare.com/durable-objects/],Workers AI
+   [https://developers.cloudflare.com/workers-ai/], andQueues
+   [https://developers.cloudflare.com/queues/]
+
+Cloudflare will read the Wrangler configuration file of your source repo to
+determine resource requirements for your application. During deployment,
+Cloudflare will provision any necessary resources and update the Wrangler
+configuration where applicable for newly created resources (e.g. database IDs
+and namespace IDs). To ensure successful deployment, please make sure your
+source repository includes default values for resource names, resource IDs and
+any other properties for each binding.
+
+Repositories that usecfinstead of Wrangler work differently. Refer
+toRepositories that use cf [./wrangler-deploy-buttons.txt].
+
+
+WORKER ENVIRONMENT VARIABLES AND SECRETS
+
+./wrangler-deploy-buttons.txt
+
+Worker environment variables [./wrangler-environment-variables-2.txt]can be
+defined in your Wrangler configuration file (vars) or
+incloudflare.config.ts(bindings.text()orbindings.json()):
+
+cloudflare.config.tsts
+
+import { bindings, defineConfig } from "cf/config";import * as entrypoint from "./src/index.ts" with { type: "cf-worker" };export default defineConfig({worker: {	name: "my-worker",	entrypoint,	// Set this to today's date	compatibilityDate: "2026-12-09",	env: {		API_HOST: bindings.text("https://example.com"),	},},});
+
+{  "name": "my-worker",  "main": "./src/index.ts",  "upload_source_maps": true,	// Set this to today's date	"compatibility_date": "2026-12-09",  "vars": {    "API_HOST": "https://example.com",  },}
+
+name = "my-worker"main = "./src/index.ts"upload_source_maps = true# Set this to today's datecompatibility_date = "2026-12-09"[vars]API_HOST = "https://example.com"
+
+Forcfrepositories, Cloudflare does not readcloudflare.config.tsduring setup,
+sobindings.text()andbindings.json()values are deployed as configured rather than
+prompted on the setup page.
+
+For Wrangler repositories,Worker secrets [./wrangler-secrets.txt]can be defined
+in a.dev.vars.exampleor.env.examplefile with adotenv↗︎
+[https://www.npmjs.com/package/dotenv]format:
+
+.dev.vars.exampleini
+
+COOKIE_SIGNING_KEY=my-secret # comment
+
+Forcfrepositories, Cloudflare skips setup-page binding prompts. Files such
+as.dev.vars.exampleand.env.exampledo not prompt users for secrets during setup,
+though they remain useful as templates for local development withcf dev. Declare
+required secrets withbindings.secret()incloudflare.config.tsand document any
+secrets users need to add after deployment (in the Cloudflare dashboard or
+withcf workers secrets update).
+
+For Wrangler repositories,Secrets Store
+[https://developers.cloudflare.com/secrets-store/]secrets can be configured in
+the Wrangler configuration file as normal:
+
+{  "name": "my-worker",  "main": "./src/index.ts",  "upload_source_maps": true,	// Set this to today's date	"compatibility_date": "2026-12-09",	"secrets_store_secrets": [		{			"binding": "API_KEY",			"store_id": "demo",			"secret_name": "api-key"		}	]}
+
+name = "my-worker"main = "./src/index.ts"upload_source_maps = true# Set this to today's datecompatibility_date = "2026-12-09"[[secrets_store_secrets]]binding = "API_KEY"store_id = "demo"secret_name = "api-key"
+
+Repositories that usecfdo not support setup-page Secrets Store prompts
+becausebindings.secretsStoreSecret()requires an account-specificstoreId, and
+Cloudflare does not read or rewritecloudflare.config.tsduring setup.
+
+
+REPOSITORIES THAT USE CF
+
+./wrangler-deploy-buttons.txt
+
+If your repository uses theCloudflare CLI (cf)
+[https://developers.cloudflare.com/cf/], Cloudflare sets up the build
+withcfcommands instead of Wrangler. Cloudflare treats a repository as acfproject
+when all of the following are true:
+
+ * The repository root containscloudflare.config.ts.
+ * package.jsonlistscfindependenciesordevDependencies.
+ * The repository has no Wrangler configuration file. If a repository has both,
+   Cloudflare uses the Wrangler configuration file.
+
+For these repositories, the setup page fills in the following commands. Users
+can change them before they deploy.
+
+SETTING           COMMAND
+Build command     npx cf build
+Deploy command    npx cf deploy --prebuilt
+Preview command   npx cf previews deploy
+
+Cloudflare uses these commands even ifpackage.jsondefinesbuildordeployscripts.
+Becausecfis a dependency of the project,npx cfruns the version that your project
+pins. For details, refer toPin the cf version
+[https://developers.cloudflare.com/cf/ci/#pin-the-cf-version].
+
+Cloudflare does not read bindings fromcloudflare.config.tsduring setup, so the
+setup page does not ask users to name or create resources. Instead,cf
+deploycreates a resource during the first build for each binding that has no
+resource identifier. Later builds reuse those resources. For details, refer
+toDeploy [https://developers.cloudflare.com/cf/projects/#deploy].
+
+Leave resource identifiers out of the bindings in your repository. A resource
+identifier from your account does not exist in your users' accounts, so their
+deployment fails.
+
+Workers Builds deploys to the Worker that users name on the setup page, even
+ifworker.nameincloudflare.config.tsis different.
+
+
+BEST PRACTICES
+
+./wrangler-deploy-buttons.txt
+
+Configuring Build/Deploy commands: If you are using custombuildanddeployscripts
+in yourpackage.json(for example, if using a full stack framework or running D1
+migrations), Cloudflare will automatically detect and pre-populate the build and
+deploy fields. Users can choose to modify or accept the custom commands during
+deployment configuration.
+
+If nodeployscript is specified, Cloudflare will preconfigurenpx wrangler
+deployby default. If nobuildscript is specified, Cloudflare will leave this
+field blank. Repositories that usecfgetcfcommands
+[./wrangler-deploy-buttons.txt]instead.
+
+Running D1 Migrations(Wrangler repositories): If you would like to run
+migrations as part of your setup, you can specify this in yourpackage.jsonby
+running your migrations as part of yourdeployscript. The migration command
+should reference the binding name rather than the database name to ensure
+migrations are successful when users specify a database name that is different
+from that of your source repository. The following is an example of how you can
+set up the scripts section of yourpackage.json:
+
+{	"scripts": {		"build": "astro build",		"deploy": "npm run db:migrations:apply && wrangler deploy",		"db:migrations:apply": "wrangler d1 migrations apply DB_BINDING --remote"	}}
+
+This applies to Wrangler repositories only. Repositories that usecfrunnpx cf
+buildandnpx cf deploy --prebuiltdirectly instead ofpackage.jsondeployscripts.
+Refer toRepositories that use cf [./wrangler-deploy-buttons.txt].
+
+Provide a description for bindings(Wrangler repositories): If you wish to
+provide additional information about bindings, such as why they are required in
+this template, or suggestions for how to configure a value, you can provide a
+description in yourpackage.json. This can be particularly useful for environment
+variables and secrets where users might need to find a value outside of
+Cloudflare. This applies to Wrangler repositories only, because Cloudflare skips
+setup-page binding prompts forcfrepositories.
+
+Inline markdown`code`,**bold**,__italics__and[links](https://example.com)are
+supported.
+
+package.jsonjson
+
+{	"name": "my-worker",	"private": true,	"cloudflare": {		"bindings": {			"API_KEY": {				"description": "Select your company's [API key](https://example.com/) for connecting to the example service."			},			"COOKIE_SIGNING_KEY": {				"description": "Generate a random string using `openssl rand -hex 32`."			}		}	}}
+
+
+LIMITATIONS
+
+./wrangler-deploy-buttons.txt
+ * Monorepos: Cloudflare does not fully support monorepos
+   * If your repository URL contains a subdirectory, your application must be
+     fully isolated within that subdirectory, including any dependencies.
+     Otherwise, the build will fail. Cloudflare treats this subdirectory as the
+     root of the new repository created as part of the deploy process.
+   * Additionally, if you have a monorepo that contains multiple Workers
+     applications, they will not be deployed together. You must configure a
+     separate Deploy to Cloudflare button for each application. The user will
+     manually create a distinct Workers application for each subdirectory.
+ * Pages applications: Deploy to Cloudflare buttons only support Workers
+   applications.
+ * Non-GitHub/GitLab repositories: Source repositories from anything other than
+   github.com and gitlab.com are not supported. Self-hosted versions of GitHub
+   and GitLab are also not supported.
+ * Private repositories: Repositories must be public in order for others to
+   successfully use your Deploy to Cloudflare button.
+
+PreviousBetas [./wrangler-betas.txt]NextClaim deployments (temporary accounts)
+[./wrangler-claim-deployments.txt]
+
+Was this helpful?
+
+YesNo
+Edit page
+[https://github.com/cloudflare/cloudflare-docs/edit/production/src/content/docs/workers/platform/deploy-buttons.mdx]Report
+issue [https://github.com/cloudflare/cloudflare-docs/issues/new/choose]

@@ -1,0 +1,245 @@
+version
+latest
+(v5.12.8)v5.12.8v5.11.3v5.10.0v5.9.0v5.8.5v5.7.4v5.6.2v5.5.0v5.4.0v5.3.3v5.2.2v5.1.0v5.0.0v4.29.1v3.29.5
+Search⌘K
+
+Overview
+
+ * Introduction [./fastify-latest.txt]
+
+Guides
+
+ * Guides [./fastify-guides.txt]
+ * Getting Started [./fastify-getting-started.txt]
+ * Recommendations [./fastify-recommendations.txt]
+ * Database [./fastify-database.txt]
+ * Testing [./fastify-testing.txt]
+ * How to write a good plugin [./fastify-write-plugin.txt]
+ * Should you use Fastify in a serverless platform? [./fastify-serverless.txt]
+ * V5 Migration Guide [./fastify-migration-guide-v5.txt]
+ * V4 Migration Guide [./fastify-migration-guide-v4.txt]
+ * V3 Migration Guide [./fastify-migration-guide-v3.txt]
+ * Benchmarking [./fastify-benchmarking.txt]
+ * Detecting When Clients Abort [./fastify-detecting-when-clients-abort.txt]
+ * Fluent Schema [./fastify-fluent-schema.txt]
+ * History behind prototype poisoning [./fastify-prototype-poisoning.txt]
+ * Ecosystem [./fastify-ecosystem.txt]
+ * Contributing To Fastify [./fastify-contributing.txt]
+ * Fastify Style Guide [./fastify-style-guide.txt]
+ * Delay Accepting Requests [./fastify-delay-accepting-requests.txt]
+ * How to write your own type provider [./fastify-write-type-provider.txt]
+ * The hitchhiker's guide to plugins [./fastify-plugins-guide.txt]
+
+Reference
+
+ * Reference [./fastify-reference.txt]
+ * Content-Type Parser [./fastify-contenttypeparser.txt]
+ * Decorators [./fastify-decorators.txt]
+ * Encapsulation [./fastify-encapsulation.txt]
+ * Errors [./fastify-errors.txt]
+ * Factory [./fastify-server.txt]
+ * Hooks [./fastify-hooks.txt]
+ * HTTP/2 [./fastify-http2.txt]
+ * Lifecycle [./fastify-lifecycle.txt]
+ * Logging [./fastify-logging.txt]
+ * Long Term Support [./fastify-lts.txt]
+ * Middleware [./fastify-middleware.txt]
+ * Plugins [./fastify-plugins.txt]
+ * Reply [./fastify-reply.txt]
+ * Request [./fastify-request.txt]
+ * Routes [./fastify-routes.txt]
+ * Technical Principles [./fastify-principles.txt]
+ * Type Providers [./fastify-type-providers.txt]
+ * TypeScript [./fastify-typescript.txt]
+ * Validation and Serialization [./fastify-validation-and-serialization.txt]
+ * Warnings [./fastify-warnings.txt]
+
+Select documentation version
+latest
+(v5.12.8)v5.12.8v5.11.3v5.10.0v5.9.0v5.8.5v5.7.4v5.6.2v5.5.0v5.4.0v5.3.3v5.2.2v5.1.0v5.0.0v4.29.1v3.29.5
+Search
+Navigation
+
+Overview
+
+ * Introduction [./fastify-latest.txt]
+
+Guides
+
+ * Guides [./fastify-guides.txt]
+ * Getting Started [./fastify-getting-started.txt]
+ * Recommendations [./fastify-recommendations.txt]
+ * Database [./fastify-database.txt]
+ * Testing [./fastify-testing.txt]
+ * How to write a good plugin [./fastify-write-plugin.txt]
+ * Should you use Fastify in a serverless platform? [./fastify-serverless.txt]
+ * V5 Migration Guide [./fastify-migration-guide-v5.txt]
+ * V4 Migration Guide [./fastify-migration-guide-v4.txt]
+ * V3 Migration Guide [./fastify-migration-guide-v3.txt]
+ * Benchmarking [./fastify-benchmarking.txt]
+ * Detecting When Clients Abort [./fastify-detecting-when-clients-abort.txt]
+ * Fluent Schema [./fastify-fluent-schema.txt]
+ * History behind prototype poisoning [./fastify-prototype-poisoning.txt]
+ * Ecosystem [./fastify-ecosystem.txt]
+ * Contributing To Fastify [./fastify-contributing.txt]
+ * Fastify Style Guide [./fastify-style-guide.txt]
+ * Delay Accepting Requests [./fastify-delay-accepting-requests.txt]
+ * How to write your own type provider [./fastify-write-type-provider.txt]
+ * The hitchhiker's guide to plugins [./fastify-plugins-guide.txt]
+
+Reference
+
+ * Reference [./fastify-reference.txt]
+ * Content-Type Parser [./fastify-contenttypeparser.txt]
+ * Decorators [./fastify-decorators.txt]
+ * Encapsulation [./fastify-encapsulation.txt]
+ * Errors [./fastify-errors.txt]
+ * Factory [./fastify-server.txt]
+ * Hooks [./fastify-hooks.txt]
+ * HTTP/2 [./fastify-http2.txt]
+ * Lifecycle [./fastify-lifecycle.txt]
+ * Logging [./fastify-logging.txt]
+ * Long Term Support [./fastify-lts.txt]
+ * Middleware [./fastify-middleware.txt]
+ * Plugins [./fastify-plugins.txt]
+ * Reply [./fastify-reply.txt]
+ * Request [./fastify-request.txt]
+ * Routes [./fastify-routes.txt]
+ * Technical Principles [./fastify-principles.txt]
+ * Type Providers [./fastify-type-providers.txt]
+ * TypeScript [./fastify-typescript.txt]
+ * Validation and Serialization [./fastify-validation-and-serialization.txt]
+ * Warnings [./fastify-warnings.txt]
+
+On this page
+ * Type Providers [./fastify-type-providers.txt]
+ * Providers [./fastify-type-providers.txt]
+ * Json Schema to Ts [./fastify-type-providers.txt]
+ * TypeBox [./fastify-type-providers.txt]
+ * Zod [./fastify-type-providers.txt]
+ * Scoped Type-Provider [./fastify-type-providers.txt]
+ * Type Definition of FastifyInstance + TypeProvider
+   [./fastify-type-providers.txt]
+
+docs [./fastify-latest.txt]latest/Reference/Type-Providers
+
+
+
+TYPE PROVIDERS
+
+Type Providers are a TypeScript feature that enables Fastify to infer type
+information from inline JSON Schema. They are an alternative to specifying
+generic arguments on routes and can reduce the need to keep associated types for
+each schema in a project.
+
+
+PROVIDERS
+
+Official Type Provider packages follow
+the@fastify/type-provider-{provider-name}naming convention. Several community
+providers are also available.
+
+The following inference packages are supported:
+
+ * json-schema-to-ts [https://github.com/ThomasAribart/json-schema-to-ts]
+ * typebox [https://github.com/sinclairzx81/typebox]
+ * zod [https://github.com/colinhacks/zod]
+
+See also the Type Provider wrapper packages for each of the packages
+respectively:
+
+ * @fastify/type-provider-json-schema-to-ts
+   [https://github.com/fastify/fastify-type-provider-json-schema-to-ts]
+ * @fastify/type-provider-typebox
+   [https://github.com/fastify/fastify-type-provider-typebox]
+ * @fastify/type-provider-zod
+   [https://github.com/fastify/fastify-type-provider-zod]
+
+
+JSON SCHEMA TO TS
+
+The following sets up ajson-schema-to-tsType Provider:
+
+$ npm i @fastify/type-provider-json-schema-to-ts
+
+import Fastify from 'fastify'import { JsonSchemaToTsProvider } from '@fastify/type-provider-json-schema-to-ts'const server = Fastify().withTypeProvider<JsonSchemaToTsProvider>()server.get('/route', {  schema: {    querystring: {      type: 'object',      properties: {        foo: { type: 'number' },        bar: { type: 'string' },      },      required: ['foo', 'bar']    }  }}, (request, reply) => {  // type Query = { foo: number, bar: string }  const { foo, bar } = request.query // type safe!})
+
+When using raw JSON Schema objects withJsonSchemaToTsProvider, TypeScript must
+be able to see the exact literal values in the schema. Inline schemas, like the
+example above, are inferred from the route call. If the schema is moved into a
+separate variable, useas const:
+
+const querystringSchema = {  type: 'object',  properties: {    foo: { type: 'number' },    bar: { type: 'string' },  },  required: ['foo', 'bar']} as const
+
+Withoutas const, TypeScript may widen schema values such astype: 'object'totype:
+string, which preventsjson-schema-to-tsfrom inferring the route types. This
+assertion has no effect on the schema used by Fastify at runtime.
+
+
+TYPEBOX
+
+The following sets up a TypeBox Type Provider:
+
+$ npm i typebox @fastify/type-provider-typebox
+
+import Fastify from 'fastify'import { TypeBoxTypeProvider } from '@fastify/type-provider-typebox'import { Type } from 'typebox'const server = Fastify().withTypeProvider<TypeBoxTypeProvider>()server.get('/route', {  schema: {    querystring: Type.Object({      foo: Type.Number(),      bar: Type.String()    })  }}, (request, reply) => {  // type Query = { foo: number, bar: string }  const { foo, bar } = request.query // type safe!})
+
+See theTypeBox documentation [https://sinclairzx81.github.io/typebox/]for
+setting-up AJV to work with TypeBox.
+
+
+ZOD
+
+The following sets up a Zod Type Provider:
+
+$ npm i zod @fastify/type-provider-zod
+
+import fastify from 'fastify'import { ZodTypeProvider, serializerCompiler, validatorCompiler } from '@fastify/type-provider-zod'import { z } from 'zod/v4'const server = fastify()server.setValidatorCompiler(validatorCompiler)server.setSerializerCompiler(serializerCompiler)server.withTypeProvider<ZodTypeProvider>().get('/route', {  schema: {    querystring: z.object({      foo: z.number(),      bar: z.string()    })  }}, (request, reply) => {  // type Query = { foo: number, bar: string }  const { foo, bar } = request.query // type safe!})
+
+
+SCOPED TYPE-PROVIDER
+
+The provider types don’t propagate globally. In encapsulated usage, one can
+remap the context to use one or more providers (for
+example,typeboxandjson-schema-to-tscan be used in the same application).
+
+Example:
+
+import Fastify from 'fastify'import { TypeBoxTypeProvider } from '@fastify/type-provider-typebox'import { JsonSchemaToTsProvider } from '@fastify/type-provider-json-schema-to-ts'import { Type } from 'typebox'const fastify = Fastify()function pluginWithTypebox(fastify: FastifyInstance, _opts, done): void {  fastify.withTypeProvider<TypeBoxTypeProvider>()    .get('/', {      schema: {        body: Type.Object({          x: Type.String(),          y: Type.Number(),          z: Type.Boolean()        })      }    }, (req) => {        const { x, y, z } = req.body // type safe    });  done()}function pluginWithJsonSchema(fastify: FastifyInstance, _opts, done): void {  fastify.withTypeProvider<JsonSchemaToTsProvider>()    .get('/', {      schema: {        body: {          type: 'object',          properties: {            x: { type: 'string' },            y: { type: 'number' },            z: { type: 'boolean' }          },        }      }    }, (req) => {      const { x, y, z } = req.body // type safe    });  done()}fastify.register(pluginWithJsonSchema)fastify.register(pluginWithTypebox)
+
+It is important to note that since the types do not propagate globally, it is
+currently not possible to avoid multiple registrations on routes when dealing
+with several scopes, as shown below:
+
+import Fastify from 'fastify'import { TypeBoxTypeProvider } from '@fastify/type-provider-typebox'import { Type } from 'typebox'const server = Fastify().withTypeProvider<TypeBoxTypeProvider>()server.register(plugin1) // wrongserver.register(plugin2) // correctfunction plugin1(fastify: FastifyInstance, _opts, done): void {  fastify.get('/', {    schema: {      body: Type.Object({        x: Type.String(),        y: Type.Number(),        z: Type.Boolean()      })    }  }, (req) => {    // In a new scope, call `withTypeProvider` again to ensure it works    const { x, y, z } = req.body  });  done()}function plugin2(fastify: FastifyInstance, _opts, done): void {  const server = fastify.withTypeProvider<TypeBoxTypeProvider>()  server.get('/', {    schema: {      body: Type.Object({        x: Type.String(),        y: Type.Number(),        z: Type.Boolean()      })    }  }, (req) => {    // works    const { x, y, z } = req.body  });  done()}
+
+
+TYPE DEFINITION OF FASTIFYINSTANCE + TYPEPROVIDER
+
+When working with modules, useFastifyInstancewith Type Provider generics. See
+the example below:
+
+// index.tsimport Fastify from 'fastify'import { TypeBoxTypeProvider } from '@fastify/type-provider-typebox'import { registerRoutes } from './routes'const server = Fastify().withTypeProvider<TypeBoxTypeProvider>()registerRoutes(server)server.listen({ port: 3000 })
+
+// routes.tsimport { Type } from 'typebox'import {  FastifyInstance,  FastifyBaseLogger,  RawReplyDefaultExpression,  RawRequestDefaultExpression,  RawServerDefault} from 'fastify'import { TypeBoxTypeProvider } from '@fastify/type-provider-typebox'type FastifyTypebox = FastifyInstance<  RawServerDefault,  RawRequestDefaultExpression<RawServerDefault>,  RawReplyDefaultExpression<RawServerDefault>,  FastifyBaseLogger,  TypeBoxTypeProvider>;export function registerRoutes(fastify: FastifyTypebox): void {  fastify.get('/', {    schema: {      body: Type.Object({        x: Type.String(),        y: Type.Number(),        z: Type.Boolean()      })    }  }, (req) => {    // works    const { x, y, z } = req.body  });}
+
+← Previous
+Technical Principles
+[./fastify-principles.txt] Next →
+TypeScript
+[./fastify-typescript.txt]
+Reading time 5 min read
+View as Markdown [https://fastify.dev/docs/latest/Reference/Type-Providers.md]
+Contribute Edit this page
+[https://github.com/fastify/fastify/edit/main/docs/Reference/Type-Providers.md]
+
+On this page
+
+ * Type Providers [./fastify-type-providers.txt]
+ * Providers [./fastify-type-providers.txt]
+ * Json Schema to Ts [./fastify-type-providers.txt]
+ * TypeBox [./fastify-type-providers.txt]
+ * Zod [./fastify-type-providers.txt]
+ * Scoped Type-Provider [./fastify-type-providers.txt]
+ * Type Definition of FastifyInstance + TypeProvider
+   [./fastify-type-providers.txt]

@@ -1,0 +1,61 @@
+VERSION SUPPORT [./mongoose-version-support.txt]
+
+https://github.com/Automattic/mongoose/edit/master/docs/version-support.md
+https://localizejs.com/?utm_campaign=Mongoose&utm_source=mongoose&utm_medium=banner
+
+
+MONGOOSE 9 (CURRENT VERSION) [./mongoose-version-support.txt]
+
+Released onNovember 21, 2025, Mongoose 9 is the latest major version. All new
+features, improvements, and bug fixes are delivered to 9.x. If you want the best
+experience, this is the version to use.
+
+ * Latest release:9.13.3 [./mongoose-index-4.txt]
+ * Docs:https://mongoosejs.com/docs [https://mongoosejs.com/docs]
+
+
+MONGOOSE 8 (PRIOR VERSION) [./mongoose-version-support.txt]
+
+Released onOctober 31, 2023, Mongoose 8 was the latest major version until 9.0.0
+was released.
+Mongoose 8 receives selected features, improvements, and bug fixes. If you find
+an issue that needs to be backported, you can open a request on GitHub.
+
+ * Latest release:8.24.13 [./mongoose-index-4.txt]
+ * Docs:https://mongoosejs.com/docs/8.x/ [https://mongoosejs.com/docs/8.x/]
+
+
+MONGOOSE 7 (LEGACY) [./mongoose-version-support.txt]
+
+Mongoose 7.x was released onFebruary 27, 2023and now only receivessecurity
+patchesandrequested bug fixes. If you find an issue that needs to be backported,
+you can open a request on GitHub.
+
+ * Latest release:7.8.15 [https://mongoosejs.com/docs/7.x/docs/guide.html]
+ * Docs:https://mongoosejs.com/docs/7.x/ [https://mongoosejs.com/docs/7.x/]
+
+End of Life:November 1, 2027 After this date, Mongoose 7 will no longer receive
+any updates—not even security fixes.
+
+
+MONGOOSE 6 (LIMITED MAINTENANCE) [./mongoose-version-support.txt]
+
+Released onAugust 24, 2021, Mongoose 6.x now only receivessecurity
+patchesandrequested bug fixes.
+If you find an issue that needs to be backported, you can open a request on
+GitHub.
+
+ * Latest release:6.13.14 [https://mongoosejs.com/docs/6.x/docs/guide.html]
+ * Docs:https://mongoosejs.com/docs/6.x/ [https://mongoosejs.com/docs/6.x/]
+
+End of Life:February 1, 2027 After this date, Mongoose 6 will no longer receive
+any updates—not even security fixes.
+
+
+MONGOOSE 5 (END OF LIFE) [./mongoose-version-support.txt]
+
+Mongoose 5.x, releasedJanuary 17, 2018, reachedEnd-of-LifeonMarch 1, 2024.
+It’s no longer maintained or updated.
+
+ * Latest release:5.13.23 [https://mongoosejs.com/docs/5.x/index.html]
+ * Docs:https://mongoosejs.com/docs/5.x/ [https://mongoosejs.com/docs/5.x/]

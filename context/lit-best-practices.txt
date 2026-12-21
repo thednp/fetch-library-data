@@ -1,0 +1,385 @@
+1.  Introduction
+      1. What is Lit? [./lit-docs.txt]
+      2. Getting Started [./lit-getting-started.txt]
+
+ 2.  Components
+      1. Overview [./lit-overview.txt]
+      2. Defining [./lit-defining.txt]
+      3. Rendering [./lit-rendering.txt]
+      4. Reactive properties [./lit-properties.txt]
+      5. Styles [./lit-styles.txt]
+      6. Lifecycle [./lit-lifecycle.txt]
+      7. Shadow DOM [./lit-shadow-dom.txt]
+      8. Events [./lit-events.txt]
+      9. Decorators [./lit-decorators.txt]
+
+ 3.  Templates
+      1. Overview [./lit-overview-2.txt]
+      2. Expressions [./lit-expressions.txt]
+      3. Conditionals [./lit-conditionals.txt]
+      4. Lists [./lit-lists.txt]
+      5. Built-in directives [./lit-directives.txt]
+      6. Custom directives [./lit-custom-directives.txt]
+
+ 4.  Composition
+      1. Overview [./lit-overview-3.txt]
+      2. Component composition [./lit-component-composition.txt]
+      3. Mixins [./lit-mixins.txt]
+      4. Controllers [./lit-controllers.txt]
+
+ 5.  Managing Data
+      1. Context [./lit-context.txt]
+      2. Async Tasks [./lit-task.txt]
+      3. Signals [./lit-signals.txt]
+
+ 6.  Tools and workflows
+      1. Overview [./lit-overview-4.txt]
+      2. Requirements [./lit-requirements.txt]
+      3. Development [./lit-development.txt]
+      4. Testing [./lit-testing.txt]
+      5. Publishing [./lit-publishing.txt]
+      6. Production [./lit-production.txt]
+      7. Starter kits [./lit-starter-kits.txt]
+      8. Adding Lit [./lit-adding-lit.txt]
+
+ 7.  Server rendering
+      1. Overview [./lit-overview-5.txt]
+      2. Server usage [./lit-server-usage.txt]
+      3. Client usage [./lit-client-usage.txt]
+      4. Authoring components [./lit-authoring.txt]
+      5. DOM emulation [./lit-dom-emulation.txt]
+
+ 8.  Frameworks
+      1. React [./lit-react.txt]
+
+ 9.  Localization
+      1. Overview [./lit-overview-6.txt]
+      2. Runtime mode [./lit-runtime-mode.txt]
+      3. Transform mode [./lit-transform-mode.txt]
+      4. CLI and config [./lit-cli-and-config.txt]
+      5. Best practices [./lit-best-practices.txt]
+
+ 10. API
+      1.  LitElement [./lit-litelement.txt]
+      2.  ReactiveElement [./lit-reactiveelement.txt]
+      3.  Templates [./lit-templates.txt]
+      4.  Styles [./lit-styles-2.txt]
+      5.  Decorators [./lit-decorators-2.txt]
+      6.  Directives [./lit-directives-2.txt]
+      7.  Custom directives [./lit-custom-directives-2.txt]
+      8.  Static HTML [./lit-static-html.txt]
+      9.  Controllers [./lit-controllers-2.txt]
+      10. Misc [./lit-misc.txt]
+
+ 11. Releases
+      1. Lit 3 upgrade guide [./lit-upgrade.txt]
+
+ 12. Related libraries
+      1. Standalone lit-html [./lit-standalone-templates.txt]
+      2. Lit Labs [./lit-labs.txt]
+
+ 13. Resources
+      1. Community [./lit-community.txt]
+
+
+CONTENTS: LOCALIZATION BEST PRACTICES [./lit-best-practices.txt]
+
+ 1. Ensure re-evaluation on render [./lit-best-practices.txt]
+ 2. Avoid unnecessary HTML markup [./lit-best-practices.txt]
+ 3. Safely re-exporting or re-assigning localize APIs [./lit-best-practices.txt]
+
+
+LOCALIZATION BEST PRACTICES
+
+
+CONTENTS
+
+ 1. Ensure re-evaluation on render [./lit-best-practices.txt]
+ 2. Avoid unnecessary HTML markup [./lit-best-practices.txt]
+ 3. Safely re-exporting or re-assigning localize APIs [./lit-best-practices.txt]
+
+
+ENSURE RE-EVALUATION ON RENDER
+
+Permalink to “Ensure re-evaluation on render” [./lit-best-practices.txt]
+
+Each time themsgfunction is called, it returns a version of the given string or
+Lit template in the active locale. However, this result is just a normal string
+or template; it is notintrinsicallycapable of re-rendering itself when the
+locale changes.
+
+For this reason, it is important to writemsgcalls in a way that ensures they
+will be re-evaluated each time the Litrendermethod runs. This way, when the
+locale changes, the correct string or template for the latest locale will be
+returned.
+
+One situation where it is easy to make a mistake here is when localizing
+property default values. It may seem natural to write this:
+
+
+        
+          
+// Don't do this!
+          
+label=msg('Default label')
+          
+
+
+          
+render(){
+          
+returnhtml`<button>${this.label}</button>`;
+          
+}
+        
+
+
+However, the above pattern provides no opportunity for the default label to be
+updated when the locale changes. The default value will get stuck at the version
+from the locale that happened to be active when the element was instantiated.
+
+A simple fix is to move the default value fallback directly into the render
+method:
+
+
+        
+          
+render(){
+          
+returnhtml`<button>${this.label??msg('Default label')}</button>`;
+          
+}
+        
+
+
+Alternatively, a custom getter/setter can be used to create a more natural
+interface:
+
+
+          
+            
+private _label?:string;
+            
+
+
+            
+@property()
+            
+get label(){
+            
+returnthis._label??msg('Default label');
+            
+}
+            
+
+
+            
+set label(label: string){
+            
+this._label=label;
+            
+}
+            
+
+
+            
+render(){
+            
+returnhtml`<button>${this.label}</button>`;
+            
+}
+          
+
+
+
+          
+            
+static properties={
+            
+label:{}
+            
+};
+            
+
+
+            
+get label(){
+            
+returnthis._label??msg('Default label');
+            
+}
+            
+
+
+            
+set label(label){
+            
+this._label=label;
+            
+}
+            
+
+
+            
+render(){
+            
+returnhtml`<button>${this.label}</button>`;
+            
+}
+          
+
+
+
+AVOID UNNECESSARY HTML MARKUP
+
+Permalink to “Avoid unnecessary HTML markup” [./lit-best-practices.txt]
+
+While@lit/localizehas full support for embedding HTML markup inside localized
+templates, it's best to avoid doing so whenever possible. This is because:
+
+ 1. It's easier for translators to deal with simple string phrases instead of
+    phrases with embedded markup.
+
+ 2. It avoids unnecessary re-translation work when markup changes, such as when
+    adding a class that affects appearance without changing the meaning.
+
+ 3. It will typically be faster to swap locales, because fewer parts of the DOM
+    will need to update. Also, less JavaScript will be included in your bundles,
+    because common markup will not need to be duplicated into each translation.
+
+Not ideal:
+
+
+        
+          
+render(){
+          
+// Don't do this! There's no reason to include the <button> tag in this
+          
+// localized template.
+          
+returnmsg(html`<button>Launch rocket</button>`);
+          
+}
+        
+
+
+Ideal:
+
+
+        
+          
+render(){
+          
+// Much better! Now the phrase "Launch rocket" can be translated more easily
+          
+// in isolation.
+          
+returnhtml`<button>${msg('Launch rocket')}</button>`;
+          
+}
+        
+
+
+Breaking templates into smaller pieces can also be helpful:
+
+
+        
+          
+render(){
+          
+// Don't do this!
+          
+returnmsg(html`
+          
+<p>The red button makes the rocket go up.</p>
+          
+<p>The green button makes the rocket do a flip.</p>
+          
+  `);
+          
+}
+        
+
+
+
+        
+          
+render(){
+          
+// Better! No markup needs to be processed by translators, and each sentence
+          
+// can be translated independently.
+          
+returnhtml`
+          
+<p>${msg('The red button makes the rocket go up.')}</p>
+          
+<p>${msg('The green button makes the rocket do a flip.')}</p>
+          
+  `;
+          
+}
+        
+
+
+When using transform mode, templates will be automatically flattened to make
+them as small and efficient as possible. After transformation, the above example
+won't have any placeholders, because it knows that strings can be directly
+merged into HTML templates.
+
+There are cases where HTMLshouldbe included in the localized template. For
+example where an HTML tag is needed in the middle of a phrase:
+
+
+        
+          
+render(){
+          
+returnmsg(html`Lift off in <b>T-${this.countdown}</b> seconds`);
+          
+}
+        
+
+
+
+SAFELY RE-EXPORTING OR RE-ASSIGNING LOCALIZE APIS
+
+Permalink to “Safely re-exporting or re-assigning localize APIs”
+[./lit-best-practices.txt]
+
+Static analysis is used to determine when you are calling
+the@lit/localizemsgfunction and other APIs, as opposed to a different function
+with the same name.
+
+It is possible to re-export or re-assign themsgfunction and other APIs, and most
+of the time this will just work.
+
+However, certain patterns may be too dynamic for static analysis to understand.
+If a message is failing to be extracted, and you have re-assigned or re-exported
+themsgfunction, this could be the cause.
+
+To force a function to be analyzed as a@lit/localizeAPI, you can use a
+JSDoc@typecomment in JavaScript, or a type cast in TypeScript:
+
+
+          
+            
+constmyMsg=...as typeofimport('@lit/localize').msg;
+          
+
+
+
+          
+            
+/** @type import('@lit/localize').msg */
+            
+constmyMsg=...;
+          
+
+
+Edit this page
+[https://github.com/lit/lit.dev/edit/main/packages/lit-dev-content/./site/docs/v3/localization/best-practices.md]
+
+PreviousLocalization CLI and config [./lit-cli-and-config.txt]NextLitElement
+[./lit-litelement.txt]

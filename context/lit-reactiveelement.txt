@@ -1,0 +1,1065 @@
+1.  Introduction
+      1. What is Lit? [./lit-docs.txt]
+      2. Getting Started [./lit-getting-started.txt]
+
+ 2.  Components
+      1. Overview [./lit-overview.txt]
+      2. Defining [./lit-defining.txt]
+      3. Rendering [./lit-rendering.txt]
+      4. Reactive properties [./lit-properties.txt]
+      5. Styles [./lit-styles.txt]
+      6. Lifecycle [./lit-lifecycle.txt]
+      7. Shadow DOM [./lit-shadow-dom.txt]
+      8. Events [./lit-events.txt]
+      9. Decorators [./lit-decorators.txt]
+
+ 3.  Templates
+      1. Overview [./lit-overview-2.txt]
+      2. Expressions [./lit-expressions.txt]
+      3. Conditionals [./lit-conditionals.txt]
+      4. Lists [./lit-lists.txt]
+      5. Built-in directives [./lit-directives.txt]
+      6. Custom directives [./lit-custom-directives.txt]
+
+ 4.  Composition
+      1. Overview [./lit-overview-3.txt]
+      2. Component composition [./lit-component-composition.txt]
+      3. Mixins [./lit-mixins.txt]
+      4. Controllers [./lit-controllers.txt]
+
+ 5.  Managing Data
+      1. Context [./lit-context.txt]
+      2. Async Tasks [./lit-task.txt]
+      3. Signals [./lit-signals.txt]
+
+ 6.  Tools and workflows
+      1. Overview [./lit-overview-4.txt]
+      2. Requirements [./lit-requirements.txt]
+      3. Development [./lit-development.txt]
+      4. Testing [./lit-testing.txt]
+      5. Publishing [./lit-publishing.txt]
+      6. Production [./lit-production.txt]
+      7. Starter kits [./lit-starter-kits.txt]
+      8. Adding Lit [./lit-adding-lit.txt]
+
+ 7.  Server rendering
+      1. Overview [./lit-overview-5.txt]
+      2. Server usage [./lit-server-usage.txt]
+      3. Client usage [./lit-client-usage.txt]
+      4. Authoring components [./lit-authoring.txt]
+      5. DOM emulation [./lit-dom-emulation.txt]
+
+ 8.  Frameworks
+      1. React [./lit-react.txt]
+
+ 9.  Localization
+      1. Overview [./lit-overview-6.txt]
+      2. Runtime mode [./lit-runtime-mode.txt]
+      3. Transform mode [./lit-transform-mode.txt]
+      4. CLI and config [./lit-cli-and-config.txt]
+      5. Best practices [./lit-best-practices.txt]
+
+ 10. API
+      1.  LitElement [./lit-litelement.txt]
+      2.  ReactiveElement [./lit-reactiveelement.txt]
+      3.  Templates [./lit-templates.txt]
+      4.  Styles [./lit-styles-2.txt]
+      5.  Decorators [./lit-decorators-2.txt]
+      6.  Directives [./lit-directives-2.txt]
+      7.  Custom directives [./lit-custom-directives-2.txt]
+      8.  Static HTML [./lit-static-html.txt]
+      9.  Controllers [./lit-controllers-2.txt]
+      10. Misc [./lit-misc.txt]
+
+ 11. Releases
+      1. Lit 3 upgrade guide [./lit-upgrade.txt]
+
+ 12. Related libraries
+      1. Standalone lit-html [./lit-standalone-templates.txt]
+      2. Lit Labs [./lit-labs.txt]
+
+ 13. Resources
+      1. Community [./lit-community.txt]
+
+
+CONTENTS: REACTIVEELEMENT [./lit-reactiveelement.txt]
+
+ 1. ReactiveElement [./lit-reactiveelement.txt]
+    1. Attributes [./lit-reactiveelement.txt]
+    2. Controllers [./lit-reactiveelement.txt]
+    3. Dev mode [./lit-reactiveelement.txt]
+    4. Lifecycle [./lit-reactiveelement.txt]
+    5. Other [./lit-reactiveelement.txt]
+    6. Properties [./lit-reactiveelement.txt]
+    7. Rendering [./lit-reactiveelement.txt]
+    8. Styles [./lit-reactiveelement.txt]
+    9. Updates [./lit-reactiveelement.txt]
+ 2. ComplexAttributeConverter [./lit-reactiveelement.txt]
+ 3. PropertyDeclaration [./lit-reactiveelement.txt]
+ 4. PropertyDeclarations [./lit-reactiveelement.txt]
+ 5. PropertyValues [./lit-reactiveelement.txt]
+
+
+REACTIVEELEMENT
+
+
+CONTENTS
+
+ 1. ReactiveElement [./lit-reactiveelement.txt]
+    1. Attributes [./lit-reactiveelement.txt]
+    2. Controllers [./lit-reactiveelement.txt]
+    3. Dev mode [./lit-reactiveelement.txt]
+    4. Lifecycle [./lit-reactiveelement.txt]
+    5. Other [./lit-reactiveelement.txt]
+    6. Properties [./lit-reactiveelement.txt]
+    7. Rendering [./lit-reactiveelement.txt]
+    8. Styles [./lit-reactiveelement.txt]
+    9. Updates [./lit-reactiveelement.txt]
+ 2. ComplexAttributeConverter [./lit-reactiveelement.txt]
+ 3. PropertyDeclaration [./lit-reactiveelement.txt]
+ 4. PropertyDeclarations [./lit-reactiveelement.txt]
+ 5. PropertyValues [./lit-reactiveelement.txt]
+
+
+REACTIVEELEMENT
+
+classPermalink to ReactiveElement [./lit-reactiveelement.txt]View source
+[https://github.com/lit/lit/blob/12109c25997ef03180d7eefe05c64e0fb20dd2b0/packages/reactive-element/src/reactive-element.ts#L381]
+
+Base element class which manages element properties and attributes. When
+properties change, theupdatemethod is asynchronously called. This method should
+be supplied by subclassers to render updates as desired.
+
+
+IMPORT
+
+import{ReactiveElement}from'lit';
+
+
+ATTRIBUTESPERMALINK TO ATTRIBUTES [./lit-reactiveelement.txt]
+
+ATTRIBUTECHANGEDCALLBACK(NAME,_OLD,VALUE):VOID
+
+Permalink to attributeChangedCallback [./lit-reactiveelement.txt]View source
+[https://github.com/lit/lit/blob/12109c25997ef03180d7eefe05c64e0fb20dd2b0/packages/reactive-element/src/reactive-element.ts#L1042]
+
+Synchronizes property values when attributes change.
+
+PARAMETERS
+
+name string _old null|string value null|string
+
+DETAILS
+
+Specifically, when an attribute is set, the corresponding property is set. You
+should rarely need to implement this callback. If this method is
+overridden,super.attributeChangedCallback(name, _old, value)must be called.
+Seeusing the lifecycle callbacks
+[https://developer.mozilla.org/en-US/docs/Web/Web_Components/Using_custom_elements#using_the_lifecycle_callbacks]on
+MDN for more information about theattributeChangedCallback.
+
+STATICOBSERVEDATTRIBUTES:ARRAY<STRING>
+
+Permalink to observedAttributes [./lit-reactiveelement.txt]View source
+[https://github.com/lit/lit/blob/12109c25997ef03180d7eefe05c64e0fb20dd2b0/packages/reactive-element/src/reactive-element.ts#L584]
+
+Returns a list of attributes corresponding to the registered properties.
+
+
+CONTROLLERSPERMALINK TO CONTROLLERS [./lit-reactiveelement.txt]
+
+ADDCONTROLLER(CONTROLLER):VOID
+
+Permalink to addController [./lit-reactiveelement.txt]View source
+[https://github.com/lit/lit/blob/12109c25997ef03180d7eefe05c64e0fb20dd2b0/packages/reactive-element/src/reactive-element.ts#L928]
+
+Registers aReactiveControllerto participate in the element's reactive update
+cycle. The element automatically calls into any registered controllers during
+its lifecycle callbacks.
+
+PARAMETERS
+
+controller ReactiveController [./lit-controllers-2.txt]
+
+DETAILS
+
+If the element is connected whenaddController()is called, the
+controller'shostConnected()callback will be immediately called.
+
+REMOVECONTROLLER(CONTROLLER):VOID
+
+Permalink to removeController [./lit-reactiveelement.txt]View source
+[https://github.com/lit/lit/blob/12109c25997ef03180d7eefe05c64e0fb20dd2b0/packages/reactive-element/src/reactive-element.ts#L943]
+
+Removes aReactiveControllerfrom the element.
+
+PARAMETERS
+
+controller ReactiveController [./lit-controllers-2.txt]
+
+
+DEV MODEPERMALINK TO DEV MODE [./lit-reactiveelement.txt]
+
+STATICDISABLEWARNING?:(WARNINGKIND:WARNINGKIND [./lit-misc.txt]) =>VOID
+
+Permalink to disableWarning [./lit-reactiveelement.txt]View source
+[https://github.com/lit/lit/blob/12109c25997ef03180d7eefe05c64e0fb20dd2b0/packages/reactive-element/src/reactive-element.ts#L440]
+
+Disable the given warning category for this class.
+
+DETAILS
+
+This method only exists in development builds, so it should be accessed with a
+guard like:
+
+
+            
+              
+// Disable for all ReactiveElement subclasses
+              
+ReactiveElement.disableWarning?.('migration');
+              
+// Disable for only MyElement and subclasses
+              
+MyElement.disableWarning?.('migration');
+            
+
+
+STATICENABLEDWARNINGS?:ARRAY<WARNINGKIND [./lit-misc.txt]>
+
+Permalink to enabledWarnings [./lit-reactiveelement.txt]View source
+[https://github.com/lit/lit/blob/12109c25997ef03180d7eefe05c64e0fb20dd2b0/packages/reactive-element/src/reactive-element.ts#L402]
+
+Read or set all the enabled warning categories for this class.
+
+DETAILS
+
+This property is only used in development builds.
+
+STATICENABLEWARNING?:(WARNINGKIND:WARNINGKIND [./lit-misc.txt]) =>VOID
+
+Permalink to enableWarning [./lit-reactiveelement.txt]View source
+[https://github.com/lit/lit/blob/12109c25997ef03180d7eefe05c64e0fb20dd2b0/packages/reactive-element/src/reactive-element.ts#L421]
+
+Enable the given warning category for this class.
+
+DETAILS
+
+This method only exists in development builds, so it should be accessed with a
+guard like:
+
+
+            
+              
+// Enable for all ReactiveElement subclasses
+              
+ReactiveElement.enableWarning?.('migration');
+              
+// Enable for only MyElement and subclasses
+              
+MyElement.enableWarning?.('migration');
+            
+
+
+
+LIFECYCLEPERMALINK TO LIFECYCLE [./lit-reactiveelement.txt]
+
+CONNECTEDCALLBACK():VOID
+
+Permalink to connectedCallback [./lit-reactiveelement.txt]View source
+[https://github.com/lit/lit/blob/12109c25997ef03180d7eefe05c64e0fb20dd2b0/packages/reactive-element/src/reactive-element.ts#L999]
+
+On first connection, creates the element's renderRoot, sets up element styling,
+and enables updating.
+
+DISCONNECTEDCALLBACK():VOID
+
+Permalink to disconnectedCallback [./lit-reactiveelement.txt]View source
+[https://github.com/lit/lit/blob/12109c25997ef03180d7eefe05c64e0fb20dd2b0/packages/reactive-element/src/reactive-element.ts#L1026]
+
+Allows forsuper.disconnectedCallback()in extensions while reserving the
+possibility of making non-breaking feature additions when disconnecting at some
+point in the future.
+
+
+OTHERPERMALINK TO OTHER [./lit-reactiveelement.txt]
+
+STATICADDINITIALIZER(INITIALIZER):VOID
+
+Permalink to addInitializer [./lit-reactiveelement.txt]View source
+[https://github.com/lit/lit/blob/12109c25997ef03180d7eefe05c64e0fb20dd2b0/packages/reactive-element/src/reactive-element.ts#L475]
+
+Adds an initializer function to the class that is called during instance
+construction.
+
+PARAMETERS
+
+initializer Initializer [./lit-misc.txt]
+
+DETAILS
+
+This is useful for code that runs against aReactiveElementsubclass, such as a
+decorator, that needs to do work for each instance, such as setting up
+aReactiveController.
+
+
+            
+              
+constmyDecorator=(target:typeofReactiveElement,key:string)=>{
+              
+target.addInitializer((instance:ReactiveElement)=>{
+              
+// This is run during construction of the element
+              
+newMyController(instance);
+              
+});
+              
+}
+            
+
+
+Decorating a field will then cause each instance to run an initializer that adds
+a controller:
+
+
+            
+              
+classMyElementextendsLitElement{
+              
+@myDecoratorfoo;
+              
+}
+            
+
+
+Initializers are stored per-constructor. Adding an initializer to a subclass
+does not add it to a superclass. Since initializers are run in constructors,
+initializers will run in order of the class hierarchy, starting with
+superclasses and progressing to the instance's class.
+
+STATICFINALIZE():BOOLEAN
+
+Permalink to finalize [./lit-reactiveelement.txt]View source
+[https://github.com/lit/lit/blob/12109c25997ef03180d7eefe05c64e0fb20dd2b0/packages/reactive-element/src/reactive-element.ts#L742]
+
+Creates property accessors for registered properties, sets up element styling,
+and ensures any superclasses are also finalized. Returns true if the element was
+finalized.
+
+STATICFINALIZED:BOOLEAN
+
+Permalink to finalized [./lit-reactiveelement.txt]View source
+[https://github.com/lit/lit/blob/12109c25997ef03180d7eefe05c64e0fb20dd2b0/packages/reactive-element/src/reactive-element.ts#L499]
+
+Marks class as having finished creating properties.
+
+
+PROPERTIESPERMALINK TO PROPERTIES [./lit-reactiveelement.txt]
+
+STATICCREATEPROPERTY(NAME,OPTIONS?):VOID
+
+Permalink to createProperty [./lit-reactiveelement.txt]View source
+[https://github.com/lit/lit/blob/12109c25997ef03180d7eefe05c64e0fb20dd2b0/packages/reactive-element/src/reactive-element.ts#L623]
+
+Creates a property accessor on the element prototype if one does not exist and
+stores aPropertyDeclaration [./lit-reactiveelement.txt]for the property with the
+given options. The property setter calls the property'shasChangedproperty option
+or uses a strict identity check to determine whether or not to request an
+update.
+
+PARAMETERS
+
+name PropertyKey options? PropertyDeclaration
+[./lit-reactiveelement.txt]<unknown,unknown>
+
+DETAILS
+
+This method may be overridden to customize properties; however, when doing so,
+it's important to callsuper.createPropertyto ensure the property is setup
+correctly. This method callsgetPropertyDescriptorinternally to get a descriptor
+to install. To customize what properties do when they are get or set,
+overridegetPropertyDescriptor. To customize the options for a property,
+implementcreatePropertylike this:
+
+
+            
+              
+static createProperty(name,options){
+              
+options=Object.assign(options,{myOption:true});
+              
+super.createProperty(name,options);
+              
+}
+            
+
+
+STATICELEMENTPROPERTIES:PROPERTYDECLARATIONMAP
+
+Permalink to elementProperties [./lit-reactiveelement.txt]View source
+[https://github.com/lit/lit/blob/12109c25997ef03180d7eefe05c64e0fb20dd2b0/packages/reactive-element/src/reactive-element.ts#L507]
+
+Memoized list of all element properties, including any superclass properties.
+Created lazily on user subclasses when finalizing the class.
+
+STATICGETPROPERTYDESCRIPTOR(NAME,KEY,OPTIONS):UNDEFINED|PROPERTYDESCRIPTOR
+
+Permalink to getPropertyDescriptor [./lit-reactiveelement.txt]View source
+[https://github.com/lit/lit/blob/12109c25997ef03180d7eefe05c64e0fb20dd2b0/packages/reactive-element/src/reactive-element.ts#L692]
+
+Returns a property descriptor to be defined on the given named property. If no
+descriptor is returned, the property will not become an accessor. For example,
+
+PARAMETERS
+
+name PropertyKey key string|symbol options PropertyDeclaration
+[./lit-reactiveelement.txt]<unknown,unknown>
+
+DETAILS
+
+
+            
+              
+classMyElementextendsLitElement{
+              
+staticgetPropertyDescriptor(name,key,options){
+              
+constdefaultDescriptor=
+              
+super.getPropertyDescriptor(name,key,options);
+              
+constsetter=defaultDescriptor.set;
+              
+return{
+              
+get:defaultDescriptor.get,
+              
+set(value){
+              
+setter.call(this,value);
+              
+// custom action.
+              
+},
+              
+configurable:true,
+              
+enumerable:true
+              
+}
+              
+}
+              
+}
+            
+
+
+STATICGETPROPERTYOPTIONS(NAME):PROPERTYDECLARATION
+[./lit-reactiveelement.txt]<UNKNOWN,UNKNOWN>
+
+Permalink to getPropertyOptions [./lit-reactiveelement.txt]View source
+[https://github.com/lit/lit/blob/12109c25997ef03180d7eefe05c64e0fb20dd2b0/packages/reactive-element/src/reactive-element.ts#L732]
+
+Returns the property options associated with the given property. These options
+are defined with aPropertyDeclarationvia thepropertiesobject or
+the@propertydecorator and are registered increateProperty(...).
+
+PARAMETERS
+
+name PropertyKey
+
+DETAILS
+
+Note, this method should be considered "final" and not overridden. To customize
+the options for a given property, overridecreateProperty
+[./lit-reactiveelement.txt].
+
+STATICPROPERTIES:PROPERTYDECLARATIONS [./lit-reactiveelement.txt]
+
+Permalink to properties [./lit-reactiveelement.txt]View source
+[https://github.com/lit/lit/blob/12109c25997ef03180d7eefe05c64e0fb20dd2b0/packages/reactive-element/src/reactive-element.ts#L534]
+
+User-supplied object that maps property names toPropertyDeclarationobjects
+containing options for configuring reactive properties. When a reactive property
+is set the element will update and render.
+
+DETAILS
+
+By default properties are public fields, and as such, they should be considered
+as primarily settable by element users, either via attribute or the property
+itself. Generally, properties that are changed by the element should be private
+or protected fields and should use thestate: trueoption. Properties marked
+asstatedo not reflect from the corresponding attribute However, sometimes
+element code does need to set a public property. This should typically only be
+done in response to user interaction, and an event should be fired informing the
+user; for example, a checkbox sets itscheckedproperty when clicked and fires
+achangedevent. Mutating public properties should typically not be done for
+non-primitive (object or array) properties. In other cases when an element needs
+to manage state, a private property set with thestate: trueoption should be
+used. When needed, state properties can be initialized via public properties to
+facilitate complex interactions.
+
+
+RENDERINGPERMALINK TO RENDERING [./lit-reactiveelement.txt]
+
+CREATERENDERROOT():ELEMENT
+[https://developer.mozilla.org/en-US/docs/Web/API/Element]|SHADOWROOT
+[https://developer.mozilla.org/en-US/docs/Web/API/ShadowRoot]
+
+Permalink to createRenderRoot [./lit-reactiveelement.txt]View source
+[https://github.com/lit/lit/blob/12109c25997ef03180d7eefe05c64e0fb20dd2b0/packages/reactive-element/src/reactive-element.ts#L981]
+
+Returns the node into which the element should render and by default creates and
+returns an open shadowRoot. Implement to customize where the element's DOM is
+rendered. For example, to render into the element's childNodes, returnthis.
+
+READONLYRENDERROOT:HTMLELEMENT
+[https://developer.mozilla.org/en-US/docs/Web/API/HTMLElement]|SHADOWROOT
+[https://developer.mozilla.org/en-US/docs/Web/API/ShadowRoot]
+
+Permalink to renderRoot [./lit-reactiveelement.txt]View source
+[https://github.com/lit/lit/blob/12109c25997ef03180d7eefe05c64e0fb20dd2b0/packages/reactive-element/src/reactive-element.ts#L832]
+
+Node or ShadowRoot into which element DOM should be rendered. Defaults to an
+open shadowRoot.
+
+STATICSHADOWROOTOPTIONS:SHADOWROOTINIT
+[https://developer.mozilla.org/en-US/docs/Web/API/Element/attachShadow#parameters]
+
+Permalink to shadowRootOptions [./lit-reactiveelement.txt]View source
+[https://github.com/lit/lit/blob/12109c25997ef03180d7eefe05c64e0fb20dd2b0/packages/reactive-element/src/reactive-element.ts#L792]
+
+Options used when callingattachShadow. Set this property to customize the
+options for the shadowRoot; for example, to create a closed shadowRoot:{mode:
+'closed'}.
+
+DETAILS
+
+Note, these options are used increateRenderRoot. If this method is customized,
+options should be respected if possible.
+
+
+STYLESPERMALINK TO STYLES [./lit-reactiveelement.txt]
+
+STATICELEMENTSTYLES:ARRAY<CSSRESULTORNATIVE [./lit-styles-2.txt]>
+
+Permalink to elementStyles [./lit-reactiveelement.txt]View source
+[https://github.com/lit/lit/blob/12109c25997ef03180d7eefe05c64e0fb20dd2b0/packages/reactive-element/src/reactive-element.ts#L542]
+
+Memoized list of all element styles. Created lazily on user subclasses when
+finalizing the class.
+
+STATICFINALIZESTYLES(STYLES?):ARRAY<CSSRESULTORNATIVE [./lit-styles-2.txt]>
+
+Permalink to finalizeStyles [./lit-reactiveelement.txt]View source
+[https://github.com/lit/lit/blob/12109c25997ef03180d7eefe05c64e0fb20dd2b0/packages/reactive-element/src/reactive-element.ts#L808]
+
+Takes the styles the user supplied via thestatic stylesproperty and returns the
+array of styles to apply to the element. Override this method to integrate into
+a style management system.
+
+PARAMETERS
+
+styles? CSSResultGroup [./lit-styles-2.txt]
+
+DETAILS
+
+Styles are deduplicated preserving thelastinstance in the list. This is a
+performance optimization to avoid duplicated styles that can occur especially
+when composing via subclassing. The last item is kept to try to preserve the
+cascade order with the assumption that it's most important that last added
+styles override previous styles.
+
+STATICSTYLES?:CSSRESULTGROUP [./lit-styles-2.txt]
+
+Permalink to styles [./lit-reactiveelement.txt]View source
+[https://github.com/lit/lit/blob/12109c25997ef03180d7eefe05c64e0fb20dd2b0/packages/reactive-element/src/reactive-element.ts#L570]
+
+Array of styles to apply to the element. The styles should be defined using
+thecss [./lit-styles-2.txt]tag function, via constructible stylesheets, or
+imported from native CSS module scripts.
+
+DETAILS
+
+Note on Content Security Policy: Element styles are implemented with<style>tags
+when the browser doesn't support adopted StyleSheets. To use such<style>tags
+with the style-src CSP directive, the style-src value must either include
+'unsafe-inline' ornonce-<base64-value>with<base64-value>replaced be a
+server-generated nonce. To provide a nonce to use on generated<style>elements,
+setwindow.litNonceto a server-generated nonce in your page's HTML, before
+loading application code:
+
+
+            
+              
+<script>
+              
+// Generated and unique per request:
+              
+window.litNonce='a1b2c3d4';
+              
+</script>
+            
+
+
+
+UPDATESPERMALINK TO UPDATES [./lit-reactiveelement.txt]
+
+ENABLEUPDATING(_REQUESTEDUPDATE):VOID
+
+Permalink to enableUpdating [./lit-reactiveelement.txt]View source
+[https://github.com/lit/lit/blob/12109c25997ef03180d7eefe05c64e0fb20dd2b0/packages/reactive-element/src/reactive-element.ts#L1018]
+
+Note, this method should be considered final and not overridden. It is
+overridden on the element instance with a function that triggers the first
+update.
+
+PARAMETERS
+
+_requestedUpdate boolean
+
+FIRSTUPDATED(_CHANGEDPROPERTIES):VOID
+
+Permalink to firstUpdated [./lit-reactiveelement.txt]View source
+[https://github.com/lit/lit/blob/12109c25997ef03180d7eefe05c64e0fb20dd2b0/packages/reactive-element/src/reactive-element.ts#L1468]
+
+Invoked when the element is first updated. Implement to perform one time work on
+the element after update.
+
+PARAMETERS
+
+_changedProperties Map<PropertyKey,unknown>|PropertyValueMap
+[./lit-misc.txt]<any>
+
+Map of changed properties with old values
+
+DETAILS
+
+
+            
+              
+firstUpdated(){
+              
+this.renderRoot.getElementById('my-text-area').focus();
+              
+}
+            
+
+
+Setting properties inside this method will trigger the element to update again
+after this update cycle completes.
+
+GETUPDATECOMPLETE():PROMISE<BOOLEAN>
+
+Permalink to getUpdateComplete [./lit-reactiveelement.txt]View source
+[https://github.com/lit/lit/blob/12109c25997ef03180d7eefe05c64e0fb20dd2b0/packages/reactive-element/src/reactive-element.ts#L1405]
+
+Override point for theupdateCompletepromise.
+
+DETAILS
+
+It is not safe to override theupdateCompletegetter directly due to a limitation
+in TypeScript which means it is not possible to call a superclass getter
+(e.g.super.updateComplete.then(...)) when the target language is ES5
+(https://github.com/microsoft/TypeScript/issues/338
+[https://github.com/microsoft/TypeScript/issues/338]). This method should be
+overridden instead. For example:
+
+
+            
+              
+classMyElementextendsLitElement{
+              
+overrideasyncgetUpdateComplete(){
+              
+constresult=awaitsuper.getUpdateComplete();
+              
+awaitthis._myChild.updateComplete;
+              
+returnresult;
+              
+}
+              
+}
+            
+
+
+HASUPDATED:BOOLEAN
+
+Permalink to hasUpdated [./lit-reactiveelement.txt]View source
+[https://github.com/lit/lit/blob/12109c25997ef03180d7eefe05c64e0fb20dd2b0/packages/reactive-element/src/reactive-element.ts#L869]
+
+Is set totrueafter the first update. The element code cannot assume
+thatrenderRootexists before the elementhasUpdated.
+
+ISUPDATEPENDING:BOOLEAN
+
+Permalink to isUpdatePending [./lit-reactiveelement.txt]View source
+[https://github.com/lit/lit/blob/12109c25997ef03180d7eefe05c64e0fb20dd2b0/packages/reactive-element/src/reactive-element.ts#L862]
+
+True if there is a pending update as a result of callingrequestUpdate(). Should
+only be read.
+
+PERFORMUPDATE():VOID|PROMISE<UNKNOWN>
+
+Permalink to performUpdate [./lit-reactiveelement.txt]View source
+[https://github.com/lit/lit/blob/12109c25997ef03180d7eefe05c64e0fb20dd2b0/packages/reactive-element/src/reactive-element.ts#L1241]
+
+Performs an element update. Note, if an exception is thrown during the
+update,firstUpdatedandupdatedwill not be called.
+
+DETAILS
+
+CallperformUpdate()to immediately process a pending update. This should
+generally not be needed, but it can be done in rare cases when you need to
+update synchronously. Note: To ensureperformUpdate()synchronously completes a
+pending update, it should not be overridden. In LitElement 2.x it was suggested
+to overrideperformUpdate()to also customizing update scheduling. Instead, you
+should now overridescheduleUpdate(). For backwards compatibility with LitElement
+2.x, scheduling updates viaperformUpdate()continues to work, but will make also
+callingperformUpdate()to synchronously process updates difficult.
+
+REQUESTUPDATE(NAME?,OLDVALUE?,OPTIONS?):VOID
+
+Permalink to requestUpdate [./lit-reactiveelement.txt]View source
+[https://github.com/lit/lit/blob/12109c25997ef03180d7eefe05c64e0fb20dd2b0/packages/reactive-element/src/reactive-element.ts#L1141]
+
+Requests an update which is processed asynchronously. This should be called when
+an element should update based on some state not triggered by setting a reactive
+property. In this case, pass no arguments. It should also be called when
+manually implementing a property setter. In this case, pass the
+propertynameandoldValueto ensure that any configured property options are
+honored.
+
+PARAMETERS
+
+name? PropertyKey
+
+name of requesting property
+
+oldValue? unknown
+
+old value of requesting property
+
+options? PropertyDeclaration [./lit-reactiveelement.txt]<unknown,unknown>
+
+property options to use instead of the previously configured options
+
+SCHEDULEUPDATE():VOID|PROMISE<UNKNOWN>
+
+Permalink to scheduleUpdate [./lit-reactiveelement.txt]View source
+[https://github.com/lit/lit/blob/12109c25997ef03180d7eefe05c64e0fb20dd2b0/packages/reactive-element/src/reactive-element.ts#L1220]
+
+Schedules an element update. You can override this method to change the timing
+of updates by returning a Promise. The update will await the returned Promise,
+and you should resolve the Promise to allow the update to proceed. If this
+method is overridden,super.scheduleUpdate()must be called.
+
+DETAILS
+
+For instance, to schedule updates to occur just before the next frame:
+
+
+            
+              
+override protected asyncscheduleUpdate():Promise<unknown> {
+              
+awaitnewPromise((resolve)=>requestAnimationFrame(()=>resolve()));
+              
+super.scheduleUpdate();
+              
+}
+            
+
+
+SHOULDUPDATE(_CHANGEDPROPERTIES):BOOLEAN
+
+Permalink to shouldUpdate [./lit-reactiveelement.txt]View source
+[https://github.com/lit/lit/blob/12109c25997ef03180d7eefe05c64e0fb20dd2b0/packages/reactive-element/src/reactive-element.ts#L1417]
+
+Controls whether or notupdate()should be called when the element requests an
+update. By default, this method always returnstrue, but this can be customized
+to control when to update.
+
+PARAMETERS
+
+_changedProperties Map<PropertyKey,unknown>|PropertyValueMap
+[./lit-misc.txt]<any>
+
+Map of changed properties with old values
+
+UPDATE(_CHANGEDPROPERTIES):VOID
+
+Permalink to update [./lit-reactiveelement.txt]View source
+[https://github.com/lit/lit/blob/12109c25997ef03180d7eefe05c64e0fb20dd2b0/packages/reactive-element/src/reactive-element.ts#L1430]
+
+Updates the element. This method reflects property values to attributes. It can
+be overridden to render and keep updated element DOM. Setting properties inside
+this method willnottrigger another update.
+
+PARAMETERS
+
+_changedProperties Map<PropertyKey,unknown>|PropertyValueMap
+[./lit-misc.txt]<any>
+
+Map of changed properties with old values
+
+UPDATECOMPLETE:PROMISE<BOOLEAN>
+
+Permalink to updateComplete [./lit-reactiveelement.txt]View source
+[https://github.com/lit/lit/blob/12109c25997ef03180d7eefe05c64e0fb20dd2b0/packages/reactive-element/src/reactive-element.ts#L1378]
+
+Returns a Promise that resolves when the element has completed updating. The
+Promise value is a boolean that istrueif the element completed the update
+without triggering another update. The Promise result isfalseif a property was
+set insideupdated(). If the Promise is rejected, an exception was thrown during
+the update.
+
+DETAILS
+
+To await additional asynchronous work, override thegetUpdateCompletemethod. For
+example, it is sometimes useful to await a rendered element before fulfilling
+this Promise. To do this, first awaitsuper.getUpdateComplete(), then any
+subsequent state.
+
+UPDATED(_CHANGEDPROPERTIES):VOID
+
+Permalink to updated [./lit-reactiveelement.txt]View source
+[https://github.com/lit/lit/blob/12109c25997ef03180d7eefe05c64e0fb20dd2b0/packages/reactive-element/src/reactive-element.ts#L1450]
+
+Invoked whenever the element is updated. Implement to perform post-updating
+tasks via DOM APIs, for example, focusing an element.
+
+PARAMETERS
+
+_changedProperties Map<PropertyKey,unknown>|PropertyValueMap
+[./lit-misc.txt]<any>
+
+Map of changed properties with old values
+
+DETAILS
+
+Setting properties inside this method will trigger the element to update again
+after this update cycle completes.
+
+WILLUPDATE(_CHANGEDPROPERTIES):VOID
+
+Permalink to willUpdate [./lit-reactiveelement.txt]View source
+[https://github.com/lit/lit/blob/12109c25997ef03180d7eefe05c64e0fb20dd2b0/packages/reactive-element/src/reactive-element.ts#L1328]
+
+Invoked beforeupdate()to compute values needed during the update.
+
+PARAMETERS
+
+_changedProperties Map<PropertyKey,unknown>|PropertyValueMap
+[./lit-misc.txt]<any>
+
+DETAILS
+
+ImplementwillUpdateto compute property values that depend on other properties
+and are used in the rest of the update process.
+
+
+            
+              
+willUpdate(changedProperties){
+              
+// only need to check changed properties for an expensive computation.
+              
+if(changedProperties.has('firstName')||changedProperties.has('lastName')){
+              
+this.sha=computeSHA(`${this.firstName}${this.lastName}`);
+              
+}
+              
+}
+              
+render(){
+              
+returnhtml`SHA: ${this.sha}`;
+              
+}
+            
+
+
+
+COMPLEXATTRIBUTECONVERTER
+
+typePermalink to ComplexAttributeConverter [./lit-reactiveelement.txt]View
+source
+[https://github.com/lit/lit/blob/12109c25997ef03180d7eefe05c64e0fb20dd2b0/packages/reactive-element/src/reactive-element.ts#L159]
+
+Converts property values to and from attribute values.
+
+
+IMPORT
+
+import{ComplexAttributeConverter}from'lit';
+
+
+METHODS AND PROPERTIES
+
+FROMATTRIBUTE(VALUE,TYPE?):TYPE
+
+Permalink to fromAttribute [./lit-reactiveelement.txt]View source
+[https://github.com/lit/lit/blob/12109c25997ef03180d7eefe05c64e0fb20dd2b0/packages/reactive-element/src/reactive-element.ts#L164]
+
+Called to convert an attribute value to a property value.
+
+PARAMETERS
+
+value null|string type? TypeHint
+
+TOATTRIBUTE(VALUE,TYPE?):UNKNOWN
+
+Permalink to toAttribute [./lit-reactiveelement.txt]View source
+[https://github.com/lit/lit/blob/12109c25997ef03180d7eefe05c64e0fb20dd2b0/packages/reactive-element/src/reactive-element.ts#L173]
+
+Called to convert a property value to an attribute value.
+
+PARAMETERS
+
+value Type type? TypeHint
+
+DETAILS
+
+It returns unknown instead of string, to be compatible
+withhttps://github.com/WICG/trusted-types
+[https://github.com/WICG/trusted-types](and similar efforts).
+
+
+PROPERTYDECLARATION
+
+typePermalink to PropertyDeclaration [./lit-reactiveelement.txt]View source
+[https://github.com/lit/lit/blob/12109c25997ef03180d7eefe05c64e0fb20dd2b0/packages/reactive-element/src/reactive-element.ts#L183]
+
+Defines options for a property accessor.
+
+
+IMPORT
+
+import{PropertyDeclaration}from'lit';
+
+
+METHODS AND PROPERTIES
+
+READONLYATTRIBUTE?:STRING|BOOLEAN
+
+Permalink to attribute [./lit-reactiveelement.txt]View source
+[https://github.com/lit/lit/blob/12109c25997ef03180d7eefe05c64e0fb20dd2b0/packages/reactive-element/src/reactive-element.ts#L200]
+
+Indicates how and whether the property becomes an observed attribute. If the
+value isfalse, the property is not added toobservedAttributes. If true or
+absent, the lowercased property name is observed (e.g.fooBarbecomesfoobar). If a
+string, the string value is observed (e.gattribute: 'foo-bar').
+
+READONLYCONVERTER?:ATTRIBUTECONVERTER<TYPE,TYPEHINT>
+
+Permalink to converter [./lit-reactiveelement.txt]View source
+[https://github.com/lit/lit/blob/12109c25997ef03180d7eefe05c64e0fb20dd2b0/packages/reactive-element/src/reactive-element.ts#L221]
+
+Indicates how to convert the attribute to/from a property. If this value is a
+function, it is used to convert the attribute value a the property value. If
+it's an object, it can have keys forfromAttributeandtoAttribute. If
+notoAttributefunction is provided andreflectis set totrue, the property value is
+set directly to the attribute. A defaultconverteris used if none is provided; it
+supportsBoolean,String,Number,Object, andArray. Note, when a property changes
+and the converter is used to update the attribute, the property is never updated
+again as a result of the attribute changing, and vice versa.
+
+READONLYNOACCESSOR?:BOOLEAN
+
+Permalink to noAccessor [./lit-reactiveelement.txt]View source
+[https://github.com/lit/lit/blob/12109c25997ef03180d7eefe05c64e0fb20dd2b0/packages/reactive-element/src/reactive-element.ts#L247]
+
+Indicates whether an accessor will be created for this property. By default, an
+accessor will be generated for this property that requests an update when set.
+If this flag istrue, no accessor will be created, and it will be the user's
+responsibility to callthis.requestUpdate(propertyName, oldValue)to request an
+update when the property changes.
+
+READONLYREFLECT?:BOOLEAN
+
+Permalink to reflect [./lit-reactiveelement.txt]View source
+[https://github.com/lit/lit/blob/12109c25997ef03180d7eefe05c64e0fb20dd2b0/packages/reactive-element/src/reactive-element.ts#L230]
+
+Indicates if the property should reflect to an attribute. Iftrue, when the
+property is set, the attribute is set using the attribute name determined
+according to the rules for theattributeproperty option and the value of the
+property converted using the rules from theconverterproperty option.
+
+READONLYSTATE?:BOOLEAN
+
+Permalink to state [./lit-reactiveelement.txt]View source
+[https://github.com/lit/lit/blob/12109c25997ef03180d7eefe05c64e0fb20dd2b0/packages/reactive-element/src/reactive-element.ts#L191]
+
+When set totrue, indicates the property is internal private state. The property
+should not be set by users. When using TypeScript, this property should be
+marked asprivateorprotected, and it is also a common practice to use a
+leading_in the name. The property is not added toobservedAttributes.
+
+READONLYTYPE?:TYPEHINT
+
+Permalink to type [./lit-reactiveelement.txt]View source
+[https://github.com/lit/lit/blob/12109c25997ef03180d7eefe05c64e0fb20dd2b0/packages/reactive-element/src/reactive-element.ts#L207]
+
+Indicates the type of the property. This is used only as a hint for
+theconverterto determine how to convert the attribute to/from a property.
+
+HASCHANGED(VALUE,OLDVALUE):BOOLEAN
+
+Permalink to hasChanged [./lit-reactiveelement.txt]View source
+[https://github.com/lit/lit/blob/12109c25997ef03180d7eefe05c64e0fb20dd2b0/packages/reactive-element/src/reactive-element.ts#L237]
+
+A function that indicates if a property should be considered changed when it is
+set. The function should take thenewValueandoldValueand returntrueif an update
+should be requested.
+
+PARAMETERS
+
+value Type oldValue Type
+
+
+PROPERTYDECLARATIONS
+
+typePermalink to PropertyDeclarations [./lit-reactiveelement.txt]View source
+[https://github.com/lit/lit/blob/12109c25997ef03180d7eefe05c64e0fb20dd2b0/packages/reactive-element/src/reactive-element.ts#L255]
+
+Map of properties to PropertyDeclaration options. For each property an accessor
+is made, and the property is processed according to the PropertyDeclaration
+options.
+
+
+IMPORT
+
+import{PropertyDeclarations}from'lit';
+
+
+PROPERTYVALUES
+
+typePermalink to PropertyValues [./lit-reactiveelement.txt]View source
+[https://github.com/lit/lit/blob/12109c25997ef03180d7eefe05c64e0fb20dd2b0/packages/reactive-element/src/reactive-element.ts#L281]
+
+A Map of property keys to values.
+
+
+IMPORT
+
+import{PropertyValues}from'lit';
+
+
+TYPE
+
+T?PropertyValueMap [./lit-misc.txt]<T>:Map<PropertyKey,unknown>
+
+
+DETAILS
+
+Takes an optional type parameter T, which when specified as a non-any,
+non-unknown type, will make the Map more strongly-typed, associating the map
+keys with their corresponding value type on T. UsePropertyValues<this>when
+overriding ReactiveElement.update() and other lifecycle methods in order to get
+stronger type-checking on keys and values.
+
+PreviousLitElement [./lit-litelement.txt]NextTemplates [./lit-templates.txt]

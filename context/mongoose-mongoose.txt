@@ -1,0 +1,1274 @@
+MONGOOSE
+
+https://github.com/Automattic/mongoose/edit/master/lib/mongoose.js
+Mongoose [./mongoose-mongoose.txt]
+ * Mongoose() [./mongoose-mongoose.txt]
+ * Mongoose.prototype.Aggregate() [./mongoose-mongoose.txt]
+ * Mongoose.prototype.CastError() [./mongoose-mongoose.txt]
+ * Mongoose.prototype.Collection() [./mongoose-mongoose.txt]
+ * Mongoose.prototype.Collection() [./mongoose-mongoose.txt]
+ * Mongoose.prototype.Connection() [./mongoose-mongoose.txt]
+ * Mongoose.prototype.Connection() [./mongoose-mongoose.txt]
+ * Mongoose.prototype.ConnectionStates [./mongoose-mongoose.txt]
+ * Mongoose.prototype.Date [./mongoose-mongoose.txt]
+ * Mongoose.prototype.Decimal128 [./mongoose-mongoose.txt]
+ * Mongoose.prototype.Document() [./mongoose-mongoose.txt]
+ * Mongoose.prototype.Error() [./mongoose-mongoose.txt]
+ * Mongoose.prototype.Mixed [./mongoose-mongoose.txt]
+ * Mongoose.prototype.Model() [./mongoose-mongoose.txt]
+ * Mongoose.prototype.Mongoose() [./mongoose-mongoose.txt]
+ * Mongoose.prototype.Number [./mongoose-mongoose.txt]
+ * Mongoose.prototype.ObjectId [./mongoose-mongoose.txt]
+ * Mongoose.prototype.Query() [./mongoose-mongoose.txt]
+ * Mongoose.prototype.STATES [./mongoose-mongoose.txt]
+ * Mongoose.prototype.Schema() [./mongoose-mongoose.txt]
+ * Mongoose.prototype.SchemaType() [./mongoose-mongoose.txt]
+ * Mongoose.prototype.SchemaTypeOptions() [./mongoose-mongoose.txt]
+ * Mongoose.prototype.SchemaTypes [./mongoose-mongoose.txt]
+ * Mongoose.prototype.Types [./mongoose-mongoose.txt]
+ * Mongoose.prototype.VirtualType() [./mongoose-mongoose.txt]
+ * Mongoose.prototype.connect() [./mongoose-mongoose.txt]
+ * Mongoose.prototype.connection [./mongoose-mongoose.txt]
+ * Mongoose.prototype.connections [./mongoose-mongoose.txt]
+ * Mongoose.prototype.createConnection() [./mongoose-mongoose.txt]
+ * Mongoose.prototype.deleteModel() [./mongoose-mongoose.txt]
+ * Mongoose.prototype.disconnect() [./mongoose-mongoose.txt]
+ * Mongoose.prototype.driver [./mongoose-mongoose.txt]
+ * Mongoose.prototype.get() [./mongoose-mongoose.txt]
+ * Mongoose.prototype.isObjectIdOrHexString() [./mongoose-mongoose.txt]
+ * Mongoose.prototype.isValidObjectId() [./mongoose-mongoose.txt]
+ * Mongoose.prototype.model() [./mongoose-mongoose.txt]
+ * Mongoose.prototype.modelNames() [./mongoose-mongoose.txt]
+ * Mongoose.prototype.mongo [./mongoose-mongoose.txt]
+ * Mongoose.prototype.mquery [./mongoose-mongoose.txt]
+ * Mongoose.prototype.now() [./mongoose-mongoose.txt]
+ * Mongoose.prototype.omitUndefined() [./mongoose-mongoose.txt]
+ * Mongoose.prototype.overwriteMiddlewareArguments() [./mongoose-mongoose.txt]
+ * Mongoose.prototype.overwriteMiddlewareResult() [./mongoose-mongoose.txt]
+ * Mongoose.prototype.plugin() [./mongoose-mongoose.txt]
+ * Mongoose.prototype.pluralize() [./mongoose-mongoose.txt]
+ * Mongoose.prototype.sanitizeFilter() [./mongoose-mongoose.txt]
+ * Mongoose.prototype.set() [./mongoose-mongoose.txt]
+ * Mongoose.prototype.setDriver() [./mongoose-mongoose.txt]
+ * Mongoose.prototype.skipMiddlewareFunction() [./mongoose-mongoose.txt]
+ * Mongoose.prototype.startSession() [./mongoose-mongoose.txt]
+ * Mongoose.prototype.syncIndexes() [./mongoose-mongoose.txt]
+ * Mongoose.prototype.trusted() [./mongoose-mongoose.txt]
+ * Mongoose.prototype.version [./mongoose-mongoose.txt]
+
+Schema [./mongoose-schema.txt]
+Connection [./mongoose-connection.txt]
+Document [./mongoose-document.txt]
+Model [./mongoose-model.txt]
+Query [./mongoose-query.txt]
+QueryCursor [querycursor.html]
+Aggregate [./mongoose-aggregate.txt]
+AggregationCursor [aggregationcursor.html]
+SchemaType [./mongoose-schematype.txt]
+VirtualType [./mongoose-virtualtype.txt]
+Error [error.html]
+SchemaArray [schemaarray.html]
+SchemaDocumentArray [schemadocumentarray.html]
+SchemaSubdocument [schemasubdocument.html]
+SchemaBoolean [schemaboolean.html]
+SchemaBuffer [schemabuffer.html]
+SchemaNumber [schemanumber.html]
+SchemaObjectId [schemaobjectid.html]
+SchemaString [schemastring.html]
+SchemaUuid [schemauuid.html]
+DocumentArray [documentarray.html]
+Subdocument [subdocument.html]
+ArraySubdocument [arraysubdocument.html]
+Buffer [buffer.html]
+Decimal128 [decimal128.html]
+Map [map.html]
+Array [array.html]
+Uuid [uuid.html]
+ * Mongoose() [./mongoose-mongoose.txt]
+ * Mongoose.prototype.Aggregate() [./mongoose-mongoose.txt]
+ * Mongoose.prototype.CastError() [./mongoose-mongoose.txt]
+ * Mongoose.prototype.Collection() [./mongoose-mongoose.txt]
+ * Mongoose.prototype.Collection() [./mongoose-mongoose.txt]
+ * Mongoose.prototype.Connection() [./mongoose-mongoose.txt]
+ * Mongoose.prototype.Connection() [./mongoose-mongoose.txt]
+ * Mongoose.prototype.ConnectionStates [./mongoose-mongoose.txt]
+ * Mongoose.prototype.Date [./mongoose-mongoose.txt]
+ * Mongoose.prototype.Decimal128 [./mongoose-mongoose.txt]
+ * Mongoose.prototype.Document() [./mongoose-mongoose.txt]
+ * Mongoose.prototype.Error() [./mongoose-mongoose.txt]
+ * Mongoose.prototype.Mixed [./mongoose-mongoose.txt]
+ * Mongoose.prototype.Model() [./mongoose-mongoose.txt]
+ * Mongoose.prototype.Mongoose() [./mongoose-mongoose.txt]
+ * Mongoose.prototype.Number [./mongoose-mongoose.txt]
+ * Mongoose.prototype.ObjectId [./mongoose-mongoose.txt]
+ * Mongoose.prototype.Query() [./mongoose-mongoose.txt]
+ * Mongoose.prototype.STATES [./mongoose-mongoose.txt]
+ * Mongoose.prototype.Schema() [./mongoose-mongoose.txt]
+ * Mongoose.prototype.SchemaType() [./mongoose-mongoose.txt]
+ * Mongoose.prototype.SchemaTypeOptions() [./mongoose-mongoose.txt]
+ * Mongoose.prototype.SchemaTypes [./mongoose-mongoose.txt]
+ * Mongoose.prototype.Types [./mongoose-mongoose.txt]
+ * Mongoose.prototype.VirtualType() [./mongoose-mongoose.txt]
+ * Mongoose.prototype.connect() [./mongoose-mongoose.txt]
+ * Mongoose.prototype.connection [./mongoose-mongoose.txt]
+ * Mongoose.prototype.connections [./mongoose-mongoose.txt]
+ * Mongoose.prototype.createConnection() [./mongoose-mongoose.txt]
+ * Mongoose.prototype.deleteModel() [./mongoose-mongoose.txt]
+ * Mongoose.prototype.disconnect() [./mongoose-mongoose.txt]
+ * Mongoose.prototype.driver [./mongoose-mongoose.txt]
+ * Mongoose.prototype.get() [./mongoose-mongoose.txt]
+ * Mongoose.prototype.isObjectIdOrHexString() [./mongoose-mongoose.txt]
+ * Mongoose.prototype.isValidObjectId() [./mongoose-mongoose.txt]
+ * Mongoose.prototype.model() [./mongoose-mongoose.txt]
+ * Mongoose.prototype.modelNames() [./mongoose-mongoose.txt]
+ * Mongoose.prototype.mongo [./mongoose-mongoose.txt]
+ * Mongoose.prototype.mquery [./mongoose-mongoose.txt]
+ * Mongoose.prototype.now() [./mongoose-mongoose.txt]
+ * Mongoose.prototype.omitUndefined() [./mongoose-mongoose.txt]
+ * Mongoose.prototype.overwriteMiddlewareArguments() [./mongoose-mongoose.txt]
+ * Mongoose.prototype.overwriteMiddlewareResult() [./mongoose-mongoose.txt]
+ * Mongoose.prototype.plugin() [./mongoose-mongoose.txt]
+ * Mongoose.prototype.pluralize() [./mongoose-mongoose.txt]
+ * Mongoose.prototype.sanitizeFilter() [./mongoose-mongoose.txt]
+ * Mongoose.prototype.set() [./mongoose-mongoose.txt]
+ * Mongoose.prototype.setDriver() [./mongoose-mongoose.txt]
+ * Mongoose.prototype.skipMiddlewareFunction() [./mongoose-mongoose.txt]
+ * Mongoose.prototype.startSession() [./mongoose-mongoose.txt]
+ * Mongoose.prototype.syncIndexes() [./mongoose-mongoose.txt]
+ * Mongoose.prototype.trusted() [./mongoose-mongoose.txt]
+ * Mongoose.prototype.version [./mongoose-mongoose.txt]
+
+--------------------------------------------------------------------------------
+
+
+MONGOOSE() [./mongoose-mongoose.txt]
+
+PARAMETERS:
+
+ * options«object»seeMongoose#set()docs [./mongoose-mongoose.txt]
+
+Mongoose constructor.
+
+The exports object of themongoosemodule is an instance of this class. Most apps
+will only use this one instance.
+
+EXAMPLE: [./mongoose-mongoose.txt]
+
+const mongoose = require('mongoose');
+mongoose instanceof mongoose.Mongoose; // true// Create a new Mongoose instance with its own `connect()`, `set()`, `model()`, etc.const m = new mongoose.Mongoose();
+
+--------------------------------------------------------------------------------
+
+
+MONGOOSE.PROTOTYPE.AGGREGATE() [./mongoose-mongoose.txt]
+
+The Mongoose Aggregate constructor
+
+--------------------------------------------------------------------------------
+
+
+MONGOOSE.PROTOTYPE.CASTERROR() [./mongoose-mongoose.txt]
+
+PARAMETERS:
+
+ * type«string»The name of the type
+ * value«any»The value that failed to cast
+ * path«string»The patha.b.cin the doc where this cast error occurred
+ * [reason]«Error»The original error that was thrown
+
+The Mongoose CastError constructor
+
+--------------------------------------------------------------------------------
+
+
+MONGOOSE.PROTOTYPE.COLLECTION() [./mongoose-mongoose.txt]
+
+The Base Mongoose Collection class.mongoose.Collectionextends from this class.
+
+--------------------------------------------------------------------------------
+
+
+MONGOOSE.PROTOTYPE.COLLECTION() [./mongoose-mongoose.txt]
+
+The Mongoose Collection constructor
+
+--------------------------------------------------------------------------------
+
+
+MONGOOSE.PROTOTYPE.CONNECTION() [./mongoose-mongoose.txt]
+
+The MongooseConnection [./mongoose-connection.txt]constructor
+
+--------------------------------------------------------------------------------
+
+
+MONGOOSE.PROTOTYPE.CONNECTION() [./mongoose-mongoose.txt]
+
+The Base Mongoose Connection class.mongoose.Connectionextends from this class.
+
+--------------------------------------------------------------------------------
+
+
+MONGOOSE.PROTOTYPE.CONNECTIONSTATES [./mongoose-mongoose.txt]
+
+TYPE:
+
+ * «property»
+
+Expose connection states for user-land
+
+--------------------------------------------------------------------------------
+
+
+MONGOOSE.PROTOTYPE.DATE [./mongoose-mongoose.txt]
+
+TYPE:
+
+ * «property»
+
+The Mongoose DateSchemaType [./mongoose-schematypes.txt].
+
+EXAMPLE: [./mongoose-mongoose.txt]
+
+const schema = newSchema({ test: Date });
+schema.path('test') instanceof mongoose.Date; // true
+
+--------------------------------------------------------------------------------
+
+
+MONGOOSE.PROTOTYPE.DECIMAL128 [./mongoose-mongoose.txt]
+
+TYPE:
+
+ * «property»
+
+The Mongoose Decimal128SchemaType [./mongoose-schematypes.txt]. Used for
+declaring paths in your schema that should be128-bit decimal floating points
+[https://thecodebarbarian.com/a-nodejs-perspective-on-mongodb-34-decimal.html].
+Do not use this to create a new Decimal128 instance,
+usemongoose.Types.Decimal128instead.
+
+EXAMPLE: [./mongoose-mongoose.txt]
+
+const vehicleSchema = newSchema({ fuelLevel: mongoose.Decimal128 });
+
+--------------------------------------------------------------------------------
+
+
+MONGOOSE.PROTOTYPE.DOCUMENT() [./mongoose-mongoose.txt]
+
+The MongooseDocument [./mongoose-document.txt]constructor.
+
+--------------------------------------------------------------------------------
+
+
+MONGOOSE.PROTOTYPE.ERROR() [./mongoose-mongoose.txt]
+
+TheMongooseError
+[https://mongoosejs.com/docs/api/error.html#Error()]constructor.
+
+--------------------------------------------------------------------------------
+
+
+MONGOOSE.PROTOTYPE.MIXED [./mongoose-mongoose.txt]
+
+TYPE:
+
+ * «property»
+
+The Mongoose MixedSchemaType [./mongoose-schematypes.txt]. Used for declaring
+paths in your schema that Mongoose's change tracking, casting, and validation
+should ignore.
+
+EXAMPLE: [./mongoose-mongoose.txt]
+
+const schema = newSchema({ arbitrary: mongoose.Mixed });
+
+--------------------------------------------------------------------------------
+
+
+MONGOOSE.PROTOTYPE.MODEL() [./mongoose-mongoose.txt]
+
+The MongooseModel [./mongoose-model.txt]constructor.
+
+--------------------------------------------------------------------------------
+
+
+MONGOOSE.PROTOTYPE.MONGOOSE() [./mongoose-mongoose.txt]
+
+The Mongoose constructor
+
+The exports of the mongoose module is an instance of this class.
+
+EXAMPLE: [./mongoose-mongoose.txt]
+
+const mongoose = require('mongoose');
+const mongoose2 = new mongoose.Mongoose();
+
+--------------------------------------------------------------------------------
+
+
+MONGOOSE.PROTOTYPE.NUMBER [./mongoose-mongoose.txt]
+
+TYPE:
+
+ * «property»
+
+The Mongoose NumberSchemaType [./mongoose-schematypes.txt]. Used for declaring
+paths in your schema that Mongoose should cast to numbers.
+
+EXAMPLE: [./mongoose-mongoose.txt]
+
+const schema = newSchema({ num: mongoose.Number });
+// Equivalent to:const schema = newSchema({ num: 'number' });
+
+--------------------------------------------------------------------------------
+
+
+MONGOOSE.PROTOTYPE.OBJECTID [./mongoose-mongoose.txt]
+
+TYPE:
+
+ * «property»
+
+The Mongoose ObjectIdSchemaType [./mongoose-schematypes.txt]. Used for declaring
+paths in your schema that should beMongoDB ObjectIds
+[https://www.mongodb.com/docs/manual/reference/method/ObjectId/]. Do not use
+this to create a new ObjectId instance, usemongoose.Types.ObjectIdinstead.
+
+EXAMPLE: [./mongoose-mongoose.txt]
+
+const childSchema = newSchema({ parentId: mongoose.ObjectId });
+
+--------------------------------------------------------------------------------
+
+
+MONGOOSE.PROTOTYPE.QUERY() [./mongoose-mongoose.txt]
+
+The MongooseQuery [./mongoose-query.txt]constructor.
+
+--------------------------------------------------------------------------------
+
+
+MONGOOSE.PROTOTYPE.STATES [./mongoose-mongoose.txt]
+
+TYPE:
+
+ * «property»
+
+Expose connection states for user-land
+
+--------------------------------------------------------------------------------
+
+
+MONGOOSE.PROTOTYPE.SCHEMA() [./mongoose-mongoose.txt]
+
+The MongooseSchema [./mongoose-schema.txt]constructor
+
+EXAMPLE: [./mongoose-mongoose.txt]
+
+const mongoose = require('mongoose');
+constSchema = mongoose.Schema;
+constCatSchema = newSchema(..);
+
+--------------------------------------------------------------------------------
+
+
+MONGOOSE.PROTOTYPE.SCHEMATYPE() [./mongoose-mongoose.txt]
+
+The MongooseSchemaType [./mongoose-schematype.txt]constructor
+
+--------------------------------------------------------------------------------
+
+
+MONGOOSE.PROTOTYPE.SCHEMATYPEOPTIONS() [./mongoose-mongoose.txt]
+
+The constructor used for schematype options
+
+--------------------------------------------------------------------------------
+
+
+MONGOOSE.PROTOTYPE.SCHEMATYPES [./mongoose-mongoose.txt]
+
+TYPE:
+
+ * «property»
+
+SEE:
+
+ * Schema.SchemaTypes [./mongoose-schematypes.txt]
+
+The various Mongoose SchemaTypes.
+
+NOTE: [./mongoose-mongoose.txt]
+
+Alias of mongoose.Schema.Types for backwards compatibility.
+
+--------------------------------------------------------------------------------
+
+
+MONGOOSE.PROTOTYPE.TYPES [./mongoose-mongoose.txt]
+
+TYPE:
+
+ * «property»
+
+The various Mongoose Types.
+
+EXAMPLE: [./mongoose-mongoose.txt]
+
+const mongoose = require('mongoose');
+const array = mongoose.Types.Array;
+
+TYPES: [./mongoose-mongoose.txt]
+
+ * Array [./mongoose-schematypes.txt]
+ * Buffer [./mongoose-schematypes.txt]
+ * Embedded [./mongoose-schematypes.txt]
+ * DocumentArray [https://mongoosejs.com/docs/api/documentarray.html]
+ * Decimal128 [./mongoose-mongoose.txt]
+ * ObjectId [./mongoose-schematypes.txt]
+ * Map [./mongoose-schematypes.txt]
+ * Subdocument [./mongoose-schematypes.txt]
+ * Int32 [./mongoose-schematypes.txt]
+
+Using this exposed access to theObjectIdtype, we can construct ids on demand.
+
+constObjectId = mongoose.Types.ObjectId;
+const id1 = newObjectId;
+
+--------------------------------------------------------------------------------
+
+
+MONGOOSE.PROTOTYPE.VIRTUALTYPE() [./mongoose-mongoose.txt]
+
+The MongooseVirtualType [./mongoose-virtualtype.txt]constructor
+
+--------------------------------------------------------------------------------
+
+
+MONGOOSE.PROTOTYPE.CONNECT() [./mongoose-mongoose.txt]
+
+PARAMETERS:
+
+ * uri«string»mongodb URI to connect to
+ * [options]«object»passed down to theMongoDB driver'sconnect()function
+   [https://mongodb.github.io/node-mongodb-native/7.0/interfaces/MongoClientOptions.html],
+   except for 4 mongoose-specific options explained below.
+    * [options.bufferCommands=true]«boolean»Mongoose specific option. Set to
+      false todisable buffering [./mongoose-faq.txt]on all models associated
+      with this connection.
+
+    * [options.bufferTimeoutMS=10000]«number»Mongoose specific option.
+      IfbufferCommandsis true, Mongoose will throw an error
+      afterbufferTimeoutMSif the operation is still buffered.
+
+    * [options.dbName]«string»The name of the database we want to use. If not
+      provided, use database name from connection string.
+
+    * [options.user]«string»username for authentication, equivalent
+      tooptions.auth.username. Maintained for backwards compatibility.
+
+    * [options.pass]«string»password for authentication, equivalent
+      tooptions.auth.password. Maintained for backwards compatibility.
+
+    * [options.maxPoolSize=100]«number»The maximum number of sockets the MongoDB
+      driver will keep open for this connection. Keep in mind that MongoDB only
+      allows one operation per socket at a time, so you may want to increase
+      this if you find you have a few slow queries that are blocking faster
+      queries from proceeding. SeeSlow Trains in MongoDB and Node.js
+      [https://thecodebarbarian.com/slow-trains-in-mongodb-and-nodejs].
+
+    * [options.minPoolSize=0]«number»The minimum number of sockets the MongoDB
+      driver will keep open for this connection.
+
+    * [options.serverSelectionTimeoutMS]«number»The MongoDB driver will try to
+      find a server to send any given operation to, and keep retrying
+      forserverSelectionTimeoutMSmilliseconds before erroring out. If not set,
+      the MongoDB driver defaults to using30000(30 seconds).
+
+    * [options.heartbeatFrequencyMS]«number»The MongoDB driver sends a heartbeat
+      everyheartbeatFrequencyMSto check on the status of the connection. A
+      heartbeat is subject toserverSelectionTimeoutMS, so the MongoDB driver
+      will retry failed heartbeats for up to 30 seconds by default. Mongoose
+      only emits a'disconnected'event after a heartbeat has failed, so you may
+      want to decrease this setting to reduce the time between when your server
+      goes down and when Mongoose emits'disconnected'. We recommend you donotset
+      this setting below 1000, too many heartbeats can lead to performance
+      degradation.
+
+    * [options.autoIndex=true]«boolean»Mongoose-specific option. Set to false to
+      disable automatic index creation for all models associated with this
+      connection.
+
+    * [options.socketTimeoutMS=0]«number»How long the MongoDB driver will wait
+      before killing a socket due to inactivityafter initial connection. A
+      socket may be inactive because of either no activity or a long-running
+      operation.socketTimeoutMSdefaults to 0, which means Node.js will not time
+      out the socket due to inactivity. This option is passed
+      toNode.jssocket#setTimeout()function
+      [https://nodejs.org/api/net.html#net_socket_settimeout_timeout_callback]after
+      the MongoDB driver successfully completes.
+
+    * [options.family=0]«number»Passed transparently toNode.js'dns.lookup()
+      [https://nodejs.org/api/dns.html#dns_dns_lookup_hostname_options_callback]function.
+      May be either0,4, or6.4means use IPv4 only,6means use IPv6 only,0means try
+      both.
+
+    * [options.autoCreate=true]«boolean»Set tofalseto disable Mongoose
+      automatically callingcreateCollection()on every model created on this
+      connection. Mongoose sets this option
+      tofalsewhenreadPreferenceissecondary,secondaryPreferred, ornearest.
+      SettingautoCreate: truewithsecondaryorsecondaryPreferredthrows an error.
+
+RETURNS:
+
+ * «Promise»resolves tothisif connection succeeded
+
+SEE:
+
+ * Mongoose#createConnection [./mongoose-mongoose.txt]
+
+Opens the default mongoose connection.
+
+EXAMPLE: [./mongoose-mongoose.txt]
+
+mongoose.connect('mongodb://user:pass@127.0.0.1:port/database');
+
+// replica setsconst uri = 'mongodb://user:pass@127.0.0.1:port,anotherhost:port,yetanother:port/mydatabase';
+mongoose.connect(uri);
+
+// with options
+mongoose.connect(uri, options);
+
+// Using `await` throws "MongooseServerSelectionError: Server selection timed out after 30000 ms"// if Mongoose can't connect.const uri = 'mongodb://nonexistent.domain:27000';
+await mongoose.connect(uri);
+
+--------------------------------------------------------------------------------
+
+
+MONGOOSE.PROTOTYPE.CONNECTION [./mongoose-mongoose.txt]
+
+TYPE:
+
+ * «Connection»
+
+The Mongoose module's default connection. Equivalent tomongoose.connections[0],
+seeconnections [./mongoose-mongoose.txt].
+
+EXAMPLE: [./mongoose-mongoose.txt]
+
+const mongoose = require('mongoose');
+mongoose.connect(...);
+mongoose.connection.on('error', cb);
+
+This is the connection used by default for every model created
+usingmongoose.model [./mongoose-mongoose.txt].
+
+To create a new connection, usecreateConnection() [./mongoose-mongoose.txt].
+
+--------------------------------------------------------------------------------
+
+
+MONGOOSE.PROTOTYPE.CONNECTIONS [./mongoose-mongoose.txt]
+
+TYPE:
+
+ * «Array»
+
+An array containing allconnections [./mongoose-connection.txt]associated with
+this Mongoose instance. By default, there is 1 connection.
+CallingcreateConnection() [./mongoose-mongoose.txt]adds a connection to this
+array.
+
+EXAMPLE: [./mongoose-mongoose.txt]
+
+const mongoose = require('mongoose');
+mongoose.connections.length; // 1, just the default connection
+mongoose.connections[0] === mongoose.connection; // true
+
+mongoose.createConnection('mongodb://127.0.0.1:27017/test');
+mongoose.connections.length; // 2
+
+--------------------------------------------------------------------------------
+
+
+MONGOOSE.PROTOTYPE.CREATECONNECTION() [./mongoose-mongoose.txt]
+
+PARAMETERS:
+
+ * uri«string»mongodb URI to connect to
+ * [options]«object»passed down to theMongoDB driver'sconnect()function
+   [https://mongodb.github.io/node-mongodb-native/7.0/interfaces/MongoClientOptions.html],
+   except for 4 mongoose-specific options explained below.
+    * [options.bufferCommands=true]«boolean»Mongoose specific option. Set to
+      false todisable buffering [./mongoose-faq.txt]on all models associated
+      with this connection.
+
+    * [options.dbName]«string»The name of the database you want to use. If not
+      provided, Mongoose uses the database name from connection string.
+
+    * [options.user]«string»username for authentication, equivalent
+      tooptions.auth.username. Maintained for backwards compatibility.
+
+    * [options.pass]«string»password for authentication, equivalent
+      tooptions.auth.password. Maintained for backwards compatibility.
+
+    * [options.autoIndex=true]«boolean»Mongoose-specific option. Set to false to
+      disable automatic index creation for all models associated with this
+      connection.
+
+    * [options.maxPoolSize=100]«number»The maximum number of sockets the MongoDB
+      driver will keep open for this connection. Keep in mind that MongoDB only
+      allows one operation per socket at a time, so you may want to increase
+      this if you find you have a few slow queries that are blocking faster
+      queries from proceeding. SeeSlow Trains in MongoDB and Node.js
+      [https://thecodebarbarian.com/slow-trains-in-mongodb-and-nodejs].
+
+    * [options.minPoolSize=0]«number»The minimum number of sockets the MongoDB
+      driver will keep open for this connection. Keep in mind that MongoDB only
+      allows one operation per socket at a time, so you may want to increase
+      this if you find you have a few slow queries that are blocking faster
+      queries from proceeding. SeeSlow Trains in MongoDB and Node.js
+      [https://thecodebarbarian.com/slow-trains-in-mongodb-and-nodejs].
+
+    * [options.socketTimeoutMS=0]«number»How long the MongoDB driver will wait
+      before killing a socket due to inactivityafter initial connection.
+      Defaults to 0, which means Node.js will not time out the socket due to
+      inactivity. A socket may be inactive because of either no activity or a
+      long-running operation. This option is passed
+      toNode.jssocket#setTimeout()function
+      [https://nodejs.org/api/net.html#net_socket_settimeout_timeout_callback]after
+      the MongoDB driver successfully completes.
+
+    * [options.family=0]«number»Passed transparently toNode.js'dns.lookup()
+      [https://nodejs.org/api/dns.html#dns_dns_lookup_hostname_options_callback]function.
+      May be either0,4, or6.4means use IPv4 only,6means use IPv6 only,0means try
+      both.
+
+RETURNS:
+
+ * «Connection»the created Connection object. Connections are not thenable, so
+   you can't doawait mongoose.createConnection(). To await
+   usemongoose.createConnection(uri).asPromise()instead.
+
+Creates a Connection instance.
+
+Eachconnectioninstance maps to a single database. This method is helpful when
+managing multiple db connections.
+
+Options passed take precedence over options included in connection strings.
+
+EXAMPLE: [./mongoose-mongoose.txt]
+
+// with mongodb:// URI
+db = mongoose.createConnection('mongodb://user:pass@127.0.0.1:port/database');
+
+// and optionsconst opts = { db: { native_parser: true }}
+db = mongoose.createConnection('mongodb://user:pass@127.0.0.1:port/database', opts);
+
+// replica sets
+db = mongoose.createConnection('mongodb://user:pass@127.0.0.1:port,anotherhost:port,yetanother:port/database');
+
+// and optionsconst opts = { replset: { strategy: 'ping', rs_name: 'testSet' }}
+db = mongoose.createConnection('mongodb://user:pass@127.0.0.1:port,anotherhost:port,yetanother:port/database', opts);
+
+// initialize now, connect later
+db = mongoose.createConnection();
+await db.openUri('mongodb://127.0.0.1:27017/database');
+
+--------------------------------------------------------------------------------
+
+
+MONGOOSE.PROTOTYPE.DELETEMODEL() [./mongoose-mongoose.txt]
+
+PARAMETERS:
+
+ * name«string|RegExp»if string, the name of the model to remove. If regexp,
+   removes all models whose name matches the regexp.
+
+RETURNS:
+
+ * «Mongoose»this
+
+Removes the model namednamefrom the default connection, if it exists. You can
+use this function to clean up any models you created in your tests to prevent
+OverwriteModelErrors.
+
+Equivalent tomongoose.connection.deleteModel(name).
+
+EXAMPLE: [./mongoose-mongoose.txt]
+
+mongoose.model('User', newSchema({ name: String }));
+console.log(mongoose.model('User')); // Model object
+mongoose.deleteModel('User');
+console.log(mongoose.model('User')); // undefined// Usually useful in a Mocha `afterEach()` hookafterEach(function() {
+  mongoose.deleteModel(/.+/); // Delete every model
+});
+
+--------------------------------------------------------------------------------
+
+
+MONGOOSE.PROTOTYPE.DISCONNECT() [./mongoose-mongoose.txt]
+
+RETURNS:
+
+ * «Promise»resolves when all connections are closed, or rejects with the first
+   error that occurred.
+
+Runs.close()on all connections in parallel.
+
+--------------------------------------------------------------------------------
+
+
+MONGOOSE.PROTOTYPE.DRIVER [./mongoose-mongoose.txt]
+
+~DEPRECATED~
+
+TYPE:
+
+ * «property»
+
+Object withget()andset()containing the underlying driver this Mongoose instance
+uses to communicate with the database. A driver is a Mongoose-specific interface
+that defines functions likefind().
+
+--------------------------------------------------------------------------------
+
+
+MONGOOSE.PROTOTYPE.GET() [./mongoose-mongoose.txt]
+
+PARAMETERS:
+
+ * key«string»
+
+Gets mongoose options
+
+EXAMPLE: [./mongoose-mongoose.txt]
+
+mongoose.get('test') // returns the 'test' value
+
+--------------------------------------------------------------------------------
+
+
+MONGOOSE.PROTOTYPE.ISOBJECTIDORHEXSTRING() [./mongoose-mongoose.txt]
+
+PARAMETERS:
+
+ * v«any»
+
+Returns true if the given value is a Mongoose ObjectId (usinginstanceof) or if
+the given value is a 24 character hex string, which is the most commonly used
+string representation of an ObjectId.
+
+This function is similar toisValidObjectId(), but considerably more strict,
+becauseisValidObjectId()will returntrueforanyvalue that Mongoose can convert to
+an ObjectId. That includes Mongoose documents, any string of length 12, and any
+number.isObjectIdOrHexString()returns true only forObjectIdinstances or 24
+character hex strings, and will return false for numbers, documents, and strings
+of length 12.
+
+EXAMPLE: [./mongoose-mongoose.txt]
+
+mongoose.isObjectIdOrHexString(new mongoose.Types.ObjectId()); // true
+mongoose.isObjectIdOrHexString('62261a65d66c6be0a63c051f'); // true
+
+mongoose.isObjectIdOrHexString('0123456789ab'); // false
+mongoose.isObjectIdOrHexString(6); // false
+mongoose.isObjectIdOrHexString(newUser({ name: 'test' })); // false
+mongoose.isObjectIdOrHexString({ test: 42 }); // false
+
+--------------------------------------------------------------------------------
+
+
+MONGOOSE.PROTOTYPE.ISVALIDOBJECTID() [./mongoose-mongoose.txt]
+
+PARAMETERS:
+
+ * v«any»
+
+Returns true if Mongoose can cast the given value to an ObjectId, or false
+otherwise.
+
+EXAMPLE: [./mongoose-mongoose.txt]
+
+mongoose.isValidObjectId(new mongoose.Types.ObjectId()); // true
+mongoose.isValidObjectId('0123456789ab'); // true
+mongoose.isValidObjectId(6); // true
+mongoose.isValidObjectId(newUser({ name: 'test' })); // true
+
+mongoose.isValidObjectId({ test: 42 }); // false
+
+--------------------------------------------------------------------------------
+
+
+MONGOOSE.PROTOTYPE.MODEL() [./mongoose-mongoose.txt]
+
+PARAMETERS:
+
+ * name«string|Function»model name or class extending Model
+ * [schema]«Schema»the schema to use.
+ * [collection]«string»name (optional, inferred from model name)
+ * [options]«object»
+    * [options.overwriteModels=false]«boolean»If true, overwrite existing models
+      with the same name to avoidOverwriteModelError
+
+RETURNS:
+
+ * «Model»The model associated withname. Mongoose will create the model if it
+   doesn't already exist.
+
+Defines a model or retrieves it.
+
+Models defined on themongooseinstance are available to all connection created by
+the samemongooseinstance.
+
+If you callmongoose.model()with twice the same name but a different schema, you
+will get anOverwriteModelError. If you callmongoose.model()with the same name
+and same schema, you'll get the same schema back.
+
+EXAMPLE: [./mongoose-mongoose.txt]
+
+const mongoose = require('mongoose');
+
+// define an Actor model with this mongoose instanceconst schema = newSchema({ name: String });
+mongoose.model('Actor', schema);
+
+// create a new connectionconst conn = mongoose.createConnection(..);
+
+// create Actor modelconstActor = conn.model('Actor', schema);
+conn.model('Actor') === Actor; // true
+conn.model('Actor', schema) === Actor; // true, same schema
+conn.model('Actor', schema, 'actors') === Actor; // true, same schema and collection name// This throws an `OverwriteModelError` because the schema is different.
+conn.model('Actor', newSchema({ name: String }));
+
+When nocollectionargument is passed, Mongoose uses the model name. If you don't
+like this behavior, either pass a collection name, usemongoose.pluralize(), or
+set your schemas collection name option.
+
+EXAMPLE: [./mongoose-mongoose.txt]
+
+const schema = newSchema({ name: String }, { collection: 'actor' });
+
+// or
+
+schema.set('collection', 'actor');
+
+// orconst collectionName = 'actor';
+const M = mongoose.model('Actor', schema, collectionName);
+
+--------------------------------------------------------------------------------
+
+
+MONGOOSE.PROTOTYPE.MODELNAMES() [./mongoose-mongoose.txt]
+
+RETURNS:
+
+ * «Array»
+
+Returns an array of model names created on this instance of Mongoose.
+
+NOTE: [./mongoose-mongoose.txt]
+
+Does not include names of models created usingconnection.model().
+
+--------------------------------------------------------------------------------
+
+
+MONGOOSE.PROTOTYPE.MONGO [./mongoose-mongoose.txt]
+
+TYPE:
+
+ * «property»
+
+Thenode-mongodb-native [https://github.com/mongodb/node-mongodb-native]driver
+Mongoose uses.
+
+--------------------------------------------------------------------------------
+
+
+MONGOOSE.PROTOTYPE.MQUERY [./mongoose-mongoose.txt]
+
+TYPE:
+
+ * «property»
+
+Themquery [https://github.com/aheckmann/mquery]query builder Mongoose uses.
+
+--------------------------------------------------------------------------------
+
+
+MONGOOSE.PROTOTYPE.NOW() [./mongoose-mongoose.txt]
+
+Mongoose uses this function to get the current time when settingtimestamps
+[./mongoose-guide.txt]. You may stub out this function using a tool likeSinon
+[https://www.npmjs.com/package/sinon]for testing.
+
+--------------------------------------------------------------------------------
+
+
+MONGOOSE.PROTOTYPE.OMITUNDEFINED() [./mongoose-mongoose.txt]
+
+PARAMETERS:
+
+ * [val]«object»the object to remove undefined keys from
+
+Takes in an object and deletes any keys from the object whose values are
+strictly equal toundefined. This function is useful for query filters because
+Mongoose treatsTestModel.find({ name: undefined })asTestModel.find({ name: null
+}).
+
+EXAMPLE: [./mongoose-mongoose.txt]
+
+const filter = { name: 'John', age: undefined, status: 'active' };
+mongoose.omitUndefined(filter); // { name: 'John', status: 'active' }
+filter; // { name: 'John', status: 'active' }awaitUserModel.findOne(mongoose.omitUndefined(filter));
+
+--------------------------------------------------------------------------------
+
+
+MONGOOSE.PROTOTYPE.OVERWRITEMIDDLEWAREARGUMENTS() [./mongoose-mongoose.txt]
+
+PARAMETERS:
+
+ * ...args«any»The new arguments to be passed to the next middleware. Pass
+   multiple arguments as a spread,notas an array.
+
+Use this function inpre()middleware to replace the arguments passed to the next
+middleware or hook.
+
+EXAMPLE: [./mongoose-mongoose.txt]
+
+// Suppose you have a schema for time in "HH:MM" string format, but you want to store it as an object { hours, minutes }consttimeStringToObject = (time) => {
+  if (typeof time !== 'string') return time;
+  const [hours, minutes] = time.split(':');
+  return { hours: parseInt(hours), minutes: parseInt(minutes) };
+};
+
+const timeSchema = newSchema({
+  hours: { type: Number, required: true },
+  minutes: { type: Number, required: true },
+});
+
+// In a pre('init') hook, replace raw string doc with custom object form
+timeSchema.pre('init', function(doc) {
+  if (typeof doc === 'string') {
+    return mongoose.overwriteMiddlewareArguments(timeStringToObject(doc));
+  }
+});
+
+// Now, initializing with a time string gets auto-converted by the hookconst userSchema = newSchema({ time: timeSchema });
+constUser = mongoose.model('User', userSchema);
+const doc = newUser({});
+doc.$init({ time: '12:30' });
+
+--------------------------------------------------------------------------------
+
+
+MONGOOSE.PROTOTYPE.OVERWRITEMIDDLEWARERESULT() [./mongoose-mongoose.txt]
+
+PARAMETERS:
+
+ * result«any»
+
+Use this function inpost()middleware to replace the result
+
+EXAMPLE: [./mongoose-mongoose.txt]
+
+schema.post('find', function(res) {
+  // Normally you have to modify `res` in place. But with// `overwriteMiddlewarResult()`, you can make `find()` return a// completely different value.return mongoose.overwriteMiddlewareResult(res.filter(doc => !doc.isDeleted));
+});
+
+--------------------------------------------------------------------------------
+
+
+MONGOOSE.PROTOTYPE.PLUGIN() [./mongoose-mongoose.txt]
+
+PARAMETERS:
+
+ * fn«Function»plugin callback
+ * [opts]«object»optional options
+
+RETURNS:
+
+ * «Mongoose»this
+
+SEE:
+
+ * plugins [./mongoose-plugins.txt]
+
+Declares a global plugin executed on all Schemas.
+
+Equivalent to calling.plugin(fn)on each Schema you create.
+
+--------------------------------------------------------------------------------
+
+
+MONGOOSE.PROTOTYPE.PLURALIZE() [./mongoose-mongoose.txt]
+
+PARAMETERS:
+
+ * [fn]«Function|null»overwrites the function used to pluralize collection names
+
+RETURNS:
+
+ * «Function,null»the current function used to pluralize collection names,
+   defaults to the legacy function frommongoose-legacy-pluralize.
+
+Getter/setter around function for pluralizing collection names.
+
+--------------------------------------------------------------------------------
+
+
+MONGOOSE.PROTOTYPE.SANITIZEFILTER() [./mongoose-mongoose.txt]
+
+PARAMETERS:
+
+ * filter«object»
+
+Sanitizes query filters againstquery selector injection attacks
+[https://thecodebarbarian.com/2014/09/04/defending-against-query-selector-injection-attacks.html]by
+wrapping any nested objects that have a property whose name starts with$in a$eq.
+
+const obj = { username: 'val', pwd: { $ne: null } };
+sanitizeFilter(obj);
+obj; // { username: 'val', pwd: { $eq: { $ne: null } } });
+
+--------------------------------------------------------------------------------
+
+
+MONGOOSE.PROTOTYPE.SET() [./mongoose-mongoose.txt]
+
+PARAMETERS:
+
+ * key«string|object»The name of the option or an object of multiple key-value
+   pairs
+ * value«string|Function|boolean»The value of the option, unused if "key" is an
+   object
+
+Sets mongoose options
+
+keycan be used as an object to set multiple options at once. If an error gets
+thrown for one option, other options will still be evaluated.
+
+EXAMPLE: [./mongoose-mongoose.txt]
+
+mongoose.set('test', value) // sets the 'test' option to `value`
+
+mongoose.set('debug', true) // enable logging collection methods + arguments to the console/file
+
+mongoose.set('debug', function(collectionName, methodName, ...methodArgs) {}); // use custom function to log collection methods + arguments
+
+mongoose.set({ debug: true, autoIndex: false }); // set multiple options at once
+
+Currently supported options are:
+
+ * allowDiskUse: Set totrueto setallowDiskUseto true to all aggregation
+   operations by default.
+ * applyPluginsToChildSchemas:trueby default. Set tofalseto skip applying global
+   plugins to child schemas
+ * applyPluginsToDiscriminators:falseby default. Set totrueto apply global
+   plugins to discriminator schemas. This typically isn't necessary because
+   plugins are applied to the base schema and discriminators copy all
+   middleware, methods, statics, and properties from the base schema.
+ * autoCreate:trueby default. Mongoose callsModel.createCollection()
+   [./mongoose-model.txt]automatically when you create a model
+   withmongoose.model()orconn.model(). This is useful for testing transactions,
+   change streams, and other features that require the collection to exist. Set
+   tofalseto disable this behavior. Connections withreadPreferenceset
+   tosecondary,secondaryPreferred, ornearestdisableautoCreate.
+ * autoIndex:trueby default. Set tofalseto disable automatic index creation for
+   all models associated with this Mongoose instance.
+ * autoSearchIndex:falseby default. Set totrueto automatically createAtlas
+   search indexes [./mongoose-guide.txt]defined in your schemas.
+ * bufferCommands: enable/disable mongoose's buffering mechanism for all
+   connections and models
+ * bufferTimeoutMS: If bufferCommands is on, this option sets the maximum amount
+   of time Mongoose buffering will wait before throwing an error. If not
+   specified, Mongoose will use 10000 (10 seconds).
+ * cloneSchemas:falseby default. Set totruetoclone()all schemas before compiling
+   into a model.
+ * createInitialConnection:trueby default. Set tofalseto disable the creation of
+   the initial default connection. If the default connection already exists,
+   Mongoose removes it only if it is disconnected and has no models.
+ * debug: Iftrue, prints the operations mongoose sends to MongoDB to the
+   console. If an object is passed, you can setcolor,shell, andtimestampoptions.
+   Iftimestampistrue, Mongoose prefixes console debug output with an ISO
+   timestamp in brackets. If a writable stream is passed, it will log to that
+   stream, without colorization. If a callback function is passed, it will
+   receive the collection name, the method name, then all arguments passed to
+   the method. For example, if you wanted to replicate the default logging, you
+   could output from the callbackMongoose:
+   ${collectionName}.${methodName}(${methodArgs.join(', ')}).
+ * forceRepopulate:trueby default. Set tofalseto preventpopulate()from
+   repopulating paths that are already populated.
+ * id: Iftrue, adds aidvirtual to all schemas unless overwritten on a per-schema
+   basis.
+ * maxTimeMS: If set, attachesmaxTimeMS
+   [https://www.mongodb.com/docs/manual/reference/operator/meta/maxTimeMS/]to
+   every query
+ * objectIdGetter:trueby default. Mongoose adds a getter to MongoDB ObjectId's
+   called_idthat returnsthisfor convenience with populate. Set this tofalseto
+   remove the getter.
+ * overwriteModels: Set totrueto default to overwriting models with the same
+   name when callingmongoose.model(), as opposed to throwing
+   anOverwriteModelError.
+ * returnDocument: Set to'before'or'after'to set the default value for
+   thereturnDocumentoption tofindOneAndUpdate(),findByIdAndUpdate(),
+   andfindOneAndReplace(). Defaults to'before', which returns the document
+   before the update was applied. Read ourfindOneAndUpdate()tutorial
+   [https://mongoosejs.com/docs/tutorials/findoneandupdate.html]for more
+   information.
+ * returnOriginal:Deprecated.UsereturnDocumentinstead. Iffalse, changes the
+   defaultreturnOriginaloption tofindOneAndUpdate(),findByIdAndUpdate,
+   andfindOneAndReplace()to false. This is equivalent to setting thenewoption
+   totrueforfindOneAndX()calls by default. Read ourfindOneAndUpdate()tutorial
+   [https://mongoosejs.com/docs/tutorials/findoneandupdate.html]for more
+   information.
+ * runValidators:falseby default. Set totrueto enableupdate validators
+   [./mongoose-validation.txt]for all validators by default.
+ * sanitizeFilter:falseby default. Set totrueto enable thesanitization of the
+   query filters [./mongoose-mongoose.txt]against query selector injection
+   attacks by wrapping any nested objects that have a property whose name starts
+   with$in a$eq.
+ * sanitizeProjection:falseby default. Set totrueto enablesanitizeProjection
+   [./mongoose-query.txt]on all queries.
+ * selectPopulatedPaths:trueby default. Set tofalseto opt out of Mongoose adding
+   all fields that youpopulate()to yourselect(). The schema-level
+   optionselectPopulatedPathsoverwrites this one.
+ * setDefaultsOnInsert:trueby default. Set tofalseto stop Mongoose from applying
+   schema defaults when an update creates a new document withupsert.
+ * strictPopulate:trueby default. Set tofalseto allow populating paths that
+   aren't in the schema.
+ * strictQuery:falseby default. May befalse,true, or'throw'. Sets the
+   defaultstrictQuery [./mongoose-guide.txt]mode for schemas.
+ * strict:trueby default, may befalse,true, or'throw'. Sets the default strict
+   mode for schemas.
+ * strictRead:falseby default. May befalse,true, or'throw'. Sets the
+   defaultstrictRead [./mongoose-guide.txt]mode for schemas.
+ * timestamps.createdAt.immutable:trueby default. Iffalse, it will change
+   thecreatedAtfield to beimmutable: false [./mongoose-schematype.txt]which
+   means you can update thecreatedAt
+ * toJSON:{ transform: true, flattenDecimals: true }by default. Overwrites
+   default objects totoJSON() [./mongoose-document.txt], for determining how
+   Mongoose documents get serialized byJSON.stringify()
+ * toObject:{ transform: true, flattenDecimals: true }by default. Overwrites
+   default objects totoObject() [./mongoose-document.txt]
+ * transactionAsyncLocalStorage:falseby default. Iftrue, Mongoose will
+   automatically pass thesessionto any operation executing within a transaction
+   executor function. Seetransaction AsyncLocalStorage documentation
+   [./mongoose-transactions.txt]
+ * translateAliases:falseby default. Iftrue, Mongoose will automatically
+   translate aliases to their original paths before sending the query to
+   MongoDB.
+ * updatePipeline:falseby default. Iftrue, allows passing update pipelines
+   (arrays) to update operations by default without explicitly
+   settingupdatePipeline: truein each query.
+
+--------------------------------------------------------------------------------
+
+
+MONGOOSE.PROTOTYPE.SETDRIVER() [./mongoose-mongoose.txt]
+
+Overwrites the current driver used by this Mongoose instance. A driver is a
+Mongoose-specific interface that defines functions likefind().
+
+--------------------------------------------------------------------------------
+
+
+MONGOOSE.PROTOTYPE.SKIPMIDDLEWAREFUNCTION() [./mongoose-mongoose.txt]
+
+PARAMETERS:
+
+ * result«any»
+
+Use this function inpre()middleware to skip calling the wrapped function.
+
+EXAMPLE: [./mongoose-mongoose.txt]
+
+schema.pre('save', function() {
+  // Will skip executing `save()`, but will execute post hooks as if// `save()` had executed with the result `{ matchedCount: 0 }`return mongoose.skipMiddlewareFunction({ matchedCount: 0 });
+});
+
+--------------------------------------------------------------------------------
+
+
+MONGOOSE.PROTOTYPE.STARTSESSION() [./mongoose-mongoose.txt]
+
+PARAMETERS:
+
+ * [options]«object»see themongodb driver options
+   [https://mongodb.github.io/node-mongodb-native/7.0/classes/MongoClient.html#startSession]
+    * [options.causalConsistency=true]«boolean»set to false to disable causal
+      consistency
+
+RETURNS:
+
+ * «Promise<ClientSession>»promise that resolves to a MongoDB
+   driverClientSession
+
+Starts aMongoDB session
+[https://www.mongodb.com/docs/manual/reference/server-sessions/]for benefits
+like causal consistency,retryable writes
+[https://www.mongodb.com/docs/manual/core/retryable-writes/], andtransactions
+[https://thecodebarbarian.com/a-node-js-perspective-on-mongodb-4-transactions.html].
+
+Callingmongoose.startSession()is equivalent to
+callingmongoose.connection.startSession(). Sessions are scoped to a connection,
+so callingmongoose.startSession()starts a session on thedefault mongoose
+connection [./mongoose-mongoose.txt].
+
+--------------------------------------------------------------------------------
+
+
+MONGOOSE.PROTOTYPE.SYNCINDEXES() [./mongoose-mongoose.txt]
+
+PARAMETERS:
+
+ * options«object»
+ * options.continueOnError«boolean»falseby default. If set totrue, mongoose will
+   not throw an error if one model syncing failed, and will return an object
+   where the keys are the names of the models, and the values are the
+   results/errors for each model.
+
+RETURNS:
+
+ * «Promise»Returns a Promise, when the Promise resolves the value is a list of
+   the dropped indexes.
+
+Syncs all the indexes for the models registered with this connection.
+
+--------------------------------------------------------------------------------
+
+
+MONGOOSE.PROTOTYPE.TRUSTED() [./mongoose-mongoose.txt]
+
+PARAMETERS:
+
+ * obj«object»
+
+TellssanitizeFilter()to skip the given object when filtering out potentialquery
+selector injection attacks
+[https://thecodebarbarian.com/2014/09/04/defending-against-query-selector-injection-attacks.html].
+Use this method when you have a known query selector that you want to use.
+
+const obj = { username: 'val', pwd: trusted({ $type: 'string', $eq: 'my secret' }) };
+sanitizeFilter(obj);
+
+// Note that `sanitizeFilter()` did not add `$eq` around `$type`.
+obj; // { username: 'val', pwd: { $type: 'string', $eq: 'my secret' } });
+
+--------------------------------------------------------------------------------
+
+
+MONGOOSE.PROTOTYPE.VERSION [./mongoose-mongoose.txt]
+
+TYPE:
+
+ * «property»
+
+The Mongoose version
+
+EXAMPLE: [./mongoose-mongoose.txt]
+
+console.log(mongoose.version); // '5.x.x'

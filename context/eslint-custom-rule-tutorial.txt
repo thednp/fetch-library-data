@@ -1,0 +1,577 @@
+CUSTOM RULE TUTORIAL
+
+
+TABLE OF CONTENTS
+
+ 1.  Why Create a Custom Rule? [./eslint-custom-rule-tutorial.txt]
+ 2.  Prerequisites [./eslint-custom-rule-tutorial.txt]
+ 3.  The Custom Rule [./eslint-custom-rule-tutorial.txt]
+ 4.  Step 1: Set up Your Project [./eslint-custom-rule-tutorial.txt]
+ 5.  Step 2: Stub Out the Rule File [./eslint-custom-rule-tutorial.txt]
+ 6.  Step 3: Add Rule Metadata [./eslint-custom-rule-tutorial.txt]
+ 7.  Step 4: Add Rule Visitor Methods [./eslint-custom-rule-tutorial.txt]
+ 8.  Step 5: Set up Testing [./eslint-custom-rule-tutorial.txt]
+ 9.  Step 6: Write the Test [./eslint-custom-rule-tutorial.txt]
+ 10. Step 7: Bundle the Custom Rule in a Plugin
+     [./eslint-custom-rule-tutorial.txt]
+ 11. Step 8: Use the Plugin Locally [./eslint-custom-rule-tutorial.txt]
+ 12. Step 9: Publish the Plugin [./eslint-custom-rule-tutorial.txt]
+ 13. Step 10: Use the Published Custom Rule [./eslint-custom-rule-tutorial.txt]
+ 14. Summary [./eslint-custom-rule-tutorial.txt]
+ 15. View the Tutorial Code [./eslint-custom-rule-tutorial.txt]
+
+This tutorial covers how to create a custom rule for ESLint and distribute it
+with a plugin.
+
+You can create custom rules to validate if your code meets a certain
+expectation, and determine what to do if it does not meet that expectation.
+Plugins package custom rules and other configuration, allowing you to easily
+share and reuse them in different projects.
+
+To learn more about custom rules and plugins refer to the following
+documentation:
+
+ * Custom Rules [./eslint-custom-rules.txt]
+ * Plugins [./eslint-plugins-2.txt]
+
+
+WHY CREATE A CUSTOM RULE?
+
+Create a custom rule if the ESLintbuilt-in rules [./eslint-rules-2.txt]and
+community-published custom rules do not meet your needs. You might create a
+custom rule to enforce a best practice for your company or project, prevent a
+particular bug from recurring, or ensure compliance with a style guide.
+
+Before creating a custom rule that isn’t specific to your company or project,
+it’s worth searching the web to see if someone has published a plugin with a
+custom rule that solves your use case. It’s quite possible the rule may already
+exist.
+
+
+PREREQUISITES
+
+Before you begin, make sure you have the following installed in your development
+environment:
+
+ * Node.js [https://nodejs.org/en/download/]
+ * npm [https://www.npmjs.com/]
+
+This tutorial also assumes that you have a basic understanding of ESLint and
+ESLint rules.
+
+
+THE CUSTOM RULE
+
+The custom rule in this tutorial requires that allconstvariables namedfooare
+assigned the string literal"bar". The rule is defined in the
+fileenforce-foo-bar.js. The rule also suggests replacing any other value
+assigned toconst foowith"bar".
+
+For example, say you had the followingfoo.jsfile:
+
+// foo.jsconst foo ="baz123";
+
+Copy code to clipboard
+
+Running ESLint with the rule would flag"baz123"as an incorrect value for
+variablefoo. If ESLint is running in autofix mode, then ESLint would fix the
+file to contain the following:
+
+// foo.jsconst foo ="bar";
+
+Copy code to clipboard
+
+
+STEP 1: SET UP YOUR PROJECT
+
+First, create a new project for your custom rule. Create a new directory,
+initiate a new npm project in it, and create a new file for the custom rule:
+
+mkdir eslint-custom-rule-example # create directorycd eslint-custom-rule-example # enter the directorynpm init -y# init new npm projecttouch enforce-foo-bar.js # create file enforce-foo-bar.js
+
+Copy code to clipboard
+
+
+STEP 2: STUB OUT THE RULE FILE
+
+In theenforce-foo-bar.jsfile, add some scaffolding for theenforce-foo-barcustom
+rule. Also, add ametaobject with some basic information about the rule.
+
+// enforce-foo-bar.js
+
+module.exports ={meta:{// TODO: add metadata},create(context){return{// TODO: add callback function(s)};},};
+
+Copy code to clipboard
+
+
+STEP 3: ADD RULE METADATA
+
+Before writing the rule, add some metadata to the rule object. ESLint uses this
+information when running the rule.
+
+Start by exporting an object with ametaproperty containing the rule’s metadata,
+such as the rule type, documentation, and fixability. In this case, the rule
+type is “problem,” the description is “Enforce that a variable namedfoocan only
+be assigned a value of ‘bar’.”, and the rule is fixable by modifying the code.
+
+Because this rule targets JavaScript, we also addlanguages: ["js/js"]to declare
+that it only applies to the built-in JavaScript language. ESLint will throw an
+error if this rule is enabled for a non-JavaScript language.
+
+// enforce-foo-bar.js
+
+module.exports ={meta:{type:"problem",docs:{description:"Enforce that a variable named `foo` can only be assigned a value of 'bar'.",},fixable:"code",schema:[],languages:["js/js"],},create(context){return{// TODO: add callback function(s)};},};
+
+Copy code to clipboard
+
+To learn more about rule metadata, refer toRule Structure
+[./eslint-custom-rules.txt].
+
+
+STEP 4: ADD RULE VISITOR METHODS
+
+Define the rule’screatefunction, which accepts acontextobject and returns an
+object with a property for each syntax node type you want to handle. In this
+case, you want to handleVariableDeclaratornodes. You can choose anyESTree node
+type [https://github.com/estree/estree]orselector [selectors].
+
+Tip
+
+You can view the AST for any JavaScript code usingCode Explorer
+[https://explorer.eslint.org]. This is helpful in determining the type of nodes
+you’d like to target.
+
+Inside theVariableDeclaratorvisitor method, check if the node represents
+aconstvariable declaration, if its name isfoo, and if it’s not assigned to the
+string"bar". You do this by evaluating thenodepassed to
+theVariableDeclarationmethod.
+
+If theconst foodeclaration is assigned a value of"bar", then the rule does
+nothing. Ifconst foois notassigned a value of"bar", thencontext.report()reports
+an error to ESLint. The error report includes information about the error and
+how to fix it.
+
+// enforce-foo-bar.js
+
+module.exports ={meta:{type:"problem",docs:{description:"Enforce that a variable named `foo` can only be assigned a value of 'bar'."},fixable:"code",schema:[],languages:["js/js"]},create(context){return{// Performs action in the function on every variable declaratorVariableDeclarator(node){// Check if a `const` variable declarationif(node.parent.kind ==="const"){// Check if variable name is `foo`if(node.id.type ==="Identifier"&& node.id.name ==="foo"){// Check if value of variable is "bar"if(node.init && node.init.type ==="Literal"&& node.init.value !=="bar"){/*
+                             * Report error to ESLint. Error message uses
+                             * a message placeholder to include the incorrect value
+                             * in the error message.
+                             * Also includes a `fix(fixer)` function that replaces
+                             * any values assigned to `const foo` with "bar".
+                             */
+                            context.report({
+                                node,message:'Value other than "bar" assigned to `const foo`. Unexpected value: {{ notBar }}.',data:{notBar: node.init.value
+                                },fix(fixer){return fixer.replaceText(node.init,'"bar"');}});}}}}};}};
+
+Copy code to clipboard
+
+
+STEP 5: SET UP TESTING
+
+With the rule written, you can test it to make sure it’s working as expected.
+
+ESLint provides the built-inRuleTester [./eslint-nodejs-api.txt]class to test
+rules. You do not need to use third-party testing libraries to test ESLint
+rules, butRuleTesterworks seamlessly with tools like Mocha and Jest.
+
+Next, create the file for the tests,enforce-foo-bar.test.js:
+
+touch enforce-foo-bar.test.js
+
+
+Copy code to clipboard
+
+You will use theeslintpackage in the test file. Install it as a development
+dependency:
+
+npmyarnpnpmbun
+
+
+NPM
+
+npminstall --save-dev eslint
+
+
+Copy code to clipboard
+
+
+
+
+YARN
+
+yarnadd--dev eslint
+
+
+Copy code to clipboard
+
+
+PNPM
+
+pnpmadd --save-dev eslint
+
+
+Copy code to clipboard
+
+
+BUN
+
+bun add--dev eslint
+
+
+Copy code to clipboard
+
+And add a test script to yourpackage.jsonfile to run the tests:
+
+// package.json{// ...other configuration"scripts":{"test":"node enforce-foo-bar.test.js"},// ...other configuration}
+
+Copy code to clipboard
+
+
+STEP 6: WRITE THE TEST
+
+To write the test usingRuleTester, import the class and your custom rule into
+theenforce-foo-bar.test.jsfile.
+
+TheRuleTester#run()method tests the rule against valid and invalid test cases.
+If the rule fails to pass any of the test scenarios, this method throws an
+error.RuleTesterrequires that at least one valid and one invalid test scenario
+be present.
+
+// enforce-foo-bar.test.jsconst{ RuleTester }=require("eslint");const fooBarRule =require("./enforce-foo-bar");const ruleTester =newRuleTester({// Must use at least ecmaVersion 2015 because// that's when `const` variables were introduced.languageOptions:{ecmaVersion:2015},});// Throws error if the tests in ruleTester.run() do not pass
+ruleTester.run("enforce-foo-bar",// rule name
+	fooBarRule,// rule code{// checks// 'valid' checks cases that should passvalid:[{code:"const foo = 'bar';",},],// 'invalid' checks cases that should not passinvalid:[{code:"const foo = 'baz';",output:'const foo = "bar";',errors:1,},],},);
+
+console.log("All tests passed!");
+
+Copy code to clipboard
+
+Run the test with the following command:
+
+npmtest
+
+Copy code to clipboard
+
+If the test passes, you should see the following in your console:
+
+All tests passed!
+
+Copy code to clipboard
+
+
+STEP 7: BUNDLE THE CUSTOM RULE IN A PLUGIN
+
+Now that you’ve written the custom rule and validated that it works, you can
+include it in a plugin. Using a plugin, you can share the rule in an npm package
+to use in other projects.
+
+Create the file for the plugin:
+
+touch eslint-plugin-example.js
+
+
+Copy code to clipboard
+
+And now write the plugin code. Plugins are just exported JavaScript objects. To
+include a rule in a plugin, include it in the plugin’srulesobject, which
+contains key-value pairs of rule names and their source code.
+
+To learn more about creating plugins, refer toCreate Plugins
+[./eslint-plugins-2.txt].
+
+// eslint-plugin-example.jsconst fooBarRule =require("./enforce-foo-bar");const plugin ={rules:{"enforce-foo-bar": fooBarRule }};
+module.exports = plugin;
+
+Copy code to clipboard
+
+
+STEP 8: USE THE PLUGIN LOCALLY
+
+You can use a locally defined plugin to execute the custom rule in your project.
+To use a local plugin, specify the path to the plugin in thepluginsproperty of
+your ESLint configuration file.
+
+You might want to use a locally defined plugin in one of the following
+scenarios:
+
+ * You want to test the plugin before publishing it to npm.
+ * You want to use a plugin, but do not want to publish it to npm.
+
+Before you can add the plugin to the project, create an ESLint configuration for
+your project using aflat configuration file
+[./eslint-configuration-files.txt],eslint.config.js:
+
+touch eslint.config.js
+
+
+Copy code to clipboard
+
+Then, add the following code toeslint.config.js:
+
+// eslint.config.js"use strict";// Import the `defineConfig` helper functionconst{ defineConfig }=require("eslint/config");// Import the ESLint plugin locallyconst eslintPluginExample =require("./eslint-plugin-example");
+
+module.exports =defineConfig([{files:["**/*.js"],languageOptions:{sourceType:"commonjs",ecmaVersion:"latest",},// Using the eslint-plugin-example plugin defined locallyplugins:{example: eslintPluginExample },rules:{"example/enforce-foo-bar":"error",},},]);
+
+Copy code to clipboard
+
+Before you can test the rule, you must create a file to test the rule on.
+
+Create a fileexample.js:
+
+touch example.js
+
+
+Copy code to clipboard
+
+Add the following code toexample.js:
+
+// example.jsfunctioncorrectFooBar(){const foo ="bar";}functionincorrectFoo(){const foo ="baz";// Problem!}
+
+Copy code to clipboard
+
+Now you’re ready to test the custom rule with the locally defined plugin.
+
+Run ESLint onexample.js:
+
+npmyarnpnpmbun
+
+
+NPM
+
+npx eslint example.js 
+
+
+Copy code to clipboard
+
+
+YARN
+
+yarn dlx eslint example.js 
+
+
+Copy code to clipboard
+
+
+PNPM
+
+pnpm dlx eslint example.js 
+
+
+Copy code to clipboard
+
+
+BUN
+
+bunx eslint example.js 
+
+
+Copy code to clipboard
+
+This produces the following output in the terminal:
+
+/<path-to-directory>/eslint-custom-rule-example/example.js
+  8:11  error  Value other than "bar" assigned to `const foo`. Unexpected value: baz  example/enforce-foo-bar
+
+✖ 1 problem (1 error, 0 warnings)
+  1 error and 0 warnings potentially fixable with the `--fix` option.
+
+
+Copy code to clipboard
+
+
+STEP 9: PUBLISH THE PLUGIN
+
+To publish a plugin containing a rule to npm, you need to configure
+thepackage.json. Add the following in the corresponding fields:
+
+ 1. "name": A unique name for the package. No other package on npm can have the
+    same name.
+ 2. "main": The relative path to the plugin file. Following this example, the
+    path is"eslint-plugin-example.js".
+ 3. "description": A description of the package that’s viewable on npm.
+ 4. "peerDependencies": Add"eslint": ">=10.0.0"as a peer dependency. Any version
+    greater than or equal to that is necessary to use the plugin.
+    Declaringeslintas a peer dependency requires that users add the package to
+    the project separately from the plugin.
+ 5. "keywords": Include the standard keywords["eslint", "eslintplugin",
+    "eslint-plugin"]to make the package easy to find. You can add any other
+    keywords that might be relevant to your plugin as well.
+
+A complete annotated example of what a plugin’spackage.jsonfile should look
+like:
+
+// package.json{// Name npm package.// Add your own package name. eslint-plugin-example is taken!"name":"eslint-plugin-example","version":"1.0.0","description":"ESLint plugin for enforce-foo-bar rule.","main":"eslint-plugin-example.js",// plugin entry point"scripts":{"test":"node enforce-foo-bar.test.js"},// Add eslint>=10.0.0 as a peer dependency."peerDependencies":{"eslint":">=10.0.0"},// Add these standard keywords to make plugin easy to find!"keywords":["eslint","eslintplugin","eslint-plugin"],"author":"","license":"ISC","devDependencies":{"eslint":"^10.0.0"}}
+
+Copy code to clipboard
+
+To publish the package, runnpm publishand follow the CLI prompts.
+
+You should see the package live on npm!
+
+
+STEP 10: USE THE PUBLISHED CUSTOM RULE
+
+Next, you can use the published plugin.
+
+Run the following command in your project to download the package:
+
+npmyarnpnpmbun
+
+
+NPM
+
+# Add your package name herenpminstall --save-dev eslint-plugin-example
+
+
+Copy code to clipboard
+
+
+
+
+YARN
+
+# Add your package name hereyarnadd--dev eslint-plugin-example
+
+
+Copy code to clipboard
+
+
+PNPM
+
+# Add your package name herepnpmadd --save-dev eslint-plugin-example
+
+
+Copy code to clipboard
+
+
+BUN
+
+# Add your package name here
+bun add--dev eslint-plugin-example
+
+
+Copy code to clipboard
+
+Update theeslint.config.jsto use the packaged version of the plugin:
+
+// eslint.config.js"use strict";// Import the plugin downloaded from npmconst eslintPluginExample =require("eslint-plugin-example");// ... rest of configuration
+
+Copy code to clipboard
+
+Now you’re ready to test the custom rule.
+
+Run ESLint on theexample.jsfile you created in step 8, now with the downloaded
+plugin:
+
+npmyarnpnpmbun
+
+
+NPM
+
+npx eslint example.js 
+
+
+Copy code to clipboard
+
+
+YARN
+
+yarn dlx eslint example.js 
+
+
+Copy code to clipboard
+
+
+PNPM
+
+pnpm dlx eslint example.js 
+
+
+Copy code to clipboard
+
+
+BUN
+
+bunx eslint example.js 
+
+
+Copy code to clipboard
+
+This produces the following output in the terminal:
+
+/<path-to-directory>/eslint-custom-rule-example/example.js
+  8:11  error  Value other than "bar" assigned to `const foo`. Unexpected value: baz  example/enforce-foo-bar
+
+✖ 1 problem (1 error, 0 warnings)
+  1 error and 0 warnings potentially fixable with the `--fix` option.
+
+
+Copy code to clipboard
+
+As you can see in the above message, you can actually fix the issue with
+the--fixflag, correcting the variable assignment to be"bar".
+
+Run ESLint again with the--fixflag:
+
+npmyarnpnpmbun
+
+
+NPM
+
+npx eslint example.js --fix
+
+Copy code to clipboard
+
+
+YARN
+
+yarn dlx eslint example.js --fix
+
+Copy code to clipboard
+
+
+PNPM
+
+pnpm dlx eslint example.js --fix
+
+Copy code to clipboard
+
+
+BUN
+
+bunx eslint example.js --fix
+
+Copy code to clipboard
+
+There is no error output in the terminal when you run this, but you can see the
+fix applied inexample.js. You should see the following:
+
+// example.js// ... rest of filefunctionincorrectFoo(){const foo ="bar";// Fixed!}
+
+Copy code to clipboard
+
+
+SUMMARY
+
+In this tutorial, you’ve made a custom rule that requires allconstvariables
+namedfooto be assigned the string"bar"and suggests replacing any other value
+assigned toconst foowith"bar". You’ve also added the rule to a plugin, and
+published the plugin on npm.
+
+Through doing this, you’ve learned the following practices which you can apply
+to create other custom rules and plugins:
+
+ 1. Creating a custom ESLint rule
+ 2. Testing the custom rule
+ 3. Bundling the rule in a plugin
+ 4. Publishing the plugin
+ 5. Using the rule from the plugin
+
+
+VIEW THE TUTORIAL CODE
+
+You can view theannotated source code for the tutorial
+[https://github.com/eslint/eslint/tree/main/docs/_examples/custom-rule-tutorial-code].
+
+Edit this page
+[https://github.com/eslint/eslint/edit/main/docs/./src/extend/custom-rule-tutorial.md]

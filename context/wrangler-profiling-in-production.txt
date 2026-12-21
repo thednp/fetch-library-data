@@ -1,0 +1,316 @@
+1. Home [./wrangler-index.txt]
+ 2. /Workers [./wrangler-workers.txt]
+ 3. /Observability [./wrangler-observability.txt]
+ 4. /Profiling in production
+
+
+PROFILING IN PRODUCTION
+
+Last updatedNov 23, 2026Copy as MarkdownView as Markdown [index.md]Agent setup
+[./wrangler-agent-setup.txt]
+OverviewChoose a profile typePrepare trafficEnable source mapsCapture a
+profileUse dashboardUse Cloudflare CLIUse APIInspect the resultsDownload the
+captureLimits
+
+
+Capture CPU and allocation profiles for deployedWorkers
+[./wrangler-workers.txt]andDurable Objects
+[https://developers.cloudflare.com/durable-objects/]using the Cloudflare
+dashboard,Cloudflare CLI [https://developers.cloudflare.com/cf/](command-line
+interface), or the Cloudflare API. Use profiles to find expensive functions and
+allocating code.
+
+To profile a branch before it reaches production, refer toProfile a Preview
+[./wrangler-test-and-debug.txt].
+
+
+CHOOSE A PROFILE TYPE
+
+./wrangler-profiling-in-production.txt
+
+Use aCPUprofile to identify functions that consume CPU time. This is the default
+profile type.
+
+Use aHeapprofile to identify code that allocates memory. It collects a stack
+trace every 512 kB of memory allocated during capture, recording the chain of
+function calls responsible for each sampled allocation.
+
+A Heap profile measures allocations, not retained memory. It is not a heap
+snapshot and does not show whether allocated memory remains live.
+
+
+PREPARE TRAFFIC
+
+./wrangler-profiling-in-production.txt
+
+Your Worker or Durable Object instance needs traffic before and during the
+capture. Capture targets a recently active, already-loadedisolate
+[./wrangler-how-workers-works.txt], rather than starting a new invocation.
+
+Send requests that exercise the code you want to investigate. Capturing a
+profile does not invoke your code for you.
+
+The historical log time range and filters do not control capture. A profile
+records activity during the selected capture duration, not past requests shown
+in logs.
+
+
+ENABLE SOURCE MAPS
+
+./wrangler-profiling-in-production.txt
+
+Enable source maps before capturing a profile so the flamegraph shows readable
+function names and file locations instead of minified code. If your Worker
+bundles and minifies code, frames without source maps reference the minified
+bundle and are difficult to read.
+
+Wrangler uploads source maps by default from Wrangler 4.150.0. On earlier
+versions, setupload_source_mapstotruein yourWrangler configuration
+[./wrangler-configuration-8.txt], then deploy your Worker. Refer toSource maps
+and stack traces [./wrangler-source-maps.txt]for details.
+
+
+CAPTURE A PROFILE
+
+./wrangler-profiling-in-production.txt
+
+
+USE DASHBOARD
+
+./wrangler-profiling-in-production.txt
+
+PROFILE A WORKER
+
+./wrangler-profiling-in-production.txt
+
+ 1. In the Cloudflare dashboard, go toWorkers & Pagesand select your Worker:
+    
+    Go toWorkers & Pages ↗
+    [https://dash.cloudflare.com/?to=/:account/workers-and-pages]
+
+ 2. SelectObservability. In the view dropdown, selectFlamegraph.
+
+ 3. InProfile type, selectCPUorHeap.
+
+ 4. InDuration (ms), enter a capture duration from 1000 to 50000 milliseconds.
+    The default is 10000 milliseconds.
+
+ 5. InVersion, selectLatestor a version in the active deployment.
+
+ 6. SelectCapture profile. The button displaysCapturing...while capture is in
+    progress.
+
+PROFILE A DURABLE OBJECT
+
+./wrangler-profiling-in-production.txt
+
+ 1. In the Cloudflare dashboard, go toDurable Objects:
+    
+    Go toDurable Objects ↗
+    [https://dash.cloudflare.com/?to=/:account/workers/durable-objects]
+
+ 2. Select your namespace, then select the target instance.
+
+ 3. SelectObservability. In the view dropdown, selectFlamegraph.
+
+ 4. InProfile type, selectCPUorHeap.
+
+ 5. InDuration (ms), enter a capture duration from 1000 to 50000 milliseconds.
+    The default is 10000 milliseconds.
+
+ 6. InVersion, selectLatestor a version in the active deployment.
+
+ 7. SelectCapture profile. The button displaysCapturing...while capture is in
+    progress.
+
+When capture completes, the dashboard displays the profile as a flamegraph.
+
+
+USE CLOUDFLARE CLI
+
+./wrangler-profiling-in-production.txt
+
+Installcfand sign in [https://developers.cloudflare.com/cf/get-started/]before
+capturing a profile. To select the target account, refer toSelect an account
+[https://developers.cloudflare.com/cf/get-started/#select-an-account].
+
+Run the following to see all the available options for the profiling command:
+
+cf workers versions profile --help
+
+The command requires a positional version identifier and--worker.
+Uselatest-deployed, a version's universally unique identifier (UUID), or a UUID
+prefix of at least eight characters.
+
+latest-deployedprofiles a version in the active deployment. When traffic is
+split, versions are tried in traffic-share order until one has a loaded isolate.
+To profile a specific version, replacelatest-deployedin the examples with that
+version's identifier.
+
+Set--duration-msto a value from1000to50000milliseconds. For either Workers or
+Durable Objects, use--profile-type cpufor CPU profiles or--profile-type heapfor
+allocation profiles.
+
+The command writes raw binary pprof data to standard output.
+
+PROFILE A WORKER
+
+./wrangler-profiling-in-production.txt
+
+ 1. Set$WORKER_IDto your Worker ID or name.
+
+ 2. Ensure there is consistent traffic to the Worker running the selected
+    version.
+
+ 3. Capture a CPU profile for 5 seconds and save it toworker-cpu.pprof:
+    
+    cf workers versions profile latest-deployed \  --worker "$WORKER_ID" \  --duration-ms 5000 \  --profile-type cpu > worker-cpu.pprof
+
+PROFILE A DURABLE OBJECT
+
+./wrangler-profiling-in-production.txt
+
+ 1. Set$WORKER_IDto the ID or name of the Worker that owns your Durable Object
+    namespace, not a Worker that only calls it through a binding.
+    
+    Set$NAMESPACE_IDto the namespace ID and$DURABLE_OBJECT_IDto theinstance ID
+    [https://developers.cloudflare.com/durable-objects/api/id/], a 64-character
+    hexadecimal string.
+
+ 2. Ensure there is consistent traffic to the target instance. Ensure it is
+    active and running the selected Worker version.
+
+ 3. Capture a heap profile for 5 seconds and save it
+    todurable-object-heap.pprof. Pass both--namespace-idand--actor-idto target
+    that exact instance:
+    
+    cf workers versions profile latest-deployed \  --worker "$WORKER_ID" \  --duration-ms 5000 \  --profile-type heap \  --namespace-id "$NAMESPACE_ID" \  --actor-id "$DURABLE_OBJECT_ID" > durable-object-heap.pprof
+
+
+USE API
+
+./wrangler-profiling-in-production.txt
+
+Use an API token withWorkers Scripts Readpermission or theContent
+Read-OnlyWorkers role [./wrangler-workers-4.txt]. Set$CLOUDFLARE_API_TOKENto
+your token and$ACCOUNT_IDto your account ID.
+
+latest-deployedprofiles a version in the active deployment. When traffic is
+split, versions are tried in traffic-share order until one has a loaded isolate.
+To profile a specific version, replacelatest-deployedin the URL with that
+version's UUID.
+
+The selected version must be loaded and running, with traffic during capture.
+The API returns a gzip-compressed pprof profile.
+
+Use these fields in the request body:
+
+FIELD          MEANING
+duration_ms    Required integer from1000to50000milliseconds.
+profile_type   Optional:cpu(default) orheap.
+namespace_id   Durable Object namespace ID. Required together
+               withactor_idfor a Durable Object capture.
+actor_id       Durable Objectinstance ID
+               [https://developers.cloudflare.com/durable-objects/api/id/],
+               a 64-character hexadecimal string. Required together
+               withnamespace_idfor a Durable Object capture.
+
+PROFILE A WORKER
+
+./wrangler-profiling-in-production.txt
+
+ 1. Set$WORKER_IDto your Worker ID or name.
+
+ 2. Send traffic to the Worker running the requested version.
+
+ 3. Send aPOSTrequest to capture the profile. This example captures a CPU
+    profile for 10 seconds and saves it toworker-cpu.pprof.gz.
+    
+    curl --fail --silent --show-error --request POST \  "https://api.cloudflare.com/client/v4/accounts/$ACCOUNT_ID/workers/workers/$WORKER_ID/versions/latest-deployed/profile" \  --header "Authorization: Bearer $CLOUDFLARE_API_TOKEN" \  --header "Content-Type: application/json" \  --data '{    "duration_ms": 10000  }' \  --output worker-cpu.pprof.gz
+
+PROFILE A DURABLE OBJECT
+
+./wrangler-profiling-in-production.txt
+
+ 1. Set$WORKER_IDto the ID or name of the Worker that owns your Durable Object
+    namespace, not a Worker that only calls it through a binding.
+    
+    Set$NAMESPACE_IDto the namespace ID and$DURABLE_OBJECT_IDto the instance ID,
+    a 64-character hexadecimal string.
+
+ 2. Send traffic to the target instance. Ensure it is active and running the
+    requested Worker version.
+
+ 3. Send aPOSTrequest with bothnamespace_idandactor_id. This example captures a
+    heap profile for 10 seconds and saves it todurable-object-heap.pprof.gz.
+    
+    To capture a CPU profile, changeprofile_typetocpu.
+    
+    curl --fail --silent --show-error --request POST \  "https://api.cloudflare.com/client/v4/accounts/$ACCOUNT_ID/workers/workers/$WORKER_ID/versions/latest-deployed/profile" \  --header "Authorization: Bearer $CLOUDFLARE_API_TOKEN" \  --header "Content-Type: application/json" \  --data "{    \"duration_ms\": 10000,    \"profile_type\": \"heap\",    \"namespace_id\": \"$NAMESPACE_ID\",    \"actor_id\": \"$DURABLE_OBJECT_ID\"  }" \  --output durable-object-heap.pprof.gz
+
+
+INSPECT THE RESULTS
+
+./wrangler-profiling-in-production.txt
+
+In the dashboard flamegraph, each frame represents a function in the captured
+call stacks. Callers appear above their callees, the functions they call.
+
+Frame width is proportional to CPU time or allocated memory, depending on the
+profile type. The graph is not a timeline: horizontal position does not indicate
+when a function ran.
+
+Select a frame to focus on its subtree. Use the breadcrumbs to return to a
+parent frame, orAll framesto reset the view.
+
+UseSearch framesto find function names or source locations. Switch toTableto
+compare these values:
+
+VALUE                MEANING
+Self                 CPU time or allocated memory attributed to the frame,
+                     excluding descendants
+Total                CPU time or allocated memory attributed to the frame and its
+                     descendants
+Percent of profile   Share of the whole capture
+
+Percentages remain relative to the whole capture, even when you focus on a
+subtree.
+
+
+DOWNLOAD THE CAPTURE
+
+./wrangler-profiling-in-production.txt
+
+Use pprof-compatible tools to inspect profiles captured through the CLI, API, or
+dashboard. In the dashboard, selectDownload profileto download the raw pprof
+profile.
+
+
+LIMITS
+
+./wrangler-profiling-in-production.txt
+
+Capture requests are rate limited, and the API returns HTTP429when you exceed
+the limit. Wait before retrying, and follow theRetry-Afterheader when present.
+
+The API can also return these error messages:
+
+ERROR MESSAGE                                              MEANING OR ACTION
+No recent executions were found for this Worker.           Send traffic to the selected Worker version or target
+                                                           Durable Object instance, then retry capture.
+The Worker has no loaded isolate in its recent execution   Send traffic to the target version or Durable Object
+locations.                                                 instance, then retry capture.
+Worker profiling is unavailable in this environment.       Profiling is unavailable in the target environment.
+This Worker does not support runtime profiling.            The selected Worker does not support profiling.
+The Worker runtime could not start profiling. Please try   Retry capture.
+again.
+
+PreviousErrors and exceptions [./wrangler-errors.txt]NextSource maps and stack
+traces [./wrangler-source-maps.txt]
+
+Was this helpful?
+
+YesNo
+Edit page
+[https://github.com/cloudflare/cloudflare-docs/edit/production/src/content/docs/workers/observability/profiling-in-production.mdx]Report
+issue [https://github.com/cloudflare/cloudflare-docs/issues/new/choose]

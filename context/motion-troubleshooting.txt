@@ -1,0 +1,109 @@
+TROUBLESHOOTING
+
+Errors and warnings happen. Find the message, understand the cause, and get back
+to building.
+
+Filter troubleshooting entries20/20
+>Errors15
+ * ERRCustom component ref is not an elementmotion.create() components must
+   forward their ref to a HTML or SVG element
+   [https://motion.dev/troubleshooting/custom-component-ref]
+ * ERRdragConstraints ref not hydratedIf `dragConstraints` is set as a React
+   ref, that ref must be passed to another component's `ref` prop.
+   [https://motion.dev/troubleshooting/drag-constraints-ref]
+ * ERRIncorrect cubic bezier lengthCubic bezier arrays must contain four
+   numerical values. [https://motion.dev/troubleshooting/cubic-bezier-length]
+ * ERRInvalid easing typeInvalid easing type '${definition}'
+   [https://motion.dev/troubleshooting/invalid-easing-type]
+ * ERRLazy strict modeYou have rendered a `motion` component within a
+   `LazyMotion` component. This will break tree shaking. Import and render a `m`
+   component instead. [https://motion.dev/troubleshooting/lazy-strict-mode]
+ * ERRMax CSS variable depthMax CSS variable fallback depth detected in property
+   "${current}". This may indicate a circular fallback dependency.
+   [https://motion.dev/troubleshooting/max-css-var-depth]
+ * ERRMini animate() doesn't support type: "spring"Mini animate() doesn't
+   support "type" as a string. [https://motion.dev/troubleshooting/mini-spring]
+ * ERRNo valid elementsNo valid elements provided.
+   [https://motion.dev/troubleshooting/no-valid-elements]
+ * ERRPerform animation on nullYou're trying to perform an animation on null.
+   Ensure that selectors are correctly finding elements and refs are correctly
+   hydrated. [https://motion.dev/troubleshooting/animate-null]
+ * ERRRange length mismatchBoth input and output ranges must be the same length.
+   [https://motion.dev/troubleshooting/range-length]
+ * ERRReorder.Group must be provided valuesReorder.Group must be provided a
+   values prop [https://motion.dev/troubleshooting/reorder-values]
+ * ERRReorder.Item must be child of Reorder.GroupReorder.Item must be a child of
+   Reorder.Group [https://motion.dev/troubleshooting/reorder-item-child]
+ * ERRRepeat count too highRepeat count too high, must be less than 20.
+   [https://motion.dev/troubleshooting/repeat-count-too-high]
+ * ERRSpring only supports two keyframesOnly two keyframes currently supported
+   with spring and inertia animations. Trying to animate ${keyframes}.
+   [https://motion.dev/troubleshooting/spring-two-frames]
+ * ERRuseScroll ref is not hydratedContainer/Target ref is defined but not
+   hydrated [https://motion.dev/troubleshooting/use-scroll-ref]
+
+>Warnings05
+ * WARNColor not animatable'${color}' is not an animatable color. Use the
+   equivalent color code instead.
+   [https://motion.dev/troubleshooting/color-not-animatable]
+ * WARNComplex values are too differentComplex values '${origin}' and
+   '${target}' too different to mix. Ensure all colors are of the same type, and
+   that each contains the same quantity of number and color values. Falling back
+   to instant transition.
+   [https://motion.dev/troubleshooting/complex-values-different]
+ * WARNReduced Motion enabledYou have Reduced Motion enabled on your device.
+   Animations may not appear as expected.
+   [https://motion.dev/troubleshooting/reduced-motion-disabled]
+ * WARNSpring duration limitSpring duration must be 10 seconds or less
+   [https://motion.dev/troubleshooting/spring-duration-limit]
+ * WARNValue not animatableYou are trying to animate ${name} from
+   "${originKeyframe}" to "${targetKeyframe}". "${invalidKeyframe}" is not an
+   animatable value. [https://motion.dev/troubleshooting/value-not-animatable]
+
+>Developer tools
+
+
+NEVER SEE THIS PAGE AGAIN.
+
+Motion's range of developer tools lets you animate it right the first time,
+every time.
+
+ * >CSS Studio
+   
+   
+   VISUAL EDITS IN REAL-TIME.
+   
+   A visual editor for your site, using your existing AI agent. Tweak
+   animations, styles and content in real-time. Your agent writes the changes
+   back to your code.
+   
+   Try CSS Studio [https://cssstudio.ai]
+ * >Motion AI Kit
+   
+   
+   AHEAD OF THE CURVE.
+   
+   Generate CSS springlinear()curves on demand, directly from your agent. No
+   more hand-tuning, or round-trips to external sites.
+   
+   Get the AI Kit [./motion-ai-kit.txt]
+ * >MotionScore
+   
+   
+   CATCH ISSUES BEFORE THEY SHIP.
+   
+   Audit any site's animation performance. Reports grade animations S to F with
+   copy-paste fixes for your agent. Block regressions in CI withMotionScore
+   Guard
+   [https://motion.dev/docs/performance-guard?utm_source=motion.dev&utm_medium=guard-cta&utm_campaign=troubleshooting].
+   
+   Run free audit [https://score.motion.dev]
+ * >Motion+
+   
+   
+   MOTION UI COMPONENTS, READY TO DROP IN.
+   
+   Carousel,Ticker,Cursor,AnimateNumber,splitText,580+examples showcasing best
+   practises. One-time fee, lifetime access.
+   
+   Explore Motion+ [./motion-plus.txt]

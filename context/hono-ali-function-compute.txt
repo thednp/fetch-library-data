@@ -1,0 +1,78 @@
+ALIBABA CLOUD FUNCTION COMPUTE ./hono-ali-function-compute.txt
+
+Alibaba Cloud Function Compute
+[https://www.alibabacloud.com/en/product/function-compute]is a fully managed,
+event-driven compute service. Function Compute allows you to focus on writing
+and uploading code without having to manage infrastructure such as servers.
+
+This guide uses a third-party adapterrwv/hono-alibaba-cloud-fc3-adapter
+[https://github.com/rwv/hono-alibaba-cloud-fc3-adapter]to run Hono on Alibaba
+Cloud Function Compute.
+
+
+1. SETUP ./hono-ali-function-compute.txt
+
+npmyarnpnpmbun
+sh
+
+mkdir my-appcd my-appnpm i hono hono-alibaba-cloud-fc3-adapternpm i -D @serverless-devs/s esbuildmkdir srctouch src/index.ts
+
+sh
+
+mkdir my-appcd my-appyarn add hono hono-alibaba-cloud-fc3-adapteryarn add -D @serverless-devs/s esbuildmkdir srctouch src/index.ts
+
+sh
+
+mkdir my-appcd my-apppnpm add hono hono-alibaba-cloud-fc3-adapterpnpm add -D @serverless-devs/s esbuildmkdir srctouch src/index.ts
+
+sh
+
+mkdir my-appcd my-appbun add hono hono-alibaba-cloud-fc3-adapterbun add -D esbuild @serverless-devs/smkdir srctouch src/index.ts
+
+
+2. HELLO WORLD ./hono-ali-function-compute.txt
+
+Editsrc/index.ts.
+
+ts
+
+import { Hono } from 'hono'import { handle } from 'hono-alibaba-cloud-fc3-adapter'const app = new Hono()app.get('/', (c) => c.text('Hello Hono!'))export const handler = handle(app)
+
+
+3. SETUP SERVERLESS-DEVS ./hono-ali-function-compute.txt
+
+> serverless-devs [https://github.com/Serverless-Devs/Serverless-Devs]is an open
+> source and open serverless developer platform dedicated to providing
+> developers with a powerful tool chain system. Through this platform,
+> developers can not only experience multi cloud serverless products with one
+> click and rapidly deploy serverless projects, but also manage projects in the
+> whole life cycle of serverless applications, and combine serverless devs with
+> other tools / platforms very simply and quickly to further improve the
+> efficiency of R & D, operation and maintenance.
+
+Add the Alibaba Cloud AccessKeyID & AccessKeySecret
+
+sh
+
+npx s config add# Please select a provider: Alibaba Cloud (alibaba)# Input your AccessKeyID & AccessKeySecret
+
+Edits.yaml
+
+yaml
+
+edition: 3.0.0name: my-appaccess: 'default'vars:  region: 'us-west-1'resources:  my-app:    component: fc3    props:      region: ${vars.region}      functionName: 'my-app'      description: 'Hello World by Hono'      runtime: 'nodejs20'      code: ./dist      handler: index.handler      memorySize: 1024      timeout: 300
+
+Editscriptssection inpackage.json:
+
+json
+
+{  "scripts": {    "build": "esbuild --bundle --outfile=./dist/index.js --platform=node --target=node20 ./src/index.ts",    "deploy": "s deploy -y"  }}
+
+
+4. DEPLOY ./hono-ali-function-compute.txt
+
+Finally, run the command to deploy:
+
+sh
+
+npm run build # Compile the TypeScript code to JavaScriptnpm run deploy # Deploy the function to Alibaba Cloud Function Compute

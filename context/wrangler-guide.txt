@@ -1,0 +1,258 @@
+1. Home [./wrangler-index.txt]
+ 2. /Workers [./wrangler-workers.txt]
+ 3. /Getting started
+ 4. /CLI
+
+
+CLI
+
+Last updatedNov 13, 2026Copy as MarkdownView as Markdown [index.md]Agent setup
+[./wrangler-agent-setup.txt]
+OverviewPrerequisites1. Create a new Worker project2. Develop with Wrangler
+CLI3. Write code4. Deploy your projectNext steps
+
+
+Set up and deploy your first Worker with Wrangler, the Cloudflare Developer
+Platform CLI.
+
+This guide will instruct you through setting up and deploying your first Worker.
+
+
+PREREQUISITES
+
+./wrangler-guide.txt
+ 1. Sign up for aCloudflare account↗︎
+    [https://dash.cloudflare.com/sign-up/workers-and-pages].
+ 2. InstallNode.js↗︎
+    [https://docs.npmjs.com/downloading-and-installing-node-js-and-npm].
+
+Node.js version manager
+
+UseVite+ (vp env)↗︎ [https://viteplus.dev/guide/env]to install and manage
+Node.js versions.
+
+For supported Node.js versions, refer to theWrangler system requirements
+[./wrangler-install-and-update.txt].
+
+
+1. CREATE A NEW WORKER PROJECT
+
+./wrangler-guide.txt
+
+Open a terminal window and run C3 to create your Worker project.C3
+(create-cloudflare-cli)↗︎
+[https://github.com/cloudflare/workers-sdk/tree/main/packages/create-cloudflare]is
+a command-line tool designed to help you set up and deploy new applications to
+Cloudflare.
+
+npmyarnpnpm
+
+npm create cloudflare@latest -- my-first-worker
+
+yarn create cloudflare my-first-worker
+
+pnpm create cloudflare@latest my-first-worker
+
+For setup, select the following options:
+
+ * ForWhat would you like to start with?, chooseHello World example.
+ * ForWhich template would you like to use?, chooseWorker only.
+ * ForWhich language do you want to use?, chooseJavaScript.
+ * ForDo you want to use git for version control?, chooseYes.
+ * ForDo you want to add an AGENTS.md file to help AI coding tools understand
+   Cloudflare APIs?, chooseYes.
+ * ForDo you want to deploy your application?, chooseNo(we will be making some
+   changes before deploying).
+
+Now, you have a new project set up. Move into that project folder.
+
+cd my-first-worker
+
+What files did C3 create?
+
+In your project directory, C3 will have generated the following:
+
+ * wrangler.jsonc: YourWrangler [./wrangler-configuration-8.txt]configuration
+   file. C3 enablessource map uploads [./wrangler-source-maps.txt]for JavaScript
+   and TypeScript projects so captured exception stacks point to your original
+   code.
+ * index.js(in/src): A minimal'Hello World!'Worker written inES module
+   [./wrangler-migrate-to-module-workers.txt]syntax.
+ * package.json: A minimal Node dependencies configuration file.
+ * package-lock.json: Refer tonpmdocumentation onpackage-lock.json↗︎
+   [https://docs.npmjs.com/cli/v9/configuring-npm/package-lock-json].
+ * node_modules: Refer tonpmdocumentationnode_modules↗︎
+   [https://docs.npmjs.com/cli/v7/configuring-npm/folders#node-modules].
+
+What if I already have a project in a git repository?
+
+In addition to creating new projects from C3 templates, C3 also supports
+creating new projects from existing Git repositories. To create a new project
+from an existing Git repository, open your terminal and run:
+
+npm create cloudflare@latest -- --template <SOURCE>
+
+<SOURCE>may be any of the following:
+
+ * user/repo(GitHub)
+ * git@github.com:user/repo
+ * https://github.com/user/repo
+ * user/repo/some-template(subdirectories)
+ * user/repo#canary(branches)
+ * user/repo#1234abcd(commit hash)
+ * bitbucket:user/repo(Bitbucket)
+ * gitlab:user/repo(GitLab)
+
+Your existing template folder must contain the following files, at a minimum, to
+meet the requirements for Cloudflare Workers:
+
+ * package.json
+ * wrangler.jsoncSee sample Wrangler configuration
+   [./wrangler-configuration-8.txt]
+ * src/containing a worker script referenced fromwrangler.jsonc
+
+
+2. DEVELOP WITH WRANGLER CLI
+
+./wrangler-guide.txt
+
+C3 installsWrangler [./wrangler-install-and-update.txt], the Workers
+command-line interface, in Workers projects by default. Wrangler lets you
+tocreate [./wrangler-general.txt],test [./wrangler-general.txt], anddeploy
+[./wrangler-general.txt]your Workers projects.
+
+After you have created your first Worker, run thewrangler dev
+[./wrangler-general.txt]command in the project directory to start a local server
+for developing your Worker. This will allow you to preview your Worker locally
+during development.
+
+npx wrangler dev
+
+If you have never used Wrangler before, it will open your web browser so you can
+login to your Cloudflare account.
+
+Go tohttp://localhost:8787↗︎ [http://localhost:8787]to view your Worker.
+
+Browser issues?
+
+If you have issues with this step or you do not have access to a browser
+interface, refer to thewrangler login [./wrangler-general.txt]documentation.
+
+
+3. WRITE CODE
+
+./wrangler-guide.txt
+
+With your new project generated and running, you can begin to write and edit
+your code.
+
+Find thesrc/index.jsfile.index.jswill be populated with the code below:
+
+Original index.jsjs
+
+export default {	async fetch(request, env, ctx) {		return new Response("Hello World!");	},};
+
+Code explanation
+
+This code block consists of a few different parts.
+
+Updated index.jsjs
+
+export default {	async fetch(request, env, ctx) {		return new Response("Hello World!");	},};
+
+export defaultis JavaScript syntax required for definingJavaScript modules↗︎
+[https://developer.mozilla.org/en-US/docs/Web/JavaScript/Guide/Modules#default_exports_versus_named_exports].
+Your Worker has to have a default export of an object, with properties
+corresponding to the events your Worker should handle.
+
+index.jsjs
+
+export default {	async fetch(request, env, ctx) {		return new Response("Hello World!");	},};
+
+Thisfetch()handler [./wrangler-fetch-2.txt]will be called when your Worker
+receives an HTTP request. You can define additional event handlers in the
+exported object to respond to different types of events. For example, add
+ascheduled()handler [./wrangler-scheduled.txt]to respond to Worker invocations
+via aCron Trigger [./wrangler-cron-triggers.txt].
+
+Additionally, thefetchhandler will always be passed three
+parameters:request,envandcontext [./wrangler-fetch-2.txt].
+
+index.jsjs
+
+export default {	async fetch(request, env, ctx) {		return new Response("Hello World!");	},};
+
+The Workers runtime expectsfetchhandlers to return aResponseobject or a Promise
+which resolves with aResponseobject. In this example, you will return a
+newResponsewith the string"Hello World!".
+
+Replace the content in your currentindex.jsfile with the content below, which
+changes the text output.
+
+index.jsjs
+
+export default {	async fetch(request, env, ctx) {		return new Response("Hello Worker!");	},};
+
+Then, save the file and reload the page. Your Worker's output will have changed
+to the new text.
+
+No visible changes?
+
+If the output for your Worker does not change, make sure that:
+
+ 1. You saved the changes toindex.js.
+ 2. You havewrangler devrunning.
+ 3. You reloaded your browser.
+
+
+4. DEPLOY YOUR PROJECT
+
+./wrangler-guide.txt
+
+Deploy your Worker via Wrangler to a*.workers.devsubdomain or aCustom Domain
+[./wrangler-custom-domains.txt].
+
+npx wrangler deploy
+
+If you have not configured any subdomain or domain, Wrangler will prompt you
+during the publish process to set one up.
+
+Preview your Worker at<YOUR_WORKER>.<YOUR_SUBDOMAIN>.workers.dev.
+
+Seeing 523 errors?
+
+If you see523errors
+[https://developers.cloudflare.com/support/troubleshooting/http-status-codes/cloudflare-5xx-errors/error-523/]when
+pushing your*.workers.devsubdomain for the first time, wait a minute or so and
+the errors will resolve themselves.
+
+
+NEXT STEPS
+
+./wrangler-guide.txt
+
+To do more:
+
+ * Push your project to an Artifacts, GitHub, or GitLab repository, thenconnect
+   to builds [./wrangler-builds.txt]to enable automatic builds and deployments.
+ * Visit theCloudflare dashboard↗︎ [https://dash.cloudflare.com/]for simpler
+   editing.
+ * Review ourExamples [./wrangler-examples-6.txt]andTutorials
+   [./wrangler-tutorials.txt]for inspiration.
+ * Set upbindings [./wrangler-bindings.txt]to allow your Worker to interact with
+   other resources and unlock new functionality.
+ * Learn how totest and debug [./wrangler-testing.txt]your Workers.
+ * Read aboutWorkers limits and pricing [./wrangler-platform.txt].
+ * Set a spending limit or email alert
+   [https://developers.cloudflare.com/billing/manage/spend-management/]to help
+   control Workers usage costs across your account.
+
+PreviousOverview [./wrangler-workers.txt]NextDashboard
+[./wrangler-dashboard.txt]
+
+Was this helpful?
+
+YesNo
+Edit page
+[https://github.com/cloudflare/cloudflare-docs/edit/production/src/content/docs/workers/get-started/guide.mdx]Report
+issue [https://github.com/cloudflare/cloudflare-docs/issues/new/choose]

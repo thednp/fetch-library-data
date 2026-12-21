@@ -1,0 +1,23 @@
+@biomejs/biome
+
+version: 2.6.10
+
+last updated: 2026-12-09T18:45:37.075Z
+
+--------------------------------------------------------------------------------
+
+## Pages
+
+- [Biome v2.6—Support for new languages, JavaScript plugins, better Tailwind integration and the biome inspect command](./biomejs-biome-biome-v2-6.txt) — https://biomejs.dev/blog/biome-v2-6
+- [Quick start](./biomejs-biome-quick-start.txt) — https://biomejs.dev/installation/quick-start
+- [One toolchain for your web project](./biomejs-biome-index.txt) — https://biomejs.dev/
+- [Comparison with other tools](./biomejs-biome-comparison-with-other-tools.txt) — https://biomejs.dev/introduction/comparison-with-other-tools
+- [Set up your editor](./biomejs-biome-editors.txt) — https://biomejs.dev/configuration/editors
+- [Playground](./biomejs-biome-playground.txt) — https://biomejs.dev/playground
+- [Linter](./biomejs-biome-linter.txt) — https://biomejs.dev/guides/linter
+- [Lint rules](./biomejs-biome-rules.txt) — https://biomejs.dev/linter/rules
+- [useFlatMap (JavaScript)](./biomejs-biome-use-flat-map.txt) — https://biomejs.dev/linter/rules/use-flat-map
+- [Enterprise Support](./biomejs-biome-enterprise.txt) — https://biomejs.dev/enterprise
+- [Install Biome](./biomejs-biome-install-biome.txt) — https://biomejs.dev/installation/install-biome
+- [Who uses Biome](./biomejs-biome-users.txt) — https://biomejs.dev/users
+- [People and credits](./biomejs-biome-people-and-credits.txt) — https://biomejs.dev/internals/people-and-credits

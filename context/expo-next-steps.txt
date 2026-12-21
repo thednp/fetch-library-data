@@ -1,0 +1,69 @@
+This documentation is available as Markdown for AI agents and LLMs. See thefull
+Markdown index [https://docs.expo.dev/llms.txt]or append .md to any
+documentation URL.
+
+ 1. Home [https://docs.expo.dev/]
+ 2. Get started [./expo-create-a-project.txt]
+
+
+NEXT STEPS
+
+Edit page
+
+[https://github.com/expo/expo/edit/main/docs/pages/get-started/next-steps.mdx]
+
+Copy page
+
+Develop, review, and submit your project.
+
+Edit page
+
+[https://github.com/expo/expo/edit/main/docs/pages/get-started/next-steps.mdx]
+
+Copy page
+
+
+
+--------------------------------------------------------------------------------
+
+Here are next steps to continue building your app:
+
+
+RESET YOUR PROJECT./expo-next-steps.txt
+
+You can remove the boilerplate code and start fresh with a new project. Run the
+following command to reset your project:
+
+Terminalnpmyarnpnpmbun
+
+Copy
+
+-npmrun reset-project
+-yarnrun reset-project
+-pnpmrun reset-project
+-bunrun reset-project
+
+This command asks whether to move the existingsrcandscriptsdirectories
+toexampleor delete them. It then creates a newsrc/appdirectory
+withindex.tsxand_layout.tsxfiles.
+
+
+DEVELOP, REVIEW, AND DEPLOY./expo-next-steps.txt
+
+Learn how to develop by reading the docs in the Develop section. You'll learn
+how to createUI elements
+[https://docs.expo.dev/develop/user-interface/splash-screen-and-app-icon/],
+addunit tests [./expo-unit-testing.txt], includenative modules
+[https://docs.expo.dev/config-plugins/introduction/], and more.
+
+Once you've developed your app, you can share it with your teammates forreview
+[./expo-overview.txt].
+
+Finally, you canbuild [./expo-build-project.txt]andsubmit
+[./expo-submit-to-app-stores.txt]your project to the app stores.
+
+
+STEP-BY-STEP GUIDE./expo-next-steps.txt
+
+For a guided, step-by-step walkthrough of building an app with Expo from start
+to finish, check out thetutorial [https://docs.expo.dev/tutorial/introduction/].

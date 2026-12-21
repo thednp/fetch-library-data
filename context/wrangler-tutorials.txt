@@ -1,0 +1,131 @@
+1. Home [./wrangler-index.txt]
+ 2. /Workers [./wrangler-workers.txt]
+ 3. /Tutorials
+
+
+TUTORIALS
+
+Last updatedNov 28, 2026Copy as MarkdownView as Markdown [index.md]Agent setup
+[./wrangler-agent-setup.txt]
+
+
+Viewtutorialsto help you get started with Workers.
+
+Name                                                                                                                             Last Updated   Difficulty
+Set up and use a Prisma Postgres database                                                                                        last month     Beginner
+[./wrangler-prisma-postgres.txt]
+Migrate from Vercel to Cloudflare Workers                                                                                        last month     Beginner
+[./wrangler-vercel-to-workers.txt]
+Build a coding agent runner                                                                                                      3 months ago   Intermediate
+[https://developers.cloudflare.com/sandbox/get-started/build-a-coding-agent-runner/]
+Build an AI code interpreter                                                                                                     3 months ago   Intermediate
+[https://developers.cloudflare.com/sandbox/get-started/build-an-ai-code-interpreter/]
+Tutorial - React SPA with an API [./wrangler-tutorial.txt]                                                                       6 months ago   Beginner
+Build a Comments API                                                                                                             9 months ago   Intermediate
+[https://developers.cloudflare.com/d1/tutorials/build-a-comments-api/]
+Build an Interactive ChatGPT App                                                                                                 last year      Advanced
+[https://developers.cloudflare.com/agents/examples/chatgpt-app/]
+Deploy an Express.js application on Cloudflare Workers                                                                           last year      Beginner
+[https://developers.cloudflare.com/workers/tutorials/deploy-an-express-app/]
+Connect to a MongoDB database with Cloudflare Workers                                                                            2 years ago    Beginner
+[https://developers.cloudflare.com/workers/tutorials/connect-to-mongodb-atlas/]
+Query D1 using Prisma ORM                                                                                                        2 years ago    Beginner
+[https://developers.cloudflare.com/d1/tutorials/d1-and-prisma-orm/]
+Migrate from Netlify to Workers                                                                                                  2 years ago    Beginner
+[./wrangler-netlify-to-workers.txt]
+Store and Catalog AI Generated Images with R2 (Part 3)                                                                           2 years ago    Beginner
+[https://developers.cloudflare.com/workers-ai/guides/tutorials/image-generation-playground/image-generator-store-and-catalog/]
+Build a Retrieval Augmented Generation (RAG) AI                                                                                  2 years ago    Beginner
+[https://developers.cloudflare.com/workers-ai/guides/tutorials/build-a-retrieval-augmented-generation-ai/]
+Using BigQuery with Workers AI                                                                                                   2 years ago    Beginner
+[https://developers.cloudflare.com/workers-ai/guides/tutorials/using-bigquery-with-workers-ai/]
+How to Build an Image Generator using Workers AI                                                                                 2 years ago    Beginner
+[https://developers.cloudflare.com/workers-ai/guides/tutorials/image-generation-playground/]
+Build an AI Image Generator Playground (Part 1)                                                                                  2 years ago    Beginner
+[https://developers.cloudflare.com/workers-ai/guides/tutorials/image-generation-playground/image-generator-flux/]
+Add New AI Models to your Playground (Part 2)                                                                                    2 years ago    Beginner
+[https://developers.cloudflare.com/workers-ai/guides/tutorials/image-generation-playground/image-generator-flux-newmodels/]
+Use event notification to summarize PDF files on upload                                                                          2 years ago    Intermediate
+[https://developers.cloudflare.com/r2/tutorials/summarize-pdf/]
+Handle rate limits of external APIs                                                                                              2 years ago    Beginner
+[https://developers.cloudflare.com/queues/tutorials/handle-rate-limits/]
+Build an API to access D1 using a proxy Worker                                                                                   2 years ago    Intermediate
+[https://developers.cloudflare.com/d1/tutorials/build-an-api-to-access-d1/]
+Deploy a Worker                                                                                                                  2 years ago    Beginner
+[https://developers.cloudflare.com/pulumi/tutorial/hello-world/]
+Build a web crawler with Queues and Browser Run                                                                                  2 years ago    Intermediate
+[https://developers.cloudflare.com/queues/tutorials/web-crawler-with-browser-run/]
+Create a fine-tuned OpenAI model with R2                                                                                         3 years ago    Intermediate
+[https://developers.cloudflare.com/workers/tutorials/create-finetuned-chatgpt-ai-models-with-r2/]
+Build a Slackbot                                                                                                                 3 years ago    Beginner
+[https://developers.cloudflare.com/workers/tutorials/build-a-slackbot/]
+Use Workers KV directly from Rust                                                                                                3 years ago    Intermediate
+[https://developers.cloudflare.com/workers/tutorials/workers-kv-from-rust/]
+Build a todo list Jamstack application                                                                                           3 years ago    Beginner
+[https://developers.cloudflare.com/workers/tutorials/build-a-jamstack-app/]
+Send Emails With Postmark                                                                                                        3 years ago    Beginner
+[https://developers.cloudflare.com/workers/tutorials/send-emails-with-postmark/]
+Send Emails With Resend                                                                                                          3 years ago    Beginner
+[https://developers.cloudflare.com/workers/tutorials/send-emails-with-resend/]
+Log and store upload events in R2 with event notifications                                                                       3 years ago    Beginner
+[https://developers.cloudflare.com/r2/tutorials/upload-logs-event-notifications/]
+Create custom headers for Cloudflare Access-protected                                                                            3 years ago    Intermediate
+origins with Workers
+[https://developers.cloudflare.com/cloudflare-one/tutorials/access-workers/]
+Create a serverless, globally distributed time-series API                                                                        3 years ago    Beginner
+with Timescale
+[https://developers.cloudflare.com/hyperdrive/tutorials/serverless-timeseries-api-with-timescale/]
+Deploy a Browser Run Worker with Durable Objects                                                                                 3 years ago    Beginner
+[https://developers.cloudflare.com/browser-run/how-to/browser-run-with-do/]
+GitHub SMS notifications using Twilio                                                                                            3 years ago    Beginner
+[https://developers.cloudflare.com/workers/tutorials/github-sms-notifications-using-twilio/]
+Deploy a real-time chat application                                                                                              3 years ago    Intermediate
+[https://developers.cloudflare.com/workers/tutorials/deploy-a-realtime-chat-app/]
+Build a QR code generator                                                                                                        3 years ago    Beginner
+[https://developers.cloudflare.com/workers/tutorials/build-a-qr-code-generator/]
+Securely access and upload assets with Cloudflare R2                                                                             3 years ago    Beginner
+[https://developers.cloudflare.com/workers/tutorials/upload-assets-with-r2/]
+OpenAI GPT function calling with JavaScript and Cloudflare                                                                       3 years ago    Beginner
+Workers
+[https://developers.cloudflare.com/workers/tutorials/openai-function-calls-workers/]
+Handle form submissions with Airtable                                                                                            3 years ago    Beginner
+[https://developers.cloudflare.com/workers/tutorials/handle-form-submissions-with-airtable/]
+Connect to and query your Turso database using Workers                                                                           4 years ago    Beginner
+[https://developers.cloudflare.com/workers/tutorials/connect-to-turso-using-workers/]
+Generate YouTube thumbnails with Workers and Cloudflare                                                                          4 years ago    Intermediate
+Image Resizing
+[https://developers.cloudflare.com/workers/tutorials/generate-youtube-thumbnails-with-workers-and-images/]
+Extract a brand kit from any website                                                                                                            Intermediate
+[https://developers.cloudflare.com/browser-run/how-to/extract-brand-kit/]
+Generate OG images for Astro sites                                                                                                              Intermediate
+[https://developers.cloudflare.com/browser-run/how-to/og-images-astro/]
+Pre-render pages for crawlers                                                                                                                   Intermediate
+[https://developers.cloudflare.com/browser-run/how-to/pre-render-pages/]
+Display a coaching page                                                                                                                         Beginner
+[https://developers.cloudflare.com/cloudflare-one/traffic-controls/integrate-workers/worker-templates/coaching-page/]
+Capture a downloaded file                                                                                                                       Intermediate
+[https://developers.cloudflare.com/cloudflare-one/traffic-controls/integrate-workers/worker-templates/download-capture/]
+Store headers and bodies as JSON                                                                                                                Intermediate
+[https://developers.cloudflare.com/cloudflare-one/traffic-controls/integrate-workers/worker-templates/json-capture/]
+Redact a JSON field                                                                                                                             Intermediate
+[https://developers.cloudflare.com/cloudflare-one/traffic-controls/integrate-workers/worker-templates/json-redaction/]
+Capture a screenshot                                                                                                                            Beginner
+[https://developers.cloudflare.com/cloudflare-one/traffic-controls/integrate-workers/worker-templates/screenshot/]
+Send a Slack notification                                                                                                                       Beginner
+[https://developers.cloudflare.com/cloudflare-one/traffic-controls/integrate-workers/worker-templates/slack-notification/]
+Watermark HTML pages                                                                                                                            Beginner
+[https://developers.cloudflare.com/cloudflare-one/traffic-controls/integrate-workers/worker-templates/watermark/]
+Migrate from Firebase Hosting to Workers                                                                                                        Beginner
+[./wrangler-firebase-to-workers.txt]
+Migrate from GitHub Pages to Workers                                                                                                            Beginner
+[./wrangler-github-pages-to-workers.txt]
+
+PreviousSecurity model [./wrangler-security-model.txt]NextDemos and
+architectures [./wrangler-demos.txt]
+
+Was this helpful?
+
+YesNo
+Edit page
+[https://github.com/cloudflare/cloudflare-docs/edit/production/src/content/docs/workers/tutorials/index.mdx]Report
+issue [https://github.com/cloudflare/cloudflare-docs/issues/new/choose]

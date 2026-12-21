@@ -1,0 +1,114 @@
+1. Home [./wrangler-index.txt]
+ 2. /Workers [./wrangler-workers.txt]
+ 3. / …
+    Wrangler [./wrangler-wrangler.txt]Migrations
+ 4. /Migrate from Wrangler v1 to v2
+ 5. /2. Update to Wrangler v2
+
+
+2. UPDATE TO WRANGLER V2
+
+Last updatedApr 23, 2026Copy as MarkdownView as Markdown [index.md]Agent setup
+[./wrangler-agent-setup.txt]
+OverviewUpdate Wrangler version1. Uninstall Wrangler v12. Install Wrangler3.
+Verify your installTest Wrangler v2 on your previous projectsDeprecations
+
+
+This document describes the steps to migrate a project from Wrangler v1 to
+Wrangler v2. Before updating your Wrangler version, review and completeMigrate
+webpack projects from Wrangler version 1 [./wrangler-eject-webpack.txt]if it
+applies to your project.
+
+Wrangler v2 ships with new features and improvements that may require some
+changes to your configuration.
+
+The CLI itself will guide you through the upgrade process.
+
+
+
+Note
+
+To learn more about the improvements to Wrangler, refer toWrangler v1 and v2
+comparison [./wrangler-deprecations.txt].
+
+
+UPDATE WRANGLER VERSION
+
+./wrangler-update-v1-to-v2.txt
+
+
+1. UNINSTALL WRANGLER V1
+
+./wrangler-update-v1-to-v2.txt
+
+If you had previously installed Wrangler v1 globally using npm, you can
+uninstall it with:
+
+npm uninstall -g @cloudflare/wrangler
+
+If you used Cargo to install Wrangler v1, you can uninstall it with:
+
+cargo uninstall wrangler
+
+
+2. INSTALL WRANGLER
+
+./wrangler-update-v1-to-v2.txt
+
+Now, install the latest version of Wrangler.
+
+npm install -g wrangler
+
+
+3. VERIFY YOUR INSTALL
+
+./wrangler-update-v1-to-v2.txt
+
+To check that you have installed the correct Wrangler version, run:
+
+npx wrangler --version
+
+
+TEST WRANGLER V2 ON YOUR PREVIOUS PROJECTS
+
+./wrangler-update-v1-to-v2.txt
+
+Now you will test that Wrangler v2 can build your Wrangler v1 project. In most
+cases, it will build just fine. If there are errors, the command line should
+instruct you with exactly what to change to get it to build.
+
+If you would like to read more on the deprecatedWrangler configuration file
+[./wrangler-configuration-8.txt]fields that cause Wrangler v2 to error, refer
+toDeprecations [./wrangler-deprecations.txt].
+
+Run thewrangler devcommand. This will show any warnings or errors that should be
+addressed. Note that in most cases, the messages will include actionable
+instructions on how to resolve the issue.
+
+npx wrangler dev
+
+ * Errors need to be fixed before Wrangler can build your Worker.
+ * In most cases, you will only see warnings. These do not stop Wrangler from
+   building your Worker, but consider updating the configuration to remove them.
+
+Here is an example of some warnings and errors:
+
+ ⛅️ wrangler 2.x-------------------------------------------------------▲ [WARNING] Processing wrangler.toml configuration:  - 😶 Ignored: "type":    Most common features now work out of the box with wrangler, including modules, jsx,  typescript, etc. If you need anything more, use a custom build.  - Deprecation: "zone_id":    This is unnecessary since we can deduce this from routes directly.  - Deprecation: "build.upload.format":    The format is inferred automatically from the code.✘ [ERROR] Processing wrangler.toml configuration:  - Expected "route" to be either a string, or an object with shape { pattern, zone_id | zone_name }, but got "".
+
+
+DEPRECATIONS
+
+./wrangler-update-v1-to-v2.txt
+
+Refer toDeprecations [./wrangler-deprecations.txt]for more details on what is no
+longer supported.
+
+Previous1. Migrate webpack projects [./wrangler-eject-webpack.txt]NextAPI
+[./wrangler-api-3.txt]
+
+Was this helpful?
+
+YesNo
+Edit page
+[https://github.com/cloudflare/cloudflare-docs/edit/production/src/content/docs/workers/wrangler/migration/v1-to-v2/update-v1-to-v2.mdx]Report
+issue [https://github.com/cloudflare/cloudflare-docs/issues/new/choose]

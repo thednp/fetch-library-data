@@ -1,0 +1,228 @@
+1. Home [./wrangler-index.txt]
+ 2. /Workers [./wrangler-workers.txt]
+ 3. / …
+    Runtime APIs [./wrangler-runtime-apis.txt]
+ 4. /Remote-procedure call (RPC) [./wrangler-rpc.txt]
+ 5. /Lifecycle
+
+
+LIFECYCLE
+
+Last updatedDec 4, 2026Copy as MarkdownView as Markdown [index.md]Agent setup
+[./wrangler-agent-setup.txt]
+OverviewLifetimes, Memory and Resource ManagementExplicit Resource ManagementHow
+to use the using declaration in your WorkerAutomatic disposal and execution
+contextsEnd of event handler / execution contextStubs received as parameters in
+an RPC callDisposing RPC objects disposes stubs that are part of that
+objectDisposers and RpcTarget classesThe dup() method
+
+
+
+LIFETIMES, MEMORY AND RESOURCE MANAGEMENT
+
+./wrangler-lifecycle.txt
+
+When you call another Worker over RPC using a Service binding, you are using
+memory in the Worker you are calling. Consider the following example:
+
+let user = await env.USER_SERVICE.findUser(id);
+
+Assume thatfindUser()on the server side returns an object extendingRpcTarget,
+thususeron the client side ends up being a stub pointing to that remote object.
+
+As long as the stub still exists on the client, the corresponding object on the
+server cannot be garbage collected. But, each isolate has its own garbage
+collector which cannot see into other isolates. So, in order for the server's
+isolate to know that the object can be collected, the calling isolate must send
+it an explicit signal saying so, called "disposing" the stub.
+
+In many cases (described below), the system will automatically realize when a
+stub is no longer needed, and will dispose it automatically. However, for best
+performance, your code should dispose stubs explicitly when it is done with
+them.
+
+
+EXPLICIT RESOURCE MANAGEMENT
+
+./wrangler-lifecycle.txt
+
+To ensure resources are properly disposed of, you should useExplicit Resource
+Management↗︎ [https://github.com/tc39/proposal-explicit-resource-management], a
+new JavaScript language feature that allows you to explicitly signal when
+resources can be disposed of. Explicit Resource Management is a Stage 3 TC39
+proposal — it iscoming to V8 soon↗︎
+[https://bugs.chromium.org/p/v8/issues/detail?id=13559].
+
+Explicit Resource Management adds the following language features:
+
+ * Theusingdeclaration↗︎
+   [https://github.com/tc39/proposal-explicit-resource-management?tab=readme-ov-file#using-declarations]
+ * Symbol.disposeandSymbol.asyncDispose↗︎
+   [https://github.com/tc39/proposal-explicit-resource-management?tab=readme-ov-file#additions-to-symbol]
+
+If a variable is declared withusing, when the variable is no longer in scope,
+the variable's disposer will be invoked. For example:
+
+function sendEmail(id, message) {  using user = await env.USER_SERVICE.findUser(id);  await user.sendEmail(message);  // user[Symbol.dispose]() is implicitly called at the end of the scope.}
+
+usingdeclarations are useful to make sure you can't forget to dispose stubs —
+even if your code is interrupted by an exception.
+
+
+HOW TO USE THEUSINGDECLARATION IN YOUR WORKER
+
+./wrangler-lifecycle.txt
+
+Wrangler [./wrangler-wrangler.txt]v4+ supports theusingkeyword natively. If you
+are using an earlier version of Wrangler, you will need to manually dispose of
+resources instead.
+
+The following code:
+
+{	using counter = await env.COUNTER_SERVICE.newCounter();	await counter.increment(2);	await counter.increment(4);}
+
+...is equivalent to:
+
+{	const counter = await env.COUNTER_SERVICE.newCounter();	try {		await counter.increment(2);		await counter.increment(4);	} finally {		counter[Symbol.dispose]();	}}
+
+
+AUTOMATIC DISPOSAL AND EXECUTION CONTEXTS
+
+./wrangler-lifecycle.txt
+
+The RPC system automatically disposes of stubs in the following cases:
+
+
+END OF EVENT HANDLER / EXECUTION CONTEXT
+
+./wrangler-lifecycle.txt
+
+When an event handler is "done", any stubs created as part of the event are
+automatically disposed.
+
+For example, consider afetch()handler [./wrangler-fetch-2.txt]which handles
+incoming HTTP events. The handler may make outgoing RPCs as part of handling the
+event, and those may return stubs. When the final HTTP response is sent, the
+handler is "done", and all stubs are immediately disposed.
+
+More precisely, the event has an "execution context", which begins when the
+handler is first invoked, and ends when the HTTP response is sent. The execution
+context may also end early if the client disconnects before receiving a
+response, or it can be extended past its normal end point by
+callingctx.waitUntil() [./wrangler-context.txt].
+
+For example, the Worker below does not make use of theusingdeclaration, but
+stubs will be disposed of once thefetch()handler returns a response:
+
+export default {	async fetch(request, env, ctx) {		let authResult = await env.AUTH_SERVICE.checkCookie(			request.headers.get("Cookie"),		);		if (!authResult.authorized) {			return new Response("Not authorized", { status: 403 });		}		let profile = await authResult.user.getProfile();		return new Response(`Hello, ${profile.name}!`);	},};
+
+A Worker invoked via RPC also has an execution context. The context begins when
+an RPC method on aWorkerEntrypointis invoked. If no stubs are passed in the
+parameters or results of this RPC, the context ends (the event is "done") when
+the RPC returns. However, if any stubs are passed, then the execution context is
+implicitly extended until all such stubs are disposed (and all calls made
+through them have returned). As with HTTP, if the client disconnects, the
+server's execution context is canceled immediately, regardless of whether stubs
+still exist. A client that is itself another Worker is considered to have
+disconnected when its own execution context ends. Again, the context can be
+extended withctx.waitUntil() [./wrangler-context.txt].
+
+With therpc_dispose_cancels_call
+[./wrangler-compatibility-flags.txt]compatibility flag, disposing the promise
+returned by an RPC call before it settles cancels the call: the promise rejects
+with anAbortError, and the callee releases the stubs it received for that call.
+A Durable Object's method still runs to completion when its call is canceled.
+
+
+STUBS RECEIVED AS PARAMETERS IN AN RPC CALL
+
+./wrangler-lifecycle.txt
+
+When stubs are received in the parameters of an RPC, those stubs are
+automatically disposed when the call returns. If you wish to keep the stubs
+longer than that, you must call thedup()method on them.
+
+
+DISPOSING RPC OBJECTS DISPOSES STUBS THAT ARE PART OF THAT OBJECT
+
+./wrangler-lifecycle.txt
+
+When an RPC returns any kind of object, that object will have a disposer added
+by the system. Disposing it will dispose all stubs returned by the call. For
+instance, if an RPC returns an array of four stubs, the array itself will have a
+disposer that disposes all four stubs. The only time the value returned by an
+RPC does not have a disposer is when it is a primitive value, such as a number
+or string. These types cannot have disposers added to them, but because these
+types cannot themselves contain stubs, there is no need for a disposer in this
+case.
+
+This means you should almost always store the result of an RPC into
+ausingdeclaration:
+
+using result = stub.foo();
+
+This way, if the result contains any stubs, they will be disposed of. Even if
+you don't expect the RPC to return stubs, if it returns any kind of an object,
+it is a good idea to store it into ausingdeclaration. This way, if the RPC is
+extended in the future to return stubs, your code is ready.
+
+If you decide you want to keep a returned stub beyond the scope of
+theusingdeclaration, you can calldup()on the stub before the end of the scope.
+(Remember to explicitly dispose the duplicate later.)
+
+
+DISPOSERS ANDRPCTARGETCLASSES
+
+./wrangler-lifecycle.txt
+
+A class that extendsRpcTarget [./wrangler-rpc.txt]can optionally implement a
+disposer:
+
+class Foo extends RpcTarget {	[Symbol.dispose]() {		// ...	}}
+
+The RpcTarget's disposer runs after the last stub is disposed. Note that the
+client-side call to the stub's disposer does not wait for the server-side
+disposer to be called; the server's disposer is called later on. Because of
+this, any exceptions thrown by the disposer do not propagate to the client;
+instead, they are reported as uncaught exceptions. Note that anRpcTarget's
+disposer must be declared asSymbol.dispose.Symbol.asyncDisposeis not supported.
+
+
+THEDUP()METHOD
+
+./wrangler-lifecycle.txt
+
+Sometimes, you need to pass a stub to a function which will dispose the stub
+when it is done, but you also want to keep the stub for later use. To solve this
+problem, you can "dup" the stub:
+
+let stub = await env.SOME_SERVICE.getThing();// Create a duplicate.let stub2 = stub.dup();// Call some function that will dispose the stub.await func(stub);// stub2 is still valid
+
+You can think ofdup()like theUnix system call of the same name↗︎
+[https://man7.org/linux/man-pages/man2/dup.2.html]: it creates a new handle
+pointing at the same target, which must be independently closed (disposed).
+
+If the instance of theRpcTargetclass [./wrangler-rpc.txt]that the stubs point to
+has a disposer, the disposer will only be invoked when all duplicates have been
+disposed. However, this only applies to duplicates that originate from the same
+stub. If the same instance ofRpcTargetis passed over RPC multiple times, a new
+stub is created each time, and these are not considered duplicates of each
+other. Thus, the disposer will be invoked once for each time theRpcTargetwas
+sent.
+
+In order to avoid this situation, you can manually create a stub locally, and
+then pass the stub across RPC multiple times. When passing a stub over RPC,
+ownership of the stub transfers to the recipient, so you must make adup()for
+each time you send it:
+
+import { RpcTarget, RpcStub } from "cloudflare:workers";class Foo extends RpcTarget {	// ...}let obj = new Foo();let stub = new RpcStub(obj);await rpc1(stub.dup()); // sends a dup of `stub`await rpc2(stub.dup()); // sends another dup of `stub`stub[Symbol.dispose](); // disposes the original stub// obj's disposer will be called when the other two stubs// are disposed remotely.
+
+PreviousOverview [./wrangler-rpc.txt]NextReserved Methods
+[./wrangler-reserved-methods.txt]
+
+Was this helpful?
+
+YesNo
+Edit page
+[https://github.com/cloudflare/cloudflare-docs/edit/production/src/content/docs/workers/runtime-apis/rpc/lifecycle.mdx]Report
+issue [https://github.com/cloudflare/cloudflare-docs/issues/new/choose]

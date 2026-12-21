@@ -1,0 +1,99 @@
+1. ArkType [./arktype-setup.txt]
+ 2. Get started
+
+
+MORPHS
+
+Copy page
+View as Markdown/docs/intro/morphs-and-more.md
+[https://arktype.io/docs/intro/morphs-and-more.md]Open in Claudeask about this
+page
+[https://claude.ai/new?q=Read+https%3A%2F%2Farktype.io%2Fdocs%2Fintro%2Fmorphs-and-more.md%2C+I+want+to+ask+questions+about+it.]Open
+in ChatGPTask about this page
+[https://chatgpt.com/?prompt=Read+https%3A%2F%2Farktype.io%2Fdocs%2Fintro%2Fmorphs-and-more.md%2C+I+want+to+ask+questions+about+it.&hints=search]Open
+in Cursoradd as context
+[https://cursor.com/link/prompt?text=Read+https%3A%2F%2Farktype.io%2Fdocs%2Fintro%2Fmorphs-and-more.md%2C+I+want+to+ask+questions+about+it.]
+
+Transform data as part of validation by piping it through functions and other
+Types.
+
+Sometimes, data at the boundaries of your code needs more than validation before
+it's ready to use.
+
+Morphstransform your data. You canpipethem before, after or between validators,
+and chain them to other morphs.
+
+copied
+
+// Type<(In: string) => Out<object>>constconst parseJson: Type<(In: string) => Out<object>>parseJson = type("string").pipe((s): object => JSON.parse(s))// { ark: "type" }constconst out: object | ArkErrorsout = parseJson('{ "ark": "type" }')// ArkErrors: must be a stringconstconst badOut: object | ArkErrorsbadOut = parseJson(const out: object | ArkErrorsout)
+
+This is a good start, but what happens if we pass a string that isn't valid
+JSON?
+
+copied
+
+// Uncaught SyntaxError: Expected property name ☠️constconst badOut: object | ArkErrorsbadOut = parseJson('{ unquoted: "keys" }')
+
+By default, ArkType assumes that if one of your morphs or narrows throws, you
+intend to crash. For a function you don't trust, usepipe.try, which turns what
+it throws into an error:
+
+copied
+
+constconst parseJson: Type<(In: string) => Out<object>>parseJson = type("string").pipe.try((s): object => JSON.parse(s))constconst out: object | ArkErrorsout = parseJson('{ unquoted: "keys" }')if (const out: object | ArkErrorsout instanceof type.errors) {// ArkErrors: must be valid according to an anonymous predicate (SyntaxError: Expected property name or '}' in JSON at position 2 (line 1 column 3))	console.error(const out: ArkErrorsout.summary)}
+
+A validatedobjectstill isn't very useful, though. Since a Type can be called
+like a function, it can be a step in a pipe too. For JSON, the
+built-instring.json.parsekeyword does the parsing, and.tovalidates its output:
+
+copied
+
+const
+                  
+
+const parseJson: Type<(In: string) => To<{    name: string;    version: string;}>>
+parseJson=type("string.json.parse").to({name:"string",version:"string.semver"})const
+                  
+
+const out: ArkErrors | {    name: string;    version: string;}
+out=parseJson('{ "name": true, "version": "v2.0.0" }')if(
+                  
+
+const out: ArkErrors | {    name: string;    version: string;}
+outinstanceoftype.errors){// ArkErrors: name must be a string//            version must be a semantic version (see https://semver.org/)console.error(constout:ArkErrorsout.summary)}else{// { name: string; version: string }console.log(`${
+                  
+
+const out: {    name: string;    version: string;}
+out.name}@${
+                  
+
+const out: {    name: string;    version: string;}
+out.version}`)}
+
+warningMorphs receive your data, not a copy
+
+A morph is passed the validated value itself. If it mutates its argument, it
+mutates the caller's data, so return a new value instead.
+
+copied
+
+const
+                  
+
+const addTag: Type<(In: {    tags: string[];}) => Out<{    tags: string[];}>>
+addTag=type({tags:"string[]"}).pipe(o=>({...o,tags:[...o.tags,"new"]}))
+
+When you're ready to ship,precompile [./arktype-precompile.txt]your Types: the
+same definitions, compiled when you build into standalone validators that carry
+only the checks they need.
+
+You now have the fundamentals you need to bring your types to runtime. The rest
+of the docs cover each part of the API in depth, starting withprimitives
+[./arktype-primitives.txt].
+
+PreviousAdding constraints [./arktype-adding-constraints.txt]NextCheat sheet
+[./arktype-cheat-sheet.txt]
+Edit this page on GitHub
+[https://github.com/arktypeio/arktype/edit/main/ark/docs/content/docs/(arktype)/intro/morphs-and-more.mdx]View
+as Markdown [https://arktype.io/docs/intro/morphs-and-more.md]UpdatedNov 25,
+2026

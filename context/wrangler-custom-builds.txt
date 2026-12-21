@@ -1,0 +1,85 @@
+1. Home [./wrangler-index.txt]
+ 2. /Workers [./wrangler-workers.txt]
+ 3. /Wrangler [./wrangler-wrangler.txt]
+ 4. /Custom builds
+
+
+CUSTOM BUILDS
+
+Last updatedApr 23, 2026Copy as MarkdownView as Markdown [index.md]Agent setup
+[./wrangler-agent-setup.txt]
+OverviewConfigure custom buildsWRANGLER_COMMAND environment variable
+
+
+Custom builds are a way for you to customize how your code is compiled, before
+being processed by Wrangler.
+
+Note
+
+Wrangler runsesbuild↗︎ [https://esbuild.github.io/]by default as part of
+thedevanddeploycommands, and bundles your Worker project into a single Worker
+script. Refer toBundling [./wrangler-bundling.txt].
+
+
+CONFIGURE CUSTOM BUILDS
+
+./wrangler-custom-builds.txt
+
+Custom builds are configured by adding a[build]section in yourWrangler
+configuration file [./wrangler-configuration-8.txt], and using the following
+options for configuring your custom build.
+
+ * commandstringoptional
+   
+   * The command used to build your Worker. On Linux and macOS, the command is
+     executed in theshshell and thecmdshell for Windows. The&&and||shell
+     operators may be used. This command will be run as part ofwrangler
+     devandnpx wrangler deploy.
+
+ * cwdstringoptional
+   
+   * The directory in which the command is executed.
+
+ * watch_dirstring | string\[]optional
+   
+   * The directory to watch for changes while usingwrangler dev. Defaults to the
+     current working directory.
+
+Example:
+
+{	"build": {		"command": "npm run build",		"cwd": "build_cwd",		"watch_dir": "build_watch_dir"	}}
+
+[build]command = "npm run build"cwd = "build_cwd"watch_dir = "build_watch_dir"
+
+
+WRANGLER_COMMANDENVIRONMENT VARIABLE
+
+./wrangler-custom-builds.txt
+
+When Wrangler runs your custom build command, it sets
+theWRANGLER_COMMANDenvironment variable so your build script can detect which
+Wrangler command triggered the build. This allows you to customize the build
+process based on the deployment context.
+
+The possible values are:
+
+VALUE             WRANGLER COMMAND TRIGGERED
+dev               wrangler dev
+deploy            wrangler deploy
+versions upload   wrangler versions upload
+types             wrangler types
+
+For example, you can use this to apply different build settings for development
+and production:
+
+#!/bin/bashif [ "$WRANGLER_COMMAND" = "dev" ]; then  echo "Building for development..."  # run a development buildelse  echo "Building for production..."  # run a production buildfi
+
+PreviousConfiguration [./wrangler-configuration-8.txt]NextDeprecations
+[./wrangler-deprecations.txt]
+
+Was this helpful?
+
+YesNo
+Edit page
+[https://github.com/cloudflare/cloudflare-docs/edit/production/src/content/docs/workers/wrangler/custom-builds.mdx]Report
+issue [https://github.com/cloudflare/cloudflare-docs/issues/new/choose]

@@ -1,0 +1,143 @@
+TYPESCRIPT SUPPORT [./mongoose-typescript.txt]
+
+https://github.com/Automattic/mongoose/edit/master/docs/typescript.md
+https://localizejs.com/?utm_campaign=Mongoose&utm_source=mongoose&utm_medium=banner
+
+Mongoose introducedofficially supported TypeScript bindings in v5.11.0
+[https://thecodebarbarian.com/working-with-mongoose-in-typescript.html].
+Mongoose'sindex.d.tsfile supports a wide variety of syntaxes and strives to be
+compatible with@types/mongoosewhere possible. This guide describes Mongoose's
+recommended approach to working with Mongoose in TypeScript.
+
+
+CREATING YOUR FIRST DOCUMENT [./mongoose-typescript.txt]
+
+To get started with Mongoose in TypeScript, you need to:
+
+ 1. Create aSchema [./mongoose-guide.txt].
+ 2. Create a Model.
+ 3. Connect to MongoDB [./mongoose-connections.txt].
+
+import { Schema, model, connect } from'mongoose';
+
+// 1. Create a Schema corresponding to the document interface.const userSchema = newSchema({
+  name: { type: String, required: true },
+  email: { type: String, required: true },
+  avatar: String
+});
+
+// 2. Create a Model.constUser = model('User', userSchema);
+
+run().catch(err =>console.log(err));
+
+asyncfunctionrun() {
+  // 3. Connect to MongoDBawaitconnect('mongodb://127.0.0.1:27017/test');
+
+  const user = newUser({
+    name: 'Bill',
+    email: 'bill@initech.com',
+    avatar: 'https://i.imgur.com/dM7Thhn.png'
+  });
+  await user.save();
+
+  constemail: string = user.email;
+  console.log(email); // 'bill@initech.com'
+}
+
+
+USING GENERICS [./mongoose-typescript.txt]
+
+By default, Mongoose automatically infers the shape of your documents based on
+your schema definition. However, if you modify your schema after yournew
+Schema()call (like with plugins) then Mongoose's inferred type may be incorrect.
+For cases where Mongoose's automatic schema type inference is incorrect, you can
+define a raw document interface that tells Mongoose the type of documents in
+your database as follows.
+
+import { Schema, model, connect } from'mongoose';
+
+// 1. Create an interface representing a document in MongoDB.interfaceIUser {
+  name: string;
+  email: string;
+  avatar?: string;
+}
+
+// 2. Create a Schema corresponding to the document interface.const userSchema = newSchema<IUser>({
+  name: { type: String, required: true },
+  email: { type: String, required: true },
+  avatar: String
+});
+
+// 3. Create a Model.constUser = model<IUser>('User', userSchema);
+
+run().catch(err =>console.log(err));
+
+asyncfunctionrun() {
+  // 4. Connect to MongoDBawaitconnect('mongodb://127.0.0.1:27017/test');
+
+  const user = newUser({
+    name: 'Bill',
+    email: 'bill@initech.com',
+    avatar: 'https://i.imgur.com/dM7Thhn.png'
+  });
+  await user.save();
+
+  console.log(user.email); // 'bill@initech.com'
+}
+
+You as the developer are responsible for ensuring that your document interface
+lines up with your Mongoose schema. For example, Mongoose won't report an error
+ifemailisrequiredin your Mongoose schema but optional in your document
+interface.
+
+TheUser()constructor returns an instance ofHydratedDocument<IUser>.IUseris
+adocument interface, it represents the raw object structure thatIUserobjects
+look like in MongoDB.HydratedDocument<IUser>represents a hydrated Mongoose
+document, with methods, virtuals, and other Mongoose-specific features.
+
+import { HydratedDocument } from'mongoose';
+
+constuser: HydratedDocument<IUser> = newUser({
+  name: 'Bill',
+  email: 'bill@initech.com',
+  avatar: 'https://i.imgur.com/dM7Thhn.png'
+});
+
+To define a property of typeObjectId, you should useTypes.ObjectIdin the
+TypeScript document interface. You should use'ObjectId'orSchema.Types.ObjectIdin
+your schema definition.
+
+import { Schema, Types } from'mongoose';
+
+// 1. Create an interface representing a document in MongoDB.interfaceIUser {
+  name: string;
+  email: string;
+  // Use `Types.ObjectId` in document interface...organization: Types.ObjectId;
+}
+
+// 2. Create a Schema corresponding to the document interface.const userSchema = newSchema<IUser>({
+  name: { type: String, required: true },
+  email: { type: String, required: true },
+  // And `Schema.Types.ObjectId` in the schema definition.organization: { type: Schema.Types.ObjectId, ref: 'Organization' }
+});
+
+That's becauseSchema.Types.ObjectIdis aclass that inherits from SchemaType
+[./mongoose-schematypes.txt],notthe class you use to create a new MongoDB
+ObjectId.
+
+
+USING CUSTOM BINDINGS [./mongoose-typescript.txt]
+
+If Mongoose's built-inindex.d.tsfile does not work for you, you can remove it in
+a postinstall script in yourpackage.jsonas shown below. However, before you do,
+pleaseopen an issue on Mongoose's GitHub page
+[https://github.com/Automattic/mongoose/issues/new]and describe the issue you're
+experiencing.
+
+{"postinstall":"rm ./node_modules/mongoose/index.d.ts"}
+
+
+NEXT UP [./mongoose-typescript.txt]
+
+Now that you've seen the basics of how to use Mongoose in TypeScript, let's take
+a look atmethods in TypeScript [typescript/statics-and-methods.html].

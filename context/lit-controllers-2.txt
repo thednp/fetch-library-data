@@ -1,0 +1,223 @@
+1.  Introduction
+      1. What is Lit? [./lit-docs.txt]
+      2. Getting Started [./lit-getting-started.txt]
+
+ 2.  Components
+      1. Overview [./lit-overview.txt]
+      2. Defining [./lit-defining.txt]
+      3. Rendering [./lit-rendering.txt]
+      4. Reactive properties [./lit-properties.txt]
+      5. Styles [./lit-styles.txt]
+      6. Lifecycle [./lit-lifecycle.txt]
+      7. Shadow DOM [./lit-shadow-dom.txt]
+      8. Events [./lit-events.txt]
+      9. Decorators [./lit-decorators.txt]
+
+ 3.  Templates
+      1. Overview [./lit-overview-2.txt]
+      2. Expressions [./lit-expressions.txt]
+      3. Conditionals [./lit-conditionals.txt]
+      4. Lists [./lit-lists.txt]
+      5. Built-in directives [./lit-directives.txt]
+      6. Custom directives [./lit-custom-directives.txt]
+
+ 4.  Composition
+      1. Overview [./lit-overview-3.txt]
+      2. Component composition [./lit-component-composition.txt]
+      3. Mixins [./lit-mixins.txt]
+      4. Controllers [./lit-controllers.txt]
+
+ 5.  Managing Data
+      1. Context [./lit-context.txt]
+      2. Async Tasks [./lit-task.txt]
+      3. Signals [./lit-signals.txt]
+
+ 6.  Tools and workflows
+      1. Overview [./lit-overview-4.txt]
+      2. Requirements [./lit-requirements.txt]
+      3. Development [./lit-development.txt]
+      4. Testing [./lit-testing.txt]
+      5. Publishing [./lit-publishing.txt]
+      6. Production [./lit-production.txt]
+      7. Starter kits [./lit-starter-kits.txt]
+      8. Adding Lit [./lit-adding-lit.txt]
+
+ 7.  Server rendering
+      1. Overview [./lit-overview-5.txt]
+      2. Server usage [./lit-server-usage.txt]
+      3. Client usage [./lit-client-usage.txt]
+      4. Authoring components [./lit-authoring.txt]
+      5. DOM emulation [./lit-dom-emulation.txt]
+
+ 8.  Frameworks
+      1. React [./lit-react.txt]
+
+ 9.  Localization
+      1. Overview [./lit-overview-6.txt]
+      2. Runtime mode [./lit-runtime-mode.txt]
+      3. Transform mode [./lit-transform-mode.txt]
+      4. CLI and config [./lit-cli-and-config.txt]
+      5. Best practices [./lit-best-practices.txt]
+
+ 10. API
+      1.  LitElement [./lit-litelement.txt]
+      2.  ReactiveElement [./lit-reactiveelement.txt]
+      3.  Templates [./lit-templates.txt]
+      4.  Styles [./lit-styles-2.txt]
+      5.  Decorators [./lit-decorators-2.txt]
+      6.  Directives [./lit-directives-2.txt]
+      7.  Custom directives [./lit-custom-directives-2.txt]
+      8.  Static HTML [./lit-static-html.txt]
+      9.  Controllers [./lit-controllers-2.txt]
+      10. Misc [./lit-misc.txt]
+
+ 11. Releases
+      1. Lit 3 upgrade guide [./lit-upgrade.txt]
+
+ 12. Related libraries
+      1. Standalone lit-html [./lit-standalone-templates.txt]
+      2. Lit Labs [./lit-labs.txt]
+
+ 13. Resources
+      1. Community [./lit-community.txt]
+
+
+CONTENTS: CONTROLLERS [./lit-controllers-2.txt]
+
+ 1. ReactiveController [./lit-controllers-2.txt]
+ 2. ReactiveControllerHost [./lit-controllers-2.txt]
+
+
+CONTROLLERS
+
+
+CONTENTS
+
+ 1. ReactiveController [./lit-controllers-2.txt]
+ 2. ReactiveControllerHost [./lit-controllers-2.txt]
+
+
+REACTIVECONTROLLER
+
+typePermalink to ReactiveController [./lit-controllers-2.txt]View source
+[https://github.com/lit/lit/blob/12109c25997ef03180d7eefe05c64e0fb20dd2b0/packages/reactive-element/src/reactive-controller.ts#L53]
+
+A Reactive Controller is an object that enables sub-component code organization
+and reuse by aggregating the state, behavior, and lifecycle hooks related to a
+single feature.
+
+
+IMPORT
+
+import{ReactiveController}from'lit';
+
+
+DETAILS
+
+Controllers are added to a host component, or other object that implements
+theReactiveControllerHostinterface, via theaddController()method. They can hook
+their host components's lifecycle by implementing one or more of the lifecycle
+callbacks, or initiate an update of the host component by
+callingrequestUpdate()on the host.
+
+
+METHODS AND PROPERTIES
+
+HOSTCONNECTED():VOID
+
+Permalink to hostConnected [./lit-controllers-2.txt]View source
+[https://github.com/lit/lit/blob/12109c25997ef03180d7eefe05c64e0fb20dd2b0/packages/reactive-element/src/reactive-controller.ts#L59]
+
+Called when the host is connected to the component tree. For custom element
+hosts, this corresponds to theconnectedCallback()lifecycle, which is only called
+when the component is connected to the document.
+
+HOSTDISCONNECTED():VOID
+
+Permalink to hostDisconnected [./lit-controllers-2.txt]View source
+[https://github.com/lit/lit/blob/12109c25997ef03180d7eefe05c64e0fb20dd2b0/packages/reactive-element/src/reactive-controller.ts#L67]
+
+Called when the host is disconnected from the component tree. For custom element
+hosts, this corresponds to thedisconnectedCallback()lifecycle, which is called
+the host or an ancestor component is disconnected from the document.
+
+HOSTUPDATE():VOID
+
+Permalink to hostUpdate [./lit-controllers-2.txt]View source
+[https://github.com/lit/lit/blob/12109c25997ef03180d7eefe05c64e0fb20dd2b0/packages/reactive-element/src/reactive-controller.ts#L76]
+
+Called during the client-side host update, just before the host calls its own
+update.
+
+DETAILS
+
+Code inupdate()can depend on the DOM as it is not called in server-side
+rendering.
+
+HOSTUPDATED():VOID
+
+Permalink to hostUpdated [./lit-controllers-2.txt]View source
+[https://github.com/lit/lit/blob/12109c25997ef03180d7eefe05c64e0fb20dd2b0/packages/reactive-element/src/reactive-controller.ts#L83]
+
+Called after a host update, just before the host calls firstUpdated and updated.
+It is not called in server-side rendering.
+
+
+REACTIVECONTROLLERHOST
+
+typePermalink to ReactiveControllerHost [./lit-controllers-2.txt]View source
+[https://github.com/lit/lit/blob/12109c25997ef03180d7eefe05c64e0fb20dd2b0/packages/reactive-element/src/reactive-controller.ts#L11]
+
+An object that can host Reactive Controllers and call their lifecycle callbacks.
+
+
+IMPORT
+
+import{ReactiveControllerHost}from'lit';
+
+
+METHODS AND PROPERTIES
+
+READONLYUPDATECOMPLETE:PROMISE<BOOLEAN>
+
+Permalink to updateComplete [./lit-controllers-2.txt]View source
+[https://github.com/lit/lit/blob/12109c25997ef03180d7eefe05c64e0fb20dd2b0/packages/reactive-element/src/reactive-controller.ts#L39]
+
+Returns a Promise that resolves when the host has completed updating. The
+Promise value is a boolean that istrueif the element completed the update
+without triggering another update. The Promise result isfalseif a property was
+set insideupdated(). If the Promise is rejected, an exception was thrown during
+the update.
+
+ADDCONTROLLER(CONTROLLER):VOID
+
+Permalink to addController [./lit-controllers-2.txt]View source
+[https://github.com/lit/lit/blob/12109c25997ef03180d7eefe05c64e0fb20dd2b0/packages/reactive-element/src/reactive-controller.ts#L16]
+
+Adds a controller to the host, which sets up the controller's lifecycle methods
+to be called with the host's lifecycle.
+
+PARAMETERS
+
+controller ReactiveController [./lit-controllers-2.txt]
+
+REMOVECONTROLLER(CONTROLLER):VOID
+
+Permalink to removeController [./lit-controllers-2.txt]View source
+[https://github.com/lit/lit/blob/12109c25997ef03180d7eefe05c64e0fb20dd2b0/packages/reactive-element/src/reactive-controller.ts#L21]
+
+Removes a controller from the host.
+
+PARAMETERS
+
+controller ReactiveController [./lit-controllers-2.txt]
+
+REQUESTUPDATE():VOID
+
+Permalink to requestUpdate [./lit-controllers-2.txt]View source
+[https://github.com/lit/lit/blob/12109c25997ef03180d7eefe05c64e0fb20dd2b0/packages/reactive-element/src/reactive-controller.ts#L27]
+
+Requests a host update which is processed asynchronously. The update can be
+waited on via theupdateCompleteproperty.
+
+PreviousStatic HTML [./lit-static-html.txt]NextMisc [./lit-misc.txt]

@@ -1,0 +1,158 @@
+GUIDELINES ./vueuse-core-guidelines.txt
+
+Here are the guidelines for VueUse functions. You could also take them as a
+reference for authoring your own composable functions or apps.
+
+You can also find some reasons for those design decisions and also some tips for
+writing composable functions withAnthony Fu [https://github.com/antfu]'s talk
+about VueUse:
+
+ * Composable Vue [https://antfu.me/posts/composable-vue-vueday-2021]- at VueDay
+   2021
+ * 可组合的 Vue [https://antfu.me/posts/composable-vue-vueconf-china-2021]- at
+   VueConf China 2021 (in Chinese)
+
+
+GENERAL ./vueuse-core-guidelines.txt
+
+ * Import all Vue APIs from"vue"
+ * Userefinstead ofreactivewhenever possible
+ * Use options object as arguments whenever possible to be more flexible for
+   future extensions.
+ * PrefershallowRefoverrefwhenever possible
+ * In case of deep reactivity, prefer explicitly nameddeepRefinstead ofref
+ * UseconfigurableWindow(etc.) when using global variables likewindowto be
+   flexible when working with multi-windows, testing mocks, and SSR.
+ * When involved with Web APIs that are not yet implemented by the browser
+   widely, also outputsisSupportedflag
+ * When usingwatchorwatchEffectinternally, also make theimmediateandflushoptions
+   configurable whenever possible
+ * UsetryOnScopeDispose [https://vueuse.org/shared/tryOnScopeDispose/]to clear
+   the side-effects gracefully
+ * Avoid using console logs
+ * When the function is asynchronous, return a PromiseLike
+
+Read also:Best Practice [./vueuse-core-best-practice.txt]
+
+
+SHALLOWREF ./vueuse-core-guidelines.txt
+
+UseshallowRefinstead ofrefwhen wrapping large amounts of data.
+
+ts
+
+export function useFetch<T>(url: MaybeRefOrGetter<string>) {  // use `shallowRef` to prevent deep reactivity  const data = shallowRef<T | undefined>()  const error = shallowRef<Error | undefined>()  fetch(toValue(url))    .then(r => r.json())    .then(r => data.value = r)    .catch(e => error.value = e)  /* ... */}
+
+
+CONFIGURABLE GLOBALS ./vueuse-core-guidelines.txt
+
+When using global variables likewindowordocument,
+supportconfigurableWindoworconfigurableDocumentin the options interface to make
+the function flexible when for scenarios like multi-windows, testing mocks, and
+SSR.
+
+Learn more about the implementation:_configurable.ts
+[https://github.com/vueuse/vueuse/blob/main/packages/core/_configurable.ts]
+
+ts
+
+import type { ConfigurableWindow } from '../_configurable'import { defaultWindow } from '../_configurable'import { useEventListener } from '../useEventListener'export function useActiveElement<T extends HTMLElement>(  options: ConfigurableWindow = {},) {  const {    // defaultWindow = isClient ? window : undefined    window = defaultWindow,  } = options  let el: T  // skip when in Node.js environment (SSR)  if (window) {    useEventListener(window, 'blur', () => {      el = window?.document.activeElement    }, true)  }  /* ... */}
+
+Usage example:
+
+ts
+
+// in iframe and bind to the parent windowuseActiveElement({ window: window.parent })
+
+
+WATCH OPTIONS ./vueuse-core-guidelines.txt
+
+When usingwatchorwatchEffectinternally, also make theimmediateandflushoptions
+configurable whenever possible. For examplewatchDebounced
+[https://vueuse.org/shared/watchDebounced/]:
+
+ts
+
+import type { WatchOptions } from 'vue'// extend the watch optionsexport interface WatchDebouncedOptions extends WatchOptions {  debounce?: number}export function watchDebounced(  source: any,  cb: any,  options: WatchDebouncedOptions = {},): WatchHandle {  return watch(    source,    () => { /* ... */ },    options, // pass watch options  )}
+
+
+CONTROLS ./vueuse-core-guidelines.txt
+
+We use thecontrolsoption allowing users to use functions with a single return
+for simple usages, while being able to have more controls and flexibility when
+needed. Read more:#362 [https://github.com/vueuse/vueuse/pull/362].
+
+WHEN TO PROVIDE ACONTROLSOPTION ./vueuse-core-guidelines.txt
+
+ * The function is more commonly used with singlerefor
+ * Examples:useTimestamp [https://vueuse.org/core/useTimestamp/],useInterval
+   [https://vueuse.org/shared/useInterval/],
+
+ts
+
+// common usageconst timestamp = useTimestamp()// more controls for flexibilityconst { timestamp, pause, resume } = useTimestamp({ controls: true })
+
+Refer touseTimestamp [https://vueuse.org/core/useTimestamp/]'s source code for
+the implementation of proper TypeScript support.
+
+WHENNOTTO PROVIDE ACONTROLSOPTION ./vueuse-core-guidelines.txt
+
+ * The function is more commonly used with multiple returns
+ * Examples:useRafFn [https://vueuse.org/core/useRafFn/],useRefHistory
+   [https://vueuse.org/core/useRefHistory/],
+
+ts
+
+const { pause, resume } = useRafFn(() => {})
+
+
+ISSUPPORTEDFLAG ./vueuse-core-guidelines.txt
+
+When involved with Web APIs that are not yet implemented by the browser widely,
+also outputsisSupportedflag.
+
+For exampleuseShare [https://vueuse.org/core/useShare/]:
+
+ts
+
+export function useShare(  shareOptions: MaybeRef<ShareOptions> = {},  options: ConfigurableNavigator = {},) {  const { navigator = defaultNavigator } = options  const isSupported = useSupported(() => navigator && 'canShare' in navigator)  const share = async (overrideOptions) => {    if (isSupported.value) {      /* ...implementation */    }  }  return {    isSupported,    share,  }}
+
+
+ASYNCHRONOUS COMPOSABLES ./vueuse-core-guidelines.txt
+
+When a composable is asynchronous, likeuseFetch
+[https://vueuse.org/core/useFetch/], it is a good idea to return a PromiseLike
+object from the composable so the user is able to await the function. This is
+especially useful in the case of Vue's<Suspense>api.
+
+ * Use arefto determine when the function should resolve e.g.isFinished
+ * Store the return state in a variable as it must be returned twice, once in
+   the return and once in the promise.
+ * The return type should be an intersection between the return type and a
+   PromiseLike, e.g.UseFetchReturn & PromiseLike<UseFetchReturn>
+
+ts
+
+export function useFetch<T>(url: MaybeRefOrGetter<string>): UseFetchReturn<T> & PromiseLike<UseFetchReturn<T>> {  const data = shallowRef<T | undefined>()  const error = shallowRef<Error | undefined>()  const isFinished = ref(false)  fetch(toValue(url))    .then(r => r.json())    .then(r => data.value = r)    .catch(e => error.value = e)    .finally(() => isFinished.value = true)  // Store the return state in a variable  const state: UseFetchReturn<T> = {    data,    error,    isFinished,  }  return {    ...state,    // Adding `then` to an object allows it to be awaited.    then(onFulfilled, onRejected) {      return new Promise<UseFetchReturn<T>>((resolve, reject) => {        until(isFinished)          .toBeTruthy()          .then(() => resolve(state))          .then(() => reject(state))      }).then(onFulfilled, onRejected)    },  }}
+
+
+RENDERLESS COMPONENTS ./vueuse-core-guidelines.txt
+
+ * Use render functions instead of Vue SFC
+ * Wrap the props inreactiveto easily pass them as props to the slot
+ * Prefer to use the functions options as prop types instead of recreating them
+   yourself
+ * Only wrap the slot in an HTML element if the function needs a target to bind
+   to
+
+ts
+
+import type { MouseOptions } from '@vueuse/core'import { useMouse } from '@vueuse/core'import { defineComponent, reactive } from 'vue'export const UseMouse = defineComponent<MouseOptions>({  name: 'UseMouse',  props: ['touch', 'resetOnTouchEnds', 'initialValue'] as unknown as undefined,  setup(props, { slots }) {    const data = reactive(useMouse(props))    return () => {      if (slots.default)        return slots.default(data)    }  },})
+
+Sometimes a function may have multiple parameters, in that case, you maybe need
+to create a new interface to merge all the interfaces into a single interface
+for the component props.
+
+ts
+
+import type { TimeAgoOptions } from '@vueuse/core'import { useTimeAgo } from '@vueuse/core'interface UseTimeAgoComponentOptions extends Omit<TimeAgoOptions<true>, 'controls'> {  time: MaybeRef<Date | number | string>}export const UseTimeAgo = defineComponent<UseTimeAgoComponentOptions>({ /* ... */ })

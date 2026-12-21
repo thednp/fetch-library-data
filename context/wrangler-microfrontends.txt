@@ -1,0 +1,292 @@
+1. Home [./wrangler-index.txt]
+ 2. /Workers [./wrangler-workers.txt]
+ 3. / …
+    Framework guides
+ 4. /Web applications
+ 5. /Microfrontends
+
+
+MICROFRONTENDS
+
+Last updatedJun 25, 2026Copy as MarkdownView as Markdown [index.md]Agent setup
+[./wrangler-agent-setup.txt]
+OverviewGet startedHow it worksRouting logicPath rewritingAsset handlingRoute
+PreloadingChromium Browsers (Chrome, Edge, Opera, Brave)Smooth transitionsAdd a
+new microfrontendLocal developmentDeployment
+
+
+Microfrontends let you split a single application into smaller, independently
+deployable units that render as one cohesive application. Different teams using
+different technologies can develop, test, and deploy each microfrontend.
+
+Use microfrontends when you want to:
+
+ * Enable many teams to deploy independently without coordinating releases
+ * Gradually migrate from a monolith to a distributed architecture
+ * Build multi-framework applications (for example, Astro, Remix, and Next.js in
+   one app)
+
+
+GET STARTED
+
+./wrangler-microfrontends.txt
+
+Create a microfrontend project:
+
+https://dash.cloudflare.com/?to=/:account/workers-and-pages/create?type=vmfe
+
+This template automatically creates a router worker with pre-configured routing
+logic, and lets you configureService bindings
+[./wrangler-service-bindings.txt]to Workers you have already deployed to your
+Cloudflare account. The code or this template is available on GitHub
+atcloudflare/templates↗︎
+[https://github.com/cloudflare/templates/tree/main/microfrontend-template].
+
+
+HOW IT WORKS
+
+./wrangler-microfrontends.txt
+
+graph LR
+    A[Browser Request] --> B[Router Worker]
+    B -->|Service Binding| C[Microfrontend A]
+    B -->|Service Binding| D[Microfrontend B]
+    B -->|Service Binding| E[Microfrontend C]
+
+
+The router worker:
+
+ 1. Analyzes the incoming request path
+ 2. Matches it against configured routes
+ 3. Forwards the request to the appropriate microfrontend via service binding
+ 4. Rewrites HTML, CSS, and headers to ensure assets load correctly
+ 5. Returns the response to the browser
+
+Each microfrontend can be:
+
+ * A full-framework application (Next.js, SvelteKit, Astro, etc.)
+ * A static site withWorkers Static Assets [./wrangler-static-assets.txt]
+ * Built with different frameworks and technologies
+
+
+ROUTING LOGIC
+
+./wrangler-microfrontends.txt
+
+The router worker uses aROUTESenvironment variable
+[./wrangler-environment-variables-2.txt]to determine which microfrontend handles
+each path. Routes are matched by specificity, with longer paths taking
+precedence.
+
+ExampleROUTESconfiguration:
+
+{	"routes": [		{ "path": "/app-a", "binding": "MICROFRONTEND_A", "preload": true },		{ "path": "/app-b", "binding": "MICROFRONTEND_B", "preload": true },		{ "path": "/", "binding": "MICROFRONTEND_HOME" }	],	"smoothTransitions": true}
+
+Each route requires:
+
+ * path: The mount path for the microfrontend (must be distinct from other
+   routes)
+ * binding: The name of the service binding in yourWrangler configuration file
+   [./wrangler-configuration-8.txt]
+ * preload(optional): Whether to prefetch this microfrontend for faster
+   navigation
+
+When a request comes in for/app-a/dashboard, the router:
+
+ 1. Matches it to the/app-aroute
+ 2. Forwards the request toMICROFRONTEND_A
+ 3. Strips the/app-aprefix, so the microfrontend receives/dashboard
+
+The router includes path matching logic that supports:
+
+// Static paths{ "path": "/dashboard" }// Dynamic parameters{ "path": "/users/:id" }// Wildcard matching (zero or more segments){ "path": "/docs/:path*" }// Required segments (one or more segments){ "path": "/api/:path+" }
+
+
+PATH REWRITING
+
+./wrangler-microfrontends.txt
+
+The router worker usesHTMLRewriter [./wrangler-html-rewriter.txt]to
+automatically rewrite HTML attributes to include the mount path prefix, ensuring
+assets load from the correct location.
+
+When a microfrontend mounted at/app-areturns HTML:
+
+<link rel="stylesheet" href="/assets/styles.css" /><script src="/assets/app.js"></script><img src="/static/logo.png" />
+
+The router rewrites it to:
+
+<link rel="stylesheet" href="/app-a/assets/styles.css" /><script src="/app-a/assets/app.js"></script><img src="/app-a/static/logo.png" />
+
+The rewriter handles these attributes across all HTML elements:
+
+ * href,src,poster,action,srcset
+ * data-*attributes likedata-src,data-href,data-background
+ * Framework-specific attributes likeastro-component-url
+
+The router only rewrites paths that start with configured asset prefixes to
+avoid breaking external URLs:
+
+// Default asset prefixesconst DEFAULT_ASSET_PREFIXES = [	"/assets/",	"/static/",	"/build/",	"/_astro/",	"/fonts/",];
+
+Most frameworks work with the default prefixes. For frameworks with different
+build outputs (like Next.js which uses/_next/), you can configure custom
+prefixes using theASSET_PREFIXESenvironment variable
+[./wrangler-environment-variables-2.txt]:
+
+["/_next/", "/public/"]
+
+
+ASSET HANDLING
+
+./wrangler-microfrontends.txt
+
+The router also rewrites CSS files to ensureurl()references work correctly. When
+a microfrontend mounted at/app-areturns CSS:
+
+.hero {	background: url(/assets/hero.jpg);}.icon {	background: url("/static/icon.svg");}
+
+The router rewrites it to:
+
+.hero {	background: url(/app-a/assets/hero.jpg);}.icon {	background: url("/app-a/static/icon.svg");}
+
+The router also handles:
+
+ * Redirect headers: RewritesLocationheaders to include the mount path
+ * Cookie paths: UpdatesSet-Cookieheaders to scope cookies to the mount path
+
+
+ROUTE PRELOADING
+
+./wrangler-microfrontends.txt
+
+Whenpreload: trueis set on a static mount route, the router automatically
+preloads those routes to enable faster navigation. The router
+usesbrowser-specific optimizationto provide the best performance for each
+browser:
+
+
+CHROMIUM BROWSERS (CHROME, EDGE, OPERA, BRAVE)
+
+./wrangler-microfrontends.txt
+
+For Chromium-based browsers, the router uses theSpeculation Rules API- a modern,
+browser-native prefetching mechanism:
+
+ * Injects<script type="speculationrules">into the<head>element
+ * Browser handles prefetching automatically with optimal priority management
+ * Respects user preferences (battery saver, data saver modes)
+ * Uses per-document in-memory cache for faster access
+ * Not blocked by Cache-Control headers
+ * More efficient than JavaScript-based fetching
+
+Example injected speculation rules:
+
+{	"prefetch": [		{			"urls": ["/app1", "/app2", "/dashboard"]		}	]}
+
+
+SMOOTH TRANSITIONS
+
+./wrangler-microfrontends.txt
+
+You can enable smooth page transitions between microfrontends using theView
+Transitions API↗︎
+[https://developer.mozilla.org/en-US/docs/Web/API/View_Transitions_API].
+
+To enable smooth transitions, set"smoothTransitions": truein
+yourROUTESconfiguration:
+
+{	"routes": [		{ "path": "/app-a", "binding": "MICROFRONTEND_A" },		{ "path": "/app-b", "binding": "MICROFRONTEND_B" }	],	"smoothTransitions": true}
+
+The router automatically injects CSS into HTML responses:
+
+@supports (view-transition-name: none) {	::view-transition-old(root),	::view-transition-new(root) {		animation-duration: 0.3s;		animation-timing-function: ease-in-out;	}	main {		view-transition-name: main-content;	}	nav {		view-transition-name: navigation;	}}
+
+This feature only works in browsers that support the View Transitions API.
+Browsers without support will navigate normally without animations.
+
+
+ADD A NEW MICROFRONTEND
+
+./wrangler-microfrontends.txt
+
+To add a new microfrontend to your application after initial setup:
+
+ 1. Create and deploy the new microfrontend worker
+    
+    Deploy your new microfrontend as a separate Worker. This can be aframework
+    application
+    [https://developers.cloudflare.com/workers/framework-guides/](Next.js,
+    Astro, etc.) or a static site withWorkers Static Assets
+    [./wrangler-static-assets.txt].
+
+ 2. Add aservice binding [./wrangler-service-bindings.txt]in your router's
+    Wrangler configuration file
+    
+    {  "$schema": "./node_modules/wrangler/config-schema.json",  "services": [    {      "binding": "MICROFRONTEND_C",      "service": "my-new-microfrontend"    }  ]}
+    
+    [[services]]binding = "MICROFRONTEND_C"service = "my-new-microfrontend"
+
+ 3. Update theROUTESenvironment variable
+    
+    Add your new route to theROUTESconfiguration:
+    
+    {	"routes": [		{ "path": "/app-a", "binding": "MICROFRONTEND_A", "preload": true },		{ "path": "/app-b", "binding": "MICROFRONTEND_B", "preload": true },		{ "path": "/app-c", "binding": "MICROFRONTEND_C", "preload": true },		{ "path": "/", "binding": "MICROFRONTEND_HOME" }	]}
+
+ 4. Redeploy the router worker
+    
+    npx wrangler deploy
+
+Your new microfrontend is now accessible at the configured path (for
+example,/app-c).
+
+
+LOCAL DEVELOPMENT
+
+./wrangler-microfrontends.txt
+
+During development, you can test your microfrontend architecture locally using
+Wrangler's service binding support. Run the router Worker locally usingwrangler
+dev, and then in separate terminals run each of the microfrontends.
+
+If you only need to work on one of the microfrontends, you can run the others
+remotely usingremote bindings [./wrangler-local-development.txt], without
+needing to have access to the source code or run a local dev server.
+
+For each microfrontend you want to run remotely while in local dev, configure
+its service binding with the remote flag:
+
+{"services": [	{	"binding": "<BINDING_NAME>",	"service": "<WORKER_NAME>",	"remote": true	}]}
+
+[[services]]binding = "<BINDING_NAME>"service = "<WORKER_NAME>"remote = true
+
+
+DEPLOYMENT
+
+./wrangler-microfrontends.txt
+
+Each microfrontend can be deployed independently without redeploying the router
+or other microfrontends. This enables teams to:
+
+ * Deploy updates on their own schedule
+ * Roll back individual microfrontends without affecting others
+ * Test and release features independently
+
+When you deploy a microfrontend worker, the router automatically routes requests
+to the latest version via the service binding. No router changes are required
+unless you are adding new routes or updating theROUTESconfiguration.
+
+To deploy to production, you can usecustom domains
+[./wrangler-custom-domains.txt]for your router worker, and configureWorkers
+Builds [./wrangler-builds.txt]for continuous deployment from your Git
+repository.
+
+PreviousTanStack Start [./wrangler-tanstack-start.txt]NextSvelteKit
+[./wrangler-sveltekit.txt]
+
+Was this helpful?
+
+YesNo
+Edit page
+[https://github.com/cloudflare/cloudflare-docs/edit/production/src/content/docs/workers/framework-guides/web-apps/microfrontends.mdx]Report
+issue [https://github.com/cloudflare/cloudflare-docs/issues/new/choose]

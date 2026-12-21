@@ -1,0 +1,33 @@
+1. Home [./wrangler-index.txt]
+ 2. /Workers [./wrangler-workers.txt]
+ 3. / …
+    Testing [./wrangler-testing.txt]Miniflare [./wrangler-miniflare.txt]
+ 4. /Developing
+ 5. /Live Reload
+
+
+LIVE RELOAD
+
+Last updatedApr 23, 2026Copy as MarkdownView as Markdown [index.md]Agent setup
+[./wrangler-agent-setup.txt]
+
+
+Miniflare automatically refreshes your browser when your Worker script changes
+whenliveReloadis set totrue.
+
+const mf = new Miniflare({	liveReload: true,});
+
+Miniflare will only inject the<script>tag required for live-reload at the end of
+responses with theContent-Typeheader set totext/html:
+
+export default {	fetch() {		const body = `      <!DOCTYPE html>      <html>      <body>        <p>Try update me!</p>      </body>      </html>    `;		return new Response(body, {			headers: { "Content-Type": "text/html; charset=utf-8" },		});	},};
+
+PreviousAttaching a Debugger [./wrangler-debugger.txt]NextMigrating from Version
+2 [./wrangler-from-v2.txt]
+
+Was this helpful?
+
+YesNo
+Edit page
+[https://github.com/cloudflare/cloudflare-docs/edit/production/src/content/docs/workers/testing/miniflare/developing/live-reload.mdx]Report
+issue [https://github.com/cloudflare/cloudflare-docs/issues/new/choose]

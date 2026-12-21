@@ -1,0 +1,620 @@
+1.  Introduction
+      1. What is Lit? [./lit-docs.txt]
+      2. Getting Started [./lit-getting-started.txt]
+
+ 2.  Components
+      1. Overview [./lit-overview.txt]
+      2. Defining [./lit-defining.txt]
+      3. Rendering [./lit-rendering.txt]
+      4. Reactive properties [./lit-properties.txt]
+      5. Styles [./lit-styles.txt]
+      6. Lifecycle [./lit-lifecycle.txt]
+      7. Shadow DOM [./lit-shadow-dom.txt]
+      8. Events [./lit-events.txt]
+      9. Decorators [./lit-decorators.txt]
+
+ 3.  Templates
+      1. Overview [./lit-overview-2.txt]
+      2. Expressions [./lit-expressions.txt]
+      3. Conditionals [./lit-conditionals.txt]
+      4. Lists [./lit-lists.txt]
+      5. Built-in directives [./lit-directives.txt]
+      6. Custom directives [./lit-custom-directives.txt]
+
+ 4.  Composition
+      1. Overview [./lit-overview-3.txt]
+      2. Component composition [./lit-component-composition.txt]
+      3. Mixins [./lit-mixins.txt]
+      4. Controllers [./lit-controllers.txt]
+
+ 5.  Managing Data
+      1. Context [./lit-context.txt]
+      2. Async Tasks [./lit-task.txt]
+      3. Signals [./lit-signals.txt]
+
+ 6.  Tools and workflows
+      1. Overview [./lit-overview-4.txt]
+      2. Requirements [./lit-requirements.txt]
+      3. Development [./lit-development.txt]
+      4. Testing [./lit-testing.txt]
+      5. Publishing [./lit-publishing.txt]
+      6. Production [./lit-production.txt]
+      7. Starter kits [./lit-starter-kits.txt]
+      8. Adding Lit [./lit-adding-lit.txt]
+
+ 7.  Server rendering
+      1. Overview [./lit-overview-5.txt]
+      2. Server usage [./lit-server-usage.txt]
+      3. Client usage [./lit-client-usage.txt]
+      4. Authoring components [./lit-authoring.txt]
+      5. DOM emulation [./lit-dom-emulation.txt]
+
+ 8.  Frameworks
+      1. React [./lit-react.txt]
+
+ 9.  Localization
+      1. Overview [./lit-overview-6.txt]
+      2. Runtime mode [./lit-runtime-mode.txt]
+      3. Transform mode [./lit-transform-mode.txt]
+      4. CLI and config [./lit-cli-and-config.txt]
+      5. Best practices [./lit-best-practices.txt]
+
+ 10. API
+      1.  LitElement [./lit-litelement.txt]
+      2.  ReactiveElement [./lit-reactiveelement.txt]
+      3.  Templates [./lit-templates.txt]
+      4.  Styles [./lit-styles-2.txt]
+      5.  Decorators [./lit-decorators-2.txt]
+      6.  Directives [./lit-directives-2.txt]
+      7.  Custom directives [./lit-custom-directives-2.txt]
+      8.  Static HTML [./lit-static-html.txt]
+      9.  Controllers [./lit-controllers-2.txt]
+      10. Misc [./lit-misc.txt]
+
+ 11. Releases
+      1. Lit 3 upgrade guide [./lit-upgrade.txt]
+
+ 12. Related libraries
+      1. Standalone lit-html [./lit-standalone-templates.txt]
+      2. Lit Labs [./lit-labs.txt]
+
+ 13. Resources
+      1. Community [./lit-community.txt]
+
+
+CONTENTS: REACTIVE CONTROLLERS [./lit-controllers.txt]
+
+ 1. Using a controller [./lit-controllers.txt]
+ 2. Writing a controller [./lit-controllers.txt]
+    1. Controller initialization [./lit-controllers.txt]
+    2. Lifecycle [./lit-controllers.txt]
+    3. Controller host API [./lit-controllers.txt]
+    4. Building controllers from other controllers [./lit-controllers.txt]
+    5. Controllers and directives [./lit-controllers.txt]
+ 3. Use cases [./lit-controllers.txt]
+    1. External inputs [./lit-controllers.txt]
+    2. Asynchronous tasks [./lit-controllers.txt]
+ 4. See also [./lit-controllers.txt]
+
+
+REACTIVE CONTROLLERS
+
+
+CONTENTS
+
+ 1. Using a controller [./lit-controllers.txt]
+ 2. Writing a controller [./lit-controllers.txt]
+    1. Controller initialization [./lit-controllers.txt]
+    2. Lifecycle [./lit-controllers.txt]
+    3. Controller host API [./lit-controllers.txt]
+    4. Building controllers from other controllers [./lit-controllers.txt]
+    5. Controllers and directives [./lit-controllers.txt]
+ 3. Use cases [./lit-controllers.txt]
+    1. External inputs [./lit-controllers.txt]
+    2. Asynchronous tasks [./lit-controllers.txt]
+ 4. See also [./lit-controllers.txt]
+
+A reactive controller is an object that can hook into a component'sreactive
+update cycle [./lit-lifecycle.txt]. Controllers can bundle state and behavior
+related to a feature, making it reusable across multiple component definitions.
+
+You can use controllers to implement features that require their own state and
+access to the component's lifecycle, such as:
+
+ * Handling global events like mouse events
+ * Managing asynchronous tasks like fetching data over the network
+ * Running animations
+
+Reactive controllers allow you to build components by composing smaller pieces
+that aren't themselves components. They can be thought of as reusable, partial
+component definitions, with their own identity and state.
+
+
+
+Reactive controllers are similar in many ways to class mixins. The main
+difference is that they have their own identity and don't add to the component's
+prototype, which helps contain their APIs and lets you use multiple controller
+instances per host component. SeeControllers and mixins
+[./lit-overview-3.txt]for more details.
+
+
+USING A CONTROLLER
+
+Permalink to “Using a controller” [./lit-controllers.txt]
+
+Each controller has its own creation API, but typically you will create an
+instance and store it with the component:
+
+
+        
+          
+classMyElementextendsLitElement{
+          
+privateclock=newClockController(this,1000);
+          
+}
+        
+
+
+The component associated with a controller instance is called the host
+component.
+
+The controller instance registers itself to receive lifecycle callbacks from the
+host component, and triggers a host update when the controller has new data to
+render. This is how theClockControllerexample periodically renders the current
+time.
+
+A controller will typically expose some functionality to be used in the
+host'srender()method. For example, many controllers will have some state, like a
+current value:
+
+
+        
+          
+render(){
+          
+returnhtml`
+          
+<div>Current time: ${this.clock.value}</div>
+          
+    `;
+          
+}
+        
+
+
+Since each controller has it's own API, refer to specific controller
+documentation on how to use them.
+
+
+WRITING A CONTROLLER
+
+Permalink to “Writing a controller” [./lit-controllers.txt]
+
+A reactive controller is an object associated with a host component, which
+implements one or more host lifecycle callbacks or interacts with its host. It
+can be implemented in a number of ways, but we'll focus on using JavaScript
+classes, with constructors for initialization and methods for lifecycles.
+
+
+CONTROLLER INITIALIZATION
+
+Permalink to “Controller initialization” [./lit-controllers.txt]
+
+A controller registers itself with its host component by
+callinghost.addController(this). Usually a controller stores a reference to its
+host component so that it can interact with it later.
+
+
+          
+            
+classClockControllerimplementsReactiveController{
+            
+privatehost:ReactiveControllerHost;
+            
+
+
+            
+constructor(host:ReactiveControllerHost){
+            
+// Store a reference to the host
+            
+this.host=host;
+            
+// Register for lifecycle updates
+            
+host.addController(this);
+            
+}
+            
+}
+          
+
+
+
+          
+            
+classClockController{
+            
+constructor(host){
+            
+// Store a reference to the host
+            
+this.host=host;
+            
+// Register for lifecycle updates
+            
+host.addController(this);
+            
+}
+            
+}
+          
+
+
+You can add other constructor parameters for one-time configuration.
+
+
+          
+            
+classClockControllerimplementsReactiveController{
+            
+privatehost:ReactiveControllerHost;
+            
+timeout:number
+            
+
+
+            
+constructor(host:ReactiveControllerHost,timeout:number){
+            
+this.host=host;
+            
+this.timeout=timeout;
+            
+host.addController(this);
+            
+}
+          
+
+
+
+          
+            
+classClockController{
+            
+constructor(host,timeout){
+            
+this.host=host;
+            
+this.timeout=timeout;
+            
+host.addController(this);
+            
+}
+          
+
+
+Once your controller is registered with the host component, you can add
+lifecycle callbacks and other class fields and methods to the controller to
+implement the desired state and behavior.
+
+
+LIFECYCLE
+
+Permalink to “Lifecycle” [./lit-controllers.txt]
+
+The reactive controller lifecycle, defined in theReactiveController
+[./lit-controllers-2.txt]interface, is a subset of the reactive update cycle.
+LitElement calls into any installed controllers during its lifecycle callbacks.
+These callbacks are optional.
+
+ * hostConnected():
+   * Called when the host is connected.
+   * Called after creating therenderRoot, so a shadow root will exist at this
+     point.
+   * Useful for setting up event listeners, observers, etc.
+ * hostUpdate():
+   * Called before the host'supdate()andrender()methods.
+   * Useful for reading DOM before it's updated (for example, for animations).
+ * hostUpdated():
+   * Called after updates, before the host'supdated()method.
+   * Useful for reading DOM after it's modified (for example, for animations).
+ * hostDisconnected():
+   * Called when the host is disconnected.
+   * Useful for cleaning up things added inhostConnected(), such as event
+     listeners and observers.
+
+For more information, seeReactive update cycle [./lit-lifecycle.txt].
+
+
+CONTROLLER HOST API
+
+Permalink to “Controller host API” [./lit-controllers.txt]
+
+A reactive controller host implements a small API for adding controllers and
+requesting updates, and is responsible for calling its controller's lifecycle
+methods.
+
+This is the minimum API exposed on a controller host:
+
+ * addController(controller: ReactiveController)
+ * removeController(controller: ReactiveController)
+ * requestUpdate()
+ * updateComplete: Promise<boolean>
+
+You can also create controllers that are specific
+toHTMLElement,ReactiveElement,LitElementand require more of those APIs; or even
+controllers that are tied to a specific element class or other interface.
+
+LitElementandReactiveElementare controller hosts, but hosts can also be other
+objects like base classes from other web components libraries, components from
+frameworks, or other controllers.
+
+
+BUILDING CONTROLLERS FROM OTHER CONTROLLERS
+
+Permalink to “Building controllers from other controllers”
+[./lit-controllers.txt]
+
+Controllers can be composed of other controllers as well. To do this create a
+child controller and forward the host to it.
+
+
+          
+            
+classDualClockControllerimplementsReactiveController{
+            
+privateclock1:ClockController;
+            
+privateclock2:ClockController;
+            
+
+
+            
+constructor(host:ReactiveControllerHost,delay1:number,delay2:number){
+            
+this.clock1=newClockController(host,delay1);
+            
+this.clock2=newClockController(host,delay2);
+            
+}
+            
+
+
+            
+gettime1(){returnthis.clock1.value;}
+            
+gettime2(){returnthis.clock2.value;}
+            
+}
+          
+
+
+
+          
+            
+classDualClockController{
+            
+constructor(host,delay1,delay2){
+            
+this.clock1=newClockController(host,delay1);
+            
+this.clock2=newClockController(host,delay2);
+            
+}
+            
+
+
+            
+gettime1(){returnthis.clock1.value;}
+            
+gettime2(){returnthis.clock2.value;}
+            
+}
+          
+
+
+
+CONTROLLERS AND DIRECTIVES
+
+Permalink to “Controllers and directives” [./lit-controllers.txt]
+
+Combining controllers with directives can be a very powerful technique,
+especially for directives that need to do work before or after rendering, like
+animation directives; or controllers that need references to specific elements
+in a template.
+
+There are two main patterns of using controllers with directives:
+
+ * Controller directives. These are directives that themselves are controllers
+   in order to hook into the host lifecycle.
+ * Controllers that own directives. These are controllers that create one or
+   more directives for use in the host's template.
+
+For more information about writing directives, seeCustom directives
+[./lit-custom-directives.txt].
+
+CONTROLLER DIRECTIVES
+
+Permalink to “Controller directives” [./lit-controllers.txt]
+
+Reactive controllers do not need to be stored as instance fields on the host.
+Anything added to a host usingaddController()is a controller. In particular, a
+directive can also be a controller. This enables a directive to hook into the
+host lifecycle.
+
+CONTROLLERS THAT OWN DIRECTIVES
+
+Permalink to “Controllers that own directives” [./lit-controllers.txt]
+
+Directives do not need to be standalone functions, they can be methods on other
+objects as well, such as controllers. This can be useful in cases where a
+controller needs a specific reference to an element in a template.
+
+For example, imagine a ResizeController that lets you observe an element's size
+with a ResizeObserver. To work we need both a ResizeController instance, and a
+directive that is placed on the element we want to observe:
+
+
+          
+            
+classMyElementextendsLitElement{
+            
+private_textSize=newResizeController(this);
+            
+
+
+            
+render(){
+            
+returnhtml`
+            
+<textarea${this._textSize.observe()}></textarea>
+            
+<p>The width is ${this._textSize.contentRect?.width}</p>
+            
+    `;
+            
+}
+            
+}
+          
+
+
+
+          
+            
+classMyElementextendsLitElement{
+            
+_textSize=newResizeController(this);
+            
+
+
+            
+render(){
+            
+returnhtml`
+            
+<textarea${this._textSize.observe()}></textarea>
+            
+<p>The width is ${this._textSize.contentRect?.width}</p>
+            
+    `;
+            
+}
+            
+}
+          
+
+
+To implement this, you create a directive and call it from a method:
+
+
+        
+          
+classResizeDirective{
+          
+/* ... */
+          
+}
+          
+constresizeDirective=directive(ResizeDirective);
+          
+
+
+          
+exportclassResizeController{
+          
+/* ... */
+          
+observe(){
+          
+// Pass a reference to the controller so the directive can
+          
+// notify the controller on size changes.
+          
+returnresizeDirective(this);
+          
+}
+          
+}
+        
+
+
+
+TO DO
+
+ * Review and cleanup this example
+
+
+USE CASES
+
+Permalink to “Use cases” [./lit-controllers.txt]
+
+Reactive controllers are very general and have a very broad set of possible use
+cases. They are particularly good for connecting a component to an external
+resource, like user input, state management, or remote APIs. Here are a few
+common use cases.
+
+
+EXTERNAL INPUTS
+
+Permalink to “External inputs” [./lit-controllers.txt]
+
+Reactive controllers can be used to connect to external inputs. For example,
+keyboard and mouse events, resize observers, or mutation observers. The
+controller can provide the current value of the input to use in rendering, and
+request a host update when the value changes.
+
+EXAMPLE: MOUSEMOVECONTROLLER
+
+Permalink to “Example: MouseMoveController” [./lit-controllers.txt]
+
+This example shows how a controller can perform setup and cleanup work when its
+host is connected and disconnected, and request an update when an input changes:
+
+
+
+
+ASYNCHRONOUS TASKS
+
+Permalink to “Asynchronous tasks” [./lit-controllers.txt]
+
+Asynchronous tasks, such as long running computations or network I/O, typically
+have state that changes over time, and will need to notify the host when the
+task state changes (completes, errors, etc.).
+
+Controllers are a great way to bundle task execution and state to make it easy
+to use inside a component. A task written as a controller usually has inputs
+that a host can set, and outputs that a host can render.
+
+@lit/taskcontains a genericTaskcontroller that can pull inputs from the host,
+execute a task function, and render different templates depending on the task
+state.
+
+You can useTaskto create a custom controller with an API tailored for your
+specific task. Here we wrapTaskin aNamesControllerthat can fetch one of a
+specified list of names from a demo REST API.NameControllerexposes akindproperty
+as an input, and arender()method that can render one of four templates depending
+on the task state. The task logic, and how it updates the host, are abstracted
+from the host component.
+
+
+
+
+TO DO
+
+ * Animations
+
+
+SEE ALSO
+
+Permalink to “See also” [./lit-controllers.txt]
+ * Reactive update cycle [./lit-lifecycle.txt]
+ * @lit/task [https://www.npmjs.com/package/@lit/task]
+
+Edit this page
+[https://github.com/lit/lit.dev/edit/main/packages/lit-dev-content/./site/docs/v3/composition/controllers.md]
+
+PreviousMixins [./lit-mixins.txt]NextContext [./lit-context.txt]

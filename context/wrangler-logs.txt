@@ -1,0 +1,68 @@
+1. Home [./wrangler-index.txt]
+ 2. /Workers [./wrangler-workers.txt]
+ 3. /Observability [./wrangler-observability.txt]
+ 4. /Logs
+
+
+LOGS
+
+Last updatedNov 18, 2026Copy as MarkdownView as Markdown [index.md]Agent setup
+[./wrangler-agent-setup.txt]
+OverviewWorkers LogsReal-time logsTail WorkersWorkers LogpushVideo Tutorial
+
+
+Logs are an important component of a developer's toolkit to troubleshoot and
+diagnose application issues and maintaining system health. The Cloudflare
+Developer Platform offers many tools to help developers manage their
+application's logs.
+
+
+WORKERS LOGS [./wrangler-workers-logs.txt]
+
+./wrangler-logs.txt
+
+Automatically ingest, filter, and analyze logs emitted from Cloudflare Workers
+in the Cloudflare dashboard.
+
+To receive notifications for failures or custom log queries, refer toAlert on
+application events [./wrangler-workers-logs.txt].
+
+
+REAL-TIME LOGS [./wrangler-real-time-logs.txt]
+
+./wrangler-logs.txt
+
+Access log events in near real-time. Real-time logs provide immediate feedback
+and visibility into the health of your Cloudflare Worker.
+
+
+TAIL WORKERS [./wrangler-tail-workers.txt]BETA
+
+./wrangler-logs.txt
+
+Tail Workers allow developers to apply custom filtering, sampling, and
+transformation logic to telemetry data.
+
+
+WORKERS LOGPUSH [./wrangler-logpush.txt]
+
+./wrangler-logs.txt
+
+Send Workers Trace Event Logs to a supported destination. Workers Logpush
+includes metadata about requests and responses,
+unstructuredconsole.log()messages and any uncaught exceptions.
+
+
+VIDEO TUTORIAL
+
+./wrangler-logs.txt
+
+PreviousMetrics and analytics [./wrangler-metrics-and-analytics.txt]NextWorkers
+Logs [./wrangler-workers-logs.txt]
+
+Was this helpful?
+
+YesNo
+Edit page
+[https://github.com/cloudflare/cloudflare-docs/edit/production/src/content/docs/workers/observability/logs/index.mdx]Report
+issue [https://github.com/cloudflare/cloudflare-docs/issues/new/choose]

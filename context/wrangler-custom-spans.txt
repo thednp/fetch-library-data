@@ -1,0 +1,562 @@
+1. Home [./wrangler-index.txt]
+ 2. /Workers [./wrangler-workers.txt]
+ 3. / …
+    Observability [./wrangler-observability.txt]
+ 4. /Traces [./wrangler-traces.txt]
+ 5. /Custom spans
+
+
+CUSTOM SPANS
+
+Last updatedOct 26, 2026Copy as MarkdownView as Markdown [index.md]Agent setup
+[./wrangler-agent-setup.txt]
+OverviewEnable tracingCreate a custom spanAPI referencetracing.enterSpan(name,
+callback, ...args)tracing.startActiveSpan(name, callback,
+...args)tracing.startSpan(name)tracing.getActiveSpan()SpanNested spansLogging
+within spansTypeScript typesChoosing a span creation methodData
+limitsLimitations
+
+
+Cloudflare Workersautomatically instruments
+[./wrangler-spans-and-attributes.txt]platform operations like fetch calls, KV
+reads, and D1 queries. Custom spans let you extend this visibility into your own
+application logic, so you can trace custom code paths alongside the built-in
+instrumentation.
+
+The custom spans API is available in two ways — both provide the same methods
+and behave identically:
+
+ * import { tracing } from "cloudflare:workers"— works anywhere in your
+   codebase, including utility functions, libraries, and modules that do not
+   have access to the handler context.
+ * ctx.tracing— available on theExecutionContext [./wrangler-context.txt]passed
+   to your handler, convenient when you are already working within a handler.
+
+There are three span creation methods:
+
+ * enterSpan()— creates a span that automatically ends when the callback returns
+   or its returned promise settles. Use this for most instrumentation.
+ * startActiveSpan()— creates a span that is active during a callback, and that
+   you end manually by callingspan.end(). Use this when the span must outlive
+   the callback, such as when instrumenting streams or other long-lived
+   operations.
+ * startSpan()— creates a span without making it active, and that you end
+   manually by callingspan.end(). Use this to time an operation when you do not
+   need other spans to nest under it.
+
+You can also callgetActiveSpan()to get the currently active span, so you can add
+attributes or record exceptions without passing the span object through your
+code.
+
+
+ENABLE TRACING
+
+./wrangler-custom-spans.txt
+
+Custom spans require tracing to be enabled on your Worker. If you have not
+already done so, setobservability.traces.enabledtotruein yourWrangler
+configuration file [./wrangler-configuration-8.txt]:
+
+{  "$schema": "./node_modules/wrangler/config-schema.json",  "observability": {    "traces": {      "enabled": true    }  }}
+
+[observability.traces]enabled = true
+
+
+CREATE A CUSTOM SPAN
+
+./wrangler-custom-spans.txt
+
+Usetracing.enterSpan()to wrap a section of code in a named span. The span
+automatically becomes a child of whichever span is currently active, and ends
+when the callback returns or its returned promise settles.
+
+The following example uses both access methods — thecloudflare:workersimport
+andctx.tracing— to show that they are interchangeable:
+
+src/index.jsjs
+
+import { tracing } from "cloudflare:workers";export default {	async fetch(request, env, ctx) {		// Using the import		return tracing.enterSpan("handleRequest", async (span) => {			span.setAttribute("url.path", new URL(request.url).pathname);			const user = await ctx.tracing.enterSpan("auth", async () => {				// Using ctx.tracing				return authenticate(request, env);			});			return buildResponse(user);		});	},};
+
+src/index.tsts
+
+import { tracing } from "cloudflare:workers";export default {	async fetch(request: Request, env: Env, ctx: ExecutionContext) {		// Using the import		return tracing.enterSpan("handleRequest", async (span) => {			span.setAttribute("url.path", new URL(request.url).pathname);			const user = await ctx.tracing.enterSpan("auth", async () => {				// Using ctx.tracing				return authenticate(request, env);			});			return buildResponse(user);		});	},};
+
+
+API REFERENCE
+
+./wrangler-custom-spans.txt
+
+
+TRACING.ENTERSPAN(NAME, CALLBACK, ...ARGS)
+
+./wrangler-custom-spans.txt
+
+Creates a new span and runscallbackinside it. The span is automatically ended
+when the callback returns (synchronous or asynchronous) or throws.
+
+Parameters:
+
+PARAMETER   TYPE                            DESCRIPTION
+name        string                          The name of the span. This appears in trace visualizations.
+callback    (span: Span, ...args: A) => T   The function to execute within the span. Receives
+                                            theSpanobject as its first argument, followed by any
+                                            additional arguments passed toenterSpan.
+...args     A                               Optional additional arguments forwarded to the callback
+                                            after thespanparameter.
+
+Returns:The return value ofcallback.
+
+Behavior:
+
+ * The new span is a child of whichever span is currently active on the async
+   context. If no span is active, it becomes a child of the request's root span.
+ * NestedenterSpancalls and runtime-created spans (such asfetchor KV operations)
+   that run inside the callback automatically become children of this span.
+ * The span ends when the callback returns synchronously, throws synchronously,
+   or when its returned promise fulfills or rejects.
+
+// Synchronous callback — span ends when the function returnsconst result = tracing.enterSpan("parse", (span) => {	span.setAttribute("format", "json");	return JSON.parse(body);});// Async callback — span ends when the promise settlesconst data = await tracing.enterSpan("fetchData", async (span) => {	const res = await fetch("https://api.example.com/data");	span.setAttribute("http.response.status_code", res.status);	return res.json();});// Forwarding argumentsconst doubled = tracing.enterSpan("compute", (span, x) => x * 2, 21);
+
+
+TRACING.STARTACTIVESPAN(NAME, CALLBACK, ...ARGS)
+
+./wrangler-custom-spans.txt
+
+Creates a new span, makes it the active span whilecallbackruns, and returns the
+callback resultwithoutautomatically ending the span. You must
+callspan.end()explicitly when the operation is complete.
+
+Parameters:
+
+PARAMETER   TYPE                            DESCRIPTION
+name        string                          The name of the span. This appears in trace visualizations.
+callback    (span: Span, ...args: A) => T   The function to execute while the span is active. Receives
+                                            theSpanobject as its first argument, followed by any
+                                            additional arguments.
+...args     A                               Optional additional arguments forwarded to the callback
+                                            after thespanparameter.
+
+Returns:The return value ofcallback.
+
+Behavior:
+
+ * UnlikeenterSpan, the span isnotautomatically ended when the callback returns
+   or throws. You are responsible for callingspan.end().
+ * If you forget to callspan.end(), the span is still submitted when the
+   request-owned span object is destroyed, as a backstop. Do not rely on this
+   behavior — always callspan.end()explicitly.
+
+Caution
+
+startActiveSpangives you manual lifetime management, butonly in an "active
+during callback" shape. The span is the active context parent during the
+callback, so any child spans or platform operations created inside the callback
+are correctly nested. After the callback returns, the span is no longer the
+active parent, even though it remains open. This means you cannot create child
+spans of astartActiveSpanspan from outside the callback.
+
+UsestartActiveSpanwhen you need a span to cover an operation that extends beyond
+a single callback — for example, instrumenting a stream pipeline where the span
+should remain open until the stream is fully consumed:
+
+src/index.jsjs
+
+import { tracing } from "cloudflare:workers";export default {	async fetch(request, env, ctx) {		const body = request.body;		if (!body) return new Response("No body", { status: 400 });		// The span is active during the callback, so the pipeThrough		// operation is correctly nested. The span stays open after		// the callback returns, until flush() calls span.end().		const stream = tracing.startActiveSpan("process-stream", (span) => {			span.setAttribute(				"request.content_type",				request.headers.get("content-type") ?? "unknown",			);			return body.pipeThrough(				new TransformStream({					transform(chunk, controller) {						// Process each chunk						controller.enqueue(chunk);					},					flush() {						span.setAttribute("stream.status", "complete");						span.end();					},					cancel() {						span.setAttribute("stream.status", "cancelled");						span.end();					},				}),			);		});		return new Response(stream);	},};
+
+src/index.tsts
+
+import { tracing } from "cloudflare:workers";export default {	async fetch(request: Request, env: Env, ctx: ExecutionContext) {		const body = request.body;		if (!body) return new Response("No body", { status: 400 });		// The span is active during the callback, so the pipeThrough		// operation is correctly nested. The span stays open after		// the callback returns, until flush() calls span.end().		const stream = tracing.startActiveSpan("process-stream", (span) => {			span.setAttribute(				"request.content_type",				request.headers.get("content-type") ?? "unknown",			);			return body.pipeThrough(				new TransformStream({					transform(chunk, controller) {						// Process each chunk						controller.enqueue(chunk);					},					flush() {						span.setAttribute("stream.status", "complete");						span.end();					},					cancel() {						span.setAttribute("stream.status", "cancelled");						span.end();					},				}),			);		});		return new Response(stream);	},};
+
+If you do not need the span to be active during a callback, usestartSpan
+[./wrangler-custom-spans.txt]instead.
+
+
+TRACING.STARTSPAN(NAME)
+
+./wrangler-custom-spans.txt
+
+Creates a new span and returns itwithoutmaking it the active span. You must
+callspan.end()explicitly when the operation is complete.
+
+Parameters:
+
+PARAMETER   TYPE     DESCRIPTION
+name        string   The name of the span. This appears in trace visualizations.
+
+Returns:ASpan.
+
+Behavior:
+
+ * The new span is a child of whichever span is currently active on the async
+   context. If no span is active, it becomes a child of the request's root span.
+ * The span never becomes the active span. Spans created
+   byenterSpan,startActiveSpan, and platform operations (such asfetchor KV
+   operations) that run while it is open arenotchildren of this span. They are
+   siblings.
+ * If you forget to callspan.end(), the span is still submitted when the
+   request-owned span object is destroyed, as a backstop. Do not rely on this
+   behavior — always callspan.end()explicitly.
+
+UsestartSpanwhen you want to measure an operation whose start and end happen in
+different places, such as in event callbacks or across the methods of a class,
+and you do not need other spans nested under it:
+
+import { tracing } from "cloudflare:workers";export default {	async fetch(request: Request, env: Env, ctx: ExecutionContext) {		// ...		const span = tracing.startSpan("cache-warmup");		span.setAttribute("cache.keys", keys.length);		try {			await warmCache(keys);			span.setAttribute("cache.warmup.status", "complete");		} catch (err) {			span.recordException(err as Error);			throw err;		} finally {			span.end();		}		// ...	},};
+
+
+TRACING.GETACTIVESPAN()
+
+./wrangler-custom-spans.txt
+
+Returns the span that is currently active on the async context.
+
+Returns:ASpan, orundefined.
+
+Behavior:
+
+ * Inside a request, returns theSpanthat is currently considered active. If no
+   spans have been explicitly created withenterSpanorstartActiveSpanor the
+   system itself, it will return the root span of the current invocation. You
+   can use it to add attributes or record exceptions on the root span.
+ * Returnsundefinedoutside a request, such as in the top-level scope of your
+   module, or in code that runs in an async context captured outside a request.
+ * Spans created withstartSpannever become active, sogetActiveSpannever returns
+   them.
+
+UsegetActiveSpanto annotate the current span without passing the span object
+through your code:
+
+src/index.jsjs
+
+import { tracing } from "cloudflare:workers";export default {	async fetch(request, env, ctx) {		const user = await authenticate(request, env);		// No custom span is active, so this annotates the root span		tracing.getActiveSpan()?.setAttributes({			"user.id": user.id,			"user.plan": user.plan,		});		return tracing.enterSpan("render", async () => {			// ...			return new Response("OK");		});	},};
+
+src/index.tsts
+
+import { tracing } from "cloudflare:workers";export default {	async fetch(request: Request, env: Env, ctx: ExecutionContext) {		const user = await authenticate(request, env);		// No custom span is active, so this annotates the root span		tracing.getActiveSpan()?.setAttributes({			"user.id": user.id,			"user.plan": user.plan,		});		return tracing.enterSpan("render", async () => {			// ...			return new Response("OK");		});	},};
+
+
+SPAN
+
+./wrangler-custom-spans.txt
+
+enterSpanandstartActiveSpanpass aSpanobject to their callbacks,
+andstartSpanandgetActiveSpanreturn one. It provides methods to annotate the span
+with metadata and control its lifecycle.
+
+SPAN.SETATTRIBUTE(KEY, VALUE)
+
+./wrangler-custom-spans.txt
+
+Sets an attribute on the span.
+
+PARAMETER   TYPE                                    DESCRIPTION
+key         string                                  The attribute name.
+value       string | number | boolean | undefined   The attribute value. Passingundefinedis a no-op.
+
+Returns:The sameSpan, so you can chain calls.
+
+Attributes appear alongside the span in your traces and OpenTelemetry exports.
+
+span	.setAttribute("user.plan", "enterprise")	.setAttribute("item.count", 42)	.setAttribute("cache.hit", true);
+
+SPAN.SETATTRIBUTES(ATTRIBUTES)
+
+./wrangler-custom-spans.txt
+
+Sets multiple attributes on the span at once. This works the same as
+callingsetAttributefor each entry.
+
+PARAMETER    TYPE                                                    DESCRIPTION
+attributes   Record<string, string | number | boolean | undefined>   An object that maps attribute names to values. Entries
+                                                                     withundefinedvalues are ignored.
+
+Returns:The sameSpan, so you can chain calls.
+
+span.setAttributes({	"user.plan": "enterprise",	"item.count": 42,	"cache.hit": true,	"optional.field": undefined, // ignored});
+
+SPAN.RECORDEXCEPTION(EXCEPTION)
+
+./wrangler-custom-spans.txt
+
+Records an exception event on the span. The event includes a timestamp and
+appears in your traces and OpenTelemetry exports.
+
+PARAMETER   TYPE                                      DESCRIPTION
+exception   Exception [./wrangler-custom-spans.txt]   The exception to record.
+
+You can pass any of the following:
+
+ * AnErrorobject. The runtime records itsname,message, andstack.
+ * A string, which the runtime records as the exception message.
+ * An object with at least one ofcode,name, ormessage, and an
+   optionalstack.codecan be a string or a number.
+
+The runtime ignores the call if the span is not being traced or has already
+ended, or if you pass an object that has none ofcode,name, ormessage.
+
+Recording an exception does not end the span or change how it ends. It also does
+not catch or rethrow the error. You still handle the error in your own code.
+
+await tracing.startActiveSpan("chargeCard", async (span) => {	try {		return await chargeCard(token, amount);	} catch (err) {		span.recordException(err as Error);		throw err;	} finally {		span.end();	}});
+
+// Strings and plain objects are also acceptedspan.recordException("Upstream returned an empty body");span.recordException({ code: "RATE_LIMITED", message: "Too many requests" });
+
+SPAN.SETSTATUS(STATUS)
+
+./wrangler-custom-spans.txt
+
+Sets the status of the span. Span status follows theOpenTelemetry span status↗︎
+[https://opentelemetry.io/docs/specs/otel/trace/api/#set-status]model. Use it to
+mark an operation as failed or explicitly successful.
+
+PARAMETER   TYPE                                       DESCRIPTION
+status      SpanStatus [./wrangler-custom-spans.txt]   The status to set on the span.
+
+SpanStatusis an object with the following fields:
+
+FIELD     TYPE                       DESCRIPTION
+code      "unset" | "ok" | "error"   The status code. Every span starts as"unset".
+message   string(optional)           A developer-facing description of the error. Only kept
+                                     whencodeis"error".
+
+Returns:The sameSpan, so you can chain calls.
+
+Behavior:
+
+ * "ok"is final. After you set a span's status to"ok", latersetStatuscalls on
+   that span are ignored.
+ * Setting"unset"has no effect. It does not clear an earlier"error"status.
+ * messageis dropped unlesscodeis"error".
+ * Calls after the span has ended are ignored.
+ * Any othercodevalue throws aTypeError. Codes are lowercase, so"OK"is not
+   valid.
+ * Setting the status does not end the span or record an exception. To record
+   the error details as well, callrecordException [./wrangler-custom-spans.txt].
+
+await tracing.startActiveSpan("chargeCard", async (span) => {	try {		const result = await chargeCard(token, amount);		span.setStatus({ code: "ok" });		return result;	} catch (err) {		span.recordException(err as Error);		span.setStatus({ code: "error", message: "Card payment failed" });		throw err;	} finally {		span.end();	}});
+
+Span status is included in traces that youexport to an OpenTelemetry destination
+[./wrangler-opentelemetry-export.txt]. The Workers Observability dashboard does
+not display span status yet, and you cannot query or filter traces by span
+status.
+
+SPAN.UPDATENAME(NAME)
+
+./wrangler-custom-spans.txt
+
+Changes the name of the span. Use this when the best name for an operation is
+not known until after the span starts, such as after you match a request to a
+route.
+
+PARAMETER   TYPE     DESCRIPTION
+name        string   The new name of the span. Like names passed to the span
+                     creation methods, it is truncated to 64 bytes.
+
+Returns:The sameSpan, so you can chain calls.
+
+Behavior:
+
+ * The new name replaces the original name everywhere the span appears,
+   including in exported traces.
+ * Calls after the span has ended are ignored. The span keeps the last name it
+   had beforeend()was called.
+ * You can also rename the invocation's root span returned bygetActiveSpan().
+
+// Rename the invocation's root span to include the matched routeconst route = router.match(request);tracing.getActiveSpan()?.updateName(`${request.method} ${route.pattern}`);const span = tracing.startSpan("job");span.updateName(`job ${job.type}`);await runJob(job);span.end();span.updateName("ignored"); // No effect, the span has already ended
+
+SPAN.SPANCONTEXT()
+
+./wrangler-custom-spans.txt
+
+Returns the identity of the span: its trace ID, span ID, and trace flags. The
+fields match the required fields of an OpenTelemetrySpanContext↗︎
+[https://opentelemetry.io/docs/specs/otel/trace/api/#spancontext].
+
+Returns:ASpanContext [./wrangler-custom-spans.txt]object with the following
+fields:
+
+FIELD        TYPE     DESCRIPTION
+traceId      string   The trace ID, as 32 lowercase hexadecimal characters. Every
+                      span in an invocation has the same trace ID.
+spanId       string   The span ID, as 16 lowercase hexadecimal characters.
+traceFlags   number   TheW3C trace flags↗︎
+                      [https://www.w3.org/TR/trace-context/#trace-flags]for the
+                      span.
+
+Behavior:
+
+ * The trace ID and span ID are the same IDs that appear for the trace and span
+   in Workers Observability and in traces exported to OpenTelemetry
+   destinations.
+ * spanContext()still returns the span's IDs after the span has ended.
+ * For the root span returned bygetActiveSpan()outside any custom
+   span,spanContext()returns the invocation's trace ID and root span ID.
+ * If observability is disabled for the Worker,traceIdandspanIdare all zeros
+   ("00000000000000000000000000000000"and"0000000000000000").
+ * If traces are disabled or the request is not sampled for tracing, butWorkers
+   Logs [./wrangler-workers-logs.txt]is enabled,spanContext()still returns
+   non-zero IDs. The trace ID matches the one attached to the invocation's logs,
+   but no spans are stored for it.
+ * traceFlagsdoes not currently indicate whether the request is sampled for
+   tracing. Do not use it to decide whether to record telemetry, or to build
+   atraceparentheader for downstream services.
+
+UsespanContext()to correlate a request with its trace, for example by logging
+the trace ID or returning it to the client:
+
+src/index.jsjs
+
+import { tracing } from "cloudflare:workers";export default {	async fetch(request, env, ctx) {		const { traceId } = tracing.getActiveSpan()?.spanContext() ?? {};		const response = await handleRequest(request, env);		// Return the trace ID so that it can be looked up later		const headers = new Headers(response.headers);		if (traceId) headers.set("x-trace-id", traceId);		return new Response(response.body, { status: response.status, headers });	},};
+
+src/index.tsts
+
+import { tracing } from "cloudflare:workers";export default {	async fetch(request: Request, env: Env, ctx: ExecutionContext) {		const { traceId } = tracing.getActiveSpan()?.spanContext() ?? {};		const response = await handleRequest(request, env);		// Return the trace ID so that it can be looked up later		const headers = new Headers(response.headers);		if (traceId) headers.set("x-trace-id", traceId);		return new Response(response.body, { status: response.status, headers });	},};
+
+SPAN.ISTRACED
+
+./wrangler-custom-spans.txt
+
+Areadonly booleanindicating whether this invocation is being
+traced.isTracedisfalsewhen observability is disabled for the Worker, and after
+the span has ended. WhenisTracedisfalse,enterSpanstill runs the callback but
+does not record any telemetry.
+
+isTraceddoes not currently account forhead sampling [./wrangler-traces.txt]. A
+request that is not sampled for tracing can still reporttrue, and its spans are
+discarded after the invocation.
+
+You can use this to skip expensive attribute computation when the request is not
+being traced:
+
+tracing.enterSpan("process", (span) => {	if (span.isTraced) {		span.setAttribute(			"request.body.preview",			JSON.stringify(body).slice(0, 200),		);	}	return processBody(body);});
+
+SPAN.END()
+
+./wrangler-custom-spans.txt
+
+Ends the span and submits its attributes to the tracing system. This method is
+idempotent. Calling it multiple times has no effect after the first call.
+Afterend()is called,span.isTracedreturnsfalseand any further method calls to
+annotate the span are silently ignored, including calls from in-flight async
+work that has not yet completed.
+
+ * For spans created withenterSpan, you do not need to callend(). The runtime
+   calls it automatically. Callingend()yourself is safe, but could end the span
+   early.
+ * For spans created withstartActiveSpanorstartSpan, youmustcallend()to submit
+   the span.
+ * For the root span returned bygetActiveSpan()outside any custom span,end()has
+   no effect. The runtime ends the root span when the invocation completes.
+
+const span = tracing.startSpan("manual-op");span.setAttribute("step", "processing");await doWork();// Later, when the work is truly complete:span.end(); // Span is submittedspan.end(); // No-op, safe to call again
+
+
+NESTED SPANS
+
+./wrangler-custom-spans.txt
+
+Spans nest automatically based on the JavaScript async context. AnyenterSpancall
+or platform operation (such asfetchandenv.MY_KV.get()) that runs inside a
+callback becomes a child of the enclosing span.
+
+src/index.jsjs
+
+import { tracing } from "cloudflare:workers";async function handleOrder(env, orderId) {	return tracing.enterSpan("handleOrder", async (span) => {		span.setAttribute("order.id", orderId);		// This KV read is automatically a child of "handleOrder"		const order = await env.ORDERS_KV.get(orderId, "json");		// This nested span is also a child of "handleOrder"		const total = tracing.enterSpan("calculateTotal", (innerSpan) => {			innerSpan.setAttribute("item.count", order.items.length);			return order.items.reduce((sum, item) => sum + item.price, 0);		});		// This fetch is a child of "handleOrder"		await fetch("https://api.example.com/notify", {			method: "POST",			body: JSON.stringify({ orderId, total }),		});		return new Response(JSON.stringify({ orderId, total }));	});}
+
+src/index.tsts
+
+import { tracing } from "cloudflare:workers";async function handleOrder(env: Env, orderId: string) {	return tracing.enterSpan("handleOrder", async (span) => {		span.setAttribute("order.id", orderId);		// This KV read is automatically a child of "handleOrder"		const order = await env.ORDERS_KV.get(orderId, "json");		// This nested span is also a child of "handleOrder"		const total = tracing.enterSpan("calculateTotal", (innerSpan) => {			innerSpan.setAttribute("item.count", order.items.length);			return order.items.reduce(				(sum: number, item: any) => sum + item.price,				0,			);		});		// This fetch is a child of "handleOrder"		await fetch("https://api.example.com/notify", {			method: "POST",			body: JSON.stringify({ orderId, total }),		});		return new Response(JSON.stringify({ orderId, total }));	});}
+
+
+LOGGING WITHIN SPANS
+
+./wrangler-custom-spans.txt
+
+console.log()and other console methods emit log events that are automatically
+attributed to the currently active span. This means log output from inside
+anenterSpanorstartActiveSpancallback is associated with that span in your traces
+and OpenTelemetry exports.
+
+tracing.enterSpan("processPayment", async (span) => {	console.log("Starting payment processing"); // attributed to "processPayment"	const result = await chargeCard(token, amount);	console.log("Payment complete", result.id); // also attributed to "processPayment"});
+
+
+TYPESCRIPT TYPES
+
+./wrangler-custom-spans.txt
+
+The full type declarations for the custom spans API:
+
+declare module "cloudflare:workers" {	namespace tracing {		function enterSpan<T, A extends unknown[]>(			name: string,			callback: (span: Span, ...args: A) => T,			...args: A		): T;		function startActiveSpan<T, A extends unknown[]>(			name: string,			callback: (span: Span, ...args: A) => T,			...args: A		): T;		function startSpan(name: string): Span;		function getActiveSpan(): Span | undefined;	}	type Exception =		| string		| { code: string | number; name?: string; message?: string; stack?: string }		| { code?: string | number; name: string; message?: string; stack?: string }		| { code?: string | number; name?: string; message: string; stack?: string };	type SpanStatus = {		code: "unset" | "ok" | "error";		/** A developer-facing error message. Ignored unless code is "error". */		message?: string;	};	type SpanContext = {		traceId: string;		spanId: string;		traceFlags: number;	};	class Span {		readonly isTraced: boolean;		setAttribute(key: string, value: string | number | boolean): this;		setAttributes(			attributes: Record<string, string | number | boolean | undefined>,		): this;		recordException(exception: Exception): void;		setStatus(status: SpanStatus): this;		updateName(name: string): this;		spanContext(): SpanContext;		end(): void;	}}
+
+The same API is available on the handler context asctx.tracing, with the same
+types.
+
+
+CHOOSING A SPAN CREATION METHOD
+
+./wrangler-custom-spans.txt
+
+                       ENTERSPAN                                                     STARTACTIVESPAN                                          STARTSPAN
+Span ends              Automatically, when the callback returns, throws, or its      Manually, when you callspan.end()                        Manually, when you callspan.end()
+                       returned promise settles
+Active context scope   During the callback                                           During the callback                                      Never active
+Use case               Most instrumentation — sync and async work that fits within   Operations that outlive the callback, such as stream     Timing an operation with no nested spans, when you manage
+                       a single callback                                             pipelines                                                the start and end yourself
+Error handling         Span auto-ends on throw                                       Span stays open on throw. Callspan.end()or rely on the   Span stays open on throw. Callspan.end()or rely on the
+                                                                                     runtime backstop                                         runtime backstop
+
+enterSpanandstartActiveSpanset the span as the active context parentonly during
+the callback. After the callback returns, the span is no longer the active
+parent. WithenterSpan, this distinction does not matter because the span is also
+ended. WithstartActiveSpan, the span remains open but is no longer the context
+parent — new spans created after the callback returns are not children of this
+span.startSpannever sets the span as the active context parent, so no spans are
+ever created as its children.
+
+
+DATA LIMITS
+
+./wrangler-custom-spans.txt
+
+The runtime limits how much data you can add to a custom span:
+
+ * Span names are truncated to 64 bytes.
+ * Each span can hold approximately 64 KB of attribute and exception
+   data.Attribute keys and values, and thecode,name,message, andstackof recorded
+   exceptions, all count toward this limit.
+
+After a span reaches its data limit, the runtime ignores
+furthersetAttribute,setAttributes, andrecordExceptioncalls on that span. It adds
+two attributes to the span so you can tell that data was dropped:
+
+ATTRIBUTE                    VALUE
+cloudflare.warning.type      span_data_limit_exceeded
+cloudflare.warning.message   A description of the attribute or exception that was
+                             dropped, and its size.
+
+
+LIMITATIONS
+
+./wrangler-custom-spans.txt
+ * No manual parent-child wiring.Parent-child relationships are determined by
+   the JavaScript async context automatically.
+ * Sampling decisions are not visible to your
+   code.span.isTracedandspanContext().traceFlagsdo not reflect head sampling.
+   Trace context is also not propagated automatically. Refer toknown limitations
+   [./wrangler-known-limitations.txt].
+ * Span status is not shown in the dashboard.Status set withsetStatus()is
+   included in exported traces, but the Workers Observability dashboard does not
+   display it yet, and you cannot query or filter by it.
+
+For other tracing limitations, refer to theknown limitations
+[./wrangler-known-limitations.txt]page.
+
+PreviousOverview [./wrangler-traces.txt]NextSpans and attributes
+[./wrangler-spans-and-attributes.txt]
+
+Was this helpful?
+
+YesNo
+Edit page
+[https://github.com/cloudflare/cloudflare-docs/edit/production/src/content/docs/workers/observability/traces/custom-spans.mdx]Report
+issue [https://github.com/cloudflare/cloudflare-docs/issues/new/choose]

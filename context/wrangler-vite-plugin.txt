@@ -1,0 +1,99 @@
+1. Home [./wrangler-index.txt]
+ 2. /Workers [./wrangler-workers.txt]
+ 3. /Vite plugin
+
+
+VITE PLUGIN
+
+Last updatedDec 9, 2026Copy as MarkdownView as Markdown [index.md]Agent setup
+[./wrangler-agent-setup.txt]
+OverviewFeaturesUse casesGet started
+
+
+The Cloudflare Vite plugin enables a full-featured integration betweenVite↗︎
+[https://vite.dev/]and theWorkers runtime [./wrangler-runtime-apis.txt]. Your
+Worker code runs inside a localworkerd↗︎
+[https://github.com/cloudflare/workerd]process, which closely matches the
+runtime APIs and behavior of deployed Workers.
+
+For new Workers and supported Vite-based apps, useVite+
+[./wrangler-vite-plus.txt]for development, builds, formatting, linting, type
+checking, and testing.
+
+Miniflare is not a hardened sandbox
+
+Do not use Miniflare to run untrusted or potentially malicious Worker code
+directly on your machine. Run the entire development process inside an
+appropriate secure sandbox, such as a virtual machine.
+
+Miniflare starts a localworkerd↗︎
+[https://github.com/cloudflare/workerd#warning-workerd-is-not-a-hardened-sandbox]process.
+This warning applies to default local execution withwrangler dev,vite dev,vite
+preview, direct Miniflare use, and Miniflare-based testing tools. Settingremote:
+trueon a binding changes which resource your code accesses, but your Worker code
+still executes locally. By contrast, legacywrangler dev --remoteexecutes your
+Worker code on Cloudflare.
+
+Miniflare is not a security boundary for untrusted code. Althoughworkerdattempts
+to restrict Worker code to configured resources, an implementation bug could
+allow code to escape those restrictions. The hosted Workers platform
+appliesadditional layers of defense in depth [./wrangler-security-model.txt]that
+Miniflare does not provide locally.
+
+For configuration and deployment changes in v2, refer toMigrate from v1 to v2
+[./wrangler-v2-beta.txt].
+
+
+FEATURES
+
+./wrangler-vite-plugin.txt
+ * Uses the ViteEnvironment API↗︎ [https://vite.dev/guide/api-environment]to
+   integrate Vite with the Workers runtime
+ * Provides direct access toWorkers runtime APIs
+   [./wrangler-runtime-apis.txt]andbindings [./wrangler-bindings.txt]
+ * Builds your front-end assets for deployment to Cloudflare, enabling you to
+   build static sites, SPAs, and full-stack applications
+ * Produces standard Build Output forcf buildandcf deploy
+ * Official support forTanStack Start↗︎ [https://tanstack.com/start/]andReact
+   Router v8↗︎ [https://reactrouter.com/]with server-side rendering
+ * Leverages Vite's hot module replacement for consistently fast updates
+ * Supportsvite previewfor previewing your build output in the Workers runtime
+   prior to deployment
+
+
+USE CASES
+
+./wrangler-vite-plugin.txt
+ * TanStack Start↗︎ [https://tanstack.com/start/]
+ * React Router v8↗︎ [https://reactrouter.com/]
+ * Static sites, such as single-page applications, with or without an integrated
+   backend API
+ * Standalone Workers
+ * Multi-Worker applications
+
+
+GET STARTED
+
+./wrangler-vite-plugin.txt
+
+To create a new application from a ready-to-go template, refer to theTanStack
+Start [./wrangler-tanstack-start.txt],React Router
+[./wrangler-react-router.txt],React [./wrangler-react.txt]orVue
+[./wrangler-vue.txt]framework guides.
+
+To create a standalone Worker from scratch, refer toGet started
+[./wrangler-get-started-5.txt].
+
+For a more in-depth look at adapting an existing Vite project and an
+introduction to key concepts, refer to theTutorial [./wrangler-tutorial.txt].
+
+PreviousSystem environment variables
+[./wrangler-system-environment-variables.txt]NextGet started
+[./wrangler-get-started-5.txt]
+
+Was this helpful?
+
+YesNo
+Edit page
+[https://github.com/cloudflare/cloudflare-docs/edit/production/src/content/docs/workers/vite-plugin/index.mdx]Report
+issue [https://github.com/cloudflare/cloudflare-docs/issues/new/choose]

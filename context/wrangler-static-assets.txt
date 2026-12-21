@@ -1,0 +1,191 @@
+1. Home [./wrangler-index.txt]
+ 2. /Workers [./wrangler-workers.txt]
+ 3. /Static Assets
+
+
+STATIC ASSETS
+
+Last updatedNov 30, 2026Copy as MarkdownView as Markdown [index.md]Agent setup
+[./wrangler-agent-setup.txt]
+OverviewHow it worksRouting behaviorCaching behaviorTry it outLearn more
+
+
+You can upload static assets (HTML, CSS, images and other files) as part of your
+Worker, and Cloudflare will handle caching and serving them to web browsers.
+
+Start from CLI- Scaffold a React SPA with an API Worker, and use theCloudflare
+Vite plugin [./wrangler-vite-plugin.txt].
+
+npmyarnpnpm
+
+npm create cloudflare@latest -- my-react-app --framework=react
+
+yarn create cloudflare my-react-app --framework=react
+
+pnpm create cloudflare@latest my-react-app --framework=react
+
+--------------------------------------------------------------------------------
+
+Or just deploy to Cloudflare
+
+https://dash.cloudflare.com/?to=/:account/workers-and-pages/create/deploy-to-workers&repository=https://github.com/cloudflare/templates/tree/main/vite-react-template
+
+Learn more about supported frameworks on Workers.
+
+
+SUPPORTED FRAMEWORKS
+[https://developers.cloudflare.com/workers/framework-guides/]
+
+Start building on Workers with our framework guides.
+
+
+HOW IT WORKS
+
+./wrangler-static-assets.txt
+
+Your Worker code, configuration, and static assets belong to aWorker version
+[./wrangler-versions-and-deployments.txt]. Each version has an asset manifest
+that maps request paths to uploaded files. Each request uses the selected
+version's files. This also applies when Cloudflare serves assets without running
+your Worker code.
+
+Deploying sets which versions receive traffic. The change takes time to reach
+every location on Cloudflare's network. During this time, requests for HTML and
+its assets can use different versions. Uploading an asset does not add it to
+earlier versions' manifests. Refer toVersion skew and static assets
+[./wrangler-version-skew.txt]for ways to plan for these requests.
+
+Theassets directoryspecified in yourWrangler configuration file
+[./wrangler-configuration-8.txt]is central to this design. During deployment,
+Wrangler automatically uploads the files from this directory to Cloudflare's
+infrastructure. Once deployed, requests for these assets are routed efficiently
+to locations closest to your users.
+
+{  "$schema": "./node_modules/wrangler/config-schema.json",  "name": "my-spa",  "main": "src/index.js",  "upload_source_maps": true,  // Set this to today's date  "compatibility_date": "2026-12-09",  "assets": {    "directory": "./dist",    "binding": "ASSETS"  }}
+
+"$schema" = "./node_modules/wrangler/config-schema.json"name = "my-spa"main = "src/index.js"upload_source_maps = true# Set this to today's datecompatibility_date = "2026-12-09"[assets]directory = "./dist"binding = "ASSETS"
+
+Note
+
+If you are using theCloudflare Vite plugin [./wrangler-vite-plugin.txt], you do
+not need to specifyassets.directory. For more information about using static
+assets with the Vite plugin, refer to theplugin documentation
+[./wrangler-static-assets-2.txt].
+
+By adding anassets binding [./wrangler-binding.txt], you can directly fetch and
+serve assets within your Worker code.
+
+// index.jsexport default {	async fetch(request, env) {		const url = new URL(request.url);		if (url.pathname.startsWith("/api/")) {			return new Response(JSON.stringify({ name: "Cloudflare" }), {				headers: { "Content-Type": "application/json" },			});		}		return env.ASSETS.fetch(request);	},};
+
+from workers import WorkerEntrypoint, Responsefrom urllib.parse import urlparseclass Default(WorkerEntrypoint):	async def fetch(self, request):		# Example of serving static assets		url = urlparse(request.url)		if url.path.startswith("/api/"):			return Response.json({"name": "Cloudflare"})		return await self.env.ASSETS.fetch(request)
+
+
+ROUTING BEHAVIOR
+
+./wrangler-static-assets.txt
+
+By default, if a requested URL matches a file in the static assets directory,
+that file will be served — without invoking Worker code. If no matching asset is
+found and a Worker script is present, the request will be processed by the
+Worker. The Worker can return a response or choose to defer again to static
+assets by using theassets binding
+[./wrangler-binding.txt](e.g.env.ASSETS.fetch(request)). If no Worker script is
+present, a404 Not Foundresponse is returned.
+
+The default behavior for requests which don't match a static asset can be
+changed by setting thenot_found_handlingoption underassets
+[./wrangler-configuration-8.txt]in your Wrangler configuration file:
+
+ * not_found_handling = "single-page-application"
+   [./wrangler-single-page-application.txt]: Sets your application to return
+   a200 OKresponse withindex.htmlfor requests which don't match a static asset.
+   Use this if you have a Single Page Application. We recommend pairing this
+   with selective routing usingrun_worker_firstforadvanced routing control
+   [./wrangler-single-page-application.txt].
+ * not_found_handling = "404-page" [./wrangler-static-site-generation.txt]: Sets
+   your application to return a404 Not Foundresponse with the nearest404.htmlfor
+   requests which don't match a static asset.
+
+{  "assets": {    "directory": "./dist",    "not_found_handling": "single-page-application"  }}
+
+[assets]directory = "./dist"not_found_handling = "single-page-application"
+
+If you want the Worker code to execute before serving assets, you can use
+therun_worker_firstoption. This can be set totrueto invoke the Worker script for
+all requests, or configured as an array of route patterns for selective
+Worker-script-first routing:
+
+Invoking your Worker script on specific paths:
+
+{	"name": "my-spa-worker",	// Set this to today's date	"compatibility_date": "2026-12-09",	"main": "./src/index.ts",	"upload_source_maps": true,	"assets": {		"directory": "./dist/",		"not_found_handling": "single-page-application",		"binding": "ASSETS",		"run_worker_first": ["/api/*", "!/api/docs/*"]	}}
+
+name = "my-spa-worker"# Set this to today's datecompatibility_date = "2026-12-09"main = "./src/index.ts"upload_source_maps = true[assets]directory = "./dist/"not_found_handling = "single-page-application"binding = "ASSETS"run_worker_first = [ "/api/*", "!/api/docs/*" ]
+
+For a more advanced pattern, refer toSPA shell with bootstrap data
+[https://developers.cloudflare.com/workers/examples/spa-shell/], which uses
+HTMLRewriter to inject prefetched API data into the HTML stream.
+
+
+ROUTING OPTIONS
+[https://developers.cloudflare.com/workers/static-assets/routing/]
+
+Learn more about how you can customize routing behavior.
+
+
+CACHING BEHAVIOR
+
+./wrangler-static-assets.txt
+
+Cloudflare automatically caches static assets across its network. If the
+selected version's manifest includes the requested file, Cloudflare serves it
+from cache or fetches it from storage.
+
+ * First Request:When an asset is requested for the first time, it is fetched
+   from storage and cached at the nearest Cloudflare location.
+ * Subsequent Requests:If a request for the same asset reaches a data center
+   that does not have it cached, Cloudflare'stiered caching system
+   [https://developers.cloudflare.com/cache/how-to/tiered-cache/]allows it to be
+   retrieved from a nearby cache rather than going back to storage. This
+   improves cache hit ratio, reduces latency, and reduces unnecessary origin
+   fetches.
+
+Suppose version A includes/assets/app-a1b2.js, but version B does not. If a
+request for that file reaches B, Cloudflare treats it as amissing asset
+[./wrangler-version-skew.txt], even if it has a cached copy from A.
+
+
+TRY IT OUT
+
+./wrangler-static-assets.txt
+
+
+VITE + REACT SPA TUTORIAL [./wrangler-tutorial.txt]
+
+Learn how to build and deploy a full-stack Single Page Application with static
+assets and API routes.
+
+
+LEARN MORE
+
+./wrangler-static-assets.txt
+
+
+SUPPORTED FRAMEWORKS
+[https://developers.cloudflare.com/workers/framework-guides/]
+
+Start building on Workers with our framework guides.
+
+
+BILLING AND LIMITATIONS [./wrangler-billing-and-limitations.txt]
+
+Learn more about how requests are billed, current limitations, and
+troubleshooting.
+PreviousLangChain ↗︎ [./wrangler-langchain.txt]NextGet Started
+[./wrangler-get-started.txt]
+
+Was this helpful?
+
+YesNo
+Edit page
+[https://github.com/cloudflare/cloudflare-docs/edit/production/src/content/docs/workers/static-assets/index.mdx]Report
+issue [https://github.com/cloudflare/cloudflare-docs/issues/new/choose]

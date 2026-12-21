@@ -1,0 +1,850 @@
+Biome v2.6 [./biomejs-biome-biome-v2-6.txt]brings Markdown, SCSS, and YAML
+support, JavaScript plugins, and better Tailwind integration.
+
+
+ONE TOOLCHAIN FOR YOUR WEB PROJECT
+
+Format, lint, and more in a fraction of a second.
+Get started [./biomejs-biome-quick-start.txt]View on GitHub
+[https://github.com/biomejs/biome]
+ * npm [./biomejs-biome-index.txt]
+ * pnpm [./biomejs-biome-index.txt]
+ * bun [./biomejs-biome-index.txt]
+ * deno [./biomejs-biome-index.txt]
+ * yarn [./biomejs-biome-index.txt]
+ * macOS / Linux [./biomejs-biome-index.txt]
+ * Windows [./biomejs-biome-index.txt]
+
+
+                  
+
+                    
+npmi-D-E@biomejs/biome
+                  
+
+
+
+
+
+                  
+
+                    
+pnpmadd-D-E@biomejs/biome
+                  
+
+
+
+
+
+                  
+
+                    
+bunadd-D-E@biomejs/biome
+                  
+
+
+
+
+
+                  
+
+                    
+denoadd-Dnpm:@biomejs/biome
+                  
+
+
+
+
+
+                  
+
+                    
+yarnadd-D-E@biomejs/biome
+                  
+
+
+
+
+
+                  
+
+                    
+curl-fsSLhttps://biomejs.dev/install|bash
+                  
+
+
+
+
+
+                  
+
+                    
+irm https://biomejs.dev/install.ps1 | iex
+                  
+
+
+
+
+
+FORMAT CODE LIKE PRETTIER, SAVE TIME
+
+Biome is afast formatter
+[https://github.com/biomejs/benchmark#formatting]forJavaScript,TypeScript,JSX,TSX,JSON,HTML,CSS,SCSS,GraphQL,YAMLandMarkdownthat
+scores97% compatibility withPrettier
+[https://console.algora.io/challenges/prettier](seeknown limitations
+[./biomejs-biome-comparison-with-other-tools.txt]),saving CI and developer time.
+
+Biome can evenformat malformed codeas you write it inyour favorite editor
+[./biomejs-biome-editors.txt].
+
+CODE
+
+
+                    
+
+                      
+
+                      
+functionHelloWorld({greeting="hello",greeted='"World"',silent=false,onMouseOver,}) {
+                    
+                    
+
+                      
+
+                      
+
+                    
+                    
+
+                      
+
+                      
+if(!greeting){returnnull};
+                    
+                    
+
+                      
+
+                      
+
+                    
+                    
+
+                      
+
+                      
+// TODO: Don't use random in render
+                    
+                    
+
+                      
+
+                      
+let num = Math.floor(Math.random() * 1E+7).toString().replace(/.d+/ig,"")
+                    
+                    
+
+                      
+
+                      
+
+                    
+                    
+
+                      
+
+                      
+return<divclassName='HelloWorld'title={`You are visitor number ${num}`}onMouseOver={onMouseOver}>
+                    
+                    
+
+                      
+
+                      
+
+                    
+                    
+
+                      
+
+                      
+<strong>{greeting.slice( 0,1 ).toUpperCase() +greeting.slice(1).toLowerCase() }</strong>
+                    
+                    
+
+                      
+
+                      
+{greeting.endsWith(",") ?"":<spanstyle={{color: 'grey'}}>", "</span>}
+                    
+                    
+
+                      
+
+                      
+<em>
+                    
+                    
+
+                      
+
+                      
+{greeted}
+                    
+                    
+
+                      
+
+                      
+</em>
+                    
+                    
+
+                      
+
+                      
+{ (silent)
+                    
+                    
+
+                      
+
+                      
+?"."
+                    
+                    
+
+                      
+
+                      
+:"!"}
+                    
+                    
+
+                      
+
+                      
+
+                    
+                    
+
+                      
+
+                      
+</div>;
+                    
+                    
+
+                      
+
+                      
+}
+                    
+
+
+
+OUTPUT
+
+
+                    
+
+                      
+
+                      
+functionHelloWorld({
+                    
+                    
+
+                      
+
+                      
+greeting="hello",
+                    
+                    
+
+                      
+
+                      
+greeted='"World"',
+                    
+                    
+
+                      
+
+                      
+silent=false,
+                    
+                    
+
+                      
+
+                      
+onMouseOver,
+                    
+                    
+
+                      
+
+                      
+}) {
+                    
+                    
+
+                      
+
+                      
+if (!greeting) {
+                    
+                    
+
+                      
+
+                      
+returnnull;
+                    
+                    
+
+                      
+
+                      
+}
+                    
+                    
+
+                      
+
+                      
+
+                    
+                    
+
+                      
+
+                      
+// TODO: Don't use random in render
+                    
+                    
+
+                      
+
+                      
+let num = Math.floor(Math.random() * 1E+7)
+                    
+                    
+
+                      
+
+                      
+.toString()
+                    
+                    
+
+                      
+
+                      
+.replace(/.d+/gi,"");
+                    
+                    
+
+                      
+
+                      
+
+                    
+                    
+
+                      
+
+                      
+return (
+                    
+                    
+
+                      
+
+                      
+<div
+                    
+                    
+
+                      
+
+                      
+className="HelloWorld"
+                    
+                    
+
+                      
+
+                      
+title={`You are visitor number ${num}`}
+                    
+                    
+
+                      
+
+                      
+onMouseOver={onMouseOver}
+                    
+                    
+
+                      
+
+                      
+>
+                    
+                    
+
+                      
+
+                      
+<strong>
+                    
+                    
+
+                      
+
+                      
+{greeting.slice(0,1).toUpperCase() +greeting.slice(1).toLowerCase()}
+                    
+                    
+
+                      
+
+                      
+</strong>
+                    
+                    
+
+                      
+
+                      
+{greeting.endsWith(",") ? (
+                    
+                    
+
+                      
+
+                      
+""
+                    
+                    
+
+                      
+
+                      
+) : (
+                    
+                    
+
+                      
+
+                      
+<spanstyle={{ color: "grey" }}>", "</span>
+                    
+                    
+
+                      
+
+                      
+)}
+                    
+                    
+
+                      
+
+                      
+<em>{greeted}</em>
+                    
+                    
+
+                      
+
+                      
+{silent?".":"!"}
+                    
+                    
+
+                      
+
+                      
+</div>
+                    
+                    
+
+                      
+
+                      
+);
+                    
+                    
+
+                      
+
+                      
+}
+                    
+
+
+
+PERFORMANCE
+Biome
+
+Prettier
+
+~25x
+
+Faster than Prettier in theofficial benchmark
+[https://github.com/biomejs/benchmark#formatting], on a MacBook Pro with an M1
+chip.
+
+Try the Biome formatter on theplayground [./biomejs-biome-playground.txt]or
+directly on your project:
+
+ * npm [./biomejs-biome-index.txt]
+ * pnpm [./biomejs-biome-index.txt]
+ * bun [./biomejs-biome-index.txt]
+ * deno [./biomejs-biome-index.txt]
+ * yarn [./biomejs-biome-index.txt]
+ * standalone [./biomejs-biome-index.txt]
+
+
+                    
+
+                      
+npm@biomejs/biomeformat
+                    
+
+
+
+
+
+                    
+
+                      
+pnpm@biomejs/biomeformat
+                    
+
+
+
+
+
+                    
+
+                      
+bun@biomejs/biomeformat
+                    
+
+
+
+
+
+                    
+
+                      
+deno@biomejs/biomeformat
+                    
+
+
+
+
+
+                    
+
+                      
+yarn@biomejs/biomeformat
+                    
+
+
+
+
+
+                    
+
+                      
+biomeformat
+                    
+
+
+
+
+
+FIX PROBLEMS, LEARN BEST PRACTICE
+
+Biome is aperformant linter
+[https://github.com/biomejs/benchmark#linting]forJavaScript,TypeScript,JSX,JSON,HTML,CSS,SCSS,GraphQL,YAMLandMarkdownthat
+features880 rules [./biomejs-biome-linter.txt]from ESLint, TypeScript ESLint,
+andother sources [./biomejs-biome-rules.txt].
+
+Biome outputs detailed, contextual diagnosticsthat explain each problem and how
+to fix it, so you learn the patterns behind them.
+
+complexity/useFlatMap.js:2:1 lint/complexity/useFlatMap./biomejs-biome-use-flat-map.txt FIXABLE  ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
+
+✖The call chain .map().flat() can be replaced with a single .flatMap() call.1 │ const array = ["split", "the text", "into words"];
+>2 │ array.map(sentence => sentence.split(' ')).flat();
+      │ ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^3 │ ℹSafe fix: Replace the chain with .flatMap().11 │   const array = ["split", "the text", "into words"];
+    2 │ -array.map(sentence·=>·sentence.split('·')).flat();2 │ +array.flatMap(sentence·=>·sentence.split('·'));33 │ 
+
+Try the Biome linter on theplayground [./biomejs-biome-playground.txt]or
+directly on your project:
+
+ * npm [./biomejs-biome-index.txt]
+ * pnpm [./biomejs-biome-index.txt]
+ * bun [./biomejs-biome-index.txt]
+ * deno [./biomejs-biome-index.txt]
+ * yarn [./biomejs-biome-index.txt]
+ * standalone [./biomejs-biome-index.txt]
+
+
+                    
+
+                      
+npm@biomejs/biomelint--write
+                    
+
+
+
+
+
+                    
+
+                      
+pnpm@biomejs/biomelint--write
+                    
+
+
+
+
+
+                    
+
+                      
+bun@biomejs/biomelint--write
+                    
+
+
+
+
+
+                    
+
+                      
+deno@biomejs/biomelint--write
+                    
+
+
+
+
+
+                    
+
+                      
+yarn@biomejs/biomelint--write
+                    
+
+
+
+
+
+                    
+
+                      
+biomelint--write
+                    
+
+
+
+
+
+EVERYTHING ALL AT ONCE
+
+You can format and lint your code separately, or do itall at once with a single
+command.
+
+The tools share one configuration and work together asa cohesive toolchainfor
+web projects.
+
+Run all tools with thecheckcommand:
+
+ * npm [./biomejs-biome-index.txt]
+ * pnpm [./biomejs-biome-index.txt]
+ * bun [./biomejs-biome-index.txt]
+ * deno [./biomejs-biome-index.txt]
+ * yarn [./biomejs-biome-index.txt]
+ * standalone [./biomejs-biome-index.txt]
+
+
+                    
+
+                      
+npm@biomejs/biomecheck--write
+                    
+
+
+
+
+
+                    
+
+                      
+pnpm@biomejs/biomecheck--write
+                    
+
+
+
+
+
+                    
+
+                      
+bun@biomejs/biomecheck--write
+                    
+
+
+
+
+
+                    
+
+                      
+deno@biomejs/biomecheck--write
+                    
+
+
+
+
+
+                    
+
+                      
+yarn@biomejs/biomecheck--write
+                    
+
+
+
+
+
+                    
+
+                      
+biomecheck--write
+                    
+
+
+
+
+Fast
+
+Built with Rust and an innovative architecture inspired by rust-analyzer.
+
+Simple
+
+Zero configuration needed to get started. When you need more control, one
+configuration file covers every tool.
+
+Scalable
+
+Designed to handle codebases of any size, so you can focus on your product
+instead of your tools.
+
+Actionable and informative
+
+No obscure error messages. When Biome reports a problem, it shows you exactly
+where it is and how to fix it.
+
+Batteries included
+
+Out-of-the-box support for all the language features you use today, and
+first-class support for TypeScript and JSX.
+
+Enterprise support
+
+Commercial support [./biomejs-biome-enterprise.txt]is available to organizations
+that need it, through the Biome community of contributors.
+
+
+TRY BIOME
+
+Install Biome with your preferred package manager and integrate it in your
+editor.
+
+Install with package manager
+
+[./biomejs-biome-install-biome.txt]
+
+Integrate Biome in your editor
+
+[./biomejs-biome-editors.txt]
+
+
+
+TRUSTED BY LEADING ORGANIZATIONS
+
+Join thousands of developers and companies using Biome in production
+
+Astro
+AWS
+Canonical
+Cloudflare
+Coinbase
+Comcast
+Discord
+Google
+Microsoft
+n8n
+Node.js
+Slack
+Socket
+Uniswap
+Vercel
+View all users [./biomejs-biome-users.txt]
+https://osawards.com/javascript/https://osawards.com/javascript/
+
+
+COMMUNITY
+
+Powered by open-source contributors
+
+Discord
+
+[./biomejs-biome-chat.txt]
+
+GitHub
+
+[https://github.com/biomejs/biome]
+
+BlueSky
+
+[./biomejs-biome-biomejs-dev.txt]
+
+Mastodon
+
+[https://fosstodon.org/@biomejs]
+https://github.com/ematipicohttps://github.com/dyc3https://github.com/Conacloshttps://github.com/sebmckhttps://github.com/nhedger
+https://github.com/denbezrukovhttps://github.com/MichaReiserhttps://github.com/arendjrhttps://github.com/siketyan
+https://github.com/leopshttps://github.com/Netailhttps://github.com/Sec-anthttps://github.com/xunilrjhttps://github.com/unvalleyhttps://github.com/yassere
+https://github.com/IWANABETHATGUYhttps://github.com/jfmcdowellhttps://github.com/diokeyhttps://github.com/yeonjuanhttps://github.com/nissy-dev
+https://github.com/EduardoLopeshttps://github.com/ooflorenthttps://github.com/l0ngvh
+https://github.com/jer3m01https://github.com/faultyserverhttps://github.com/togami2864https://github.com/victor-teleshttps://github.com/bitpshr
+https://github.com/fireairforcehttps://github.com/macovedjhttps://github.com/SzymCodehttps://github.com/ah-yu
+
+
+SPONSORS
+
+Biome is free and open source, made possible by our sponsors
+
+Platinum
+https://depot.dev
+Gold
+https://codspeed.io/docs
+Become a sponsor [https://opencollective.com/biome]
+Hosted byhttps://www.netlify.com
+
+
+Sponsored by
+
+https://depot.devhttps://codspeed.io/docs
+
+© 2023-presentBiome developers and contributors
+[./biomejs-biome-people-and-credits.txt].

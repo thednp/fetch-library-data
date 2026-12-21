@@ -1,0 +1,46 @@
+1. Home [./wrangler-index.txt]
+ 2. /Workers [./wrangler-workers.txt]
+ 3. / …
+    Testing [./wrangler-testing.txt]Miniflare [./wrangler-miniflare.txt]
+ 4. /Core
+ 5. /Compatibility Dates
+
+
+COMPATIBILITY DATES
+
+Last updatedApr 23, 2026Copy as MarkdownView as Markdown [index.md]Agent setup
+[./wrangler-agent-setup.txt]
+OverviewCompatibility DatesCompatibility Flags
+
+ * Compatibility Dates Reference [./wrangler-compatibility-dates.txt]
+
+
+COMPATIBILITY DATES
+
+./wrangler-compatibility.txt
+
+Miniflare uses compatibility dates to opt-into backwards-incompatible changes
+from a specific date. If one isn't set, it will default to some time far in the
+past.
+
+const mf = new Miniflare({	compatibilityDate: "2021-11-12",});
+
+
+COMPATIBILITY FLAGS
+
+./wrangler-compatibility.txt
+
+Miniflare also lets you opt-in/out of specific changes using compatibility
+flags:
+
+const mf = new Miniflare({	compatibilityFlags: [		"formdata_parser_supports_files",		"durable_object_fetch_allows_relative_url",	],});
+
+PreviousWriting tests [./wrangler-writing-tests.txt]NextFetch Events
+[./wrangler-fetch-3.txt]
+
+Was this helpful?
+
+YesNo
+Edit page
+[https://github.com/cloudflare/cloudflare-docs/edit/production/src/content/docs/workers/testing/miniflare/core/compatibility.mdx]Report
+issue [https://github.com/cloudflare/cloudflare-docs/issues/new/choose]

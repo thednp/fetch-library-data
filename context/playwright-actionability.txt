@@ -1,0 +1,229 @@
+* 
+ * Guides
+ * Auto-waiting
+
+On this page
+
+
+AUTO-WAITING
+
+
+INTRODUCTION ./playwright-actionability.txt
+
+Playwright performs a range of actionability checks on the elements before
+making actions to ensure these actions behave as expected. It auto-waits for all
+the relevant checks to pass and only then performs the requested action. If the
+required checks do not pass within the giventimeout, action fails with
+theTimeoutError.
+
+For example, forlocator.click()
+[https://playwright.dev/docs/api/class-locator#locator-click], Playwright will
+ensure that:
+
+ * locator resolves to exactly one element
+ * element isVisible [./playwright-actionability.txt]
+ * element isStable [./playwright-actionability.txt], as in not animating or
+   completed animation
+ * elementReceives Events [./playwright-actionability.txt], as in not obscured
+   by other elements
+ * element isEnabled [./playwright-actionability.txt]
+ * element isNot Inert [./playwright-actionability.txt]
+
+Here is the complete list of actionability checks performed for each action:
+
+ACTION   VISIBLE [./playwright-actionability.txt]   STABLE [./playwright-actionability.txt]   RECEIVES EVENTS [./playwright-actionability.txt]   ENABLED [./playwright-actionability.txt]   EDITABLE [./playwright-actionability.txt]   NOT INERT [./playwright-actionability.txt] LOCATOR.CHECK()
+                                                                                                                                                                                                                                        [https://playwright.dev/docs/api/class-locator#locator-check]
+                                                                                                                                                                                                                                        YES YES YES YES - YES LOCATOR.CLICK()
+                                                                                                                                                                                                                                        [https://playwright.dev/docs/api/class-locator#locator-click]
+                                                                                                                                                                                                                                        YES YES YES YES - YES LOCATOR.DBLCLICK()
+                                                                                                                                                                                                                                        [https://playwright.dev/docs/api/class-locator#locator-dblclick]
+                                                                                                                                                                                                                                        YES YES YES YES - YES LOCATOR.SETCHECKED()
+                                                                                                                                                                                                                                        [https://playwright.dev/docs/api/class-locator#locator-set-checked]
+                                                                                                                                                                                                                                        YES YES YES YES - YES LOCATOR.TAP()
+                                                                                                                                                                                                                                        [https://playwright.dev/docs/api/class-locator#locator-tap]
+                                                                                                                                                                                                                                        YES YES YES YES - YES LOCATOR.UNCHECK()
+                                                                                                                                                                                                                                        [https://playwright.dev/docs/api/class-locator#locator-uncheck]
+                                                                                                                                                                                                                                        YES YES YES YES - YES LOCATOR.HOVER()
+                                                                                                                                                                                                                                        [https://playwright.dev/docs/api/class-locator#locator-hover]
+                                                                                                                                                                                                                                        YES YES YES - - - LOCATOR.DRAGTO()
+                                                                                                                                                                                                                                        [https://playwright.dev/docs/api/class-locator#locator-drag-to]
+                                                                                                                                                                                                                                        YES YES YES - - - LOCATOR.SCREENSHOT()
+                                                                                                                                                                                                                                        [https://playwright.dev/docs/api/class-locator#locator-screenshot]
+                                                                                                                                                                                                                                        YES YES - - - - LOCATOR.FILL()
+                                                                                                                                                                                                                                        [https://playwright.dev/docs/api/class-locator#locator-fill]
+                                                                                                                                                                                                                                        YES - - YES YES YES LOCATOR.CLEAR()
+                                                                                                                                                                                                                                        [https://playwright.dev/docs/api/class-locator#locator-clear]
+                                                                                                                                                                                                                                        YES - - YES YES YES LOCATOR.SELECTOPTION()
+                                                                                                                                                                                                                                        [https://playwright.dev/docs/api/class-locator#locator-select-option]
+                                                                                                                                                                                                                                        YES - - YES - YES LOCATOR.SELECTTEXT()
+                                                                                                                                                                                                                                        [https://playwright.dev/docs/api/class-locator#locator-select-text]
+                                                                                                                                                                                                                                        YES - - - - - LOCATOR.SCROLLINTOVIEWIFNEEDED()
+                                                                                                                                                                                                                                        [https://playwright.dev/docs/api/class-locator#locator-scroll-into-view-if-needed]
+                                                                                                                                                                                                                                        - YES - - - - LOCATOR.BLUR()
+                                                                                                                                                                                                                                        [https://playwright.dev/docs/api/class-locator#locator-blur]
+                                                                                                                                                                                                                                        - - - - - - LOCATOR.DISPATCHEVENT()
+                                                                                                                                                                                                                                        [https://playwright.dev/docs/api/class-locator#locator-dispatch-event]
+                                                                                                                                                                                                                                        - - - - - - LOCATOR.FOCUS()
+                                                                                                                                                                                                                                        [https://playwright.dev/docs/api/class-locator#locator-focus]
+                                                                                                                                                                                                                                        - - - - - - LOCATOR.PRESS()
+                                                                                                                                                                                                                                        [https://playwright.dev/docs/api/class-locator#locator-press]
+                                                                                                                                                                                                                                        - - - - - - LOCATOR.PRESSSEQUENTIALLY()
+                                                                                                                                                                                                                                        [https://playwright.dev/docs/api/class-locator#locator-press-sequentially]
+                                                                                                                                                                                                                                        - - - - - - LOCATOR.SETINPUTFILES()
+                                                                                                                                                                                                                                        [https://playwright.dev/docs/api/class-locator#locator-set-input-files]
+                                                                                                                                                                                                                                        - - - - - -
+
+
+FORCING ACTIONS ./playwright-actionability.txt
+
+Some actions likelocator.click()
+[https://playwright.dev/docs/api/class-locator#locator-click]supportforceoption
+that disables non-essential actionability checks, for example passing
+truthyforcetolocator.click()
+[https://playwright.dev/docs/api/class-locator#locator-click]method will not
+check that the target element actually receives click events.
+
+
+ASSERTIONS ./playwright-actionability.txt
+
+Playwright includes auto-retrying assertions that remove flakiness by waiting
+until the condition is met, similarly to auto-waiting before actions.
+
+ASSERTION   DESCRIPTION EXPECT(LOCATOR).TOBEATTACHED()
+            [https://playwright.dev/docs/api/class-locatorassertions#locator-assertions-to-be-attached]
+            ELEMENT IS ATTACHED EXPECT(LOCATOR).TOBECHECKED()
+            [https://playwright.dev/docs/api/class-locatorassertions#locator-assertions-to-be-checked]
+            CHECKBOX IS CHECKED EXPECT(LOCATOR).TOBEDISABLED()
+            [https://playwright.dev/docs/api/class-locatorassertions#locator-assertions-to-be-disabled]
+            ELEMENT IS DISABLED EXPECT(LOCATOR).TOBEEDITABLE()
+            [https://playwright.dev/docs/api/class-locatorassertions#locator-assertions-to-be-editable]
+            ELEMENT IS EDITABLE EXPECT(LOCATOR).TOBEEMPTY()
+            [https://playwright.dev/docs/api/class-locatorassertions#locator-assertions-to-be-empty]
+            CONTAINER IS EMPTY EXPECT(LOCATOR).TOBEENABLED()
+            [https://playwright.dev/docs/api/class-locatorassertions#locator-assertions-to-be-enabled]
+            ELEMENT IS ENABLED EXPECT(LOCATOR).TOBEFOCUSED()
+            [https://playwright.dev/docs/api/class-locatorassertions#locator-assertions-to-be-focused]
+            ELEMENT IS FOCUSED EXPECT(LOCATOR).TOBEHIDDEN()
+            [https://playwright.dev/docs/api/class-locatorassertions#locator-assertions-to-be-hidden]
+            ELEMENT IS NOT VISIBLE EXPECT(LOCATOR).TOBEINVIEWPORT()
+            [https://playwright.dev/docs/api/class-locatorassertions#locator-assertions-to-be-in-viewport]
+            ELEMENT INTERSECTS VIEWPORT EXPECT(LOCATOR).TOBEVISIBLE()
+            [https://playwright.dev/docs/api/class-locatorassertions#locator-assertions-to-be-visible]
+            ELEMENT IS VISIBLE EXPECT(LOCATOR).TOCONTAINTEXT()
+            [https://playwright.dev/docs/api/class-locatorassertions#locator-assertions-to-contain-text]
+            ELEMENT CONTAINS TEXT EXPECT(LOCATOR).TOHAVEATTRIBUTE()
+            [https://playwright.dev/docs/api/class-locatorassertions#locator-assertions-to-have-attribute]
+            ELEMENT HAS A DOM ATTRIBUTE EXPECT(LOCATOR).TOHAVECLASS()
+            [https://playwright.dev/docs/api/class-locatorassertions#locator-assertions-to-have-class]
+            ELEMENT HAS A CLASS PROPERTY EXPECT(LOCATOR).TOHAVECOUNT()
+            [https://playwright.dev/docs/api/class-locatorassertions#locator-assertions-to-have-count]
+            LIST HAS EXACT NUMBER OF CHILDREN
+            EXPECT(LOCATOR).TOHAVECSS()
+            [https://playwright.dev/docs/api/class-locatorassertions#locator-assertions-to-have-css]
+            ELEMENT HAS CSS PROPERTY EXPECT(LOCATOR).TOHAVEID()
+            [https://playwright.dev/docs/api/class-locatorassertions#locator-assertions-to-have-id]
+            ELEMENT HAS AN ID EXPECT(LOCATOR).TOHAVEJSPROPERTY()
+            [https://playwright.dev/docs/api/class-locatorassertions#locator-assertions-to-have-js-property]
+            ELEMENT HAS A JAVASCRIPT PROPERTY
+            EXPECT(LOCATOR).TOHAVETEXT()
+            [https://playwright.dev/docs/api/class-locatorassertions#locator-assertions-to-have-text]
+            ELEMENT MATCHES TEXT EXPECT(LOCATOR).TOHAVEVALUE()
+            [https://playwright.dev/docs/api/class-locatorassertions#locator-assertions-to-have-value]
+            INPUT HAS A VALUE EXPECT(LOCATOR).TOHAVEVALUES()
+            [https://playwright.dev/docs/api/class-locatorassertions#locator-assertions-to-have-values]
+            SELECT HAS OPTIONS SELECTED EXPECT(PAGE).TOHAVETITLE()
+            [https://playwright.dev/docs/api/class-pageassertions#page-assertions-to-have-title]
+            PAGE HAS A TITLE EXPECT(PAGE).TOHAVEURL()
+            [https://playwright.dev/docs/api/class-pageassertions#page-assertions-to-have-url]
+            PAGE HAS A URL EXPECT(RESPONSE).TOBEOK()
+            [https://playwright.dev/docs/api/class-apiresponseassertions#api-response-assertions-to-be-ok]
+            RESPONSE HAS AN OK STATUS
+
+Learn more in theassertions guide [./playwright-test-assertions.txt].
+
+
+VISIBLE ./playwright-actionability.txt
+
+Element is considered visible when it has non-empty bounding box and does not
+havevisibility:hiddencomputed style.
+
+Note that according to this definition:
+
+ * Elements of zero sizeare notconsidered visible.
+ * Elements withdisplay:noneare notconsidered visible.
+ * Elements withopacity:0areconsidered visible.
+
+
+STABLE ./playwright-actionability.txt
+
+Element is considered stable when it has maintained the same bounding box for at
+least two consecutive animation frames.
+
+
+ENABLED ./playwright-actionability.txt
+
+Element is considered enabled when it isnot disabled.
+
+Element isdisabledwhen:
+
+ * it is a<button>,<select>,<input>,<textarea>,<option>or<optgroup>with
+   a[disabled]attribute;
+ * it is a<button>,<select>,<input>,<textarea>,<option>or<optgroup>that is a
+   part of a<fieldset>with a[disabled]attribute;
+ * it is a descendant of an element with[aria-disabled=true]attribute.
+
+
+EDITABLE ./playwright-actionability.txt
+
+Element is considered editable when it isenabled
+[./playwright-actionability.txt]and isnot readonly.
+
+Element isreadonlywhen:
+
+ * it is a<select>,<input>or<textarea>with a[readonly]attribute;
+ * it has an[aria-readonly=true]attribute and an aria role thatsupports it
+   [https://w3c.github.io/aria/#aria-readonly].
+
+
+NOT INERT ./playwright-actionability.txt
+
+Element is considered not inert when it isnota part of an inert subtree. Inert
+elements cannot be focused, clicked or otherwise interacted with.
+
+Element isinertwhen:
+
+ * it is an element with theinert
+   [https://developer.mozilla.org/en-US/docs/Web/HTML/Reference/Global_attributes/inert]attribute,
+   or a descendant of such an element.
+
+
+RECEIVES EVENTS ./playwright-actionability.txt
+
+Element is considered receiving pointer events when it is the hit target of the
+pointer event at the action point. For example, when clicking at the
+point(10;10), Playwright checks whether some other element (usually an overlay)
+will instead capture the click at(10;10).
+
+For example, consider a scenario where Playwright will clickSign Upbutton
+regardless of when thelocator.click()
+[https://playwright.dev/docs/api/class-locator#locator-click]call was made:
+
+ * page is checking that user name is unique andSign Upbutton is disabled;
+ * after checking with the server, the disabledSign Upbutton is replaced with
+   another one that is now enabled.
+
+Previous
+Authentication
+[./playwright-auth.txt]
+Next
+Best Practices
+[./playwright-best-practices.txt]
+ * Introduction [./playwright-actionability.txt]
+ * Forcing actions [./playwright-actionability.txt]
+ * Assertions [./playwright-actionability.txt]
+ * Visible [./playwright-actionability.txt]
+ * Stable [./playwright-actionability.txt]
+ * Enabled [./playwright-actionability.txt]
+ * Editable [./playwright-actionability.txt]
+ * Not Inert [./playwright-actionability.txt]
+ * Receives Events [./playwright-actionability.txt]

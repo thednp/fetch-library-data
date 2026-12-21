@@ -1,0 +1,159 @@
+1. Home [./wrangler-index.txt]
+ 2. /Workers [./wrangler-workers.txt]
+ 3. /Vite plugin [./wrangler-vite-plugin.txt]
+ 4. /Migrate from v1 to v2
+
+
+MIGRATE FROM V1 TO V2
+
+Last updatedDec 9, 2026Copy as MarkdownView as Markdown [index.md]Agent setup
+[./wrangler-agent-setup.txt]
+OverviewDifferences from v1ConfigurationBuild and deploymentVite
+environmentGenerated typesLocal secrets and environment variablesLocal testing
+endpoints
+
+
+Vite plugin v2 usescloudflare.config.ts [./wrangler-cloudflare-config.txt]for
+configuration and integrates with thecf CLI
+[https://developers.cloudflare.com/cf/]for deployment.
+
+To scaffold a new project, refer toDeploy your first Worker
+[https://developers.cloudflare.com/cf/get-started/first-worker/].
+
+For an existing project, install the Vite plugin andcfas development
+dependencies.
+
+npmyarnpnpm
+
+npm i -D @cloudflare/vite-plugin@2 cf
+
+yarn add -D @cloudflare/vite-plugin@2 cf
+
+pnpm add -D @cloudflare/vite-plugin@2 cf
+
+For an existing Worker with a separate frontend directory, refer toAdd a Vite
+frontend to an existing Worker [./wrangler-existing-worker.txt].
+
+
+DIFFERENCES FROM V1
+
+./wrangler-v2-beta.txt
+
+The following table summarizes the main differences:
+
+                       V1                                                        V2
+Worker configuration   Loadswrangler.jsonc,wrangler.json, orwrangler.toml        Loadscloudflare.config.ts
+Deployment             Deploys withwrangler deploy                               Deploys withcf deploy
+Build Output           Writes per-Worker deployment output underdistby default   Always writes structured Build Output to.cloudflare/output
+Vite version           Supports Vite 6 and above                                 Supports Vite 7 and above
+Vite environment       Derives the environment name from the Worker name         Uses thessrenvironment by default
+Type generation        Runwrangler typesseparately                               Generates types by default during development and builds
+Local secrets          Can useCLOUDFLARE_ENVto select env-specific files         Uses Vite's resolved mode andenvDirto select mode-specific
+                                                                                 files
+
+
+CONFIGURATION
+
+./wrangler-v2-beta.txt
+
+v2 reads configuration fromcloudflare.config.ts
+[./wrangler-cloudflare-config.txt]. It does not load Wrangler configuration
+files. To convert an existing configuration, refer toMigrate from Wrangler tocf
+[https://developers.cloudflare.com/cf/wrangler/migrate/].
+
+TheconfigPathoption has been removed and theconfig,auxiliaryWorkers,
+andprerenderWorkeroptions now accept the new camelCaseWorker configuration
+format [./wrangler-cloudflare-config.txt].
+
+
+BUILD AND DEPLOYMENT
+
+./wrangler-v2-beta.txt
+
+vite buildalways writes structured Build Output to.cloudflare/output. Runcf
+deploy [https://developers.cloudflare.com/cf/projects/#deploy]to build and
+deploy. To deploy an existing build without rebuilding, usecf deploy --prebuilt
+[https://developers.cloudflare.com/cf/projects/#deploy-a-prebuilt-build]
+
+Wrangler cannot deploy applications built with Vite plugin v2. Wrangler is also
+no longer a runtime or peer dependency of the plugin.
+
+When a projectconfigures Containers [./wrangler-cloudflare-config.txt],vite
+buildbuilds Dockerfile-backed Container images and records them in the Build
+Output.vite previewreuses these images instead of rebuilding them.
+
+
+VITE ENVIRONMENT
+
+./wrangler-v2-beta.txt
+
+The entry Worker now uses thessrVite environment by default. Update Vite
+configuration and plugins that target the previous Worker-derived name to
+useenvironments.ssr. To keep the previous name,
+setviteEnvironment.nameexplicitly in thecloudflare()plugin options.
+
+
+GENERATED TYPES
+
+./wrangler-v2-beta.txt
+
+v2 generates.cloudflare/types/index.d.tsduring development and builds. The
+declarations inferbindings fromcloudflare.config.ts
+[./wrangler-cloudflare-config.txt]. They also include runtime types for the
+configured compatibility date and compatibility flags.
+
+Add the configuration file and generated declarations to your TypeScript
+configuration:
+
+tsconfig.jsonjson
+
+{	"include": ["src", "cloudflare.config.ts", ".cloudflare/types"]}
+
+Use the top-leveltypesplugin option to turn off generation or omit runtime
+types. For the equivalent manual command, refer toGenerate types
+[https://developers.cloudflare.com/cf/projects/#generate-types].
+
+
+LOCAL SECRETS AND ENVIRONMENT VARIABLES
+
+./wrangler-v2-beta.txt
+
+v2 uses Vite's resolved mode andenvDirto locate.dev.varsand.envfiles
+[./wrangler-secrets.txt]that provide declared Worker secrets. Use
+Vite's--modeoption instead ofCLOUDFLARE_ENVto select mode-specific files.
+When--modeis not specified, the mode defaults todevelopmentin dev
+andproductionin build.
+
+For preview, set the mode duringvite build.vite previewuses the mode recorded in
+the Build Output.
+
+v2 also removes the
+deprecatedWRANGLER_HYPERDRIVE_LOCAL_CONNECTION_STRING_<BINDING_NAME>environment
+variable. RenameHyperdrive local overrides
+[https://developers.cloudflare.com/hyperdrive/configuration/local-development/#configure-with-environment-variable]toCLOUDFLARE_HYPERDRIVE_LOCAL_CONNECTION_STRING_<BINDING_NAME>.
+
+
+LOCAL TESTING ENDPOINTS
+
+./wrangler-v2-beta.txt
+
+v2 no longer rewrites legacy local testing endpoints. Update scripts, tests, and
+integrations that call these endpoints directly:
+
+LEGACY ENDPOINT                                     V2 ENDPOINT
+/cdn-cgi/handler/scheduledor/cdn-cgi/mf/scheduled   /cdn-cgi/local/scheduled [./wrangler-scheduled.txt]
+/cdn-cgi/handler/email                              /cdn-cgi/local/email
+                                                    [https://developers.cloudflare.com/email-service/observability/local-development/routing/]
+/cdn-cgi/mf/stream/*                                /__cf_local/stream/*
+/cdn-cgi/mf/imagedelivery/*                         /__cf_local/imagedelivery/*
+/cdn-cgi/explorer/*                                 /cdn-cgi/local/explorer/* [./wrangler-local-explorer.txt]
+
+PreviousTutorial - React SPA with an API [./wrangler-tutorial.txt]NextVite+ on
+Workers [./wrangler-vite-plus.txt]
+
+Was this helpful?
+
+YesNo
+Edit page
+[https://github.com/cloudflare/cloudflare-docs/edit/production/src/content/docs/workers/vite-plugin/v2-beta.mdx]Report
+issue [https://github.com/cloudflare/cloudflare-docs/issues/new/choose]

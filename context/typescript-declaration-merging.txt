@@ -1,0 +1,817 @@
+Was this page helpful?
+
+
+ * Get Started
+   * TS for the New Programmer [./typescript-typescript-from-scratch.txt]
+   * TypeScript for JS Programmers [./typescript-typescript-in-5-minutes.txt]
+   * TS for Java/C# Programmers [./typescript-typescript-in-5-minutes-oop.txt]
+   * TS for Functional Programmers
+     [./typescript-typescript-in-5-minutes-func.txt]
+   * TypeScript Tooling in 5 minutes
+     [./typescript-typescript-tooling-in-5-minutes.txt]
+ * Handbook
+   * The TypeScript Handbook [./typescript-intro.txt]
+   * The Basics [./typescript-basic-types.txt]
+   * Everyday Types [./typescript-everyday-types.txt]
+   * Narrowing [./typescript-narrowing.txt]
+   * More on Functions [./typescript-functions.txt]
+   * Object Types [./typescript-objects.txt]
+   * Type Manipulation
+     * Creating Types from Types [./typescript-types-from-types.txt]
+     * Generics [./typescript-generics.txt]
+     * Keyof Type Operator [./typescript-keyof-types.txt]
+     * Typeof Type Operator [./typescript-typeof-types.txt]
+     * Indexed Access Types [./typescript-indexed-access-types.txt]
+     * Conditional Types [./typescript-conditional-types.txt]
+     * Mapped Types [./typescript-mapped-types.txt]
+     * Template Literal Types [./typescript-template-literal-types.txt]
+   * Classes [./typescript-classes.txt]
+   * Modules [./typescript-modules.txt]
+ * Reference
+   * Utility Types [./typescript-utility-types.txt]
+   * Cheat Sheets [./typescript-cheatsheets.txt]
+   * Decorators [./typescript-decorators.txt]
+   * Declaration Merging [./typescript-declaration-merging.txt]
+   * Enums [./typescript-enums.txt]
+   * Iterators and Generators [./typescript-iterators-and-generators.txt]
+   * JSX [./typescript-jsx.txt]
+   * Mixins [./typescript-mixins.txt]
+   * Namespaces [./typescript-namespaces.txt]
+   * Namespaces and Modules [./typescript-namespaces-and-modules.txt]
+   * Symbols [./typescript-symbols.txt]
+   * Triple-Slash Directives [./typescript-triple-slash-directives.txt]
+   * Type Compatibility [./typescript-type-compatibility.txt]
+   * Type Inference [./typescript-type-inference.txt]
+   * Variable Declaration [./typescript-variable-declarations.txt]
+ * Modules Reference
+   * Introduction [./typescript-introduction.txt]
+   * Theory [./typescript-theory.txt]
+   * Guides
+     * Choosing Compiler Options [./typescript-choosing-compiler-options.txt]
+   * Reference [./typescript-reference.txt]
+   * Appendices
+     * ESM/CJS Interoperability [./typescript-esm-cjs-interop.txt]
+ * Tutorials
+   * ASP.NET Core [./typescript-asp-net-core.txt]
+   * Gulp [./typescript-gulp.txt]
+   * DOM Manipulation [./typescript-dom-manipulation.txt]
+   * Migrating from JavaScript [./typescript-migrating-from-javascript.txt]
+   * Using Babel with TypeScript [./typescript-babel-with-typescript.txt]
+ * What's New
+   * TypeScript 6.0
+     [https://www.typescriptlang.org/docs/handbook/release-notes/typescript-6-0.html]
+   * TypeScript 5.9
+     [https://www.typescriptlang.org/docs/handbook/release-notes/typescript-5-9.html]
+   * TypeScript 5.8
+     [https://www.typescriptlang.org/docs/handbook/release-notes/typescript-5-8.html]
+   * TypeScript 5.7
+     [https://www.typescriptlang.org/docs/handbook/release-notes/typescript-5-7.html]
+   * TypeScript 5.6
+     [https://www.typescriptlang.org/docs/handbook/release-notes/typescript-5-6.html]
+   * TypeScript 5.5
+     [https://www.typescriptlang.org/docs/handbook/release-notes/typescript-5-5.html]
+   * TypeScript 5.4
+     [https://www.typescriptlang.org/docs/handbook/release-notes/typescript-5-4.html]
+   * TypeScript 5.3
+     [https://www.typescriptlang.org/docs/handbook/release-notes/typescript-5-3.html]
+   * TypeScript 5.2
+     [https://www.typescriptlang.org/docs/handbook/release-notes/typescript-5-2.html]
+   * TypeScript 5.1
+     [https://www.typescriptlang.org/docs/handbook/release-notes/typescript-5-1.html]
+   * TypeScript 5.0
+     [https://www.typescriptlang.org/docs/handbook/release-notes/typescript-5-0.html]
+   * TypeScript 4.9
+     [https://www.typescriptlang.org/docs/handbook/release-notes/typescript-4-9.html]
+   * TypeScript 4.8
+     [https://www.typescriptlang.org/docs/handbook/release-notes/typescript-4-8.html]
+   * TypeScript 4.7
+     [https://www.typescriptlang.org/docs/handbook/release-notes/typescript-4-7.html]
+   * TypeScript 4.6
+     [https://www.typescriptlang.org/docs/handbook/release-notes/typescript-4-6.html]
+   * TypeScript 4.5
+     [https://www.typescriptlang.org/docs/handbook/release-notes/typescript-4-5.html]
+   * TypeScript 4.4
+     [https://www.typescriptlang.org/docs/handbook/release-notes/typescript-4-4.html]
+   * TypeScript 4.3
+     [https://www.typescriptlang.org/docs/handbook/release-notes/typescript-4-3.html]
+   * TypeScript 4.2
+     [https://www.typescriptlang.org/docs/handbook/release-notes/typescript-4-2.html]
+   * TypeScript 4.1
+     [https://www.typescriptlang.org/docs/handbook/release-notes/typescript-4-1.html]
+   * TypeScript 4.0
+     [https://www.typescriptlang.org/docs/handbook/release-notes/typescript-4-0.html]
+   * TypeScript 3.9
+     [https://www.typescriptlang.org/docs/handbook/release-notes/typescript-3-9.html]
+   * TypeScript 3.8
+     [https://www.typescriptlang.org/docs/handbook/release-notes/typescript-3-8.html]
+   * TypeScript 3.7
+     [https://www.typescriptlang.org/docs/handbook/release-notes/typescript-3-7.html]
+   * TypeScript 3.6
+     [https://www.typescriptlang.org/docs/handbook/release-notes/typescript-3-6.html]
+   * TypeScript 3.5
+     [https://www.typescriptlang.org/docs/handbook/release-notes/typescript-3-5.html]
+   * TypeScript 3.4
+     [https://www.typescriptlang.org/docs/handbook/release-notes/typescript-3-4.html]
+   * TypeScript 3.3
+     [https://www.typescriptlang.org/docs/handbook/release-notes/typescript-3-3.html]
+   * TypeScript 3.2
+     [https://www.typescriptlang.org/docs/handbook/release-notes/typescript-3-2.html]
+   * TypeScript 3.1
+     [https://www.typescriptlang.org/docs/handbook/release-notes/typescript-3-1.html]
+   * TypeScript 3.0
+     [https://www.typescriptlang.org/docs/handbook/release-notes/typescript-3-0.html]
+   * TypeScript 2.9
+     [https://www.typescriptlang.org/docs/handbook/release-notes/typescript-2-9.html]
+   * TypeScript 2.8
+     [https://www.typescriptlang.org/docs/handbook/release-notes/typescript-2-8.html]
+   * TypeScript 2.7
+     [https://www.typescriptlang.org/docs/handbook/release-notes/typescript-2-7.html]
+   * TypeScript 2.6
+     [https://www.typescriptlang.org/docs/handbook/release-notes/typescript-2-6.html]
+   * TypeScript 2.5
+     [https://www.typescriptlang.org/docs/handbook/release-notes/typescript-2-5.html]
+   * TypeScript 2.4
+     [https://www.typescriptlang.org/docs/handbook/release-notes/typescript-2-4.html]
+   * TypeScript 2.3
+     [https://www.typescriptlang.org/docs/handbook/release-notes/typescript-2-3.html]
+   * TypeScript 2.2
+     [https://www.typescriptlang.org/docs/handbook/release-notes/typescript-2-2.html]
+   * TypeScript 2.1
+     [https://www.typescriptlang.org/docs/handbook/release-notes/typescript-2-1.html]
+   * TypeScript 2.0
+     [https://www.typescriptlang.org/docs/handbook/release-notes/typescript-2-0.html]
+   * TypeScript 1.8
+     [https://www.typescriptlang.org/docs/handbook/release-notes/typescript-1-8.html]
+   * TypeScript 1.7
+     [https://www.typescriptlang.org/docs/handbook/release-notes/typescript-1-7.html]
+   * TypeScript 1.6
+     [https://www.typescriptlang.org/docs/handbook/release-notes/typescript-1-6.html]
+   * TypeScript 1.5
+     [https://www.typescriptlang.org/docs/handbook/release-notes/typescript-1-5.html]
+   * TypeScript 1.4
+     [https://www.typescriptlang.org/docs/handbook/release-notes/typescript-1-4.html]
+   * TypeScript 1.3
+     [https://www.typescriptlang.org/docs/handbook/release-notes/typescript-1-3.html]
+   * TypeScript 1.1
+     [https://www.typescriptlang.org/docs/handbook/release-notes/typescript-1-1.html]
+ * Declaration Files
+   * Introduction [./typescript-introduction-2.txt]
+   * Declaration Reference [./typescript-by-example.txt]
+   * Library Structures [./typescript-library-structures.txt]
+   * .d.ts Templates
+     * Modules .d.ts [./typescript-module-d-ts.txt]
+     * Module: Plugin [./typescript-module-plugin-d-ts.txt]
+     * Module: Class [./typescript-module-class-d-ts.txt]
+     * Module: Function [./typescript-module-function-d-ts.txt]
+     * Global .d.ts [./typescript-global-d-ts.txt]
+     * Global: Modifying Module [./typescript-global-modifying-module-d-ts.txt]
+   * Do's and Don'ts [./typescript-do-s-and-don-ts.txt]
+   * Deep Dive [./typescript-deep-dive.txt]
+   * Publishing [./typescript-publishing.txt]
+   * Consumption [./typescript-consumption.txt]
+ * JavaScript
+   * JS Projects Utilizing TypeScript [./typescript-intro-to-js-ts.txt]
+   * Type Checking JavaScript Files
+     [./typescript-type-checking-javascript-files.txt]
+   * JSDoc Reference [./typescript-jsdoc-supported-types.txt]
+   * Creating .d.ts Files from .js files [./typescript-dts-from-js.txt]
+ * Project Configuration
+   * What is a tsconfig.json [./typescript-tsconfig-json.txt]
+   * Compiler Options in MSBuild [./typescript-compiler-options-in-msbuild.txt]
+   * TSConfig Reference [./typescript-tsconfig.txt]
+   * tsc CLI Options [./typescript-compiler-options.txt]
+   * Project References [./typescript-project-references.txt]
+   * Integrating with Build Tools
+     [./typescript-integrating-with-build-tools.txt]
+   * Configuring Watch [./typescript-configuring-watch.txt]
+   * Nightly Builds [./typescript-nightly-builds.txt]
+
+
+DECLARATION MERGING
+
+
+./typescript-declaration-merging.txtINTRODUCTION
+
+Some of the unique concepts in TypeScript describe the shape of JavaScript
+objects at the type level. One example that is especially unique to TypeScript
+is the concept of ‘declaration merging’. Understanding this concept will give
+you an advantage when working with existing JavaScript. It also opens the door
+to more advanced abstraction concepts.
+
+For the purposes of this article, “declaration merging” means that the compiler
+merges two separate declarations declared with the same name into a single
+definition. This merged definition has the features of both of the original
+declarations. Any number of declarations can be merged; it’s not limited to just
+two declarations.
+
+
+./typescript-declaration-merging.txtBASIC CONCEPTS
+
+In TypeScript, a declaration creates entities in at least one of three groups:
+namespace, type, or value. Namespace-creating declarations create a namespace,
+which contains names that are accessed using a dotted notation. Type-creating
+declarations do just that: they create a type that is visible with the declared
+shape and bound to the given name. Lastly, value-creating declarations create
+values that are visible in the output JavaScript.
+
+DECLARATION TYPE   NAMESPACE   TYPE   VALUE
+Namespace          X                  X
+Class                          X      X
+Enum                           X      X
+Interface                      X      
+Type Alias                     X      
+Function                              X
+Variable                              X
+
+Understanding what is created with each declaration will help you understand
+what is merged when you perform a declaration merge.
+
+
+./typescript-declaration-merging.txtMERGING INTERFACES
+
+The simplest, and perhaps most common, type of declaration merging is interface
+merging. At the most basic level, the merge mechanically joins the members of
+both declarations into a single interface with the same name.
+
+
+            
+ts
+            
+
+                
+interfaceBox {
+                
+height: number;
+                
+width: number;
+                
+}
+                
+
+                
+interfaceBox {
+                
+scale: number;
+                
+}
+                
+
+                
+letbox: Box = { height:5, width:6, scale:10 };
+
+          
+
+Non-function members of the interfaces should be unique. If they are not unique,
+they must be of the same type. The compiler will issue an error if the
+interfaces both declare a non-function member of the same name, but of different
+types.
+
+For function members, each function member of the same name is treated as
+describing an overload of the same function. Of note, too, is that in the case
+of interfaceAmerging with later interfaceA, the second interface will have a
+higher precedence than the first.
+
+That is, in the example:
+
+
+            
+ts
+            
+
+                
+interfaceCloner {
+                
+clone(animal: Animal): Animal;
+                
+}
+                
+
+                
+interfaceCloner {
+                
+clone(animal: Sheep): Sheep;
+                
+}
+                
+
+                
+interfaceCloner {
+                
+clone(animal: Dog): Dog;
+                
+clone(animal: Cat): Cat;
+                
+}
+
+          
+
+The three interfaces will merge to create a single declaration as so:
+
+
+            
+ts
+            
+
+                
+interfaceCloner {
+                
+clone(animal: Dog): Dog;
+                
+clone(animal: Cat): Cat;
+                
+clone(animal: Sheep): Sheep;
+                
+clone(animal: Animal): Animal;
+                
+}
+
+          
+
+Notice that the elements of each group maintains the same order, but the groups
+themselves are merged with later overload sets ordered first.
+
+One exception to this rule is specialized signatures. If a signature has a
+parameter whose type is asinglestring literal type (e.g. not a union of string
+literals), then it will be bubbled toward the top of its merged overload list.
+
+For instance, the following interfaces will merge together:
+
+
+            
+ts
+            
+
+                
+interfaceDocument {
+                
+createElement(tagName: any): Element;
+                
+}
+                
+interfaceDocument {
+                
+createElement(tagName: "div"): HTMLDivElement;
+                
+createElement(tagName: "span"): HTMLSpanElement;
+                
+}
+                
+interfaceDocument {
+                
+createElement(tagName: string): HTMLElement;
+                
+createElement(tagName: "canvas"): HTMLCanvasElement;
+                
+}
+
+          
+
+The resulting merged declaration ofDocumentwill be the following:
+
+
+            
+ts
+            
+
+                
+interfaceDocument {
+                
+createElement(tagName: "canvas"): HTMLCanvasElement;
+                
+createElement(tagName: "div"): HTMLDivElement;
+                
+createElement(tagName: "span"): HTMLSpanElement;
+                
+createElement(tagName: string): HTMLElement;
+                
+createElement(tagName: any): Element;
+                
+}
+
+          
+
+
+./typescript-declaration-merging.txtMERGING NAMESPACES
+
+Similarly to interfaces, namespaces of the same name will also merge their
+members. Since namespaces create both a namespace and a value, we need to
+understand how both merge.
+
+To merge the namespaces, type definitions from exported interfaces declared in
+each namespace are themselves merged, forming a single namespace with merged
+interface definitions inside.
+
+To merge the namespace value, at each declaration site, if a namespace already
+exists with the given name, it is further extended by taking the existing
+namespace and adding the exported members of the second namespace to the first.
+
+The declaration merge ofAnimalsin this example:
+
+
+            
+ts
+            
+
+                
+namespaceAnimals {
+                
+exportclassZebra {}
+                
+}
+                
+
+                
+namespaceAnimals {
+                
+exportinterfaceLegged {
+                
+numberOfLegs: number;
+                
+  }
+                
+exportclassDog {}
+                
+}
+
+          
+
+is equivalent to:
+
+
+            
+ts
+            
+
+                
+namespaceAnimals {
+                
+exportinterfaceLegged {
+                
+numberOfLegs: number;
+                
+  }
+                
+
+                
+exportclassZebra {}
+                
+exportclassDog {}
+                
+}
+
+          
+
+This model of namespace merging is a helpful starting place, but we also need to
+understand what happens with non-exported members. Non-exported members are only
+visible in the original (un-merged) namespace. This means that after merging,
+merged members that came from other declarations cannot see non-exported
+members.
+
+We can see this more clearly in this example:
+
+
+            
+ts
+            
+
+                
+namespaceAnimal {
+                
+lethaveMuscles = true;
+                
+
+                
+exportfunctionanimalsHaveMuscles() {
+                
+returnhaveMuscles;
+                
+  }
+                
+}
+                
+
+                
+namespaceAnimal {
+                
+exportfunctiondoAnimalsHaveMuscles() {
+                
+returnhaveMuscles; // Error, because haveMuscles is not accessible here
+                
+  }
+                
+}
+
+          
+
+BecausehaveMusclesis not exported, only theanimalsHaveMusclesfunction that
+shares the same un-merged namespace can see the symbol.
+ThedoAnimalsHaveMusclesfunction, even though it’s part of the
+mergedAnimalnamespace can not see this un-exported member.
+
+
+./typescript-declaration-merging.txtMERGING NAMESPACES WITH CLASSES, FUNCTIONS,
+AND ENUMS
+
+Namespaces are flexible enough to also merge with other types of declarations.
+To do so, the namespace declaration must follow the declaration it will merge
+with. The resulting declaration has properties of both declaration types.
+TypeScript uses this capability to model some of the patterns in JavaScript as
+well as other programming languages.
+
+
+./typescript-declaration-merging.txtMERGING NAMESPACES WITH CLASSES
+
+This gives the user a way of describing inner classes.
+
+
+            
+ts
+            
+
+                
+classAlbum {
+                
+label: Album.AlbumLabel;
+                
+}
+                
+namespaceAlbum {
+                
+exportclassAlbumLabel {}
+                
+}
+
+          
+
+The visibility rules for merged members is the same as described in theMerging
+Namespaces [./typescript-declaration-merging.txt]section, so we must export
+theAlbumLabelclass for the merged class to see it. The end result is a class
+managed inside of another class. You can also use namespaces to add more static
+members to an existing class.
+
+In addition to the pattern of inner classes, you may also be familiar with the
+JavaScript practice of creating a function and then extending the function
+further by adding properties onto the function. TypeScript uses declaration
+merging to build up definitions like this in a type-safe way.
+
+
+            
+ts
+            
+
+                
+functionbuildLabel(name: string): string {
+                
+returnbuildLabel.prefix + name + buildLabel.suffix;
+                
+}
+                
+
+                
+namespacebuildLabel {
+                
+exportletsuffix = "";
+                
+exportletprefix = "Hello, ";
+                
+}
+                
+
+                
+console.log(buildLabel("Sam Smith"));
+
+          
+
+Similarly, namespaces can be used to extend enums with static members:
+
+
+            
+ts
+            
+
+                
+enumColor {
+                
+red = 1,
+                
+green = 2,
+                
+blue = 4,
+                
+}
+                
+
+                
+namespaceColor {
+                
+exportfunctionmixColor(colorName: string) {
+                
+if (colorName == "yellow") {
+                
+returnColor.red + Color.green;
+                
+    } elseif (colorName == "white") {
+                
+returnColor.red + Color.green + Color.blue;
+                
+    } elseif (colorName == "magenta") {
+                
+returnColor.red + Color.blue;
+                
+    } elseif (colorName == "cyan") {
+                
+returnColor.green + Color.blue;
+                
+    }
+                
+  }
+                
+}
+
+          
+
+
+./typescript-declaration-merging.txtDISALLOWED MERGES
+
+Not all merges are allowed in TypeScript. Currently, classes can not merge with
+other classes or with variables. For information on mimicking class merging, see
+theMixins in TypeScript [./typescript-mixins.txt]section.
+
+
+./typescript-declaration-merging.txtMODULE AUGMENTATION
+
+Although JavaScript modules do not support merging, you can patch existing
+objects by importing and then updating them. Let’s look at a toy Observable
+example:
+
+
+            
+ts
+            
+
+                
+// observable.ts
+                
+exportclassObservable<T> {
+                
+// ... implementation left as an exercise for the reader ...
+                
+}
+                
+
+                
+// map.ts
+                
+import { Observable } from"./observable";
+                
+Observable.prototype.map = function (f) {
+                
+// ... another exercise for the reader
+                
+};
+
+          
+
+This works fine in TypeScript too, but the compiler doesn’t know
+aboutObservable.prototype.map. You can use module augmentation to tell the
+compiler about it:
+
+
+            
+ts
+            
+
+                
+// observable.ts
+                
+exportclassObservable<T> {
+                
+// ... implementation left as an exercise for the reader ...
+                
+}
+                
+
+                
+// map.ts
+                
+import { Observable } from"./observable";
+                
+declaremodule"./observable" {
+                
+interfaceObservable<T> {
+                
+map<U>(f: (x: T) =>U): Observable<U>;
+                
+  }
+                
+}
+                
+Observable.prototype.map = function (f) {
+                
+// ... another exercise for the reader
+                
+};
+                
+
+                
+// consumer.ts
+                
+import { Observable } from"./observable";
+                
+import"./map";
+                
+leto: Observable<number>;
+                
+o.map((x) =>x.toFixed());
+
+          
+
+The module name is resolved the same way as module specifiers inimport/export.
+SeeModules [https://www.typescriptlang.org/docs/handbook/modules.html]for more
+information. Then the declarations in an augmentation are merged as if they were
+declared in the same file as the original.
+
+However, there are two limitations to keep in mind:
+
+ 1. You can’t declare new top-level declarations in the augmentation — just
+    patches to existing declarations.
+ 2. Default exports also cannot be augmented, only named exports (since you need
+    to augment an export by its exported name, anddefaultis a reserved word -
+    see#14080 [https://github.com/Microsoft/TypeScript/issues/14080]for details)
+
+
+./typescript-declaration-merging.txtGLOBAL AUGMENTATION
+
+You can also add declarations to the global scope from inside a module:
+
+
+            
+ts
+            
+
+                
+// observable.ts
+                
+exportclassObservable<T> {
+                
+// ... still no implementation ...
+                
+}
+                
+
+                
+declareglobal {
+                
+interfaceArray<T> {
+                
+toObservable(): Observable<T>;
+                
+  }
+                
+}
+                
+
+                
+Array.prototype.toObservable = function () {
+                
+// ...
+                
+};
+
+          
+
+Global augmentations have the same behavior and limits as module augmentations.
+
+
+ON THIS PAGE
+
+ * Introduction [./typescript-declaration-merging.txt]
+ * Basic Concepts [./typescript-declaration-merging.txt]
+ * Merging Interfaces [./typescript-declaration-merging.txt]
+ * Merging Namespaces [./typescript-declaration-merging.txt]
+ * Merging Namespaces with Classes, Functions, and Enums
+   [./typescript-declaration-merging.txt]
+   * Merging Namespaces with Classes [./typescript-declaration-merging.txt]
+ * Disallowed Merges [./typescript-declaration-merging.txt]
+ * Module Augmentation [./typescript-declaration-merging.txt]
+   * Global augmentation [./typescript-declaration-merging.txt]
+
+
+IS THIS PAGE HELPFUL?
+
+YesNo
+
+The TypeScript docs are an open source project. Help us improve these pagesby
+sending a Pull Request
+[https://github.com/microsoft/TypeScript-Website/blob/v2/packages/documentation/copy/en/reference/Declaration
+Merging.md]❤
+
+
+Contributors to this page:
+
+RC
+DR
+OT
+NS
+MF
+15+

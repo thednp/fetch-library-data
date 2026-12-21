@@ -1,0 +1,911 @@
+Was this page helpful?
+
+
+ * Get Started
+   * TS for the New Programmer [./typescript-typescript-from-scratch.txt]
+   * TypeScript for JS Programmers [./typescript-typescript-in-5-minutes.txt]
+   * TS for Java/C# Programmers [./typescript-typescript-in-5-minutes-oop.txt]
+   * TS for Functional Programmers
+     [./typescript-typescript-in-5-minutes-func.txt]
+   * TypeScript Tooling in 5 minutes
+     [./typescript-typescript-tooling-in-5-minutes.txt]
+ * Handbook
+   * The TypeScript Handbook [./typescript-intro.txt]
+   * The Basics [./typescript-basic-types.txt]
+   * Everyday Types [./typescript-everyday-types.txt]
+   * Narrowing [./typescript-narrowing.txt]
+   * More on Functions [./typescript-functions.txt]
+   * Object Types [./typescript-objects.txt]
+   * Type Manipulation
+     * Creating Types from Types [./typescript-types-from-types.txt]
+     * Generics [./typescript-generics.txt]
+     * Keyof Type Operator [./typescript-keyof-types.txt]
+     * Typeof Type Operator [./typescript-typeof-types.txt]
+     * Indexed Access Types [./typescript-indexed-access-types.txt]
+     * Conditional Types [./typescript-conditional-types.txt]
+     * Mapped Types [./typescript-mapped-types.txt]
+     * Template Literal Types [./typescript-template-literal-types.txt]
+   * Classes [./typescript-classes.txt]
+   * Modules [./typescript-modules.txt]
+ * Reference
+   * Utility Types [./typescript-utility-types.txt]
+   * Cheat Sheets [./typescript-cheatsheets.txt]
+   * Decorators [./typescript-decorators.txt]
+   * Declaration Merging [./typescript-declaration-merging.txt]
+   * Enums [./typescript-enums.txt]
+   * Iterators and Generators [./typescript-iterators-and-generators.txt]
+   * JSX [./typescript-jsx.txt]
+   * Mixins [./typescript-mixins.txt]
+   * Namespaces [./typescript-namespaces.txt]
+   * Namespaces and Modules [./typescript-namespaces-and-modules.txt]
+   * Symbols [./typescript-symbols.txt]
+   * Triple-Slash Directives [./typescript-triple-slash-directives.txt]
+   * Type Compatibility [./typescript-type-compatibility.txt]
+   * Type Inference [./typescript-type-inference.txt]
+   * Variable Declaration [./typescript-variable-declarations.txt]
+ * Modules Reference
+   * Introduction [./typescript-introduction.txt]
+   * Theory [./typescript-theory.txt]
+   * Guides
+     * Choosing Compiler Options [./typescript-choosing-compiler-options.txt]
+   * Reference [./typescript-reference.txt]
+   * Appendices
+     * ESM/CJS Interoperability [./typescript-esm-cjs-interop.txt]
+ * Tutorials
+   * ASP.NET Core [./typescript-asp-net-core.txt]
+   * Gulp [./typescript-gulp.txt]
+   * DOM Manipulation [./typescript-dom-manipulation.txt]
+   * Migrating from JavaScript [./typescript-migrating-from-javascript.txt]
+   * Using Babel with TypeScript [./typescript-babel-with-typescript.txt]
+ * What's New
+   * TypeScript 6.0
+     [https://www.typescriptlang.org/docs/handbook/release-notes/typescript-6-0.html]
+   * TypeScript 5.9
+     [https://www.typescriptlang.org/docs/handbook/release-notes/typescript-5-9.html]
+   * TypeScript 5.8
+     [https://www.typescriptlang.org/docs/handbook/release-notes/typescript-5-8.html]
+   * TypeScript 5.7
+     [https://www.typescriptlang.org/docs/handbook/release-notes/typescript-5-7.html]
+   * TypeScript 5.6
+     [https://www.typescriptlang.org/docs/handbook/release-notes/typescript-5-6.html]
+   * TypeScript 5.5
+     [https://www.typescriptlang.org/docs/handbook/release-notes/typescript-5-5.html]
+   * TypeScript 5.4
+     [https://www.typescriptlang.org/docs/handbook/release-notes/typescript-5-4.html]
+   * TypeScript 5.3
+     [https://www.typescriptlang.org/docs/handbook/release-notes/typescript-5-3.html]
+   * TypeScript 5.2
+     [https://www.typescriptlang.org/docs/handbook/release-notes/typescript-5-2.html]
+   * TypeScript 5.1
+     [https://www.typescriptlang.org/docs/handbook/release-notes/typescript-5-1.html]
+   * TypeScript 5.0
+     [https://www.typescriptlang.org/docs/handbook/release-notes/typescript-5-0.html]
+   * TypeScript 4.9
+     [https://www.typescriptlang.org/docs/handbook/release-notes/typescript-4-9.html]
+   * TypeScript 4.8
+     [https://www.typescriptlang.org/docs/handbook/release-notes/typescript-4-8.html]
+   * TypeScript 4.7
+     [https://www.typescriptlang.org/docs/handbook/release-notes/typescript-4-7.html]
+   * TypeScript 4.6
+     [https://www.typescriptlang.org/docs/handbook/release-notes/typescript-4-6.html]
+   * TypeScript 4.5
+     [https://www.typescriptlang.org/docs/handbook/release-notes/typescript-4-5.html]
+   * TypeScript 4.4
+     [https://www.typescriptlang.org/docs/handbook/release-notes/typescript-4-4.html]
+   * TypeScript 4.3
+     [https://www.typescriptlang.org/docs/handbook/release-notes/typescript-4-3.html]
+   * TypeScript 4.2
+     [https://www.typescriptlang.org/docs/handbook/release-notes/typescript-4-2.html]
+   * TypeScript 4.1
+     [https://www.typescriptlang.org/docs/handbook/release-notes/typescript-4-1.html]
+   * TypeScript 4.0
+     [https://www.typescriptlang.org/docs/handbook/release-notes/typescript-4-0.html]
+   * TypeScript 3.9
+     [https://www.typescriptlang.org/docs/handbook/release-notes/typescript-3-9.html]
+   * TypeScript 3.8
+     [https://www.typescriptlang.org/docs/handbook/release-notes/typescript-3-8.html]
+   * TypeScript 3.7
+     [https://www.typescriptlang.org/docs/handbook/release-notes/typescript-3-7.html]
+   * TypeScript 3.6
+     [https://www.typescriptlang.org/docs/handbook/release-notes/typescript-3-6.html]
+   * TypeScript 3.5
+     [https://www.typescriptlang.org/docs/handbook/release-notes/typescript-3-5.html]
+   * TypeScript 3.4
+     [https://www.typescriptlang.org/docs/handbook/release-notes/typescript-3-4.html]
+   * TypeScript 3.3
+     [https://www.typescriptlang.org/docs/handbook/release-notes/typescript-3-3.html]
+   * TypeScript 3.2
+     [https://www.typescriptlang.org/docs/handbook/release-notes/typescript-3-2.html]
+   * TypeScript 3.1
+     [https://www.typescriptlang.org/docs/handbook/release-notes/typescript-3-1.html]
+   * TypeScript 3.0
+     [https://www.typescriptlang.org/docs/handbook/release-notes/typescript-3-0.html]
+   * TypeScript 2.9
+     [https://www.typescriptlang.org/docs/handbook/release-notes/typescript-2-9.html]
+   * TypeScript 2.8
+     [https://www.typescriptlang.org/docs/handbook/release-notes/typescript-2-8.html]
+   * TypeScript 2.7
+     [https://www.typescriptlang.org/docs/handbook/release-notes/typescript-2-7.html]
+   * TypeScript 2.6
+     [https://www.typescriptlang.org/docs/handbook/release-notes/typescript-2-6.html]
+   * TypeScript 2.5
+     [https://www.typescriptlang.org/docs/handbook/release-notes/typescript-2-5.html]
+   * TypeScript 2.4
+     [https://www.typescriptlang.org/docs/handbook/release-notes/typescript-2-4.html]
+   * TypeScript 2.3
+     [https://www.typescriptlang.org/docs/handbook/release-notes/typescript-2-3.html]
+   * TypeScript 2.2
+     [https://www.typescriptlang.org/docs/handbook/release-notes/typescript-2-2.html]
+   * TypeScript 2.1
+     [https://www.typescriptlang.org/docs/handbook/release-notes/typescript-2-1.html]
+   * TypeScript 2.0
+     [https://www.typescriptlang.org/docs/handbook/release-notes/typescript-2-0.html]
+   * TypeScript 1.8
+     [https://www.typescriptlang.org/docs/handbook/release-notes/typescript-1-8.html]
+   * TypeScript 1.7
+     [https://www.typescriptlang.org/docs/handbook/release-notes/typescript-1-7.html]
+   * TypeScript 1.6
+     [https://www.typescriptlang.org/docs/handbook/release-notes/typescript-1-6.html]
+   * TypeScript 1.5
+     [https://www.typescriptlang.org/docs/handbook/release-notes/typescript-1-5.html]
+   * TypeScript 1.4
+     [https://www.typescriptlang.org/docs/handbook/release-notes/typescript-1-4.html]
+   * TypeScript 1.3
+     [https://www.typescriptlang.org/docs/handbook/release-notes/typescript-1-3.html]
+   * TypeScript 1.1
+     [https://www.typescriptlang.org/docs/handbook/release-notes/typescript-1-1.html]
+ * Declaration Files
+   * Introduction [./typescript-introduction-2.txt]
+   * Declaration Reference [./typescript-by-example.txt]
+   * Library Structures [./typescript-library-structures.txt]
+   * .d.ts Templates
+     * Modules .d.ts [./typescript-module-d-ts.txt]
+     * Module: Plugin [./typescript-module-plugin-d-ts.txt]
+     * Module: Class [./typescript-module-class-d-ts.txt]
+     * Module: Function [./typescript-module-function-d-ts.txt]
+     * Global .d.ts [./typescript-global-d-ts.txt]
+     * Global: Modifying Module [./typescript-global-modifying-module-d-ts.txt]
+   * Do's and Don'ts [./typescript-do-s-and-don-ts.txt]
+   * Deep Dive [./typescript-deep-dive.txt]
+   * Publishing [./typescript-publishing.txt]
+   * Consumption [./typescript-consumption.txt]
+ * JavaScript
+   * JS Projects Utilizing TypeScript [./typescript-intro-to-js-ts.txt]
+   * Type Checking JavaScript Files
+     [./typescript-type-checking-javascript-files.txt]
+   * JSDoc Reference [./typescript-jsdoc-supported-types.txt]
+   * Creating .d.ts Files from .js files [./typescript-dts-from-js.txt]
+ * Project Configuration
+   * What is a tsconfig.json [./typescript-tsconfig-json.txt]
+   * Compiler Options in MSBuild [./typescript-compiler-options-in-msbuild.txt]
+   * TSConfig Reference [./typescript-tsconfig.txt]
+   * tsc CLI Options [./typescript-compiler-options.txt]
+   * Project References [./typescript-project-references.txt]
+   * Integrating with Build Tools
+     [./typescript-integrating-with-build-tools.txt]
+   * Configuring Watch [./typescript-configuring-watch.txt]
+   * Nightly Builds [./typescript-nightly-builds.txt]
+
+
+MODULES
+
+JavaScript has a long history of different ways to handle modularizing code.
+Having been around since 2012, TypeScript has implemented support for a lot of
+these formats, but over time the community and the JavaScript specification has
+converged on a format called ES Modules (or ES6 modules). You might know it as
+theimport/exportsyntax.
+
+ES Modules was added to the JavaScript spec in 2015, and by 2020 had broad
+support in most web browsers and JavaScript runtimes.
+
+For focus, the handbook will cover both ES Modules and its popular pre-cursor
+CommonJSmodule.exports =syntax, and you can find information about the other
+module patterns in the reference section underModules
+[https://www.typescriptlang.org/docs/handbook/modules.html].
+
+
+./typescript-modules.txtHOW JAVASCRIPT MODULES ARE DEFINED
+
+In TypeScript, just as in ECMAScript 2015, any file containing a
+top-levelimportorexportis considered a module.
+
+Conversely, a file without any top-level import or export declarations is
+treated as a script whose contents are available in the global scope (and
+therefore to modules as well).
+
+Modules are executed within their own scope, not in the global scope. This means
+that variables, functions, classes, etc. declared in a module are not visible
+outside the module unless they are explicitly exported using one of the export
+forms. Conversely, to consume a variable, function, class, interface, etc.
+exported from a different module, it has to be imported using one of the import
+forms.
+
+
+./typescript-modules.txtNON-MODULES
+
+Before we start, it’s important to understand what TypeScript considers a
+module. The JavaScript specification declares that any JavaScript files without
+animportdeclaration,export, or top-levelawaitshould be considered a script and
+not a module.
+
+Inside a script file variables and types are declared to be in the shared global
+scope, and it’s assumed that you’ll either use theoutFile
+[./typescript-tsconfig.txt]compiler option to join multiple input files into one
+output file, or use multiple<script>tags in your HTML to load these files (in
+the correct order!).
+
+If you have a file that doesn’t currently have anyimports orexports, but you
+want to be treated as a module, add the line:
+
+
+            
+ts
+            
+
+                
+export {};
+Try./typescript-play.txt
+          
+
+which will change the file to be a module exporting nothing. This syntax works
+regardless of your module target.
+
+
+./typescript-modules.txtMODULES IN TYPESCRIPT
+
+> Additional Reading:
+> Impatient JS (Modules)
+> [https://exploringjs.com/impatient-js/ch_modules.html#overview-syntax-of-ecmascript-modules]
+> MDN: JavaScript Modules
+> [https://developer.mozilla.org/en-US/docs/Web/JavaScript/Guide/Modules]
+
+There are three main things to consider when writing module-based code in
+TypeScript:
+
+ * Syntax: What syntax do I want to use to import and export things?
+ * Module Resolution: What is the relationship between module names (or paths)
+   and files on disk?
+ * Module Output Target: What should my emitted JavaScript module look like?
+
+
+./typescript-modules.txtES MODULE SYNTAX
+
+A file can declare a main export viaexport default:
+
+
+            
+ts
+            
+
+                
+// @filename: hello.ts
+                
+exportdefaultfunctionhelloWorld() {
+                
+console.log("Hello, world!");
+                
+}
+Try./typescript-play.txt
+          
+
+This is then imported via:
+
+
+            
+ts
+            
+
+                
+importhelloWorldfrom"./hello.js";
+                
+helloWorld();
+Try./typescript-play.txt
+          
+
+In addition to the default export, you can have more than one export of
+variables and functions via theexportby omittingdefault:
+
+
+            
+ts
+            
+
+                
+// @filename: maths.ts
+                
+exportvarpi = 3.14;
+                
+exportletsquareTwo = 1.41;
+                
+exportconstphi = 1.61;
+                
+ 
+                
+exportclassRandomNumberGenerator {}
+                
+ 
+                
+exportfunctionabsolute(num: number) {
+                
+if (num < 0) returnnum * -1;
+                
+returnnum;
+                
+}
+Try./typescript-play.txt
+          
+
+These can be used in another file via theimportsyntax:
+
+
+            
+ts
+            
+
+                
+import { pi, phi, absolute } from"./maths.js";
+                
+ 
+                
+console.log(pi);
+                
+constabsPhi = absolute(phi);
+                
+
+                    
+
+
+const absPhi: number
+
+
+Try./typescript-play.txt
+          
+
+
+./typescript-modules.txtADDITIONAL IMPORT SYNTAX
+
+An import can be renamed using a format likeimport {old as new}:
+
+
+            
+ts
+            
+
+                
+import { piasπ } from"./maths.js";
+                
+ 
+                
+console.log(π);
+                
+
+                    
+
+
+(alias) var π: number
+import π
+
+
+Try./typescript-play.txt
+          
+
+You can mix and match the above syntax into a singleimport:
+
+
+            
+ts
+            
+
+                
+// @filename: maths.ts
+                
+exportconstpi = 3.14;
+                
+exportdefaultclassRandomNumberGenerator {}
+                
+ 
+                
+// @filename: app.ts
+                
+importRandomNumberGenerator, { piasπ } from"./maths.js";
+                
+ 
+                
+RandomNumberGenerator;
+                
+
+                    
+
+
+(alias) class RandomNumberGenerator
+import RandomNumberGenerator
+
+
+                
+ 
+                
+console.log(π);
+                
+
+                    
+
+
+(alias) const π: 3.14
+import π
+
+
+Try./typescript-play.txt
+          
+
+You can take all of the exported objects and put them into a single namespace
+using* as name:
+
+
+            
+ts
+            
+
+                
+// @filename: app.ts
+                
+import*asmathfrom"./maths.js";
+                
+ 
+                
+console.log(math.pi);
+                
+constpositivePhi = math.absolute(math.phi);
+                
+
+                    
+
+
+const positivePhi: number
+
+
+Try./typescript-play.txt
+          
+
+You can import a file andnotinclude any variables into your current module
+viaimport "./file":
+
+
+            
+ts
+            
+
+                
+// @filename: app.ts
+                
+import"./maths.js";
+                
+ 
+                
+console.log("3.14");
+Try./typescript-play.txt
+          
+
+In this case, theimportdoes nothing. However, all of the code inmaths.tswas
+evaluated, which could trigger side-effects which affect other objects.
+
+./typescript-modules.txtTYPESCRIPT SPECIFIC ES MODULE SYNTAX
+
+Types can be exported and imported using the same syntax as JavaScript values:
+
+
+            
+ts
+            
+
+                
+// @filename: animal.ts
+                
+exporttypeCat = { breed: string; yearOfBirth: number };
+                
+ 
+                
+exportinterfaceDog {
+                
+breeds: string[];
+                
+yearOfBirth: number;
+                
+}
+                
+ 
+                
+// @filename: app.ts
+                
+import { Cat, Dog } from"./animal.js";
+                
+typeAnimals = Cat | Dog;
+Try./typescript-play.txt
+          
+
+TypeScript has extended theimportsyntax with two concepts for declaring an
+import of a type:
+
+./typescript-modules.txtIMPORT TYPE
+
+Which is an import statement which canonlyimport types:
+
+
+            
+ts
+            
+
+                
+// @filename: animal.ts
+                
+exporttypeCat = { breed: string; yearOfBirth: number };
+                
+exporttypeDog = { breeds: string[]; yearOfBirth: number };
+                
+exportconstcreateCatName = () =>"fluffy";
+                
+ 
+                
+// @filename: valid.ts
+                
+importtype { Cat, Dog } from"./animal.js";
+                
+exporttypeAnimals = Cat | Dog;
+                
+ 
+                
+// @filename: app.ts
+                
+importtype { createCatName } from"./animal.js";
+                
+constname = createCatName();
+'createCatName' cannot be used as a value because it was imported using 'import type'.1361'createCatName' cannot be used as a value because it was imported using 'import type'.
+Try./typescript-play.txt
+          
+
+./typescript-modules.txtINLINETYPEIMPORTS
+
+TypeScript 4.5 also allows for individual imports to be prefixed withtypeto
+indicate that the imported reference is a type:
+
+
+            
+ts
+            
+
+                
+// @filename: app.ts
+                
+import { createCatName, typeCat, typeDog } from"./animal.js";
+                
+ 
+                
+exporttypeAnimals = Cat | Dog;
+                
+constname = createCatName();
+Try./typescript-play.txt
+          
+
+Together these allow a non-TypeScript transpiler like Babel, swc or esbuild to
+know what imports can be safely removed.
+
+./typescript-modules.txtES MODULE SYNTAX WITH COMMONJS BEHAVIOR
+
+TypeScript has ES Module syntax whichdirectlycorrelates to a CommonJS and
+AMDrequire. Imports using ES Module arefor most casesthe same as therequirefrom
+those environments, but this syntax ensures you have a 1 to 1 match in your
+TypeScript file with the CommonJS output:
+
+
+            
+ts
+            
+
+                
+importfs = require("fs");
+                
+constcode = fs.readFileSync("hello.ts", "utf8");
+Try./typescript-play.txt
+          
+
+You can learn more about this syntax in themodules reference page
+[https://www.typescriptlang.org/docs/handbook/modules.html#export--and-import--require].
+
+
+./typescript-modules.txtCOMMONJS SYNTAX
+
+CommonJS is the format which most modules on npm are delivered in. Even if you
+are writing using the ES Modules syntax above, having a brief understanding of
+how CommonJS syntax works will help you debug easier.
+
+
+./typescript-modules.txtEXPORTING
+
+Identifiers are exported via setting theexportsproperty on a global
+calledmodule.
+
+
+            
+ts
+            
+
+                
+functionabsolute(num: number) {
+                
+if (num < 0) returnnum * -1;
+                
+returnnum;
+                
+}
+                
+ 
+                
+module.exports = {
+                
+pi:3.14,
+                
+squareTwo:1.41,
+                
+phi:1.61,
+                
+absolute,
+                
+};
+Try./typescript-play.txt
+          
+
+Then these files can be imported via arequirestatement:
+
+
+            
+ts
+            
+
+                
+constmaths = require("./maths");
+                
+maths.pi;
+                
+
+                    
+
+
+any
+
+
+Try./typescript-play.txt
+          
+
+Or you can simplify a bit using the destructuring feature in JavaScript:
+
+
+            
+ts
+            
+
+                
+const { squareTwo } = require("./maths");
+                
+squareTwo;
+                
+
+                    
+
+
+const squareTwo: any
+
+
+Try./typescript-play.txt
+          
+
+
+./typescript-modules.txtCOMMONJS AND ES MODULES INTEROP
+
+There is a mis-match in features between CommonJS and ES Modules regarding the
+distinction between a default import and a module namespace object import.
+TypeScript has a compiler flag to reduce the friction between the two different
+sets of constraints withesModuleInterop [./typescript-tsconfig.txt].
+
+
+./typescript-modules.txtTYPESCRIPT’S MODULE RESOLUTION OPTIONS
+
+Module resolution is the process of taking a string from
+theimportorrequirestatement, and determining what file that string refers to.
+
+TypeScript includes two resolution strategies: Classic and Node. Classic, the
+default when the compiler optionmodule [./typescript-tsconfig.txt]is
+notcommonjs, is included for backwards compatibility. The Node strategy
+replicates how Node.js works in CommonJS mode, with additional checks
+for.tsand.d.ts.
+
+There are many TSConfig flags which influence the module strategy within
+TypeScript:moduleResolution [./typescript-tsconfig.txt],baseUrl
+[./typescript-tsconfig.txt],paths [./typescript-tsconfig.txt],rootDirs
+[./typescript-tsconfig.txt].
+
+For the full details on how these strategies work, you can consult theModule
+Resolution [./typescript-reference.txt]reference page.
+
+
+./typescript-modules.txtTYPESCRIPT’S MODULE OUTPUT OPTIONS
+
+There are two options which affect the emitted JavaScript output:
+
+ * target [./typescript-tsconfig.txt]which determines which JS features are
+   downleveled (converted to run in older JavaScript runtimes) and which are
+   left intact
+ * module [./typescript-tsconfig.txt]which determines what code is used for
+   modules to interact with each other
+
+Whichtarget [./typescript-tsconfig.txt]you use is determined by the features
+available in the JavaScript runtime you expect to run the TypeScript code in.
+That could be: the oldest web browser you support, the lowest version of Node.js
+you expect to run on or could come from unique constraints from your runtime -
+like Electron for example.
+
+All communication between modules happens via a module loader, the compiler
+optionmodule [./typescript-tsconfig.txt]determines which one is used. At runtime
+the module loader is responsible for locating and executing all dependencies of
+a module before executing it.
+
+For example, here is a TypeScript file using ES Modules syntax, showcasing a few
+different options formodule [./typescript-tsconfig.txt]:
+
+
+            
+ts
+            
+
+                
+import { valueOfPi } from"./constants.js";
+                
+ 
+                
+exportconsttwoPi = valueOfPi * 2;
+Try./typescript-play.txt
+          
+
+
+./typescript-modules.txtES2020
+
+
+            
+ts
+            
+
+                
+import { valueOfPi } from"./constants.js";
+                
+exportconsttwoPi = valueOfPi * 2;
+                
+ 
+Try./typescript-play.txt
+          
+
+
+./typescript-modules.txtCOMMONJS
+
+
+            
+ts
+            
+
+                
+"use strict";
+                
+Object.defineProperty(exports, "__esModule", { value:true });
+                
+exports.twoPi = void0;
+                
+constconstants_js_1 = require("./constants.js");
+                
+exports.twoPi = constants_js_1.valueOfPi * 2;
+                
+ 
+Try./typescript-play.txt
+          
+
+
+./typescript-modules.txtUMD
+
+
+            
+ts
+            
+
+                
+(function (factory) {
+                
+if (typeofmodule === "object" && typeofmodule.exports === "object") {
+                
+varv = factory(require, exports);
+                
+if (v !== undefined) module.exports = v;
+                
+    }
+                
+elseif (typeofdefine === "function" && define.amd) {
+                
+define(["require", "exports", "./constants.js"], factory);
+                
+    }
+                
+})(function (require, exports) {
+                
+"use strict";
+                
+Object.defineProperty(exports, "__esModule", { value:true });
+                
+exports.twoPi = void0;
+                
+constconstants_js_1 = require("./constants.js");
+                
+exports.twoPi = constants_js_1.valueOfPi * 2;
+                
+});
+                
+ 
+Try./typescript-play.txt
+          
+
+> Note that ES2020 is effectively the same as the originalindex.ts.
+
+You can see all of the available options and what their emitted JavaScript code
+looks like in theTSConfig Reference formodule [./typescript-tsconfig.txt].
+
+
+./typescript-modules.txtTYPESCRIPT NAMESPACES
+
+TypeScript has its own module format callednamespaceswhich pre-dates the ES
+Modules standard. This syntax has a lot of useful features for creating complex
+definition files, and still sees active usein DefinitelyTyped
+[https://github.com/DefinitelyTyped/DefinitelyTyped]. While not deprecated, the
+majority of the features in namespaces exist in ES Modules and we recommend you
+use that to align with JavaScript’s direction. You can learn more about
+namespaces inthe namespaces reference page [./typescript-namespaces.txt].
+
+
+ON THIS PAGE
+
+ * How JavaScript Modules are Defined [./typescript-modules.txt]
+ * Non-modules [./typescript-modules.txt]
+ * Modules in TypeScript [./typescript-modules.txt]
+   * ES Module Syntax [./typescript-modules.txt]
+   * Additional Import Syntax [./typescript-modules.txt]
+ * CommonJS Syntax [./typescript-modules.txt]
+   * Exporting [./typescript-modules.txt]
+   * CommonJS and ES Modules interop [./typescript-modules.txt]
+ * TypeScript’s Module Resolution Options [./typescript-modules.txt]
+ * TypeScript’s Module Output Options [./typescript-modules.txt]
+   * ES2020 [./typescript-modules.txt]
+   * CommonJS [./typescript-modules.txt]
+   * UMD [./typescript-modules.txt]
+ * TypeScript namespaces [./typescript-modules.txt]
+
+
+IS THIS PAGE HELPFUL?
+
+YesNo
+Previous
+
+
+CLASSES
+
+How classes work in TypeScript
+
+[./typescript-classes.txt]
+
+
+
+The TypeScript docs are an open source project. Help us improve these pagesby
+sending a Pull Request
+[https://github.com/microsoft/TypeScript-Website/blob/v2/packages/documentation/copy/en/handbook-v2/Modules.md]❤
+
+
+Contributors to this page:
+
+RC
+OT
+M
+AB
+HA
+19+

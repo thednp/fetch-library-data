@@ -1,0 +1,87 @@
+1. Home [./wrangler-index.txt]
+ 2. /Workers [./wrangler-workers.txt]
+ 3. / …
+    Runtime APIs [./wrangler-runtime-apis.txt]
+ 4. /Streams [./wrangler-streams-2.txt]
+ 5. /WritableStream
+
+
+WRITABLESTREAM
+
+Last updatedApr 23, 2026Copy as MarkdownView as Markdown [index.md]Agent setup
+[./wrangler-agent-setup.txt]
+OverviewBackgroundPropertiesMethodsRelated resources
+
+
+
+BACKGROUND
+
+./wrangler-writablestream.txt
+
+AWritableStreamis thewritableproperty of aTransformStream
+[./wrangler-transformstream.txt]. On the Workers platform,WritableStreamcannot
+be directly created using theWritableStreamconstructor.
+
+A typical way to write to aWritableStreamis to pipe aReadableStream
+[./wrangler-readablestream.txt]to it.
+
+readableStream  .pipeTo(writableStream)  .then(() => console.log('All data successfully written!'))  .catch(e => console.error('Something went wrong!', e));
+
+To write to aWritableStreamdirectly, you must use its writer.
+
+const writer = writableStream.getWriter();writer.write(data);
+
+Refer to theWritableStreamDefaultWriter
+[./wrangler-writablestreamdefaultwriter.txt]documentation for further detail.
+
+
+PROPERTIES
+
+./wrangler-writablestream.txt
+
+ * lockedboolean
+   
+   * A Boolean value to indicate if the writable stream is locked to a writer.
+
+
+METHODS
+
+./wrangler-writablestream.txt
+
+ * abort(reasonstringoptional): Promise<void>
+   
+   * Aborts the stream. This method returns a promise that fulfills with a
+     responseundefined.reasonis an optional human-readable string indicating the
+     reason for cancellation.reasonwill be passed to the underlying sink’s abort
+     algorithm. If this writable stream is one side of aTransformStream
+     [./wrangler-transformstream.txt], then its abort algorithm causes the
+     transform’s readable side to become errored withreason.
+   
+   Warning
+   
+   Any data not yet written is lost upon abort.
+
+ * getWriter(): WritableStreamDefaultWriter
+   
+   * Gets an instance ofWritableStreamDefaultWriterand locks theWritableStreamto
+     that writer instance.
+
+--------------------------------------------------------------------------------
+
+
+RELATED RESOURCES
+
+./wrangler-writablestream.txt
+ * Streams [./wrangler-streams-2.txt]
+ * Writable streams in the WHATWG Streams API specification↗︎
+   [https://streams.spec.whatwg.org/#ws-model]
+
+PreviousTransformStream [./wrangler-transformstream.txt]NextWritableStream
+DefaultWriter [./wrangler-writablestreamdefaultwriter.txt]
+
+Was this helpful?
+
+YesNo
+Edit page
+[https://github.com/cloudflare/cloudflare-docs/edit/production/src/content/docs/workers/runtime-apis/streams/writablestream.mdx]Report
+issue [https://github.com/cloudflare/cloudflare-docs/issues/new/choose]

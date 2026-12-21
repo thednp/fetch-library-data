@@ -1,0 +1,39 @@
+1. Home [./wrangler-index.txt]
+ 2. /Analytics [https://developers.cloudflare.com/analytics/]
+ 3. /Workers Analytics Engine
+
+
+WORKERS ANALYTICS ENGINE
+
+Last updatedApr 23, 2026Copy as MarkdownView as Markdown [index.md]Agent setup
+[./wrangler-agent-setup.txt]
+
+
+Workers Analytics Engine provides unlimited-cardinality analytics at scale, viaa
+built-in API
+[https://developers.cloudflare.com/analytics/analytics-engine/get-started/]to
+write data points from Workers, and aSQL API
+[https://developers.cloudflare.com/analytics/analytics-engine/sql-api/]to query
+that data.
+
+You can use Workers Analytics Engine to:
+
+ * Expose custom analytics to your own customers
+ * Build usage-based billing systems
+ * Understand the health of your service on a per-customer or per-user basis
+ * Add instrumentation to frequently called code paths, without impacting
+   performance or overwhelming external analytics systems with events
+
+Get started
+[https://developers.cloudflare.com/analytics/analytics-engine/get-started/]
+PreviousNAv1 to NAv2 schema map
+[https://developers.cloudflare.com/analytics/graphql-api/migration-guides/network-analytics-v2/schema-map/]NextGet
+started
+[https://developers.cloudflare.com/analytics/analytics-engine/get-started/]
+
+Was this helpful?
+
+YesNo
+Edit page
+[https://github.com/cloudflare/cloudflare-docs/edit/production/src/content/docs/analytics/analytics-engine/index.mdx]Report
+issue [https://github.com/cloudflare/cloudflare-docs/issues/new/choose]

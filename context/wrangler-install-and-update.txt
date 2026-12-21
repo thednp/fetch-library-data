@@ -1,0 +1,167 @@
+1. Home [./wrangler-index.txt]
+ 2. /Workers [./wrangler-workers.txt]
+ 3. /Wrangler [./wrangler-wrangler.txt]
+ 4. /Install/Update Wrangler
+
+
+INSTALL/UPDATE WRANGLER
+
+Last updatedNov 30, 2026Copy as MarkdownView as Markdown [index.md]Agent setup
+[./wrangler-agent-setup.txt]
+OverviewInstall WranglerCheck your Wrangler versionUpdate WranglerCertificate
+errorsRelated resources
+
+
+Wrangler is a command-line tool for building with Cloudflare developer products.
+
+
+INSTALL WRANGLER
+
+./wrangler-install-and-update.txt
+
+To installWrangler↗︎
+[https://github.com/cloudflare/workers-sdk/tree/main/packages/wrangler], ensure
+you haveNode.js↗︎ [https://nodejs.org/en/]andnpm↗︎
+[https://docs.npmjs.com/getting-started]installed.
+
+UseVite+ (vp env)↗︎ [https://viteplus.dev/guide/env]to install and manage
+Node.js versions.
+
+For setup instructions, refer toInstallvpglobally↗︎
+[https://viteplus.dev/guide/#install-vp-globally]. You can usevp envwithout
+adding Vite+ to your project.
+
+Wrangler System Requirements
+
+We support running the Wrangler CLI with theCurrent, Active, and Maintenance↗︎
+[https://nodejs.org/en/about/previous-releases]versions of Node.js. Your Worker
+will always be executed inworkerd, the open source Cloudflare Workers runtime.
+
+Wrangler is only supported on macOS 13.5+, Windows 11, and Linux distros that
+support glib 2.35. This followsworkerd's OS support policy↗︎
+[https://github.com/cloudflare/workerd?tab=readme-ov-file#running-workerd].
+
+Wrangler is installed locally into each of your projects. This allows you and
+your team to use the same Wrangler version, control Wrangler versions for each
+project, and roll back to an earlier version of Wrangler, if needed.
+
+To install Wrangler within your Worker project, run:
+
+npmyarnpnpmbun
+
+npm i -D wrangler@latest
+
+yarn add -D wrangler@latest
+
+pnpm add -D wrangler@latest
+
+bun add -d wrangler@latest
+
+Since Cloudflare recommends installing Wrangler locally in your project (rather
+than globally), the way to run Wrangler will depend on your specific setup and
+package manager. Refer toHow to run Wrangler commands
+[./wrangler-commands-2.txt]for more information.
+
+Caution
+
+If Wrangler is not installed, runningnpx wranglerwill use the latest version of
+Wrangler.
+
+
+CHECK YOUR WRANGLER VERSION
+
+./wrangler-install-and-update.txt
+
+To check your Wrangler version, run:
+
+npx wrangler --version// ornpx wrangler -v
+
+
+UPDATE WRANGLER
+
+./wrangler-install-and-update.txt
+
+To update the version of Wrangler used in your project, run:
+
+npmyarnpnpmbun
+
+npm i -D wrangler@latest
+
+yarn add -D wrangler@latest
+
+pnpm add -D wrangler@latest
+
+bun add -d wrangler@latest
+
+
+CERTIFICATE ERRORS
+
+./wrangler-install-and-update.txt
+
+If your network uses TLS inspection, for example through a corporate proxy or
+VPN, Wrangler does not trust the certificate that the network presents. Wrangler
+commands then fail with the following output:
+
+▲ [WARNING] Wrangler detected that a corporate proxy or VPN might be enabled on your machine, resulting in API calls failing due to a certificate mismatch. It is likely that you need to install the missing system roots provided by your corporate proxy vendor.▲ [WARNING] A fetch request failed, likely due to a connectivity issue.✘ [ERROR] fetch failed
+
+If your login has expired, Wrangler reports the same problem asYour auth token
+has expired and could not be refreshed because the Cloudflare auth server could
+not be reached. Other Node.js tools report it
+asSELF_SIGNED_CERT_IN_CHAINorUNABLE_TO_VERIFY_LEAF_SIGNATURE.
+
+To fix this, obtain your organization's CA certificate in PEM format. If your
+organization uses Cloudflare Gateway,download the Cloudflare root certificate
+[https://developers.cloudflare.com/cloudflare-one/team-and-resources/devices/user-side-certificates/manual-deployment/#1-download-a-cloudflare-root-certificate].
+Then set theNODE_EXTRA_CA_CERTS↗︎
+[https://nodejs.org/api/cli.html#node_extra_ca_certsfile]environment variable to
+the path of the certificate:
+
+export NODE_EXTRA_CA_CERTS="/path/to/company-ca.pem"
+
+To keep the setting for new terminal sessions, add this line to your shell
+profile, for example~/.zshrcor~/.bashrc.
+
+$env:NODE_EXTRA_CA_CERTS="C:\path\to\company-ca.pem"
+
+To keep the setting for new PowerShell sessions, add this line to your
+PowerShell profile. To find the profile path, runecho $PROFILE.
+
+set NODE_EXTRA_CA_CERTS=C:\path\to\company-ca.pem
+
+To keep the setting for new Command Prompt windows, runsetx NODE_EXTRA_CA_CERTS
+C:\path\to\company-ca.pem.setxdoes not change the current window.
+
+Node.js readsNODE_EXTRA_CA_CERTSonly when it starts, so set it before you run
+Wrangler. The variable applies to every Wrangler command in that session,
+includingwrangler dev, where it also letsfetch()requests from your Worker trust
+the certificate. To confirm that Wrangler can reach the Cloudflare API, run:
+
+npmyarnpnpm
+
+npx wrangler whoami
+
+yarn wrangler whoami
+
+pnpm wrangler whoami
+
+Do not setNODE_TLS_REJECT_UNAUTHORIZED=0to work around this error. It disables
+certificate verification entirely.
+
+
+RELATED RESOURCES
+
+./wrangler-install-and-update.txt
+ * Commands [./wrangler-commands-2.txt]- A detailed list of the commands that
+   Wrangler supports.
+ * Configuration [./wrangler-configuration-8.txt]- Learn more about Wrangler's
+   configuration file.
+
+PreviousOverview [./wrangler-wrangler.txt]NextMigrate from Wrangler v3 to v4
+[./wrangler-update-v3-to-v4.txt]
+
+Was this helpful?
+
+YesNo
+Edit page
+[https://github.com/cloudflare/cloudflare-docs/edit/production/src/content/docs/workers/wrangler/install-and-update.mdx]Report
+issue [https://github.com/cloudflare/cloudflare-docs/issues/new/choose]

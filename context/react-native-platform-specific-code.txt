@@ -1,0 +1,323 @@
+On this page
+
+
+PLATFORM-SPECIFIC CODE
+
+When building a cross-platform app, you'll want to re-use as much code as
+possible. Scenarios may arise where it makes sense for the code to be different,
+for example you may want to implement separate visual components for Android and
+iOS.
+
+React Native provides two ways to organize your code and separate it by
+platform:
+
+ * Using thePlatformmodule [./react-native-platform-specific-code.txt].
+ * Usingplatform-specific file extensions
+   [./react-native-platform-specific-code.txt].
+
+Certain components may have properties that work on one platform only. All of
+these props are annotated with@platformand have a small badge next to them on
+the website.
+
+
+PLATFORM MODULE ./react-native-platform-specific-code.txt
+
+React Native provides a module that detects the platform in which the app is
+running. You can use the detection logic to implement platform-specific code.
+Use this option when only small parts of a component are platform-specific.
+
+React TSX
+
+
+                    
+import{Platform,StyleSheet}from'react-native';
+
+                    
+
+
+                    
+const styles =StyleSheet.create({
+
+                    
+  height:Platform.OS==='ios'?200:100,
+
+                    
+});
+
+
+
+Platform.OSwill beioswhen running on iOS andandroidwhen running on Android.
+
+There is also aPlatform.selectmethod available that, given an object where keys
+can be one of'ios' | 'android' | 'native' | 'default', returns the most fitting
+value for the platform you are currently running on. That is, if you're running
+on a phone,iosandandroidkeys will take preference. If those are not
+specified,nativekey will be used and then thedefaultkey.
+
+React TSX
+
+
+                    
+import{Platform,StyleSheet}from'react-native';
+
+                    
+
+
+                    
+const styles =StyleSheet.create({
+
+                    
+  container:{
+
+                    
+    flex:1,
+
+                    
+...Platform.select({
+
+                    
+      ios:{
+
+                    
+        backgroundColor:'red',
+
+                    
+},
+
+                    
+      android:{
+
+                    
+        backgroundColor:'green',
+
+                    
+},
+
+                    
+default:{
+
+                    
+// other platforms, web for example
+
+                    
+        backgroundColor:'blue',
+
+                    
+},
+
+                    
+}),
+
+                    
+},
+
+                    
+});
+
+
+
+This will result in a container havingflex: 1on all platforms, a red background
+color on iOS, a green background color on Android, and a blue background color
+on other platforms.
+
+Since it acceptsanyvalue, you can also use it to return platform-specific
+components, like below:
+
+React TSX
+
+
+                    
+constComponent=Platform.select({
+
+                    
+ios:()=>require('ComponentIOS'),
+
+                    
+android:()=>require('ComponentAndroid'),
+
+                    
+})();
+
+                    
+
+
+                    
+<Component/>;
+
+
+
+React TSX
+
+
+                    
+constComponent=Platform.select({
+
+                    
+native:()=>require('ComponentForNative'),
+
+                    
+default:()=>require('ComponentForWeb'),
+
+                    
+})();
+
+                    
+
+
+                    
+<Component/>;
+
+
+
+
+DETECTING THE ANDROID VERSION
+ANDROID
+./react-native-platform-specific-code.txt
+
+On Android, thePlatformmodule can also be used to detect the version of the
+Android Platform in which the app is running:
+
+React TSX
+
+
+                    
+import{Platform}from'react-native';
+
+                    
+
+
+                    
+if(Platform.Version===25){
+
+                    
+console.log('Running on Nougat!');
+
+                    
+}
+
+
+
+Note:Versionis set to the Android API version not the Android OS version. To
+find a mapping please refer toAndroid Version History
+[https://en.wikipedia.org/wiki/Android_version_history#Overview].
+
+
+DETECTING THE IOS VERSION
+IOS
+./react-native-platform-specific-code.txt
+
+On iOS, theVersionis a result of-[UIDevice systemVersion], which is a string
+with the current version of the operating system. An example of the system
+version is "10.3". For example, to detect the major version number on iOS:
+
+React TSX
+
+
+                    
+import{Platform}from'react-native';
+
+                    
+
+
+                    
+const majorVersionIOS =parseInt(Platform.Version,10);
+
+                    
+if(majorVersionIOS <=9){
+
+                    
+console.log('Work around a change in behavior');
+
+                    
+}
+
+
+
+
+PLATFORM-SPECIFIC EXTENSIONS ./react-native-platform-specific-code.txt
+
+When your platform-specific code is more complex, you should consider splitting
+the code out into separate files. React Native will detect when a file has
+a.ios.or.android.extension and load the relevant platform file when required
+from other components.
+
+For example, say you have the following files in your project:
+
+
+                    
+BigButton.ios.js
+
+                    
+BigButton.android.js
+
+
+
+You can then import the component as follows:
+
+React TSX
+
+
+                    
+importBigButtonfrom'./BigButton';
+
+
+
+React Native will automatically pick up the right file based on the running
+platform.
+
+
+NATIVE-SPECIFIC EXTENSIONS (I.E. SHARING CODE WITH NODEJS AND WEB)
+./react-native-platform-specific-code.txt
+
+You can also use the.native.jsextension when a module needs to be shared between
+NodeJS/Web and React Native but it has no Android/iOS differences. This is
+especially useful for projects that have common code shared among React Native
+and ReactJS.
+
+For example, say you have the following files in your project:
+
+
+                    
+Container.js # picked up by webpack, Rollup or any other Web bundler
+
+                    
+Container.native.js # picked up by the React Native bundler for both Android and iOS (Metro)
+
+
+
+You can still import it without the.nativeextension, as follows:
+
+React TSX
+
+
+                    
+importContainerfrom'./Container';
+
+
+
+Pro tip:Configure your Web bundler to ignore.native.jsextensions in order to
+avoid having unused code in your production bundle, thus reducing the final
+bundle size.
+
+Edit page for next release
+[https://github.com/react/react-native-website/edit/main/docs/platform-specific-code.md]Edit
+page for current release
+[https://github.com/react/react-native-website/edit/main/website/versioned_docs/version-0.89/platform-specific-code.md]
+Last updatedonDec 9, 2026
+Previous
+Troubleshooting
+[./react-native-troubleshooting.txt]
+Next
+More Resources
+[./react-native-more-resources.txt]
+ * Platform module [./react-native-platform-specific-code.txt]
+   * Detecting the Android version
+     Android
+     [./react-native-platform-specific-code.txt]
+   * Detecting the iOS version
+     iOS
+     [./react-native-platform-specific-code.txt]
+
+Platform-specific extensions [./react-native-platform-specific-code.txt]
+Native-specific extensions (i.e. sharing code with NodeJS and Web)
+[./react-native-platform-specific-code.txt]

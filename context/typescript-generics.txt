@@ -1,0 +1,1242 @@
+Was this page helpful?
+
+
+ * Get Started
+   * TS for the New Programmer [./typescript-typescript-from-scratch.txt]
+   * TypeScript for JS Programmers [./typescript-typescript-in-5-minutes.txt]
+   * TS for Java/C# Programmers [./typescript-typescript-in-5-minutes-oop.txt]
+   * TS for Functional Programmers
+     [./typescript-typescript-in-5-minutes-func.txt]
+   * TypeScript Tooling in 5 minutes
+     [./typescript-typescript-tooling-in-5-minutes.txt]
+ * Handbook
+   * The TypeScript Handbook [./typescript-intro.txt]
+   * The Basics [./typescript-basic-types.txt]
+   * Everyday Types [./typescript-everyday-types.txt]
+   * Narrowing [./typescript-narrowing.txt]
+   * More on Functions [./typescript-functions.txt]
+   * Object Types [./typescript-objects.txt]
+   * Type Manipulation
+     * Creating Types from Types [./typescript-types-from-types.txt]
+     * Generics [./typescript-generics.txt]
+     * Keyof Type Operator [./typescript-keyof-types.txt]
+     * Typeof Type Operator [./typescript-typeof-types.txt]
+     * Indexed Access Types [./typescript-indexed-access-types.txt]
+     * Conditional Types [./typescript-conditional-types.txt]
+     * Mapped Types [./typescript-mapped-types.txt]
+     * Template Literal Types [./typescript-template-literal-types.txt]
+   * Classes [./typescript-classes.txt]
+   * Modules [./typescript-modules.txt]
+ * Reference
+   * Utility Types [./typescript-utility-types.txt]
+   * Cheat Sheets [./typescript-cheatsheets.txt]
+   * Decorators [./typescript-decorators.txt]
+   * Declaration Merging [./typescript-declaration-merging.txt]
+   * Enums [./typescript-enums.txt]
+   * Iterators and Generators [./typescript-iterators-and-generators.txt]
+   * JSX [./typescript-jsx.txt]
+   * Mixins [./typescript-mixins.txt]
+   * Namespaces [./typescript-namespaces.txt]
+   * Namespaces and Modules [./typescript-namespaces-and-modules.txt]
+   * Symbols [./typescript-symbols.txt]
+   * Triple-Slash Directives [./typescript-triple-slash-directives.txt]
+   * Type Compatibility [./typescript-type-compatibility.txt]
+   * Type Inference [./typescript-type-inference.txt]
+   * Variable Declaration [./typescript-variable-declarations.txt]
+ * Modules Reference
+   * Introduction [./typescript-introduction.txt]
+   * Theory [./typescript-theory.txt]
+   * Guides
+     * Choosing Compiler Options [./typescript-choosing-compiler-options.txt]
+   * Reference [./typescript-reference.txt]
+   * Appendices
+     * ESM/CJS Interoperability [./typescript-esm-cjs-interop.txt]
+ * Tutorials
+   * ASP.NET Core [./typescript-asp-net-core.txt]
+   * Gulp [./typescript-gulp.txt]
+   * DOM Manipulation [./typescript-dom-manipulation.txt]
+   * Migrating from JavaScript [./typescript-migrating-from-javascript.txt]
+   * Using Babel with TypeScript [./typescript-babel-with-typescript.txt]
+ * What's New
+   * TypeScript 6.0
+     [https://www.typescriptlang.org/docs/handbook/release-notes/typescript-6-0.html]
+   * TypeScript 5.9
+     [https://www.typescriptlang.org/docs/handbook/release-notes/typescript-5-9.html]
+   * TypeScript 5.8
+     [https://www.typescriptlang.org/docs/handbook/release-notes/typescript-5-8.html]
+   * TypeScript 5.7
+     [https://www.typescriptlang.org/docs/handbook/release-notes/typescript-5-7.html]
+   * TypeScript 5.6
+     [https://www.typescriptlang.org/docs/handbook/release-notes/typescript-5-6.html]
+   * TypeScript 5.5
+     [https://www.typescriptlang.org/docs/handbook/release-notes/typescript-5-5.html]
+   * TypeScript 5.4
+     [https://www.typescriptlang.org/docs/handbook/release-notes/typescript-5-4.html]
+   * TypeScript 5.3
+     [https://www.typescriptlang.org/docs/handbook/release-notes/typescript-5-3.html]
+   * TypeScript 5.2
+     [https://www.typescriptlang.org/docs/handbook/release-notes/typescript-5-2.html]
+   * TypeScript 5.1
+     [https://www.typescriptlang.org/docs/handbook/release-notes/typescript-5-1.html]
+   * TypeScript 5.0
+     [https://www.typescriptlang.org/docs/handbook/release-notes/typescript-5-0.html]
+   * TypeScript 4.9
+     [https://www.typescriptlang.org/docs/handbook/release-notes/typescript-4-9.html]
+   * TypeScript 4.8
+     [https://www.typescriptlang.org/docs/handbook/release-notes/typescript-4-8.html]
+   * TypeScript 4.7
+     [https://www.typescriptlang.org/docs/handbook/release-notes/typescript-4-7.html]
+   * TypeScript 4.6
+     [https://www.typescriptlang.org/docs/handbook/release-notes/typescript-4-6.html]
+   * TypeScript 4.5
+     [https://www.typescriptlang.org/docs/handbook/release-notes/typescript-4-5.html]
+   * TypeScript 4.4
+     [https://www.typescriptlang.org/docs/handbook/release-notes/typescript-4-4.html]
+   * TypeScript 4.3
+     [https://www.typescriptlang.org/docs/handbook/release-notes/typescript-4-3.html]
+   * TypeScript 4.2
+     [https://www.typescriptlang.org/docs/handbook/release-notes/typescript-4-2.html]
+   * TypeScript 4.1
+     [https://www.typescriptlang.org/docs/handbook/release-notes/typescript-4-1.html]
+   * TypeScript 4.0
+     [https://www.typescriptlang.org/docs/handbook/release-notes/typescript-4-0.html]
+   * TypeScript 3.9
+     [https://www.typescriptlang.org/docs/handbook/release-notes/typescript-3-9.html]
+   * TypeScript 3.8
+     [https://www.typescriptlang.org/docs/handbook/release-notes/typescript-3-8.html]
+   * TypeScript 3.7
+     [https://www.typescriptlang.org/docs/handbook/release-notes/typescript-3-7.html]
+   * TypeScript 3.6
+     [https://www.typescriptlang.org/docs/handbook/release-notes/typescript-3-6.html]
+   * TypeScript 3.5
+     [https://www.typescriptlang.org/docs/handbook/release-notes/typescript-3-5.html]
+   * TypeScript 3.4
+     [https://www.typescriptlang.org/docs/handbook/release-notes/typescript-3-4.html]
+   * TypeScript 3.3
+     [https://www.typescriptlang.org/docs/handbook/release-notes/typescript-3-3.html]
+   * TypeScript 3.2
+     [https://www.typescriptlang.org/docs/handbook/release-notes/typescript-3-2.html]
+   * TypeScript 3.1
+     [https://www.typescriptlang.org/docs/handbook/release-notes/typescript-3-1.html]
+   * TypeScript 3.0
+     [https://www.typescriptlang.org/docs/handbook/release-notes/typescript-3-0.html]
+   * TypeScript 2.9
+     [https://www.typescriptlang.org/docs/handbook/release-notes/typescript-2-9.html]
+   * TypeScript 2.8
+     [https://www.typescriptlang.org/docs/handbook/release-notes/typescript-2-8.html]
+   * TypeScript 2.7
+     [https://www.typescriptlang.org/docs/handbook/release-notes/typescript-2-7.html]
+   * TypeScript 2.6
+     [https://www.typescriptlang.org/docs/handbook/release-notes/typescript-2-6.html]
+   * TypeScript 2.5
+     [https://www.typescriptlang.org/docs/handbook/release-notes/typescript-2-5.html]
+   * TypeScript 2.4
+     [https://www.typescriptlang.org/docs/handbook/release-notes/typescript-2-4.html]
+   * TypeScript 2.3
+     [https://www.typescriptlang.org/docs/handbook/release-notes/typescript-2-3.html]
+   * TypeScript 2.2
+     [https://www.typescriptlang.org/docs/handbook/release-notes/typescript-2-2.html]
+   * TypeScript 2.1
+     [https://www.typescriptlang.org/docs/handbook/release-notes/typescript-2-1.html]
+   * TypeScript 2.0
+     [https://www.typescriptlang.org/docs/handbook/release-notes/typescript-2-0.html]
+   * TypeScript 1.8
+     [https://www.typescriptlang.org/docs/handbook/release-notes/typescript-1-8.html]
+   * TypeScript 1.7
+     [https://www.typescriptlang.org/docs/handbook/release-notes/typescript-1-7.html]
+   * TypeScript 1.6
+     [https://www.typescriptlang.org/docs/handbook/release-notes/typescript-1-6.html]
+   * TypeScript 1.5
+     [https://www.typescriptlang.org/docs/handbook/release-notes/typescript-1-5.html]
+   * TypeScript 1.4
+     [https://www.typescriptlang.org/docs/handbook/release-notes/typescript-1-4.html]
+   * TypeScript 1.3
+     [https://www.typescriptlang.org/docs/handbook/release-notes/typescript-1-3.html]
+   * TypeScript 1.1
+     [https://www.typescriptlang.org/docs/handbook/release-notes/typescript-1-1.html]
+ * Declaration Files
+   * Introduction [./typescript-introduction-2.txt]
+   * Declaration Reference [./typescript-by-example.txt]
+   * Library Structures [./typescript-library-structures.txt]
+   * .d.ts Templates
+     * Modules .d.ts [./typescript-module-d-ts.txt]
+     * Module: Plugin [./typescript-module-plugin-d-ts.txt]
+     * Module: Class [./typescript-module-class-d-ts.txt]
+     * Module: Function [./typescript-module-function-d-ts.txt]
+     * Global .d.ts [./typescript-global-d-ts.txt]
+     * Global: Modifying Module [./typescript-global-modifying-module-d-ts.txt]
+   * Do's and Don'ts [./typescript-do-s-and-don-ts.txt]
+   * Deep Dive [./typescript-deep-dive.txt]
+   * Publishing [./typescript-publishing.txt]
+   * Consumption [./typescript-consumption.txt]
+ * JavaScript
+   * JS Projects Utilizing TypeScript [./typescript-intro-to-js-ts.txt]
+   * Type Checking JavaScript Files
+     [./typescript-type-checking-javascript-files.txt]
+   * JSDoc Reference [./typescript-jsdoc-supported-types.txt]
+   * Creating .d.ts Files from .js files [./typescript-dts-from-js.txt]
+ * Project Configuration
+   * What is a tsconfig.json [./typescript-tsconfig-json.txt]
+   * Compiler Options in MSBuild [./typescript-compiler-options-in-msbuild.txt]
+   * TSConfig Reference [./typescript-tsconfig.txt]
+   * tsc CLI Options [./typescript-compiler-options.txt]
+   * Project References [./typescript-project-references.txt]
+   * Integrating with Build Tools
+     [./typescript-integrating-with-build-tools.txt]
+   * Configuring Watch [./typescript-configuring-watch.txt]
+   * Nightly Builds [./typescript-nightly-builds.txt]
+
+
+GENERICS
+
+A major part of software engineering is building components that not only have
+well-defined and consistent APIs, but are also reusable. Components that are
+capable of working on the data of today as well as the data of tomorrow will
+give you the most flexible capabilities for building up large software systems.
+
+In languages like C# and Java, one of the main tools in the toolbox for creating
+reusable components isgenerics, that is, being able to create a component that
+can work over a variety of types rather than a single one. This allows users to
+consume these components and use their own types.
+
+
+./typescript-generics.txtHELLO WORLD OF GENERICS
+
+To start off, let’s do the “hello world” of generics: the identity function. The
+identity function is a function that will return back whatever is passed in. You
+can think of this in a similar way to theechocommand.
+
+Without generics, we would either have to give the identity function a specific
+type:
+
+
+            
+ts
+            
+
+                
+functionidentity(arg: number): number {
+                
+returnarg;
+                
+}
+Try./typescript-play.txt
+          
+
+Or, we could describe the identity function using theanytype:
+
+
+            
+ts
+            
+
+                
+functionidentity(arg: any): any {
+                
+returnarg;
+                
+}
+Try./typescript-play.txt
+          
+
+While usinganyis certainly generic in that it will cause the function to accept
+any and all types for the type ofarg, we actually are losing the information
+about what that type was when the function returns. If we passed in a number,
+the only information we have is that any type could be returned.
+
+Instead, we need a way of capturing the type of the argument in such a way that
+we can also use it to denote what is being returned. Here, we will use atype
+variable, a special kind of variable that works on types rather than values.
+
+
+            
+ts
+            
+
+                
+functionidentity<Type>(arg: Type): Type {
+                
+returnarg;
+                
+}
+Try./typescript-play.txt
+          
+
+We’ve now added a type variableTypeto the identity function. ThisTypeallows us
+to capture the type the user provides (e.g.number), so that we can use that
+information later. Here, we useTypeagain as the return type. On inspection, we
+can now see the same type is used for the argument and the return type. This
+allows us to traffic that type information in one side of the function and out
+the other.
+
+We say that this version of theidentityfunction is generic, as it works over a
+range of types. Unlike usingany, it’s also just as precise (i.e., it doesn’t
+lose any information) as the firstidentityfunction that used numbers for the
+argument and return type.
+
+Once we’ve written the generic identity function, we can call it in one of two
+ways. The first way is to pass all of the arguments, including the type
+argument, to the function:
+
+
+            
+ts
+            
+
+                
+letoutput = identity<string>("myString");
+                
+
+                    
+
+
+let output: string
+
+
+Try./typescript-play.txt
+          
+
+Here we explicitly setTypeto bestringas one of the arguments to the function
+call, denoted using the<>around the arguments rather than().
+
+The second way is also perhaps the most common. Here we usetype argument
+inference— that is, we want the compiler to set the value ofTypefor us
+automatically based on the type of the argument we pass in:
+
+
+            
+ts
+            
+
+                
+letoutput = identity("myString");
+                
+
+                    
+
+
+let output: string
+
+
+Try./typescript-play.txt
+          
+
+Notice that we didn’t have to explicitly pass the type in the angle brackets
+(<>); the compiler just looked at the value"myString", and setTypeto its type.
+While type argument inference can be a helpful tool to keep code shorter and
+more readable, you may need to explicitly pass in the type arguments as we did
+in the previous example when the compiler fails to infer the type, as may happen
+in more complex examples.
+
+
+./typescript-generics.txtWORKING WITH GENERIC TYPE VARIABLES
+
+When you begin to use generics, you’ll notice that when you create generic
+functions likeidentity, the compiler will enforce that you use any generically
+typed parameters in the body of the function correctly. That is, that you
+actually treat these parameters as if they could be any and all types.
+
+Let’s take ouridentityfunction from earlier:
+
+
+            
+ts
+            
+
+                
+functionidentity<Type>(arg: Type): Type {
+                
+returnarg;
+                
+}
+Try./typescript-play.txt
+          
+
+What if we want to also log the length of the argumentargto the console with
+each call? We might be tempted to write this:
+
+
+            
+ts
+            
+
+                
+functionloggingIdentity<Type>(arg: Type): Type {
+                
+console.log(arg.length);
+Property 'length' does not exist on type 'Type'.2339Property 'length' does not exist on type 'Type'.
+                
+returnarg;
+                
+}
+Try./typescript-play.txt
+          
+
+When we do, the compiler will give us an error that we’re using the.lengthmember
+ofarg, but nowhere have we said thatarghas this member. Remember, we said
+earlier that these type variables stand in for any and all types, so someone
+using this function could have passed in anumberinstead, which does not have
+a.lengthmember.
+
+Let’s say that we’ve actually intended this function to work on arrays
+ofTyperather thanTypedirectly. Since we’re working with arrays, the.lengthmember
+should be available. We can describe this just like we would create arrays of
+other types:
+
+
+            
+ts
+            
+
+                
+functionloggingIdentity<Type>(arg: Type[]): Type[] {
+                
+console.log(arg.length);
+                
+returnarg;
+                
+}
+Try./typescript-play.txt
+          
+
+You can read the type ofloggingIdentityas “the generic
+functionloggingIdentitytakes a type parameterType, and an argumentargwhich is an
+array ofTypes, and returns an array ofTypes.” If we passed in an array of
+numbers, we’d get an array of numbers back out, asTypewould bind tonumber. This
+allows us to use our generic type variableTypeas part of the types we’re working
+with, rather than the whole type, giving us greater flexibility.
+
+We can alternatively write the sample example this way:
+
+
+            
+ts
+            
+
+                
+functionloggingIdentity<Type>(arg: Array<Type>): Array<Type> {
+                
+console.log(arg.length); // Array has a .length, so no more error
+                
+returnarg;
+                
+}
+Try./typescript-play.txt
+          
+
+You may already be familiar with this style of type from other languages. In the
+next section, we’ll cover how you can create your own generic types
+likeArray<Type>.
+
+
+./typescript-generics.txtGENERIC TYPES
+
+In previous sections, we created generic identity functions that worked over a
+range of types. In this section, we’ll explore the type of the functions
+themselves and how to create generic interfaces.
+
+The type of generic functions is just like those of non-generic functions, with
+the type parameters listed first, similarly to function declarations:
+
+
+            
+ts
+            
+
+                
+functionidentity<Type>(arg: Type): Type {
+                
+returnarg;
+                
+}
+                
+ 
+                
+letmyIdentity: <Type>(arg: Type) =>Type = identity;
+Try./typescript-play.txt
+          
+
+We could also have used a different name for the generic type parameter in the
+type, so long as the number of type variables and how the type variables are
+used line up.
+
+
+            
+ts
+            
+
+                
+functionidentity<Type>(arg: Type): Type {
+                
+returnarg;
+                
+}
+                
+ 
+                
+letmyIdentity: <Input>(arg: Input) =>Input = identity;
+Try./typescript-play.txt
+          
+
+We can also write the generic type as a call signature of an object literal
+type:
+
+
+            
+ts
+            
+
+                
+functionidentity<Type>(arg: Type): Type {
+                
+returnarg;
+                
+}
+                
+ 
+                
+letmyIdentity: { <Type>(arg: Type): Type } = identity;
+Try./typescript-play.txt
+          
+
+Which leads us to writing our first generic interface. Let’s take the object
+literal from the previous example and move it to an interface:
+
+
+            
+ts
+            
+
+                
+interfaceGenericIdentityFn {
+                
+  <Type>(arg: Type): Type;
+                
+}
+                
+ 
+                
+functionidentity<Type>(arg: Type): Type {
+                
+returnarg;
+                
+}
+                
+ 
+                
+letmyIdentity: GenericIdentityFn = identity;
+Try./typescript-play.txt
+          
+
+In a similar example, we may want to move the generic parameter to be a
+parameter of the whole interface. This lets us see what type(s) we’re generic
+over (e.g.Dictionary<string>rather than justDictionary). This makes the type
+parameter visible to all the other members of the interface.
+
+
+            
+ts
+            
+
+                
+interfaceGenericIdentityFn<Type> {
+                
+  (arg: Type): Type;
+                
+}
+                
+ 
+                
+functionidentity<Type>(arg: Type): Type {
+                
+returnarg;
+                
+}
+                
+ 
+                
+letmyIdentity: GenericIdentityFn<number> = identity;
+Try./typescript-play.txt
+          
+
+Notice that our example has changed to be something slightly different. Instead
+of describing a generic function, we now have a non-generic function signature
+that is a part of a generic type. When we useGenericIdentityFn, we now will also
+need to specify the corresponding type argument (here:number), effectively
+locking in what the underlying call signature will use. Understanding when to
+put the type parameter directly on the call signature and when to put it on the
+interface itself will be helpful in describing what aspects of a type are
+generic.
+
+In addition to generic interfaces, we can also create generic classes. Note that
+it is not possible to create generic enums and namespaces.
+
+
+./typescript-generics.txtGENERIC CLASSES
+
+A generic class has a similar shape to a generic interface. Generic classes have
+a generic type parameter list in angle brackets (<>) following the name of the
+class.
+
+
+            
+ts
+            
+
+                
+classGenericNumber<NumType> {
+                
+zeroValue: NumType;
+                
+add: (x: NumType, y: NumType) =>NumType;
+                
+}
+                
+ 
+                
+letmyGenericNumber = newGenericNumber<number>();
+                
+myGenericNumber.zeroValue = 0;
+                
+myGenericNumber.add = function (x, y) {
+                
+returnx + y;
+                
+};
+Try./typescript-play.txt
+          
+
+This is a pretty literal use of theGenericNumberclass, but you may have noticed
+that nothing is restricting it to only use thenumbertype. We could have instead
+usedstringor even more complex objects.
+
+
+            
+ts
+            
+
+                
+letstringNumeric = newGenericNumber<string>();
+                
+stringNumeric.zeroValue = "";
+                
+stringNumeric.add = function (x, y) {
+                
+returnx + y;
+                
+};
+                
+ 
+                
+console.log(stringNumeric.add(stringNumeric.zeroValue, "test"));
+Try./typescript-play.txt
+          
+
+Just as with interface, putting the type parameter on the class itself lets us
+make sure all of the properties of the class are working with the same type.
+
+As we cover inour section on classes [./typescript-classes.txt], a class has two
+sides to its type: the static side and the instance side. Generic classes are
+only generic over their instance side rather than their static side, so when
+working with classes, static members can not use the class’s type parameter.
+
+
+./typescript-generics.txtGENERIC CONSTRAINTS
+
+If you remember from an earlier example, you may sometimes want to write a
+generic function that works on a set of types where you havesomeknowledge about
+what capabilities that set of types will have. In ourloggingIdentityexample, we
+wanted to be able to access the.lengthproperty ofarg, but the compiler could not
+prove that every type had a.lengthproperty, so it warns us that we can’t make
+this assumption.
+
+
+            
+ts
+            
+
+                
+functionloggingIdentity<Type>(arg: Type): Type {
+                
+console.log(arg.length);
+Property 'length' does not exist on type 'Type'.2339Property 'length' does not exist on type 'Type'.
+                
+returnarg;
+                
+}
+Try./typescript-play.txt
+          
+
+Instead of working with any and all types, we’d like to constrain this function
+to work with any and all types thatalsohave the.lengthproperty. As long as the
+type has this member, we’ll allow it, but it’s required to have at least this
+member. To do so, we must list our requirement as a constraint on whatTypecan
+be.
+
+To do so, we’ll create an interface that describes our constraint. Here, we’ll
+create an interface that has a single.lengthproperty and then we’ll use this
+interface and theextendskeyword to denote our constraint:
+
+
+            
+ts
+            
+
+                
+interfaceLengthwise {
+                
+length: number;
+                
+}
+                
+ 
+                
+functionloggingIdentity<TypeextendsLengthwise>(arg: Type): Type {
+                
+console.log(arg.length); // Now we know it has a .length property, so no more error
+                
+returnarg;
+                
+}
+Try./typescript-play.txt
+          
+
+Because the generic function is now constrained, it will no longer work over any
+and all types:
+
+
+            
+ts
+            
+
+                
+loggingIdentity(3);
+Argument of type 'number' is not assignable to parameter of type 'Lengthwise'.2345Argument of type 'number' is not assignable to parameter of type 'Lengthwise'.
+Try./typescript-play.txt
+          
+
+Instead, we need to pass in values whose type has all the required properties:
+
+
+            
+ts
+            
+
+                
+loggingIdentity({ length:10, value:3 });
+Try./typescript-play.txt
+          
+
+
+./typescript-generics.txtUSING TYPE PARAMETERS IN GENERIC CONSTRAINTS
+
+You can declare a type parameter that is constrained by another type parameter.
+For example, here we’d like to get a property from an object given its name.
+We’d like to ensure that we’re not accidentally grabbing a property that does
+not exist on theobj, so we’ll place a constraint between the two types:
+
+
+            
+ts
+            
+
+                
+functiongetProperty<Type, KeyextendskeyofType>(obj: Type, key: Key) {
+                
+returnobj[key];
+                
+}
+                
+ 
+                
+letx = { a:1, b:2, c:3, d:4 };
+                
+ 
+                
+getProperty(x, "a");
+                
+getProperty(x, "m");
+Argument of type '"m"' is not assignable to parameter of type '"a" | "b" | "c" | "d"'.2345Argument of type '"m"' is not assignable to parameter of type '"a" | "b" | "c" | "d"'.
+Try./typescript-play.txt
+          
+
+
+./typescript-generics.txtUSING CLASS TYPES IN GENERICS
+
+When creating factories in TypeScript using generics, it is necessary to refer
+to class types by their constructor functions. For example,
+
+
+            
+ts
+            
+
+                
+functioncreate<Type>(c: { new (): Type }): Type {
+                
+returnnewc();
+                
+}
+Try./typescript-play.txt
+          
+
+A more advanced example uses the prototype property to infer and constrain
+relationships between the constructor function and the instance side of class
+types.
+
+
+            
+ts
+            
+
+                
+classBeeKeeper {
+                
+hasMask: boolean = true;
+                
+}
+                
+ 
+                
+classZooKeeper {
+                
+nametag: string = "Mikle";
+                
+}
+                
+ 
+                
+classAnimal {
+                
+numLegs: number = 4;
+                
+}
+                
+ 
+                
+classBeeextendsAnimal {
+                
+numLegs = 6;
+                
+keeper: BeeKeeper = newBeeKeeper();
+                
+}
+                
+ 
+                
+classLionextendsAnimal {
+                
+keeper: ZooKeeper = newZooKeeper();
+                
+}
+                
+ 
+                
+functioncreateInstance<AextendsAnimal>(c: new () =>A): A {
+                
+returnnewc();
+                
+}
+                
+ 
+                
+createInstance(Lion).keeper.nametag;
+                
+createInstance(Bee).keeper.hasMask;
+Try./typescript-play.txt
+          
+
+This pattern is used to power themixins [./typescript-mixins.txt]design pattern.
+
+
+./typescript-generics.txtGENERIC PARAMETER DEFAULTS
+
+By declaring a default for a generic type parameter, you make it optional to
+specify the corresponding type argument. For example, a function which creates a
+newHTMLElement. Calling the function with no arguments generates
+aHTMLDivElement; calling the function with an element as the first argument
+generates an element of the argument’s type. You can optionally pass a list of
+children as well. Previously you would have to define the function as:
+
+
+            
+ts
+            
+
+                
+declarefunctioncreate(): Container<HTMLDivElement, HTMLDivElement[]>;
+                
+declarefunctioncreate<TextendsHTMLElement>(element: T): Container<T, T[]>;
+                
+declarefunctioncreate<TextendsHTMLElement, UextendsHTMLElement>(
+                
+element: T,
+                
+children: U[]
+                
+): Container<T, U[]>;
+Try./typescript-play.txt
+          
+
+With generic parameter defaults we can reduce it to:
+
+
+            
+ts
+            
+
+                
+declarefunctioncreate<TextendsHTMLElement = HTMLDivElement, UextendsHTMLElement[] = T[]>(
+                
+element?: T,
+                
+children?: U
+                
+): Container<T, U>;
+                
+ 
+                
+constdiv = create();
+                
+
+                    
+
+
+const div: Container<HTMLDivElement, HTMLDivElement[]>
+
+
+                
+ 
+                
+constp = create(newHTMLParagraphElement());
+                
+
+                    
+
+
+const p: Container<HTMLParagraphElement, HTMLParagraphElement[]>
+
+
+Try./typescript-play.txt
+          
+
+A generic parameter default follows the following rules:
+
+ * A type parameter is deemed optional if it has a default.
+ * Required type parameters must not follow optional type parameters.
+ * Default types for a type parameter must satisfy the constraint for the type
+   parameter, if it exists.
+ * When specifying type arguments, you are only required to specify type
+   arguments for the required type parameters. Unspecified type parameters will
+   resolve to their default types.
+ * If a default type is specified and inference cannot choose a candidate, the
+   default type is inferred.
+ * A class or interface declaration that merges with an existing class or
+   interface declaration may introduce a default for an existing type parameter.
+ * A class or interface declaration that merges with an existing class or
+   interface declaration may introduce a new type parameter as long as it
+   specifies a default.
+
+
+./typescript-generics.txtVARIANCE ANNOTATIONS
+
+> This is an advanced feature for solving a very specific problem, and should
+> only be used in situations where you’ve identified a reason to use it
+
+Covariance and contravariance
+[https://en.wikipedia.org/wiki/Covariance_and_contravariance_(computer_science)]are
+type theory terms that describe what the relationship between two generic types
+is. Here’s a brief primer on the concept.
+
+For example, if you have an interface representing an object that canmakea
+certain type:
+
+
+            
+ts
+            
+
+                
+interfaceProducer<T> {
+                
+make(): T;
+                
+}
+
+          
+
+We can use aProducer<Cat>where aProducer<Animal>is expected, because aCatis
+anAnimal. This relationship is calledcovariance: the relationship
+fromProducer<T>toProducer<U>is the same as the relationship fromTtoU.
+
+Conversely, if you have an interface that canconsumea certain type:
+
+
+            
+ts
+            
+
+                
+interfaceConsumer<T> {
+                
+consume: (arg: T) =>void;
+                
+}
+
+          
+
+Then we can use aConsumer<Animal>where aConsumer<Cat>is expected, because any
+function that is capable of accepting anAnimalmust also be capable of accepting
+aCat. This relationship is calledcontravariance: the relationship
+fromConsumer<T>toConsumer<U>is the same as the relationship fromUtoT. Note the
+reversal of direction as compared to covariance! This is why contravariance
+“cancels itself out” but covariance doesn’t.
+
+In a structural type system like TypeScript’s, covariance and contravariance are
+naturally emergent behaviors that follow from the definition of types. Even in
+the absence of generics, we would see covariant (and contravariant)
+relationships:
+
+
+            
+ts
+            
+
+                
+interfaceAnimalProducer {
+                
+make(): Animal;
+                
+}
+                
+
+                
+// A CatProducer can be used anywhere an
+                
+// Animal producer is expected
+                
+interfaceCatProducer {
+                
+make(): Cat;
+                
+}
+
+          
+
+TypeScript has a structural type system, so when comparing two types, e.g. to
+see if aProducer<Cat>can be used where aProducer<Animal>is expected, the usual
+algorithm would be structurally expand both of those definitions, and compare
+their structures. However, variance allows for an extremely useful optimization:
+ifProducer<T>is covariant onT, then we can simply checkCatandAnimalinstead, as
+we know they’ll have the same relationship asProducer<Cat>andProducer<Animal>.
+
+Note that this logic can only be used when we’re examining two instantiations of
+the same type. If we have aProducer<T>and aFastProducer<U>, there’s no guarantee
+thatTandUnecessarily refer to the same positions in these types, so this check
+will always be performed structurally.
+
+Because variance is a naturally emergent property of structural types,
+TypeScript automaticallyinfersthe variance of every generic type.In extremely
+rare casesinvolving certain kinds of circular types, this measurement can be
+inaccurate. If this happens, you can add a variance annotation to a type
+parameter to force a particular variance:
+
+
+            
+ts
+            
+
+                
+// Contravariant annotation
+                
+interfaceConsumer<inT> {
+                
+consume: (arg: T) =>void;
+                
+}
+                
+
+                
+// Covariant annotation
+                
+interfaceProducer<outT> {
+                
+make(): T;
+                
+}
+                
+
+                
+// Invariant annotation
+                
+interfaceProducerConsumer<inoutT> {
+                
+consume: (arg: T) =>void;
+                
+make(): T;
+                
+}
+
+          
+
+Only do this if you are writing the same variance thatshouldoccur structurally.
+
+> Never write a variance annotation that doesn’t match the structural variance!
+
+It’s critical to reinforce that variance annotations are only in effect during
+an instantiation-based comparison. They have no effect during a structural
+comparison. For example, you can’t use variance annotations to “force” a type to
+be actually invariant:
+
+
+            
+ts
+            
+
+                
+// DON'T DO THIS - variance annotation
+                
+// does not match structural behavior
+                
+interfaceProducer<inoutT> {
+                
+make(): T;
+                
+}
+                
+
+                
+// Not a type error -- this is a structural
+                
+// comparison, so variance annotations are
+                
+// not in effect
+                
+constp: Producer<string | number> = {
+                
+make(): number {
+                
+return42;
+                
+    }
+                
+}
+
+          
+
+Here, the object literal’smakefunction returnsnumber, which we might expect to
+cause an error becausenumberisn’tstring | number. However, this isn’t an
+instantiation-based comparison, because the object literal is an anonymous type,
+not aProducer<string | number>.
+
+> Variance annotations don’t change structural behavior and are only consulted
+> in specific situations
+
+It’s very important to only write variance annotations if you absolutely know
+why you’re doing it, what their limitations are, and when they aren’t in effect.
+Whether TypeScript uses an instantiation-based comparison or structural
+comparison is not a specified behavior and may change from version to version
+for correctness or performance reasons, so you should only ever write variance
+annotations when they match the structural behavior of a type. Don’t use
+variance annotations to try to “force” a particular variance; this will cause
+unpredictable behavior in your code.
+
+> Do NOT write variance annotations unless they match the structural behavior of
+> a type
+
+Remember, TypeScript can automatically infer variance from your generic types.
+It’s almost never necessary to write a variance annotation, and you should only
+do so when you’ve identified a specific need. Variance annotationsdo notchange
+the structural behavior of a type, and depending on the situation, you might see
+a structural comparison made when you expected an instantiation-based
+comparison. Variance annotations can’t be used to modify how types behave in
+these structural contexts, and shouldn’t be written unless the annotation is the
+same as the structural definition. Because this is difficult to get right, and
+TypeScript can correctly infer variance in the vast majority of cases, you
+should not find yourself writing variance annotations in normal code.
+
+> Don’t try to use variance annotations to change typechecking behavior; this is
+> not what they are for
+
+Youmayfind temporary variance annotations useful in a “type debugging”
+situation, because variance annotations are checked. TypeScript will issue an
+error if the annotated variance is identifiably wrong:
+
+
+            
+ts
+            
+
+                
+// Error, this interface is definitely contravariant on T
+                
+interfaceFoo<outT> {
+                
+consume: (arg: T) =>void;
+                
+}
+
+          
+
+However, variance annotations are allowed to be stricter (e.g.in outis valid if
+the actual variance is covariant). Be sure to remove your variance annotations
+once you’re done debugging.
+
+Lastly, if you’re trying to maximize your typechecking performance,andhave run a
+profiler,andhave identified a specific type that’s slow,andhave identified
+variance inference specifically is slow,andhave carefully validated the variance
+annotation you want to write, youmaysee a small performance benefit in
+extraordinarily complex types by adding variance annotations.
+
+> Don’t try to use variance annotations to change typechecking behavior; this is
+> not what they are for
+
+
+ON THIS PAGE
+
+ * Hello World of Generics [./typescript-generics.txt]
+ * Working with Generic Type Variables [./typescript-generics.txt]
+ * Generic Types [./typescript-generics.txt]
+ * Generic Classes [./typescript-generics.txt]
+ * Generic Constraints [./typescript-generics.txt]
+ * Using Type Parameters in Generic Constraints [./typescript-generics.txt]
+ * Using Class Types in Generics [./typescript-generics.txt]
+ * Generic Parameter Defaults [./typescript-generics.txt]
+ * Variance Annotations [./typescript-generics.txt]
+
+
+IS THIS PAGE HELPFUL?
+
+YesNo
+Previous
+
+
+CREATING TYPES FROM TYPES
+
+An overview of the ways in which you can create more types from existing types.
+
+[./typescript-types-from-types.txt]
+
+Next
+
+
+KEYOF TYPE OPERATOR
+
+Using the keyof operator in type contexts.
+
+[./typescript-keyof-types.txt]
+
+The TypeScript docs are an open source project. Help us improve these pagesby
+sending a Pull Request
+[https://github.com/microsoft/TypeScript-Website/blob/v2/packages/documentation/copy/en/handbook-v2/Type
+Manipulation/Generics.md]❤
+
+
+Contributors to this page:
+
+OT
+NK
+DGM
+SP
+P
+12+

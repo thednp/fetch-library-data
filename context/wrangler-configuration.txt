@@ -1,0 +1,44 @@
+1. Home [./wrangler-index.txt]
+ 2. /Workers [./wrangler-workers.txt]
+ 3. /Configuration
+
+
+CONFIGURATION
+
+Last updatedNov 28, 2026Copy as MarkdownView as Markdown [index.md]Agent setup
+[./wrangler-agent-setup.txt]
+
+
+Worker configuration defines project settings, bindings, and deployment options.
+Usecloudflare.config.ts [./wrangler-cloudflare-config.txt]for typed,
+programmatic configuration. This configuration format is in open beta.
+
+You can also use aWrangler configuration file
+[./wrangler-configuration-8.txt]with Wrangler and supported build tools.
+
+For more information on Wrangler, refer toWrangler [./wrangler-wrangler.txt].
+
+ * Programmatic configuration [./wrangler-cloudflare-config.txt]
+ * Bindings [./wrangler-bindings.txt]
+ * Cloudflare Access [./wrangler-cloudflare-access.txt]
+ * Compatibility dates [./wrangler-compatibility-dates.txt]
+ * Compatibility flags [./wrangler-compatibility-flags.txt]
+ * Cron Triggers [./wrangler-cron-triggers.txt]
+ * Environment variables [./wrangler-environment-variables-2.txt]
+ * Integrations [./wrangler-integrations.txt]
+ * Multipart upload metadata [./wrangler-multipart-upload-metadata.txt]
+ * Page Rules [./wrangler-workers-with-page-rules.txt]
+ * Placement [./wrangler-placement.txt]
+ * Routes and domains [./wrangler-routing.txt]
+ * Secrets [./wrangler-secrets.txt]
+ * Workers Sites [./wrangler-sites.txt]
+
+PreviousSupported bindings [./wrangler-bindings-per-env.txt]NextProgrammatic
+configuration ↗︎ [./wrangler-cloudflare-config.txt]
+
+Was this helpful?
+
+YesNo
+Edit page
+[https://github.com/cloudflare/cloudflare-docs/edit/production/src/content/docs/workers/configuration/index.mdx]Report
+issue [https://github.com/cloudflare/cloudflare-docs/issues/new/choose]

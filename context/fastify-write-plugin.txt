@@ -1,0 +1,269 @@
+version
+latest
+(v5.12.8)v5.12.8v5.11.3v5.10.0v5.9.0v5.8.5v5.7.4v5.6.2v5.5.0v5.4.0v5.3.3v5.2.2v5.1.0v5.0.0v4.29.1v3.29.5
+Search⌘K
+
+Overview
+
+ * Introduction [./fastify-latest.txt]
+
+Guides
+
+ * Guides [./fastify-guides.txt]
+ * Getting Started [./fastify-getting-started.txt]
+ * Recommendations [./fastify-recommendations.txt]
+ * Database [./fastify-database.txt]
+ * Testing [./fastify-testing.txt]
+ * How to write a good plugin [./fastify-write-plugin.txt]
+ * Should you use Fastify in a serverless platform? [./fastify-serverless.txt]
+ * V5 Migration Guide [./fastify-migration-guide-v5.txt]
+ * V4 Migration Guide [./fastify-migration-guide-v4.txt]
+ * V3 Migration Guide [./fastify-migration-guide-v3.txt]
+ * Benchmarking [./fastify-benchmarking.txt]
+ * Detecting When Clients Abort [./fastify-detecting-when-clients-abort.txt]
+ * Fluent Schema [./fastify-fluent-schema.txt]
+ * History behind prototype poisoning [./fastify-prototype-poisoning.txt]
+ * Ecosystem [./fastify-ecosystem.txt]
+ * Contributing To Fastify [./fastify-contributing.txt]
+ * Fastify Style Guide [./fastify-style-guide.txt]
+ * Delay Accepting Requests [./fastify-delay-accepting-requests.txt]
+ * How to write your own type provider [./fastify-write-type-provider.txt]
+ * The hitchhiker's guide to plugins [./fastify-plugins-guide.txt]
+
+Reference
+
+ * Reference [./fastify-reference.txt]
+ * Content-Type Parser [./fastify-contenttypeparser.txt]
+ * Decorators [./fastify-decorators.txt]
+ * Encapsulation [./fastify-encapsulation.txt]
+ * Errors [./fastify-errors.txt]
+ * Factory [./fastify-server.txt]
+ * Hooks [./fastify-hooks.txt]
+ * HTTP/2 [./fastify-http2.txt]
+ * Lifecycle [./fastify-lifecycle.txt]
+ * Logging [./fastify-logging.txt]
+ * Long Term Support [./fastify-lts.txt]
+ * Middleware [./fastify-middleware.txt]
+ * Plugins [./fastify-plugins.txt]
+ * Reply [./fastify-reply.txt]
+ * Request [./fastify-request.txt]
+ * Routes [./fastify-routes.txt]
+ * Technical Principles [./fastify-principles.txt]
+ * Type Providers [./fastify-type-providers.txt]
+ * TypeScript [./fastify-typescript.txt]
+ * Validation and Serialization [./fastify-validation-and-serialization.txt]
+ * Warnings [./fastify-warnings.txt]
+
+Select documentation version
+latest
+(v5.12.8)v5.12.8v5.11.3v5.10.0v5.9.0v5.8.5v5.7.4v5.6.2v5.5.0v5.4.0v5.3.3v5.2.2v5.1.0v5.0.0v4.29.1v3.29.5
+Search
+Navigation
+
+Overview
+
+ * Introduction [./fastify-latest.txt]
+
+Guides
+
+ * Guides [./fastify-guides.txt]
+ * Getting Started [./fastify-getting-started.txt]
+ * Recommendations [./fastify-recommendations.txt]
+ * Database [./fastify-database.txt]
+ * Testing [./fastify-testing.txt]
+ * How to write a good plugin [./fastify-write-plugin.txt]
+ * Should you use Fastify in a serverless platform? [./fastify-serverless.txt]
+ * V5 Migration Guide [./fastify-migration-guide-v5.txt]
+ * V4 Migration Guide [./fastify-migration-guide-v4.txt]
+ * V3 Migration Guide [./fastify-migration-guide-v3.txt]
+ * Benchmarking [./fastify-benchmarking.txt]
+ * Detecting When Clients Abort [./fastify-detecting-when-clients-abort.txt]
+ * Fluent Schema [./fastify-fluent-schema.txt]
+ * History behind prototype poisoning [./fastify-prototype-poisoning.txt]
+ * Ecosystem [./fastify-ecosystem.txt]
+ * Contributing To Fastify [./fastify-contributing.txt]
+ * Fastify Style Guide [./fastify-style-guide.txt]
+ * Delay Accepting Requests [./fastify-delay-accepting-requests.txt]
+ * How to write your own type provider [./fastify-write-type-provider.txt]
+ * The hitchhiker's guide to plugins [./fastify-plugins-guide.txt]
+
+Reference
+
+ * Reference [./fastify-reference.txt]
+ * Content-Type Parser [./fastify-contenttypeparser.txt]
+ * Decorators [./fastify-decorators.txt]
+ * Encapsulation [./fastify-encapsulation.txt]
+ * Errors [./fastify-errors.txt]
+ * Factory [./fastify-server.txt]
+ * Hooks [./fastify-hooks.txt]
+ * HTTP/2 [./fastify-http2.txt]
+ * Lifecycle [./fastify-lifecycle.txt]
+ * Logging [./fastify-logging.txt]
+ * Long Term Support [./fastify-lts.txt]
+ * Middleware [./fastify-middleware.txt]
+ * Plugins [./fastify-plugins.txt]
+ * Reply [./fastify-reply.txt]
+ * Request [./fastify-request.txt]
+ * Routes [./fastify-routes.txt]
+ * Technical Principles [./fastify-principles.txt]
+ * Type Providers [./fastify-type-providers.txt]
+ * TypeScript [./fastify-typescript.txt]
+ * Validation and Serialization [./fastify-validation-and-serialization.txt]
+ * Warnings [./fastify-warnings.txt]
+
+On this page
+ * Code [./fastify-write-plugin.txt]
+ * Documentation [./fastify-write-plugin.txt]
+ * License [./fastify-write-plugin.txt]
+ * Examples [./fastify-write-plugin.txt]
+ * Test [./fastify-write-plugin.txt]
+ * Code Linter [./fastify-write-plugin.txt]
+ * Continuous Integration [./fastify-write-plugin.txt]
+ * Let’s start! [./fastify-write-plugin.txt]
+
+docs [./fastify-latest.txt]latest/Guides/Write-Plugin
+
+
+
+HOW TO WRITE A GOOD PLUGIN
+
+First, thank you for deciding to write a plugin for Fastify. Fastify is a
+minimal framework and plugins are its strength, so thank you.
+
+The core principles of Fastify are performance, low overhead, and providing a
+good experience to our users. When writing a plugin, it is important to keep
+these principles in mind. Therefore, in this document, we will analyze what
+characterizes a quality plugin.
+
+Need some inspiration? You can use the label“plugin suggestion”
+[https://github.com/fastify/fastify/issues?q=is%3Aissue+is%3Aopen+label%3A%22plugin+suggestion%22]in
+our issue tracker!
+
+
+CODE
+
+Fastify uses different techniques to optimize its code, many of which are
+documented in our Guides. We highly recommend you readthe hitchhiker’s guide to
+plugins [./fastify-plugins-guide.txt]to discover all the APIs you can use to
+build your plugin and learn how to use them.
+
+Do you have a question or need some advice? We are more than happy to help you!
+Just open an issue in ourhelp repository [https://github.com/fastify/help].
+
+Once you submit a plugin to ourecosystem list [./fastify-ecosystem.txt], we will
+review your code and help you improve it if necessary.
+
+
+DOCUMENTATION
+
+Documentation is extremely important. If your plugin is not well documented we
+will not accept it to the ecosystem list. Lack of quality documentation makes it
+more difficult for people to use your plugin, and will likely result in it going
+unused.
+
+If you want to see some good examples of how to document a plugin take a look
+at:
+
+ * @fastify/caching [https://github.com/fastify/fastify-caching]
+ * @fastify/compress [https://github.com/fastify/fastify-compress]
+ * @fastify/cookie [https://github.com/fastify/fastify-cookie]
+ * @fastify/under-pressure [https://github.com/fastify/under-pressure]
+ * @fastify/view [https://github.com/fastify/point-of-view]
+
+
+LICENSE
+
+You can license your plugin as you prefer, we do not enforce any kind of
+license.
+
+We prefer theMIT license [https://choosealicense.com/licenses/mit/]because we
+think it allows more people to use the code freely. For a list of alternative
+licenses see theOSI list [https://opensource.org/licenses]or
+GitHub’schoosealicense.com [https://choosealicense.com/].
+
+
+EXAMPLES
+
+Always put an example file in your repository. Examples are very helpful for
+users and give a very fast way to test your plugin. Your users will be grateful.
+
+
+TEST
+
+A pluginmustbe thoroughly tested to verify that it is working properly.
+
+A plugin without tests will not be accepted to the ecosystem list. A lack of
+tests does not inspire trust nor guarantee that the code will continue to work
+among different versions of its dependencies.
+
+We do not enforce any testing library. We usenode:test
+[https://nodejs.org/api/test.html]since it offers out-of-the-box parallel
+testing and code coverage, but it is up to you to choose your library of
+preference. We highly recommend you read thePlugin Testing
+[./fastify-testing.txt]to learn about how to test your plugins.
+
+
+CODE LINTER
+
+It is not mandatory, but we highly recommend you use a code linter in your
+plugin. It will ensure a consistent code style and help you to avoid many
+errors.
+
+We usestandard [https://standardjs.com/]since it works without the need to
+configure it and is very easy to integrate into a test suite.
+
+
+CONTINUOUS INTEGRATION
+
+It is not mandatory, but if you release your code as open source, it helps to
+use Continuous Integration to ensure contributions do not break your plugin and
+to show that the plugin works as intended. BothCircleCI
+[https://circleci.com/]andGitHub Actions
+[https://github.com/features/actions]are free for open source projects and easy
+to set up.
+
+In addition, you can enable services likeDependabot
+[https://github.com/dependabot], which will help you keep your dependencies up
+to date and discover if a new release of Fastify has some issues with your
+plugin.
+
+
+LET’S START!
+
+Awesome, now you know everything you need to know about how to write a good
+plugin for Fastify! After you have built one (or more!) let us know! We will add
+it to theecosystem [https://github.com/fastify/fastify#ecosystem]section of our
+documentation!
+
+If you want to see some real world examples, check out:
+
+ * @fastify/view [https://github.com/fastify/point-of-view]Templates rendering
+   (ejs, pug, handlebars, marko) plugin support for Fastify.
+ * @fastify/mongodb [https://github.com/fastify/fastify-mongodb]Fastify MongoDB
+   connection plugin, with this you can share the same MongoDB connection pool
+   in every part of your server.
+ * @fastify/multipart [https://github.com/fastify/fastify-multipart]Multipart
+   support for Fastify.
+ * @fastify/helmet [https://github.com/fastify/fastify-helmet]Important security
+   headers for Fastify.
+
+← Previous
+Testing
+[./fastify-testing.txt] Next →
+Should you use Fastify in a serverless platform?
+[./fastify-serverless.txt]
+Reading time 4 min read
+View as Markdown [https://fastify.dev/docs/latest/Guides/Write-Plugin.md]
+Contribute Edit this page
+[https://github.com/fastify/fastify/edit/main/docs/Guides/Write-Plugin.md]
+
+On this page
+
+ * Code [./fastify-write-plugin.txt]
+ * Documentation [./fastify-write-plugin.txt]
+ * License [./fastify-write-plugin.txt]
+ * Examples [./fastify-write-plugin.txt]
+ * Test [./fastify-write-plugin.txt]
+ * Code Linter [./fastify-write-plugin.txt]
+ * Continuous Integration [./fastify-write-plugin.txt]
+ * Let’s start! [./fastify-write-plugin.txt]

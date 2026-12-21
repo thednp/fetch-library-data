@@ -1,0 +1,72 @@
+EXTEND ESLINT
+
+
+TABLE OF CONTENTS
+
+ 1. Ways to Extend ESLint [./eslint-extend.txt]
+ 2. Create Plugins [./eslint-extend.txt]
+ 3. Custom Rule Tutorial [./eslint-extend.txt]
+ 4. Custom Rules [./eslint-extend.txt]
+ 5. Custom Formatters [./eslint-extend.txt]
+ 6. Custom Parsers [./eslint-extend.txt]
+ 7. Custom Processors [./eslint-extend.txt]
+ 8. Share Configurations [./eslint-extend.txt]
+
+This guide is intended for those who wish to extend the functionality of ESLint.
+
+In order to extend ESLint, it’s recommended that:
+
+ * You know JavaScript, since ESLint is written in JavaScript.
+ * You have some familiarity with Node.js, since ESLint runs on it.
+ * You’re comfortable with command-line programs.
+
+If that sounds like you, then continue reading to get started.
+
+
+WAYS TO EXTEND ESLINT [ways-to-extend]
+
+This page summarizes the various ways that you can extend ESLint and how these
+extensions all fit together.
+
+
+CREATE PLUGINS [plugins]
+
+You’ve developed custom rules for ESLint and you want to share them with the
+community. You can publish an ESLint plugin on npm.
+
+
+CUSTOM RULE TUTORIAL [custom-rule-tutorial]
+
+A tutorial that walks you through creating a custom rule for ESLint.
+
+
+CUSTOM RULES [custom-rules]
+
+This section explains how to create custom rules to use with ESLint.
+
+
+CUSTOM FORMATTERS [custom-formatters]
+
+This section explains how you can create a custom formatter to control what
+ESLint outputs.
+
+
+CUSTOM PARSERS [custom-parsers]
+
+If you don’t want to use the default parser of ESLint, this section explains how
+to create custom parsers.
+
+
+CUSTOM PROCESSORS [custom-processors]
+
+This section explains how you can use a custom processor to have ESLint process
+files other than JavaScript.
+
+
+SHARE CONFIGURATIONS [shareable-configs]
+
+This section explains how you can bundle and share ESLint configuration in a
+JavaScript package.
+
+Edit this page
+[https://github.com/eslint/eslint/edit/main/docs/./src/extend/index.md]

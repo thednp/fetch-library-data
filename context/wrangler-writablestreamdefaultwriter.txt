@@ -1,0 +1,103 @@
+1. Home [./wrangler-index.txt]
+ 2. /Workers [./wrangler-workers.txt]
+ 3. / …
+    Runtime APIs [./wrangler-runtime-apis.txt]
+ 4. /Streams [./wrangler-streams-2.txt]
+ 5. /WritableStream DefaultWriter
+
+
+WRITABLESTREAM DEFAULTWRITER
+
+Last updatedApr 23, 2026Copy as MarkdownView as Markdown [index.md]Agent setup
+[./wrangler-agent-setup.txt]
+OverviewBackgroundPropertiesMethodsRelated resources
+
+
+
+BACKGROUND
+
+./wrangler-writablestreamdefaultwriter.txt
+
+A writer is used when you want to write directly to aWritableStream
+[./wrangler-writablestream.txt], rather than piping data to it from
+aReadableStream [./wrangler-readablestream.txt]. For example:
+
+function writeArrayToStream(array, writableStream) {  const writer = writableStream.getWriter();  array.forEach(chunk => writer.write(chunk).catch(() => {}));  return writer.close();}writeArrayToStream([1, 2, 3, 4, 5], writableStream)  .then(() => console.log('All done!'))  .catch(e => console.error('Error with the stream: ' + e));
+
+
+PROPERTIES
+
+./wrangler-writablestreamdefaultwriter.txt
+
+ * writer.desiredSizeint
+   
+   * The size needed to fill the stream’s internal queue, as an integer. Always
+     returns 1, 0 (if the stream is closed), ornull(if the stream has errors).
+
+ * writer.closedPromise<void>
+   
+   * A promise that indicates if the writer is closed. The promise is fulfilled
+     when the writer stream is closed and rejected if there is an error in the
+     stream.
+
+
+METHODS
+
+./wrangler-writablestreamdefaultwriter.txt
+
+ * abort(reasonstringoptional): Promise<void>
+   
+   * Aborts the stream. This method returns a promise that fulfills with a
+     responseundefined.reasonis an optional human-readable string indicating the
+     reason for cancellation.reasonwill be passed to the underlying sink’s abort
+     algorithm. If this writable stream is one side of aTransformStream
+     [./wrangler-transformstream.txt], then its abort algorithm causes the
+     transform’s readable side to become errored withreason.
+   
+   Warning
+   
+   Any data not yet written is lost upon abort.
+
+ * close(): Promise<void>
+   
+   * Attempts to close the writer. Remaining writes finish processing before the
+     writer is closed. This method returns a promise fulfilled withundefinedif
+     the writer successfully closes and processes the remaining writes, or
+     rejected on any error.
+
+ * releaseLock(): void
+   
+   * Releases the writer’s lock on the stream. Once released, the writer is no
+     longer active. You can call this method before all pendingwrite(chunk)calls
+     are resolved. This allows you to queue awriteoperation, release the lock,
+     and begin piping into the writable stream from another source, as shown in
+     the example below.
+
+let writer = writable.getWriter();// Write a preamble.writer.write(new TextEncoder().encode('foo bar'));// While that’s still writing, pipe the rest of the body from somewhere else.writer.releaseLock();await someResponse.body.pipeTo(writable);
+
+ * write(chunkany): Promise<void>
+   
+   * Writes a chunk of data to the writer and returns a promise that resolves if
+     the operation succeeds.
+   * The underlying stream may accept fewer kinds of type thanany, it will throw
+     an exception when encountering an unexpected type.
+
+--------------------------------------------------------------------------------
+
+
+RELATED RESOURCES
+
+./wrangler-writablestreamdefaultwriter.txt
+ * Streams [./wrangler-streams-2.txt]
+ * Writable streams in the WHATWG Streams API specification↗︎
+   [https://streams.spec.whatwg.org/#ws-model]
+
+PreviousWritableStream [./wrangler-writablestream.txt]NextTCP sockets
+[./wrangler-tcp-sockets.txt]
+
+Was this helpful?
+
+YesNo
+Edit page
+[https://github.com/cloudflare/cloudflare-docs/edit/production/src/content/docs/workers/runtime-apis/streams/writablestreamdefaultwriter.mdx]Report
+issue [https://github.com/cloudflare/cloudflare-docs/issues/new/choose]

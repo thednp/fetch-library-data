@@ -1,0 +1,491 @@
+Was this page helpful?
+
+
+ * Get Started
+   * TS for the New Programmer [./typescript-typescript-from-scratch.txt]
+   * TypeScript for JS Programmers [./typescript-typescript-in-5-minutes.txt]
+   * TS for Java/C# Programmers [./typescript-typescript-in-5-minutes-oop.txt]
+   * TS for Functional Programmers
+     [./typescript-typescript-in-5-minutes-func.txt]
+   * TypeScript Tooling in 5 minutes
+     [./typescript-typescript-tooling-in-5-minutes.txt]
+ * Handbook
+   * The TypeScript Handbook [./typescript-intro.txt]
+   * The Basics [./typescript-basic-types.txt]
+   * Everyday Types [./typescript-everyday-types.txt]
+   * Narrowing [./typescript-narrowing.txt]
+   * More on Functions [./typescript-functions.txt]
+   * Object Types [./typescript-objects.txt]
+   * Type Manipulation
+     * Creating Types from Types [./typescript-types-from-types.txt]
+     * Generics [./typescript-generics.txt]
+     * Keyof Type Operator [./typescript-keyof-types.txt]
+     * Typeof Type Operator [./typescript-typeof-types.txt]
+     * Indexed Access Types [./typescript-indexed-access-types.txt]
+     * Conditional Types [./typescript-conditional-types.txt]
+     * Mapped Types [./typescript-mapped-types.txt]
+     * Template Literal Types [./typescript-template-literal-types.txt]
+   * Classes [./typescript-classes.txt]
+   * Modules [./typescript-modules.txt]
+ * Reference
+   * Utility Types [./typescript-utility-types.txt]
+   * Cheat Sheets [./typescript-cheatsheets.txt]
+   * Decorators [./typescript-decorators.txt]
+   * Declaration Merging [./typescript-declaration-merging.txt]
+   * Enums [./typescript-enums.txt]
+   * Iterators and Generators [./typescript-iterators-and-generators.txt]
+   * JSX [./typescript-jsx.txt]
+   * Mixins [./typescript-mixins.txt]
+   * Namespaces [./typescript-namespaces.txt]
+   * Namespaces and Modules [./typescript-namespaces-and-modules.txt]
+   * Symbols [./typescript-symbols.txt]
+   * Triple-Slash Directives [./typescript-triple-slash-directives.txt]
+   * Type Compatibility [./typescript-type-compatibility.txt]
+   * Type Inference [./typescript-type-inference.txt]
+   * Variable Declaration [./typescript-variable-declarations.txt]
+ * Modules Reference
+   * Introduction [./typescript-introduction.txt]
+   * Theory [./typescript-theory.txt]
+   * Guides
+     * Choosing Compiler Options [./typescript-choosing-compiler-options.txt]
+   * Reference [./typescript-reference.txt]
+   * Appendices
+     * ESM/CJS Interoperability [./typescript-esm-cjs-interop.txt]
+ * Tutorials
+   * ASP.NET Core [./typescript-asp-net-core.txt]
+   * Gulp [./typescript-gulp.txt]
+   * DOM Manipulation [./typescript-dom-manipulation.txt]
+   * Migrating from JavaScript [./typescript-migrating-from-javascript.txt]
+   * Using Babel with TypeScript [./typescript-babel-with-typescript.txt]
+ * What's New
+   * TypeScript 6.0
+     [https://www.typescriptlang.org/docs/handbook/release-notes/typescript-6-0.html]
+   * TypeScript 5.9
+     [https://www.typescriptlang.org/docs/handbook/release-notes/typescript-5-9.html]
+   * TypeScript 5.8
+     [https://www.typescriptlang.org/docs/handbook/release-notes/typescript-5-8.html]
+   * TypeScript 5.7
+     [https://www.typescriptlang.org/docs/handbook/release-notes/typescript-5-7.html]
+   * TypeScript 5.6
+     [https://www.typescriptlang.org/docs/handbook/release-notes/typescript-5-6.html]
+   * TypeScript 5.5
+     [https://www.typescriptlang.org/docs/handbook/release-notes/typescript-5-5.html]
+   * TypeScript 5.4
+     [https://www.typescriptlang.org/docs/handbook/release-notes/typescript-5-4.html]
+   * TypeScript 5.3
+     [https://www.typescriptlang.org/docs/handbook/release-notes/typescript-5-3.html]
+   * TypeScript 5.2
+     [https://www.typescriptlang.org/docs/handbook/release-notes/typescript-5-2.html]
+   * TypeScript 5.1
+     [https://www.typescriptlang.org/docs/handbook/release-notes/typescript-5-1.html]
+   * TypeScript 5.0
+     [https://www.typescriptlang.org/docs/handbook/release-notes/typescript-5-0.html]
+   * TypeScript 4.9
+     [https://www.typescriptlang.org/docs/handbook/release-notes/typescript-4-9.html]
+   * TypeScript 4.8
+     [https://www.typescriptlang.org/docs/handbook/release-notes/typescript-4-8.html]
+   * TypeScript 4.7
+     [https://www.typescriptlang.org/docs/handbook/release-notes/typescript-4-7.html]
+   * TypeScript 4.6
+     [https://www.typescriptlang.org/docs/handbook/release-notes/typescript-4-6.html]
+   * TypeScript 4.5
+     [https://www.typescriptlang.org/docs/handbook/release-notes/typescript-4-5.html]
+   * TypeScript 4.4
+     [https://www.typescriptlang.org/docs/handbook/release-notes/typescript-4-4.html]
+   * TypeScript 4.3
+     [https://www.typescriptlang.org/docs/handbook/release-notes/typescript-4-3.html]
+   * TypeScript 4.2
+     [https://www.typescriptlang.org/docs/handbook/release-notes/typescript-4-2.html]
+   * TypeScript 4.1
+     [https://www.typescriptlang.org/docs/handbook/release-notes/typescript-4-1.html]
+   * TypeScript 4.0
+     [https://www.typescriptlang.org/docs/handbook/release-notes/typescript-4-0.html]
+   * TypeScript 3.9
+     [https://www.typescriptlang.org/docs/handbook/release-notes/typescript-3-9.html]
+   * TypeScript 3.8
+     [https://www.typescriptlang.org/docs/handbook/release-notes/typescript-3-8.html]
+   * TypeScript 3.7
+     [https://www.typescriptlang.org/docs/handbook/release-notes/typescript-3-7.html]
+   * TypeScript 3.6
+     [https://www.typescriptlang.org/docs/handbook/release-notes/typescript-3-6.html]
+   * TypeScript 3.5
+     [https://www.typescriptlang.org/docs/handbook/release-notes/typescript-3-5.html]
+   * TypeScript 3.4
+     [https://www.typescriptlang.org/docs/handbook/release-notes/typescript-3-4.html]
+   * TypeScript 3.3
+     [https://www.typescriptlang.org/docs/handbook/release-notes/typescript-3-3.html]
+   * TypeScript 3.2
+     [https://www.typescriptlang.org/docs/handbook/release-notes/typescript-3-2.html]
+   * TypeScript 3.1
+     [https://www.typescriptlang.org/docs/handbook/release-notes/typescript-3-1.html]
+   * TypeScript 3.0
+     [https://www.typescriptlang.org/docs/handbook/release-notes/typescript-3-0.html]
+   * TypeScript 2.9
+     [https://www.typescriptlang.org/docs/handbook/release-notes/typescript-2-9.html]
+   * TypeScript 2.8
+     [https://www.typescriptlang.org/docs/handbook/release-notes/typescript-2-8.html]
+   * TypeScript 2.7
+     [https://www.typescriptlang.org/docs/handbook/release-notes/typescript-2-7.html]
+   * TypeScript 2.6
+     [https://www.typescriptlang.org/docs/handbook/release-notes/typescript-2-6.html]
+   * TypeScript 2.5
+     [https://www.typescriptlang.org/docs/handbook/release-notes/typescript-2-5.html]
+   * TypeScript 2.4
+     [https://www.typescriptlang.org/docs/handbook/release-notes/typescript-2-4.html]
+   * TypeScript 2.3
+     [https://www.typescriptlang.org/docs/handbook/release-notes/typescript-2-3.html]
+   * TypeScript 2.2
+     [https://www.typescriptlang.org/docs/handbook/release-notes/typescript-2-2.html]
+   * TypeScript 2.1
+     [https://www.typescriptlang.org/docs/handbook/release-notes/typescript-2-1.html]
+   * TypeScript 2.0
+     [https://www.typescriptlang.org/docs/handbook/release-notes/typescript-2-0.html]
+   * TypeScript 1.8
+     [https://www.typescriptlang.org/docs/handbook/release-notes/typescript-1-8.html]
+   * TypeScript 1.7
+     [https://www.typescriptlang.org/docs/handbook/release-notes/typescript-1-7.html]
+   * TypeScript 1.6
+     [https://www.typescriptlang.org/docs/handbook/release-notes/typescript-1-6.html]
+   * TypeScript 1.5
+     [https://www.typescriptlang.org/docs/handbook/release-notes/typescript-1-5.html]
+   * TypeScript 1.4
+     [https://www.typescriptlang.org/docs/handbook/release-notes/typescript-1-4.html]
+   * TypeScript 1.3
+     [https://www.typescriptlang.org/docs/handbook/release-notes/typescript-1-3.html]
+   * TypeScript 1.1
+     [https://www.typescriptlang.org/docs/handbook/release-notes/typescript-1-1.html]
+ * Declaration Files
+   * Introduction [./typescript-introduction-2.txt]
+   * Declaration Reference [./typescript-by-example.txt]
+   * Library Structures [./typescript-library-structures.txt]
+   * .d.ts Templates
+     * Modules .d.ts [./typescript-module-d-ts.txt]
+     * Module: Plugin [./typescript-module-plugin-d-ts.txt]
+     * Module: Class [./typescript-module-class-d-ts.txt]
+     * Module: Function [./typescript-module-function-d-ts.txt]
+     * Global .d.ts [./typescript-global-d-ts.txt]
+     * Global: Modifying Module [./typescript-global-modifying-module-d-ts.txt]
+   * Do's and Don'ts [./typescript-do-s-and-don-ts.txt]
+   * Deep Dive [./typescript-deep-dive.txt]
+   * Publishing [./typescript-publishing.txt]
+   * Consumption [./typescript-consumption.txt]
+ * JavaScript
+   * JS Projects Utilizing TypeScript [./typescript-intro-to-js-ts.txt]
+   * Type Checking JavaScript Files
+     [./typescript-type-checking-javascript-files.txt]
+   * JSDoc Reference [./typescript-jsdoc-supported-types.txt]
+   * Creating .d.ts Files from .js files [./typescript-dts-from-js.txt]
+ * Project Configuration
+   * What is a tsconfig.json [./typescript-tsconfig-json.txt]
+   * Compiler Options in MSBuild [./typescript-compiler-options-in-msbuild.txt]
+   * TSConfig Reference [./typescript-tsconfig.txt]
+   * tsc CLI Options [./typescript-compiler-options.txt]
+   * Project References [./typescript-project-references.txt]
+   * Integrating with Build Tools
+     [./typescript-integrating-with-build-tools.txt]
+   * Configuring Watch [./typescript-configuring-watch.txt]
+   * Nightly Builds [./typescript-nightly-builds.txt]
+
+
+TRIPLE-SLASH DIRECTIVES
+
+Triple-slash directives are single-line comments containing a single XML tag.
+The contents of the comment are used as compiler directives.
+
+Triple-slash directives areonlyvalid at the top of their containing file. A
+triple-slash directive can only be preceded by single or multi-line comments,
+including other triple-slash directives. If they are encountered following a
+statement or a declaration they are treated as regular single-line comments, and
+hold no special meaning.
+
+As of TypeScript 5.5, the compiler does not generate reference directives, and
+doesnotemit handwritten triple-slash directives to output files unless those
+directives are marked aspreserve="true"
+[./typescript-triple-slash-directives.txt].
+
+
+./typescript-triple-slash-directives.txt/// <REFERENCE PATH="..." />
+
+The/// <reference path="..." />directive is the most common of this group. It
+serves as a declaration ofdependencybetween files.
+
+Triple-slash references instruct the compiler to include additional files in the
+compilation process.
+
+They also serve as a method to order the output when usingout
+[./typescript-tsconfig.txt]oroutFile [./typescript-tsconfig.txt]. Files are
+emitted to the output file location in the same order as the input after
+preprocessing pass.
+
+
+./typescript-triple-slash-directives.txtPREPROCESSING INPUT FILES
+
+The compiler performs a preprocessing pass on input files to resolve all
+triple-slash reference directives. During this process, additional files are
+added to the compilation.
+
+The process starts with a set ofroot files; these are the file names specified
+on the command-line or in thefiles [./typescript-tsconfig.txt]list in
+thetsconfig.jsonfile. These root files are preprocessed in the same order they
+are specified. Before a file is added to the list, all triple-slash references
+in it are processed, and their targets included. Triple-slash references are
+resolved in a depth-first manner, in the order they have been seen in the file.
+
+A triple-slash reference path is resolved relative to the containing file, if a
+relative path is used.
+
+
+./typescript-triple-slash-directives.txtERRORS
+
+It is an error to reference a file that does not exist. It is an error for a
+file to have a triple-slash reference to itself.
+
+
+./typescript-triple-slash-directives.txtUSING--NORESOLVE
+
+If the compiler flagnoResolve [./typescript-tsconfig.txt]is specified,
+triple-slash references are ignored; they neither result in adding new files,
+nor change the order of the files provided.
+
+
+./typescript-triple-slash-directives.txt/// <REFERENCE TYPES="..." />
+
+Similar to a/// <reference path="..." />directive, which serves as a declaration
+ofdependency, a/// <reference types="..." />directive declares a dependency on a
+package.
+
+The process of resolving these package names is similar to the process of
+resolving module names in animportstatement. An easy way to think of
+triple-slash-reference-types directives are as animportfor declaration packages.
+
+For example, including/// <reference types="node" />in a declaration file
+declares that this file uses names declared in@types/node/index.d.ts; and thus,
+this package needs to be included in the compilation along with the declaration
+file.
+
+For declaring a dependency on an@typespackage in a.tsfile, usetypes
+[./typescript-tsconfig.txt]on the command line or in yourtsconfig.jsoninstead.
+Seeusing@types,typeRootsandtypesintsconfig.jsonfiles
+[./typescript-tsconfig-json.txt]for more details.
+
+
+./typescript-triple-slash-directives.txt/// <REFERENCE LIB="..." />
+
+This directive allows a file to explicitly include an existing built-inlibfile.
+
+Built-inlibfiles are referenced in the same fashion as thelib
+[./typescript-tsconfig.txt]compiler option intsconfig.json(e.g.
+uselib="es2015"and notlib="lib.es2015.d.ts", etc.).
+
+For declaration file authors who rely on built-in types, e.g. DOM APIs or
+built-in JS run-time constructors likeSymbolorIterable, triple-slash-reference
+lib directives are recommended. Previously these .d.ts files had to add
+forward/duplicate declarations of such types.
+
+For example, adding/// <reference lib="es2017.string" />to one of the files in a
+compilation is equivalent to compiling with--lib es2017.string.
+
+
+            
+ts
+            
+
+                
+/// <referencelib="es2017.string"/>
+                
+
+                
+"foo".padStart(4);
+
+          
+
+
+./typescript-triple-slash-directives.txt/// <REFERENCE NO-DEFAULT-LIB="TRUE"/>
+
+This directive marks a file as adefault library. You will see this comment at
+the top oflib.d.tsand its different variants.
+
+This directive instructs the compiler tonotinclude the default library
+(i.e.lib.d.ts) in the compilation. The impact here is similar to passingnoLib
+[./typescript-tsconfig.txt]on the command line.
+
+Also note that when passingskipDefaultLibCheck [./typescript-tsconfig.txt], the
+compiler will only skip checking files with/// <reference
+no-default-lib="true"/>.
+
+
+./typescript-triple-slash-directives.txt/// <AMD-MODULE />
+
+By default AMD modules are generated anonymous. This can lead to problems when
+other tools are used to process the resulting modules, such as bundlers
+(e.g.r.js).
+
+Theamd-moduledirective allows passing an optional module name to the compiler:
+
+
+./typescript-triple-slash-directives.txtAMDMODULE.TS
+
+
+            
+ts
+            
+
+                
+/// <amd-modulename="NamedModule"/>
+                
+exportclassC {}
+
+          
+
+Will result in assigning the nameNamedModuleto the module as part of calling the
+AMDdefine:
+
+
+./typescript-triple-slash-directives.txtAMDMODULE.JS
+
+
+            
+js
+            
+
+                
+define("NamedModule", ["require", "exports"], function (require, exports) {
+                
+varC = (function () {
+                
+functionC() {}
+                
+returnC;
+                
+  })();
+                
+exports.C = C;
+                
+});
+
+          
+
+
+./typescript-triple-slash-directives.txt/// <AMD-DEPENDENCY />
+
+> Note: this directive has been deprecated. Useimport "moduleName";statements
+> instead.
+
+/// <amd-dependency path="x" />informs the compiler about a non-TS module
+dependency that needs to be injected in the resulting module’s require call.
+
+Theamd-dependencydirective can also have an optionalnameproperty; this allows
+passing an optional name for an amd-dependency:
+
+
+            
+ts
+            
+
+                
+/// <amd-dependencypath="legacy/moduleA"name="moduleA"/>
+                
+declarevarmoduleA: MyType;
+                
+moduleA.callStuff();
+
+          
+
+Generated JS code:
+
+
+            
+js
+            
+
+                
+define(["require", "exports", "legacy/moduleA"], function (
+                
+require,
+                
+exports,
+                
+moduleA
+                
+) {
+                
+moduleA.callStuff();
+                
+});
+
+          
+
+
+./typescript-triple-slash-directives.txtPRESERVE="TRUE"
+
+Triple-slash directives can be marked withpreserve="true"to prevent the compiler
+from removing them from the output.
+
+For example, these will be erased in the output:
+
+
+            
+ts
+            
+
+                
+/// <referencepath="..."/>
+                
+/// <referencetypes="..."/>
+                
+/// <referencelib="..."/>
+
+          
+
+But these will be preserved:
+
+
+            
+ts
+            
+
+                
+/// <reference path="..." preserve="true" />
+                
+/// <reference types="..." preserve="true" />
+                
+/// <reference lib="..." preserve="true" />
+
+          
+
+
+ON THIS PAGE
+
+ * /// <reference path="..." /> [./typescript-triple-slash-directives.txt]
+   * Preprocessing input files [./typescript-triple-slash-directives.txt]
+   * Errors [./typescript-triple-slash-directives.txt]
+   * Using --noResolve [./typescript-triple-slash-directives.txt]
+ * /// <reference types="..." /> [./typescript-triple-slash-directives.txt]
+ * /// <reference lib="..." /> [./typescript-triple-slash-directives.txt]
+ * /// <reference no-default-lib="true"/>
+   [./typescript-triple-slash-directives.txt]
+ * /// <amd-module /> [./typescript-triple-slash-directives.txt]
+   * amdModule.ts [./typescript-triple-slash-directives.txt]
+   * amdModule.js [./typescript-triple-slash-directives.txt]
+ * /// <amd-dependency /> [./typescript-triple-slash-directives.txt]
+ * preserve="true" [./typescript-triple-slash-directives.txt]
+
+
+IS THIS PAGE HELPFUL?
+
+YesNo
+
+The TypeScript docs are an open source project. Help us improve these pagesby
+sending a Pull Request
+[https://github.com/microsoft/TypeScript-Website/blob/v2/packages/documentation/copy/en/reference/Triple-Slash
+Directives.md]❤
+
+
+Contributors to this page:
+
+MH
+OT
+N
+JB
+JM
+11+

@@ -1,0 +1,45 @@
+mongoose
+
+version: 9.13.3
+
+last updated: 2026-12-09T19:18:32.380Z
+
+--------------------------------------------------------------------------------
+
+## Pages
+
+- [Getting Started](./mongoose-index-4.txt) — https://mongoosejs.com/docs/index.html
+- [Guides](./mongoose-guides.txt) — https://mongoosejs.com/docs/guides.html
+- [Schemas](./mongoose-guide.txt) — https://mongoosejs.com/docs/guide.html
+- [SchemaTypes](./mongoose-schematypes.txt) — https://mongoosejs.com/docs/schematypes.html
+- [Connections](./mongoose-connections.txt) — https://mongoosejs.com/docs/connections.html
+- [Models](./mongoose-models.txt) — https://mongoosejs.com/docs/models.html
+- [Documents](./mongoose-documents.txt) — https://mongoosejs.com/docs/documents.html
+- [Subdocuments](./mongoose-subdocs.txt) — https://mongoosejs.com/docs/subdocs.html
+- [Queries](./mongoose-queries.txt) — https://mongoosejs.com/docs/queries.html
+- [Validation](./mongoose-validation.txt) — https://mongoosejs.com/docs/validation.html
+- [Middleware](./mongoose-middleware.txt) — https://mongoosejs.com/docs/middleware.html
+- [Populate](./mongoose-populate.txt) — https://mongoosejs.com/docs/populate.html
+- [Discriminators](./mongoose-discriminators.txt) — https://mongoosejs.com/docs/discriminators.html
+- [Plugins](./mongoose-plugins.txt) — https://mongoosejs.com/docs/plugins.html
+- [Timestamps](./mongoose-timestamps.txt) — https://mongoosejs.com/docs/timestamps.html
+- [Transactions in Mongoose](./mongoose-transactions.txt) — https://mongoosejs.com/docs/transactions.html
+- [Atlas Search](./mongoose-atlas-search.txt) — https://mongoosejs.com/docs/atlas-search.html
+- [TypeScript Support](./mongoose-typescript.txt) — https://mongoosejs.com/docs/typescript.html
+- [Indexes](./mongoose-indexes.txt) — https://mongoosejs.com/docs/production/indexes.html
+- [Mongoose](./mongoose-mongoose.txt) — https://mongoosejs.com/docs/api/mongoose.html
+- [Schema](./mongoose-schema.txt) — https://mongoosejs.com/docs/api/schema.html
+- [Connection](./mongoose-connection.txt) — https://mongoosejs.com/docs/api/connection.html
+- [Document](./mongoose-document.txt) — https://mongoosejs.com/docs/api/document.html
+- [Model](./mongoose-model.txt) — https://mongoosejs.com/docs/api/model.html
+- [Query](./mongoose-query.txt) — https://mongoosejs.com/docs/api/query.html
+- [Aggregate](./mongoose-aggregate.txt) — https://mongoosejs.com/docs/api/aggregate.html
+- [SchemaType](./mongoose-schematype.txt) — https://mongoosejs.com/docs/api/schematype.html
+- [VirtualType](./mongoose-virtualtype.txt) — https://mongoosejs.com/docs/api/virtualtype.html
+- [Migrating from 8.x to 9.x](./mongoose-migrating_to_9.txt) — https://mongoosejs.com/docs/migrating_to_9.html
+- [MongoDB Server Version Compatibility](./mongoose-compatibility.txt) — https://mongoosejs.com/docs/compatibility.html
+- [Version Support](./mongoose-version-support.txt) — https://mongoosejs.com/docs/version-support.html
+- [FAQ](./mongoose-faq.txt) — https://mongoosejs.com/docs/faq.html
+- [Further Reading](./mongoose-further_reading.txt) — https://mongoosejs.com/docs/further_reading.html
+- [Mongoose for Enterprise](./mongoose-enterprise.txt) — https://mongoosejs.com/docs/enterprise.html
+- [Mongoose Sponsors](./mongoose-sponsors.txt) — https://mongoosejs.com/docs/sponsors.html

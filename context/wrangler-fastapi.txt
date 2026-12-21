@@ -1,0 +1,129 @@
+1. Home [./wrangler-index.txt]
+ 2. /Workers [./wrangler-workers.txt]
+ 3. / …
+    Languages [./wrangler-languages.txt]Python Workers [./wrangler-python.txt]
+ 4. /Packages [./wrangler-packages.txt]
+ 5. /FastAPI
+
+
+FASTAPI
+
+Last updatedAug 28, 2026Copy as MarkdownView as Markdown [index.md]Agent setup
+[./wrangler-agent-setup.txt]
+OverviewQuick StartServe a frontendMore examples
+
+
+FastAPI↗︎ [https://fastapi.tiangolo.com/]is supported in Python Workers.
+
+FastAPI applications use a protocol called theAsynchronous Server Gateway
+Interface (ASGI)↗︎ [https://asgi.readthedocs.io/en/latest/]. This means that
+FastAPI never reads from or writes to a socket itself. An ASGI application
+expects to be hooked up to an ASGI server, typicallyuvicorn↗︎
+[https://uvicorn.dev/]. The ASGI server handles all of the raw sockets on the
+application’s behalf.
+
+The Python Workers providean ASGI server↗︎
+[https://github.com/cloudflare/workers-py/blob/main/packages/runtime-sdk/src/workers/asgi.py]that
+you can use directly in your Python Worker, which lets you use FastAPI in Python
+Workers.
+
+
+QUICK START
+
+./wrangler-fastapi.txt
+
+To get started with FastAPI in Python Workers, follow these steps:
+
+ 1. Create asrc/main.pyfile with your FastAPI application:
+
+from fastapi import FastAPIapp = FastAPI()@app.get("/")def read_root():    return {"Hello": "World"}from workers import asgiDefault = asgi.entrypoint(app)
+
+ 1. Create awrangler.jsoncfile to configure your Worker:
+
+{    "$schema": "node_modules/wrangler/config-schema.json",	"name": "my-fastapi-app",	"main": "src/main.py",	// Set this to today's date	"compatibility_date": "2026-12-09",	"compatibility_flags": ["python_workers"],}
+
+"$schema" = "node_modules/wrangler/config-schema.json"name = "my-fastapi-app"main = "src/main.py"# Set this to today's datecompatibility_date = "2026-12-09"compatibility_flags = [ "python_workers" ]
+
+ 1. Create apyproject.tomlfile to manage your dependencies:
+
+[project]name = "my-fastapi-app"version = "0.1.0"requires-python = ">=3.13"dependencies = [    "fastapi",][dependency-groups]dev = [    "workers-py",    "workers-runtime-sdk"]
+
+ 1. Run your Worker locally:
+
+uv run pywrangler dev
+
+ 1. In another terminal, send a request to the Worker:
+    
+    curl http://localhost:8787/
+    
+    The Worker returns:
+    
+    {"Hello": "World"}
+
+
+SERVE A FRONTEND
+
+./wrangler-fastapi.txt
+
+You can serve any static frontend alongside your FastAPI backend by usingWorkers
+Static Assets [./wrangler-static-assets.txt].
+
+This is equivalent to FastAPI's nativeapp.frontend()↗︎
+[https://fastapi.tiangolo.com/tutorial/frontend/]method, which serves a static
+build directory as low-priority routes so that API path operations are checked
+first. The difference is where the files live:app.frontend()reads files from the
+local filesystem, while on Workers the static assets are served from
+Cloudflare's globally distributed asset store through theASSETSbinding. This
+means your frontend files are not bundled inside the Worker itself, keeping the
+bundle small.
+
+Place your frontend build output (for example, HTML, CSS, and JavaScript files)
+in a directory such as./public/. Then configure your Wrangler file with
+anassetsblock that includes abindingand setsrun_worker_firsttotrue. This ensures
+every request reaches your FastAPI Worker first, so your API routes take
+priority over static files.
+
+Add a catch-all route at the end of your FastAPI app that proxies unmatched
+requests to the assets binding:
+
+{	"name": "my-fastapi-app",	"main": "src/worker.py",	// Set this to today's date	"compatibility_date": "2026-12-09",	"compatibility_flags": ["python_workers"],	"assets": {		"directory": "./public/",		"binding": "ASSETS",		"run_worker_first": true	}}
+
+name = "my-fastapi-app"main = "src/worker.py"# Set this to today's datecompatibility_date = "2026-12-09"compatibility_flags = [ "python_workers" ][assets]directory = "./public/"binding = "ASSETS"run_worker_first = true
+
+Be sure to create apyproject.tomlfile to manage your dependencies:
+
+[project]name = "my-fastapi-app"version = "0.1.0"requires-python = ">=3.13"dependencies = [    "fastapi",][dependency-groups]dev = [    "workers-py",    "workers-runtime-sdk"]
+
+Then write your worker:
+
+src/worker.pypython
+
+from fastapi import FastAPI, Requestfrom fastapi.responses import Responsefrom workers import asgiapp = FastAPI()Default = asgi.entrypoint(app)@app.get("/api/hello")async def api_hello():    return {"message": "Hello from the API"}# Catch-all: proxy everything else to Workers Static Assets.# This is the Workers equivalent of app.frontend("/", directory="dist").@app.get("/{path:path}")async def frontend(path: str, request: Request):    env = request.scope["env"]    asset_url = f"https://assets.local/{path}"    resp = await env.ASSETS.fetch(asset_url)    body = await resp.bytes()    return Response(content=body, status_code=resp.status, headers=resp.headers)
+
+You can run this worker locally usinguv run pywrangler dev.
+
+With this setup, a request to/api/hellois handled by FastAPI, while a request
+to/index.htmlor any other path is served from the./public/directory through the
+assets binding.
+
+For more information on configuring static assets, refer to theWorkers Static
+Assets documentation [./wrangler-static-assets.txt].
+
+
+MORE EXAMPLES
+
+./wrangler-fastapi.txt
+
+Clone thecloudflare/python-workers-examplesrepository and run the FastAPI
+examples there:
+
+git clone https://github.com/cloudflare/python-workers-examplescd python-workers-examples/fastapiuv run pywrangler dev
+
+PreviousWaku [./wrangler-waku.txt]NextFlask ↗︎ [./wrangler-flask.txt]
+
+Was this helpful?
+
+YesNo
+Edit page
+[https://github.com/cloudflare/cloudflare-docs/edit/production/src/content/docs/workers/languages/python/packages/fastapi.mdx]Report
+issue [https://github.com/cloudflare/cloudflare-docs/issues/new/choose]

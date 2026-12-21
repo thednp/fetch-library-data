@@ -1,0 +1,1084 @@
+1. Home [./wrangler-index.txt]
+ 2. /Workers [./wrangler-workers.txt]
+ 3. / …
+    Wrangler [./wrangler-wrangler.txt]
+ 4. /Commands [./wrangler-commands-2.txt]
+ 5. /Containers
+
+
+CONTAINERS
+
+Last updatedDec 3, 2026Copy as MarkdownView as Markdown [index.md]Agent setup
+[./wrangler-agent-setup.txt]
+Overviewcontainers applications createcontainers applications deletecontainers
+applications editcontainers applications getcontainers applications instances
+getcontainers applications instances listcontainers applications listcontainers
+applications rollouts createcontainers applications versions listcontainers
+buildcontainers images deletecontainers images listcontainers images
+preparecontainers pushcontainers registries createcontainers registries
+credentials generatecontainers registries deletecontainers registries
+listcontainers snapshots deletecontainers snapshots getcontainers snapshots
+listcontainers sshcontainers
+usagebuilddeleteimagesregistriesinfoinstanceslistpushssh
+
+
+Interact withContainers [https://developers.cloudflare.com/containers/]using the
+Cloudflare CLI (cf) or Wrangler.
+
+Note
+
+Incf, application management commands live undercf containers applications(for
+example,cf containers applications listandcf containers applications instances
+list --application-id <APPLICATION_ID>). Pass--tag <IMAGE:TAG>tocf containers
+push, and store private registry credentials inSecrets Store
+[https://developers.cloudflare.com/secrets-store/]with thecontainersscope before
+runningcf containers registries create.
+
+
+CONTAINERS APPLICATIONS CREATE
+
+Create a Containers application. Usescheduling_policy: "default"for a
+scheduler-backed application. The Containers scheduler maintains the requested
+instance count and manages deployment configuration, placement, scaling,
+versions, and rollouts. Usescheduling_policy: "durable_object"for a Durable
+Object-managed application. Each Durable Object creates and manages the
+lifecycle of its container instance. Supplyname,scheduling_policy,
+anddurable_objects, with optionalconfigurationand optional
+top-levelobservabilitysettings. Deployment configuration, scaling, constraints,
+versions, and rollouts do not apply.
+
+cf containers applications create [options]
+
+ * --configuration-authorized-keysstring
+   
+   The configuration.authorized_keys field. Provide as a JSON array of objects.
+   Shape: [{"public_key": string, "name"?: string}]. ? marks optional keys.
+
+ * --configuration-commandstring
+   
+   The command that runs when the container starts, passed to the entrypoint.
+   You can override this at run-time. If you override only the command, it gets
+   passed to the default entrypoint specified in the image.
+
+ * --configuration-entrypointstring
+   
+   The entry point for the container, specifying the executable to run when the
+   container starts. You can override this at run-time. If you do, the default
+   command from the image is ignored. Specify both entrypoint and command at
+   run-time to completely replace the image defaults.
+
+ * --configuration-environment-variablesstring
+   
+   Variant descriptions:
+   
+   * Container environment variables.
+   * Container environment variables. Start options override matching
+     application variable names. Provide as a JSON array of objects. Shape:
+     [{"name": string, "value": string}].
+ * --configuration-imagestring
+   
+   Variant descriptions:
+   
+   * Image url.
+   * Default image for a container started without an explicit image or guest
+     snapshot.
+ * --configuration-instance-type"lite" | "basic" | "standard-1" | "standard-2" |
+   "standard-3" | "standard-4"
+   
+   Variant descriptions:
+   
+   * lite,basic,standard-1,standard-2,standard-3,standard-4: The instance type
+     configures vCPU, memory, and disk.
+   
+   * "lite": 1/16 vCPU, 256 MiB memory, 2 GB disk
+   
+   * "basic": 1/4 vCPU, 1 GiB memory, 4 GB disk
+   
+   * "standard-1": 1/2 vCPU, 4 GiB memory, 8 GB disk
+   
+   * "standard-2": 1 vCPU, 6 GiB memory, 12 GB disk
+   
+   * "standard-3": 2 vCPU, 8 GiB memory, 16 GB disk
+   
+   * "standard-4": 4 vCPU, 12 GiB memory, 20 GB disk
+   
+   * lite,basic,standard-1,standard-2,standard-3,standard-4: Default resource
+     allocation for a container started without an explicit instance.
+ * --configuration-observability-logs-enabledboolean
+   
+   The configuration.observability.logs.enabled field
+
+ * --configuration-disk-size-mbnumber
+   
+   The configuration.disk.size_mb field
+
+ * --configuration-memory-mibnumber
+   
+   Default memory allocation, in MiB. Cannot be combined with instance_type.
+
+ * --configuration-vcpunumber
+   
+   Default vCPU allocation. Cannot be combined with instance_type.
+
+ * --configuration-wrangler-ssh-enabledboolean
+   
+   The configuration.wrangler_ssh.enabled field
+
+ * --configuration-wrangler-ssh-portnumber
+   
+   The configuration.wrangler_ssh.port field
+
+ * --constraints-jurisdictionstring
+   
+   Restricts placement to datacenters in the selected jurisdiction. Choose "eu",
+   "fedramp", or "us". When combined with regions, EU supports EEUR and WEUR
+   while FedRAMP and US support ENAM and WNAM.
+
+ * --constraints-regionsstring
+   
+   The constraints.regions field
+
+ * --durable-objects-namespace-idstring
+   
+   The namespace ID of the durable object namespace to use for this application.
+
+ * --durable-objects-class-namestring
+   
+   The class name of the durable object.
+
+ * --durable-objects-script-namestring
+   
+   The script name where the durable object class is defined.
+
+ * --instancesnumber
+   
+   The initial number of deployments to create.
+
+ * --max-instancesnumber
+   
+   Sets the maximum number of instances that the application can run.
+
+ * --namestringrequired
+   
+   The name for this application.
+
+ * --observability-logs-enabledboolean
+   
+   The observability.logs.enabled field
+
+ * --rollout-active-grace-periodnumber
+   
+   Grace period for active instances to stay alive before becoming eligible for
+   shutdown signal due to a rollout, in seconds. Defaults to 0.
+
+ * --scheduling-policy"default" | "durable_object"required
+   
+   Variant descriptions:
+   
+   * default: Selects a scheduler-backed application. Usedefaultwhen the
+     Containers scheduler should maintain the requested number of instances and
+     manage deployment configuration, placement, scaling, versions, and
+     rollouts.
+   * durable_object: Selects a Durable Object-managed application. Each Durable
+     Object creates and manages the lifecycle of its container instance.
+     Configure application-wide observability settings here. Deployment
+     configuration, scaling, placement constraints, versions, and rollouts do
+     not apply.
+ * --dry-runbooleandefault: false
+   
+   Validate and show what would happen without executing
+
+ * --bodystring
+   
+   Raw JSON request body (bypasses individual flags)
+
+
+CONTAINERS APPLICATIONS DELETE
+
+Deletes a single application by id.
+
+cf containers applications delete <application-id>
+
+ * <APPLICATION-ID>stringrequired
+   
+   An Application ID represents an identifier of an application.
+
+ * --dry-runbooleandefault: false
+   
+   Validate and show what would happen without executing
+
+ * --forcebooleandefault: false
+   
+   Skip confirmation (useful in scripts and CI)
+
+
+CONTAINERS APPLICATIONS EDIT
+
+Modifies a single application by id. Durable Object-managed application settings
+are published to runtime metadata without creating deployments or rollouts.
+Top-levelobservabilityfor these applications supports onlylogs.enabled. The
+supported fields depend on the existing application's scheduling policy. For
+scheduler-backed applications, changes that replace instance deployment
+configuration, including the image, require a rollout.
+
+cf containers applications edit <application-id> [options]
+
+ * <APPLICATION-ID>stringrequired
+   
+   An Application ID represents an identifier of an application.
+
+ * --configuration-authorized-keysstring
+   
+   The configuration.authorized_keys field. Provide as a JSON array of objects.
+   Shape: [{"public_key": string, "name"?: string}]. ? marks optional keys.
+
+ * --configuration-wrangler-ssh-enabledboolean
+   
+   The configuration.wrangler_ssh.enabled field
+
+ * --configuration-wrangler-ssh-portnumber
+   
+   The configuration.wrangler_ssh.port field
+
+ * --constraints-jurisdictionstring
+   
+   Restricts placement to datacenters in the selected jurisdiction. Choose "eu",
+   "fedramp", or "us". When combined with regions, EU supports EEUR and WEUR
+   while FedRAMP and US support ENAM and WNAM.
+
+ * --constraints-regionsstring
+   
+   The constraints.regions field
+
+ * --max-instancesnumber
+   
+   Maximum number of instances that an autoscaling application can run.
+
+ * --observability-logs-enabledboolean
+   
+   The observability.logs.enabled field
+
+ * --rollout-active-grace-periodnumber
+   
+   Grace period for active instances to stay alive before becoming eligible for
+   shutdown signal due to a rollout, in seconds. Defaults to 0.
+
+ * --dry-runbooleandefault: false
+   
+   Validate and show what would happen without executing
+
+ * --bodystring
+   
+   Raw JSON request body (bypasses individual flags)
+
+
+CONTAINERS APPLICATIONS GET
+
+Returns a single application by id.
+
+cf containers applications get <application-id>
+
+ * <APPLICATION-ID>stringrequired
+   
+   An Application ID represents an identifier of an application.
+
+ * --dry-runbooleandefault: false
+   
+   Validate and show what would happen without executing
+
+
+CONTAINERS APPLICATIONS INSTANCES GET
+
+Returns a container instance belonging to an application.
+
+cf containers applications instances get <instance-id> [options]
+
+ * <INSTANCE-ID>stringrequired
+   
+   A container instance ID (64-character hex Durable Object actor ID).
+
+ * --application-idstringrequired
+   
+   An Application ID represents an identifier of an application.
+
+ * --dry-runbooleandefault: false
+   
+   Validate and show what would happen without executing
+
+
+CONTAINERS APPLICATIONS INSTANCES LIST
+
+Lists container instances belonging to an application.
+
+cf containers applications instances list [options]
+
+ * --application-idstringrequired
+   
+   An Application ID represents an identifier of an application.
+
+ * --per-pagenumber
+   
+   Maximum number of instances to return per page. Defaults to 100.
+
+ * --page-tokenstring
+   
+   Opaque token from a previous response to retrieve the next page.
+
+ * --state"active" | "not-active"
+   
+   Filters instances by lifecycle state.activeincludes provisioning, running,
+   and stopping instances;not-activeincludes stopped and failed instances. When
+   omitted, all instances are returned.
+
+ * --name-prefixstring
+   
+   Filter instances by a case-sensitive name prefix, falling back to the actor
+   ID when no name is known. Keep the same prefix when using a page token.
+
+ * --dry-runbooleandefault: false
+   
+   Validate and show what would happen without executing
+
+
+CONTAINERS APPLICATIONS LIST
+
+Lists all the applications that are associated with your account.
+
+cf containers applications list [options]
+
+ * --per-pagenumber
+   
+   Maximum number of applications to return per page. Defaults to all, or 100
+   whenpage_tokenis set.
+
+ * --page-tokenstring
+   
+   Opaque token from a previous response to retrieve the next page.
+
+ * --namestring
+   
+   Filter applications by name.
+
+ * --imagestring
+   
+   Filter applications by image.
+
+ * --dry-runbooleandefault: false
+   
+   Validate and show what would happen without executing
+
+
+CONTAINERS APPLICATIONS ROLLOUTS CREATE
+
+Creates a rollout to update the application's configuration across instances
+with minimal downtime. Rollouts apply only to scheduler-backed applications
+withscheduling_policy: "default". Versions and rollouts do not apply to
+applications withscheduling_policy: "durable_object".
+
+cf containers applications rollouts create <application-id> [options]
+
+ * <APPLICATION-ID>stringrequired
+   
+   An Application ID represents an identifier of an application.
+
+ * --descriptionstringrequired
+   
+   Description of the rollout process.
+
+ * --kind"full_auto" | "full_manual"default: full_auto
+   
+   Kind of the rollout process. Defaults to "full_auto".
+   
+   * "full_auto": For rolling rollouts, starts progressing steps upon rollout
+     creation. For new_instances rollouts, advances percentage targets
+     automatically after target-version health is observed.
+   * "full_manual": Requires manually progressing each step in the rollout using
+     the UpdateRollout's action parameter.
+ * --percentagenumber
+   
+   Initial target version percentage (0-100). Version sync actively replaces
+   instances to match. Required when strategy is "new_instances" and kind is
+   "full_manual". When strategy is "new_instances" and kind is "full_auto",
+   omitted percentage starts at 10% or the smallest percentage that targets at
+   least one instance. Unused for "rolling".
+
+ * --step-percentagenumber
+   
+   Percentage of rollout to increase in each step when "steps" is absent.
+   Applicable values: 5, 10, 20, 25, 50, 100. These create rollouts with 20, 10,
+   5, 4, 2, 1 steps respectively. Only valid for "rolling" strategy.
+
+ * --stepsstring
+   
+   Steps defining the rollout process, used when "step_percentage" is absent.
+   Specify only one of "step_percentage" or "steps" when creating a rollout.
+   "steps" allow granular control over each step. Only valid for "rolling"
+   strategy. Provide as a JSON array of objects. Shape: [{"description": string,
+   "step_size": {...}}].
+
+ * --strategy"rolling" | "new_instances"required
+   
+   Strategy used for the rollout.
+   
+   * "rolling": Step-based rollout with health gates. Actively replaces
+     instances to reach each step's target percentage.
+   * "new_instances": Percentage control over version distribution. Version sync
+     actively replaces instances to match the configured percentage. The
+     "full_auto" kind advances through fixed percentage targets after
+     target-version health is observed.
+ * --target-configuration-authorized-keysstring
+   
+   The target_configuration.authorized_keys field. Provide as a JSON array of
+   objects. Shape: [{"public_key": string, "name"?: string}]. ? marks optional
+   keys.
+
+ * --target-configuration-commandstring
+   
+   The command that runs when the container starts, passed to the entrypoint.
+   You can override this at run-time. If you override only the command, it gets
+   passed to the default entrypoint specified in the image.
+
+ * --target-configuration-entrypointstring
+   
+   The entry point for the container, specifying the executable to run when the
+   container starts. You can override this at run-time. If you do, the default
+   command from the image is ignored. Specify both entrypoint and command at
+   run-time to completely replace the image defaults.
+
+ * --target-configuration-environment-variablesstring
+   
+   Container environment variables. Provide as a JSON array of objects. Shape:
+   [{"name": string, "value": string}].
+
+ * --target-configuration-imagestring
+   
+   Image url.
+
+ * --target-configuration-instance-type"lite" | "basic" | "standard-1" |
+   "standard-2" | "standard-3" | "standard-4"default: lite
+   
+   The instance type configures vCPU, memory, and disk.
+   
+   * "lite": 1/16 vCPU, 256 MiB memory, 2 GB disk
+   * "basic": 1/4 vCPU, 1 GiB memory, 4 GB disk
+   * "standard-1": 1/2 vCPU, 4 GiB memory, 8 GB disk
+   * "standard-2": 1 vCPU, 6 GiB memory, 12 GB disk
+   * "standard-3": 2 vCPU, 8 GiB memory, 16 GB disk
+   * "standard-4": 4 vCPU, 12 GiB memory, 20 GB disk
+ * --target-configuration-observability-logs-enabledboolean
+   
+   The target_configuration.observability.logs.enabled field
+
+ * --dry-runbooleandefault: false
+   
+   Validate and show what would happen without executing
+
+ * --bodystring
+   
+   Raw JSON request body (bypasses individual flags)
+
+
+CONTAINERS APPLICATIONS VERSIONS LIST
+
+Returns configuration history for applications withscheduling_policy:
+"default"and for Durable Object applications with versioning enabled.
+
+cf containers applications versions list [options]
+
+ * --application-idstringrequired
+   
+   An Application ID represents an identifier of an application.
+
+ * --dry-runbooleandefault: false
+   
+   Validate and show what would happen without executing
+
+
+CONTAINERS BUILD
+
+Build a Container image from a Dockerfile.
+
+cf containers build <path> --tag <name:tag> [--push]
+
+ * <PATH>stringrequired
+   
+   Directory containing the Dockerfile to build
+
+ * --tagstringrequired
+   
+   Name and optional tag for the built image
+
+ * --pushbooleandefault: false
+   
+   Push the built image to Cloudflare's managed registry
+
+ * --path-to-dockerstring
+   
+   Path to the Docker binary if it is not on PATH
+
+ * --dry-runbooleandefault: false
+   
+   Parse arguments and show the command without executing it
+
+
+CONTAINERS IMAGES DELETE
+
+Delete an image tag in the Cloudflare managed registry.
+
+cf containers images delete <image:tag> [--force]
+
+ * <IMAGE>stringrequired
+   
+   Image and tag to delete, of the form IMAGE:TAG
+
+ * --forcebooleandefault: false
+   
+   Skip the deletion confirmation prompt
+
+ * --dry-runbooleandefault: false
+   
+   Parse arguments and show the command without executing it
+
+
+CONTAINERS IMAGES LIST
+
+List images in the Cloudflare managed registry.
+
+cf containers images list [--filter <regex>]
+
+ * --filterstring
+   
+   Regex to filter repository names
+
+ * --dry-runbooleandefault: false
+   
+   Parse arguments and show the command without executing it
+
+
+CONTAINERS IMAGES PREPARE
+
+Idempotently starts or observes preparation of the runtime artifacts required to
+run one digest-pinned managed container image on Cloudflare's network. Returns
+202 while durable preparation continues and 200 when the image is ready or
+preparation has reached a terminal error.
+
+cf containers images prepare [options]
+
+ * --imagestringrequired
+   
+   Image url.
+
+ * --dry-runbooleandefault: false
+   
+   Validate and show what would happen without executing
+
+ * --bodystring
+   
+   Raw JSON request body (bypasses individual flags)
+
+
+CONTAINERS PUSH
+
+Push an existing local Docker image to Cloudflare's managed registry.
+
+cf containers push --tag <name:tag>
+
+ * --tagstringrequired
+   
+   Tag of the local image to push
+
+ * --path-to-dockerstring
+   
+   Path to the Docker binary if it is not on PATH
+
+ * --dry-runbooleandefault: false
+   
+   Parse arguments and show the command without executing it
+
+
+CONTAINERS REGISTRIES CREATE
+
+Registers credentials for a supported private external image registry so
+Containers can pull images from it. This endpoint does not create a registry or
+upload an image. Public Docker Hub images and images in the Cloudflare managed
+registry do not require this configuration. Refer toImage management
+[https://developers.cloudflare.com/containers/platform-details/image-management/]for
+supported registries and instructions for storing registry credentials.
+
+cf containers registries create [options]
+
+ * --auth-private-credential-secret-namestringrequired
+   
+   Name of the secret within the store.
+
+ * --auth-private-credential-store-idstringrequired
+   
+   Identifier of the Secrets Store containing the secret.
+
+ * --auth-public-credentialstringrequired
+   
+   The non-secret part of the registry credential: an AWS access key ID for ECR,
+   a username for Docker Hub, or a service account email for Google Artifact
+   Registry.
+
+ * --domainstringrequired
+   
+   Hostname of the private registry, without a scheme or image path. Supported
+   hostnames aredocker.io, AWS ECR hostnames, and Google Artifact
+   Registry*-docker.pkg.devhostnames.
+
+ * --is-publicboolean
+   
+   Omit this field or set it tofalse. Public Docker Hub images do not require
+   registry configuration and cannot be added with this endpoint.
+
+ * --kind"ECR" | "DockerHub" | "GAR"required
+   
+   Registry provider. This must matchdomain:DockerHubfordocker.io,ECRfor AWS
+   ECR, orGARfor Google Artifact Registry.
+
+ * --dry-runbooleandefault: false
+   
+   Validate and show what would happen without executing
+
+ * --bodystring
+   
+   Raw JSON request body (bypasses individual flags)
+
+
+CONTAINERS REGISTRIES CREDENTIALS GENERATE
+
+Generates credentials for accessing a configured container image registry.
+
+cf containers registries credentials generate <domain> [options]
+
+ * <DOMAIN>stringrequired
+   
+   The domain to get credentials for.
+
+ * --expiration-minutesnumber
+   
+   The number of minutes Cloudflare managed registry credentials stay valid.
+   Required for managed registries and must remain positive. Cloudflare ignores
+   this value for external registries.
+
+ * --permissionsstring
+   
+   The permissions for Cloudflare managed registry credentials. Required for
+   managed registries. Cloudflare ignores this value for external registries.
+
+ * --dry-runbooleandefault: false
+   
+   Validate and show what would happen without executing
+
+ * --bodystring
+   
+   Raw JSON request body (bypasses individual flags)
+
+
+CONTAINERS REGISTRIES DELETE
+
+Delete a registry from the account, this will prevent Containers from pulling
+images from the registry.
+
+cf containers registries delete <domain>
+
+ * <DOMAIN>stringrequired
+   
+   The domain to delete.
+
+ * --dry-runbooleandefault: false
+   
+   Validate and show what would happen without executing
+
+ * --forcebooleandefault: false
+   
+   Skip confirmation (useful in scripts and CI)
+
+
+CONTAINERS REGISTRIES LIST
+
+Get the list of configured registries in the account.
+
+cf containers registries list
+
+ * --dry-runbooleandefault: false
+   
+   Validate and show what would happen without executing
+
+
+CONTAINERS SNAPSHOTS DELETE
+
+Deletes a snapshot and its data from the managed registry it was saved in. Some
+snapshots can't be deleted while other snapshots are built on them, and no
+snapshot can be deleted while a container lazy loads it. A large snapshot may
+take longer than one request to delete. The request then answers 202 and the
+deletion continues on its own; repeating the request reports its progress and
+can speed it up. A 404 after a 202 means the deletion finished.
+
+cf containers snapshots delete <snapshot-id> [options]
+
+ * <SNAPSHOT-ID>stringrequired
+   
+   The ID of a snapshot.
+
+ * --jurisdiction"eu" | "fedramp" | "us"
+   
+   The jurisdiction of the managed registry that holds the snapshot. Without it,
+   the snapshot is deleted from the default managed registry.
+
+ * --dry-runbooleandefault: false
+   
+   Validate and show what would happen without executing
+
+ * --forcebooleandefault: false
+   
+   Skip confirmation (useful in scripts and CI)
+
+
+CONTAINERS SNAPSHOTS GET
+
+Returns a snapshot from the managed registry it was saved in.
+
+cf containers snapshots get <snapshot-id> [options]
+
+ * <SNAPSHOT-ID>stringrequired
+   
+   The ID of a snapshot.
+
+ * --jurisdiction"eu" | "fedramp" | "us"
+   
+   The jurisdiction of the managed registry that holds the snapshot. Without it,
+   the default managed registry is read.
+
+ * --dry-runbooleandefault: false
+   
+   Validate and show what would happen without executing
+
+
+CONTAINERS SNAPSHOTS LIST
+
+Lists the account's snapshots in a managed registry, by application and newest
+first within each. A new snapshot can take up to a minute to appear, and a
+deleted one to disappear.
+
+cf containers snapshots list [options]
+
+ * --application-idstring
+   
+   Only list the snapshots of this application.
+
+ * --per-pagenumber
+   
+   Maximum number of snapshots to return. Defaults to 100.
+
+ * --page-tokenstring
+   
+   Opaque token from a previous response to retrieve the next page.
+
+ * --jurisdiction"eu" | "fedramp" | "us"
+   
+   The jurisdiction of the managed registry to list. Without it, the default
+   managed registry is listed.
+
+ * --dry-runbooleandefault: false
+   
+   Validate and show what would happen without executing
+
+
+CONTAINERS SSH
+
+SSH into a container.
+
+cf containers ssh <id> [--stdio] [-- <command...>]
+
+ * <ID>stringrequired
+   
+   ID of the container instance
+
+ * [SSH-COMMAND]string
+   
+   Command and arguments to run in the container
+
+ * --stdioboolean
+   
+   Proxy SSH traffic over stdin/stdout
+
+ * --dry-runbooleandefault: false
+   
+   Parse arguments and show the command without executing it
+
+
+CONTAINERS USAGE
+
+Get current live resource usage and maximum limits for your account. Usage
+includes active and assigned instances.
+
+cf containers usage
+
+ * --dry-runbooleandefault: false
+   
+   Validate and show what would happen without executing
+
+
+BUILD
+
+./wrangler-containers.txt
+
+Build a Container image from a Dockerfile.
+
+wrangler containers build <PATH> --tag <TAG> [OPTIONS]
+
+ * PATHstringrequired
+   * Path for the directory containing the Dockerfile to build.
+ * -t, --tagstringrequired
+   * Name and optionally a tag (format: "name:tag").
+ * --path-to-dockerstringoptional
+   * Path to your docker binary if it's not on$PATH.
+   * Default: "docker"
+ * -p, --pushbooleanoptional
+   * Push the built image to Cloudflare's managed registry.
+   * Default: false
+
+
+DELETE
+
+./wrangler-containers.txt
+
+Delete a Container (application).
+
+wrangler containers delete <CONTAINER_ID> [OPTIONS]
+
+ * CONTAINER_IDstringrequired
+   * The ID of the Container to delete.
+
+
+IMAGES
+
+./wrangler-containers.txt
+
+Perform operations on images in your containers registry.
+
+IMAGES LIST
+
+./wrangler-containers.txt
+
+List images in your containers registry.
+
+wrangler containers images list [OPTIONS]
+
+ * --filterstringoptional
+   * Regex to filter results.
+ * --jsonbooleanoptional
+   * Return output as clean JSON.
+   * Default: false
+
+IMAGES DELETE
+
+./wrangler-containers.txt
+
+Remove an image from your containers registry.
+
+wrangler containers images delete <IMAGE> [OPTIONS]
+
+ * IMAGEstringrequired
+   * Image to delete of the formIMAGE:TAG
+
+
+REGISTRIES
+
+./wrangler-containers.txt
+
+Configure and view registries available to your container.Read more
+[https://developers.cloudflare.com/containers/guides/image-management/#using-amazon-ecr-container-images]about
+our currently supported external registries.
+
+REGISTRIES LIST
+
+./wrangler-containers.txt
+
+List registries your containers are able to use.
+
+wrangler containers registries list [OPTIONS]
+
+ * --jsonbooleanoptional
+   * Return output as clean JSON.
+   * Default: false
+
+REGISTRIES CONFIGURE
+
+./wrangler-containers.txt
+
+Configure a new registry for your account.
+
+wrangler containers registries configure <DOMAIN> [OPTIONS]
+
+ * DOMAINstringrequired
+   * Domain to configure for the registry.
+ * --dockerhub-usernamestringoptional
+   * The Docker Hub username to authenticate with. Use with thedocker.iodomain.
+     The secret is a Docker Hub personal access token.
+ * --aws-access-key-idstringoptional
+   * The AWS access key ID to authenticate with. Use with an Amazon ECR domain.
+     The secret is the matching AWS secret access key.
+ * --gar-emailstringoptional
+   * The Google service account email to authenticate with. Use with
+     a*-docker.pkg.devdomain.
+ * --secret-store-idstringoptional
+   * The ID of the secret store to use to store the registry credentials
+ * --secret-namestringoptional
+   * The name Wrangler should store the registry credentials under
+
+The credential flags are mutually exclusive. Use the one that matches the
+registry you are configuring.
+
+When run interactively, wrangler will prompt you for your secret and store it in
+Secrets Store. To run non-interactively, you can send your secret value to
+wrangler through stdin to have the secret created for you.
+
+REGISTRIES DELETE
+
+./wrangler-containers.txt
+
+Remove a registry configuration from your account.
+
+wrangler containers registries delete <DOMAIN> [OPTIONS]
+
+ * DOMAINstringrequired
+   * domain of the registry to delete
+
+REGISTRIES CREDENTIALS
+
+./wrangler-containers.txt
+
+Generate temporary credentials to push or pull images from the Cloudflare
+managed registry (registry.cloudflare.com).
+
+wrangler containers registries credentials [OPTIONS]
+
+ * --pushbooleanoptional
+   * Generate credentials with push permission.
+ * --pullbooleanoptional
+   * Generate credentials with pull permission.
+ * --expiration-minutesnumberoptional
+   * How long the credentials should be valid for (in minutes).
+   * Default: 15
+
+At least one of--pushor--pullmust be specified.
+
+
+INFO
+
+./wrangler-containers.txt
+
+Get information about a specific Container, including top-level details and a
+list of instances.
+
+wrangler containers info <CONTAINER_ID> [OPTIONS]
+
+ * CONTAINER_IDstringrequired
+   * The ID of the Container to get information about.
+
+
+INSTANCES
+
+./wrangler-containers.txt
+
+List all Container instances for a given application. Displays instance ID,
+name, state, location, version, and creation time.
+
+In interactive mode, results are paginated. PressEnterto load the next page
+orEsc/qto stop. In non-interactive environments (for example, when piping output
+or running in CI), all pages are fetched automatically.
+
+Use the--jsonflag to return output as a flat JSON array. Each element contains
+the fieldsid,name,state,location,version, andcreated. This is also the default
+output format in non-interactive environments.
+
+wrangler containers instances <APPLICATION_ID> [OPTIONS]
+
+ * APPLICATION_IDstringrequired
+   * The UUID of the application to list instances for. Usewrangler containers
+     listto find application IDs.
+ * --per-pagenumberoptional
+   * Number of instances per page.
+   * Default: 25
+ * --jsonbooleanoptional
+   * Return output as clean JSON.
+   * Default: false
+
+For example, to list instances for an application:
+
+wrangler containers instances 12345678-abcd-1234-abcd-123456789abc
+
+INSTANCE                              NAME        STATE          LOCATION  VERSION  CREATEDa1b2c3d4-e5f6-7890-abcd-ef1234567890  worker-12   running        sfo06     3        2025-06-01T12:00:00Zb2c3d4e5-f6a7-8901-bcde-f12345678901  worker-47   provisioning   iad01     2        2025-06-01T13:00:00Z
+
+To get the same data as JSON:
+
+wrangler containers instances 12345678-abcd-1234-abcd-123456789abc --json
+
+[	{		"id": "a1b2c3d4-e5f6-7890-abcd-ef1234567890",		"name": "worker-12",		"state": "running",		"location": "sfo06",		"version": 3,		"created": "2025-06-01T12:00:00Z"	}]
+
+
+LIST
+
+./wrangler-containers.txt
+
+List the Containers in your account.
+
+wrangler containers list [OPTIONS]
+
+
+PUSH
+
+./wrangler-containers.txt
+
+Push a tagged image to a Cloudflare managed registry, which is automatically
+integrated with your account.
+
+wrangler containers push <TAG> [OPTIONS]
+
+ * TAGstringrequired
+   * The name and tag of the container image to push.
+ * --path-to-dockerstringoptional
+   * Path to your docker binary if it's not on$PATH.
+   * Default: "docker"
+
+
+SSH
+
+./wrangler-containers.txt
+
+Open a shell in a running Container instance. Refer toSSH
+[https://developers.cloudflare.com/containers/guides/ssh/]for configuration
+details.
+
+wrangler containers ssh <INSTANCE_ID> [OPTIONS]
+
+You can also specify a command to run, instead of the default shell. For
+example:
+
+wrangler containers ssh <INSTANCE_ID> -- ls -al
+
+Wrangler runs the command directly, not through a shell. To use shell syntax,
+runsh -c. Wrangler exits with the exit code of the remote command.
+
+ * INSTANCE_IDstringrequired
+   * The ID of the Container instance to connect to.
+ * -t, --ttybooleanoptional
+   * Allocate a pseudo-terminal (PTY). By default, Wrangler allocates one when
+     standard input and standard output are terminals. Pass--no-ttyto never
+     allocate one.
+ * --stdiobooleanoptional
+   * Proxy SSH traffic over standard input and standard output. Use this to run
+     Wrangler as an OpenSSHProxyCommand. Refer toConnect with OpenSSH
+     [https://developers.cloudflare.com/containers/guides/ssh/#connect-with-openssh].
+
+PreviousCertificates [./wrangler-certificates.txt]NextD1 [./wrangler-d1-3.txt]
+
+Was this helpful?
+
+YesNo
+Edit page
+[https://github.com/cloudflare/cloudflare-docs/edit/production/src/content/docs/workers/wrangler/commands/containers.mdx]Report
+issue [https://github.com/cloudflare/cloudflare-docs/issues/new/choose]

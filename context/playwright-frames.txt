@@ -1,0 +1,73 @@
+* 
+ * Guides
+ * Frames
+
+On this page
+
+
+FRAMES
+
+
+INTRODUCTION ./playwright-frames.txt
+
+APage [https://playwright.dev/docs/api/class-page]can have one or moreFrame
+[https://playwright.dev/docs/api/class-frame]objects attached to it. Each page
+has a main frame and page-level interactions (likeclick) are assumed to operate
+in the main frame.
+
+A page can have additional frames attached with theiframeHTML tag. These frames
+can be accessed for interactions inside the frame.
+
+
+                    
+// Locate element inside frame
+
+                    
+const username =await page.frameLocator('.frame-class').getByLabel('User Name');
+
+                    
+await username.fill('John');
+
+
+
+
+FRAME OBJECTS ./playwright-frames.txt
+
+One can access frame objects using thepage.frame()
+[https://playwright.dev/docs/api/class-page#page-frame]API:
+
+
+                    
+// Get frame using the frame's name attribute
+
+                    
+const frame = page.frame('frame-login');
+
+                    
+
+
+                    
+// Get frame using frame's URL
+
+                    
+const frame = page.frame({url:/.*domain.*/});
+
+                    
+
+
+                    
+// Interact with the frame
+
+                    
+await frame.fill('#username-input','John');
+
+
+
+Previous
+Extensibility
+[./playwright-extensibility.txt]
+Next
+Handles
+[./playwright-handles.txt]
+ * Introduction [./playwright-frames.txt]
+ * Frame objects [./playwright-frames.txt]

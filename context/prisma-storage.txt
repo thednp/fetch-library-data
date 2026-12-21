@@ -1,0 +1,124 @@
+Storage
+Copy
+
+
+STORAGE
+
+S3-compatible object-store buckets that live inside your Prisma project.
+
+Object Store buckets are S3-compatible file storage that lives inside a Prisma
+project, next to its Prisma Postgres databases and Compute apps. You manage
+buckets from theConsole
+[https://console.prisma.io/?utm_source=docs&utm_medium=content&utm_content=storage],
+theCLI [https://www.prisma.io/docs/cli/bucket], or theREST API
+[https://www.prisma.io/docs/rest-api/endpoints/buckets/get-buckets]; your app
+reads and writes objects with any S3 client or SDK.
+
+A bucket belongs to a project. At creation you can associate it with a branch
+(by branch ID or git branch name); omit both and it attaches to the project's
+default branch. Projects start with no buckets.
+
+
+NAMES [./prisma-storage.txt]
+
+A bucket has two names:
+
+ 1. A display name you choose (1-100 characters, auto-generated when omitted).
+    It appears in the Console, CLI, and API.
+ 2. A provider-assigned S3 bucket name, returned asproviderNameby the API and
+    asbucketNamewith new access keys. This is the value S3 clients use. It is
+    opaque and never derived from the display name.
+
+There is no rename: the API has no update endpoint for buckets.
+
+
+ACCESS KEYS [./prisma-storage.txt]
+
+Access is through bucket-scoped access keys. A key has a role,readorread_write;
+a write with areadkey fails withAccessDenied. Keys are scoped to their bucket
+only: a leaked key cannot reach any other bucket.
+
+Creating a key returns everything an S3 client
+needs:accessKeyId,secretAccessKey,endpoint, andbucketName. ThesecretAccessKeyis
+returned exactly once and never stored; copy it immediately. If you lose it,
+revoke the key and create a new one. Deleting a key revokes it immediately.
+
+Use theendpointvalue returned with the key rather than hardcoding a host.
+
+
+USING A BUCKET FROM YOUR APP [./prisma-storage.txt]
+
+Any S3 client or SDK works. OnPrisma Compute [./prisma-compute.txt], Bun's
+built-in S3 client readsS3_ENDPOINT,S3_BUCKET,S3_ACCESS_KEY_ID,
+andS3_SECRET_ACCESS_KEYfrom the environment, so uploads and presigned GET URLs
+work with no explicit client configuration. SeeObject storage on Compute
+[https://www.prisma.io/docs/compute/object-storage]for a worked example,
+andObject storage in Composer
+[https://www.prisma.io/docs/composer/object-storage]for the
+declarativebucket()resource with local stand-in buckets indev. For using buckets
+during development, seeLocal storage
+[https://www.prisma.io/docs/local-development/storage].
+
+
+MANAGING BUCKETS [./prisma-storage.txt]
+
+From the CLI (see thebucketreference [https://www.prisma.io/docs/cli/bucket]for
+details):
+
+
+npm
+
+pnpm
+
+yarn
+
+bun
+
+npx prisma bucket create --name my-bucketnpx prisma bucket key create <bucket-id>
+
+
+
+
+
+COMMAND                                  PURPOSE
+bucket list                              List object-store buckets
+bucket create                            Create a bucket (--namesets the display name)
+bucket delete <bucket-id>                Delete a bucket and all its access keys
+bucket key list <bucket-id>              List access keys for a bucket
+bucket key create <bucket-id>            Create an access key and print its one-time credentials
+bucket key delete <bucket-id> <key-id>   Revoke and delete an access key
+
+TheREST API
+[https://www.prisma.io/docs/rest-api/endpoints/buckets/get-buckets]exposes the
+same operations: list, create, get, and delete buckets, and list, create, and
+delete access keys. Bucket creation is synchronous; the response comes back
+with"status": "ready". The Prisma MCP server also carries bucket tools
+(list_object_store_buckets,create_object_store_bucket,delete_object_store_bucket,create_object_store_bucket_key,delete_object_store_bucket_key)
+for AI agents.
+
+In the Console, each bucket has a file browser with upload, download, and
+per-object delete, a keys page with a reveal-once credentials dialog, and a
+settings page for deletion with type-the-name confirmation.
+
+
+DELETING A BUCKET [./prisma-storage.txt]
+
+Deleting a bucket permanently removes the bucket, all objects stored in it, and
+all its access keys in one call. It succeeds on a non-empty bucket and cannot be
+undone.
+
+For how deletes, key revocation, consistency, and conditional writes behave,
+seeBucket behavior [https://www.prisma.io/docs/storage/behavior].
+
+
+PRICING [./prisma-storage.txt]
+
+Bucket pricing and plan limits are not published yet.
+
+Bucket behaviorRegions, consistency, conditional writes, S3 compatibility, key
+revocation, and deletion semantics for Object Store buckets.
+[https://www.prisma.io/docs/storage/behavior]
+Edit this page on GitHub
+[https://github.com/prisma/docs/edit/main/apps/docs/content/docs/storage/index.mdx]
+
+Updated

@@ -1,0 +1,92 @@
+X-MODELABLE
+
+x-modelableallows you to expose Alpine state as the target of
+thex-modeldirective.
+
+Here's a simple example of usingx-modelableto expose a variable for binding
+withx-model.
+
+
+      
+<divx-data="{ number: 5 }">
+      
+    <divx-data="{ count: 0 }"x-modelable="count"x-model="number">
+      
+        <button @click="count++">Increment</button>
+      
+    </div>
+      
+ 
+      
+    Number: <spanx-text="number"></span>
+      
+</div>
+
+
+Increment
+Number:
+
+As you can see the outer scope property "number" is now bound to the inner scope
+property "count".
+
+Typically this feature would be used in conjunction with a backend templating
+framework like Laravel Blade. It's useful for abstracting away Alpine components
+into backend templates and exposing state to the outside throughx-modelas if it
+were a native input.
+
+
+SUPPORTED VALUES
+
+x-modelablekeeps its inner and outer state independent by cloning values as
+JSON. It is therefore intended for JSON-compatible state such as strings,
+numbers, booleans,null, arrays, and plain objects containing those values.
+
+Browser objects and other state that cannot be represented as JSON won't cross
+this boundary intact. For example, aFileloses properties such as its name, size,
+and type. The same limitation applies to values such asFileList,Map,Set,Date,
+class instances, and DOM nodes.
+
+For a custom input that produces one of these values, omitx-modelableanddispatch
+aninputevent [./alpinejs-dispatch.txt]instead.x-modelreads the value directly
+from the event without cloning it:
+
+
+      
+<divx-data="{ files: [] }">
+      
+    <divx-model="files">
+      
+        <input
+      
+type="file"
+      
+multiple
+      
+            @change="$dispatch('input', Array.from($event.target.files))"
+      
+        >
+      
+    </div>
+      
+ 
+      
+    <templatex-for="file in files" :key="file.name">
+      
+        <px-text="file.name"></p>
+      
+    </template>
+      
+</div>
+
+
+Ecosystem sponsor
+
+Postmark delivers your app's transactional and broadcast email fast, with
+industry-leading deliverability and the tools developers need to see exactly
+what happened to every message.
+
+postmarkapp.com → [https://postmarkapp.com]
+← x-model [./alpinejs-model.txt]
+x-for → [./alpinejs-for.txt]
+
+Code highlighting provided byTorchlight [https://torchlight.dev]

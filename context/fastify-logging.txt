@@ -1,0 +1,283 @@
+version
+latest
+(v5.12.8)v5.12.8v5.11.3v5.10.0v5.9.0v5.8.5v5.7.4v5.6.2v5.5.0v5.4.0v5.3.3v5.2.2v5.1.0v5.0.0v4.29.1v3.29.5
+Search⌘K
+
+Overview
+
+ * Introduction [./fastify-latest.txt]
+
+Guides
+
+ * Guides [./fastify-guides.txt]
+ * Getting Started [./fastify-getting-started.txt]
+ * Recommendations [./fastify-recommendations.txt]
+ * Database [./fastify-database.txt]
+ * Testing [./fastify-testing.txt]
+ * How to write a good plugin [./fastify-write-plugin.txt]
+ * Should you use Fastify in a serverless platform? [./fastify-serverless.txt]
+ * V5 Migration Guide [./fastify-migration-guide-v5.txt]
+ * V4 Migration Guide [./fastify-migration-guide-v4.txt]
+ * V3 Migration Guide [./fastify-migration-guide-v3.txt]
+ * Benchmarking [./fastify-benchmarking.txt]
+ * Detecting When Clients Abort [./fastify-detecting-when-clients-abort.txt]
+ * Fluent Schema [./fastify-fluent-schema.txt]
+ * History behind prototype poisoning [./fastify-prototype-poisoning.txt]
+ * Ecosystem [./fastify-ecosystem.txt]
+ * Contributing To Fastify [./fastify-contributing.txt]
+ * Fastify Style Guide [./fastify-style-guide.txt]
+ * Delay Accepting Requests [./fastify-delay-accepting-requests.txt]
+ * How to write your own type provider [./fastify-write-type-provider.txt]
+ * The hitchhiker's guide to plugins [./fastify-plugins-guide.txt]
+
+Reference
+
+ * Reference [./fastify-reference.txt]
+ * Content-Type Parser [./fastify-contenttypeparser.txt]
+ * Decorators [./fastify-decorators.txt]
+ * Encapsulation [./fastify-encapsulation.txt]
+ * Errors [./fastify-errors.txt]
+ * Factory [./fastify-server.txt]
+ * Hooks [./fastify-hooks.txt]
+ * HTTP/2 [./fastify-http2.txt]
+ * Lifecycle [./fastify-lifecycle.txt]
+ * Logging [./fastify-logging.txt]
+ * Long Term Support [./fastify-lts.txt]
+ * Middleware [./fastify-middleware.txt]
+ * Plugins [./fastify-plugins.txt]
+ * Reply [./fastify-reply.txt]
+ * Request [./fastify-request.txt]
+ * Routes [./fastify-routes.txt]
+ * Technical Principles [./fastify-principles.txt]
+ * Type Providers [./fastify-type-providers.txt]
+ * TypeScript [./fastify-typescript.txt]
+ * Validation and Serialization [./fastify-validation-and-serialization.txt]
+ * Warnings [./fastify-warnings.txt]
+
+Select documentation version
+latest
+(v5.12.8)v5.12.8v5.11.3v5.10.0v5.9.0v5.8.5v5.7.4v5.6.2v5.5.0v5.4.0v5.3.3v5.2.2v5.1.0v5.0.0v4.29.1v3.29.5
+Search
+Navigation
+
+Overview
+
+ * Introduction [./fastify-latest.txt]
+
+Guides
+
+ * Guides [./fastify-guides.txt]
+ * Getting Started [./fastify-getting-started.txt]
+ * Recommendations [./fastify-recommendations.txt]
+ * Database [./fastify-database.txt]
+ * Testing [./fastify-testing.txt]
+ * How to write a good plugin [./fastify-write-plugin.txt]
+ * Should you use Fastify in a serverless platform? [./fastify-serverless.txt]
+ * V5 Migration Guide [./fastify-migration-guide-v5.txt]
+ * V4 Migration Guide [./fastify-migration-guide-v4.txt]
+ * V3 Migration Guide [./fastify-migration-guide-v3.txt]
+ * Benchmarking [./fastify-benchmarking.txt]
+ * Detecting When Clients Abort [./fastify-detecting-when-clients-abort.txt]
+ * Fluent Schema [./fastify-fluent-schema.txt]
+ * History behind prototype poisoning [./fastify-prototype-poisoning.txt]
+ * Ecosystem [./fastify-ecosystem.txt]
+ * Contributing To Fastify [./fastify-contributing.txt]
+ * Fastify Style Guide [./fastify-style-guide.txt]
+ * Delay Accepting Requests [./fastify-delay-accepting-requests.txt]
+ * How to write your own type provider [./fastify-write-type-provider.txt]
+ * The hitchhiker's guide to plugins [./fastify-plugins-guide.txt]
+
+Reference
+
+ * Reference [./fastify-reference.txt]
+ * Content-Type Parser [./fastify-contenttypeparser.txt]
+ * Decorators [./fastify-decorators.txt]
+ * Encapsulation [./fastify-encapsulation.txt]
+ * Errors [./fastify-errors.txt]
+ * Factory [./fastify-server.txt]
+ * Hooks [./fastify-hooks.txt]
+ * HTTP/2 [./fastify-http2.txt]
+ * Lifecycle [./fastify-lifecycle.txt]
+ * Logging [./fastify-logging.txt]
+ * Long Term Support [./fastify-lts.txt]
+ * Middleware [./fastify-middleware.txt]
+ * Plugins [./fastify-plugins.txt]
+ * Reply [./fastify-reply.txt]
+ * Request [./fastify-request.txt]
+ * Routes [./fastify-routes.txt]
+ * Technical Principles [./fastify-principles.txt]
+ * Type Providers [./fastify-type-providers.txt]
+ * TypeScript [./fastify-typescript.txt]
+ * Validation and Serialization [./fastify-validation-and-serialization.txt]
+ * Warnings [./fastify-warnings.txt]
+
+On this page
+ * Logging [./fastify-logging.txt]
+ * Enable Logging [./fastify-logging.txt]
+ * Usage [./fastify-logging.txt]
+ * Advanced Logger Configuration [./fastify-logging.txt]
+ * Using Custom Loggers [./fastify-logging.txt]
+ * Log Redaction [./fastify-logging.txt]
+
+docs [./fastify-latest.txt]latest/Reference/Logging
+
+
+
+LOGGING
+
+
+ENABLE LOGGING
+
+Logging is disabled by default. Enable it by passing{ logger: true }or{ logger:
+{ level: 'info' } }when creating a Fastify instance. Note that if the logger is
+disabled, it cannot be enabled at runtime.abstract-logging
+[https://www.npmjs.com/package/abstract-logging]is used for this purpose.
+
+As Fastify is focused on performance, it usespino
+[https://github.com/pinojs/pino]as its logger, with the default log level set
+to'info'when enabled.
+
+The log level can be set per-route. Seethe routes documentation
+[./fastify-routes.txt].
+
+BASIC LOGGING SETUP
+
+The following enables the production JSON logger:
+
+const fastify = require('fastify')({  logger: true})
+
+ENVIRONMENT-SPECIFIC CONFIGURATION
+
+Enabling the logger for local development, production, and test environments
+requires additional configuration:
+
+const envToLogger = {  development: {    transport: {      target: 'pino-pretty',      options: {        translateTime: 'HH:MM:ss Z',        ignore: 'pid,hostname',      },    },  },  production: true,  test: false,}const fastify = require('fastify')({  logger: envToLogger[environment] ?? true // defaults to true if no matching environment is found})
+
+> ⚠ Warning:pino-prettyneeds to be installed as a dev dependency. It is not
+> included by default for performance reasons.
+
+
+USAGE
+
+The logger can be used in route handlers as follows:
+
+fastify.get('/', options, function (request, reply) {  request.log.info('Some info about the current request')  reply.send({ hello: 'world' })})
+
+To log outside route handlers, use the logger available on the Fastify instance:
+
+fastify.log.info('Something important happened!')
+
+PASSING LOGGER OPTIONS
+
+To pass options to the logger, provide them to Fastify. See thePino
+documentation [https://github.com/pinojs/pino/blob/main/docs/api.md#options]for
+the full list of available options. To specify a file destination, use:
+
+const fastify = require('fastify')({  logger: {    level: 'info',    file: '/path/to/file' // Uses pino.destination()  }})fastify.get('/', options, function (request, reply) {  request.log.info('Some info about the current request')  reply.send({ hello: 'world' })})
+
+To pass a custom stream to the Pino instance, add astreamfield to the logger
+object:
+
+const split = require('split2')const stream = split(JSON.parse)const fastify = require('fastify')({  logger: {    level: 'info',    stream: stream  }})
+
+
+ADVANCED LOGGER CONFIGURATION
+
+
+
+REQUEST ID TRACKING
+
+By default, Fastify adds an ID to every request for easier tracking. If
+therequestIdHeaderoption is set and the corresponding header is present, its
+value is used; otherwise, a new incremental ID is generated. See the Fastify
+factory optionsrequestIdHeader [./fastify-server.txt]andgenReqId
+[./fastify-server.txt]for customization options.
+
+> ⚠ Warning: EnablingrequestIdHeaderallows callers to setreqIdto an arbitrary
+> value. No validation is performed on the header value.
+
+SERIALIZERS
+
+The default logger uses standard serializers for objects withreq,res,
+anderrproperties. Thereqobject is the FastifyRequest
+[./fastify-request.txt]object, and theresobject is the FastifyReply
+[./fastify-reply.txt]object. This behavior can be overridden with custom
+serializers.
+
+const fastify = require('fastify')({  logger: {    serializers: {      req (request) {        return { url: request.url }      }    }  }})
+
+> ⚠ Warning: Logging response headers may expose sensitive data, including
+> authentication data, and may violate privacy regulations. Uselog redaction
+> [./fastify-logging.txt]to remove sensitive information. The following example
+> is for demonstration purposes only:
+
+const fastify = require('fastify')({  logger: {    transport: {      target: 'pino-pretty'    },    serializers: {      res (reply) {        // The default        return {          statusCode: reply.statusCode        }      },      req (request) {        return {          method: request.method,          url: request.url,          path: request.routeOptions.url,          parameters: request.params,          headers: request.headers        }      }    }  }})
+
+> ℹ️ Note: In some cases, theReply [./fastify-reply.txt]object passed to
+> theresserializer cannot be fully constructed. When writing a
+> customresserializer, verify that any properties other thanstatusCodeexist
+> onreplybefore accessing them. For example, verify the existence
+> ofgetHeadersbefore calling it:
+
+const fastify = require('fastify')({  logger: {    transport: {      target: 'pino-pretty'    },    serializers: {      res (reply) {        // The default        return {          statusCode: reply.statusCode,          headers: typeof reply.getHeaders === 'function'            ? reply.getHeaders()            : {}        }      },    }  }})
+
+> ℹ️ Note: The body cannot be serialized inside thereqserializer because the
+> request is serialized when the child logger is created. At that time, the body
+> is not yet parsed.
+
+To logreq.body, use thepreHandlerhook:
+
+app.addHook('preHandler', function (req, reply, done) {  if (req.body) {    req.log.info({ body: req.body }, 'parsed body')  }  done()})
+
+> ℹ️ Note: Ensure serializers never throw errors, as this can cause the Node.js
+> process to exit. See thePino documentation
+> [https://getpino.io/#/docs/api?id=opt-serializers]for more information.
+
+Any logger other than Pino will ignore theserializersoption.
+
+
+USING CUSTOM LOGGERS
+
+A custom logger instance can be supplied by passing it asloggerInstance. The
+logger must conform to the Pino interface with the following:
+
+ * Methods:info,error,debug,fatal,warn,trace,silent,child
+ * Properties:level(string)
+
+Example:
+
+const log = require('pino')({ level: 'info' })const fastify = require('fastify')({ loggerInstance: log })log.info('does not have request information')fastify.get('/', function (request, reply) {  request.log.info('includes request information, but is the same logger instance as `log`')  reply.send({ hello: 'world' })})
+
+The logger instance for the current request is available in every part of
+thelifecycle [./fastify-lifecycle.txt].
+
+
+LOG REDACTION
+
+Pino [https://getpino.io]supports low-overhead log redaction for masking values
+of specific properties in recorded logs. For example, log all HTTP headers
+except theAuthorizationheader for security:
+
+const fastify = Fastify({  logger: {    stream: stream,    redact: ['req.headers.authorization'],    level: 'info',    serializers: {      req (request) {        return {          method: request.method,          url: request.url,          headers: request.headers,          host: request.host,          remoteAddress: request.ip,          remotePort: request.socket.remotePort        }      }    }  }})
+
+See thePino redaction documentation [https://getpino.io/#/docs/redaction]for
+more details.
+
+← Previous
+Lifecycle
+[./fastify-lifecycle.txt] Next →
+Long Term Support
+[./fastify-lts.txt]
+Reading time 5 min read
+View as Markdown [https://fastify.dev/docs/latest/Reference/Logging.md]
+Contribute Edit this page
+[https://github.com/fastify/fastify/edit/main/docs/Reference/Logging.md]
+
+On this page
+
+ * Logging [./fastify-logging.txt]
+ * Enable Logging [./fastify-logging.txt]
+ * Usage [./fastify-logging.txt]
+ * Advanced Logger Configuration [./fastify-logging.txt]
+ * Using Custom Loggers [./fastify-logging.txt]
+ * Log Redaction [./fastify-logging.txt]

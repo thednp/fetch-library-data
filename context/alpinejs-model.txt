@@ -1,0 +1,457 @@
+X-MODEL
+
+x-modelallows you to bind the value of an input element to Alpine data.
+
+Here's a simple example of usingx-modelto bind the value of a text field to a
+piece of data in Alpine.
+
+
+      
+<divx-data="{ message: '' }">
+      
+    <inputtype="text"x-model="message">
+      
+ 
+      
+    <spanx-text="message"></span>
+      
+</div>
+
+
+
+
+Now as the user types into the text field, themessagewill be reflected in
+the<span>tag.
+
+x-modelis two-way bound, meaning it both "sets" and "gets". In addition to
+changing data, if the data itself changes, the element will reflect the change.
+
+We can use the same example as above but this time, we'll add a button to change
+the value of themessageproperty.
+
+
+      
+<divx-data="{ message: '' }">
+      
+    <inputtype="text"x-model="message">
+      
+ 
+      
+    <buttonx-on:click="message ='changed'">Change Message</button>
+      
+</div>
+
+
+Change Message
+
+Now when the<button>is clicked, the input element's value will instantly be
+updated to "changed".
+
+x-modelworks with the following input elements:
+
+ * <input type="text">
+ * <textarea>
+ * <input type="checkbox">
+ * <input type="radio">
+ * <select>
+ * <input type="range">
+
+
+TEXT INPUTS [./alpinejs-model.txt]
+
+
+      
+<inputtype="text"x-model="message">
+      
+ 
+      
+<spanx-text="message"></span>
+
+
+
+
+> Despite not being included in the above snippet,x-modelcannot be used if no
+> parent element hasx-datadefined.→ Read more aboutx-data [./alpinejs-data.txt]
+
+
+TEXTAREA INPUTS [./alpinejs-model.txt]
+
+
+      
+<textareax-model="message"></textarea>
+      
+ 
+      
+<spanx-text="message"></span>
+
+
+
+
+
+CHECKBOX INPUTS [./alpinejs-model.txt]
+
+
+SINGLE CHECKBOX WITH BOOLEAN [./alpinejs-model.txt]
+
+
+      
+<inputtype="checkbox"id="checkbox"x-model="show">
+      
+ 
+      
+<labelfor="checkbox"x-text="show"></label>
+
+
+
+
+
+MULTIPLE CHECKBOXES BOUND TO ARRAY [./alpinejs-model.txt]
+
+
+      
+<inputtype="checkbox"value="red"x-model="colors">
+      
+<inputtype="checkbox"value="orange"x-model="colors">
+      
+<inputtype="checkbox"value="yellow"x-model="colors">
+      
+ 
+      
+Colors: <spanx-text="colors"></span>
+
+
+Colors:
+
+
+RADIO INPUTS [./alpinejs-model.txt]
+
+
+      
+<inputtype="radio"value="yes"x-model="answer">
+      
+<inputtype="radio"value="no"x-model="answer">
+      
+ 
+      
+Answer: <spanx-text="answer"></span>
+
+
+Answer:
+
+
+SELECT INPUTS [./alpinejs-model.txt]
+
+
+SINGLE SELECT [./alpinejs-model.txt]
+
+
+      
+<selectx-model="color">
+      
+    <option>Red</option>
+      
+    <option>Orange</option>
+      
+    <option>Yellow</option>
+      
+</select>
+      
+ 
+      
+Color: <spanx-text="color"></span>
+
+
+RedOrangeYellow
+Color:
+
+
+SINGLE SELECT WITH PLACEHOLDER [./alpinejs-model.txt]
+
+
+      
+<selectx-model="color">
+      
+    <optionvalue=""disabled>Select A Color</option>
+      
+    <option>Red</option>
+      
+    <option>Orange</option>
+      
+    <option>Yellow</option>
+      
+</select>
+      
+ 
+      
+Color: <spanx-text="color"></span>
+
+
+Select A ColorRedOrangeYellow
+Color:
+
+
+MULTIPLE SELECT [./alpinejs-model.txt]
+
+
+      
+<selectx-model="color"multiple>
+      
+    <option>Red</option>
+      
+    <option>Orange</option>
+      
+    <option>Yellow</option>
+      
+</select>
+      
+ 
+      
+Colors: <spanx-text="color"></span>
+
+
+RedOrangeYellow
+Color:
+
+
+DYNAMICALLY POPULATED SELECT OPTIONS [./alpinejs-model.txt]
+
+
+      
+<selectx-model="color">
+      
+    <templatex-for="color in ['Red', 'Orange', 'Yellow']">
+      
+        <optionx-text="color"></option>
+      
+    </template>
+      
+</select>
+      
+ 
+      
+Color: <spanx-text="color"></span>
+
+
+Color:
+
+
+RANGE INPUTS [./alpinejs-model.txt]
+
+
+      
+<inputtype="range"x-model="range"min="0"max="1"step="0.1">
+      
+ 
+      
+<spanx-text="range"></span>
+
+
+
+
+
+MODIFIERS [./alpinejs-model.txt]
+
+
+.LAZY [./alpinejs-model.txt]
+
+On text inputs, by default,x-modelupdates the property on every keystroke. By
+adding the.lazymodifier, you can force anx-modelinput to only update the
+property when user focuses away from the input element.
+
+This is handy for things like real-time form-validation where you might not want
+to show an input validation error until the user "tabs" away from a field.
+
+
+      
+<inputtype="text"x-model.lazy="username">
+      
+<spanx-show="username.length>20">The username is too long.</span>
+
+
+
+.CHANGE [./alpinejs-model.txt]
+
+.changesyncs the data only when the input loses focus and its value has changed
+(the nativechangeevent). This is functionally equivalent to.lazy.
+
+
+      
+<inputtype="text"x-model.change="username">
+
+
+
+.BLUR [./alpinejs-model.txt]
+
+.blursyncs the data when the input loses focus, regardless of whether the value
+has changed.
+
+
+      
+<inputtype="text"x-model.blur="email">
+
+
+
+.ENTER [./alpinejs-model.txt]
+
+.entersyncs the data when the user presses the Enter key. This is useful for
+search fields where you want to trigger an action only when the user explicitly
+submits.
+
+
+      
+<inputtype="text"x-model.enter="search">
+
+
+> Note:.enterdoes not prevent the default behavior. If the input is inside a
+> form, the form will still submit.
+
+
+COMBINING EVENT MODIFIERS [./alpinejs-model.txt]
+
+The.change,.blur, and.entermodifiers can be combined to sync on multiple events.
+This is useful when you want to give users flexibility in how they submit data.
+
+
+      
+<!-- Sync on blur OR enter -->
+      
+<inputtype="text"x-model.blur.enter="search"placeholder="Press Enter or click away">
+      
+ 
+      
+<!-- Sync on change, blur, OR enter -->
+      
+<inputtype="text"x-model.change.blur.enter="message">
+
+
+Search:
+
+
+.NUMBER [./alpinejs-model.txt]
+
+By default, any data stored in a property viax-modelis stored as a string. To
+force Alpine to store the value as a JavaScript number, add the.numbermodifier.
+
+
+      
+<inputtype="text"x-model.number="age">
+      
+<spanx-text="typeof age"></span>
+
+
+
+.BOOLEAN [./alpinejs-model.txt]
+
+By default, any data stored in a property viax-modelis stored as a string. To
+force Alpine to store the value as a JavaScript boolean, add
+the.booleanmodifier. Both integers (1/0) and strings (true/false) are valid
+boolean values.
+
+
+      
+<selectx-model.boolean="isActive">
+      
+    <optionvalue="true">Yes</option>
+      
+    <optionvalue="false">No</option>
+      
+</select>
+      
+<spanx-text="typeof isActive"></span>
+
+
+
+.DEBOUNCE [./alpinejs-model.txt]
+
+By adding.debouncetox-model, you can easily debounce the updating of bound
+input.
+
+This is useful for things like real-time search inputs that fetch new data from
+the server every time the search property changes.
+
+
+      
+<inputtype="text"x-model.debounce="search">
+
+
+The default debounce time is 250 milliseconds, you can easily customize this by
+adding a time modifier like so.
+
+
+      
+<inputtype="text"x-model.debounce.500ms="search">
+
+
+
+.THROTTLE [./alpinejs-model.txt]
+
+Similar to.debounceyou can limit the property update triggered byx-modelto only
+updating on a specified interval.
+
+The default throttle interval is 250 milliseconds, you can easily customize this
+by adding a time modifier like so.
+
+
+      
+<inputtype="text"x-model.throttle.500ms="search">
+
+
+
+.FILL [./alpinejs-model.txt]
+
+By default, if an input has a value attribute, it is ignored by Alpine and
+instead, the value of the input is set to the value of the property bound
+usingx-model.
+
+But if a bound property is empty, then you can use an input's value attribute to
+populate the property by adding the.fillmodifier.
+
+
+
+
+PROGRAMMATIC ACCESS [./alpinejs-model.txt]
+
+Alpine exposes under-the-hood utilities for getting and setting properties bound
+withx-model. This is useful for complex Alpine utilities that may want to
+override the default x-model behavior, or instances where you want to
+allowx-modelon a non-input element.
+
+You can access these utilities through a property called_x_modelon thex-modeled
+element._x_modelhas two methods to get and set the bound property:
+
+ * el._x_model.get()(returns the value of the bound property)
+ * el._x_model.set()(sets the value of the bound property)
+
+
+      
+<divx-data="{ username: 'calebporzio' }">
+      
+    <divx-ref="div"x-model="username"></div>
+      
+ 
+      
+    <button @click="$refs.div._x_model.set('phantomatrix')">
+      
+        Change username to: 'phantomatrix'
+      
+    </button>
+      
+ 
+      
+    <spanx-text="$refs.div._x_model.get()"></span>
+      
+</div>
+
+
+
+Change username to: 'phantomatrix'
+Ecosystem sponsor
+
+Neon is a complete backend built around Lakebase Postgres, for developers,
+startups, and agent platforms, by Databricks.
+
+neon.com → [https://neon.com]
+← x-html [./alpinejs-html.txt]
+x-modelable → [./alpinejs-modelable.txt]
+
+Code highlighting provided byTorchlight [https://torchlight.dev]

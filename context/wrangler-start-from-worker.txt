@@ -1,0 +1,73 @@
+1. Home [./wrangler-index.txt]
+ 2. /Workers [./wrangler-workers.txt]
+ 3. / …
+    Configuration [./wrangler-configuration.txt]
+ 4. /Workers Sites [./wrangler-sites.txt]
+ 5. /Start from Worker
+
+
+START FROM WORKER
+
+Last updatedApr 23, 2026Copy as MarkdownView as Markdown [index.md]Agent setup
+[./wrangler-agent-setup.txt]
+OverviewGetting started
+
+
+Use Workers Static Assets Instead
+
+You should useWorkers Static Assets [./wrangler-static-assets.txt]to host
+full-stack applications instead of Workers Sites. It has been deprecated in
+Wrangler v4, and theCloudflare Vite plugin [./wrangler-vite-plugin.txt]does not
+support Workers Sites. Do not use Workers Sites for new projects.
+
+Workers Sites requireWrangler↗︎
+[https://github.com/cloudflare/workers-sdk/tree/main/packages/wrangler]— make
+sure to use thelatest version [./wrangler-install-and-update.txt].
+
+If you have a pre-existing Worker project, you can use Workers Sites to serve
+static assets to the Worker.
+
+
+GETTING STARTED
+
+./wrangler-start-from-worker.txt
+
+ 1. Create a directory that will contain the assets in the root of your project
+    (for example,./public)
+
+ 2. Add configuration to your Wrangler file to point to it.
+    
+    {  "site": {    "bucket": "./public" // Add the directory with your static assets!  }}
+    
+    [site]bucket = "./public"
+
+ 3. Install the@cloudflare/kv-asset-handlerpackage in your project:
+    
+    npm i -D @cloudflare/kv-asset-handler
+
+ 4. Import thegetAssetFromKV()function into your Worker entry point and use it
+    to respond with static assets.
+
+import { getAssetFromKV } from "@cloudflare/kv-asset-handler";import manifestJSON from "__STATIC_CONTENT_MANIFEST";const assetManifest = JSON.parse(manifestJSON);export default {	async fetch(request, env, ctx) {		try {			// Add logic to decide whether to serve an asset or run your original Worker code			return await getAssetFromKV(				{					request,					waitUntil: ctx.waitUntil.bind(ctx),				},				{					ASSET_NAMESPACE: env.__STATIC_CONTENT,					ASSET_MANIFEST: assetManifest,				},			);		} catch (e) {			let pathname = new URL(request.url).pathname;			return new Response(`"${pathname}" not found`, {				status: 404,				statusText: "not found",			});		}	},};
+
+import { getAssetFromKV } from "@cloudflare/kv-asset-handler";addEventListener("fetch", (event) => {	event.respondWith(handleEvent(event));});async function handleEvent(event) {	try {		// Add logic to decide whether to serve an asset or run your original Worker code		return await getAssetFromKV(event);	} catch (e) {		let pathname = new URL(event.request.url).pathname;		return new Response(`"${pathname}" not found`, {			status: 404,			statusText: "not found",		});	}}
+
+For more information on the configurable options ofgetAssetFromKV()refer
+tokv-asset-handler docs↗︎
+[https://github.com/cloudflare/workers-sdk/tree/main/packages/kv-asset-handler].
+
+ 1. Runwrangler deployornpx wrangler deployas you would normally with your
+    Worker project. Wrangler will automatically upload the assets found in the
+    configured directory.
+    
+    npx wrangler deploy
+
+PreviousStart from scratch [./wrangler-start-from-scratch.txt]NextWorkers Sites
+configuration [./wrangler-configuration-2.txt]
+
+Was this helpful?
+
+YesNo
+Edit page
+[https://github.com/cloudflare/cloudflare-docs/edit/production/src/content/docs/workers/configuration/sites/start-from-worker.mdx]Report
+issue [https://github.com/cloudflare/cloudflare-docs/issues/new/choose]

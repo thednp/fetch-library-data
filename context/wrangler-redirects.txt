@@ -1,0 +1,213 @@
+1. Home [./wrangler-index.txt]
+ 2. /Workers [./wrangler-workers.txt]
+ 3. /Static Assets [./wrangler-static-assets.txt]
+ 4. /Redirects
+
+
+REDIRECTS
+
+Last updatedAug 25, 2026Copy as MarkdownView as Markdown [index.md]Agent setup
+[./wrangler-agent-setup.txt]
+OverviewStructurePer linePer fileAdvanced redirectsRedirects and header
+matchingSplatsPlaceholdersProxyingSurpass _redirects limitsRelated resources
+
+
+To apply custom redirects on a Worker with static assets, declare your redirects
+in a plain text file called_redirectswithout a file extension, in the static
+asset directory of your project. This file will not itself be served as a static
+asset, but will instead be parsed by Workers and its rules will be applied to
+static asset responses.
+
+If you are using a framework, you will often have a directory
+namedpublic/orstatic/, and this usually contains deploy-ready assets, such as
+favicons,robots.txtfiles, and site manifests. These files get copied over to a
+final output directory during the build, so this is the perfect place to author
+your_redirectsfile. If you are not using a framework, the_redirectsfile can go
+directly into yourstatic assets directory [./wrangler-binding.txt].
+
+Caution
+
+Redirects defined in the_redirectsfile are not applied to requests served by
+your Worker code, even if the request URL matches a rule defined in_redirects.
+You may wish to apply redirects manually in your Worker code, or explore other
+options such asBulk Redirects
+[https://developers.cloudflare.com/rules/url-forwarding/bulk-redirects/create-dashboard/].
+
+
+STRUCTURE
+
+./wrangler-redirects.txt
+
+
+PER LINE
+
+./wrangler-redirects.txt
+
+Only one redirect can be defined per line and must follow this format, otherwise
+it will be ignored.
+
+[source] [destination] [code?]
+
+ * sourcestringrequired
+   
+   * A file path.
+   * Can includewildcards (*) [./wrangler-redirects.txt]andplaceholders
+     [./wrangler-redirects.txt].
+   * Because fragments are evaluated by your browser and not Cloudflare's
+     network, any fragments in the source are not evaluated.
+
+ * destinationstringrequired
+   
+   * A file path or external link.
+   * Can include fragments, query strings,splats [./wrangler-redirects.txt],
+     andplaceholders [./wrangler-redirects.txt].
+
+ * codenumber(default: 302) optional
+   
+   * Optional parameter
+
+Lines starting with a#will be treated as comments.
+
+
+PER FILE
+
+./wrangler-redirects.txt
+
+A_redirectsfile is limited to 2,000 static redirects and 100 dynamic redirects,
+for a combined total of 2,100 redirects. Each redirect declaration has a
+1,000-character limit.
+
+In your_redirectsfile:
+
+ * The order of your redirects matter. If there are multiple redirects for the
+   samesourcepath, the top-most redirect is applied.
+ * Static redirects should appear before dynamic redirects.
+ * Redirects are always followed, regardless of whether or not an asset matches
+   the incoming request.
+
+A complete example with multiple redirects may look like the following:
+
+/home301 / 301/home302 / 302/querystrings /?query=string 301/twitch https://twitch.tv/trailing /trailing/ 301/notrailing/ /nottrailing 301/page/ /page2/#fragment 301/blog/* https://blog.my.domain/:splat/products/:code/:name /products?code=:code&name=:name
+
+
+ADVANCED REDIRECTS
+
+./wrangler-redirects.txt
+
+Cloudflare currently offers limited support for advanced redirects.
+
+FEATURE                               SUPPORT   EXAMPLE                                                     NOTES
+Redirects (301, 302, 303, 307, 308)   ✅         /home / 301                                                 302 is used as the default status code.
+Rewrites (other status codes)         ❌         /blog/* /blog/404.html 404                                  
+Splats                                ✅         /blog/* /posts/:splat                                       Refer toSplats [./wrangler-redirects.txt].
+Placeholders                          ✅         /blog/:year/:month/:date/:slug                              Refer toPlaceholders [./wrangler-redirects.txt].
+                                                /news/:year/:month/:date/:slug
+Query Parameters                      ❌         /shop id=:id /blog/:id 301                                  
+Proxying                              ✅         /blog/* /news/:splat 200                                    Refer toProxying [./wrangler-redirects.txt].
+Domain-level redirects                ❌         workers.example.com/* workers.example.com/blog/:splat 301   
+Redirect by country or language       ❌         / /us 302 Country=us                                        
+Redirect by cookie                    ❌         /\* /preview/:splat 302 Cookie=preview                      
+
+
+REDIRECTS AND HEADER MATCHING
+
+./wrangler-redirects.txt
+
+Redirects execute before headers, so in the case of a request matching rules in
+both files, the redirect will win out.
+
+
+SPLATS
+
+./wrangler-redirects.txt
+
+On matching, a splat (asterisk,*) will greedily match all characters. You may
+only include a single splat in the URL.
+
+The matched value can be used in the redirect location with:splat.
+
+
+PLACEHOLDERS
+
+./wrangler-redirects.txt
+
+A placeholder can be defined with:placeholder_name. A colon (:) followed by a
+letter indicates the start of a placeholder and the placeholder name that
+follows must be composed of alphanumeric characters and underscores
+(:[A-Za-z]\w*). Every named placeholder can only be referenced once.
+Placeholders match all characters apart from the delimiter, which when part of
+the host, is a period (.) or a forward-slash (/) and may only be a forward-slash
+(/) when part of the path.
+
+Similarly, the matched value can be used in the redirect values
+with:placeholder_name.
+
+/movies/:title /media/:title
+
+
+PROXYING
+
+./wrangler-redirects.txt
+
+Proxying will only support relative URLs on your site. You cannot proxy external
+domains.
+
+Only the first redirect in your file will apply. For example, in the following
+example, a request to/awill render/b, and a request to/bwill render/c, but/awill
+not render/c.
+
+/a /b 200/b /c 200
+
+Note
+
+Be aware that proxying pages can have an adverse effect on search engine
+optimization (SEO). Search engines often penalize websites that serve duplicate
+content. Consider adding aLinkHTTP header which informs search engines of the
+canonical source of content.
+
+For example, if you have added/about/faq/* /about/faqs 200to your_redirectsfile,
+you may want to add the following to your_headersfile:
+
+/about/faq/*  Link: </about/faqs>; rel="canonical"
+
+
+SURPASS_REDIRECTSLIMITS
+
+./wrangler-redirects.txt
+
+A_redirects [./wrangler-limits.txt]file has a maximum of 2,000 static redirects
+and 100 dynamic redirects, for a combined total of 2,100 redirects. UseBulk
+Redirects
+[https://developers.cloudflare.com/rules/url-forwarding/bulk-redirects/]to
+handle redirects that surpasses the 2,100 redirect rules limit of_redirects.
+
+Note
+
+The redirects defined in the_redirectsfile of your build folder can work
+together with your Bulk Redirects. In case of duplicates, Bulk Redirects will
+run in front of your Worker, where your other redirects live.
+
+For example, if you have Bulk Redirects set up to directabc.comtoxyz.combut also
+have_redirectsset up to directxyz.comtofoo.com, a request forabc.comwill
+eventually redirect tofoo.com.
+
+To use Bulk Redirects, refer to theBulk Redirects dashboard documentation
+[https://developers.cloudflare.com/rules/url-forwarding/bulk-redirects/create-dashboard/]or
+theBulk Redirects API documentation
+[https://developers.cloudflare.com/rules/url-forwarding/bulk-redirects/create-api/].
+
+
+RELATED RESOURCES
+
+./wrangler-redirects.txt
+ * Transform Rules [https://developers.cloudflare.com/rules/transform/]
+
+PreviousHeaders [./wrangler-headers.txt]NextDirect Uploads
+[./wrangler-direct-upload.txt]
+
+Was this helpful?
+
+YesNo
+Edit page
+[https://github.com/cloudflare/cloudflare-docs/edit/production/src/content/docs/workers/static-assets/redirects.mdx]Report
+issue [https://github.com/cloudflare/cloudflare-docs/issues/new/choose]

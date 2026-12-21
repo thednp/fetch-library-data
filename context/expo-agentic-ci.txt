@@ -1,0 +1,333 @@
+This documentation is available as Markdown for AI agents and LLMs. See thefull
+Markdown index [https://docs.expo.dev/llms.txt]or append .md to any
+documentation URL.
+
+ 1. Home [https://docs.expo.dev/]
+ 2. Agentic workflows [./expo-introduction.txt]
+
+
+TEST PULL REQUESTS WITH AN AI AGENT
+
+Edit page
+
+[https://github.com/expo/expo/edit/main/docs/pages/agentic-workflows/agentic-ci.mdx]
+
+Copy page
+
+Add an agentic workflow in which a coding agent tests each pull request on an
+Expo Simulators session and posts a verdict with evidence.
+
+Edit page
+
+[https://github.com/expo/expo/edit/main/docs/pages/agentic-workflows/agentic-ci.mdx]
+
+Copy page
+
+
+
+--------------------------------------------------------------------------------
+
+Agentic CI is an automated workflow in which a coding agent tests a pull request
+(PR) on a remote Android Emulator or iOS Simulator. The agent tests the change
+that the PR describes. Then it reports back on the PR with a verdict and
+evidence.
+
+
+HOW AGENTIC CI WORKS./expo-agentic-ci.txt
+
+When a person opens a PR tomain, the Agentic CI workflow does these steps:
+
+ 1. It finds a build of the app with the same native code, or it creates one.
+    Then it adds the JavaScript of the PR to the build.
+ 2. It starts an Expo Simulators session with the build.
+ 3. A coding agent reads the PR, tests the change in the app, and writes a
+    verdict.
+ 4. The workflow posts the verdict on the PR. The comment links to the session
+    recording, the screenshots, and a browser preview of the build.
+
+Agentic CI does not replace your scripted tests. It tests the behavior that a PR
+describes, even when no script covers it. To learn how the parts work together,
+seeIntroduction to agentic workflows [./expo-introduction.txt].
+
+The following screenshot shows an Agentic CI comment with aPASSverdict:
+
+
+ADD AGENTIC CI WITH AN AI AGENT
+
+Paste this into Claude, Cursor, Codex, or another agent.
+
+Copy prompt
+Show prompt
+
+
+            
+Add the Agentic CI workflow to my Expo project. Use https://docs.expo.dev/agentic-workflows/agentic-ci.md as the source for each step and each file.
+
+1. Check each step on https://docs.expo.dev/agentic-workflows/setup.md, except the GitHub token step. Do each step that is not done. Use the version of .eas/agents/run-agent.sh for the agent that I name, and the version of .eas/agents/start-session.sh for the controller that I name: agent-device or Argent.
+2. Create each file that the page shows, at the same path and with the same content.
+3. When a step needs a token, an account, or a choice, stop and ask me. Do not print or save a token.
+4. Run `eas workflow:validate` on each workflow file that you added.
+5. Commit the files, but do not push them. Tell me which files you added.
+
+          
+
+
+SET UP YOUR PROJECT./expo-agentic-ci.txt
+
+FollowSet up a project for agentic workflows [./expo-setup.txt]one time for your
+project. Agentic CI does not need the GitHub token step. SeeWhat the agent can
+do [./expo-setup.txt]to learn which limits apply to the agent.
+
+
+ADD THE AGENTIC CI WORKFLOW./expo-agentic-ci.txt
+
+1
+
+
+ADD THE WORKFLOW./expo-agentic-ci.txt
+
+Use the file for the platform that you test.
+
+Android
+
+iOS
+
+.eas/workflows/agentic-ci.yml
+
+Copy
+
+
+                
+name: Agentic CI (Android)
+
+on:pull_request:branches:['main']types:['opened','reopened','synchronize','ready_for_review']if: ${{!github.event.pull_request.draft}}permissions:account:role: developer
+
+jobs:fingerprint:type: fingerprint
+    environment: preview
+
+  get_build:type: get-build
+    needs:[fingerprint]params:platform: android
+      profile: preview
+      fingerprint_hash: ${{ needs.fingerprint.outputs.android_fingerprint_hash }}wait_for_in_progress:truebuild:type: build
+    needs:[get_build]if: ${{!needs.get_build.outputs.build_id}}params:platform: android
+      profile: preview
+
+  repack:type: repack
+    needs:[get_build]if: ${{ needs.get_build.outputs.build_id }}params:build_id: ${{ needs.get_build.outputs.build_id }}profile: preview
+
+  check:needs:[get_build]after:[build, repack]environment: preview
+    env:BUILD_ID: ${{ after.build.outputs.build_id || after.repack.outputs.build_id }}PR_TITLE: ${{ github.event.pull_request.title }}PR_BODY: ${{ github.event.pull_request.body || 'The pull request has no description.' }}outputs:verdict: ${{ steps.check.outputs.verdict }}session_url: ${{ steps.check.outputs.session_url }}build_id: ${{ steps.check.outputs.build_id }}commit: ${{ steps.check.outputs.commit }}steps:-uses: eas/checkout
+      -uses: eas/install_node_modules
+      -id: check
+        name: Test the pull request on a remote Android Emulator
+        run:|
+          set -euo pipefail
+          source .eas/agents/start-session.sh android "$BUILD_ID" "PR check" agentic-ci
+          {
+            cat .eas/agents/check-pr.md
+            printf '\n## Pull request\n\n%s\n\n%s\n\n' "$PR_TITLE" "$PR_BODY"
+            cat agent-output/device.md
+          } > agent-output/prompt.md
+
+          env -u EXPO_TOKEN -u GITHUB_TOKEN \
+            timeout 20m bash .eas/agents/run-agent.sh agent-output/prompt.md device || true
+
+          set-output verdict "$(head -n 1 agent-output/evidence/verdict.md 2> /dev/null || echo 'FAIL: The agent did not write a verdict.')"
+          set-output session_url "$(node -p 'require("/tmp/session.json").deviceRunSessionUrl')"
+          set-output build_id "$BUILD_ID"
+          set-output commit "$(git rev-parse --short HEAD)"
+      -uses: eas/upload_artifact
+        if: ${{ always() }}with:type: other
+          name: agentic-ci-evidence
+          path: agent-output/evidence/**/*comment:type: github-comment
+    after:[check]params:payload:|
+        ## Agentic CI (Android)**Verdict:** ${{after.check.outputs.verdict || 'FAIL: The check job did not finish. See the workflow run.' }}**Commit:** ${{ after.check.outputs.commit || 'unknown' }}-[Session recording](${{ after.check.outputs.session_url }})
+        -[Agent report and screenshots](${{ workflow.url }})
+        -[Try this build in your browser](https://expo.dev/accounts/${{ account.name }}/projects/${{ app.slug }}/simulator-sessions/create?buildId=${{ after.check.outputs.build_id }})
+
+  result:after:[check]if: ${{!startsWith(after.check.outputs.verdict, 'PASS') }}steps:-run:|
+          echo "The verdict of the agent is not PASS. See the comment on the pull request."
+          exit 1
+              
+
+.eas/workflows/agentic-ci.yml
+
+Copy
+
+
+                
+name: Agentic CI (iOS)
+
+on:pull_request:branches:['main']types:['opened','reopened','synchronize','ready_for_review']if: ${{!github.event.pull_request.draft}}permissions:account:role: developer
+
+jobs:fingerprint:type: fingerprint
+    environment: preview
+
+  get_build:type: get-build
+    needs:[fingerprint]params:platform: ios
+      profile: preview
+      simulator:truefingerprint_hash: ${{ needs.fingerprint.outputs.ios_fingerprint_hash }}wait_for_in_progress:truebuild:type: build
+    needs:[get_build]if: ${{!needs.get_build.outputs.build_id}}params:platform: ios
+      profile: preview
+
+  repack:type: repack
+    needs:[get_build]if: ${{ needs.get_build.outputs.build_id }}params:build_id: ${{ needs.get_build.outputs.build_id }}profile: preview
+
+  check:needs:[get_build]after:[build, repack]environment: preview
+    env:BUILD_ID: ${{ after.build.outputs.build_id || after.repack.outputs.build_id }}PR_TITLE: ${{ github.event.pull_request.title }}PR_BODY: ${{ github.event.pull_request.body || 'The pull request has no description.' }}outputs:verdict: ${{ steps.check.outputs.verdict }}session_url: ${{ steps.check.outputs.session_url }}build_id: ${{ steps.check.outputs.build_id }}commit: ${{ steps.check.outputs.commit }}steps:-uses: eas/checkout
+      -uses: eas/install_node_modules
+      -id: check
+        name: Test the pull request on a remote iOS Simulator
+        run:|
+          set -euo pipefail
+          source .eas/agents/start-session.sh ios "$BUILD_ID" "PR check" agentic-ci
+          {
+            cat .eas/agents/check-pr.md
+            printf '\n## Pull request\n\n%s\n\n%s\n\n' "$PR_TITLE" "$PR_BODY"
+            cat agent-output/device.md
+          } > agent-output/prompt.md
+
+          env -u EXPO_TOKEN -u GITHUB_TOKEN \
+            timeout 20m bash .eas/agents/run-agent.sh agent-output/prompt.md device || true
+
+          set-output verdict "$(head -n 1 agent-output/evidence/verdict.md 2> /dev/null || echo 'FAIL: The agent did not write a verdict.')"
+          set-output session_url "$(node -p 'require("/tmp/session.json").deviceRunSessionUrl')"
+          set-output build_id "$BUILD_ID"
+          set-output commit "$(git rev-parse --short HEAD)"
+      -uses: eas/upload_artifact
+        if: ${{ always() }}with:type: other
+          name: agentic-ci-evidence
+          path: agent-output/evidence/**/*comment:type: github-comment
+    after:[check]params:payload:|
+        ## Agentic CI (iOS)**Verdict:** ${{after.check.outputs.verdict || 'FAIL: The check job did not finish. See the workflow run.' }}**Commit:** ${{ after.check.outputs.commit || 'unknown' }}-[Session recording](${{ after.check.outputs.session_url }})
+        -[Agent report and screenshots](${{ workflow.url }})
+        -[Try this build in your browser](https://expo.dev/accounts/${{ account.name }}/projects/${{ app.slug }}/simulator-sessions/create?buildId=${{ after.check.outputs.build_id }})
+
+  result:after:[check]if: ${{!startsWith(after.check.outputs.verdict, 'PASS') }}steps:-run:|
+          echo "The verdict of the agent is not PASS. See the comment on the pull request."
+          exit 1
+              
+
+To test both platforms, add both files with different names, such
+asagentic-ci-android.ymlandagentic-ci-ios.yml. Each workflow posts its own
+comment.
+
+The workflow runs on PRs tomain. If your base branch has a different name,
+changebranches. The workflow does not run on draft PRs. It runs when a draft PR
+is ready for review.
+
+The jobs do these tasks:
+
+ * fingerprint,get_build,build, andrepackfind or create the build for the remote
+   device.repackadds the JavaScript of the PR to a build that already exists.
+ * checkstarts a session with the build and runs the agent. Then it stops the
+   session and uploads the report and the screenshots of the agent.
+ * commentposts the verdict on the PR with thegithub-comment
+   [https://docs.expo.dev/eas/workflows/pre-packaged-jobs/#github-comment]job.
+ * resultfails the run when the verdict is notPASS.
+
+2
+
+
+ADD THE PROMPT./expo-agentic-ci.txt
+
+Thecheckjob adds the title and the description of the PR,
+andagent-output/device.md, to the end of this prompt:
+
+.eas/agents/check-pr.md
+
+Copy
+
+
+          
+You check a pull request in this project on a remote Android Emulator or iOS Simulator. The app of the pull request is installed and open on the device. The title and the description of the pull request, and the details of the device, are at the end of this prompt.
+
+1. Read the title and the description. Find two to four behaviors that the pull request changes. You can also read the source code of the project with your file tools.
+2. Test each behavior as a user does. Run only the shell command in the Device section. If a command is denied, continue with the command of the Device section.
+3. Save a screenshot before and after each important action.
+4. Write the file agent-output/evidence/verdict.md. Line 1 is "PASS: <onesentence>" or "FAIL: <onesentence>". Then write one section for each behavior. Tell what you did, what you saw, and the names of the screenshots.
+
+If the element list and a screenshot do not agree, report both. Then look closer at the element that the pull request describes.
+
+Write FAIL when you are not sure. Do not change the files of the project.
+
+        
+
+To give the agent facts about your app, such as how to pass the onboarding
+screens, add them to.eas/agents/app-facts.md. SeeAdd the device controller
+[./expo-setup.txt].
+
+3
+
+
+PUSH THE WORKFLOW./expo-agentic-ci.txt
+
+Terminal
+
+-gitadd .eas/workflows/agentic-ci.yml .eas/agents/check-pr.md
+-gitcommit-m"Add Agentic CI"
+-gitpush
+
+
+OPEN A PULL REQUEST./expo-agentic-ci.txt
+
+Open a PR tomainwith a change that a user can see in the app. Describe the
+change in the title and the description, because the agent tests what they say.
+Expo Workflows starts the workflow.
+
+The first run takes longer, because the workflow creates a build. Later runs use
+this build again when the native code does not change.
+
+Each run uses a build or a repack, an Expo Simulators session of up to 30
+minutes, and model tokens of your agent. To use less, open a draft PR first, and
+mark it ready for review when you want a check.
+
+
+READ THE RESULT./expo-agentic-ci.txt
+
+When the run finishes, the PR gets anAgentic CIcomment:
+
+The comment has these parts:
+
+ * Verdict:PASSorFAIL, with one sentence from the agent.
+ * Commit:the short hash of the commit that the agent tested.
+ * Session recording:the session page on expo.dev, with the screen recording of
+   the session.
+ * Agent report and screenshots:the workflow run on expo.dev. The report and the
+   screenshots are in its artifacts.
+ * Try this build in your browser:a link that starts a new session with the
+   build and opens its browser preview. Each click starts a new session.
+
+To open these links, sign in to an Expo account that can view the project.
+
+When the verdict is notPASS, theresultjob fails, and the workflow run shows the
+failure. To test the PR again, push a new commit to its branch. Each run updates
+the same comment, so the comment shows only the result of the last run.
+
+> The verdict of the agent can be wrong. AFAILcan come from what the prompt
+> tells the agent, or does not tell it, and not from the app. A falseFAILalso
+> fails the PR check. Before you make this check required, read the evidence of
+> some runs. A person must read the evidence and decide, as with any other
+> report. To fix a falseFAIL, add facts about your app
+> to.eas/agents/app-facts.md. SeeAdd the device controller [./expo-setup.txt].
+
+
+NEXT STEPS./expo-agentic-ci.txt
+
+Build a feature from an issue with an AI agent
+
+Issue to PR: a coding agent writes the change for a GitHub issue and opens a
+pull request, and Agentic CI tests it.
+
+[./expo-issue-to-pr.txt]
+Run Expo Simulators sessions in CI
+
+Start, use, and always stop sessions from GitHub Actions, Expo Workflows, or
+another CI system.
+
+[https://docs.expo.dev/eas/simulators/how-to/run-in-ci/]
+Capture screenshots, recordings, and logs
+
+Collect evidence from a remote device and download the session artifacts.
+
+[https://docs.expo.dev/eas/simulators/how-to/capture-evidence/]

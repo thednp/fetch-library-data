@@ -1,0 +1,344 @@
+SCROLL
+
+
+
+GSAP ALLOWS YOU TO CREATE JAW DROPPING SCROLL EFFECTS WITH MINIMAL CODE FOR
+MAXIMUM IMPACT.
+
+
+
+
+SCROLL PLUGINS
+
+Infinitely Flexible,
+Highly Optimised
+
+Debounced events, pre-calculated intersection points, synced updates and
+throttled resize recalculations. We tackle performance headaches so you can
+focus on the fun stuff.
+
+Slide, zoom, morph, draw. Link any GSAP animation to scroll - it’s completely
+framework agnostic.
+
+
+SCROLLTRIGGER
+
+Ready, Set,
+Scroll
+
+Tell stunning and interactive stories. Give any tween or timeline a
+ScrollTrigger with just one line of code or customise as needed.
+
+gsap.timeline({
+scrollTrigger:{
+scrub:1,
+trigger:".scroll-trigger-ready__worm-wrap",
+start:"top 90%",
+end:"bottom 30%",
+},
+});
+
+Demos [https://codepen.io/collection/DkvGzg]Docs [./gsap-scrolltrigger.txt]
+
+Start
+
+
+
+End
+
+
+PIN, SCRUB,
+DEBUG
+
+Pin sections in place, scrub through animations with the scrollbar, and debug
+easily by enabling visual markers.
+
+const tl = gsap.timeline({
+scrollTrigger:{
+scrub:1,
+pin:true,
+trigger:"#pin-windmill",
+start:"50% 50%",
+endTrigger:"#pin-windmill-wrap",
+end:"bottom 50%",
+},
+});
+
+tl.to("#pin-windmill-svg",{
+rotateZ:900,
+});
+
+Craft animations for any viewport size with gsap.matchMedia()
+
+
+SCROLLSMOOTHER
+
+It’s like a gentle breeze
+
+
+
+Effortlessly guiding your users from one section to another.
+
+
+
+
+IT’S SMOOTH LIKE BUTTER
+
+ScrollSmoother leverages the native scroll mechanics meaning you can deliver a
+fluid and immersive experience for everyone, no matter the device or user input.
+
+Demos [https://codepen.io/collection/BNMEYN]Docs [./gsap-scrollsmoother.txt]
+
+
+
+CREATE
+MESMERISING EFFECTS
+
+Add gorgeous parallax and trailing effects by simply adding a data attribute
+
+<div data-speed="0.8"></div>
+<div data-speed="2.0"></div>
+<div data-speed="1.2"></div>
+
+
+
+
+SEAMLESSLY INTEGRATED
+
+Get all the capabilities of GSAP and ScrollTrigger with the added benefits of
+smooth scrolling. With tight integration across the whole ecosystem, even the
+most complex animations look flawless.
+
+
+
+
+BACK TO BASICS WITH OBSERVER
+
+Need more low-level control? Easily detect scroll and other events without
+wrestling with implementation details.
+
+Demos [https://codepen.io/collection/KpNYOd]Docs [./gsap-observer.txt]
+
+
+BUTTERY SMOOTH SCROLLING WITH GSAP SCROLL PLUGINS
+
+ * SCROLLSMOOTHER
+   
+   
+   
+   
+   
+   
+   THE EASIEST WAY TO MAKE BUTTERY SMOOTH WORK OF SCROLLING.
+   
+   ScrollSmoother [./gsap-scrollsmoother.txt]
+
+ * SCROLLTRIGGER
+   
+   
+   
+   
+   
+   
+   JAW-DROPPING SCROLL-BASED ANIMATIONS WITH MINIMAL CODE.
+   
+   ScrollTrigger [./gsap-scrolltrigger.txt]
+
+ * SCROLLTO
+   
+   
+   
+   
+   
+   
+   TAKE YOUR USERS ON A WILD SCROLL RIDE TO WHEREVER THEY NEED TO GO.
+   
+   ScrollTo [./gsap-scrolltoplugin.txt]
+
+ * OBSERVER
+   
+   
+   
+   
+   
+   
+   TELL OBSERVER WHICH EVENT TYPES TO WATCH AND IT WILL COLLECT DELTA VALUES.
+   
+   Observer [./gsap-observer.txt]
+
+ * 
+   GetGSAP [https://gsap.com/docs/v3/Installation]
+
+FEATURED COMMUNITY DEMOS
+
+
+
+
+ * GSAP SCROLLSMOOTHER + THREE.JS
+   
+   [https://codepen.io/cmalven/pen/PoEJvjE]
+   
+   MALVEN
+   
+   
+
+
+ * AIRPLANES.
+   
+   [https://codepen.io/ste-vg/pen/GRooLza]
+   
+   STEVE GARDNER
+   
+   
+
+
+ * ON-SCROLL GOOEY OVERLAY
+   
+   [https://codepen.io/ksenia-k/pen/NWmMxLg]
+   
+   KSENIA KONDRASHOVA
+   
+   
+
+
+ * DISINTEGRATION EFFECT
+   
+   [https://codepen.io/dev_loop/pen/mdVWRMv]
+   
+   SIKRITI DAKUA
+   
+   
+
+
+ * INFINITE COVER FLOW
+   
+   [https://codepen.io/jh3y/pen/WNRvqJP]
+   
+   JHEY
+   
+   
+
+
+ * POSTER RANDOMIZER
+   
+   [https://codepen.io/vanholtzco/full/VYwRdob/d509fa0b3dfabb3a069fd97d36e4c17c]
+   
+   ERIC VAN HOLTZ
+   
+   
+
+
+ * SCROLL THROUGH WEBGL TUNNEL/TUBE
+   
+   [https://codepen.io/motionharvest/pen/WNQYJyM]
+   
+   MOTION HARVEST
+   
+   
+
+
+ * WEIRD FISHES
+   
+   [https://codepen.io/michellebarker/pen/dyMQYYz]
+   
+   MICHELLE BARKER
+   
+   
+
+Demos on Codepen [https://codepen.io/collection/bNPYOw]
+
+
+SHOWCASE
+
+GSAP Showreel 2025 [https://www.youtube.com/watch?v=rOs-TFUeuSg]
+
+Autopilot/ OFF+BRAND. [https://launch.joinautopilot.com/]
+
+
+
+
+
+
+
+
+
+ScrollTrigger, Draggable, SplitText, Inertia, CustomEase
+
+Explore All Showcases [https://gsap.com/showcases]
+
+
+
+GSAP [./gsap-index.txt]
+
+ * Core [./gsap-core.txt]
+ * Docs [./gsap-v3.txt]
+ * All Plugins [./gsap-plugins.txt]
+
+
+SCROLL [./gsap-scroll.txt]
+
+ * ScrollTrigger [./gsap-scrolltrigger.txt]
+ * ScrollSmoother [./gsap-scrollsmoother.txt]
+ * ScrollTo [./gsap-scrolltoplugin.txt]
+
+
+SVG [./gsap-svg.txt]
+
+ * DrawSVG [./gsap-drawsvgplugin.txt]
+ * MorphSVG [./gsap-morphsvgplugin.txt]
+ * MotionPath [./gsap-motionpathplugin.txt]
+ * MotionPathHelper [./gsap-motionpathhelper.txt]
+
+
+UI [./gsap-ui.txt]
+
+ * Flip [./gsap-flip.txt]
+ * Draggable [./gsap-draggable.txt]
+ * Inertia [./gsap-inertiaplugin.txt]
+ * Observer [./gsap-observer.txt]
+
+
+TEXT [./gsap-text.txt]
+
+ * SplitText [./gsap-splittext.txt]
+ * ScrambleText [./gsap-scrambletextplugin.txt]
+ * Text Replace [./gsap-textplugin.txt]
+
+
+OTHER [./gsap-index.txt]
+
+ * Physics2D [./gsap-physics2dplugin.txt]
+ * PhysicsProps [./gsap-physicspropsplugin.txt]
+ * GSDevTools [./gsap-gsdevtools.txt]
+
+Keep in the loop with the GSAP® newsletter.
+Email*
+
+
+
+
+
+GSAP
+
+ * Blog [https://gsap.com/blog/]
+ * Showcase [https://gsap.com/showcase/]
+ * Learn GSAP [https://gsap.com/resources/]
+ * GSAP & Webflow [https://gsap.com/pricing]
+ * Contact Us [https://gsap.com/community/contact]
+
+
+CONNECT
+
+ * Forums [https://gsap.com/community]
+ * Discord [https://gsap.com/discord/]
+ * Codepen [https://codepen.io/GreenSock]
+ * LinkedIn [https://www.linkedin.com/company/greensock]
+ * Bluesky [https://bsky.app/profile/gsap-greensock.bsky.social]
+ * GitHub [https://github.com/greensock/GreenSock-JS]
+ * X [https://www.x.com/greensock]
+
+©2026 GSAP - A Webflow Product. All rights reserved.
+
+https://webflow.com/
+ *  Privacy Policy. [https://gsap.com/community/privacy-policy/]
+ *  Terms of Use. [https://gsap.com/community/terms-of-use/]

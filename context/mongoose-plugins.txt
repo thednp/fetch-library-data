@@ -1,0 +1,119 @@
+PLUGINS [./mongoose-plugins.txt]
+
+https://github.com/Automattic/mongoose/edit/master/docs/plugins.md
+https://localizejs.com/?utm_campaign=Mongoose&utm_source=mongoose&utm_medium=banner
+
+Schemas are pluggable, that is, they allow for applying pre-packaged
+capabilities to extend their functionality. This is a very powerful feature.
+
+ * Example [./mongoose-plugins.txt]
+ * Global Plugins [./mongoose-plugins.txt]
+ * Apply Plugins Before Compiling Models [./mongoose-plugins.txt]
+ * Officially Supported Plugins [./mongoose-plugins.txt]
+
+
+EXAMPLE [./mongoose-plugins.txt]
+
+Plugins are a tool for reusing logic in multiple schemas. Suppose you have
+several models in your database and want to add aloadedAtproperty to each one.
+Just create a plugin once and apply it to eachSchema:
+
+// loadedAt.jsmodule.exports = functionloadedAtPlugin(schema, options) {
+  schema.virtual('loadedAt').
+    get(function() { returnthis._loadedAt; }).
+    set(function(v) { this._loadedAt = v; });
+
+  schema.post(['find', 'findOne'], function(docs) {
+    if (!Array.isArray(docs)) {
+      docs = [docs];
+    }
+    const now = newDate();
+    for (const doc of docs) {
+      doc.loadedAt = now;
+    }
+  });
+};
+
+// game-schema.jsconst loadedAtPlugin = require('./loadedAt');
+const gameSchema = newSchema({ /* ... */ });
+gameSchema.plugin(loadedAtPlugin);
+
+// player-schema.jsconst loadedAtPlugin = require('./loadedAt');
+const playerSchema = newSchema({ /* ... */ });
+playerSchema.plugin(loadedAtPlugin);
+
+We just added loaded-time behavior to both ourGameandPlayerschemas and declared
+an index on theloadedAtpath of our Games to boot. Not bad for a few lines of
+code.
+
+
+GLOBAL PLUGINS [./mongoose-plugins.txt]
+
+Want to register a plugin for all schemas? The mongoose singleton has
+a.plugin()function that registers a plugin for every schema. For example:
+
+const mongoose = require('mongoose');
+mongoose.plugin(require('./loadedAt'));
+
+const gameSchema = newSchema({ /* ... */ });
+const playerSchema = newSchema({ /* ... */ });
+// `loadedAtPlugin` gets attached to both schemasconstGame = mongoose.model('Game', gameSchema);
+constPlayer = mongoose.model('Player', playerSchema);
+
+
+APPLY PLUGINS BEFORE COMPILING MODELS [./mongoose-plugins.txt]
+
+Because many plugins rely onmiddleware [./mongoose-middleware.txt], you should
+make sure to apply pluginsbeforeyou callmongoose.model()orconn.model().
+Otherwise,any middleware the plugin registers won't get applied
+[./mongoose-middleware.txt].
+
+// loadedAt.jsmodule.exports = functionloadedAtPlugin(schema, options) {
+  schema.virtual('loadedAt').
+    get(function() { returnthis._loadedAt; }).
+    set(function(v) { this._loadedAt = v; });
+
+  schema.post(['find', 'findOne'], function(docs) {
+    if (!Array.isArray(docs)) {
+      docs = [docs];
+    }
+    const now = newDate();
+    for (const doc of docs) {
+      doc.loadedAt = now;
+    }
+  });
+};
+
+// game-schema.jsconst loadedAtPlugin = require('./loadedAt');
+const gameSchema = newSchema({ /* ... */ });
+constGame = mongoose.model('Game', gameSchema);
+
+// `find()` and `findOne()` hooks from `loadedAtPlugin()` won't get applied// because `mongoose.model()` was already called!
+gameSchema.plugin(loadedAtPlugin);
+
+
+OFFICIALLY SUPPORTED PLUGINS [./mongoose-plugins.txt]
+
+The Mongoose team maintains several plugins that add cool new features to
+Mongoose. Here's a couple:
+
+ * mongoose-autopopulate [https://plugins.mongoosejs.io/plugins/autopopulate]:
+   Alwayspopulate() [./mongoose-populate.txt]certain fields in your Mongoose
+   schemas.
+ * mongoose-lean-virtuals [https://plugins.mongoosejs.io/plugins/lean-virtuals]:
+   Attach virtuals to the results of Mongoose queries when using.lean()
+   [./mongoose-query.txt].
+ * mongoose-cast-aggregation
+   [https://www.npmjs.com/package/mongoose-cast-aggregation]
+
+You can find a full list of officially supported plugins onMongoose's plugins
+search site [https://plugins.mongoosejs.io/].
+
+
+COMMUNITY [./mongoose-plugins.txt]
+
+Not only can you re-use schema functionality in your own projects, but you also
+reap the benefits of the Mongoose community as well. Any plugin published tonpm
+[https://npmjs.org/]and with 'mongoose' as annpm keyword
+[https://docs.npmjs.com/files/package.json#keywords]will show up on oursearch
+results [https://plugins.mongoosejs.io]page.

@@ -1,0 +1,268 @@
+1. Home [./wrangler-index.txt]
+ 2. /Workers [./wrangler-workers.txt]
+ 3. / …
+    Static Assets [./wrangler-static-assets.txt]
+ 4. /Migration Guides
+ 5. /Migrate from Vercel to Cloudflare Workers
+
+
+MIGRATE FROM VERCEL TO CLOUDFLARE WORKERS
+
+Last updatedNov 11, 2026Copy as MarkdownView as Markdown [index.md]Agent setup
+[./wrangler-agent-setup.txt]
+OverviewChoose your frameworkBefore you beginMigrate a static site or
+single-page applicationMap Vercel features to CloudflareMove environment
+variables and secretsRestore caching for hashed assetsReplace ISR and edge
+cachingAdd a custom domainRoll back a deploymentDelete your Vercel
+appTroubleshooting
+
+
+This guide shows you how to move an application from Vercel to Cloudflare
+Workers. Workers runs your framework's server code and serves its static assets
+from a single Worker.
+
+
+CHOOSE YOUR FRAMEWORK
+
+./wrangler-vercel-to-workers.txt
+
+Each framework guide includes a prompt for your coding agent and the equivalent
+manual steps. Every guide was tested end to end by migrating a real
+Vercel-hosted application.
+
+FRAMEWORK                        GUIDE                                                        WHAT CHANGES
+Astro                            Migrate Astro from Vercel [./wrangler-astro-2.txt]           @astrojs/vercelis replaced by@astrojs/cloudflare
+Next.js                          Migrate Next.js from Vercel [./wrangler-nextjs-2.txt]        vinext runs your Next.js app on Vite and Workers
+Nuxt                             Migrate Nuxt from Vercel [./wrangler-nuxt-2.txt]             The Nitrovercelpreset is replaced bycloudflare_module
+Remix and React Router           Migrate React Router from Vercel                             @vercel/remixis replaced by the Cloudflare Vite plugin
+                                 [./wrangler-react-router-2.txt]
+SvelteKit                        Migrate SvelteKit from Vercel [./wrangler-sveltekit-2.txt]   adapter-vercelis replaced byadapter-cloudflare
+TanStack Start                   Migrate TanStack Start from Vercel                           The Nitro Vite plugin is replaced by the Cloudflare Vite
+                                 [./wrangler-tanstack-start-2.txt]                            plugin
+Static site or single-page app   Migrate a static site from Vercel                            A Wrangler configuration file points to your build output
+                                 [./wrangler-static-site.txt]
+
+For other frameworks, refer to theframework guides
+[https://developers.cloudflare.com/workers/framework-guides/]and the rest of
+this page.
+
+
+BEFORE YOU BEGIN
+
+./wrangler-vercel-to-workers.txt
+
+These steps apply to every framework:
+
+ * Install dependencies before you run any migration tool.Automatic project
+   configuration [./wrangler-automatic-configuration.txt]cannot detect your
+   framework withoutnode_modules.
+ * If you use pnpm 10 or later, allow theesbuildandworkerdbuild scripts.
+   Otherwise, installs fail withERR_PNPM_IGNORED_BUILDS. Runpnpm approve-builds
+   --all, or add the packages toallowBuildsinpnpm-workspace.yaml.
+ * Set the Workernameexplicitly. Migration tools default to thenamefield
+   inpackage.json, which is often a template name.
+ * Use a compatibility date of2026-08-04or later, for example today.Node.js
+   compatibility [./wrangler-nodejs.txt]is on by default for these dates, so new
+   configurations do not need thenodejs_compatflag. Existing configurations can
+   keep it. For more information, refer toNode.js compatibility flag
+   [./wrangler-compatibility-flags.txt].
+ * Add.wrangler/and.dev.vars*to.gitignore.
+ * If your account has access to more than one Cloudflare account, set
+   theCLOUDFLARE_ACCOUNT_IDenvironment variable before you deploy.
+
+
+MIGRATE A STATIC SITE OR SINGLE-PAGE APPLICATION
+
+./wrangler-vercel-to-workers.txt
+
+To migrate a project that does not render pages on the server, refer toMigrate a
+static site or SPA from Vercel to Cloudflare Workers
+[./wrangler-static-site.txt].
+
+
+MAP VERCEL FEATURES TO CLOUDFLARE
+
+./wrangler-vercel-to-workers.txt
+
+Each Vercel feature has a Cloudflare equivalent:
+
+VERCEL FEATURE                          CLOUDFLARE EQUIVALENT
+Analytics and Speed Insights            Web Analytics
+                                        [https://developers.cloudflare.com/web-analytics/]
+Blob                                    R2 [https://developers.cloudflare.com/r2/]
+Cron Jobs                               Cron Triggers [./wrangler-cron-triggers.txt]with
+                                        ascheduled()handler
+Edge Config                             Workers KV [https://developers.cloudflare.com/kv/]
+Environment variables                   Environment variables
+                                        [./wrangler-environment-variables-2.txt]andsecrets
+                                        [./wrangler-secrets.txt]
+Functions, Edge Functions, Middleware   One Worker, built by your framework adapter
+Git integration and preview URLs        Workers Builds [./wrangler-builds.txt]andpreview URLs
+                                        [./wrangler-previews.txt]
+Image Optimization                      Images binding [./wrangler-binding-2.txt]orimage
+                                        transformations
+                                        [https://developers.cloudflare.com/images/optimization/transformations/]
+ISR ands-maxagecaching                  Prerendering, or your framework's Cloudflare cache
+                                        integration. Refer toReplace ISR and edge caching
+                                        [./wrangler-vercel-to-workers.txt].
+KV and Upstash Redis                    Workers KV [https://developers.cloudflare.com/kv/], or keep
+                                        Upstash and connect over HTTP
+Postgres                                Keep your database and connect withHyperdrive
+                                        [./wrangler-hyperdrive.txt], or useD1 [./wrangler-d1.txt]
+Queues                                  Queues [https://developers.cloudflare.com/queues/]
+vercel.jsonheaders and redirects        Framework configuration, or_headers
+                                        [./wrangler-headers.txt]and_redirects
+                                        [./wrangler-redirects.txt]for static assets
+
+Vercel-specific URLs, such as/_vercel/imageand/_vercel/insights, return404after
+you migrate. Update any references to them.
+
+
+MOVE ENVIRONMENT VARIABLES AND SECRETS
+
+./wrangler-vercel-to-workers.txt
+
+To copy production environment variables from Vercel to your Worker:
+
+ 1. Pull the production environment variables with the Vercel CLI:
+    
+    vercel env pull .env.production.local --environment=production
+    
+    Vercel does not return the values of sensitive environment variables. Add
+    those values to the file manually.
+
+ 2. Upload the variables as Worker secrets:
+    
+    npmyarnpnpm
+    
+    npx wrangler secret bulk .env.production.local
+    
+    yarn wrangler secret bulk .env.production.local
+    
+    pnpm wrangler secret bulk .env.production.local
+
+ 3. Delete.env.production.localafter the upload.
+
+Store non-secret values invarsin your Wrangler configuration file. Store local
+development secrets in a.dev.varsfile. Public build-time variables, such
+asNEXT_PUBLIC_*,VITE_*, andPUBLIC_*, must exist when your project builds. If you
+use Workers Builds, add them asbuild variables [./wrangler-configuration-4.txt].
+
+
+RESTORE CACHING FOR HASHED ASSETS
+
+./wrangler-vercel-to-workers.txt
+
+Vercel serves hashed build assets with a one-year immutable cache. Workers
+serves static assets withmax-age=0, must-revalidateby default. To restore
+long-lived caching, add a_headersfile to your static directory. Adjust the path
+to match your framework's asset directory:
+
+public/_headerstxt
+
+/assets/*  Cache-Control: public, max-age=31536000, immutable
+
+SvelteKit and Nuxt generate a_headersfile for you. Cloudflare applies
+every_headersrule that matches a path. To replace a header value from a less
+specific rule, add! Header-Namebefore the new value. For more information, refer
+toHeaders [./wrangler-headers.txt].
+
+
+REPLACE ISR AND EDGE CACHING
+
+./wrangler-vercel-to-workers.txt
+
+On Vercel, aCache-Control: s-maxageheader caches server-rendered responses at
+the edge. On Workers, turn onWorkers Cache [./wrangler-cache-2.txt]to cache your
+Worker's responses based on theCache-Controlheaders they return. Workers Cache
+requires Wrangler 4.69.0 or later.
+
+{	"cache": {		"enabled": true,	},}
+
+[cache]enabled = true
+
+Workers Cache does not serve stale responses that includes-maxage, even if they
+also setstale-while-revalidate. For more information, refer toCache-Control
+semantics [./wrangler-configuration-5.txt].
+
+When caching is on, all requests to your Worker are billed at the standard
+request rate, including static asset requests. For more information, refer
+toWorkers Cache pricing [./wrangler-cache-2.txt].
+
+You can also prerender pages that do not change between deploys, use your
+framework's Cloudflare cache integration, such as Astro route caching or a
+vinext cache adapter, or use theCache API [./wrangler-cache.txt]from your server
+code.
+
+
+ADD A CUSTOM DOMAIN
+
+./wrangler-vercel-to-workers.txt
+
+Workers Custom Domains only supports domains that are configured as zones on
+your account. A zone is a domain, such asexample.com, that Cloudflare manages
+for you, including its DNS and traffic.
+
+To move a domain without downtime:
+
+ 1. Deploy your Worker and test it on itsworkers.devURL. Keep Vercel serving
+    production.
+ 2. Lower the time to live (TTL) of your DNS records.
+ 3. Add your domain to Cloudflare as a zone. Confirm that the imported DNS
+    records match your Vercel records, then update the nameservers at your
+    registrar.
+ 4. Add a custom domain to your Worker [./wrangler-custom-domains.txt]. The
+    custom domain replaces the existing Vercel DNS record for that hostname and
+    issues a certificate.
+ 5. Confirm that traffic reaches your Worker, then remove the domain from your
+    Vercel project.
+
+
+ROLL BACK A DEPLOYMENT
+
+./wrangler-vercel-to-workers.txt
+
+To return to a previous version of your Worker, run:
+
+npmyarnpnpm
+
+npx wrangler rollback
+
+yarn wrangler rollback
+
+pnpm wrangler rollback
+
+To shift traffic gradually between versions, refer toGradual deployments
+[./wrangler-gradual-deployments.txt].
+
+
+DELETE YOUR VERCEL APP
+
+./wrangler-vercel-to-workers.txt
+
+After your custom domain sends requests to Cloudflare Workers, you can delete
+your Vercel application.
+
+
+TROUBLESHOOTING
+
+./wrangler-vercel-to-workers.txt
+ * Review theWorkers limits [./wrangler-limits.txt]. SSR applications usually
+   need the Workers Paid plan, because the Free plan allows 10 ms of CPU time
+   per request.
+ * Native Node.js modules, such assharpandcanvas, do not run on Workers. Runtime
+   writes to the file system also fail.
+ * On aworkers.devURL, Cloudflare serves a managedrobots.txtfile if your
+   application does not provide one.
+ * For more migration steps, refer to theCloudflare Pages to Workers migration
+   guide [./wrangler-migrate-from-pages.txt].
+
+PreviousBilling and Limitations
+[./wrangler-billing-and-limitations.txt]NextAstro [./wrangler-astro-2.txt]
+
+Was this helpful?
+
+YesNo
+Edit page
+[https://github.com/cloudflare/cloudflare-docs/edit/production/src/content/docs/workers/static-assets/migration-guides/vercel-to-workers/index.mdx]Report
+issue [https://github.com/cloudflare/cloudflare-docs/issues/new/choose]

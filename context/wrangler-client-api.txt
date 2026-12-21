@@ -1,0 +1,344 @@
+1. Home [./wrangler-index.txt]
+ 2. /Vectorize [./wrangler-vectorize.txt]
+ 3. /Reference
+ 4. /Vectorize API
+
+
+VECTORIZE API
+
+Last updatedDec 8, 2026Copy as MarkdownView as Markdown [index.md]Agent setup
+[./wrangler-agent-setup.txt]
+OverviewOperationsInsert vectorsUpsert vectorsQuery vectorsQuery vectors by
+IDGet vectors by IDDelete vectors by IDRetrieve index detailsList VectorsCreate
+Metadata IndexDelete Metadata IndexList Metadata IndexesGet Index
+InfoVectorsBinding to a WorkerTypeScript Types
+
+
+This page covers the Vectorize API available withinCloudflare Workers
+[./wrangler-workers.txt], including usage examples.
+
+
+OPERATIONS
+
+./wrangler-client-api.txt
+
+
+INSERT VECTORS
+
+./wrangler-client-api.txt
+
+let vectorsToInsert = [	{ id: "123", values: [32.4, 6.5, 11.2, 10.3, 87.9] },	{ id: "456", values: [2.5, 7.8, 9.1, 76.9, 8.5] },];let inserted = await env.YOUR_INDEX.insert(vectorsToInsert);
+
+Inserts vectors into the index. Vectorize inserts are asynchronous and the
+insert operation returns a mutation identifier unique for that operation. It
+typically takes a few seconds for inserted vectors to be available for querying
+in a Vectorize index.
+
+If vectors with the same vector ID already exist in the index, only the vectors
+with new IDs will be inserted.
+
+If you need to update existing vectors, use theupsert
+[./wrangler-client-api.txt]operation.
+
+
+UPSERT VECTORS
+
+./wrangler-client-api.txt
+
+let vectorsToUpsert = [	{ id: "123", values: [32.4, 6.5, 11.2, 10.3, 87.9] },	{ id: "456", values: [2.5, 7.8, 9.1, 76.9, 8.5] },	{ id: "768", values: [29.1, 5.7, 12.9, 15.4, 1.1] },];let upserted = await env.YOUR_INDEX.upsert(vectorsToUpsert);
+
+Upserts vectors into an index. Vectorize upserts are asynchronous and the upsert
+operation returns a mutation identifier unique for that operation. It typically
+takes a few seconds for upserted vectors to be available for querying in a
+Vectorize index.
+
+An upsert operation will insert vectors into the index if vectors with the same
+ID do not exist, and overwrite vectors with the same ID.
+
+Upserting does not merge or combine the values or metadata of an existing vector
+with the upserted vector: the upserted vector replaces the existing vector in
+full.
+
+
+QUERY VECTORS
+
+./wrangler-client-api.txt
+
+let queryVector = [32.4, 6.55, 11.2, 10.3, 87.9];let matches = await env.YOUR_INDEX.query(queryVector);
+
+Query an index with the provided vector, returning the score(s) of the closest
+vectors based on the configured distance metric.
+
+ * Configure the number of returned matches by settingtopK(default: 5)
+ * Return vector values by settingreturnValues: true(default: false)
+ * Return vector metadata by settingreturnMetadata: 'indexed'orreturnMetadata:
+   'all'(default: 'none')
+
+let matches = await env.YOUR_INDEX.query(queryVector, {	topK: 5,	returnValues: true,	returnMetadata: "all",});
+
+TOPK
+
+./wrangler-client-api.txt
+
+ThetopKcan be configured to specify the number of matches returned by the query
+operation. Vectorize now supports an upper limit of100for thetopKvalue. However,
+for a query operation withreturnValuesset totrueorreturnMetadataset toall,topKis
+limited to a maximum value of50.
+
+RETURNMETADATA
+
+./wrangler-client-api.txt
+
+ThereturnMetadatafield provides three ways to fetch vector metadata while
+querying:
+
+ 1. none: Do not fetch metadata.
+ 2. indexed: Fetched metadata only for the indexed metadata fields. There is no
+    latency overhead with this option, but long text fields may be truncated.
+ 3. all: Fetch all metadata associated with a vector. Queries may run slower
+    with this option, andtopKis limited to 50.
+
+`topK` and `returnMetadata` for legacy Vectorize indexes
+
+For legacy Vectorize (V1) indexes,topKis limited to 20, and thereturnMetadatais
+a boolean field.
+
+
+QUERY VECTORS BY ID
+
+./wrangler-client-api.txt
+
+let matches = await env.YOUR_INDEX.queryById("some-vector-id");
+
+Query an index using a vector that is already present in the index.
+
+Query options remain the same as the query operation described above.
+
+let matches = await env.YOUR_INDEX.queryById("some-vector-id", {	topK: 5,	returnValues: true,	returnMetadata: "all",});
+
+
+GET VECTORS BY ID
+
+./wrangler-client-api.txt
+
+let ids = ["11", "22", "33", "44"];const vectors = await env.YOUR_INDEX.getByIds(ids);
+
+Retrieves the specified vectors by their ID, including values and metadata.
+
+
+DELETE VECTORS BY ID
+
+./wrangler-client-api.txt
+
+let idsToDelete = ["11", "22", "33", "44"];const deleted = await env.YOUR_INDEX.deleteByIds(idsToDelete);
+
+Deletes the vector IDs provided from the current index. Vectorize deletes are
+asynchronous and the delete operation returns a mutation identifier unique for
+that operation. It typically takes a few seconds for vectors to be removed from
+the Vectorize index.
+
+
+RETRIEVE INDEX DETAILS
+
+./wrangler-client-api.txt
+
+const details = await env.YOUR_INDEX.describe();
+
+Retrieves the configuration of a given index directly, including its
+configureddimensionsand distancemetric.
+
+
+LIST VECTORS
+
+./wrangler-client-api.txt
+
+Python SDK availability
+
+Theclient.vectorize.indexes.list_vectors()method is not yet available in the
+current release of theCloudflare Python SDK↗︎
+[https://pypi.org/project/cloudflare/]. While the method appears in theAPI
+reference
+[https://developers.cloudflare.com/api/python/resources/vectorize/subresources/indexes/methods/list_vectors/],
+it has not been included in a published SDK version as of v4.3.1. In the
+meantime, you can use theREST API
+[https://developers.cloudflare.com/api/resources/vectorize/subresources/indexes/methods/list_vectors/],
+theCloudflare CLI (cf)
+[https://developers.cloudflare.com/vectorize/reference/cli-commands/#cf-vectorize-vectors-list],
+or Wrangler to list vectors.
+
+List all vector identifiers in an index using paginated requests, returning up
+to 1000 vector identifiers per page.
+
+cf vectorize vectors list --index-name <INDEX_NAME> [--result-count <NUMBER>] [--cursor <CURSOR_STRING>]
+
+The command accepts the following options:
+
+ * --index-name— The name of your Vectorize index.
+ * --result-count(optional) — Maximum number of vector IDs to return per page.
+   Must be between 1 and 1,000 (default: 100).
+ * --cursor(optional) — Pagination cursor from the previous response to continue
+   listing from that position.
+
+npx wrangler vectorize list-vectors <INDEX_NAME> [--count=<NUMBER>] [--cursor=<CURSOR_STRING>]
+
+The command accepts the following arguments and options:
+
+ * <INDEX_NAME>— The name of your Vectorize index.
+ * --count(optional) — Number of vector IDs to return per page. Must be between
+   1 and 1,000 (default: 100).
+ * --cursor(optional) — Pagination cursor from the previous response to continue
+   listing from that position.
+
+For detailed guidance on pagination behavior and best practices, refer toList
+vectors best practices
+[https://developers.cloudflare.com/vectorize/best-practices/list-vectors/].
+
+
+CREATE METADATA INDEX
+
+./wrangler-client-api.txt
+
+Enable metadata filtering on the specified property. Limited to 10 properties.
+
+cf vectorize metadata-indexes create <INDEX_NAME> --property-name some-prop --index-type string
+
+npmyarnpnpm
+
+npx wrangler vectorize create-metadata-index <INDEX_NAME> --property-name='some-prop' --type='string'
+
+yarn wrangler vectorize create-metadata-index <INDEX_NAME> --property-name='some-prop' --type='string'
+
+pnpm wrangler vectorize create-metadata-index <INDEX_NAME> --property-name='some-prop' --type='string'
+
+
+DELETE METADATA INDEX
+
+./wrangler-client-api.txt
+
+Allow Vectorize to delete the specified metadata index.
+
+cf vectorize metadata-indexes delete <INDEX_NAME> --property-name some-prop
+
+npmyarnpnpm
+
+npx wrangler vectorize delete-metadata-index <INDEX_NAME> --property-name='some-prop'
+
+yarn wrangler vectorize delete-metadata-index <INDEX_NAME> --property-name='some-prop'
+
+pnpm wrangler vectorize delete-metadata-index <INDEX_NAME> --property-name='some-prop'
+
+
+LIST METADATA INDEXES
+
+./wrangler-client-api.txt
+
+List metadata properties on which metadata filtering is enabled.
+
+cf vectorize metadata-indexes list --index-name <INDEX_NAME>
+
+npmyarnpnpm
+
+npx wrangler vectorize list-metadata-index <INDEX_NAME>
+
+yarn wrangler vectorize list-metadata-index <INDEX_NAME>
+
+pnpm wrangler vectorize list-metadata-index <INDEX_NAME>
+
+
+GET INDEX INFO
+
+./wrangler-client-api.txt
+
+Get additional details about the index.
+
+cf vectorize info <INDEX_NAME>
+
+npmyarnpnpm
+
+npx wrangler vectorize info <INDEX_NAME>
+
+yarn wrangler vectorize info <INDEX_NAME>
+
+pnpm wrangler vectorize info <INDEX_NAME>
+
+
+VECTORS
+
+./wrangler-client-api.txt
+
+A vector represents the vector embedding output from a machine learning model.
+
+ * id- a uniquestringidentifying the vector in the index. This should map back
+   to the ID of the document, object or database identifier that the vector
+   values were generated from.
+ * namespace- an optional partition key within a index. Operations are performed
+   per-namespace, so this can be used to create isolated segments within a
+   larger index.
+ * values- an array ofnumber,Float32Array, orFloat64Arrayas the vector embedding
+   itself. This must be a dense array, and the length of this array must match
+   thedimensionsconfigured on the index.
+ * metadata- an optional set of key-value pairs that can be used to store
+   additional metadata alongside a vector.
+
+let vectorExample = {	id: "12345",	values: [32.4, 6.55, 11.2, 10.3, 87.9],	metadata: {		key: "value",		hello: "world",		url: "r2://bucket/some/object.json",	},};
+
+
+BINDING TO A WORKER
+
+./wrangler-client-api.txt
+
+Bindings [./wrangler-bindings.txt]allow you to attach resources, including
+Vectorize indexes or R2 buckets, to your Worker.
+
+Bindings are defined incloudflare.config.ts [./wrangler-cloudflare-config.txt],
+yourWrangler configuration file [./wrangler-configuration-8.txt], or the
+Cloudflare dashboard for your project.
+
+Vectorize indexes are bound by name. A binding for an index
+namedproduction-doc-searchwould resemble the below:
+
+cloudflare.config.tsts
+
+import { bindings, defineConfig } from "cf/config";import * as entrypoint from "./src/index.ts" with { type: "cf-worker" };export default defineConfig({  worker: {  	name: "my-worker",  	entrypoint,  	// Set this to today's date  	compatibilityDate: "2026-12-09",  	env: {  		PROD_SEARCH: bindings.vectorize({ name: "production-doc-search" }),  	},  },});
+
+{	"vectorize": [		{			"binding": "PROD_SEARCH", // the index will be available as env.PROD_SEARCH in your Worker			"index_name": "production-doc-search",		},	],}
+
+[[vectorize]]binding = "PROD_SEARCH"index_name = "production-doc-search"
+
+Local development
+
+Vectorize does not have a local simulation. To connect to your Vectorize index
+during local development, setdev: { remote: true
+}onbindings.vectorize()incloudflare.config.ts, or"remote": trueon the binding in
+your Wrangler configuration file.
+
+For more information, refer toDeclare bindings
+[./wrangler-cloudflare-config.txt]orVectorize indexes in Wrangler configuration
+[./wrangler-configuration-8.txt].
+
+
+TYPESCRIPT TYPES
+
+./wrangler-client-api.txt
+
+If you use TypeScript, runcf workers typeswhenever you
+modifycloudflare.config.tsto regenerate types for your bindings. For more
+information, refer toGenerate types
+[https://developers.cloudflare.com/cf/projects/#generate-types].
+
+If you're using TypeScript, runwrangler types [./wrangler-workers-3.txt]whenever
+you modify your Wrangler configuration file. This generates types for
+theenvobject based on your bindings, as well asruntime types
+[./wrangler-typescript-2.txt].
+
+PreviousVector databases
+[https://developers.cloudflare.com/vectorize/reference/what-is-a-vector-database/]NextMetadata
+filtering
+[https://developers.cloudflare.com/vectorize/reference/metadata-filtering/]
+
+Was this helpful?
+
+YesNo
+Edit page
+[https://github.com/cloudflare/cloudflare-docs/edit/production/src/content/docs/vectorize/reference/client-api.mdx]Report
+issue [https://github.com/cloudflare/cloudflare-docs/issues/new/choose]

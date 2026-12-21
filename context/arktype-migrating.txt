@@ -1,0 +1,1977 @@
+1. ArkType [./arktype-setup.txt]
+ 2. Get started
+
+
+MIGRATING
+
+Copy page
+View as Markdown/docs/migrating.md [https://arktype.io/docs/migrating.md]Open in
+Claudeask about this page
+[https://claude.ai/new?q=Read+https%3A%2F%2Farktype.io%2Fdocs%2Fmigrating.md%2C+I+want+to+ask+questions+about+it.]Open
+in ChatGPTask about this page
+[https://chatgpt.com/?prompt=Read+https%3A%2F%2Farktype.io%2Fdocs%2Fmigrating.md%2C+I+want+to+ask+questions+about+it.&hints=search]Open
+in Cursoradd as context
+[https://cursor.com/link/prompt?text=Read+https%3A%2F%2Farktype.io%2Fdocs%2Fmigrating.md%2C+I+want+to+ask+questions+about+it.]
+
+Migrate a project from Zod with one prompt, or convert schemas from Zod,
+Valibot, TypeBox, Yup, Joi, Effect Schema and JSON Schema to ArkType by hand,
+and the defaults that differ between them.
+
+Add theArkType skill [./arktype-agents.txt]to your project (or runnpx arktype
+migrateto install the bundled skill and print a prompt tailored to your
+project):
+
+copied
+
+npx skills add arktypeio/arktype
+
+Then ask your agent:
+
+copied
+
+Migrate this project from Zod to ArkType.
+
+It followsMigrating a project [./arktype-migrating.txt]: it converts each schema
+where it is, keeps what it accepts, rejects and returns, swaps integrations
+likezodResolver, compares the result with the Zod originals on the same inputs
+and runs your typecheck and tests. Its summary lists anything that still behaves
+differently, like the text of an error message.
+
+Toprecompile [./arktype-precompile.txt]in the same pass, ask for both:
+
+copied
+
+Migrate this project from Zod to ArkType and precompile it.
+
+To convert by hand, start with the example below, then find each API in theZod
+tables [./arktype-migrating.txt].
+
+
+ZOD SIDE BY SIDE
+
+A Zod schema:
+
+copied
+
+import { z } from "zod"const
+                  
+
+const User: z.ZodObject<{    name: z.ZodString;    email: z.ZodEmail;    age: z.ZodOptional<z.ZodNumber>;    role: z.ZodDefault<z.ZodEnum<{        admin: "admin";        member: "member";    }>>;}, z.core.$strip>
+User=z.object({name:z.string().min(1,"Name is required"),email:z.email(),age:z.number().int().nonnegative().optional(),role:z.enum(["admin","member"]).default("member")})type
+                  
+
+type User = {    name: string;    email: string;    role: "admin" | "member";    age?: number | undefined;}
+User=z.infer<typeof
+                  
+
+const User: z.ZodObject<{    name: z.ZodString;    email: z.ZodEmail;    age: z.ZodOptional<z.ZodNumber>;    role: z.ZodDefault<z.ZodEnum<{        admin: "admin";        member: "member";    }>>;}, z.core.$strip>
+User>const
+                  
+
+const result: z.ZodSafeParseResult<{    name: string;    email: string;    role: "admin" | "member";    age?: number | undefined;}>
+result=
+                  
+
+const User: z.ZodObject<{    name: z.ZodString;    email: z.ZodEmail;    age: z.ZodOptional<z.ZodNumber>;    role: z.ZodDefault<z.ZodEnum<{        admin: "admin";        member: "member";    }>>;}, z.core.$strip>
+User.safeParse(constdata:unknowndata)if(!
+                  
+
+const result: z.ZodSafeParseResult<{    name: string;    email: string;    role: "admin" | "member";    age?: number | undefined;}>
+result.success)console.error(z.prettifyError(
+                  
+
+const result: z.ZodSafeParseError<{    name: string;    email: string;    role: "admin" | "member";    age?: number | undefined;}>
+result.error))
+
+The same in ArkType:
+
+copied
+
+import "./arktype.config.ts"import { type } from "arktype"const
+                  
+
+const User: Type<{    name: string;    email: string;    role: Default<"admin" | "member", "member">;    age?: number;}>
+User=type({name:type.string.atLeastLength(1,"Name is required"),email:"string.email","age?":"number.integer&number.safe>=0",role:"'admin'|'member'='member'"})type
+                  
+
+type User = {    name: string;    email: string;    role: "admin" | "member";    age?: number;}
+User=typeof
+                  
+
+const User: Type<{    name: string;    email: string;    role: Default<"admin" | "member", "member">;    age?: number;}>
+User.inferconst
+                  
+
+const out: ArkErrors | {    name: string;    email: string;    role: "admin" | "member";    age?: number;}
+out=User(constdata:unknowndata)if(
+                  
+
+const out: ArkErrors | {    name: string;    email: string;    role: "admin" | "member";    age?: number;}
+outinstanceoftype.errors)console.error(constout:ArkErrorsout.summary)
+
+Two of Zod's defaults differ from ArkType's, and the config file it imports sets
+both for every Type in the project:
+
+arktype.config.tscopied
+
+import { configure } from "arktype/config"configure({	// z.object() removes undeclared keys, where ArkType keeps them	onUndeclaredKey: "delete",	// .optional() accepts undefined and .default() replaces it,	// where ArkType's optional keys and defaults are for missing keys only	exactOptionalPropertyTypes: false})
+
+Import it before anything creates a Type. To convert one schema without it, say
+both in the definition:"+": "delete"in each object,"age?": "number.integer &
+number.safe >= 0 | undefined", and writerole's default asDefaults that differ
+[./arktype-migrating.txt]does, soundefinedgets it too.Defaults that differ
+[./arktype-migrating.txt]has every default to check, for each library.
+
+
+ZOD
+
+The ArkType column assumesthe two options above [./arktype-migrating.txt]. In a
+string,Tstands for a keyword or expression, as in"string | null". A string can't
+name a variable, so for a Type in one, use the chained form,
+likeT.or("null")orT.array(), or put the Type itself where the string would go,
+as in{ "[string]": T }.
+
+Zod Mini spells most methods as functions, soz.optional(z.string())maps
+likez.string().optional(),z.string().check(z.minLength(1))likez.string().min(1),z._default(T,
+x)likeT.default(x),z.extend(A, { ... })likeA.extend({ ... })andz.safeParse(T,
+x)likeT.safeParse(x).
+
+
+PRIMITIVES AND LITERALS
+
+ZOD                                                       ARKTYPE
+z.string(),z.number(),z.boolean(),z.bigint(),z.symbol()   "string","number","boolean","bigint","symbol"
+z.null(),z.undefined(),z.void()                           "null","undefined","undefined"
+z.unknown(),z.any(),z.never()                             "unknown","unknown.any","never"
+z.date(),z.instanceof(C)                                  "Date",type.instanceOf(C)
+z.literal("a"),z.literal(0.5),z.literal(true)             "'a'","0.5","true"
+z.enum(["a", "b"]),z.literal(["a", "b"])                  "'a' | 'b'"ortype.enumerated("a", "b")
+z.enum(values),valuesanas constarray                      type.enumerated(...values)
+z.nativeEnum(E),z.enum(E)                                 type.valueOf(E)
+z.json()                                                  "string | number | boolean | null | object.json"
+
+
+STRINGS
+
+ZOD                                               ARKTYPE
+.min(n),.max(n),.length(n)                        "string >= n","string <= n","string == n"
+.min(1).max(100),.nonempty()                      "1 <= string <= 100","string > 0"
+z.email(),z.url(),z.uuid(),z.base64()             "string.email","string.url","string.uuid","string.base64"
+z.string().email()and the other chained formats   the same keywords
+.regex(/^a/)                                      /^a/, or"/^a/"in a string
+.startsWith("a"),.endsWith("a"),.includes("a")    /^a/,/a$/,/a/, escaping regex characters
+z.ipv4(),z.ipv6(),.ip()(Zod 3)                    "string.ip.v4","string.ip.v6","string.ip"
+z.creditCard()                                    "string.creditCard", which rejects spaces and hyphens
+z.iso.date()                                      "string.date.iso.date"
+z.iso.datetime(),.datetime()                      "string.date.iso", which accepts more; seeDates and formats
+                                                  [./arktype-migrating.txt]
+.trim(),.toLowerCase(),.toUpperCase()             "string.trim","string.lower","string.upper"
+.trim().min(1), a check after a transform         type("string.trim").to("string >= 1")
+
+
+NUMBERS
+
+ZOD                                                     ARKTYPE
+.int(),z.int()                                          "number.integer & number.safe", or"number.integer"in Zod 3
+.positive(),.nonnegative(),.negative(),.nonpositive()   "number > 0","number >= 0","number < 0","number <= 0"
+.gt(n),.gte(n)or.min(n)                                 "number > n","number >= n"
+.lt(n),.lte(n)or.max(n)                                 "number < n","number <= n"
+.int().min(1).max(5)                                    "1 <= number.integer <= 5"(bounded safe ranges
+                                                        implynumber.safe; don't write"1 <= number.integer &
+                                                        number.safe <= 5", since<=binds tighter than&)
+.multipleOf(5),.step(5)                                 "number % 5", for an integer divisor
+.multipleOf(0.01)                                       .narrow((n, ctx) => Math.round(n * 100) / 100 === n ||
+                                                        ctx.mustBe("a multiple of 0.01"))
+.finite()                                               "number", which already rejectsInfinityandNaN
+.safe()(Zod 3)                                          "number.safe"
+
+
+OBJECTS
+
+ZOD                                                 ARKTYPE
+z.object({ ... })                                   type({ ... }), nested objects as plain objects
+.optional()on a property                            "key?": "T", orkey: T.optional()for a Type in a variable
+.optional()anywhere else                            "T | undefined"orT.or("undefined")
+.exactOptional(),.exactPartial()                    "key?": "T",.partial(), withoutexactOptionalPropertyTypes:
+                                                    falsein the config
+.nullable(),.nullish()                              "T | null","key?": "T | null"
+.default(x)on a property                            key: "number = 0"orkey: T.default(x)
+.default([]),.default({})                           key: "string[] = []",key: "object = {}", orkey: T.default(()
+                                                    => [])for a Type: a function
+.default(x)anywhere else, like one env variable's   type("T | undefined").pipe(v => v ?? x): a default belongs
+                                                    to a key
+.catch(x)                                           a.pipe()that returnsxfor invalid input, seeFallbacks
+                                                    [./arktype-migrating.txt]
+.extend({ ... }),.safeExtend({ ... }),.merge(B)     .merge({ ... }),.merge(B)
+.pick({ a: true }),.omit({ a: true })               .pick("a"),.omit("a")
+.partial(),.required(),.keyof()                     same names; selective.partial({ a: true })/.required({ a:
+                                                    true })are.partial("a")/.required("a")
+.required()on a key with a default                  .required(), which rejectsundefinedthere where Zod's still
+                                                    fills in the default
+.deepPartial()(Zod 3),z.deepPartial(T)              no equivalent: call.partial()on each nested object's Type
+any of those on a schema with a.refine()            on the object before its.narrow(), seeComposing objects
+                                                    [./arktype-migrating.txt]
+T.shape.a,Object.keys(T.shape)                      T.get("a"),T.props.map(prop => prop.key)
+z.object({ a: T.shape.a, b: B }), to reuse a key    T.pick("a").merge({ b: B }):T.get("a")drops?and defaults,
+                                                    adding| undefined
+.strict(),z.strictObject                            "+": "reject"in the object, orT.onUndeclaredKey("reject")
+.passthrough(),.loose(),z.looseObject               "+": "ignore"in the object, orT.onUndeclaredKey("ignore")
+the same, where code reads the extra keys           "[string]": "unknown"beside it, which infers the index
+                                                    signature Zod's type had
+.strip(), the defaultz.object                       the default once configured, or"+": "delete"
+.catchall(T)                                        "[/^(?!a$|b$)/]": T,aandbthe declared keys
+
+
+ARRAYS, TUPLES AND RECORDS
+
+ZOD                                               ARKTYPE
+z.array(z.string()),z.array(T)                    "string[]",T.array()for a Type in a variable
+.min(1)or.nonempty(),.max(5),.length(2)           "string[] >= 1","string[] <= 5","string[] == 2"
+the same afterT.array()                           .atLeastLength(1),.atMostLength(5),.exactlyLength(2)
+z.tuple([A, B]),.rest(C)                          [A, B],[A, B, "...", "C[]"]
+z.tuple([A, B.optional()])                        [A, "B?"], or[A, "(B | undefined)?"]to acceptundefinedin its
+                                                  place
+z.record(z.string(), T)                           "Record<string, T>"or{ "[string]": T }
+an array given toz.record(z.string(), T)          passes if its elements areT: seeDefaults that differ
+                                                  [./arktype-migrating.txt]
+z.record(z.enum(["a", "b"]), T),z.partialRecord   { "+": "reject", a: T, b: T }, the same with"a?"and"b?"
+z.record(z.string().regex(/^[A-Z_]+$/), T)        { "+": "reject", "[/^[A-Z_]+$/]": T }, since Zod rejects a
+                                                  key that doesn't match
+z.set(T),z.map(K, V)                              "Set","Map"and a.narrow()on the entries, typed(s): s is
+                                                  Set<T> =>
+.readonly()                                       .readonly()
+
+
+UNIONS AND RECURSION
+
+ZOD                                    ARKTYPE
+z.union([A, B]),A.or(B)                A.or(B),"string | number"
+z.discriminatedUnion("kind", [A, B])   A.or(B): ArkType finds the discriminant itself
+z.union([Item, z.array(Item)])         Item.or(Item.array()), seeUnions of objects
+                                       [./arktype-migrating.txt]
+z.intersection(A, B),A.and(B)          A.and(B)
+z.lazy(() => T), a getter              "this"or a scope, seeRecursion [./arktype-migrating.txt]
+
+
+REFINEMENTS AND TRANSFORMS
+
+ZOD                                                       ARKTYPE
+.refine(fn, "Message")                                    .narrow((v, ctx) => fn(v) || ctx.reject({ message: "Message"
+                                                          }))
+.refine(fn, { message, path: ["key"] })                   the same, withctx.reject({ message, relativePath: ["key"] })
+.superRefine(fn),.check(fn), severaladdIssues             ctx.error({ message, relativePath })for each, seeRefinements
+                                                          [./arktype-migrating.txt]
+.transform(fn),.pipe(T)                                   .pipe(fn),.to(T)
+a transform that fails:ctx.addIssue(...),return z.NEVER   .pipe((v, ctx) => ok ? result : ctx.error({ message }))
+z.preprocess(fn, T)                                       type("unknown").pipe(fn).to(T)
+z.coerce.number(),z.coerce.date()                         type("unknown").pipe(Number).to("number"), seeCoercion
+                                                          [./arktype-migrating.txt]
+z.coerce.string(),z.coerce.boolean()                      type("unknown").pipe(String),type("unknown").pipe(Boolean)
+z.stringbool()                                            "string.boolean.parse"for"true"/"false", or a.pipe()for
+                                                          Zod's broader set; seeCoercion [./arktype-migrating.txt]
+z.custom<T>(fn),z.custom<T>(fn, "Message")                type("unknown").narrow((v): v is T => fn(v)),
+                                                          then.message("Message")
+.brand<"Id">()                                            .brand("Id")or"string#Id"
+z.codec(In, Out, { decode, encode })                      codec(In, Out, { decode, encode })fromarktype/codecs
+T.decode(x),T.encode(x),T.safeEncode(x)                   T.assert(x),T.encode.assert(x),T.encode(x)
+z.input(T),z.output(T), as schemas                        T.in,T.out
+.describe(text),.meta({ description })                    .describe(text)where a model or an OpenAPI document reads
+                                                          it, else a comment; seeDescriptions
+                                                          [./arktype-migrating.txt]
+
+
+ERROR MESSAGES
+
+Every row is inCustom messages [./arktype-migrating.txt], with what each says.
+
+ZOD                                             ARKTYPE
+.min(1, "Name is required"),{ message }         type.string.atLeastLength(1, "Name is required")
+.max(50, m),.regex(r, m),.gt(0, m)              .atMostLength(50, m),.matching(r, m),.moreThan(0, m)
+.email("Enter a valid email")                   type("string.email").message("Enter a valid email",
+                                                "pattern")
+z.string({ error: "Enter a name" })             type("string").message("Enter a name"), which a missing key
+                                                says too
+required_error,invalid_type_error(Zod 3)        .message(m, "self"),.message(m, "domain")
+.refine(fn, "Message")                          ctx.reject({ message: "Message" })
+error: issue => ...,z.config({ customError })   message: error => ..., orby code
+                                                [./arktype-configuration.txt]inconfigure
+errorMap,z.setErrorMap(fn)(Zod 3)               the same:message: error => ...on the Type, or by code
+                                                inconfigure
+
+
+TYPES AND PARSING
+
+ZOD                                                ARKTYPE
+z.infer<typeof T>,z.output,z.input                 typeof T.infer,typeof T.infer,typeof T.inferIn
+const T: z.ZodType<X> = ...                        no annotation: deleteXand usetypeof T.infer, or the next row
+                                                   to keepX
+satisfies z.ZodType<X>,z.toZod<X>():Xmust stay     type.declare<X>().type({ ... }) [./arktype-declare.txt]
+z.ZodType,z.ZodTypeAnyin a helper's signature      type.Any
+schema: z.ZodType<X>, any schema that returnsX     schema: { assert: (data: unknown) => X }: seestep 4
+                                                   [./arktype-migrating.txt]
+T.parse(x)                                         T.assert(x)
+T.safeParse(x), thenresult.successandresult.data   const out = T(x), thenout instanceof type.errors, elseoutis
+                                                   the data
+.parseAsync(x),.safeParseAsync(x)                  the same, since ArkType is synchronous
+T.validate(x),z.validate(T, x)                     T.allows(x)
+z.compile(T)                                       T: a Type compiles itself, and a build canprecompile
+                                                   [./arktype-migrating.txt]it
+result.error.issues,issue.path,issue.message       out.issues,issue.path,issue.message
+error.errors(Zod 3),z.ZodIssue,z.ZodErrortypes     out.issues, and the typesArkErrorandArkErrorsfromarktype
+issue.code, like"too_small"                        issue.code, withArkType's codes [./arktype-migrating.txt],
+                                                   like"minLength"
+catch (e) { if (e instanceof ZodError) ... }       e instanceof TraversalError, whosee.arkErrors.issuesholds
+                                                   them
+z.prettifyError(error)                             out.summary
+error.flatten(),z.flattenError(error)              groupout.issuesby key, seeUpdate call sites
+                                                   [./arktype-migrating.txt]
+z.treeifyError(error),error.format()               build the tree from each issue'spath, seeUpdate call sites
+                                                   [./arktype-migrating.txt]
+
+
+ISSUE CODES
+
+Code that readsissue.code, like an API's error translator or acustomErrormap,
+needs ArkType'scodes [./arktype-errors.txt]:
+
+ZOD                                      ARKTYPE
+invalid_type                             required,domain,protoordiscriminant, as below
+invalid_value                            unitfor one literal,discriminantfor several
+invalid_union                            discriminant, orunionwhere neither a type nor a literal key
+                                         tells the branches apart
+too_small,too_bigfor a number            min,max
+too_small,too_bigfor a string or array   minLength,maxLength, orexactLengthfor.length(n)and a tuple
+too_small,too_bigfor aDate               after,before
+not_multiple_of,.int()'sinvalid_type     divisor
+invalid_format                           pattern,
+                                         orpredicateforstring.urlandstring.date(string.url.httpandstring.creditCarduse
+                                         bothpatternandpredicate)
+unrecognized_keys                        undeclared, an issue for each key, at the key
+custom                                   predicate
+
+Az.union()of objects often reports oneinvalid_unionissue at the union's own
+path, with each branch's issues inside it. Here a literal key liketypepicks the
+branch, as in az.discriminatedUnion(), so the issues are that branch's own, each
+at its own path, and a value that matches no branch gets adiscriminantissue at
+that key.
+
+Zod'sminimumandmaximumareissue.rule. A wrong type isrequiredfor a missing
+key,domainfor a primitive or an object,protofor an array, aDateor another class,
+anddiscriminantwhere the value may also benullorundefined, which is a boolean's
+and an enum's code too. So one message for every wrong type, as
+acustomErrorgivesinvalid_type, is configured under four codes:
+
+arktype.config.tscopied
+
+import { configure } from "arktype/config"const
+                  
+
+const wrongType: {    message: string;}
+wrongType={message:"Wrong type"}configure({onUndeclaredKey:"delete",exactOptionalPropertyTypes:false,required:
+                  
+
+const wrongType: {    message: string;}
+wrongType,domain:
+                  
+
+const wrongType: {    message: string;}
+wrongType,proto:
+                  
+
+const wrongType: {    message: string;}
+wrongType,discriminant:{// "unit" for a boolean or an enum, which literals tell apartmessage:error=>error.discriminantKind==="domain"?"Wrong type":`Expected${error.expected}`}})
+
+Aprecompiled [./arktype-precompile.txt]build takes a function for the table's
+other codes, but only a string fordiscriminantandunion, so a boolean's or an
+enum's miss says it too, and no message forpredicate: pass a narrow's text
+toctx.reject().
+
+
+LESS COMMON
+
+ZOD                                               ARKTYPE
+z.hex(),z.base64url(),z.uuidv4()                  "string.hex","string.base64.url","string.uuid.v4"
+z.nanoid(),z.ulid(),z.cuid2(),z.e164(),z.guid()   no keyword: a regex, like the one Zod exports
+                                                  asz.regexes.ulid
+z.iso.time(),z.iso.duration()                     the same, fromz.regexes.time({})andz.regexes.duration
+z.hostname(),z.cidrv4(),z.cidrv6()                the same,
+                                                  fromz.regexes.hostname,z.regexes.cidrv4andz.regexes.cidrv6
+z.httpUrl()                                       "string.url.http"
+.lowercase(),.uppercase(),.normalize()            "string.lower.preformatted","string.upper.preformatted","string.normalize"
+z.templateLiteral(["user-", z.number()])          a regex, like/^user-\d+$/
+z.int32(),z.uint32()                              "-2147483648 <= number.integer <= 2147483647","0 <=
+                                                  number.integer <= 4294967295"
+z.nan()                                           "number.NaN"
+z.bigint().min(5n)                                "bigint"with a.narrow()
+z.file(), with.max(n)or.mime(type)                "File", with a.narrow()on itssizeandtype
+z.promise(T),z.function()                         "Promise","Function"
+z.xor([A, B])                                     a.pipe()that calls both and rejects unless one passes
+.prefault(x)                                      .default(x), which is an input as.prefault()'s is
+.overwrite(fn)                                    .pipe(fn)
+.nonoptional()                                    the key without its?
+.unwrap()on a nullable or optional schema         T.exclude("null"),T.exclude("undefined")
+T.elementon an array,T.valueTypeon a record       keep that Type in
+                                                  aconst:T.get(0)andT.get("key")addundefinedto it
+.isOptional(),.isNullable()                       T.allows(undefined),T.allows(null)
+T.options,T.enum.aon az.enum                      T.select("unit").map(u => u.unit), or keep the values in
+                                                  anas constarray of your own (required when precompiling
+                                                  with@ark/aot, since standalone validators omit.select)
+schema instanceof z.ZodObject                     T.extends("object")
+.meta({ title, examples }), a registry            .configure({ title, examples }), read back fromT.meta
+z.config(z.locales.de())                          configure({ locale: de }), seei18n [./arktype-i18n.txt];
+                                                  onlyenanddeship
+zfd.formData({ ... })fromzod-form-data            type("FormData.parse").to({ ... }), seeForm data
+                                                  [./arktype-migrating.txt]
+z.fromJSONSchema(schema)                          fromJsonSchema(schema)
+                                                  [https://arktype.io/docs/json-schema/from-json-schema]
+
+
+DEFAULTS THAT DIFFER
+
+BEHAVIOR                                        ARKTYPE              ZOD               VALIBOT    TYPEBOXVALUE.CHECK   YUP                    JOI                         EFFECT SCHEMA
+Undeclared object keys                          kept                 removed           removed    allowed              kept                   rejected                    removed
+Optional key present with the value undefined   rejected             accepted          accepted   accepted             accepted               accepted                    accepted
+Default applied when the value is undefined     no, only if absent   yes               yes        onlyValue.Default    yes                    yes                         yes
+Converts input types, e.g."12"to12              only when parsing    only inz.coerce   no         onlyValue.Convert    yes, unless strict     yes, unless convert false   no
+numberacceptsInfinity                           no                   v4: no, v3: yes   yes        no                   yes                    no                          yes
+numberacceptsNaN                                no                   no                no         no                   no                     no                          yes
+An array where an object is expected            accepted             rejected          accepted   rejected             rejected               rejected                    rejected
+Empty string for a plain string                 accepted             accepted          accepted   accepted             rejected if required   rejected                    accepted
+Arrays and objects in the output are copies     only if changed      yes               yes        returns a boolean    only if changed        yes                         yes
+
+Two global options cover the first three rows, set
+withconfigurefromarktype/configin a file imported before anything creates a
+Type:
+
+arktype.config.tscopied
+
+import { configure } from "arktype/config"configure({	// remove undeclared keys, as Zod, Valibot and Effect do	onUndeclaredKey: "delete",	// accept undefined at an optional key and replace it with a key's default,	// as Zod, Valibot, Yup, Joi and Effect do	exactOptionalPropertyTypes: false})
+
+SetexactOptionalPropertyTypes: falseonly if yourtsconfig.jsondoesn't turn
+TypeScript's option of that name on: with it on, the types ArkType infers leave
+out theundefinedits optional keys would accept.
+
+To change one Type instead:
+
+copied
+
+// remove undeclared keys, for this object onlyconst
+                  
+
+const Stripped: Type<{    name: string;}>
+Stripped=type({"+":"delete",name:"string"})// reject them like Joi or Zod's .strict()const
+                  
+
+const Strict: Type<{    name: string;}>
+Strict=type({"+":"reject",name:"string"})// accept an explicit undefined as well as a missing keyconst
+                  
+
+const Patch: Type<{    nickname?: string | undefined;}>
+Patch=type({"nickname?":"string|undefined"})// apply a default when the key is missing or undefinedconst
+                  
+
+const Settings: Type<{    theme: (In: Default<"light" | "dark" | undefined, undefined>) => Out<"light" | "dark">;}>
+Settings=type({theme:type("'light'|'dark'|undefined").pipe(v=>v??"light").default(undefined)})// allow non-finite numbersconstconstMeasurement:Type<number>Measurement=type("number|number.Infinity|number.NegativeInfinity|number.NaN")// reject an array, which matches an object whose keys are all optional// (and comes back with its elements deleted, as undeclared keys), or a// Record whose values its elements areconst
+                  
+
+const Filters: Type<{    limit?: number;    cursor?: string;}>
+Filters=type({"limit?":"number","cursor?":"string"}).narrow((o,ctx)=>!Array.isArray(o)||ctx.mustBe("an object"))// count a string's length in code points, like Zod 4.5's .min(1).max(32)constconstTitle:Type<string>Title=type("string").narrow((s,ctx)=>{constconstlength:numberlength=[...s].lengthreturn(constlength:numberlength>=1&&constlength:numberlength<=32)||ctx.mustBe("1 to 32 characters")})
+
+"+"applies to its own object, not to nested ones, and.merge()takes it from the
+object merged in, so repeat it there. The global option covers every object.
+
+With"delete"or"reject", from"+"orconfigure, an object's undeclared keys
+arenever, so.and()with an object that has other keys throws. Add keys
+with.merge().
+
+A Type's output shares what it didn't change with its input. An object that
+deletes undeclared keys is a new one, but an array of strings, aMap, aSetor
+a"+": "ignore"object is the caller's own, where Zod returned a copy. Code that
+sorts or pushes to a parsed array now changes the input too, so copy it first,
+as in[...out.tags].sort().
+
+
+SEMANTICS TO CHECK
+
+
+TRANSFORMS RUN IN ORDER
+
+.pipe(fn)transforms after validation,.to(definition)validates the result, and
+a.narrow()after a.pipe()sees the transformed value, like
+Zod's.transform().refine(). A narrow on an object whose properties transform
+sees the transformed properties.
+
+copied
+
+// Zod: z.string().transform(s => s.length).refine(n => n > 2, "Too short")constconst Length: Type<(In: string) => Out<number>>Length = type("string")	.pipe(s => s.length)	.narrow((n, ctx) => n > 2 || ctx.reject({ message: "Too short" }))// Zod: z.string().trim().toLowerCase().email()constconst Email: Type<(In: string) => To<string>>Email = type("string.trim").to("string.lower").to("string.email")// Zod: z.preprocess(v => (typeof v === "string" ? v.split(",") : v), z.array(z.string()))constconst Tags: Type<(In: string | string[]) => To<string[]>>Tags = type("string | string[]")	.pipe(v => (typeof v === "string" ? v.split(",") : v))	.to("string[]")
+
+
+COERCION IS A PARSE
+
+ArkType never converts a value unless the definition says so, so write the
+conversion the old library
+did.string.numeric.parse,string.integer.parse,string.boolean.parse,string.date.parse,string.json.parseandstring.url.parseaccept
+only strings, and accept fewer of them thanNumber()ornew Date():
+
+copied
+
+// z.coerce.number(), which is Number(value) for any inputconstconst Count: Type<(In: unknown) => To<number>>Count = type("unknown").pipe(Number).to("number")// z.coerce.number().int().positive().default(8080) in an objectconst
+                  
+
+const Server: Type<{    port: (In: Default<unknown, 8080>) => To<number>;}>
+Server=type({port:type("unknown")// the default covers a missing key, and this one that's undefined.pipe(v=>Number(v===undefined?8080:v)).to("number.integer>0").default(8080)})// z.coerce.date(), which is new Date(value) for any input, so null is 1970-01-01constconstWhen:Type<(In:unknown)=>To<Date>>When=type("unknown").pipe(v=>newDate(vinstanceofDate||typeofv==="string"?v:Number(v))).to("Date")// stricter, for strings only: rejects " 1", "0x10" and ""constconstPage:Type<(In:string)=>To<number>>Page=type("string.numeric.parse")// z.stringbool() accepts "true", "1", "yes", "on", "y" and "enabled", their// opposites, and any casing of them; for strict "true" | "false", use:constconstFlag:Type<(In:"true"|"false")=>To<boolean>>Flag=type("string.boolean.parse")
+
+ * A default is an input, so a transform's default is what it parses, as
+   Zod's.prefault()is:z.stringbool().default(false)isFlag.default("false").
+ * unknownincludesundefined, so a coercion at an optional key, or at a defaulted
+   one withoutexactOptionalPropertyTypes: false, is handed a key that's present
+   asundefined, asprocess.env's may be, where
+   Zod's.optional()and.default()answer first. Return it or the default from the
+   pipe, asServerdoes:z.coerce.number().optional()is"limit?":
+   type("unknown").pipe(v => (v === undefined ? v : Number(v))).to("number |
+   undefined").
+
+
+FORM DATA
+
+schema.safeParse(Object.fromEntries(formData))staysT(Object.fromEntries(formData)).type("FormData.parse")takes
+theFormDataitself and keeps a repeated key's values as an array, so it
+replaceszod-form-data:
+
+copied
+
+// zfd.formData({ name: zfd.text(), age: zfd.numeric(), agree: zfd.checkbox(), tags: zfd.repeatable() })const
+                  
+
+const Signup: Type<(In: FormData) => To<{    name: string;    age: (In: string) => To<number>;    agree: (In: Default<"on" | undefined, undefined>) => Out<boolean>;    tags: (In: Default<string | string[] | undefined, undefined>) => Out<string[]>;}>>
+Signup=type("FormData.parse").to({// zfd.text(): an empty field is rejectedname:"string>0",// zfd.numeric(), without the padded strings like " 7 " that Number() readsage:"string.numeric.parse",// zfd.checkbox(): "on" when checked, missing when notagree:type("'on'|undefined").pipe(v=>v==="on").default(undefined),// zfd.repeatable(): one value arrives as a string, none as a missing keytags:type("string|string[]|undefined").pipe(v=>v===undefined?[]:typeofv==="string"?[v]:v).default(undefined)})
+
+
+REFINEMENTS
+
+A.narrow()returnstrue, orctx.reject()with themessageZod's held.
+ItsrelativePathis Zod'spath, from the value being narrowed. Don't pass that
+aspath, which is from the root of the data, so it's wrong once the object is
+nested or in an array:
+
+copied
+
+// Zod: .refine(d => d.start <= d.end, { message: "End must not be before start", path: ["end"] })const
+                  
+
+const Range: Type<{    start: number;    end: number;}>
+Range=type({start:"number",end:"number"}).narrow((d,ctx)=>d.start<=d.end||ctx.reject({message:"End must not be before start",relativePath:["end"]}))
+
+To report several errors, as a.superRefine()callingctx.addIssue()more than once
+does, callctx.error()for each, then returntrue:
+
+copied
+
+const
+                  
+
+const Signup: Type<{    email: string;    password: string;    confirm: string;    recoveryEmail?: string;}>
+Signup=type({email:"string.email","recoveryEmail?":"string.email",password:"string>=8",confirm:"string"}).narrow((d,ctx)=>{if(d.confirm!==d.password)ctx.error({message:"Passwords must match",relativePath:["confirm"]})if(d.recoveryEmail===d.email)ctx.error({message:"Use a different recovery email",relativePath:["recoveryEmail"]})returntrue})
+
+ * A narrow that returnsfalsewithoutctx.reject()saysmust be valid according to
+   an anonymous predicate, so always reject with text.
+ * A narrow on an object runs only once every key is valid. Zod 4 runs
+   a.refine()even when a key fails a check like.min(), though not when one is
+   missing or of the wrong type, so its issue could join theirs.
+ * A narrow never rejects a literal with its own text. ArkType calls it on each
+   literal the Type allows, liketrue,false,null,undefinedor'a', when the Type is
+   defined, and removes those it rejects, soz.boolean().refine(v => v, "Accept
+   the terms")written as a narrow saysmust be true. Write the values the Type
+   allows, with the message:type("true").message("Accept the terms"), which also
+   inferstruewhere Zod inferredboolean.
+
+
+CUSTOM MESSAGES
+
+A custom Zod message becomes amessage: one whole sentence, shown as you wrote
+it. A message Zod takes beside a check,
+as.min(),.max(),.regex(),.gt()or.multipleOf()do, goes beside the same check, as
+the last argument
+to.atLeastLength(),.atMostLength(),.matching(),.moreThan()or.divisibleBy(). As
+in Zod, only that check says it, so a value of the wrong type or a missing key
+says ArkType's own text, likemust be a string:
+
+copied
+
+// Zod: z.object({ name: z.string().min(1, "Name is required").max(50, "Name is too long") })const
+                  
+
+const Named: Type<{    name: string;}>
+Named=type({name:type.string.atLeastLength(1,"Name is required").atMostLength(50,"Name is too long")})const
+                  
+
+const out: ArkErrors | {    name: string;}
+out=Named({name:""})if(
+                  
+
+const out: ArkErrors | {    name: string;}
+outinstanceoftype.errors){// "Name is required", as Zod's issue.message wasconstout:ArkErrorsout.issues[0].message// "name: Name is required"constout:ArkErrorsout.summary}
+
+An issue'smessageholds it without its path, as Zod'sissue.messagedid,
+andsummaryand a thrownTraversalErrorwrite the path and a colon before it. A
+library reading the Type throughStandard Schema [./arktype-standard-schema.txt],
+like TanStack Form, react-hook-form'sstandardSchemaResolveror tRPC, gets the
+samemessageon each issue, beside itspath.
+
+ * Onlymessagetakes a sentence.ctx.mustBe("a valid zip code"),ctx.error("a valid
+   zip code"),.describe("a valid zip code"),expectedand a string after"@"each
+   take what the value must be, so they readmust be a valid zip code. A Zod
+   message passed to one readsmust be Enter a valid zip code.ctx.reject()takes
+   no string, so a.refine()message isctx.reject({ message }).
+ * .message()covers the whole value.Like Zod'sz.string({ error
+   }),type("string").message("Enter a name")is said for any value the Type
+   rejects, of the wrong type included, and for a key that's absent. Configure
+   it last, after any.pipe()or.to(). It replaces the messages of the constraints
+   before it, so beside those, give a wrong type and a missing key theirsby code
+   [./arktype-migrating.txt].
+ * With| nullor| undefined, configure the union.type("string.email |
+   null").message(message)says the message for any value it rejects. A message
+   on one branch, as inEmail.message(message).or("null"), is lost for a value of
+   the wrong type, which readsmust be a string or null.
+   WithexactOptionalPropertyTypes: false, an optional or defaulted key's value
+   is such a union, so where the message must cover the wrong type too, as a
+   Zodz.string({ error })does, writeundefinedinto it:"email?":
+   type("string.email | undefined").message(message). Always write a boolean's,
+   a literal's or an enum's message on the union, as in"role?": type("'admin' |
+   'user' | undefined").message(message): a wrong value is their only error, so
+   a message onRolealone is never said besidenullorundefined.
+ * A parse keyword's own failure keeps its
+   text.Amessageonstring.date.parse,string.url.parseorstring.json.parseis said
+   for a value that isn't a string, but a string that doesn't parse still
+   readsmust be a parsable date. Check the string, then convert
+   it:type("string.date").pipe(s => new Date(s)).message(message),
+   or"string.url"withnew URL(s). For JSON, callJSON.parsein a.pipe()and report
+   its failure withctx.error({ message }).
+
+A CHECK WITHOUT A METHOD TAKES ITS CODE
+
+A keyword's check, likestring.email's pattern, or one written in a string
+definition, has no method to pass a message to. Pass.message()itscode
+[./arktype-errors.txt], likeminLength,pattern,minordivisor, as a second
+argument, or as a fourth element of the"@"tuple."self"names a missing key
+and"domain"a value of the wrong type, as Zod
+3'srequired_errorandinvalid_type_errordo:
+
+copied
+
+// Zod: z.string().email("Enter a valid email")constconst Email: Type<string>Email = type("string.email").message("Enter a valid email", "pattern")// Zod 3: z.string({ required_error: "SKU is required", invalid_type_error: "SKU must be text" })//           .regex(/^[A-Z]{3}-\d{4}$/, "SKU looks like ABC-1234")constconst Sku: Type<string>Sku = type.string	.matching(/^[A-Z]{3}-\d{4}$/, "SKU looks like ABC-1234")	.message("SKU is required", "self")	.message("SKU must be text", "domain")
+
+ * Pure predicate keywords (string.url,string.date) use code"predicate",
+   not"pattern"— passing"pattern"to them silently does nothing. Hybrid
+   pattern+predicate keywords (string.url.http,string.creditCard) run both
+   checks, so use a whole-value.message(text)(or configure
+   both"pattern"and"predicate") to cover every invalid
+   string.string.jsonandstring.regexcallctx.reject()inside their predicate,
+   so.message()doesn't override their failure text.
+ * Zod saysrequired_errorfor a key givenundefinedtoo, which here is a value of
+   the wrong type. To keep that, write"domain"'s message aserror => (error.data
+   === undefined ? "SKU is required" : "SKU must be text").
+ * A code names every check of that kind in the Type, a nested key's included,
+   so configure a key's value rather than the object around it. A message passed
+   to a constraint's method is that constraint's alone, so two checks of one
+   kind, like two patterns, or an array's length and its elements', each keep
+   their own, as inTagsbelow.
+ * A function, like Zod 4'serror: issue => ..., receives the error:error.datais
+   Zod'sissue.input, and onceerror.code === "min"is checked,error.ruleis
+   itsissue.minimum. A missing key doesn't say a function's message, so
+   give"self"a string.
+ * After a.pipe()or.to(), a code doesn't reach the Type the output is checked
+   with, so configure that Type before passing it to.to(). A message for the
+   whole value, or for"self", on the transformed Type replaces the ones inside
+   it, so use one there only where a single message is enough.
+
+When several checks fail at once, ArkType reports a pattern before a length,
+whichever was written first, where Zod reports them as written. A form that
+shows the first message for a field would then sayEnter a valid emailfor an
+empty one, orInclude a numberfor a password that's too short. To keep what the
+form said first:
+
+ * A format already rejects an empty string, so leave out the.min(1)and choose
+   the text from the value, asEmaildoes.
+ * Where a length comes before a pattern, write the pattern as a.narrow(), which
+   runs once the length passes, asPassworddoes.
+
+copied
+
+// Zod: z.string().min(1, "Email is required").email("Enter a valid email")constconst Email: Type<string>Email = type("string.email").message(	error => (error.data === "" ? "Email is required" : "Enter a valid email"),	"pattern")// Zod: z.string().min(8, "Use 8 or more characters").regex(/[0-9]/, "Include a number")constconst Password: Type<string>Password = type.string	.atLeastLength(8, "Use 8 or more characters")	.narrow(		(s, ctx) => /[0-9]/.test(s) || ctx.reject({ message: "Include a number" })	)// Zod: z.string().trim().min(1, "Name is required").max(50, "Name is too long")constconst Name: Type<(In: string) => To<string>>Name = type("string.trim").to(	type.string		.atLeastLength(1, "Name is required")		.atMostLength(50, "Name is too long"))// Zod: z.array(z.string().min(1, "Tag can't be empty")).min(1, "Add at least one tag")constconst Tags: Type<string[]>Tags = type.string	.atLeastLength(1, "Tag can't be empty")	.array()	.atLeastLength(1, "Add at least one tag")
+
+Through react-hook-form's resolvers, these four show the same message for each
+field as their Zod originals.
+
+
+FALLBACKS
+
+ArkType has no.catch(). Zod's.catch(x)returnsxfor any invalid input, so validate
+inside a.pipe()and returnxon errors. The default covers a missing key,
+which.catch()also replaces:
+
+copied
+
+constconst Count: Type<number>Count = type("number")// z.object({ count: z.number().catch(0) })const
+                  
+
+const Settings: Type<{    count: (In: Default<unknown, 0>) => Out<number>;}>
+Settings=type({count:type("unknown").pipe(v=>{constconstout:number|ArkErrorsout=Count(v)returnconstout:number|ArkErrorsoutinstanceoftype.errors?0:constout:numberout}).default(0)})
+
+The key's input type isunknown, wherez.inputgave the inner schema's.
+
+
+UNIONS OF OBJECTS
+
+ArkType finds a union's discriminant itself, soz.discriminatedUnion("type", [A,
+B]),v.variant("type", [...])andSchema.Union(A, B)areA.or(B), or"A | B"in a
+scope.
+
+Objects that delete undeclared keys, by"+": "delete"or the global option, can
+overlap in a union, as{ uri, text }and{ uri, blob }do, or an object and an array
+of it inItem.or(Item.array()). Data more than one branch accepts keeps each key
+any of them declares, wherez.unionreturns what the first branch that matches
+does:
+
+copied
+
+const
+                  
+
+const Text: Type<{    uri: string;    text: string;}>
+Text=type({"+":"delete",uri:"string",text:"string"})const
+                  
+
+const Blob: Type<{    uri: string;    blob: string;}>
+Blob=type({"+":"delete",uri:"string",blob:"string"})const
+                  
+
+const Contents: Type<{    uri: string;    text: string;} | {    uri: string;    blob: string;}>
+Contents=
+                  
+
+const Text: Type<{    uri: string;    text: string;}>
+Text.or(
+                  
+
+const Blob: Type<{    uri: string;    blob: string;}>
+Blob)// { uri: "u", blob: "b", text: "t" }// z.union([Text, Blob]) returns { uri: "u", text: "t" }Contents({uri:"u",text:"t",blob:"b",extra:1})
+
+A key's default or transform, like.default()orstring.trim, can't be joined that
+way, and neither can an object holding a recursive type, like a scope alias that
+refers to itself or"this". A union throws aParseErrorsaying it's indeterminate
+where an object holding one of those accepts data another branch also accepts,
+since such data could come out as either. Objects a literal key tells apart,
+likekind: "'card'"andkind: "'bank'", never overlap. For those that do, or to
+return what the first matching branch does, choose the branch in a.pipe(), which
+infers the union of what they return:
+
+copied
+
+const
+                  
+
+const Text: Type<{    uri: string;    text: (In: string) => To<string>;}>
+Text=type({"+":"delete",uri:"string",text:"string.trim"})const
+                  
+
+const Blob: Type<{    uri: string;    blob: string;}>
+Blob=type({"+":"delete",uri:"string",blob:"string"})// z.union([Text, Blob]), which takes the first branch that matchesconst
+                  
+
+const Contents: Type<(In: object) => Out<{    uri: string;    blob: string;} | {    uri: string;    text: string;}>>
+Contents=type("object").pipe(v=>{const
+                  
+
+const out: ArkErrors | {    uri: string;    text: string;}
+out=Text(v)return
+                  
+
+const out: ArkErrors | {    uri: string;    text: string;}
+outinstanceoftype.errors?Blob(v):
+                  
+
+const out: {    uri: string;    text: string;}
+out})
+
+The errors are those of the branch the pipe ran, at the union's path.
+
+Where objects delete undeclared keys, a.narrow()or.pipe()on a union of them
+reports differently oncenullorundefinedjoins it, as.or("null")or an optional key
+does. Its errors become oneunionissue at the union's path, likeradius must be a
+number or must be undefined, which has neither the failing key's path nor a
+message from a branch's own.narrow(). Refine from the object that holds the key
+instead:
+
+copied
+
+const
+                  
+
+const Shape: Type<{    kind: "circle";    radius: number;} | {    kind: "square";    side: number;}>
+Shape=type({kind:"'circle'",radius:"number"}).or({kind:"'square'",side:"number"})constfits=(shape:typeof
+                  
+
+const Shape: Type<{    kind: "circle";    radius: number;} | {    kind: "square";    side: number;}>
+Shape.infer)=>shape.kind==="circle"?shape.radius<=10:shape.side<=20// Zod: z.object({ shape: Shape.refine(fits, "Too big").optional() })const
+                  
+
+const Drawing: Type<{    shape?: {        kind: "circle";        radius: number;    } | {        kind: "square";        side: number;    };}>
+Drawing=type({"shape?":
+                  
+
+const Shape: Type<{    kind: "circle";    radius: number;} | {    kind: "square";    side: number;}>
+Shape}).narrow((drawing,ctx)=>drawing.shape===undefined||fits(drawing.shape)||ctx.reject({message:"Too big",relativePath:["shape"]}))
+
+
+RECURSION NEEDS NO ANNOTATION
+
+Replacez.lazy, a Zod 4
+getter,v.lazy,Type.Recursive,yup.lazy,Joi.linkandSchema.suspendwiththis, for a
+type that refers to itself, or a scope, for types that refer to each other:
+
+copied
+
+const
+                  
+
+const Category: Type<{    name: string;    subcategories: ...[];}>
+Category=type({name:"string",subcategories:"this[]"})const
+                  
+
+const types: Module<{    User: {        name: string;        posts?: {            title: string;            author: ...;        }[];    };    Post: {        title: string;        author: ...;    };}>
+types=scope({User:{name:"string","posts?":"Post[]"},Post:{title:"string",author:"User"}}).export()
+
+Inside a scope,type()can't see the scope's names, so write a refinement or a
+transform there as a tuple:["Post[]", ":", (posts, ctx) => ...]for
+a.narrow(),["string", "=>", s => s.trim()]for a.pipe().
+
+Delete the hand-written TypeScript type thatz.lazyneeded;typeof
+Category.inferandtypeof types.Post.inferreplace it. Where the module's
+declarations are emitted, as for a published package or a TypeScript project
+reference,tsccan't write the cycle in a.d.ts, so emit them withark declare
+[https://arktype.io/docs/precompile/advanced#cyclic-types], or keep the type
+anddeclare the Type with it
+[./arktype-scopes.txt],type.declare<Category>().type({ ... }). For JSON data,
+use theobject.jsonkeyword rather than a recursive type of your
+own:z.json()is"string | number | boolean | null | object.json". Define recursive
+Types once at module scope so they aren't recreated on each call.
+
+
+COMPOSING OBJECTS
+
+.merge()replaces keys like Zod's.extend()orv.object({ ...a.entries
+})..and()intersects, likeType.Composite, and throws when a key's types
+conflict..pick()and.omit()take key names, as in.pick("name", "email"). Like
+Zod's, they and.partial()keep an object's"+", so a.strict()object's are strict
+too, where.merge()takes"+"from the object merged in.
+
+A.narrow()on an object doesn't survive them..merge(),
+a"..."spread,.pick(),.omit()and.partial()take the object's keys and leave its
+narrow behind, so a refinement Zod's.extend()kept no longer runs. Where the
+object also transforms its input — deletes undeclared keys, or has a default or
+morph at a key — they throw instead:merge operand must be an object (was (In: {
+... }) => To<...>). Either way, keep the keys in a Type of their own, derive
+from that, and add the narrow last:
+
+copied
+
+import { type, type Traversal } from "arktype"const
+                  
+
+const Credentials: Type<{    password: string;    confirm: string;}>
+Credentials=type({password:"string>=8",confirm:"string"})constpasswordsMatch=(d:typeof
+                  
+
+const Credentials: Type<{    password: string;    confirm: string;}>
+Credentials.infer,ctx:Traversal)=>d.password===d.confirm||ctx.reject({message:"Passwords must match",relativePath:["confirm"]})const
+                  
+
+const Signup: Type<{    password: string;    confirm: string;}>
+Signup=
+                  
+
+const Credentials: Type<{    password: string;    confirm: string;}>
+Credentials.narrow(passwordsMatch)// Zod: Signup.extend({ email: z.email() }), which keeps Signup's refinementconst
+                  
+
+const Invite: Type<{    password: string;    confirm: string;    email: string;}>
+Invite=
+                  
+
+const Credentials: Type<{    password: string;    confirm: string;}>
+Credentials.merge({email:"string.email"}).narrow(passwordsMatch)
+
+
+SCHEMA FACTORIES
+
+A function that builds a schema from another becomes ageneric
+[./arktype-generics.txt]. Where it
+called.omit(),.pick(),.partial(),.required()or.extend()on its parameter, the
+generic's body usesOmit,Pick,Partial,RequiredorMerge, since theType<t>a
+TypeScript function is passed has no object methods untiltis known:
+
+copied
+
+// Zod: const page = <T extends z.ZodType>(item: T) =>//   z.object({ items: z.array(item), total: z.number() })const
+                  
+
+const Page: Generic<[["t", unknown]], {    readonly items: "t[]";    readonly total: "number";}, {}>
+Page=type("<t>", {items:"t[]",total:"number"})// Zod: const crud = <T extends z.ZodObject>(S: T) =>//   ({ create: S.omit({ id: true }), update: S.partial().required({ id: true }) })constconstCreate:Generic<[["t",object]],"Omit<t, 'id'>",{}>Create=type("<textendsobject>","Omit<t,'id'>")constconstUpdate:Generic<[["t",object]],"Merge<Partial<Omit<t, 'id'>>, Pick<t, 'id'>>",{}>Update=type("<textendsobject>","Merge<Partial<Omit<t,'id'>>,Pick<t,'id'>>")const
+                  
+
+const Task: Type<{    id: string;    title: string;    done: Default<boolean, false>;}>
+Task=type({id:"string.uuid",title:"string",done:"boolean=false"})const
+                  
+
+const TaskPage: Type<{    items: {        id: string;        title: string;        done: Default<boolean, false>;    }[];    total: number;}>
+TaskPage=
+                  
+
+const Page: Generic<Type<{    id: string;    title: string;    done: Default<boolean, false>;}, {}>, Type<{    items: {        id: string;        title: string;        done: Default<boolean, false>;    }[];    total: number;}, {}>>(a: Type<{    id: string;    title: string;    done: Default<boolean, false>;}, {}>) => Type<{    items: {        id: string;        title: string;        done: Default<boolean, false>;    }[];    total: number;}>
+Page(
+                  
+
+const Task: Type<{    id: string;    title: string;    done: Default<boolean, false>;}>
+Task)const
+                  
+
+const TaskCreate: Type<omit<{    id: string;    title: string;    done: Default<boolean, false>;}, "id">>
+TaskCreate=
+                  
+
+const Create: Generic<Type<{    id: string;    title: string;    done: Default<boolean, false>;}, {}>, Type<omit<{    id: string;    title: string;    done: Default<boolean, false>;}, "id">, {}>>(a: Type<{    id: string;    title: string;    done: Default<boolean, false>;}, {}>) => Type<omit<{    id: string;    title: string;    done: Default<boolean, false>;}, "id">>
+Create(
+                  
+
+const Task: Type<{    id: string;    title: string;    done: Default<boolean, false>;}>
+Task)const
+                  
+
+const TaskUpdate: Type<{    title?: string;    done?: Default<boolean, false>;    id: string;}>
+TaskUpdate=
+                  
+
+const Update: Generic<Type<{    id: string;    title: string;    done: Default<boolean, false>;}, {}>, Type<{    title?: string;    done?: Default<boolean, false>;    id: string;}, {}>>(a: Type<{    id: string;    title: string;    done: Default<boolean, false>;}, {}>) => Type<{    title?: string;    done?: Default<boolean, false>;    id: string;}>
+Update(
+                  
+
+const Task: Type<{    id: string;    title: string;    done: Default<boolean, false>;}>
+Task)// { id: string; title?: string; done?: boolean }type
+                  
+
+type TaskUpdate = {    title?: string;    done?: boolean;    id: string;}
+TaskUpdate=typeof
+                  
+
+const TaskUpdate: Type<{    title?: string;    done?: Default<boolean, false>;    id: string;}>
+TaskUpdate.infer
+
+A function that reads an object schema's keys, as one iteratingschema.shapedid,
+takesType<Record<string, unknown>>and reads itsprops, each with itskey, whether
+it'srequiredoroptionalas itskind, and its Type asvalue.
+
+
+RECORDS WITH LITERAL KEYS
+
+Writez.record(z.enum(["a", "b"]), T)as named keys, with"+": "reject", since Zod
+rejects a key outside the enum rather than removing it:{ "+": "reject", a: T, b:
+T }. Add?to each key forz.partialRecord, and for Zod 3, whose enum-keyed records
+are partial.
+
+Where the keys are in an array, or the shape is built at runtime
+asz.object(Object.fromEntries(...))built it, build the definition the same way
+and pass it totype.raw, which takes any definition and infers nothing, then give
+it its type:type.raw(Object.fromEntries(FLAGS.map(flag => [flag,
+"boolean"]))).as<Record<Flag, boolean>>().type()infersunknownfrom an object
+built that way and rejects astringvariable.
+
+An index signature like"[string]": "number"applies to every key, including
+declared ones. Zod's.catchall(T)applies only to undeclared keys, so leave the
+declared ones out of a regex index signature:z.object({ name: z.string()
+}).catchall(z.number())istype({ name: "string", "[/^(?!name$)/]": "number" }).
+
+
+BRANDS
+
+.brand("UserId")or"string#UserId"infersBrand<string, "UserId">, which is not
+assignable to or from the old library's brand type. Change code that names the
+old brand type totypeof UserId.infer.
+
+
+ERRORS ARE VALUES
+
+T(data)returns the data or anArkErrors, andT.assert(data)throws aTraversalError.
+To change what an error says,.describe("a strong password")givesmust be a strong
+password, and.message("Choose a stronger password")replaces that sentence;
+seeCustom messages [./arktype-migrating.txt].
+
+
+DESCRIPTIONS
+
+Zod's and Valibot'sdescriptiononly documents.z.toJSONSchemawrites it
+asdescription, which is how a model reads what a tool's parameter or a field of
+structured output means, and what an OpenAPI document shows.
+ArkType's.describe(text)writes the samedescription, so keep it wherever a model
+or an OpenAPI generator reads the schema. It's also what errors say the value
+must be:
+
+copied
+
+// Zod: z.object({ limit: z.number().min(1).max(50).describe("Maximum number of results") })const
+                  
+
+const Search: Type<{    limit: number;}>
+Search=type({limit:type("1<=number<=50").describe("Maximum number of results")})// limit: { type: "number", description: "Maximum number of results", maximum: 50, minimum: 1 }
+                  
+
+const Search: Type<{    limit: number;}>
+Search.toJsonSchema()// limit must be Maximum number of resultsconst
+                  
+
+const out: ArkErrors | {    limit: number;}
+out=Search({limit:99})
+
+To keep each check's own error, likelimit must be at most 50, describe the value
+alone:.describe(text, "self"). Use it in a tool'sinputSchema, on a value with
+checks or keys of its own, like a range, a format, an array or an object.
+Withthe two options above [./arktype-migrating.txt], a description on"self"is
+left out of.in,.outand output schemas, like an MCP tool'soutputSchema, and of an
+optional or defaulted union of literals.
+
+Where nothing reads the JSON Schema, keep the text in a comment, or
+in.configure({ title: text }), which errors don't say and JSON Schema writes
+astitle.
+
+Amessage,expectedoractualisn't written into the JSON Schema, so a model provider
+is sent only what.describe()says.
+
+
+OPENAPI DOCUMENTS
+
+The registry of@asteasolutions/zod-to-openapibecomes acomponentsobject you
+write, a$refwherever a registered schema was used, and a parameter for each key
+of aqueryorparamsobject:
+
+copied
+
+import { type, type JsonSchema, type ToJsonSchema } from "arktype"constconst openapi: ToJsonSchema.Optionsopenapi: ToJsonSchema.Options = {	target: "openapi-3.0",	fallback: {		// a transformed value, like a coerced query parameter, as what it becomes		morph: (ctx: ToJsonSchema.MorphContext) => ctx.out ?? ctx.base	}}// registry.register("User", User)const
+                  
+
+const User: Type<{    id: string;    name: string;}>
+User=type({id:"string.uuid",name:"string"})const
+                  
+
+const UserRef: Type<{    id: string;    name: string;}>
+UserRef=
+                  
+
+const User: Type<{    id: string;    name: string;}>
+User.configure({jsonSchema:{$ref:"#/components/schemas/User"}})// items: { $ref: "#/components/schemas/User" }const
+                  
+
+const UserPage: Type<{    items: {        id: string;        name: string;    }[];    total: number;}>
+UserPage=type({items:
+                  
+
+const UserRef: Type<{    id: string;    name: string;}>
+UserRef.array(),total:"number"})const
+                  
+
+const components: {    User: JsonSchema.NonBooleanBranch;    UserPage: JsonSchema.NonBooleanBranch;}
+components={User:
+                  
+
+const User: Type<{    id: string;    name: string;}>
+User.toJsonSchema(constopenapi:ToJsonSchema.Optionsopenapi),UserPage:
+                  
+
+const UserPage: Type<{    items: {        id: string;        name: string;    }[];    total: number;}>
+UserPage.toJsonSchema(constopenapi:ToJsonSchema.Optionsopenapi)}constisObject=(s:JsonSchema):sisJsonSchema.Object=>s.type==="object"// request: { query: ListQuery } is parameters(ListQuery.toJsonSchema(openapi), "query")constparameters=(object:JsonSchema,where:"query"|"path")=>{if(!isObject(object))return[]returnObject.entries(object.properties??{}).map(([name,property])=>({name,in:where,required:object.required?.includes(name)??false,schema:property}))}
+
+WithonUndeclaredKey: "delete",toJsonSchema()writes what an object accepts, so
+withoutadditionalProperties: false, which.out.toJsonSchema()writes, except for
+objects that overlap in a union, whose output can hold each other's
+keys..inand.outwrite a registered schema in full wheretoJsonSchema()writes
+its$ref.
+
+Where you calltoJsonSchemayourself, a scope can be the registry instead:
+withaliasDefs: true
+[https://arktype.io/docs/json-schema/to-json-schema#named-aliases], each alias
+is written once, by name, and a$refwherever it's used, and adefsfallback
+[https://arktype.io/docs/json-schema/to-json-schema#openapi-30]collects them
+intocomponents.
+
+CalltoJsonSchema(openapi)on each Type by name, as above, rather than in a
+function that takes any Type. Aprecompiled [./arktype-precompile.txt]build can't
+tell which Types such a function converts, and where objects delete undeclared
+keys, its call throws for a Type holding a$ref.
+
+hono-openapitakesUserRefthe same way, inresolver(UserRef)andvalidator("json",
+UserRef). Name each schema in the document it builds:openAPIRouteHandler(app, {
+documentation: { components: { schemas: { User: (await
+resolver(User).toOpenAPISchema()).schema } } } }). It converts each Type itself,
+so a coerced key, whose input isunknown, is written without a type there until
+it's given a schema, before its.default():.configure({ jsonSchema: { type:
+"integer", minimum: 1, maximum: 100 } }).
+
+
+DATES AND FORMATS
+
+z.iso.date()(and Valibot'sv.isoDate()) isstring.date.iso.date, which checks
+calendar-validYYYY-MM-DDstrings and writesformat: "date"with itspatternin JSON
+Schema.z.iso.datetime()andz.string().datetime()require aZand, from Zod 4.5,
+seconds.string.date.isoaccepts all of those, plus offsets and date-times without
+one, so intersect a pattern to keep rejecting them:
+
+copied
+
+// z.iso.datetime()constconst Instant: Type<string>Instant = type("string.date.iso").and(/T\d{2}:\d{2}:\d{2}(\.\d+)?Z$/)// z.iso.datetime({ offset: true })constconst Zoned: Type<string>Zoned = type("string.date.iso").and(	/T\d{2}:\d{2}:\d{2}(\.\d+)?(Z|[+-]\d{2}:\d{2})$/)// z.iso.date()constconst Day: Type<string>Day = type("string.date.iso.date")
+
+Zod 3, and Zod 4 before 4.5, also take2025-01-01T10:00Z, so write the seconds as
+optional there:/T\d{2}:\d{2}(:\d{2}(\.\d+)?)?Z$/.
+
+Valibot'sv.isoDate()isstring.date.iso.dateandv.isoTimestamp()isZoned.
+Itsv.isoDateTime()takes only minutes and no offset, like2025-01-01T10:00, so its
+pattern is/^\d{4}-\d{2}-\d{2}T\d{2}:\d{2}$/.
+
+string.date.isoandstring.date.iso.datecheck the calendar as Zod does,
+so2020-02-30fails and2024-02-29passes.
+
+toJsonSchema()throws forInstantandZoned, since it writes onepatternfor a string,
+and the schema a tool reads through Standard Schema keeps both, the second in
+anallOf. Where one is converted, say what to write, as Zod
+does:Instant.configure({ jsonSchema: { type: "string", format: "date-time" }
+}).string.date.iso.datealready writesformat: "date"and a singlepattern.
+
+In JSON Schema,formatis an annotation and validates nothing unless the
+validator, like ajv withajv-formats, checks it;string.emailalways validates.
+
+
+SYNCHRONOUS ONLY
+
+ArkType doesn't await, so there's noparseAsync. An async.narrow()is a type
+error. An async.pipe()type-checks, but its promise is the output: validation has
+passed by the time it settles, so an error it reports after anawaitis lost. Move
+an asyncrefineortransform, Yuptestor Joiexternalout of the schema, run it on the
+validated data, and report its failure in the shape the caller reads:
+
+copied
+
+import { type, flatMessagesByPath } from "arktype"const isTaken = async (name: string) => name === "admin"// Zod: username: z.string().min(3)//   .refine(async name => !(await isTaken(name)), "Username is taken")const
+                  
+
+const Signup: Type<{    username: string;    email: string;}>
+Signup=type({username:"string>=3",email:"string.email"})constsignup=async(data:unknown)=>{const
+                  
+
+const out: {    username: string;    email: string;} | ArkErrors
+out=Signup(data)if(
+                  
+
+const out: {    username: string;    email: string;} | ArkErrors
+outinstanceoftype.errors)return{ok:falseastypeconst=falseconst,errors:flatMessagesByPath(constout:ArkErrorsout)}if(awaitisTaken(
+                  
+
+const out: {    username: string;    email: string;}
+out.username))return{ok:falseastypeconst=falseconst,errors:{username:["Username is taken"]}}return{ok:trueastypeconst=trueconst,data:
+                  
+
+const out: {    username: string;    email: string;}
+out}}
+
+Zod runs an async check beside the other keys' checks, so it reports a taken
+username along with an invalid email. This reports the email alone, then the
+username once the rest is valid.
+
+
+MIGRATING A PROJECT
+
+To move a whole project off Zod, or another library below, work through it in
+this order.
+
+ 1. Take stock.Find every import of the old library (zod,zod/v4,zod/mini) and of
+    packages built on it, like@hookform/resolvers/zodorzod-to-json-schema, and
+    every use of the schemas, including files that call.safeParse()or
+    read.shapewithout importing the library. Run the
+    project'stypecheckandtestscripts once, so you know what passes before you
+    start. Ifpackage.jsonhas notestscript, step 6 is how you'll check behavior.
+    ArkType ships ES modules only, where Zod also ships CommonJS, so a CommonJS
+    project needs a Node that canrequireone: 20.19, 22.12 or later, asSetup
+    [./arktype-setup.txt]says.
+ 2. Set Zod's defaults.Write the config file fromZod side by side
+    [./arktype-migrating.txt], likesrc/arktype.config.ts, and import it first in
+    every file that creates a Type, so it applies whichever file loads first,
+    tests included. Every object then removes undeclared keys, even where the
+    code reads only declared ones, since parsed data often reaches a database or
+    a response whole.
+    * Don't callconfigure()in a package others install, or in a project that
+      already has ArkType Types of its own. It's global, so it would change
+      those Types too, and in an app that installs the package it
+      throws,configure() must be called before any Type is created, if the app
+      created one first. There, create the converted Types with$.type(),
+      fromconst $ = scope({}, { exactOptionalPropertyTypes: false }), and
+      write"+": "delete"in each object, nested ones included.
+    * Iftsconfig.jsonsetsexactOptionalPropertyTypes, leave that option out of
+      the config and write each.optional()key as"key?": "T | undefined", and
+      each.default()asDefaults that differ [./arktype-migrating.txt]shows.
+    * If the projectprecompiles [./arktype-precompile.txt], also name the file
+      as the build'sconfiginark.json
+      [https://arktype.io/docs/precompile/setup#ark-json], which the CLI and
+      test drivers read as the bundler does.
+    * Ifpackage.jsonsets"sideEffects": false, list the config file there
+      instead, like"sideEffects": ["./src/arktype.config.ts"]. A bundler
+      otherwise drops the import, and the built app runs without the config
+      while unbundled tests pass.
+    * Migrating from another library? Set what its column ofDefaults that differ
+      [./arktype-migrating.txt]says instead.
+ 3. Convert each schema in place,using thetables [./arktype-migrating.txt]. Keep
+    its name, its file and what it takes and returns, so imports and call sites
+    keep working: a.transform()stays in the schema as a.pipe(), not in its
+    callers. The migrated schemas should accept, reject and return what the old
+    ones did:
+    * Objects..passthrough()andz.looseObject()are"+": "ignore",
+      and.strict()is"+": "reject". Where objects of a union overlap, like two
+      with no literal key to tell them apart, data both accept keeps the keys of
+      each, where Zod returns the first match's, and the union throws
+      aParseErrorsaying it's indeterminate if one has a default, a transform at
+      a key or a recursive type:Unions of objects [./arktype-migrating.txt]shows
+      both. A.merge(),.pick(),.omit()or.partial()goes before the
+      object's.narrow(), as inComposing objects [./arktype-migrating.txt].
+    * Optional keys.Before Zod 4.4, any key whose schema acceptsundefinedmay be
+      missing, so az.unknown()key is"key?": "unknown"and az.any()key is"key?":
+      "unknown.any"; from 4.4, only.optional()and defaults let a key be missing,
+      so they staykey: "unknown". Check the version the project installs. In Zod
+      4,.default(x).optional()still fills inx, as does.partial()on a key with a
+      default, so it'skey: T.default(x). In Zod 3 neither does: write the first
+      as"key?": "T", and for the second, call.partial()on a Type of the keys
+      without their defaults, and.merge()the defaults into the full
+      object."unknown.any"infersanyas Zod's did, so refinements that read its
+      properties type-check without casts.
+    * Coercions and refinements,literally, as inCoercion is a parse
+      [./arktype-migrating.txt].z.coerce.number()takes any input,nullincluded,
+      so its input stays"unknown", in a tool's input schema too. Keywords
+      likestring.numeric.parsereject inputs Zod accepted, like" 1", so suggest
+      them rather than substituting them. A.refine()after a.transform()is
+      a.narrow()after a.pipe():.to("number > 0")would also check the type,
+      andnumberrejectsInfinityandNaN. An object's.refine()stays on that object
+      as a.narrow(), not in a second schema, with itspathasrelativePath.
+      A.refine()that only rejects a literal, likez.boolean().refine(v => v,
+      "Accept the terms"), becomes that literal with amessage;Refinements
+      [./arktype-migrating.txt]has both.
+    * Custom messages,each as amessage, as inCustom messages
+      [./arktype-migrating.txt]: a message beside a check goes beside the same
+      check, so.min(1, "Name is required")istype.string.atLeastLength(1, "Name
+      is required"), a check without a method, like.email("...")'s, names its
+      code, as in.message("...", "pattern"), and a.refine(fn, "...")message
+      isctx.reject({ message: "..." }). Never pass a Zod message toctx.mustBe(),
+      toctx.error()as a string, to.describe()or asexpected, each of which
+      writesmust bebefore it.
+    * Descriptions.A.describe(text)on a schema given to a model or an OpenAPI
+      generator, like a tool'sinputSchema, stays one, asDescriptions
+      [./arktype-migrating.txt]shows, so the JSON Schema they read keeps it.
+      Anywhere else it's a comment.
+    * Strings.Zod 4's.url()accepts whatURL.canParseaccepts and returns the
+      string trimmed, and by 4.6 without the tabs and line breaks inside it,
+      which 4.1 kept.string.urlchecks withURL.canParsetoo but returns the string
+      as given, so where the output is kept, writetype("string").pipe(s =>
+      s.trim().replace(/[\t\n\r]/g, "")).to("string.url"). From Zod
+      4.5,.min(),.max()and.length()count code points, so an emoji counts once,
+      where ArkType's bounds count UTF-16 code units, as.lengthdoes: where text
+      may hold such characters, check the count in a.narrow(), as inDefaults
+      that differ [./arktype-migrating.txt].
+    * Arrays as objects.z.object()andz.record()reject an array, which ArkType
+      accepts as aRecord, or as an object whose declared keys are all optional.
+      Where every key is optional, reject arrays with a.narrow(), as inDefaults
+      that differ [./arktype-migrating.txt].
+ 4. Update call sites.
+    * X.parse(data)becomesX.assert(data), which throws aTraversalError. In
+      acatch,e instanceof ZodErrorbecomese instanceof TraversalError, imported
+      fromarktype,e.name === "ZodError"becomese.name === "TraversalError",
+      ande.issuesbecomese.arkErrors.issues. A handler that sent the error whole,
+      likeres.json(e), sent Zod's issues with it, where
+      aTraversalErrorserializes as itsnamealone: send each
+      issue'spathandmessage.
+    * X.safeParse(data)becomesconst out = X(data).!result.successbecomesout
+      instanceof type.errors,result.errorisout, andresult.dataisoutonce that
+      check has failed.parseAsyncandsafeParseAsyncbecome the same, since ArkType
+      is synchronous.
+    * An issue keeps itspathandmessage, which leaves out the path as Zod's does,
+      likemust be an email addresswhere Zod's saysInvalid email address.
+      Itscodeis one of ArkType's, so code that switches
+      on"too_small"or"invalid_type"needsthe codes they become
+      [./arktype-migrating.txt].z.prettifyError(error)becomesout.summary, which
+      names each path, likeemail must be an email address, as
+      doesfromError(error).messagefromzod-validation-error; a
+      caughtTraversalError'smessageis that summary already.
+    * An issue also holds the rejected value asdata, which Zod's leaves out
+      unlessreportInputis set. Where code logs issues or returns them to a
+      client, asc.json(result.error)does, send each
+      issue'spathandmessageinstead, so a password that failed a check isn't
+      written out.
+    * z.infer<typeof X>andz.outputbecometypeof X.infer, andz.inputbecomestypeof
+      X.inferIn.
+    * Don't add casts orany, not evenas unknown. A helper typed
+      withz.ZodType,z.ZodTypeAnyorz.ZodSchematakestype.Any. One typed by what
+      its schema returns, like<T>(schema: z.ZodType<T>): Tor aclass Repo<T>,
+      keepsTand names what it calls:schema: { assert: (data: unknown) => T },
+      orschema: (data: unknown) => T | ArkErrorswhere it calls the Type. Every
+      Type whose output isTfits, and call sites keep their type arguments.
+      Atype.Any<T>isn't that: itsTisn't the output type once a Type has a
+      default or a transform. Where the helper needs the Type itself, use<S
+      extends type.Any>(schema: S): S["infer"]; thereschema(data)isany, so
+      annotate it:const out: S["infer"] | type.errors = schema(data). A function
+      that builds a schema from another, like<T extends z.ZodType>(s: T) =>
+      s.nullable(), becomes a generic, liketype("<t>", "t | null"), as inSchema
+      factories [./arktype-migrating.txt]. Written as a method call on
+      atype.Anyparameter,s.or("null")type-checks and infersany.
+    * error.flatten()andz.flattenError(error)group messages by the first key of
+      their path, sotags[0]'s are undertags. A.strict()object's unrecognized key
+      is a form error in Zod, and in ArkType an error at that key,must be
+      removed. Groupout.issuesthe same way, and buildz.treeifyError(error)'s
+      tree from each issue'spath:
+
+copied
+
+// error.flatten() or z.flattenError(error)constconst formErrors: string[]formErrors: string[] = []constconst fieldErrors: Record<string, string[]>fieldErrors:
+type Record<K extends keyof any, T> = { [P in K]: T; }
+                
+
+                  
+
+Construct a type with a set of properties K of type T
+                
+Record<string, string[]> = {}for (constconst issue: ArkError<ArkErrorCode>issue ofconst out: ArkErrorsout.issues) {	if (const issue: ArkError<ArkErrorCode>issue.path.length === 0)const formErrors: string[]formErrors.push(const issue: ArkError<ArkErrorCode>issue.message)	else (const fieldErrors: Record<string, string[]>fieldErrors[String(const issue: ArkError<ArkErrorCode>issue.path[0])] ??= []).push(const issue: ArkError<ArkErrorCode>issue.message)}// z.treeifyError(error)type
+                  
+
+type Tree = {    errors: string[];    properties?: Record<string, Tree>;    items?: Tree[];}
+Tree={errors:string[]properties?:
+typeRecord<Kextendskeyofany,T>={[PinK]:T;}
+                
+
+
+                  
+
+Construct a type with a set of properties K of type T
+                
+Record<string,
+                  
+
+type Tree = {    errors: string[];    properties?: Record<string, Tree>;    items?: Tree[];}
+Tree>items?:
+                  
+
+type Tree = {    errors: string[];    properties?: Record<string, Tree>;    items?: Tree[];}
+Tree[]}constconsttree:Treetree:
+                  
+
+type Tree = {    errors: string[];    properties?: Record<string, Tree>;    items?: Tree[];}
+Tree={errors:[]}for(constconstissue:ArkError<ArkErrorCode>issueofconstout:ArkErrorsout.issues){let node =consttree:Treetreefor(constconstkey:PropertyKeykeyofconstissue:ArkError<ArkErrorCode>issue.path){node=typeofconstkey:PropertyKeykey==="number"?((node.items??=[])[constkey:numberkey]??={errors:[]}):((node.properties??={})[String(constkey:string|symbolkey)]??={errors:[]})}node.errors.push(constissue:ArkError<ArkErrorCode>issue.message)}
+
+ 1. Swap integrations.Most accept an ArkType type directly, throughStandard
+    Schema [./arktype-standard-schema.txt]:
+
+WITH ZOD                                                      WITH ARKTYPE
+zodResolver(schema)(react-hook-form)                          standardSchemaResolver(schema)from@hookform/resolvers/standard-schema
+tRPC.input(schema), TanStack Form,                            the same call, given the ArkType type
+next-safe-action.inputSchema(schema), OpenAI Agents
+SDKtool({ parameters })
+validateSearch: zodValidator(schema)(TanStack Router)         validateSearch: T, with no adapter; the
+                                                              adapter'sfallback(schema, x)is afallback
+                                                              [./arktype-migrating.txt]
+createEnvfrom@t3-oss/env-*                                    the same call, with a Type for each variable. Each is
+                                                              validated alone and getsundefinedwhen unset, so use the rows
+                                                              for.optional()and.default(x)anywhere else
+                                                              [./arktype-migrating.txt]
+a tRPCerrorFormattercheckingerror.cause instanceof ZodError   error.cause instanceof TraversalError;
+                                                              forerror.cause.flatten(),
+                                                              grouperror.cause.arkErrors.issuesas step 4 shows, or
+                                                              sendflatMessagesByPath(error.cause.arkErrors), keyed by each
+                                                              full path
+AI SDK 6+tool({ inputSchema }), MCP SDK v2registerTool        the same call, given the ArkType type, which also supplies
+                                                              the JSON Schema
+AI SDK 5tool({ inputSchema })                                 jsonSchema<typeof T.infer>(T.toJsonSchema(), { validate }),
+                                                              wherevalidatereturns{ success: true, value }or{ success:
+                                                              false, error }
+zodResponseFormat,zodTextFormat,zodFunction(OpenAI SDK)       standardResponseFormat,standardTextFormat,standardFunctionfromopenai/helpers/standard-schema,
+                                                              there from 6.49. Write a key with a default as required,
+                                                              without it, asOpenAI SDK [./arktype-integrations.txt]says.
+                                                              An invalid response throws anOpenAIError, not aZodError
+zodOutputFormat,betaZodTool(Anthropic SDK)                    betaStandardSchemaOutputFormat, passed
+                                                              toclient.beta.messages.parse, andbetaStandardSchemaTool,
+                                                              from@anthropic-ai/sdk/helpers/beta/standard-schema, there
+                                                              from 0.121; seeAnthropic SDK [./arktype-integrations.txt]
+LangChaintool(fn, { schema })                                 schema: T.toJsonSchema(), withT.assert(input)in the
+                                                              function. Given the Type itself,tool()type-checks, then
+                                                              throws aTypeErroreach time the tool runs
+zValidatorfrom@hono/zod-validator                             sValidatorfrom@hono/standard-validator, whose
+                                                              hook'sresult.erroris the issue array, not{ issues }, and a
+                                                              path segment may be{ key }
+zod4(schema),zod4Client(schema)(Superforms)                   standard(T, { jsonSchema: T.toJsonSchema()
+                                                              }),standardClient(T)fromsveltekit-superforms/adapters
+fastify-type-provider-zod                                     a validator compiler, a serializer compiler and a type
+                                                              provider of your own, asFastify
+                                                              [./arktype-integrations.txt]shows
+@hono/zod-openapi                                             hono-openapi:describeRoute,validatorandresolver; for a
+                                                              schema named with.openapi("User"), seeOpenAPI documents
+                                                              [./arktype-migrating.txt]
+zod-to-json-schema,z.toJSONSchema(schema)                     schema.toJsonSchema(), which leaves a key with a default out
+                                                              ofrequiredwhere Zod lists it; for{ io: "input"
+                                                              },schema.in.toJsonSchema()
+@asteasolutions/zod-to-openapi                                schema.toJsonSchema({ target: "openapi-3.0" })for each
+                                                              Schema Object in your OpenAPI document; seeOpenAPI documents
+                                                              [./arktype-migrating.txt]
+drizzle-zod                                                   drizzle-arktype
+zod-fast-check,@anatine/zod-mock,zocker(test data from a      arkToArbitrary(T)from@ark/fast-check
+schema)                                                       [./arktype-fast-check.txt], which generates the Type's input
+                                                              and lists what it can't
+                                                              generate;fc.sample(arkToArbitrary(T), 1)[0]is one value
+a library that accepts only Zod                               keep Zod for that call, and say so
+
+With npm,@hookform/resolvers(<7.0.10),@t3-oss/env-coreand other packages that
+peer onarktype@^2make installs fail withERESOLVEuntil they widen their range.
+For each package the error names, add anoverride [./arktype-upgrading.txt]rather
+than passing--forceor--legacy-peer-deps.
+
+For a library the table doesn't list, pass it the Type, then call it once with
+invalid data before relying on it: type-checking isn't proof, as
+LangChain'stool()shows. If the invalid data isn't rejected with the Type's
+errors, keep Zod for that call.
+
+Take the Standard Schema route in the table over an adapter written for arktype
+2.@hono/arktype-validatorbefore2.0.2,
+Superforms'arktype(),arktypeResolverbefore@hookform/resolvers5,@arkenv/coreand@typeschema/arktypefail
+on invalid input [./arktype-upgrading.txt]until they're updated.
+
+Without casts:
+
+ * toJsonSchema()returns aJsonSchema, the type to give the document's Schema
+   Objects (import type { JsonSchema } from "arktype").
+ * Afallbackdeclared apart from thetoJsonSchema()call is
+   aToJsonSchema.FallbackOption(import type { ToJsonSchema } from "arktype").
+   Aprecompiled [./arktype-precompile.txt]build also needs each handler's
+   parameter annotated there, like(ctx: ToJsonSchema.MorphContext).
+ * The MCP SDK finds a prompt argument's completer through Zod's.shape, so
+   giveargsSchemaone, as below.
+
+copied
+
+import { completable } from "@modelcontextprotocol/server"import { type } from "arktype"const
+                  
+
+const Args: Type<{    language: string;}>
+Args=type({language:"string"})const
+                  
+
+const argsSchema: {    "~standard": StandardSchemaV1.ArkTypeProps<{        language: string;    }, {        language: string;    }>;    shape: {        language: CompletableSchema<{            "~standard": StandardSchemaV1.ArkTypeProps<string, string>;        }>;    };}
+argsSchema={"~standard":
+                  
+
+const Args: Type<{    language: string;}>
+Args["~standard"],shape:{language:completable({"~standard":type("string")["~standard"]},value=>["typescript","python"].filter(l=>l.startsWith(value)))}}
+
+ 1. Compare with the originals while Zod is still installed.The project's tests
+    check the schemas they use. Check the rest directly, and every schema if
+    there's notestscript: in a scratch file, import each original from a copy of
+    its file (git show HEAD:src/schemas.ts > scratch/schemas.zod.ts) and its
+    conversion, call both on the same inputs and compare which they accept and
+    what they return. Use the project's fixtures or sample data where it has
+    them, plus each caseDefaults that differ [./arktype-migrating.txt]lists: a
+    missing key, a key present asundefined, an undeclared key, a wrong type, an
+    array in place of an object, an empty string and a value at each bound. Fix
+    each difference in the schema, then delete the scratch files.How to convert
+    [./arktype-migrating.txt]shows a check that their types match too.
+ 2. Swap dependencies.Removezodand the packages that existed only for it, and
+    add their replacements, with the project's package manager, likepnpm remove
+    zodornpm uninstall zod. Editingpackage.jsonby hand leaves the lockfile
+    stale, and some package managers then refuse to run scripts. Ifarktypeis
+    already a dependency, keep that version. Don't upgrade another dependency to
+    a new major version, like the MCP SDK to v2, so it takes ArkType; keep Zod
+    for it as the table says. If a dependency requireszodas a peer dependency,
+    keep it installed for that dependency and say so.
+ 3. Verify.Run thetypecheckandtestscripts inpackage.jsonuntil both pass;npx
+    tscalone can miss a second tsconfig. Run thebuildscript too, if there is
+    one. If Jest fails withMust use import to load ES Module, naming
+    arktype,have it transform arktype's packages [./arktype-faq.txt], which ship
+    ES modules only. If there's notestscript, step 6's comparison is the
+    behavior check, so say what it covered. Search again for imports of the old
+    library, and check that every file importingarktype,.jsfiles included,
+    imports the config first if it creates a Type. Change a test only where it
+    asserts the old library itself, like a Zod error message, an
+    issuecodeorinstanceof ZodError. Never delete a test, weaken an assertion or
+    change an expected value to match new output. The exception is a snapshot of
+    generated JSON Schema, which ArkType writes in a canonical order: required
+    keys, then optional ones, each sorted, and enum and union members sorted.
+    Reorder such a snapshot only when order is its only difference.
+ 4. Precompile, if asked.Set it up as the skill'sreferences/precompile.md,
+    orPrecompile setup [https://arktype.io/docs/precompile/setup], says:
+    add@ark/aotand the plugin for the bundler, name the config file from step 2
+    asconfiginark.json, runnpx arktype check srcuntil it accepts every
+    definition, then run thetypecheck,testandbuildscripts again. A library
+    others install doesn't precompile itself: it publishes whattscemits andopts
+    in [https://arktype.io/docs/precompile/advanced#libraries], so each app's
+    build precompiles it. Withdrizzle-arktype, seePrecompile
+    [./arktype-migrating.txt]below.
+ 5. Reportwhat still behaves differently, if anything, such as error message
+    text, any snapshot you reordered, and any dependency you kept Zod for. Where
+    the code ships to a browser and wasn't precompiled, say that arktype's
+    parser now ships with it, whichprecompiling
+    [./arktype-migrating.txt]removes.
+ 6. Offer editor support.ArkType has integrations for VS Code (and forks),
+    JetBrains IDEs, Zed, Neovim and Helix that add syntax highlighting inside
+    definition strings, inline one-line summaries of ArkType's type errors,
+    string autocomplete andosauto-import exclusion (seeEditor setup
+    [./arktype-editor.txt]). Ask which editor the user uses and whether they
+    want help setting it up:
+    * VS Code, Cursor, VSCodium and Windsurf:published asArkType
+      [https://marketplace.visualstudio.com/items?itemName=arktypeio.arkdark](arktypeio.arkdark,
+      also onOpen VSX [https://open-vsx.org/extension/arktypeio/arkdark]), which
+      bundles ErrorLens (usernamehw.errorlens) and
+      enables"editor.quickSuggestions": { "strings": "on" }. If they say yes,
+      runcode --install-extension arktypeio.arkdark(orcursor/codium/windsurffor
+      those forks), or share the store link if the CLI isn't available. You can
+      also offer to recommend"arktypeio.arkdark"in.vscode/extensions.jsonand
+      add"typescript.preferences.autoImportSpecifierExcludeRegexes":
+      ["^(node:)?os$"]to.vscode/settings.jsonso auto-import picks ArkType'stype.
+    * Neovim:installable now from this repository (ark/neovim,arktype.nvim
+      [https://github.com/arktypeio/arktype/tree/main/ark/neovim]) for Neovim
+      0.11+ withlazy.nvim,vim.packorpacker.nvim; seeNeovim
+      [./arktype-editor.txt].
+    * Helix:highlighting is available now fromark/tree-sitter/helix
+      [https://github.com/arktypeio/arktype/tree/main/ark/tree-sitter/helix](appendlanguages.tomlto~/.config/helix/languages.toml,
+      copyruntime/queriesinto~/.config/helix/runtime/queries, then runhx
+      --grammar fetch && hx --grammar build); seeHelix [./arktype-editor.txt].
+    * Zed:ark/zed [https://github.com/arktypeio/arktype/tree/main/ark/zed]is
+      waiting on Zed to publish the extension (zed-industries/extensions#8453
+      [https://github.com/zed-industries/extensions/pull/8453]) and merge the
+      syntax-highlighting injections (zed-industries/zed#67445
+      [https://github.com/zed-industries/zed/pull/67445]); seeZed
+      [./arktype-editor.txt].
+    * JetBrains IDEs (WebStorm, IntelliJ IDEA):published asarktype.io
+      [https://plugins.jetbrains.com/plugin/36458-arktype-io]on the JetBrains
+      Marketplace for 2025.2+; seeJetBrains IDEs [./arktype-editor.txt].
+
+
+HOW TO CONVERT
+
+ 1. Write each schema as the TypeScript type it validates. Most constructs
+    become a string or an object definition; this page's tables map them library
+    by library.
+ 2. Check every row ofDefaults that differ [./arktype-migrating.txt]. A
+    translation that looks right can still accept or return different data.
+ 3. Confirm the types match. While the old schema still exists, a line like this
+    fails to compile until they do:
+
+copied
+
+typetype Equals<a, b> = [a] extends [b] ? [b] extends [a] ? true : false : falseEquals<a, b> =	[a] extends [b] ?		[b] extends [a] ?			true		:	false	:	falseconstconst outputMatches: trueoutputMatches:type Equals<a, b> = [a] extends [b] ? [b] extends [a] ? true : false : falseEquals<typeof
+                  
+
+const User: Type<{    name: string;    tags: string[];}>
+User.infer,z.output<typeof
+                  
+
+const OldUser: z.ZodObject<{    name: z.ZodString;    tags: z.ZodArray<z.ZodString>;}, z.core.$strip>
+OldUser>>=trueconstconstinputMatches:trueinputMatches:typeEquals<a,b>=[a]extends[b]?[b]extends[a]?true:false:falseEquals<typeof
+                  
+
+const User: Type<{    name: string;    tags: string[];}>
+User.inferIn,z.input<typeof
+                  
+
+const OldUser: z.ZodObject<{    name: z.ZodString;    tags: z.ZodArray<z.ZodString>;}, z.core.$strip>
+OldUser>>=true
+
+ 1. Run both on the same inputs, valid and invalid, and compare which they
+    accept and what they return.
+
+
+ADOPT INCREMENTALLY
+
+You don't have to convert a project at once. ArkType and Zod both
+implementStandard Schema [./arktype-standard-schema.txt], so each can stand in
+for the other while you convert:
+
+ * A Zod schema works inside an ArkType definition, so convert the schemas that
+   use it first and the shared one later:
+
+copied
+
+import { z } from "zod"// not converted yetconst
+                  
+
+const Address: z.ZodObject<{    street: z.ZodString;    city: z.ZodString;}, z.core.$strip>
+Address=z.object({street:z.string(),city:z.string()})const
+                  
+
+const User: Type<{    name: string;    address: {        street: string;        city: string;    };}>
+User=type({name:"string",address:
+                  
+
+const Address: z.ZodObject<{    street: z.ZodString;    city: z.ZodString;}, z.core.$strip>
+Address})
+
+ * An ArkType Type works wherever a library accepts Standard Schema, like tRPC,
+   TanStack Form, Hono'ssValidatoror react-hook-form'sstandardSchemaResolver, so
+   call sites can switch one at a time.Swap integrations
+   [./arktype-migrating.txt]has each.
+
+A Valibot schema embeds the same way. Yup's validates asynchronously, so it
+can't.
+
+An embedded schema validates, but ArkTypecan't see inside it
+[./arktype-standard-schema.txt]: the JSON Schema a tool or an OpenAPI generator
+reads from the Type is{}at that key, andtoJsonSchema()throws there. Convert a
+schema those read all at once.
+
+
+PRECOMPILE
+
+Once your schemas are Types,add@ark/aot [./arktype-setup.txt]to your bundler, so
+each Type ships as a standalone validator with no parser. Your definitions don't
+change.
+
+A definition that still embeds a Zod or Valibot schema can't be precompiled yet,
+so the build fails, naming it. Until you've converted it, build withruntime:
+"arktype", which ships arktype, so what the build can't precompile runs as it
+did before:
+
+vite.config.tscopied
+
+import { precompile } from "@ark/aot/unplugin"import { defineConfig } from "vite"export default defineConfig({	plugins: [precompile.vite({ runtime: "arktype" })]})
+
+To see what's left, runnpx arktype check, which lists each definition the
+default build would refuse. SeeDynamic vs Precompiled
+[https://arktype.io/docs/precompile/dynamic-vs-precompiled].
+
+drizzle-arktype, fromSwap integrations [./arktype-migrating.txt], creates Types
+from your tables as the program runs, so the buildruns it on arktype
+[https://arktype.io/docs/precompile/options#dependencies], shipping the parser.
+To precompile those Types too, write each one out, with a line that fails to
+compile if it drifts from the table, likeconst matches: Equals<typeof
+selectTask.infer, typeof tasks.$inferSelect> = true,Equalsas inHow to convert
+[./arktype-migrating.txt].
+
+
+VALIBOT
+
+Valibot's defaults are Zod's:v.objectremoves undeclared keys,
+andv.optionalacceptsundefinedand replaces it with its default. Setthe same two
+options [./arktype-migrating.txt], which the ArkType column assumes.Semantics to
+check [./arktype-migrating.txt]applies too, with Valibot's names for Zod's.
+
+VALIBOT                                                 ARKTYPE
+v.object,v.looseObject,v.strictObject                   the default once configured,"+": "ignore","+": "reject"
+v.objectWithRest(entries, rest)                         "[/^(?!a$|b$)/]": rest,aandbthe declared keys
+v.optional(T),v.optional(T, default)                    "key?": "T",key: "T = default"
+v.exactOptional(T)                                      "key?": "T", withoutexactOptionalPropertyTypes: falsein the
+                                                        config
+v.nullable(T),v.nullish(T)                              "T | null","key?": "T | null"
+v.literal("a"),v.picklist(["a", "b"]),v.enum(E)         "'a'","'a' | 'b'",type.valueOf(E)
+v.partial(S),v.required(S),v.keyof(S)                   T.partial(),T.required(),T.keyof()
+v.pick(S, ["a"]),v.omit(S, ["a"])                       T.pick("a"),T.omit("a")
+v.union,v.variant("type", [...]),v.intersect            A.or(B),A.or(B),A.and(B)
+v.array,v.strictTuple,v.tupleWithRest,v.record          "T[]",[A, B],[A, "...", "B[]"],"Record<string, T>"
+v.tuple, which removes extra elements                   [A, B], which rejects them
+v.lazy                                                  a scope orthis
+v.pipe(v.string(), v.email(), v.maxLength(255))         "string.email <= 255"
+v.minLength,v.maxLength,v.length,v.nonEmpty             "string >= n","string <= n","string == n","string > 0"
+v.minValue,v.maxValue,v.integer,v.multipleOf            "number >= n","number <= n","number.integer","number % n"
+v.url,v.uuid,v.regex(r)                                 "string.url","string.uuid",/r/
+v.isoDate,v.isoDateTime,v.isoTimestamp                  "string.date.iso.date", and"string.date.iso"with a pattern
+                                                        for the others; seeDates and formats
+                                                        [./arktype-migrating.txt]
+v.trim(),v.toLowerCase(),v.toNumber(),v.toDate()        "string.trim","string.lower","string.numeric.parse","string.date.parse"
+v.string("Message"),v.email("Message"),v.minLength(8,   .message("Message", "domain"),.message("Message",
+"Message")                                              "pattern"),.atLeastLength(8, "Message"): seeCustom messages
+                                                        [./arktype-migrating.txt]
+v.check(fn, msg),v.rawCheck                             .narrow((x, ctx) => fn(x) || ctx.reject({ message: msg }))
+v.forward(v.partialCheck(...), ["key"])                 .narrow(...)withctx.reject({ message, relativePath: ["key"]
+                                                        }), which runs only once every key is valid
+v.transform(fn)                                         .pipe(fn)
+v.brand("Id")                                           .brand("Id")
+v.description(text),v.title(text)in a pipe              .describe(text)where a model or an OpenAPI document reads
+                                                        it, seeDescriptions [./arktype-migrating.txt];.configure({
+                                                        title: text })
+v.instance(C),v.date(),v.custom(fn)                     type.instanceOf(C),"Date",type("unknown").narrow(fn)
+v.fallback(T, x)                                        a.pipe()that returnsxfor invalid input, seeFallbacks
+                                                        [./arktype-migrating.txt]
+v.InferOutput,v.InferInput,v.GenericSchema              typeof T.infer,typeof T.inferIn,type.Any
+v.parse(S, x),v.safeParse(S, x),v.is(S, x)              T.assert(x),T(x),T.allows(x)
+v.isValiError(e)                                        e instanceof TraversalError, whosee.arkErrors.issuesholds
+                                                        the issues
+v.flatten(issues).nested                                groupout.issuesbyissue.path.join(".")
+
+v.partial()leaves a key with a default missing, where.partial()fills it in: call
+it on a Type of the keys without their defaults, and.merge()the defaults into
+the full object.
+
+
+TYPEBOX
+
+TypeBox schemas are JSON Schema, soJSON Schema [./arktype-migrating.txt]also
+applies.Type.OptionalandType.Partialaccept a key present asundefined,
+andValue.Defaultreplaces it: write| undefinedat each key, orconfigure
+[./arktype-migrating.txt]exactOptionalPropertyTypes: false.
+
+Names are@sinclair/typebox0.34's. TypeBox 1, thetypeboxpackage, renames
+some:Type.RecursiveisType.Cyclic,Type.TransformisType.Codec,Type.CompositeisType.Evaluateof
+aType.Intersect, andTypeCompiler.CompileisCompilefromtypebox/compile.
+
+TYPEBOX                                                     ARKTYPE
+Type.Object({...}),{ additionalProperties: false }          type({...}),"+": "reject"
+Type.Optional(T)                                            "key?": "T | undefined"
+Type.String({ minLength, maxLength, pattern })              "1 <= string <= 255",/pattern/
+Type.String({ format: "email" })                            "string.email"
+Type.String({ description, title, examples })               .describe(text), seeDescriptions
+                                                            [./arktype-migrating.txt];.configure({ title, examples })
+Type.Number({ minimum, exclusiveMaximum }),Type.Integer()   "0 <= number < 10","number.integer"
+Type.Literal,Type.Union,Type.Enum(E)                        "'a'",A.or(B),type.valueOf(E)
+Type.Array(T, { minItems }),Type.Tuple                      "T[] >= 1",[A, B]
+Type.Record(Type.String(), T)                               "Record<string, T>"
+Type.Intersect,Type.Composite                               A.and(B)for both: a key in both must satisfy both
+Type.Partial,Type.Pick,Type.Omit,Type.KeyOf                 .partial(),.pick(),.omit(),.keyof()
+Type.Recursive(This => ...)                                 thisor a scope
+Type.Date(),Type.Unknown(),Type.Any()                       "Date","unknown","unknown.any"
+Type.Transform(T).Decode(f).Encode(g)                       codec(T, Out, { decode: f, encode: g })
+Value.Decode(T, x),Value.Encode(T, x)                       T.assert(x),T.encode.assert(x)
+{ default: x }withValue.Default                             "key": "T = x"
+Static<typeof T>,StaticDecode,StaticEncode                  typeof T.infer,typeof T.infer,typeof T.inferIn
+Value.Check(T, x),Value.Parse,TypeCompiler.Compile          T.allows(x),T.assert(x), nothing to compile
+Value.Errors(T, x)                                          T(x), thenout.issues, each with apathlike["tags", 1,
+                                                            "label"]where TypeBox's is/tags/1/label
+
+
+YUP
+
+Yup does more to a value before checking it than ArkType does:
+
+ * It converts values unless.strict(). Translate what the data actually is: a
+   form posting strings needs"string.numeric.parse"wherenumber()converted.
+ * A field is optional unless.required(), which for a string also rejects"".
+ * It applies a default to a key present asundefined, where"key": "T = x"rejects
+   it.Defaults that differ [./arktype-migrating.txt]has the pattern that keeps
+   it. Yup 1 leaves a key givenundefinedout of what it returns, where a Type
+   that accepts it returns it.
+ * .email()and.url()pass an empty string, so a field that
+   isn't.required()is"string.email | ''".
+ * It reads a date string without an offset in local time,
+   wherestring.date.parsereads it as UTC.
+
+YUP                                            ARKTYPE
+object({...}),.shape({...})                    type({...}),.merge({...})
+string()(not required)                         "key?": "string | undefined"
+.required(),.defined(),.nullable()             "key": "string > 0"for strings,"key": "T","T | null"
+.default(x)                                    "key": "T = x"
+.email(),.url(),.uuid(),.matches(r)            "string.email","string.url","string.uuid",/r/
+.min(n),.max(n),.length(n)on strings, arrays   "string >= n","T[] <= n","string == n"
+.integer(),.positive(),.moreThan(n)            "number.integer","number > 0","number > n"
+number(),date()reading strings                 "number | string.numeric.parse","Date | string.date.parse"
+.required("m"),.typeError("m"),.min(n, "m")    .message("m", "self"),.message("m",
+                                               "domain"),.atLeastLength(n, "m")or.atLeast(n, "m")for a
+                                               number; see below
+.concat(S),.pick(["a"]),.omit(["a"])           .merge(S),.pick("a"),.omit("a")
+.trim(),.lowercase()                           "string.trim","string.lower"
+.oneOf(["a", "b"])                             "'a' | 'b'"
+array().of(T),tuple([A, B])                    T.array(),[A, B]
+.test(name, message, fn)                       .narrow((x, ctx) => fn(x) || ctx.reject({ message }))
+.oneOf([ref("password")])                      a.narrow()on the object comparing the keys, which runs only
+                                               once every key is valid, where Yup reports the mismatch
+                                               beside other errors
+.transform(fn)                                 .pipe(fn)
+.when("other", ...)                            a union of the cases, or a.narrow()on the object
+lazy                                           a scope orthis
+.noUnknown(),stripUnknown: true                "+": "delete"for both, since.noUnknown()removes the keys
+                                               too, and"+": "reject"where it's validated withstrict: true
+InferType<typeof S>                            typeof T.infer
+validateSync(x),isValidSync(x),validate(x)     T.assert(x),T.allows(x),T(x)
+error.inner, each with apathandmessage         out.issues, orflatMessagesByPath(out), keyed by paths
+                                               written like Yup's, such astags[1].name
+yupResolver(S)(react-hook-form)                standardSchemaResolver(T)from@hookform/resolvers/standard-schema
+Formik'svalidationSchema: S                    validate, as below
+
+.required("m")saysmfor a missing key, forundefinedand, on a string, for"",
+before any other check. Configuremfor each, choosing an empty string's text from
+the value asCustom messages [./arktype-migrating.txt]shows:
+
+copied
+
+// yup.string().required("Email is required").email("Enter a valid email")constconst Email: Type<string>Email = type("string.email")	.message(		error => (error.data === "" ? "Email is required" : "Enter a valid email"),		"pattern"	)	.message("Email is required", "self")	.message("Email is required", "domain")
+
+A field that transforms, like one with.trim()or anumber()reading strings, says
+ArkType's text for a missing key unless one message covers its whole value.
+
+Formik reads errors nested like the values. ItssetInbuilds that from each
+issue's path, as itsyupToFormErrorsdoes:
+
+copied
+
+import { type } from "arktype"import { getIn, setIn } from "formik"const
+                  
+
+const Form: Type<{    name: string;    tags: string[];}>
+Form=type({name:"string>0",tags:"string[]"})constvalidate=(values:unknown)=>{const
+                  
+
+const out: {    name: string;    tags: string[];} | ArkErrors
+out=Form(values)leterrors={}if(
+                  
+
+const out: {    name: string;    tags: string[];} | ArkErrors
+outinstanceoftype.errors)for(constconstissue:ArkError<ArkErrorCode>issueofconstout:ArkErrorsout.issues){constconstpath:stringpath=constissue:ArkError<ArkErrorCode>issue.path.join(".")if(!getIn(errors,constpath:stringpath))errors=setIn(errors,constpath:stringpath,constissue:ArkError<ArkErrorCode>issue.message)}returnerrors}
+
+
+JOI
+
+Joi rejects undeclared keys, rejects empty strings, and converts strings to
+numbers, booleans and dates unlessconvert: false. ArkType reads an ISO date-time
+without an offset as UTC, where Joi reads it in local time. Joi also applies a
+default to a key present asundefined; seeDefaults that differ
+[./arktype-migrating.txt]. It infers no types, sotypeof T.inferreplaces the
+interfaces written next to Joi schemas.validatereports the first error
+unlessabortEarly: false, where a Type reports every one. Joi's conversions take
+a little more than the rows below:Joi.boolean()reads"TRUE"andJoi.number()reads"
+2".
+
+JOI                                                 ARKTYPE
+Joi.object({...}),.unknown(true)                    type({ "+": "reject", ... }),type({...})
+Joi.string()(optional),.required()                  "key?": "string > 0 | undefined","key": "string > 0"
+.allow(""),.allow(null)                             "string","string | null"
+.valid("a", "b")                                    "'a' | 'b'"
+.email(),.uri(),.guid(),.pattern(r)                 "string.email","string.url","string.uuid",/r/
+.alphanum(),.token(),.hex(),.ip(),.isoDate()        "string.alphanumeric >
+                                                    0",/^\w+$/,"string.hex","string.ip","string.date.iso"
+.trim(),.lowercase(),.uppercase()                   "string.trim","string.lower","string.upper", each
+                                                    with.to("string > 0")
+.min(n),.max(n),.length(n)                          "string >= n","string <= n","string == n"
+Joi.number().integer().positive()                   "number.integer > 0"
+Joi.number()reading strings                         "number | string.numeric.parse"
+Joi.boolean()reading strings                        type("boolean | 'true' | 'false'").pipe(v => v === true || v
+                                                    === "true")
+Joi.date(),Joi.date().iso()                         "Date | string.date.parse","string.date.iso.parse"
+Joi.date()reading milliseconds                      type("number.epoch").pipe(n => new Date(n))
+Joi.array().items(T),.min(1)                        T.array(),"T[] >= 1"
+.unique()                                           .narrow((a, ctx) => new Set(a).size === a.length ||
+                                                    ctx.mustBe("unique"))
+Joi.alternatives().try(A, B)                        A.or(B)
+.default(x)                                         "key": "T = x"
+.custom(fn)                                         .narrow()or.pipe()
+.messages({ "any.required": m                       .message(m, "self"),.message(m, "domain"),.atLeastLength(n,
+}),"string.base","string.min","number.min"          m),.atLeast(n, m); seeCustom messages
+                                                    [./arktype-migrating.txt]
+Joi.link("#id")                                     a scope orthis
+.when(...)                                          a union of the cases, or a.narrow()on the object
+Joi.valid(Joi.ref("a")),.with("a", "b"),.xor("a",   a.narrow()on the object that compares the keys or checks
+"b"),.or("a", "b")                                  which are present
+Joi.any(),.forbidden()                              "unknown","key?": "never"
+{ stripUnknown: true }                              "+": "delete"in each object, orconfigure({ onUndeclaredKey:
+                                                    "delete" })
+schema.validate(x),.attempt(x, schema)              T(x),T.assert(x)
+
+
+EFFECT SCHEMA
+
+Effect 4 renamed much of Effect 3's Schema API, so each row gives both. In
+Effect 4, anis…check ormakeFiltergoes insideS.check(...).
+
+Three defaults differ in both versions:
+
+ * Schema.NumberallowsNaNandInfinity, which"number"rejects, likeSchema.Finite.
+   To keep them, write"number | number.NaN | number.Infinity |
+   number.NegativeInfinity".
+ * A default withoutexactfills a key present asundefined, where"key": "T =
+   x"rejects it. That isoptionalWith(T, { default })in Effect 3
+   andwithDecodingDefaultin Effect 4.Defaults that differ
+   [./arktype-migrating.txt]has the pattern that keeps it.
+ * string.numeric.parseis stricter thanNumberFromString, which reads" 1
+   "and"0x10". In Effect 4 it also turns"abc"intoNaN,
+   andFiniteFromStringreads""as0.
+
+EFFECT 3                                                    EFFECT 4                                                   ARKTYPE
+Schema.Struct({...})                                        same                                                       type({ "+": "delete", ... })
+Schema.optional(T)                                          same                                                       "key?": "T | undefined"
+Schema.optionalWith(T, { exact: true })                     Schema.optionalKey(T)                                      "key?": "T"
+Schema.optionalWith(T, { default: () => x, exact: true })   T.pipe(Schema.withDecodingDefaultKey(Effect.succeed(x)))   "key": "T = x"
+Schema.NullOr(T),Schema.NullishOr(T)                        same                                                       "T | null","T | null | undefined"
+Schema.Literal("a", "b")                                    Schema.Literals(["a", "b"])                                "'a' | 'b'"
+Schema.Enums(E)                                             Schema.Enum(E)                                             type.valueOf(E)
+Schema.Union(A, B)                                          Schema.Union([A, B])                                       A.or(B)
+Schema.TaggedStruct("A", {...})                             same                                                       an object with_tag: "'A'"
+Schema.Array(T),Schema.NonEmptyArray(T)                     same                                                       "T[]","T[] >= 1"
+Schema.Tuple(A, B)                                          Schema.Tuple([A, B])                                       [A, B]
+Schema.Record({ key: Schema.String, value: T })             Schema.Record(Schema.String, T)                            "Record<string, T>"
+Schema.suspend(() => T)                                     same                                                       a scope orthis
+Schema.Finite,Schema.Int                                    same                                                       "number","number.integer"
+Schema.Positive                                             Schema.isGreaterThan(0)                                    "number > 0"
+Schema.between(a, b)                                        Schema.isBetween({ minimum: a, maximum: b })               "a <= number <= b"
+Schema.minLength(n),Schema.pattern(r)                       Schema.isMinLength(n),Schema.isPattern(r)                  "string >= n",/r/
+Schema.UUID                                                 Schema.isUUID()                                            "string.uuid"
+Schema.NumberFromString                                     Schema.FiniteFromString                                    "string.numeric.parse"
+Schema.Date                                                 Schema.DateFromString                                      "string.date.parse"
+Schema.ValidDateFromSelf                                    Schema.Date                                                "Date"
+Schema.Trim,Schema.Lowercase                                Schema.Trim,SchemaTransformation.toLowerCase()             "string.trim","string.lower"
+Schema.parseJson(T)                                         Schema.fromJsonString(T)                                   type("string.json.parse").to(T)
+Schema.filter(fn)                                           Schema.makeFilter(fn)                                      .narrow(fn)
+Schema.transform(From, To, { decode, encode })              From.pipe(Schema.decodeTo(To,                              codec(From, To, { decode, encode })
+                                                            SchemaTransformation.transform({ decode, encode })))
+Schema.brand("Id")                                          same                                                       .brand("Id")
+S.annotations({ description, title })                       S.annotate({ description, title })                         .describe(text), seeDescriptions
+                                                                                                                       [./arktype-migrating.txt];.configure({ title })
+typeof S.Type,typeof S.Encoded                              same                                                       typeof T.infer,typeof T.inferIn
+Schema.decodeUnknownSync(S)(x)                              same                                                       T.assert(x)
+Schema.decodeUnknownEither(S)(x)                            Schema.decodeUnknownResult(S)(x)                           T(x)
+Schema.encodeSync(S)(x),Schema.encodeEither(S)(x)           Schema.encodeSync(S)(x),Schema.encodeResult(S)(x)          T.encode.assert(x),T.encode(x)
+onExcessProperty: "error"                                   same                                                       "+": "reject"
+
+codeccomes fromarktype/codecs, and importing it is what makes.encodeavailable.
+ASchema.Classbecomes a Type plus, if you need methods, your own class
+constructed from its output.
+
+To move one schema at a time, wrap an Effect schema as aStandard Schema
+[./arktype-standard-schema.txt]and use it in a
+definition:Schema.standardSchemaV1(S)in Effect 3,Schema.toStandardSchemaV1(S)in
+Effect 4.
+
+
+JSON SCHEMA AND AJV
+
+To keep a schema as JSON, convert it at runtime withfromJsonSchema
+[https://arktype.io/docs/json-schema/from-json-schema]fromarktype; it accepts
+exactly what a JSON Schema 2020-12 validator accepts, except that lengths count
+UTF-16 code units, withformatas an annotation. To rewrite it as definitions:
+
+JSON SCHEMA                                             ARKTYPE
+{ type: "string", minLength: 1, maxLength: 255 }        "1 <= string <= 255"
+{ type: "string", pattern: "^a" }                       /^a/
+{ type: "integer", minimum: 0, exclusiveMaximum: 10 }   "0 <= number.integer < 10"
+{ multipleOf: 5 }                                       "number % 5"
+{ multipleOf: 0.01 },uniqueItems: true                  a.narrow(), as for Zod's.multipleOf(0.01)and Joi's.unique()
+{ enum: ["a", "b"] },{ const: "a" }                     "'a' | 'b'","'a'"
+{ type: ["string", "null"] },anyOf                      "string | null",A.or(B)
+oneOf                                                   A.or(B), which also accepts data matching both
+allOf                                                   A.and(B)
+propertieswithrequired                                  keys, with?on those not required
+additionalProperties: false                             "+": "reject"
+additionalProperties: T                                 "[/^(?!a$|b$)/]": T,aandbthe declared keys
+patternProperties: { "^x-": T }                         "[/^x-/]": T
+{ type: "array", items: T, minItems: 1 }                "T[] >= 1"
+prefixItems: [A, B]                                     ["A?", "B?", "...", "unknown[]"]: shorter and longer arrays
+                                                        pass
+the same withitems: falseandminItems: 2                 [A, B]
+$defswith$ref                                           a scope
+format: "email","uuid","date-time","uri"                "string.email","string.uuid","string.date.iso","string.url"
+default                                                 "key": "T = x"
+
+Withajv-formats,date-timerequires a time and an offset,
+whichstring.date.isodoesn't: intersect a pattern, as inDates and formats
+[./arktype-migrating.txt].
+
+ajv options map too:removeAdditionalis"+": "delete",useDefaultsis a default in
+the definition, andcoerceTypesis a parse keyword
+likestring.numeric.parse.T.toJsonSchema()converts back.
+
+PreviousEditor setup [./arktype-editor.txt]NextUpgrading
+[./arktype-upgrading.txt]
+Edit this page on GitHub
+[https://github.com/arktypeio/arktype/edit/main/ark/docs/content/docs/(arktype)/migrating.mdx]View
+as Markdown [https://arktype.io/docs/migrating.md]UpdatedDec 3, 2026

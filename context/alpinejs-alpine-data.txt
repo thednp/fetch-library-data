@@ -1,0 +1,281 @@
+ALPINE.DATA
+
+Alpine.data(...)provides a way to re-usex-datacontexts within your application.
+
+Here's a contriveddropdowncomponent for example:
+
+
+      
+<divx-data="dropdown">
+      
+    <button @click="toggle">...</button>
+      
+ 
+      
+    <divx-show="open">...</div>
+      
+</div>
+      
+ 
+      
+<script>
+      
+    document.addEventListener('alpine:init', () => {
+      
+        Alpine.data('dropdown', () => ({
+      
+            open: false,
+      
+ 
+      
+toggle() {
+      
+this.open =!this.open
+      
+            }
+      
+        }))
+      
+    })
+      
+</script>
+
+
+As you can see we've extracted the properties and methods we would usually
+define directly insidex-datainto a separate Alpine component object.
+
+
+REGISTERING FROM A BUNDLE [./alpinejs-alpine-data.txt]
+
+If you've chosen to use a build step for your Alpine code, you should register
+your components in the following way:
+
+
+      
+import Alpine from'alpinejs'
+      
+import dropdown from'./dropdown.js'
+      
+ 
+      
+Alpine.data('dropdown', dropdown)
+      
+ 
+      
+Alpine.start()
+
+
+This assumes you have a file calleddropdown.jswith the following contents:
+
+
+      
+exportdefault () => ({
+      
+    open: false,
+      
+ 
+      
+toggle() {
+      
+this.open =!this.open
+      
+    }
+      
+})
+
+
+
+INITIAL PARAMETERS [./alpinejs-alpine-data.txt]
+
+In addition to referencingAlpine.dataproviders by their name plainly
+(likex-data="dropdown"), you can also reference them as functions
+(x-data="dropdown()"). By calling them as functions directly, you can pass in
+additional parameters to be used when creating the initial data object like so:
+
+
+      
+<divx-data="dropdown(true)">
+
+
+
+      
+Alpine.data('dropdown', (initialOpenState=false) => ({
+      
+    open: initialOpenState
+      
+}))
+
+
+Now, you can re-use thedropdownobject, but provide it with different parameters
+as you need to.
+
+
+INIT FUNCTIONS [./alpinejs-alpine-data.txt]
+
+If your component contains aninit()method, Alpine will automatically execute it
+before it renders the component. For example:
+
+
+      
+Alpine.data('dropdown', () => ({
+      
+init() {
+      
+// This code will be executed before Alpine
+      
+// initializes the rest of the component.
+      
+    }
+      
+}))
+
+
+
+DESTROY FUNCTIONS [./alpinejs-alpine-data.txt]
+
+If your component contains adestroy()method, Alpine will automatically execute
+it before cleaning up the component.
+
+A primary example for this is when registering an event handler with another
+library or a browser API that isn't available through Alpine. See the following
+example code on how to use thedestroy()method to clean up such a handler.
+
+
+      
+Alpine.data('timer', () => ({
+      
+    timer: null,
+      
+    counter: 0,
+      
+init() {
+      
+// Register an event handler that references the component instance
+      
+this.timer =setInterval(() => {
+      
+        console.log('Increased counter to', ++this.counter);
+      
+      }, 1000);
+      
+    },
+      
+destroy() {
+      
+// Detach the handler, avoiding memory and side-effect leakage
+      
+clearInterval(this.timer);
+      
+    },
+      
+}))
+
+
+An example where a component is destroyed is when using one inside anx-if:
+
+
+      
+<spanx-data="{ enabled: false }">
+      
+    <button@click.prevent="enabled = !enabled">Toggle</button>
+      
+ 
+      
+    <templatex-if="enabled">
+      
+        <spanx-data="timer"x-text="counter"></span>
+      
+    </template>
+      
+</span>
+
+
+
+USING MAGIC PROPERTIES [./alpinejs-alpine-data.txt]
+
+If you want to access magic methods or properties from a component object, you
+can do so using thethiscontext:
+
+
+      
+Alpine.data('dropdown', () => ({
+      
+    open: false,
+      
+ 
+      
+init() {
+      
+this.$watch('open', () => {...})
+      
+    }
+      
+}))
+
+
+
+ENCAPSULATING DIRECTIVES WITHX-BIND [./alpinejs-alpine-data.txt]
+
+If you wish to re-use more than just the data object of a component, you can
+encapsulate entire Alpine template directives usingx-bind.
+
+The following is an example of extracting the templating details of our previous
+dropdown component usingx-bind:
+
+
+      
+<divx-data="dropdown">
+      
+    <buttonx-bind="trigger"></button>
+      
+ 
+      
+    <divx-bind="dialogue"></div>
+      
+</div>
+
+
+
+      
+Alpine.data('dropdown', () => ({
+      
+    open: false,
+      
+ 
+      
+    trigger: {
+      
+        ['@click']() {
+      
+this.open =!this.open
+      
+        },
+      
+    },
+      
+ 
+      
+    dialogue: {
+      
+        ['x-show']() {
+      
+returnthis.open
+      
+        },
+      
+    },
+      
+}))
+
+
+Ecosystem sponsor
+
+Postmark delivers your app's transactional and broadcast email fast, with
+industry-leading deliverability and the tools developers need to see exactly
+what happened to every message.
+
+postmarkapp.com → [https://postmarkapp.com]
+← $id [./alpinejs-id-2.txt]
+Alpine.store() → [./alpinejs-alpine-store.txt]
+
+Code highlighting provided byTorchlight [https://torchlight.dev]

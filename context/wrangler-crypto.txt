@@ -1,0 +1,55 @@
+1. Home [./wrangler-index.txt]
+ 2. /Workers [./wrangler-workers.txt]
+ 3. / …
+    Runtime APIs [./wrangler-runtime-apis.txt]
+ 4. /Node.js compatibility [./wrangler-nodejs.txt]
+ 5. /crypto
+
+
+CRYPTO
+
+Last updatedOct 17, 2026Copy as MarkdownView as Markdown [index.md]Agent setup
+[./wrangler-agent-setup.txt]
+
+
+Note
+
+For compatibility dates of2026-08-04or later, Workers enables
+bothnodejs_compatandnodejs_compat_v2by default. These flags are not used for
+these compatibility dates. Existing projects do not need to remove them when
+updating their compatibility date. For earlier dates, addnodejs_compatto
+yourWrangler configuration file [./wrangler-configuration-8.txt]to opt in. For
+instructions to turn off Node.js compatibility, refer to theNode.js
+compatibility flag [./wrangler-compatibility-flags.txt].
+
+Thenode:crypto↗︎ [https://nodejs.org/docs/latest/api/crypto.html]module provides
+cryptographic functionality that includes a set of wrappers for OpenSSL's hash,
+HMAC, cipher, decipher, sign, and verify functions.
+
+Allnode:cryptoAPIs are fully supported in Workers with the following exceptions:
+
+ * The functionsgenerateKeyPair↗︎
+   [https://nodejs.org/api/crypto.html#cryptogeneratekeypairtype-options-callback]andgenerateKeyPairSync↗︎
+   [https://nodejs.org/api/crypto.html#cryptogeneratekeypairsynctype-options]do
+   not support DSA or DH key pairs.
+ * argon2andargon2Syncare not supported.
+ * randomUUIDv7is not supported.
+ * ed448andx448curves are not supported.
+ * It is not possible to manually enable or disableFIPS mode↗︎
+   [https://nodejs.org/docs/latest/api/crypto.html#fips-mode].
+
+The fullnode:cryptoAPI is documented in theNode.js documentation
+fornode:crypto↗︎ [https://nodejs.org/api/crypto.html].
+
+TheWebCrypto API [./wrangler-web-crypto.txt]is also available within Cloudflare
+Workers. This does not require thenodejs_compatcompatibility flag.
+
+PreviousBuffer [./wrangler-buffer.txt]NextDiagnostics Channel
+[./wrangler-diagnostics-channel.txt]
+
+Was this helpful?
+
+YesNo
+Edit page
+[https://github.com/cloudflare/cloudflare-docs/edit/production/src/content/docs/workers/runtime-apis/nodejs/crypto.mdx]Report
+issue [https://github.com/cloudflare/cloudflare-docs/issues/new/choose]

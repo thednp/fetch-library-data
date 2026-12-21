@@ -1,0 +1,71 @@
+This documentation is available as Markdown for AI agents and LLMs. See thefull
+Markdown index [https://docs.expo.dev/llms.txt]or append .md to any
+documentation URL.
+
+ 1. Home [https://docs.expo.dev/]
+ 2. Develop [./expo-tools.txt]
+
+
+DATABASES IN EXPO AND REACT NATIVE APPS
+
+Edit page
+
+[https://github.com/expo/expo/edit/main/docs/pages/develop/database.mdx]
+
+Copy page
+
+Learn about adding a database to your Expo project.
+
+Edit page
+
+[https://github.com/expo/expo/edit/main/docs/pages/develop/database.mdx]
+
+Copy page
+
+
+
+--------------------------------------------------------------------------------
+
+Most apps need to persist data beyond the lifetime of a single session. You can
+use a cloud-hosted database to store your app's data and sync it across devices
+and users.
+
+
+CONVEX./expo-database.txt
+
+Convex [https://www.convex.dev/]is a TypeScript-based database that requires no
+cluster management, SQL, or ORMs. Convex provides real-time updates over a
+WebSocket, making it perfect for reactive apps.
+
+Using Convex
+
+Add a database to your app with Convex.
+
+[https://docs.expo.dev/guides/using-convex/]
+
+
+SUPABASE./expo-database.txt
+
+Supabase [https://supabase.com/]is an app development platform that provides
+hosted backend services such as a Postgres database, user authentication, file
+storage, edge functions, realtime syncing, and a vector and AI toolkit.
+
+Using Supabase
+
+Add a Postgres database and user authentication to your app with Supabase.
+
+[https://docs.expo.dev/guides/using-supabase/]
+
+
+FIREBASE./expo-database.txt
+
+Firebase [https://firebase.google.com/]is an app development platform that
+provides hosted backend services such as real-time database, cloud storage,
+authentication, crash reporting, analytics, and more. It is built on Google's
+infrastructure and scales automatically.
+
+Using Firebase
+
+Get started with Firebase JS SDK and React Native Firebase.
+
+[https://docs.expo.dev/guides/using-firebase/]

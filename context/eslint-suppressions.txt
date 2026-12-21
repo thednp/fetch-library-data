@@ -1,0 +1,135 @@
+BULK SUPPRESSIONS
+
+
+TABLE OF CONTENTS
+
+ 1. Suppressions File [./eslint-suppressions.txt]
+ 2. Resolving Suppressions [./eslint-suppressions.txt]
+ 3. Usage with the Node.js API [./eslint-suppressions.txt]
+
+Enabling a new lint rule as"error"can be challenging when the codebase has many
+violations and the rule isn’t auto-fixable. Unless the rule is enabled during
+the early stages of the project, it becomes harder and harder to enable it as
+the codebase grows. Existing violations must be resolved before enabling the
+rule, but while doing that other violations may occur.
+
+To address this, ESLint provides a way to suppress existing violations for one
+or more rules. While the rule will be enforced for new code, the existing
+violations will not be reported. This way, you can address the existing
+violations at your own pace.
+
+Important
+
+Only rules configured as"error"are suppressed. If a rule is enabled as"warn",
+ESLint will not suppress the violations.
+
+After you enable a rule as"error"in your configuration file, you can suppress
+all the existing violations at once by using the--suppress-allflag. It is
+recommended to execute the command with the--fixflag so that you don’t suppress
+violations that can be auto-fixed.
+
+eslint --fix --suppress-all
+
+
+Copy code to clipboard
+
+This command will suppress all the existing violations of all the rules that are
+enabled as"error". Running theeslintcommand again will not report these
+violations.
+
+If you would like to suppress violations of a specific rule, you can use
+the--suppress-ruleflag.
+
+eslint --fix --suppress-rule no-unused-expressions
+
+
+Copy code to clipboard
+
+You can also suppress violations of multiple rules by providing multiple rule
+names.
+
+eslint --fix --suppress-rule no-unused-expressions --suppress-rule no-unsafe-assignment
+
+
+Copy code to clipboard
+
+
+SUPPRESSIONS FILE
+
+When you suppress violations, ESLint creates aeslint-suppressions.jsonfile in
+the root of the project. This file contains the list of rules that have been
+suppressed. You should commit this file to the repository so that the
+suppressions are shared with all the developers.
+
+If necessary, you can change the location of the suppressions file by using
+the--suppressions-locationargument. Note that the argument must be provided not
+only when suppressing violations but also when running ESLint. This is necessary
+so that ESLint picks up the correct suppressions file.
+
+eslint --suppressions-location .github/.eslint-suppressions
+
+
+Copy code to clipboard
+
+
+RESOLVING SUPPRESSIONS
+
+You can address any of the reported violations by making the necessary changes
+to the code as usual. If you run ESLint again you will notice that it exits with
+a non-zero exit code and an error is reported about unused suppressions. This is
+because the violations have been resolved but the suppressions are still in
+place.
+
+> eslint
+There are suppressions left that do not occur anymore. Consider re-running the command with `--prune-suppressions`.
+
+Copy code to clipboard
+
+To remove the suppressions that are no longer needed, you can use
+the--prune-suppressions [./eslint-command-line-interface.txt]flag.
+
+eslint --prune-suppressions
+
+
+Copy code to clipboard
+
+To ignore unused suppressions when calculating the exit code and not report an
+error about unused suppressions, you can use
+the--pass-on-unpruned-suppressionsflag.
+
+eslint --pass-on-unpruned-suppressions
+
+
+Copy code to clipboard
+
+For more information on the available CLI options, refer toCommand Line
+Interface [./eslint-command-line-interface.txt].
+
+
+USAGE WITH THE NODE.JS API
+
+Suppressions can also be applied when using ESLint programmatically through
+theNode.js API [./eslint-nodejs-api.txt]. To enable suppressions, set
+theapplySuppressionsoption totruein theESLintconstructor:
+
+const eslint =newESLint({applySuppressions:true,});
+
+Copy code to clipboard
+
+By default, ESLint looks foreslint-suppressions.jsonin the current working
+directory. You can specify a custom suppressions file location using
+thesuppressionsLocationoption:
+
+const eslint =newESLint({applySuppressions:true,suppressionsLocation:"./config/my-suppressions.json",});
+
+Copy code to clipboard
+
+When usinglintText(), you must provide thefilePathoption for suppressions to
+take effect, since suppressions are matched by file path.
+
+Note:The Node.js API only supports applying existing suppressions. Creating new
+suppressions (--suppress-all,--suppress-rule) and pruning unused suppressions
+(--prune-suppressions) are only available through the CLI.
+
+Edit this page
+[https://github.com/eslint/eslint/edit/main/docs/./src/use/suppressions.md]

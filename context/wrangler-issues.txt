@@ -1,0 +1,144 @@
+1. Home [./wrangler-index.txt]
+ 2. /Workers [./wrangler-workers.txt]
+ 3. /Observability [./wrangler-observability.txt]
+ 4. /Issues
+
+
+ISSUES
+
+Last updatedOct 12, 2026Copy as MarkdownView as Markdown [index.md]Agent setup
+[./wrangler-agent-setup.txt]
+OverviewHow Issues worksEnable IssuesReport handled errorsRelated
+resourcesPricingLimits
+
+
+Issues provides built-in error monitoring for Cloudflare Workers. It detects
+production failures and groups related failures into issues without an SDK or
+application wrapper.
+
+Enablesource maps [./wrangler-source-maps.txt]so captured JavaScript and
+TypeScript exception stacks point to the original files and lines. Framework
+builds must generate maps as well as upload them.
+
+
+HOW ISSUES WORKS
+
+./wrangler-issues.txt
+
+When a Worker throws an uncaught exception, fails an invocation, returns
+a5xxresponse, or logs an error, Issues records the failure as an occurrence. It
+groups related occurrences from the same Worker into one issue.
+
+Use the Issues overview to identify recurring failures and changes in activity.
+To review the diagnostic context for a failure, refer toInvestigate issues
+[./wrangler-investigate.txt].
+
+You can also create anautomation [./wrangler-automations.txt]to automatically
+send an issue to a coding agent, webhook, chat service, or incident-management
+tool.
+
+
+ENABLE ISSUES
+
+./wrangler-issues.txt
+
+You can enable Issues through Wrangler, the dashboard, or the Cloudflare CLI
+(cf).
+
+Requires Wrangler 4.134.0 or later.
+
+ 1. In your Worker's Wrangler configuration file,
+    setobservability.issues.enabledtotrue.
+    
+    {  "$schema": "./node_modules/wrangler/config-schema.json",  "observability": {    "issues": {      "enabled": true    }  }}
+    
+    [observability.issues]enabled = true
+
+ 2. Deploy your Worker.
+    
+    npmyarnpnpm
+    
+    npx wrangler deploy
+    
+    yarn wrangler deploy
+    
+    pnpm wrangler deploy
+
+ 1. Go to theIssuespage.
+    
+    Go toIssues ↗
+    [https://dash.cloudflare.com/?to=/:account/workers/services/view/:worker/production/issues?status=active]
+
+ 2. SelectEnable issues.
+
+Note
+
+If you deploy with Wrangler, also setobservability.issues.enabledtotruein your
+Wrangler configuration file. Otherwise, the next deployment turns off Issues.
+
+ 1. In yourcloudflare.config.tsfile,
+    setworker.observability.issues.enabledtotrue.
+    
+    cloudflare.config.tsts
+    
+    import { defineConfig } from "cf/config";import * as entrypoint from "./src/index.ts" with { type: "cf-worker" };export default defineConfig({  worker: {    name: "example-worker",    entrypoint,    compatibilityDate: "<COMPATIBILITY_DATE>",    observability: {      issues: {        enabled: true,      },    },  },});
+
+ 2. Deploy your Worker.
+    
+    cf deploy
+
+Issues processes new traffic after you enable it. It does not process historical
+failures. Send production traffic to the Worker, then open a detected issue in
+the Issues dashboard.
+
+
+REPORT HANDLED ERRORS
+
+./wrangler-issues.txt
+
+To record an error that your application catches, pass the caught value
+toconsole.error()before returning a fallback response.
+
+src/index.jsjs
+
+try {	return await handleRequest(request);} catch (error) {	console.error(error);	return new Response("Service unavailable", { status: 503 });}
+
+src/index.tsts
+
+try {	return await handleRequest(request);} catch (error) {	console.error(error);	return new Response("Service unavailable", { status: 503 });}
+
+
+RELATED RESOURCES
+
+./wrangler-issues.txt
+ * Investigate issues [./wrangler-investigate.txt]
+ * Set up an automation [./wrangler-automations.txt]
+
+
+PRICING
+
+./wrangler-issues.txt
+
+Issues is available to all Workers accounts in open beta. It is free to use
+during the beta period.
+
+
+LIMITS
+
+./wrangler-issues.txt
+
+LIMIT                              VALUE
+Automations per account            50
+Minimum occurrence threshold       1
+Recurrence inactivity period       1 hour to 365 days
+Completed automation-run history   30 days
+
+PreviousQuery Builder [./wrangler-query-builder.txt]NextInvestigate issues
+[./wrangler-investigate.txt]
+
+Was this helpful?
+
+YesNo
+Edit page
+[https://github.com/cloudflare/cloudflare-docs/edit/production/src/content/docs/workers/observability/issues/index.mdx]Report
+issue [https://github.com/cloudflare/cloudflare-docs/issues/new/choose]

@@ -1,0 +1,31 @@
+REQUEST A CHANGE
+
+
+
+If you’d like to request a change to ESLint, pleasecreate a new issue
+[https://github.com/eslint/eslint/issues/new/choose]on GitHub. Be sure to
+include the following information:
+
+ 1. The version of ESLint you are using.
+ 2. The problem you want to solve.
+ 3. Your take on the correct solution to problem.
+
+If you’re requesting a change to a rule, it’s helpful to include this
+information as well:
+
+ 1. What you did.
+ 2. What you would like to happen.
+ 3. What actually happened.
+
+Please include as much detail as possible to help us properly address your
+issue. If we need to triage issues and constantly ask people for more detail,
+that’s time taken away from actually fixing issues. Help us be as efficient as
+possible by including a lot of detail in your issues.
+
+Note:If you just have a question that won’t necessarily result in a change to
+ESLint, such as asking how something works or how to contribute, please open
+adiscussion [https://github.com/eslint/eslint/discussions]or stop by ourDiscord
+server [https://eslint.org/chat]instead of filing an issue.
+
+Edit this page
+[https://github.com/eslint/eslint/edit/main/docs/./src/contribute/request-change.md]

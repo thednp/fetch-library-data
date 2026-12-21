@@ -1,0 +1,155 @@
+1. Home [./wrangler-index.txt]
+ 2. /Workers [./wrangler-workers.txt]
+ 3. /Observability
+
+
+OBSERVABILITY
+
+Last updatedNov 28, 2026Copy as MarkdownView as Markdown [index.md]Agent setup
+[./wrangler-agent-setup.txt]
+OverviewLogsTracesIssuesMetrics and analyticsQuery BuilderExporting
+dataDebuggingAdditional resources
+
+
+Cloudflare Workers provides comprehensive observability tools to help you
+understand how your applications are performing, diagnose issues, and gain
+insights into request flows. Whether you want to use Cloudflare's native
+observability platform or export telemetry data to your existing monitoring
+stack, Workers has you covered.
+
+
+LOGS
+
+./wrangler-observability.txt
+
+Logs are essential for troubleshooting and understanding your application's
+behavior. Cloudflare offers several ways to access and manage your Worker logs.
+
+
+WORKERS LOGS [./wrangler-workers-logs.txt]
+
+Automatically collect, store, filter, and analyze logs in the Cloudflare
+dashboard.
+
+
+REAL-TIME LOGS [./wrangler-real-time-logs.txt]
+
+Access log events in near real-time for immediate feedback during development
+and deployments.
+
+
+TAIL WORKERS [./wrangler-tail-workers.txt]
+
+Apply custom filtering, sampling, and transformation logic to your telemetry
+data.
+
+
+WORKERS LOGPUSH [./wrangler-logpush.txt]
+
+Send Workers Trace Event Logs to supported destinations like R2, S3, or logging
+providers.
+
+
+TRACES
+
+./wrangler-observability.txt
+
+Tracing [./wrangler-traces.txt]gives you end-to-end visibility into the life of
+a request as it travels through your Workers application and connected services.
+With automatic instrumentation, Cloudflare captures telemetry data for fetch
+calls, binding operations (KV, R2, Durable Objects), and handler invocations -
+no code changes required.
+
+
+ISSUES
+
+./wrangler-observability.txt
+
+Issues [./wrangler-issues.txt]detects and groups recurring Worker failures.
+Investigate each occurrence and route issues to coding agents, webhooks, chat
+services, or incident-management tools.
+
+
+METRICS AND ANALYTICS
+
+./wrangler-observability.txt
+
+Metrics and analytics [./wrangler-metrics-and-analytics.txt]let you monitor your
+Worker's health with built-in metrics including request counts, error rates, CPU
+time, wall time, and execution duration. View metrics per Worker or aggregated
+across all Workers on a zone.
+
+
+QUERY BUILDER
+
+./wrangler-observability.txt
+
+TheQuery Builder [./wrangler-query-builder.txt]helps you write structured
+queries to investigate and visualize your telemetry data. Build queries with
+filters, aggregations, and groupings to analyze logs and identify patterns.
+
+
+EXPORTING DATA
+
+./wrangler-observability.txt
+
+Configure OpenTelemetry export [./wrangler-opentelemetry-export.txt]for Workers
+logs and traces. Workers can export to anysupported OpenTelemetry destination
+[https://developers.cloudflare.com/observability/export/opentelemetry/].
+
+
+DEBUGGING
+
+./wrangler-observability.txt
+
+
+ERRORS AND EXCEPTIONS [./wrangler-errors.txt]
+
+Understand Workers error codes and debug common issues.
+
+
+SOURCE MAPS AND STACK TRACES [./wrangler-source-maps.txt]
+
+Get readable stack traces that map back to your original source code.
+
+
+DEVTOOLS [./wrangler-dev-tools.txt]
+
+Use Chrome DevTools for breakpoints, CPU profiling, and memory debugging during
+local development.
+
+
+PROFILING IN PRODUCTION [./wrangler-profiling-in-production.txt]
+
+Capture CPU and allocation profiles for deployed Workers and Durable Objects.
+
+
+LOCAL OBSERVABILITY [./wrangler-local-explorer.txt]
+
+Capture traces, spans, and logs from your Workers locally.
+
+
+ADDITIONAL RESOURCES
+
+./wrangler-observability.txt
+
+
+MCP SERVER
+[https://developers.cloudflare.com/agents/model-context-protocol/cloudflare/servers-for-cloudflare/#cloudflare-api-mcp-server]
+
+Query Workers observability data with the Cloudflare API MCP server.
+
+
+THIRD-PARTY INTEGRATIONS
+[https://developers.cloudflare.com/workers/observability/third-party-integrations/]
+
+Integrate Workers with third-party observability platforms.
+PreviousLimitations [./wrangler-limitations.txt]NextMetrics and analytics
+[./wrangler-metrics-and-analytics.txt]
+
+Was this helpful?
+
+YesNo
+Edit page
+[https://github.com/cloudflare/cloudflare-docs/edit/production/src/content/docs/workers/observability/index.mdx]Report
+issue [https://github.com/cloudflare/cloudflare-docs/issues/new/choose]

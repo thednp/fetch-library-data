@@ -1,0 +1,333 @@
+Was this page helpful?
+
+
+ * Get Started
+   * TS for the New Programmer [./typescript-typescript-from-scratch.txt]
+   * TypeScript for JS Programmers [./typescript-typescript-in-5-minutes.txt]
+   * TS for Java/C# Programmers [./typescript-typescript-in-5-minutes-oop.txt]
+   * TS for Functional Programmers
+     [./typescript-typescript-in-5-minutes-func.txt]
+   * TypeScript Tooling in 5 minutes
+     [./typescript-typescript-tooling-in-5-minutes.txt]
+ * Handbook
+   * The TypeScript Handbook [./typescript-intro.txt]
+   * The Basics [./typescript-basic-types.txt]
+   * Everyday Types [./typescript-everyday-types.txt]
+   * Narrowing [./typescript-narrowing.txt]
+   * More on Functions [./typescript-functions.txt]
+   * Object Types [./typescript-objects.txt]
+   * Type Manipulation
+     * Creating Types from Types [./typescript-types-from-types.txt]
+     * Generics [./typescript-generics.txt]
+     * Keyof Type Operator [./typescript-keyof-types.txt]
+     * Typeof Type Operator [./typescript-typeof-types.txt]
+     * Indexed Access Types [./typescript-indexed-access-types.txt]
+     * Conditional Types [./typescript-conditional-types.txt]
+     * Mapped Types [./typescript-mapped-types.txt]
+     * Template Literal Types [./typescript-template-literal-types.txt]
+   * Classes [./typescript-classes.txt]
+   * Modules [./typescript-modules.txt]
+ * Reference
+   * Utility Types [./typescript-utility-types.txt]
+   * Cheat Sheets [./typescript-cheatsheets.txt]
+   * Decorators [./typescript-decorators.txt]
+   * Declaration Merging [./typescript-declaration-merging.txt]
+   * Enums [./typescript-enums.txt]
+   * Iterators and Generators [./typescript-iterators-and-generators.txt]
+   * JSX [./typescript-jsx.txt]
+   * Mixins [./typescript-mixins.txt]
+   * Namespaces [./typescript-namespaces.txt]
+   * Namespaces and Modules [./typescript-namespaces-and-modules.txt]
+   * Symbols [./typescript-symbols.txt]
+   * Triple-Slash Directives [./typescript-triple-slash-directives.txt]
+   * Type Compatibility [./typescript-type-compatibility.txt]
+   * Type Inference [./typescript-type-inference.txt]
+   * Variable Declaration [./typescript-variable-declarations.txt]
+ * Modules Reference
+   * Introduction [./typescript-introduction.txt]
+   * Theory [./typescript-theory.txt]
+   * Guides
+     * Choosing Compiler Options [./typescript-choosing-compiler-options.txt]
+   * Reference [./typescript-reference.txt]
+   * Appendices
+     * ESM/CJS Interoperability [./typescript-esm-cjs-interop.txt]
+ * Tutorials
+   * ASP.NET Core [./typescript-asp-net-core.txt]
+   * Gulp [./typescript-gulp.txt]
+   * DOM Manipulation [./typescript-dom-manipulation.txt]
+   * Migrating from JavaScript [./typescript-migrating-from-javascript.txt]
+   * Using Babel with TypeScript [./typescript-babel-with-typescript.txt]
+ * What's New
+   * TypeScript 6.0
+     [https://www.typescriptlang.org/docs/handbook/release-notes/typescript-6-0.html]
+   * TypeScript 5.9
+     [https://www.typescriptlang.org/docs/handbook/release-notes/typescript-5-9.html]
+   * TypeScript 5.8
+     [https://www.typescriptlang.org/docs/handbook/release-notes/typescript-5-8.html]
+   * TypeScript 5.7
+     [https://www.typescriptlang.org/docs/handbook/release-notes/typescript-5-7.html]
+   * TypeScript 5.6
+     [https://www.typescriptlang.org/docs/handbook/release-notes/typescript-5-6.html]
+   * TypeScript 5.5
+     [https://www.typescriptlang.org/docs/handbook/release-notes/typescript-5-5.html]
+   * TypeScript 5.4
+     [https://www.typescriptlang.org/docs/handbook/release-notes/typescript-5-4.html]
+   * TypeScript 5.3
+     [https://www.typescriptlang.org/docs/handbook/release-notes/typescript-5-3.html]
+   * TypeScript 5.2
+     [https://www.typescriptlang.org/docs/handbook/release-notes/typescript-5-2.html]
+   * TypeScript 5.1
+     [https://www.typescriptlang.org/docs/handbook/release-notes/typescript-5-1.html]
+   * TypeScript 5.0
+     [https://www.typescriptlang.org/docs/handbook/release-notes/typescript-5-0.html]
+   * TypeScript 4.9
+     [https://www.typescriptlang.org/docs/handbook/release-notes/typescript-4-9.html]
+   * TypeScript 4.8
+     [https://www.typescriptlang.org/docs/handbook/release-notes/typescript-4-8.html]
+   * TypeScript 4.7
+     [https://www.typescriptlang.org/docs/handbook/release-notes/typescript-4-7.html]
+   * TypeScript 4.6
+     [https://www.typescriptlang.org/docs/handbook/release-notes/typescript-4-6.html]
+   * TypeScript 4.5
+     [https://www.typescriptlang.org/docs/handbook/release-notes/typescript-4-5.html]
+   * TypeScript 4.4
+     [https://www.typescriptlang.org/docs/handbook/release-notes/typescript-4-4.html]
+   * TypeScript 4.3
+     [https://www.typescriptlang.org/docs/handbook/release-notes/typescript-4-3.html]
+   * TypeScript 4.2
+     [https://www.typescriptlang.org/docs/handbook/release-notes/typescript-4-2.html]
+   * TypeScript 4.1
+     [https://www.typescriptlang.org/docs/handbook/release-notes/typescript-4-1.html]
+   * TypeScript 4.0
+     [https://www.typescriptlang.org/docs/handbook/release-notes/typescript-4-0.html]
+   * TypeScript 3.9
+     [https://www.typescriptlang.org/docs/handbook/release-notes/typescript-3-9.html]
+   * TypeScript 3.8
+     [https://www.typescriptlang.org/docs/handbook/release-notes/typescript-3-8.html]
+   * TypeScript 3.7
+     [https://www.typescriptlang.org/docs/handbook/release-notes/typescript-3-7.html]
+   * TypeScript 3.6
+     [https://www.typescriptlang.org/docs/handbook/release-notes/typescript-3-6.html]
+   * TypeScript 3.5
+     [https://www.typescriptlang.org/docs/handbook/release-notes/typescript-3-5.html]
+   * TypeScript 3.4
+     [https://www.typescriptlang.org/docs/handbook/release-notes/typescript-3-4.html]
+   * TypeScript 3.3
+     [https://www.typescriptlang.org/docs/handbook/release-notes/typescript-3-3.html]
+   * TypeScript 3.2
+     [https://www.typescriptlang.org/docs/handbook/release-notes/typescript-3-2.html]
+   * TypeScript 3.1
+     [https://www.typescriptlang.org/docs/handbook/release-notes/typescript-3-1.html]
+   * TypeScript 3.0
+     [https://www.typescriptlang.org/docs/handbook/release-notes/typescript-3-0.html]
+   * TypeScript 2.9
+     [https://www.typescriptlang.org/docs/handbook/release-notes/typescript-2-9.html]
+   * TypeScript 2.8
+     [https://www.typescriptlang.org/docs/handbook/release-notes/typescript-2-8.html]
+   * TypeScript 2.7
+     [https://www.typescriptlang.org/docs/handbook/release-notes/typescript-2-7.html]
+   * TypeScript 2.6
+     [https://www.typescriptlang.org/docs/handbook/release-notes/typescript-2-6.html]
+   * TypeScript 2.5
+     [https://www.typescriptlang.org/docs/handbook/release-notes/typescript-2-5.html]
+   * TypeScript 2.4
+     [https://www.typescriptlang.org/docs/handbook/release-notes/typescript-2-4.html]
+   * TypeScript 2.3
+     [https://www.typescriptlang.org/docs/handbook/release-notes/typescript-2-3.html]
+   * TypeScript 2.2
+     [https://www.typescriptlang.org/docs/handbook/release-notes/typescript-2-2.html]
+   * TypeScript 2.1
+     [https://www.typescriptlang.org/docs/handbook/release-notes/typescript-2-1.html]
+   * TypeScript 2.0
+     [https://www.typescriptlang.org/docs/handbook/release-notes/typescript-2-0.html]
+   * TypeScript 1.8
+     [https://www.typescriptlang.org/docs/handbook/release-notes/typescript-1-8.html]
+   * TypeScript 1.7
+     [https://www.typescriptlang.org/docs/handbook/release-notes/typescript-1-7.html]
+   * TypeScript 1.6
+     [https://www.typescriptlang.org/docs/handbook/release-notes/typescript-1-6.html]
+   * TypeScript 1.5
+     [https://www.typescriptlang.org/docs/handbook/release-notes/typescript-1-5.html]
+   * TypeScript 1.4
+     [https://www.typescriptlang.org/docs/handbook/release-notes/typescript-1-4.html]
+   * TypeScript 1.3
+     [https://www.typescriptlang.org/docs/handbook/release-notes/typescript-1-3.html]
+   * TypeScript 1.1
+     [https://www.typescriptlang.org/docs/handbook/release-notes/typescript-1-1.html]
+ * Declaration Files
+   * Introduction [./typescript-introduction-2.txt]
+   * Declaration Reference [./typescript-by-example.txt]
+   * Library Structures [./typescript-library-structures.txt]
+   * .d.ts Templates
+     * Modules .d.ts [./typescript-module-d-ts.txt]
+     * Module: Plugin [./typescript-module-plugin-d-ts.txt]
+     * Module: Class [./typescript-module-class-d-ts.txt]
+     * Module: Function [./typescript-module-function-d-ts.txt]
+     * Global .d.ts [./typescript-global-d-ts.txt]
+     * Global: Modifying Module [./typescript-global-modifying-module-d-ts.txt]
+   * Do's and Don'ts [./typescript-do-s-and-don-ts.txt]
+   * Deep Dive [./typescript-deep-dive.txt]
+   * Publishing [./typescript-publishing.txt]
+   * Consumption [./typescript-consumption.txt]
+ * JavaScript
+   * JS Projects Utilizing TypeScript [./typescript-intro-to-js-ts.txt]
+   * Type Checking JavaScript Files
+     [./typescript-type-checking-javascript-files.txt]
+   * JSDoc Reference [./typescript-jsdoc-supported-types.txt]
+   * Creating .d.ts Files from .js files [./typescript-dts-from-js.txt]
+ * Project Configuration
+   * What is a tsconfig.json [./typescript-tsconfig-json.txt]
+   * Compiler Options in MSBuild [./typescript-compiler-options-in-msbuild.txt]
+   * TSConfig Reference [./typescript-tsconfig.txt]
+   * tsc CLI Options [./typescript-compiler-options.txt]
+   * Project References [./typescript-project-references.txt]
+   * Integrating with Build Tools
+     [./typescript-integrating-with-build-tools.txt]
+   * Configuring Watch [./typescript-configuring-watch.txt]
+   * Nightly Builds [./typescript-nightly-builds.txt]
+
+
+THE TYPESCRIPT HANDBOOK
+
+
+./typescript-intro.txtABOUT THIS HANDBOOK
+
+Over 20 years after its introduction to the programming community, JavaScript is
+now one of the most widespread cross-platform languages ever created. Starting
+as a small scripting language for adding trivial interactivity to webpages,
+JavaScript has grown to be a language of choice for both frontend and backend
+applications of every size. While the size, scope, and complexity of programs
+written in JavaScript has grown exponentially, the ability of the JavaScript
+language to express the relationships between different units of code has not.
+Combined with JavaScript’s rather peculiar runtime semantics, this mismatch
+between language and program complexity has made JavaScript development a
+difficult task to manage at scale.
+
+The most common kinds of errors that programmers write can be described as type
+errors: a certain kind of value was used where a different kind of value was
+expected. This could be due to simple typos, a failure to understand the API
+surface of a library, incorrect assumptions about runtime behavior, or other
+errors. The goal of TypeScript is to be a static typechecker for JavaScript
+programs - in other words, a tool that runs before your code runs (static) and
+ensures that the types of the program are correct (typechecked).
+
+If you are coming to TypeScript without a JavaScript background, with the
+intention of TypeScript being your first language, we recommend you first start
+reading the documentation on either theMicrosoft Learn JavaScript tutorial
+[https://developer.microsoft.com/javascript/]or readJavaScript at the Mozilla
+Web Docs [https://developer.mozilla.org/docs/Web/JavaScript/Guide]. If you have
+experience in other languages, you should be able to pick up JavaScript syntax
+quite quickly by reading the handbook.
+
+
+./typescript-intro.txtHOW IS THIS HANDBOOK STRUCTURED
+
+The handbook is split into two sections:
+
+ * The Handbook
+   
+   The TypeScript Handbook is intended to be a comprehensive document that
+   explains TypeScript to everyday programmers. You can read the handbook by
+   going from top to bottom in the left-hand navigation.
+   
+   You should expect each chapter or page to provide you with a strong
+   understanding of the given concepts. The TypeScript Handbook is not a
+   complete language specification, but it is intended to be a comprehensive
+   guide to all of the language’s features and behaviors.
+   
+   A reader who completes the walkthrough should be able to:
+   
+   * Read and understand commonly-used TypeScript syntax and patterns
+   * Explain the effects of important compiler options
+   * Correctly predict type system behavior in most cases
+   
+   In the interests of clarity and brevity, the main content of the Handbook
+   will not explore every edge case or minutiae of the features being covered.
+   You can find more details on particular concepts in the reference articles.
+
+ * Reference Files
+   
+   The reference section below the handbook in the navigation is built to
+   provide a richer understanding of how a particular part of TypeScript works.
+   You can read it top-to-bottom, but each section aims to provide a deeper
+   explanation of a single concept - meaning there is no aim for continuity.
+
+
+./typescript-intro.txtNON-GOALS
+
+The Handbook is also intended to be a concise document that can be comfortably
+read in a few hours. Certain topics won’t be covered in order to keep things
+short.
+
+Specifically, the Handbook does not fully introduce core JavaScript basics like
+functions, classes, and closures. Where appropriate, we’ll include links to
+background reading that you can use to read up on those concepts.
+
+The Handbook also isn’t intended to be a replacement for a language
+specification. In some cases, edge cases or formal descriptions of behavior will
+be skipped in favor of high-level, easier-to-understand explanations. Instead,
+there are separate reference pages that more precisely and formally describe
+many aspects of TypeScript’s behavior. The reference pages are not intended for
+readers unfamiliar with TypeScript, so they may use advanced terminology or
+reference topics you haven’t read about yet.
+
+Finally, the Handbook won’t cover how TypeScript interacts with other tools,
+except where necessary. Topics like how to configure TypeScript with webpack,
+rollup, parcel, react, babel, closure, lerna, rush, bazel, preact, vue, angular,
+svelte, jquery, yarn, or npm are out of scope - you can find these resources
+elsewhere on the web.
+
+
+./typescript-intro.txtGET STARTED
+
+Before getting started withThe Basics [./typescript-basic-types.txt], we
+recommend reading one of the following introductory pages. These introductions
+are intended to highlight key similarities and differences between TypeScript
+and your favored programming language, and clear up common misconceptions
+specific to those languages.
+
+ * TypeScript for the New Programmer [./typescript-typescript-from-scratch.txt]
+ * TypeScript for JavaScript Programmers
+   [./typescript-typescript-in-5-minutes.txt]
+ * TypeScript for Java/C# Programmers
+   [./typescript-typescript-in-5-minutes-oop.txt]
+ * TypeScript for Functional Programmers
+   [./typescript-typescript-in-5-minutes-func.txt]
+
+Otherwise, jump toThe Basics [./typescript-basic-types.txt].
+
+
+ON THIS PAGE
+
+ * About this Handbook [./typescript-intro.txt]
+ * How is this Handbook Structured [./typescript-intro.txt]
+   * Non-Goals [./typescript-intro.txt]
+ * Get Started [./typescript-intro.txt]
+
+
+IS THIS PAGE HELPFUL?
+
+YesNo
+Next
+
+
+THE BASICS
+
+Step one in learning TypeScript: The basic types.
+
+[./typescript-basic-types.txt]
+
+The TypeScript docs are an open source project. Help us improve these pagesby
+sending a Pull Request
+[https://github.com/microsoft/TypeScript-Website/blob/v2/packages/documentation/copy/en/handbook-v2/The
+Handbook.md]❤
+
+
+Contributors to this page:
+
+OT
+MW
+M
+N
+谭
+5+

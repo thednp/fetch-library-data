@@ -1,0 +1,288 @@
+version
+latest
+(v5.12.8)v5.12.8v5.11.3v5.10.0v5.9.0v5.8.5v5.7.4v5.6.2v5.5.0v5.4.0v5.3.3v5.2.2v5.1.0v5.0.0v4.29.1v3.29.5
+Search⌘K
+
+Overview
+
+ * Introduction [./fastify-latest.txt]
+
+Guides
+
+ * Guides [./fastify-guides.txt]
+ * Getting Started [./fastify-getting-started.txt]
+ * Recommendations [./fastify-recommendations.txt]
+ * Database [./fastify-database.txt]
+ * Testing [./fastify-testing.txt]
+ * How to write a good plugin [./fastify-write-plugin.txt]
+ * Should you use Fastify in a serverless platform? [./fastify-serverless.txt]
+ * V5 Migration Guide [./fastify-migration-guide-v5.txt]
+ * V4 Migration Guide [./fastify-migration-guide-v4.txt]
+ * V3 Migration Guide [./fastify-migration-guide-v3.txt]
+ * Benchmarking [./fastify-benchmarking.txt]
+ * Detecting When Clients Abort [./fastify-detecting-when-clients-abort.txt]
+ * Fluent Schema [./fastify-fluent-schema.txt]
+ * History behind prototype poisoning [./fastify-prototype-poisoning.txt]
+ * Ecosystem [./fastify-ecosystem.txt]
+ * Contributing To Fastify [./fastify-contributing.txt]
+ * Fastify Style Guide [./fastify-style-guide.txt]
+ * Delay Accepting Requests [./fastify-delay-accepting-requests.txt]
+ * How to write your own type provider [./fastify-write-type-provider.txt]
+ * The hitchhiker's guide to plugins [./fastify-plugins-guide.txt]
+
+Reference
+
+ * Reference [./fastify-reference.txt]
+ * Content-Type Parser [./fastify-contenttypeparser.txt]
+ * Decorators [./fastify-decorators.txt]
+ * Encapsulation [./fastify-encapsulation.txt]
+ * Errors [./fastify-errors.txt]
+ * Factory [./fastify-server.txt]
+ * Hooks [./fastify-hooks.txt]
+ * HTTP/2 [./fastify-http2.txt]
+ * Lifecycle [./fastify-lifecycle.txt]
+ * Logging [./fastify-logging.txt]
+ * Long Term Support [./fastify-lts.txt]
+ * Middleware [./fastify-middleware.txt]
+ * Plugins [./fastify-plugins.txt]
+ * Reply [./fastify-reply.txt]
+ * Request [./fastify-request.txt]
+ * Routes [./fastify-routes.txt]
+ * Technical Principles [./fastify-principles.txt]
+ * Type Providers [./fastify-type-providers.txt]
+ * TypeScript [./fastify-typescript.txt]
+ * Validation and Serialization [./fastify-validation-and-serialization.txt]
+ * Warnings [./fastify-warnings.txt]
+
+Select documentation version
+latest
+(v5.12.8)v5.12.8v5.11.3v5.10.0v5.9.0v5.8.5v5.7.4v5.6.2v5.5.0v5.4.0v5.3.3v5.2.2v5.1.0v5.0.0v4.29.1v3.29.5
+Search
+Navigation
+
+Overview
+
+ * Introduction [./fastify-latest.txt]
+
+Guides
+
+ * Guides [./fastify-guides.txt]
+ * Getting Started [./fastify-getting-started.txt]
+ * Recommendations [./fastify-recommendations.txt]
+ * Database [./fastify-database.txt]
+ * Testing [./fastify-testing.txt]
+ * How to write a good plugin [./fastify-write-plugin.txt]
+ * Should you use Fastify in a serverless platform? [./fastify-serverless.txt]
+ * V5 Migration Guide [./fastify-migration-guide-v5.txt]
+ * V4 Migration Guide [./fastify-migration-guide-v4.txt]
+ * V3 Migration Guide [./fastify-migration-guide-v3.txt]
+ * Benchmarking [./fastify-benchmarking.txt]
+ * Detecting When Clients Abort [./fastify-detecting-when-clients-abort.txt]
+ * Fluent Schema [./fastify-fluent-schema.txt]
+ * History behind prototype poisoning [./fastify-prototype-poisoning.txt]
+ * Ecosystem [./fastify-ecosystem.txt]
+ * Contributing To Fastify [./fastify-contributing.txt]
+ * Fastify Style Guide [./fastify-style-guide.txt]
+ * Delay Accepting Requests [./fastify-delay-accepting-requests.txt]
+ * How to write your own type provider [./fastify-write-type-provider.txt]
+ * The hitchhiker's guide to plugins [./fastify-plugins-guide.txt]
+
+Reference
+
+ * Reference [./fastify-reference.txt]
+ * Content-Type Parser [./fastify-contenttypeparser.txt]
+ * Decorators [./fastify-decorators.txt]
+ * Encapsulation [./fastify-encapsulation.txt]
+ * Errors [./fastify-errors.txt]
+ * Factory [./fastify-server.txt]
+ * Hooks [./fastify-hooks.txt]
+ * HTTP/2 [./fastify-http2.txt]
+ * Lifecycle [./fastify-lifecycle.txt]
+ * Logging [./fastify-logging.txt]
+ * Long Term Support [./fastify-lts.txt]
+ * Middleware [./fastify-middleware.txt]
+ * Plugins [./fastify-plugins.txt]
+ * Reply [./fastify-reply.txt]
+ * Request [./fastify-request.txt]
+ * Routes [./fastify-routes.txt]
+ * Technical Principles [./fastify-principles.txt]
+ * Type Providers [./fastify-type-providers.txt]
+ * TypeScript [./fastify-typescript.txt]
+ * Validation and Serialization [./fastify-validation-and-serialization.txt]
+ * Warnings [./fastify-warnings.txt]
+
+On this page
+ * Content-Type Parser [./fastify-contenttypeparser.txt]
+ * Usage [./fastify-contenttypeparser.txt]
+ * Using addContentTypeParser with fastify.register
+   [./fastify-contenttypeparser.txt]
+
+docs [./fastify-latest.txt]latest/Reference/ContentTypeParser
+
+
+
+CONTENT-TYPEPARSER
+
+Fastify natively supports'application/json'and'text/plain'content types with a
+default charset ofutf-8. These default parsers can be changed or removed.
+
+Unsupported content types will throw anFST_ERR_CTP_INVALID_MEDIA_TYPEerror.
+
+To support other content types, use theaddContentTypeParserAPI or an
+existingplugin [https://fastify.dev/ecosystem/].
+
+As with other APIs,addContentTypeParseris encapsulated in the scope in which it
+is declared. If declared in the root scope, it is available everywhere; if
+declared in a plugin, it is available only in that scope and its children.
+
+Fastify automatically adds the parsed request payload to theFastify request
+[./fastify-request.txt]object, accessible viarequest.body.
+
+> Important:When using a body schema with thecontent
+> [./fastify-validation-and-serialization.txt]property to validate per content
+> type, only content types listed in the schema will be validated. If you add a
+> custom content type parser but do not include its content type in the body
+> schema’scontentproperty, the incoming data will be parsed butnot validated.
+
+Note that forGETandHEADrequests, the payload is never parsed.
+ForOPTIONSandDELETErequests, the payload is parsed only if a
+validcontent-typeheader is provided. UnlikePOST,PUT, andPATCH, thecatch-all
+[./fastify-contenttypeparser.txt]parser is not executed, and the payload is
+simply not parsed.
+
+> ⚠ Warning: When using regular expressions to detectContent-Type, it is
+> important to ensure proper detection. For example, to matchapplication/*,
+> use/^application\/([\w-]+);?/to match theessence MIME type
+> [https://mimesniff.spec.whatwg.org/#mime-type-miscellaneous]only.
+> 
+> Additionally, if the route uses per-content-type body validation
+> viaschema.body.content, the schema is selected by anexact matchon the essence
+> MIME type, not by the parser’s regex. A regex parser that accepts content
+> types with no matching key in thecontentschema map will result in those
+> requestsnot being validated. Ensure every content type matched by the regex
+> has a corresponding entry in the schema’scontentmap. SeeValidation and
+> Serialization [./fastify-validation-and-serialization.txt]for details.
+
+
+USAGE
+
+fastify.addContentTypeParser('application/jsoff', function (request, payload, done) {  jsoffParser(payload, function (err, body) {    done(err, body)  })})// Handle multiple content types with the same functionfastify.addContentTypeParser(['text/xml', 'application/xml'], function (request, payload, done) {  xmlParser(payload, function (err, body) {    done(err, body)  })})// Async is also supported in Node versions >= 8.0.0fastify.addContentTypeParser('application/jsoff', async function (request, payload) {  const res = await jsoffParserAsync(payload)  return res})// Handle all content types that matches RegExpfastify.addContentTypeParser(/^image\/([\w-]+);?/, function (request, payload, done) {  imageParser(payload, function (err, body) {    done(err, body)  })})// Can use default JSON/Text parser for different content Typesfastify.addContentTypeParser('text/json', { parseAs: 'string' }, fastify.getDefaultJsonParser('ignore', 'ignore'))
+
+Fastify first tries to match a content-type parser with astringvalue before
+trying to find a matchingRegExp. For overlapping content types, it starts with
+the last one configured and ends with the first (last in, first out). To specify
+a general content type more precisely, first specify the general type, then the
+specific one, as shown below.
+
+// Here only the second content type parser is called because its value also matches the first onefastify.addContentTypeParser('application/vnd.custom+xml', (request, body, done) => {} )fastify.addContentTypeParser('application/vnd.custom', (request, body, done) => {} )// Here the desired behavior is achieved because fastify first tries to match the// `application/vnd.custom+xml` content type parserfastify.addContentTypeParser('application/vnd.custom', (request, body, done) => {} )fastify.addContentTypeParser('application/vnd.custom+xml', (request, body, done) => {} )
+
+
+USING ADDCONTENTTYPEPARSER WITH FASTIFY.REGISTER
+
+When usingaddContentTypeParserwithfastify.register, avoidawaitwhen registering
+routes. Usingawaitmakes route registration asynchronous, potentially registering
+routes beforeaddContentTypeParseris set.
+
+CORRECT USAGE
+
+const fastify = require('fastify')();fastify.register((fastify, opts) => {  fastify.addContentTypeParser('application/json', function (request, payload, done) {    jsonParser(payload, function (err, body) {      done(err, body)    })  })  fastify.get('/hello', async (req, res) => {});});
+
+In addition toaddContentTypeParser,
+thehasContentTypeParser,removeContentTypeParser,
+andremoveAllContentTypeParsersAPIs are available.
+
+HASCONTENTTYPEPARSER
+
+Use thehasContentTypeParserAPI to check if a specific content type parser
+exists.
+
+if (!fastify.hasContentTypeParser('application/jsoff')){  fastify.addContentTypeParser('application/jsoff', function (request, payload, done) {    jsoffParser(payload, function (err, body) {      done(err, body)    })  })}
+
+REMOVECONTENTTYPEPARSER
+
+removeContentTypeParsercan remove a single content type or an array of content
+types, supporting bothstringandRegExp.
+
+fastify.addContentTypeParser('text/xml', function (request, payload, done) {  xmlParser(payload, function (err, body) {    done(err, body)  })})// Removes the both built-in content type parsers so that only the content type parser for text/html is availablefastify.removeContentTypeParser(['application/json', 'text/plain'])
+
+REMOVEALLCONTENTTYPEPARSERS
+
+TheremoveAllContentTypeParsersAPI removes all existing content type parsers
+eliminating the need to specify each one individually. This API supports
+encapsulation and is useful for registering acatch-all content type parser
+[./fastify-contenttypeparser.txt]that should be executed for every content type,
+ignoring built-in parsers.
+
+fastify.removeAllContentTypeParsers()fastify.addContentTypeParser('text/xml', function (request, payload, done) {  xmlParser(payload, function (err, body) {    done(err, body)  })})
+
+> ℹ️ Note:function(req, done)andasync function(req)are still supported but
+> deprecated.
+
+BODY PARSER
+
+The request body can be parsed in two ways. First, add a custom content type
+parser and handle the request stream. Or second, use theparseAsoption in
+theaddContentTypeParserAPI, specifying'string'or'buffer'. Fastify will handle
+the stream, check themaximum size [./fastify-server.txt]of the body, and the
+content length. If the limit is exceeded, the custom parser will not be invoked.
+
+fastify.addContentTypeParser('application/json', { parseAs: 'string' }, function (req, body, done) {  try {    const json = JSON.parse(body)    done(null, json)  } catch (err) {    err.statusCode = 400    done(err, undefined)  }})
+
+Seeexample/parser.js
+[https://github.com/fastify/fastify/blob/main/examples/parser.js]for an example.
+
+CUSTOM PARSER OPTIONS
+
+ * parseAs(string):'string'or'buffer'to designate how the incoming data should
+   be collected. Default:'buffer'.
+ * bodyLimit(number): The maximum payload size, in bytes, that the custom parser
+   will accept. Defaults to the global body limit passed to theFastify factory
+   function [./fastify-server.txt].
+
+CATCH-ALL
+
+To catch all requests regardless of content type, use the'*'content type:
+
+fastify.addContentTypeParser('*', function (request, payload, done) {  let data = ''  payload.on('data', chunk => { data += chunk })  payload.on('end', () => {    done(null, data)  })})
+
+All requests without a corresponding content type parser will be handled by this
+function.
+
+This is also useful for piping the request stream. Define a content parser like:
+
+fastify.addContentTypeParser('*', function (request, payload, done) {  done()})
+
+And then access the core HTTP request directly for piping:
+
+app.post('/hello', (request, reply) => {  reply.send(request.raw)})
+
+Here is a complete example that logs incomingjson line
+[https://jsonlines.org/]objects:
+
+const split2 = require('split2')const pump = require('pump')fastify.addContentTypeParser('*', (request, payload, done) => {  done(null, pump(payload, split2(JSON.parse)))})fastify.route({  method: 'POST',  url: '/api/log/jsons',  handler: (req, res) => {    req.body.on('data', d => console.log(d)) // log every incoming object  }})
+
+For piping file uploads, check out@fastify/multipart
+[https://github.com/fastify/fastify-multipart].
+
+To execute the content type parser on all content types,
+callremoveAllContentTypeParsersfirst.
+
+// Without this call, the request body with the content type application/json would be processed by the built-in JSON parserfastify.removeAllContentTypeParsers()fastify.addContentTypeParser('*', function (request, payload, done) {  const data = ''  payload.on('data', chunk => { data += chunk })  payload.on('end', () => {    done(null, data)  })})
+
+← Previous
+Reference
+[./fastify-reference.txt] Next →
+Decorators
+[./fastify-decorators.txt]
+Reading time 6 min read
+View as Markdown
+[https://fastify.dev/docs/latest/Reference/ContentTypeParser.md]
+Contribute Edit this page
+[https://github.com/fastify/fastify/edit/main/docs/Reference/ContentTypeParser.md]
+
+On this page
+
+ * Content-Type Parser [./fastify-contenttypeparser.txt]
+ * Usage [./fastify-contenttypeparser.txt]
+ * Using addContentTypeParser with fastify.register
+   [./fastify-contenttypeparser.txt]

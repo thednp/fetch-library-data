@@ -104,11 +104,11 @@ pnpm fetch:mylib
 
 Each fetch produces an index plus one file per page in `context/`:
 
-| File | Purpose |
-|------|---------|
-| `<name>.txt` | Index: header (name, version, date) + a link list of all page files |
-| `<name>-<page-slug>.txt` | One clean text file per documentation page |
-| `<name>.json` | Version tracking + page file list (`{ "name", "version", "pages": [...] }`) |
+| File                     | Purpose                                                                     |
+| ------------------------ | --------------------------------------------------------------------------- |
+| `<name>.txt`             | Index: header (name, version, date) + a link list of all page files         |
+| `<name>-<page-slug>.txt` | One clean text file per documentation page                                  |
+| `<name>.json`            | Version tracking + page file list (`{ "name", "version", "pages": [...] }`) |
 
 The page slug is the last URL path segment (`https://svelte.dev/docs/svelte/getting-started` → `svelte-getting-started.txt`; root pages → `index`; collisions get `-2`, `-3`, … suffixes).
 

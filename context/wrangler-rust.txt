@@ -1,0 +1,361 @@
+1. Home [./wrangler-index.txt]
+ 2. /Workers [./wrangler-workers.txt]
+ 3. /Languages [./wrangler-languages.txt]
+ 4. /Rust
+
+
+RUST
+
+Last updatedNov 27, 2026Copy as MarkdownView as Markdown [index.md]Agent setup
+[./wrangler-agent-setup.txt]
+OverviewPrerequisites1. Create a new project with Wrangler2. Develop locally3.
+Write your Worker codeRelated runtime APIs4. Deploy your Worker projectHow this
+deployment worksJavaScript Plumbing (wasm-bindgen)Async
+(wasm-bindgen-futures)Bundling (worker-build)Binary size (wasm-opt)Related
+resources
+
+
+Cloudflare Workers provides support for Rust via theworkers-rscrate↗︎
+[https://github.com/cloudflare/workers-rs], which makesRuntime APIs
+[./wrangler-runtime-apis.txt]andbindings [./wrangler-bindings.txt]to developer
+platform products, such asWorkers KV
+[https://developers.cloudflare.com/kv/concepts/how-kv-works/],R2
+[https://developers.cloudflare.com/r2/], andQueues
+[https://developers.cloudflare.com/queues/], available directly from your Rust
+code.
+
+By following this guide, you will learn how to build a Worker entirely in the
+Rust programming language.
+
+
+PREREQUISITES
+
+./wrangler-rust.txt
+
+Before starting this guide, make sure you have:
+
+ * A recent version ofRust↗︎ [https://rustup.rs/]
+ * npm↗︎ [https://docs.npmjs.com/getting-started]
+ * The Rustwasm32-unknown-unknowntoolchain:
+
+rustup target add wasm32-unknown-unknown
+
+ * Andcargo-generatesub-command by running:
+
+cargo install cargo-generate
+
+
+1. CREATE A NEW PROJECT WITH WRANGLER
+
+./wrangler-rust.txt
+
+Open a terminal window, and run the following command to generate a Worker
+project template in Rust:
+
+cargo generate cloudflare/workers-rs
+
+Your project will be created in a new directory that you named, in which you
+will find the following files and folders:
+
+ * Cargo.toml- The standard project configuration file for Rust'sCargo↗︎
+   [https://doc.rust-lang.org/cargo/]package manager. The template pre-populates
+   some best-practice settings for building for Wasm on Workers.
+ * wrangler.toml- Wrangler configuration, pre-populated with a custom build
+   command to invokeworker-build(Refer toWrangler Bundling
+   [./wrangler-rust.txt]).
+ * src- Rust source directory, pre-populated with Hello World Worker.
+
+
+2. DEVELOP LOCALLY
+
+./wrangler-rust.txt
+
+After you have created your first Worker, run thewrangler dev
+[./wrangler-general.txt]command to start a local server for developing your
+Worker. This will allow you to test your Worker in development.
+
+npx wrangler dev
+
+If you have not used Wrangler before, it will try to open your web browser to
+login with your Cloudflare account.
+
+Note
+
+If you have issues with this step or you do not have access to a browser
+interface, refer to thewrangler login [./wrangler-general.txt]documentation for
+more information.
+
+Go tohttp://localhost:8787↗︎ [http://localhost:8787]to review your Worker
+running. Any changes you make to your code will trigger a rebuild, and reloading
+the page will show you the up-to-date output of your Worker.
+
+
+3. WRITE YOUR WORKER CODE
+
+./wrangler-rust.txt
+
+With your new project generated, write your Worker code. Find the entrypoint to
+your Worker insrc/lib.rs:
+
+use worker::*;#[event(fetch)]async fn main(req: Request, env: Env, ctx: Context) -> Result<Response> {    Response::ok("Hello, World!")}
+
+Note
+
+There is some counterintuitive behavior going on here:
+
+ 1. workers-rsprovides aneventmacro which expects a handler function signature
+    identical to those seen in JavaScript Workers.
+ 2. asyncis not generally supported by Wasm, but you are able to useasyncin
+    aworkers-rsproject (refer toasync [./wrangler-rust.txt]).
+
+
+RELATED RUNTIME APIS
+
+./wrangler-rust.txt
+
+workers-rsprovides a runtime API which closely matches Worker's JavaScript API,
+and enables integration with Worker's platform features. For detailed
+documentation of the API, refer todocs.rs/worker↗︎
+[https://docs.rs/worker/latest/worker/].
+
+EVENTMACRO
+
+./wrangler-rust.txt
+
+This macro allows you to define entrypoints to your Worker. Theeventmacro
+supports the following events:
+
+ * fetch- Invoked by an incoming HTTP request.
+ * scheduled- Invoked byCron Triggers [./wrangler-cron-triggers.txt].
+ * queue- Invoked by incoming message batches fromQueues
+   [https://developers.cloudflare.com/queues/](Requiresqueuefeature
+   inCargo.toml, refer to theworkers-rsGitHub repository andqueuesfeature flag↗︎
+   [https://github.com/cloudflare/workers-rs#queues]).
+ * start- Invoked when the Worker is first launched (such as, to install panic
+   hooks).
+
+FETCHPARAMETERS
+
+./wrangler-rust.txt
+
+Thefetchhandler provides three arguments which match the JavaScript API:
+
+ 1. Request↗︎ [https://docs.rs/worker/latest/worker/struct.Request.html]
+
+An object representing the incoming request. This includes methods for accessing
+headers, method, path, Cloudflare properties, and body (with support for
+asynchronous streaming and JSON deserialization withSerde↗︎
+[https://serde.rs/]).
+
+ 1. Env↗︎ [https://docs.rs/worker/latest/worker/struct.Env.html]
+
+Provides access to Workerbindings [./wrangler-bindings.txt].
+
+ * Secret↗︎ [https://docs.rs/worker/latest/worker/struct.Secret.html]- Secret
+   value configured in Cloudflare dashboard or usingwrangler secret put.
+ * Var↗︎ [https://docs.rs/worker/latest/worker/type.Var.html]- Environment
+   variable defined inwrangler.toml.
+ * KvStore↗︎ [https://docs.rs/worker/latest/worker/kv/struct.KvStore.html]-
+   WorkersKV [./wrangler-api-2.txt]namespace binding.
+ * ObjectNamespace↗︎
+   [https://docs.rs/worker/latest/worker/durable/struct.ObjectNamespace.html]-Durable
+   Object [https://developers.cloudflare.com/durable-objects/]binding.
+ * Fetcher↗︎ [https://docs.rs/worker/latest/worker/struct.Fetcher.html]-Service
+   binding [./wrangler-service-bindings.txt]to another Worker.
+ * Bucket↗︎ [https://docs.rs/worker/latest/worker/struct.Bucket.html]-R2
+   [https://developers.cloudflare.com/r2/]Bucket binding.
+ * D1Database↗︎
+   [https://docs.rs/worker/latest/worker/d1/struct.D1Database.html]-D1
+   [./wrangler-d1.txt]database binding.
+ * Queue↗︎ [https://docs.rs/worker/latest/worker/struct.Queue.html]-Queues
+   [https://developers.cloudflare.com/queues/]producer binding.
+ * Ai↗︎ [https://docs.rs/worker/latest/worker/struct.Ai.html]-Workers AI
+   [https://developers.cloudflare.com/workers-ai/]binding.
+ * Hyperdrive↗︎
+   [https://docs.rs/worker/latest/worker/struct.Hyperdrive.html]-Hyperdrive
+   [./wrangler-hyperdrive.txt]binding.
+ * AnalyticsEngineDataset↗︎
+   [https://docs.rs/worker/latest/worker/struct.AnalyticsEngineDataset.html]-Analytics
+   Engine [./wrangler-analytics-engine.txt]binding.
+ * DynamicDispatcher↗︎
+   [https://docs.rs/worker/latest/worker/struct.DynamicDispatcher.html]-Dynamic
+   Dispatch [./wrangler-dynamic-dispatch.txt]binding.
+ * SecretStore↗︎
+   [https://docs.rs/worker/latest/worker/struct.SecretStore.html]-Secrets Store
+   [https://developers.cloudflare.com/secrets-store/]binding.
+ * RateLimiter↗︎
+   [https://docs.rs/worker/latest/worker/struct.RateLimiter.html]-Rate Limiting
+   [./wrangler-rate-limit.txt]binding.
+
+ 1. Context↗︎ [https://docs.rs/worker/latest/worker/struct.Context.html]
+
+Provides access towaitUntil [./wrangler-context.txt](deferred asynchronous
+tasks) andpassThroughOnException [./wrangler-context.txt](fail open)
+functionality.
+
+RESPONSE↗︎ [https://docs.rs/worker/latest/worker/struct.Response.html]
+
+./wrangler-rust.txt
+
+Thefetchhandler expects aResponse↗︎
+[https://docs.rs/worker/latest/worker/struct.Response.html]return type, which
+includes support for streaming responses to the client asynchronously. This is
+also the return type of any subrequests made from your Worker. There are methods
+for accessing status code and headers, as well as streaming the body
+asynchronously or deserializing from JSON usingSerde↗︎ [https://serde.rs/].
+
+ROUTER
+
+./wrangler-rust.txt
+
+Implements convenientrouting API↗︎
+[https://docs.rs/worker/latest/worker/struct.Router.html]to serve multiple paths
+from one Worker. Refer to theRouterexample in theworker-rsGitHub repository↗︎
+[https://github.com/cloudflare/workers-rs#or-use-the-router].
+
+
+4. DEPLOY YOUR WORKER PROJECT
+
+./wrangler-rust.txt
+
+With your project configured, you can now deploy your Worker, to
+a*.workers.devsubdomain, or aCustom Domain [./wrangler-custom-domains.txt], if
+you have one configured. If you have not configured any subdomain or domain,
+Wrangler will prompt you during the deployment process to set one up.
+
+npx wrangler deploy
+
+Preview your Worker at<YOUR_WORKER>.<YOUR_SUBDOMAIN>.workers.dev.
+
+Note
+
+When pushing to your*.workers.devsubdomain for the first time, you may
+see523errors
+[https://developers.cloudflare.com/support/troubleshooting/http-status-codes/cloudflare-5xx-errors/error-523/]while
+DNS is propagating. These errors should resolve themselves after a minute or so.
+
+After completing these steps, you will have a basic Rust-based Worker deployed.
+From here, you can add create dependencies and write code in Rust to implement
+your Worker application. If you would like to know more about the inner workings
+of how Rust compiled to Wasm is supported by Workers, the next section outlines
+the libraries and tools involved.
+
+
+HOW THIS DEPLOYMENT WORKS
+
+./wrangler-rust.txt
+
+Wasm Workers are invoked from a JavaScript entrypoint script which is created
+automatically for you when usingworkers-rs.
+
+
+JAVASCRIPT PLUMBING (WASM-BINDGEN)
+
+./wrangler-rust.txt
+
+To access platform features such as bindings, Wasm Workers must be able to
+access methods from the JavaScript runtime API.
+
+This interoperability is achieved usingwasm-bindgen↗︎
+[https://wasm-bindgen.github.io/wasm-bindgen/], which provides the glue code
+needed to import runtime APIs to, and export event handlers from, the Wasm
+module.wasm-bindgenalso providesjs-sys↗︎
+[https://docs.rs/js-sys/latest/js_sys/], which implements types for interacting
+with JavaScript objects. In practice, this is an implementation detail,
+asworkers-rs's API handles conversion to and from JavaScript objects, and
+interaction with imported JavaScript runtime APIs for you.
+
+Note
+
+If you are usingwasm-bindgenwithoutworkers-rs/worker-build, then you will need
+to patch the JavaScript that it emits. This is because when you import awasmfile
+in Workers, you get aWebAssembly.Moduleinstead of aWebAssembly.Instancefor
+performance and security reasons.
+
+To patch the JavaScript thatwasm-bindgenemits:
+
+ 1. Runwasm-pack build --target bundleras you normally would.
+ 2. Patch the JavaScript file that it produces (the following code block assumes
+    the file is calledmywasmlib.js):
+
+import * as imports from "./mywasmlib_bg.js";// switch between both syntax for node and for workerdimport wkmod from "./mywasmlib_bg.wasm";import * as nodemod from "./mywasmlib_bg.wasm";if (typeof process !== "undefined" && process.release.name === "node") {	imports.__wbg_set_wasm(nodemod);} else {	const instance = new WebAssembly.Instance(wkmod, {		"./mywasmlib_bg.js": imports,	});	imports.__wbg_set_wasm(instance.exports);}export * from "./mywasmlib_bg.js";
+
+ 1. In your Worker entrypoint, import the function and use it directly:
+
+import { myFunction } from "path/to/mylib.js";
+
+
+ASYNC (WASM-BINDGEN-FUTURES)
+
+./wrangler-rust.txt
+
+wasm-bindgen-futures↗︎
+[https://wasm-bindgen.github.io/wasm-bindgen/api/wasm_bindgen_futures/](part of
+thewasm-bindgenproject) provides interoperability between Rust Futures and
+JavaScript Promises.workers-rsinvokes the entire event handler function
+usingspawn_local, meaning that you can program using async Rust, which is turned
+into a single JavaScript Promise and run on the JavaScript event loop. Calls to
+imported JavaScript runtime APIs are automatically converted to Rust Futures
+that can be invoked from async Rust functions.
+
+
+BUNDLING (WORKER-BUILD)
+
+./wrangler-rust.txt
+
+To run the resulting Wasm binary on Workers,workers-rsincludes a build tool
+calledworker-build↗︎
+[https://github.com/cloudflare/workers-rs/tree/main/worker-build]which:
+
+ 1. Creates a JavaScript entrypoint script that properly invokes the module
+    usingwasm-bindgen's JavaScript API.
+ 2. Invokesweb-packto minify and bundle the JavaScript code.
+ 3. Outputs a directory structure that Wrangler can use to bundle and deploy the
+    final Worker.
+
+worker-buildis invoked by default in the template project using a custom build
+command specified in thewrangler.tomlfile.
+
+
+BINARY SIZE (WASM-OPT)
+
+./wrangler-rust.txt
+
+Unoptimized Rust Wasm binaries can be large and may exceed Worker bundle size
+limits or experience long startup times. To reduce binary size, add these
+settings to the release profile in yourCargo.tomlfile:
+
+[profile.release]lto = truecodegen-units = 1
+
+Do not setstrip = true. The linker removes thetarget_featurescustom section,
+whichwasm-bindgenuses to detect enabled Wasm features. For
+example,wasm-bindgen0.2.125 could fail withexternref table required for catch
+wrapperswhen this section was missing.
+
+For release builds targetingwasm32-unknown-unknown,worker-buildruns
+Binaryen'swasm-opt↗︎ [https://github.com/WebAssembly/binaryen]to optimize the
+binary. By default, it keeps Wasm function names so CPU profiles and stack
+traces stay readable. Withworker-build0.9.0 or later, usewasm-opt = ["-O"]to
+remove function names, or specify your ownwasm-optarguments inCargo.toml:
+
+[package.metadata.wasm-pack.profile.release]wasm-opt = ["-O"]
+
+To skip this optimization step, setwasm-opt = falsein the same section or
+pass--no-opttoworker-build. Neither option controls the optimizer that
+Emscripten runs during linking.
+
+
+RELATED RESOURCES
+
+./wrangler-rust.txt
+ * Rust Wasm Book↗︎ [https://rustwasm.github.io/docs/book/]
+
+PreviousDjango [./wrangler-django.txt]NextSupported crates
+[./wrangler-crates.txt]
+
+Was this helpful?
+
+YesNo
+Edit page
+[https://github.com/cloudflare/cloudflare-docs/edit/production/src/content/docs/workers/languages/rust/index.mdx]Report
+issue [https://github.com/cloudflare/cloudflare-docs/issues/new/choose]

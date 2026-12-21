@@ -1,0 +1,274 @@
+CORE
+
+
+
+ONE LIBRARY, UNLIMITED INSPIRATION
+
+
+
+
+GSAP CORE - EVERYTHING YOU NEED TO CREATE BLAZINGLY FAST, RESPONSIVE ANIMATIONS
+FOR ALL BROWSERS.
+
+ * Docs [./gsap-v3.txt]
+ * Showcase [https://gsap.com/showcase/]
+
+
+
+
+ANIMATE ANYTHING
+
+GSAP is framework agnostic and endlessly flexible - animate any property of any
+object with a simple Tween.
+
+ * CSS
+ * React
+ * SVG
+ * WebGL
+
+ * <div id="animate-anything-css"></div>
+   
+   gsap.to("#animate-anything-css",{
+   duration:10,
+   ease:"none",
+   repeat:-1,
+   rotation:360,
+   })
+
+ * constRotatingCube=()=>{
+   const boxRef =useRef()
+   
+   useGSAP(()=>{
+       gsap.to(boxRef.current,{
+   duration:10,
+   repeat:-1,
+   rotation:360,
+   })
+   })
+   
+   return(
+   <div ref={boxRef}/>
+   )
+   }
+
+ * <svg>
+   <g id="animate-anything-svg">
+   ...
+   </g>
+   </svg>
+   
+   gsap.to("#animate-anything-svg",{
+   duration:10,
+   ease:"none",
+   repeat:-1,
+   rotation:360,
+   })
+
+ * const cube =newMesh(geometry, material)
+   scene.add(cube)
+   
+   gsap.to(cube.rotation,{
+   x: Math.PI*2,
+   y: Math.PI*2,
+   duration:10,
+   repeat:-1,
+   ease:"none",
+   onUpdate:()=>{
+       renderer.render(scene, camera)
+   },
+   })
+
+
+
+
+GSAP TIMELINE, THE ULTIMATE SEQUENCING TOOL
+
+Arrange Tweens in a Timeline to precisely choreograph animations. Control entire
+sequences as a whole using methods like play(), pause(), reverse(), timeScale()
+and seek()
+
+const tl = gsap.timeline({paused:true});
+
+tl.to(".scrubber",{x:500,duration:2})
+.to(".mask",{scaleX:0},"<")
+.to(".icon1",{scale:1,duration:0.3},0.5)
+.to(".text1",{autoAlpha:1,scale:1},"-=0.2")
+
+.add(sequence2,"+=0.1").timeScale(0.8)
+
+...
+
+	tl.seek(1.2).play()
+
+
+RESPONSIVE & ACCESSIBILITY-FRIENDLY
+
+Set up animations for different viewport sizes and make then a11y friendly with
+gsap.matchMedia.
+
+
+Reduced Motion
+
+let mm = gsap.matchMedia();
+
+mm.add({
+reduceMotion:"(prefers-reduced-motion: reduce)"
+},(context)=>{
+
+let{reduceMotion}= context.conditions;
+
+  gsap.to(".windmill",{
+rotation:360,
+// adjust animation in tweens
+duration: reduceMotion ?7.2:3.6,
+});
+
+// or set up easy conditionals
+if(!reduceMotion){
+let tl = gsap.timeline()
+   tl.to()...
+}
+});
+
+
+EXTEND THE CORE WITH GSAP'S PLUGINS
+
+ * FLIP
+   
+   
+   
+   
+   
+   
+   SEAMLESSLY TRANSITION BETWEEN TWO STATE. FLIP DOES THE HEAVY LIFTING.
+   
+   Flip [./gsap-flip.txt]
+
+ * SCROLLTRIGGER
+   
+   
+   
+   
+   
+   
+   JAW-DROPPING SCROLL-BASED ANIMATIONS WITH MINIMAL CODE.
+   
+   ScrollTrigger [./gsap-scrolltrigger.txt]
+
+ * MOTIONPATH
+   
+   
+   
+   
+   
+   
+   FORGE YOUR OWN (MOTION) PATH WITH THIS POWERFUL PLUGIN.
+   
+   MotionPath [./gsap-motionpathplugin.txt]
+
+ * DRAGGABLE
+   
+   
+   
+   
+   
+   
+   MAKE VIRTUALLY ANY DOM ELEMENT DRAGGABLE, SPINNABLE, AND MORE.
+   
+   Draggable [./gsap-draggable.txt]
+
+ * OBSERVER
+   
+   
+   
+   
+   
+   
+   TELL OBSERVER WHICH EVENT TYPES TO WATCH AND IT WILL COLLECT DELTA VALUES.
+   
+   Observer [./gsap-observer.txt]
+
+ * 
+   GetGSAP [https://gsap.com/docs/v3/Installation]
+
+
+NEED ANSWERS?
+
+
+CONNECT THE DOTS
+
+Head over to the GSAP Community Forum to ask questions, find answers and connect
+with other users.
+
+Visit Community [https://gsap.com/community]
+
+
+FEATURED COMMUNITY DEMOS
+
+
+
+
+ * SINE WAVE
+   
+   [https://codepen.io/osublake/pen/ExPMgQq]
+   
+   BLAKE BOWEN
+   
+   
+
+
+ * PIXELATED IMAGE REVEAL
+   
+   [https://codepen.io/osmosupply/pen/OJKjWNz]
+   
+   OSMO
+   
+   
+
+
+ * CANVAS PARTICLES
+   
+   [https://codepen.io/GreenSock/pen/NWZRRNb]
+   
+   TOM MILLER
+   
+   
+
+
+ * TORUS LOADER
+   
+   [https://codepen.io/kdbkapsere/pen/LYZrxEp]
+   
+   KASPER DE BRUYNE
+   
+   
+
+
+ * RUBE GOLDBERG HTML FORM
+   
+   [https://codepen.io/ksenia-k/pen/xxoqXbJ]
+   
+   KSENIA KONDRASHOVA
+   
+   
+
+Demos on Codepen [https://codepen.io/collection/mreqar]
+
+
+SHOWCASE
+
+GSAP Showreel 2025 [https://www.youtube.com/watch?v=rOs-TFUeuSg]
+
+Autopilot/ OFF+BRAND. [https://launch.joinautopilot.com/]
+
+
+
+
+
+
+
+
+
+ScrollTrigger, Draggable, SplitText, Inertia, CustomEase
+
+Explore All Showcases [https://gsap.com/showcases]

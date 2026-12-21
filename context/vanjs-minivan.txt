@@ -1,0 +1,350 @@
+MINI-VAN: A MINIMALIST TEMPLATE ENGINE FOR CLIENT/SERVER-SIDE RENDERING WITHOUT
+JSX
+
+Mini-Vanis anultra-lightweighttemplate engine for DOM composition and
+manipulation. With only 0.7kB in the minified bundle size (0.5kB
+gzipped),Mini-Vanenables you to build comprehensive UI with elegant and
+expressive vanilla JavaScript code:
+
+// Reusable components can be just pure vanilla JavaScript functions.
+// Here we capitalize the first letter to follow React conventions.
+const Hello = () => div(
+  p("👋Hello"),
+  ul(
+    li("🗺️World"),
+    li(a({href: "https://vanjs.org/"}, "🍦VanJS")),
+  ),
+)
+
+van.add(document.body, Hello())
+// Alternatively, you can write:
+// document.body.appendChild(Hello())
+
+
+Try on jsfiddle
+[https://jsfiddle.net/gh/get/library/pure/vanjs-org/vanjs-org.github.io/tree/master/jsfiddle/minivan/hello]
+
+You can convert any HTML snippet intoMini-Vancode with our onlineconverter
+[./vanjs-convert.txt].
+
+Mini-Vanis the slimmed-down version ofVanJS [./vanjs-index.txt], which aims to
+provide anultra-lightweight,zero-dependency, andunopinionatedReactive UI
+framework based on pure vanilla JavaScript and DOM. Compared
+toVanJS,Mini-Vanfurther reduces the gzipped minified bundle size to 0.5kB and
+(more importantly) can be used on the server-side as atemplate engine
+[https://en.wikipedia.org/wiki/Web_template_system].
+
+
+SERVER-SIDE: NPM INTEGRATION
+
+--------------------------------------------------------------------------------
+
+Mini-Vancan be used on the server side as a template engine to render dynamic
+web content for HTTP servers. An NPM package was published
+here:www.npmjs.com/package/mini-van-plate
+[https://www.npmjs.com/package/mini-van-plate]. Thus it can be used inNode.js
+[https://nodejs.org/]orBun [https://bun.sh/].
+
+There are 2 modes for server-side integration:van-platemode (based on text
+templating, thus doesn't need the DOM dependency), andmini-vanmode (based on
+DOM, thus needs the DOM dependency).
+
+
+INSTALL
+
+npm install mini-van-plate
+
+
+VAN-PLATEMODE
+
+Invan-platemode, HTML content is generated purely through text templating. It
+can be easily integrated with your HTTP server to render dynamic web content.
+See the sample code below:
+
+import http from "node:http"
+import van from "mini-van-plate/van-plate"
+
+const {a, body, button, input, li, p, ul} = van.tags
+
+const port = 8080
+
+console.log("Testing DOM rendering...")
+// Expecting `<a href="https://vanjs.org/">🍦VanJS</a>` printed in the console
+console.log(a({href: "https://vanjs.org/"}, "🍦VanJS").render())
+// Expecting `<button onclick="alert(&quot;Hello&quot;)">Click</button>` printed in the console
+console.log(button({onclick: 'alert("Hello")'}, "Click").render())
+// Expecting `<input type="text" value="value">` printed in the console
+console.log(input({type: "text", value: "value"}).render())
+
+const server = http.createServer((req, res) => {
+  res.statusCode = 200
+  res.setHeader('Content-Type', 'text/html; charset=utf-8')
+  res.end(van.html(
+    body(
+      p("Your user-agent is: ", req.headers["user-agent"] ?? "Unknown"),
+      p("👋Hello"),
+      ul(
+        li("🗺️World"),
+        li(a({href: "https://vanjs.org/"}, "🍦VanJS")),
+      ),
+    ),
+  ))
+})
+
+server.listen(port, () => console.log(`Server running at http://localhost:${port}/`))
+
+
+Preview viaCodeSandbox
+[https://codesandbox.io/p/sandbox/github/vanjs-org/vanjs-org.github.io/tree/master/sitegen/node-examples/van-plate-server?file=%2Fvan-plate-server.mjs%3A1%2C1].
+
+As illustrated in the example,rendermethod can be called on the object returned
+from thetag function [./vanjs-tutorial.txt]to generate astringthat can be used
+for serving.
+
+van.htmlis a helper function defined invan-plate.jsthat is equivalent to:
+
+(...args) => "<!DOCTYPE html>" + tags.html(...args).render()
+
+
+
+
+MINI-VANMODE
+
+The behavior inmini-vanmode is similar to the behavior in browser context. i.e.:
+DOM objects will be created bytag functions [./vanjs-tutorial.txt]. As Node
+doesn't have the built-in support for DOM objects, you need to provide a
+3rd-partyDocumentobject before integrating withMini-Vanin this mode.
+
+There are multiple 3rd-party options for theDocumentobject. In the example
+below, we will demonstrate the integration with the help ofjsdom
+[https://www.npmjs.com/package/jsdom].
+
+Note that,mini-vanmode doesn't work in Bun yet due to the integration issue
+withjsdom.
+
+First, installjsdom:
+
+npm install jsdom
+
+Sample code:
+
+import http from "node:http"
+import jsdom from "jsdom"
+import van from "mini-van-plate"
+
+const dom = new jsdom.JSDOM("")
+const {html, tags: {a, body, button, input, li, p, ul}} = van.vanWithDoc(dom.window.document)
+
+const port = 8080
+
+console.log("Testing DOM rendering...")
+// Expecting `<a href="https://vanjs.org/">🍦VanJS</a>` printed in the console
+console.log(a({href: "https://vanjs.org/"}, "🍦VanJS").outerHTML)
+// Expecting `<button onclick="alert(&quot;Hello&quot;)">Click</button>` printed in the console
+console.log(button({onclick: 'alert("Hello")'}, "Click").outerHTML)
+// Expecting `<input type="text" value="value">` printed in the console
+console.log(input({type: "text", value: "value"}).outerHTML)
+
+const server = http.createServer((req, res) => {
+  res.statusCode = 200
+  res.setHeader('Content-Type', 'text/html; charset=utf-8')
+  res.end(html(
+    body(
+      p("Your user-agent is: ", req.headers["user-agent"] ?? "Unknown"),
+      p("👋Hello"),
+      ul(
+        li("🗺️World"),
+        li(a({href: "https://vanjs.org/"}, "🍦VanJS")),
+      ),
+    ),
+  ))
+})
+
+server.listen(port, () => console.log(`Server running at http://localhost:${port}/`))
+
+
+Preview viaCodeSandbox
+[https://codesandbox.io/p/sandbox/github/vanjs-org/vanjs-org.github.io/tree/master/sitegen/node-examples/mini-van-server?file=%2Fmini-van-server.mjs%3A1%2C1].
+
+Similar tovan-platemode, we have a helper functionhtmldefined inmini-van.jswhich
+is equivalent to:
+
+(...args) => "<!DOCTYPE html>" + tags.html(...args).outerHTML
+
+
+SERVER-SIDE: DENO INTEGRATION
+
+--------------------------------------------------------------------------------
+
+Similarly,Mini-Vancan work with Deno as well, in bothvan-platemode
+andmini-vanmode. The examples below importMini-Vandirectly from a versioned
+GitHub tag.
+
+
+VAN-PLATEMODE
+
+Sample code:
+
+Requires Deno1.35or later.
+
+import van from "https://raw.githubusercontent.com/vanjs-org/mini-van/0.6.4/src/van-plate.js"
+
+const {a, body, button, input, li, p, ul} = van.tags
+
+const port = 8080
+
+console.log("Testing DOM rendering...")
+// Expecting `<a href="https://vanjs.org/">🍦VanJS</a>` printed in the console
+console.log(a({href: "https://vanjs.org/"}, "🍦VanJS").render())
+// Expecting `<button onclick="alert(&quot;Hello&quot;)">Click</button>` printed in the console
+console.log(button({onclick: 'alert("Hello")'}, "Click").render())
+// Expecting `<input type="text" value="value">` printed in the console
+console.log(input({type: "text", value: "value"}).render())
+
+console.log(`HTTP webserver running. Access it at: http://localhost:${port}/`)
+Deno.serve({port}, req => new Response(
+  van.html(
+    body(
+      p("Your user-agent is: ", req.headers.get("user-agent") ?? "Unknown"),
+      p("👋Hello"),
+      ul(
+        li("🗺️World"),
+        li(a({href: "https://vanjs.org/"}, "🍦VanJS")),
+      ),
+    ),
+  ),
+  {
+    status: 200,
+    headers: {"content-type": "text/html; charset=utf-8"},
+  },
+))
+
+
+Preview viaCodeSandbox
+[https://codesandbox.io/p/sandbox/github/vanjs-org/vanjs-org.github.io/tree/master/sitegen/deno-examples/van-plate-server?file=%2Fvan-plate-server.ts%3A1%2C1].
+
+
+MINI-VANMODE
+
+Likewise,Mini-Vanmode needs a 3rd-party DOM library to provide
+theDocumentobject. We will show an example with the integration ofdeno-dom
+[https://deno.com/manual@v1.28.1/advanced/jsx_dom/deno_dom].
+
+Requires Deno1.35or later.
+
+import { DOMParser } from "https://deno.land/x/[email protected]https://vanjs.org/cdn-cgi/l/email-protection/deno-dom-wasm.ts"
+import van from "https://raw.githubusercontent.com/vanjs-org/mini-van/0.6.4/src/mini-van.js"
+
+const document = new DOMParser().parseFromString("", "text/html")!
+const {tags: {a, body, button, input, li, p, ul}, html} = van.vanWithDoc(document)
+
+const port = 8080
+
+console.log("Testing DOM rendering...")
+// Expecting `<a href="https://vanjs.org/">🍦VanJS</a>` printed in the console
+console.log(a({href: "https://vanjs.org/"}, "🍦VanJS").outerHTML)
+// Expecting `<button onclick="alert(&quot;Hello&quot;)">Click</button>` printed in the console
+console.log(button({onclick: 'alert("Hello")'}, "Click").outerHTML)
+// Expecting `<input type="text" value="value">` printed in the console
+console.log(input({type: "text", value: "value"}).outerHTML)
+
+console.log(`HTTP webserver running. Access it at: http://localhost:${port}/`)
+Deno.serve({port}, req => new Response(
+  html(
+    body(
+      p("Your user-agent is: ", req.headers.get("user-agent") ?? "Unknown"),
+      p("👋Hello"),
+      ul(
+        li("🗺️World"),
+        li(a({href: "https://vanjs.org/"}, "🍦VanJS")),
+      ),
+    ),
+  ),
+  {
+    status: 200,
+    headers: {"content-type": "text/html; charset=utf-8"},
+  },
+))
+
+
+Preview viaCodeSandbox
+[https://codesandbox.io/p/sandbox/github/vanjs-org/vanjs-org.github.io/tree/master/sitegen/deno-examples/mini-van-server?file=%2Fmini-van-server.ts%3A1%2C1].
+
+
+CLIENT-SIDE: GETTING STARTED
+
+--------------------------------------------------------------------------------
+
+To get started on the client side, add the line below to your script:
+
+import van from "https://cdn.jsdelivr.net/gh/vanjs-org/mini-van/public/mini-van-0.6.4.min.js"
+
+To code without ES6 modules, add the following line to your HTML file instead:
+
+<script type="text/javascript" src="https://cdn.jsdelivr.net/gh/vanjs-org/mini-van/public/mini-van-0.6.4.nomodule.min.js"></script>
+
+Alternative, you can download the files (mini-van-0.6.4.min.js
+[https://vanjs.org/code/mini-van-0.6.4.min.js],mini-van-0.6.4.nomodule.min.js
+[https://vanjs.org/code/mini-van-0.6.4.nomodule.min.js]) and serve them locally.
+
+
+DOWNLOAD TABLE
+
+You can find all relevantMini-Vanfiles to download in the table below:
+
+Click the link to download the file, or 📋 to copy the import line from CDN.
+
+FILES                                                                                                   DESCRIPTION
+mini-van-0.6.4.min.jshttps://vanjs.org/code/mini-van-0.6.4.min.jsCopy import line📋                     Minified script file for ES6 modules, optimized for bundle
+                                                                                                        size.
+mini-van-0.6.4.min.d.tshttps://vanjs.org/code/mini-van-0.6.4.min.d.ts
+mini-van-0.6.4.jshttps://vanjs.org/code/mini-van-0.6.4.jsCopy import line📋                             The source file without minification.
+
+mini-van-0.6.4.d.tshttps://vanjs.org/code/mini-van-0.6.4.d.ts
+mini-van-0.6.4.nomodule.min.jshttps://vanjs.org/code/mini-van-0.6.4.nomodule.min.jsCopy import line📋   Similar tomini-van-0.6.4.min.js, but designed to work in
+                                                                                                        non-module context, such as inline JavaScript or<script
+                                                                                                        type="text/javascript">.
+mini-van-0.6.4.nomodule.jshttps://vanjs.org/code/mini-van-0.6.4.nomodule.jsCopy import line📋           Similar tomini-van-0.6.4.js, but designed to work in
+                                                                                                        non-module context, such as inline JavaScript or<script
+                                                                                                        type="text/javascript">.
+
+
+API REFERENCE
+
+--------------------------------------------------------------------------------
+
+Mini-Vanexposes the same set of APIs asVanJSfor DOM composition and
+manipulation. Thus for API reference, you can refer toDOM Composition and
+Manipulation [./vanjs-tutorial.txt]section ofVanJStutorial. Note that: reactive
+updates are not supported inMini-Van.
+
+
+SOURCE CODE
+
+--------------------------------------------------------------------------------
+
+github.com/vanjs-org/mini-van [https://github.com/vanjs-org/mini-van]
+
+
+SUPPORT & FEEDBACK
+
+--------------------------------------------------------------------------------
+
+🙏VanJSaims to build a better world by reducing the entry barrier of UI
+programming, with no intention or plan on commercialization whatsoever. If you
+findVanJSinteresting, or could be useful for you some day, please consider
+starring the project onGitHub [https://github.com/vanjs-org/mini-van]. It takes
+just a few seconds but your support means the world to us and helps
+spreadVanJSto a wider audience.
+
+We're looking for the 1.0 milestone (commitment to API stability) soon, your
+precious feedback will be greatly appreciated. You can submit your feedback by
+creating issues with the link below:
+
+Star [https://github.com/vanjs-org/mini-van]Watch
+[https://github.com/vanjs-org/mini-van/subscription]Issue
+[https://github.com/vanjs-org/mini-van/issues]Follow @vanjs-org
+[https://github.com/vanjs-org]
+
+Contact us:[email protected]
+[https://vanjs.org/cdn-cgi/l/email-protection#e6928789a69087888c95c8899481]

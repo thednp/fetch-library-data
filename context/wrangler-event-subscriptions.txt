@@ -1,0 +1,105 @@
+1. Home [./wrangler-index.txt]
+ 2. /Workers [./wrangler-workers.txt]
+ 3. / …
+    CI/CD [./wrangler-ci-cd.txt]
+ 4. /Builds [./wrangler-builds.txt]
+ 5. /Event subscriptions
+
+
+EVENT SUBSCRIPTIONS
+
+Last updatedApr 23, 2026Copy as MarkdownView as Markdown [index.md]Agent setup
+[./wrangler-agent-setup.txt]
+OverviewSend build notificationsAvailable Workers Builds events
+
+
+Event subscriptions
+[https://developers.cloudflare.com/queues/event-subscriptions/]allow you to
+receive messages when events occur across your Cloudflare account. Cloudflare
+products (e.g.,KV [https://developers.cloudflare.com/kv/],Workers AI
+[https://developers.cloudflare.com/workers-ai/],Workers
+[./wrangler-workers.txt]) can publish structured events to aqueue
+[https://developers.cloudflare.com/queues/], which you can then consume with
+Workers orHTTP pull consumers
+[https://developers.cloudflare.com/queues/configuration/pull-consumers/]to build
+custom workflows, integrations, or logic.
+
+For more information onEvent Subscriptions
+[https://developers.cloudflare.com/queues/event-subscriptions/], refer to
+themanagement guide
+[https://developers.cloudflare.com/queues/event-subscriptions/manage-event-subscriptions/].
+
+
+SEND BUILD NOTIFICATIONS
+
+./wrangler-event-subscriptions.txt
+
+You can deploy a Worker that consumes build events and sends notifications to
+Slack, Discord, or any webhook endpoint:
+
+https://deploy.workers.cloudflare.com/?url=https://github.com/cloudflare/templates/tree/main/workers-builds-notifications-template
+
+The template sends notifications for:
+
+ * Successful builds with preview or live deployment URLs
+ * Failed builds with error messages
+ * Cancelled builds
+
+You can customize the Worker to format messages for your webhook provider. For
+setup instructions, refer to thetemplate README↗︎
+[https://github.com/cloudflare/templates/tree/main/workers-builds-notifications-template#readme].
+
+
+AVAILABLE WORKERS BUILDS EVENTS
+
+./wrangler-event-subscriptions.txt
+
+BUILD.STARTED
+
+./wrangler-event-subscriptions.txt
+
+Triggered when a build starts.
+
+Example:
+
+{  "type": "cf.workersBuilds.worker.build.started",  "source": {    "type": "workersBuilds.worker",    "workerName": "my-worker"  },  "payload": {    "buildUuid": "build-12345678-90ab-cdef-1234-567890abcdef",    "status": "running",    "buildOutcome": null,    "createdAt": "2025-05-01T02:48:57.132Z",    "initializingAt": "2025-05-01T02:48:58.132Z",    "runningAt": "2025-05-01T02:48:59.132Z",    "stoppedAt": null,    "buildTriggerMetadata": {      "buildTriggerSource": "push_event",      "branch": "main",      "commitHash": "abc123def456",      "commitMessage": "Fix bug in authentication",      "author": "developer@example.com",      "buildCommand": "npm run build",      "deployCommand": "wrangler deploy",      "rootDirectory": "/",      "repoName": "my-worker-repo",      "providerAccountName": "github-user",      "providerType": "github"    }  },  "metadata": {    "accountId": "f9f79265f388666de8122cfb508d7776",    "eventSubscriptionId": "1830c4bb612e43c3af7f4cada31fbf3f",    "eventSchemaVersion": 1,    "eventTimestamp": "2025-05-01T02:48:57.132Z"  }}
+
+BUILD.FAILED
+
+./wrangler-event-subscriptions.txt
+
+Triggered when a build fails.
+
+Example:
+
+{  "type": "cf.workersBuilds.worker.build.failed",  "source": {    "type": "workersBuilds.worker",    "workerName": "my-worker"  },  "payload": {    "buildUuid": "build-12345678-90ab-cdef-1234-567890abcdef",    "status": "failed",    "buildOutcome": "failure",    "createdAt": "2025-05-01T02:48:57.132Z",    "initializingAt": "2025-05-01T02:48:58.132Z",    "runningAt": "2025-05-01T02:48:59.132Z",    "stoppedAt": "2025-05-01T02:50:00.132Z",    "buildTriggerMetadata": {      "buildTriggerSource": "push_event",      "branch": "main",      "commitHash": "abc123def456",      "commitMessage": "Fix bug in authentication",      "author": "developer@example.com",      "buildCommand": "npm run build",      "deployCommand": "wrangler deploy",      "rootDirectory": "/",      "repoName": "my-worker-repo",      "providerAccountName": "github-user",      "providerType": "github"    }  },  "metadata": {    "accountId": "f9f79265f388666de8122cfb508d7776",    "eventSubscriptionId": "1830c4bb612e43c3af7f4cada31fbf3f",    "eventSchemaVersion": 1,    "eventTimestamp": "2025-05-01T02:48:57.132Z"  }}
+
+BUILD.CANCELED
+
+./wrangler-event-subscriptions.txt
+
+Triggered when a build is canceled.
+
+Example:
+
+{  "type": "cf.workersBuilds.worker.build.canceled",  "source": {    "type": "workersBuilds.worker",    "workerName": "my-worker"  },  "payload": {    "buildUuid": "build-12345678-90ab-cdef-1234-567890abcdef",    "status": "canceled",    "buildOutcome": "canceled",    "createdAt": "2025-05-01T02:48:57.132Z",    "initializingAt": "2025-05-01T02:48:58.132Z",    "runningAt": "2025-05-01T02:48:59.132Z",    "stoppedAt": "2025-05-01T02:49:30.132Z",    "buildTriggerMetadata": {      "buildTriggerSource": "push_event",      "branch": "main",      "commitHash": "abc123def456",      "commitMessage": "Fix bug in authentication",      "author": "developer@example.com",      "buildCommand": "npm run build",      "deployCommand": "wrangler deploy",      "rootDirectory": "/",      "repoName": "my-worker-repo",      "providerAccountName": "github-user",      "providerType": "github"    }  },  "metadata": {    "accountId": "f9f79265f388666de8122cfb508d7776",    "eventSubscriptionId": "1830c4bb612e43c3af7f4cada31fbf3f",    "eventSchemaVersion": 1,    "eventTimestamp": "2025-05-01T02:48:57.132Z"  }}
+
+BUILD.SUCCEEDED
+
+./wrangler-event-subscriptions.txt
+
+Triggered when a build succeeds.
+
+Example:
+
+{  "type": "cf.workersBuilds.worker.build.succeeded",  "source": {    "type": "workersBuilds.worker",    "workerName": "my-worker"  },  "payload": {    "buildUuid": "build-12345678-90ab-cdef-1234-567890abcdef",    "status": "success",    "buildOutcome": "success",    "createdAt": "2025-05-01T02:48:57.132Z",    "initializingAt": "2025-05-01T02:48:58.132Z",    "runningAt": "2025-05-01T02:48:59.132Z",    "stoppedAt": "2025-05-01T02:50:15.132Z",    "buildTriggerMetadata": {      "buildTriggerSource": "push_event",      "branch": "main",      "commitHash": "abc123def456",      "commitMessage": "Fix bug in authentication",      "author": "developer@example.com",      "buildCommand": "npm run build",      "deployCommand": "wrangler deploy",      "rootDirectory": "/",      "repoName": "my-worker-repo",      "providerAccountName": "github-user",      "providerType": "github"    }  },  "metadata": {    "accountId": "f9f79265f388666de8122cfb508d7776",    "eventSubscriptionId": "1830c4bb612e43c3af7f4cada31fbf3f",    "eventSchemaVersion": 1,    "eventTimestamp": "2025-05-01T02:48:57.132Z"  }}
+
+PreviousAdvanced setups [./wrangler-advanced-setups.txt]NextTroubleshooting
+builds [./wrangler-troubleshoot.txt]
+
+Was this helpful?
+
+YesNo
+Edit page
+[https://github.com/cloudflare/cloudflare-docs/edit/production/src/content/docs/workers/ci-cd/builds/event-subscriptions.mdx]Report
+issue [https://github.com/cloudflare/cloudflare-docs/issues/new/choose]

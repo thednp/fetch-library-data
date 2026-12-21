@@ -1,0 +1,153 @@
+1. Home [./wrangler-index.txt]
+ 2. /Workers [./wrangler-workers.txt]
+ 3. / …
+    Wrangler [./wrangler-wrangler.txt]MigrationsMigrate from Wrangler v1 to v2
+ 4. /Wrangler v1 (legacy) [./wrangler-wrangler-legacy.txt]
+ 5. /Webpack
+
+
+WEBPACK
+
+Last updatedApr 23, 2026Copy as MarkdownView as Markdown [index.md]Agent setup
+[./wrangler-agent-setup.txt]
+OverviewSensible defaultsBring your own configurationExampleExample with
+multiple environmentsUsing with Workers SitesShimming globalsExample with
+webpack pluginBackwards compatibility
+
+
+Caution
+
+This page is for Wrangler v1, which has been deprecated.Learn how to update to
+the latest version of Wrangler
+[https://developers.cloudflare.com/workers/wrangler/migration/v1-to-v2/].
+
+Wrangler allows you to develop modern ES6 applications with support for modules.
+This support is possible because of Wrangler'swebpack↗︎
+[https://webpack.js.org/]integration. This document describes how Wrangler uses
+webpack to build your Workers and how you can bring your own configuration.
+
+Configuration and webpack version
+
+Wrangler includeswebpack@4. If you want to usewebpack@5, or another bundler like
+esbuild or Rollup, you must set upcustom builds
+[./wrangler-configuration-7.txt]in your Wrangler file.
+
+You must settype = "webpack"in your Wrangler file to use Wrangler's webpack
+integration. If you are encountering warnings about specifyingwebpack_config,
+refer tobackwards compatibility [./wrangler-webpack.txt].
+
+
+SENSIBLE DEFAULTS
+
+./wrangler-webpack.txt
+
+This is the default webpack configuration that Wrangler uses to build your
+Worker:
+
+module.exports = {	target: "webworker",	entry: "./index.js", // inferred from "main" in package.json};
+
+The"main"field in thepackage.jsonfile determines theentryconfiguration value.
+When undefined or missing,"main"defaults toindex.js, meaning thatentryalso
+defaults toindex.js.
+
+The default configuration setstargettowebworker. This is the correct value
+because Cloudflare Workers are built to match theService Worker API↗︎
+[https://developer.mozilla.org/en-US/docs/Web/API/Service_Worker_API]. Refer to
+thewebpack documentation↗︎ [https://webpack.js.org/concepts/targets/]for an
+explanation of thistargetvalue.
+
+
+BRING YOUR OWN CONFIGURATION
+
+./wrangler-webpack.txt
+
+You can tell Wrangler to use a custom webpack configuration file by
+settingwebpack_configin your Wrangler file. Always settargettowebworker.
+
+
+EXAMPLE
+
+./wrangler-webpack.txt
+
+module.exports = {	target: "webworker",	entry: "./index.js",	mode: "production",};
+
+{	"$schema": "./node_modules/wrangler/config-schema.json",	"type": "webpack",	"name": "my-worker",	"account_id": "12345678901234567890",	"workers_dev": true,	"webpack_config": "webpack.config.js"}
+
+"$schema" = "./node_modules/wrangler/config-schema.json"type = "webpack"name = "my-worker"account_id = "12345678901234567890"workers_dev = truewebpack_config = "webpack.config.js"
+
+
+EXAMPLE WITH MULTIPLE ENVIRONMENTS
+
+./wrangler-webpack.txt
+
+It is possible to use different webpack configuration files within
+differentWrangler environments [./wrangler-environments.txt]. For example,
+the"webpack.development.js"configuration file is used duringwrangler devfor
+development, but other, more production-ready configurations are used when
+building for the staging or production environments:
+
+{	"$schema": "./node_modules/wrangler/config-schema.json",	"type": "webpack",	"name": "my-worker-dev",	"account_id": "12345678901234567890",	"workers_dev": true,	"webpack_config": "webpack.development.js",	"env": {		"staging": {			"name": "my-worker-staging",			"webpack_config": "webpack.staging.js"		},		"production": {			"name": "my-worker-production",			"webpack_config": "webpack.production.js"		}	}}
+
+"$schema" = "./node_modules/wrangler/config-schema.json"type = "webpack"name = "my-worker-dev"account_id = "12345678901234567890"workers_dev = truewebpack_config = "webpack.development.js"[env.staging]name = "my-worker-staging"webpack_config = "webpack.staging.js"[env.production]name = "my-worker-production"webpack_config = "webpack.production.js"
+
+module.exports = {	target: "webworker",	devtool: "cheap-module-source-map", // avoid "eval": Workers environment doesn’t allow it	entry: "./index.js",	mode: "development",};
+
+module.exports = {	target: "webworker",	entry: "./index.js",	mode: "production",};
+
+
+USING WITH WORKERS SITES
+
+./wrangler-webpack.txt
+
+Wrangler commands are run from the project root. Ensure yourentryandcontextare
+set appropriately. For a project with structure:
+
+.├── public│   ├── 404.html│   └── index.html├── workers-site│   ├── index.js│   ├── package-lock.json│   ├── package.json│   └── webpack.config.js└── wrangler.toml
+
+The correspondingwebpack.config.jsfile should look like this:
+
+module.exports = {	context: __dirname,	target: "webworker",	entry: "./index.js",	mode: "production",};
+
+
+SHIMMING GLOBALS
+
+./wrangler-webpack.txt
+
+When you want to bring your own implementation of an existing global API, you
+mayshim↗︎ [https://webpack.js.org/guides/shimming/#shimming-globals]a
+third-party module in its place as a webpack plugin.
+
+For example, you may want to replace theURLglobal class with theurl-polyfillnpm
+package. After defining the package as a dependency in yourpackage.jsonfile and
+installing it, add a plugin entry to your webpack configuration.
+
+
+EXAMPLE WITH WEBPACK PLUGIN
+
+./wrangler-webpack.txt
+
+const webpack = require("webpack");module.exports = {	target: "webworker",	entry: "./index.js",	mode: "production",	plugins: [		new webpack.ProvidePlugin({			URL: "url-polyfill",		}),	],};
+
+
+BACKWARDS COMPATIBILITY
+
+./wrangler-webpack.txt
+
+If you are usingwrangler@1.6.0or earlier, awebpack.config.jsfile at the root of
+your project is loaded automatically. This is not always obvious, which is why
+versions of Wrangler afterwrangler@1.6.0require you to specify
+awebpack_configvalue in your Wrangler file.
+
+Whenupgrading fromwrangler@1.6.0 [./wrangler-install-update.txt], you may
+encounter webpack configuration warnings. To resolve this, addwebpack_config =
+"webpack.config.js"to your Wrangler file.
+
+PreviousConfiguration [./wrangler-configuration-7.txt]Next1. Migrate webpack
+projects [./wrangler-eject-webpack.txt]
+
+Was this helpful?
+
+YesNo
+Edit page
+[https://github.com/cloudflare/cloudflare-docs/edit/production/src/content/docs/workers/wrangler/migration/v1-to-v2/wrangler-legacy/webpack.mdx]Report
+issue [https://github.com/cloudflare/cloudflare-docs/issues/new/choose]

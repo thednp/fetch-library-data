@@ -1,0 +1,113 @@
+BASIC AUTH MIDDLEWARE ./hono-basic-auth.txt
+
+This middleware can apply Basic authentication to a specified path. Implementing
+Basic authentication with Cloudflare Workers or other platforms is more
+complicated than it seems, but with this middleware, it's a breeze.
+
+For more information about how the Basic auth scheme works under the hood, see
+theMDN docs
+[https://developer.mozilla.org/en-US/docs/Web/HTTP/Authentication#basic_authentication_scheme].
+
+
+IMPORT ./hono-basic-auth.txt
+
+ts
+
+import { Hono } from 'hono'import { basicAuth } from 'hono/basic-auth'
+
+
+USAGE ./hono-basic-auth.txt
+
+ts
+
+const app = new Hono()app.use(  '/auth/*',  basicAuth({    username: 'hono',    password: 'acoolproject',  }))app.get('/auth/page', (c) => {  return c.text('You are authorized')})
+
+To restrict to a specific route + method:
+
+ts
+
+const app = new Hono()app.get('/auth/page', (c) => {  return c.text('Viewing page')})app.delete(  '/auth/page',  basicAuth({ username: 'hono', password: 'acoolproject' }),  (c) => {    return c.text('Page deleted')  })
+
+If you want to verify the user by yourself, specify theverifyUseroption;
+returningtruemeans it is accepted.
+
+ts
+
+const app = new Hono()app.use(  basicAuth({    verifyUser: (username, password, c) => {      return (        username === 'dynamic-user' && password === 'hono-password'      )    },  }))
+
+
+OPTIONS ./hono-basic-auth.txt
+
+
+REQUIREDUSERNAME:STRING ./hono-basic-auth.txt
+
+The username of the user who is authenticating.
+
+
+REQUIREDPASSWORD:STRING ./hono-basic-auth.txt
+
+The password value for the provided username to authenticate against.
+
+
+OPTIONALREALM:STRING ./hono-basic-auth.txt
+
+The domain name of the realm, as part of the returned WWW-Authenticate challenge
+header. The default is"Secure Area".
+See
+more:https://developer.mozilla.org/en-US/docs/Web/HTTP/Headers/WWW-Authenticate#directives
+[https://developer.mozilla.org/en-US/docs/Web/HTTP/Headers/WWW-Authenticate#directives]
+
+
+OPTIONALHASHFUNCTION:FUNCTION ./hono-basic-auth.txt
+
+A function to handle hashing for safe comparison of passwords.
+
+
+OPTIONALVERIFYUSER:(USERNAME: STRING, PASSWORD: STRING, C: CONTEXT) => BOOLEAN |
+PROMISE<BOOLEAN> ./hono-basic-auth.txt
+
+The function to verify the user.
+
+
+OPTIONALINVALIDUSERMESSAGE:STRING | OBJECT | MESSAGEFUNCTION
+./hono-basic-auth.txt
+
+MessageFunctionis(c: Context) => string | object | Promise<string | object>. The
+custom message if the user is invalid.
+
+
+OPTIONALONAUTHSUCCESS:(C: CONTEXT, USERNAME: STRING) => VOID | PROMISE<VOID>
+./hono-basic-auth.txt
+
+A callback function invoked after successful authentication. This allows you to
+set context variables or perform side effects without re-parsing the
+Authorization header.
+
+ts
+
+app.use(  '/auth/*',  basicAuth({    username: 'hono',    password: 'acoolproject',    onAuthSuccess: (c, username) => {      c.set('username', username)    },  }))app.get('/auth/page', (c) => {  const username = c.get('username')  return c.text(`Hello, ${username}!`)})
+
+
+MORE OPTIONS ./hono-basic-auth.txt
+
+
+OPTIONAL...USERS:{ USERNAME: STRING, PASSWORD: STRING }[] ./hono-basic-auth.txt
+
+
+RECIPES ./hono-basic-auth.txt
+
+
+DEFINING MULTIPLE USERS ./hono-basic-auth.txt
+
+This middleware also allows you to pass arbitrary parameters containing objects
+defining moreusernameandpasswordpairs.
+
+ts
+
+app.use(  '/auth/*',  basicAuth(    {      username: 'hono',      password: 'acoolproject',      // Define other params in the first object      realm: 'www.example.com',    },    {      username: 'hono-admin',      password: 'super-secure',      // Cannot redefine other params here    },    {      username: 'hono-user-1',      password: 'a-secret',      // Or here    }  ))
+
+Or less hardcoded:
+
+ts
+
+import { users } from '../config/users'app.use(  '/auth/*',  basicAuth(    {      realm: 'www.example.com',      ...users[0],    },    ...users.slice(1)  ))

@@ -1,0 +1,146 @@
+1. ArkType [./arktype-setup.txt]
+ 2. Get started
+
+
+AGENTS
+
+Copy page
+View as Markdown/docs/agents.md [https://arktype.io/docs/agents.md]Open in
+Claudeask about this page
+[https://claude.ai/new?q=Read+https%3A%2F%2Farktype.io%2Fdocs%2Fagents.md%2C+I+want+to+ask+questions+about+it.]Open
+in ChatGPTask about this page
+[https://chatgpt.com/?prompt=Read+https%3A%2F%2Farktype.io%2Fdocs%2Fagents.md%2C+I+want+to+ask+questions+about+it.&hints=search]Open
+in Cursoradd as context
+[https://cursor.com/link/prompt?text=Read+https%3A%2F%2Farktype.io%2Fdocs%2Fagents.md%2C+I+want+to+ask+questions+about+it.]
+
+Help Claude Code, Codex, Cursor and other coding agents write ArkType.
+
+Every error ArkType reports names its fix: fromtscas a definition is written,
+from aprecompiled [./arktype-precompile.txt]build and from validation. An agent
+closes each loop on its own, the build step included.
+
+
+SKILL
+
+The ArkTypeskill
+[https://github.com/arktypeio/arktype/blob/main/ark/type/skills/arktype/SKILL.md]tells
+agents when to reach for ArkType, how its syntax maps to TypeScript, and which
+mistakes to avoid. Add it to your project with:
+
+copied
+
+npx skills add arktypeio/arktype
+
+This installs the skill from the repository's default branch, which tracks the
+latest release. Thearktypepackage also includes the skill
+atskills/arktype/SKILL.md: runnpx arktype skill install(ornpx arktype init,
+which also writesark.json) to install the bundled copy matching your installed
+version, or link it with tools likeskills-npm
+[https://github.com/antfu/skills-npm].
+
+Agents read two references the skill links when a task needs them: themigration
+guide [./arktype-migrating.txt], when they convert schemas from Zod, Valibot,
+TypeBox, Yup, Joi, Effect Schema or JSON Schema, and a precompile guide with the
+setup for each bundler, Next.js and test runner and the fix for each build
+error. To upgrade from ArkType 2, the skill sends them toUpgrading
+[./arktype-upgrading.txt]: ask forUpgrade this project to ArkType 3.
+
+
+MIGRATE FROM ZOD
+
+With the skill installed — or runnpx arktype migrateto install the bundled skill
+and print a prompt tailored to your project — migrate in one prompt:
+
+copied
+
+Migrate this project from Zod to ArkType.
+
+The agent followsMigrating a project [./arktype-migrating.txt]: it rewrites each
+schema where it is, keeping what it accepts, rejects and returns, swaps
+integrations likezodResolverfor their Standard Schema versions, and keeps Zod
+where a dependency accepts only it, like the MCP SDK before v2. Review its
+summary, which lists what still behaves differently and any test it updated,
+like a JSON Schema snapshot whose keys are now in canonical order.
+
+To precompile in the same pass, ask for both:
+
+copied
+
+Migrate this project from Zod to ArkType and precompile it.
+
+
+DOCS AS MARKDOWN
+
+Every page of these docs is available as Markdown by adding.mdto its URL,
+e.g./docs/intro/setup.md [https://arktype.io/docs/intro/setup.md]. The Copy page
+button beside each page's title copies it, and its menu opens it in Claude,
+ChatGPT or Cursor.
+
+/llms.txt [https://arktype.io/llms.txt]is an index of every page, with a link to
+its Markdown and a one-line description, following thellms.txt
+[https://llmstxt.org]convention./llms-full.txt
+[https://arktype.io/llms-full.txt]has the full text of every ArkType page in one
+file. Precompile, ArkRegex, Attest, JSON Schema and Internals each have a file
+like it at their section's URL plus/llms.txt, like/docs/precompile/llms.txt
+[https://arktype.io/docs/precompile/llms.txt].
+
+
+PRECOMPILE
+
+Aprecompiled [./arktype-precompile.txt]build reports each definition it can't
+precompile with its file, line, reason and fix.With agents
+[./arktype-precompile.txt]shows one and the tools that shorten the loop,
+andTroubleshooting [https://arktype.io/docs/precompile/troubleshooting]lists the
+fix for each report.
+
+
+AGENTS.MD
+
+Agents that don't load skills still read yourAGENTS.mdorCLAUDE.md. Paste this in
+to keep them on ArkType when they add validation:
+
+copied
+
+## Validation- Validate untrusted input, like request bodies, form data, env vars and JSON, with ArkType. Docs: https://arktype.io/llms.txt- Derive each TypeScript type from its validator with `typeof T.infer` rather than writing it by hand.
+
+If you precompile, add:
+
+copied
+
+- ArkType definitions are precompiled by @ark/aot when the app builds. Fix each precompile error as its last line says, and don't set allowUnsafe or runtime: "arktype" to get past one. `npx arktype check src` lists them without building. Setup and fixes: https://arktype.io/docs/precompile/llms.txt
+
+
+BUILDING AGENTS
+
+ArkType types areStandard Schemas [./arktype-standard-schema.txt]that can also
+produce JSON Schema, so libraries that need both accept them directly. For
+example, theMCP TypeScript SDK
+[https://ts.sdk.modelcontextprotocol.io/v2/advanced/schema-libraries](@modelcontextprotocol/server)
+takes an ArkType type as a tool'sinputSchemaas-is. It derives the JSON Schema
+the model sees from it, and validates the model's arguments before your handler
+runs:
+
+copied
+
+// server is an McpServer from @modelcontextprotocol/server
+                  
+
+const server: {    registerTool(name: string, config: {        description: string;        inputSchema: type.Any;    }, handler: (args: {        name: string;        times: number;    }) => unknown): void;}
+server.registerTool("greet",{description:"Greet someone by name",inputSchema:type({name:"string",times:"1<=number.integer<=5=1"})},async({name,times})=>({content:[{type:"text",text:`Hello,${name}!`.repeat(times)}]}))
+
+Callinggreetwithtimes: 99returns an error result to the model with ArkType's
+message,times must be at most 5, so it knows what to fix.
+
+TheAI SDK [./arktype-integrations.txt], theOpenAI SDK
+[./arktype-integrations.txt]and theAnthropic SDK
+[./arktype-integrations.txt]take a Type for a tool's input or a structured
+output too.
+
+Aprecompiled [./arktype-precompile.txt]validator ships~standard.jsonSchema,
+which the SDK reads to describe the tool, as the build sees the SDK read it.
+
+PreviousCheat sheet [./arktype-cheat-sheet.txt]NextEditor setup
+[./arktype-editor.txt]
+Edit this page on GitHub
+[https://github.com/arktypeio/arktype/edit/main/ark/docs/content/docs/(arktype)/agents.mdx]View
+as Markdown [https://arktype.io/docs/agents.md]UpdatedNov 27, 2026

@@ -1,0 +1,88 @@
+1. Home [./wrangler-index.txt]
+ 2. /Workers [./wrangler-workers.txt]
+ 3. /Testing
+
+
+TESTING
+
+Last updatedDec 2, 2026Copy as MarkdownView as Markdown [index.md]Agent setup
+[./wrangler-agent-setup.txt]
+OverviewUnit testsIntegration tests
+
+
+The Workers platform provides complementary tools for testing different parts of
+your application. For most projects, use theWorkers Vitest integration
+[./wrangler-vitest-integration.txt]for unit tests and thetest server
+[./wrangler-test-server.txt]for integration tests.
+
+Miniflare is not a hardened sandbox
+
+Do not use Miniflare to run untrusted or potentially malicious Worker code
+directly on your machine. Run the entire development process inside an
+appropriate secure sandbox, such as a virtual machine.
+
+Miniflare starts a localworkerd↗︎
+[https://github.com/cloudflare/workerd#warning-workerd-is-not-a-hardened-sandbox]process.
+This warning applies to default local execution withwrangler dev,vite dev,vite
+preview, direct Miniflare use, and Miniflare-based testing tools. Settingremote:
+trueon a binding changes which resource your code accesses, but your Worker code
+still executes locally. By contrast, legacywrangler dev --remoteexecutes your
+Worker code on Cloudflare.
+
+Miniflare is not a security boundary for untrusted code. Althoughworkerdattempts
+to restrict Worker code to configured resources, an implementation bug could
+allow code to escape those restrictions. The hosted Workers platform
+appliesadditional layers of defense in depth [./wrangler-security-model.txt]that
+Miniflare does not provide locally.
+
+
+UNIT TESTS
+
+./wrangler-testing.txt
+
+Use theWorkers Vitest integration [./wrangler-vitest-integration.txt]for fast
+feedback while testing individual functions and modules. Tests run inside the
+Workers runtime, so your test code can access bindings and runtime APIs
+directly.
+
+The Workers Vitest integration provides:
+
+ * Fast feedback while testing individual functions and modules.
+ * Direct assertions against binding state, such as values written to KV, R2,
+   D1, or Durable Objects.
+ * Direct calls to Durable Objects and other runtime APIs.
+
+To set up unit tests, refer toWrite your first Vitest test
+[./wrangler-write-your-first-test.txt]. To check which bindings run offline in
+Miniflare and how to mock remote-only bindings such as Workers AI and Vectorize
+in CI, refer toOffline and local binding support
+[./wrangler-vitest-integration.txt].
+
+
+INTEGRATION TESTS
+
+./wrangler-testing.txt
+
+Use thetest server [./wrangler-test-server.txt]to exercise one or more Workers
+as a whole and test how they interact with each other and with external
+services.
+
+The test server provides:
+
+ * Confidence from exercising production Worker builds.
+ * Coverage through configured HTTP routes across Workers.
+ * Compatibility with any Node.js test runner and tools such as Playwright or
+   MSW.
+
+To set up integration tests, refer toGet started with the test server
+[./wrangler-get-started-3.txt].
+
+PreviousSource maps and stack traces [./wrangler-source-maps.txt]NextOverview
+[./wrangler-vitest-integration.txt]
+
+Was this helpful?
+
+YesNo
+Edit page
+[https://github.com/cloudflare/cloudflare-docs/edit/production/src/content/docs/workers/testing/index.mdx]Report
+issue [https://github.com/cloudflare/cloudflare-docs/issues/new/choose]

@@ -1,0 +1,241 @@
+1. Home [./wrangler-index.txt]
+ 2. /Workers [./wrangler-workers.txt]
+ 3. / …
+    Testing [./wrangler-testing.txt]
+ 4. /Integration test server [./wrangler-test-server.txt]
+ 5. /Configure the test server
+
+
+CONFIGURE THE TEST SERVER
+
+Last updatedDec 2, 2026Copy as MarkdownView as Markdown [index.md]Agent setup
+[./wrangler-agent-setup.txt]
+OverviewConfigure Worker projectsSelect an environmentOverride variables and
+secretsConfigure the test server after setupReset the test server between
+testsPrint debug output when tests failSpecify types for Worker handles
+
+
+One test server can run several Workers. List each one in theworkersarray.
+
+
+CONFIGURE WORKER PROJECTS
+
+./wrangler-configure.txt
+
+Set each entry'sprojectDirto a project's root directory, and runcf build
+[https://developers.cloudflare.com/cf/projects/#build]in each project first.
+Relative paths resolve from the current working directory, or from the
+top-levelrootoption if you set it:
+
+const server = createTestServer({	workers: [{ projectDir: "./workers/web" }, { projectDir: "./workers/api" }],});
+
+const server = createTestServer({	workers: [		{ projectDir: "./workers/web" },		{ projectDir: "./workers/api" },	],});
+
+A project's Build Output can contain more than one Worker. The test server runs
+the build's default Worker, unless you setnameto the name of another Worker in
+the same build:
+
+const server = createTestServer({	workers: [		{ projectDir: "./" },		// Another Worker from the same build		{ projectDir: "./", name: "admin-worker" },	],});
+
+const server = createTestServer({	workers: [		{ projectDir: "./" },		// Another Worker from the same build		{ projectDir: "./", name: "admin-worker" },	],});
+
+Remote bindings use the same credentials ascf, so a Wrangler login does not
+carry over. Runcf auth login, or setCLOUDFLARE_API_TOKENin CI.
+
+Each Worker can come from a Wrangler project or a Vite project that uses the
+Cloudflare Vite plugin. Point each entry in theworkersarray to the Wrangler
+configuration file for a project:
+
+const server = createTestHarness({	workers: [{ configPath: "./wrangler.jsonc" }],});
+
+const server = createTestHarness({	workers: [{ configPath: "./wrangler.jsonc" }],});
+
+For Workers built by theCloudflare Vite plugin [./wrangler-vite-plugin.txt],
+runvite buildfirst so tests use the production build output:
+
+npmyarnpnpm
+
+npx vite build
+
+yarn vite build
+
+pnpm vite build
+
+The generated Wrangler configuration works like any otherconfigPath. Each Worker
+is configured independently, so one harness can run both project types:
+
+const server = createTestHarness({	workers: [		// Wrangler project		{ configPath: "./workers/api/wrangler.jsonc" },		// Vite project (built output from the Cloudflare Vite plugin)		{ configPath: "./dist/web_worker/wrangler.json" },	],});
+
+const server = createTestHarness({	workers: [		// Wrangler project		{ configPath: "./workers/api/wrangler.jsonc" },		// Vite project (built output from the Cloudflare Vite plugin)		{ configPath: "./dist/web_worker/wrangler.json" },	],});
+
+
+SELECT AN ENVIRONMENT
+
+./wrangler-configure.txt
+
+The test server runs the Build Output in the mode it was built with. To test
+amode [https://developers.cloudflare.com/cf/projects/#modes], build the project
+in that mode:
+
+cf build --mode staging
+
+Secrets then read their local values from the.dev.varsand.envfiles for that
+mode, as incf dev
+[https://developers.cloudflare.com/cf/projects/#local-variables-and-secrets].
+Without--mode, the mode that a build records depends on the build tool.
+
+By default, the test harness loads the top-level Wrangler configuration.
+Setenvif you want to load a specific environment from the configuration.
+
+const server = createTestHarness({	workers: [{ configPath: "./wrangler.jsonc", env: "test" }],});
+
+const server = createTestHarness({	workers: [{ configPath: "./wrangler.jsonc", env: "test" }],});
+
+
+OVERRIDE VARIABLES AND SECRETS
+
+./wrangler-configure.txt
+
+UseenvOverridesto replace a Worker's variables and secrets with test values, so
+that you do not need a separate mode for testing. Write each value with
+thebindingshelpers fromcf/configthat you use incloudflare.config.ts:
+
+import { createTestServer } from "@cloudflare/test-server";import { bindings } from "cf/config";const server = createTestServer({	workers: [		{			projectDir: "./",			envOverrides: {				API_HOST: bindings.text("http://identity.example.com"),				API_TOKEN: bindings.text("test-token"),			},		},	],});
+
+import { createTestServer } from "@cloudflare/test-server";import { bindings } from "cf/config";const server = createTestServer({	workers: [		{			projectDir: "./",			envOverrides: {				API_HOST: bindings.text("http://identity.example.com"),				API_TOKEN: bindings.text("test-token"),			},		},	],});
+
+envOverridescan only replace bindings that the Worker declares, and each
+replacement must be able to stand in for the original:
+
+ * A variable or secret:bindings.text()orbindings.json()
+ * A Durable Object: another Durable Object binding
+ * Any other binding: a binding of the same type, such as a local KV namespace
+   in place of a remote one, orbindings.worker()to mock it with atest Worker
+   [./wrangler-prepare-test-state.txt]
+
+A secret without an override reads its local value from the
+project's.dev.varsor.envfiles, but only ifcloudflare.config.tsdeclares it
+withbindings.secret(). Other keys in those files are ignored.
+
+You can overridevarsandsecretsfor each Worker in the harness if you want to
+avoid creating a separate Wrangler environment for testing.
+
+const server = createTestHarness({	workers: [		{			configPath: "./wrangler.jsonc",			vars: { API_HOST: "http://identity.example.com" },			secrets: { API_TOKEN: "test-token" },		},	],});
+
+const server = createTestHarness({	workers: [		{			configPath: "./wrangler.jsonc",			vars: { API_HOST: "http://identity.example.com" },			secrets: { API_TOKEN: "test-token" },		},	],});
+
+
+CONFIGURE THE TEST SERVER AFTER SETUP
+
+./wrangler-configure.txt
+
+If part of the Worker configuration depends on the test setup, you can create
+the test server without options, then pass them
+toserver.update()beforeserver.listen().
+
+const server = createTestServer();let upstream;beforeAll(async () => {	upstream = await startLocalApi();	await server.update({		workers: [			{				projectDir: "./",				envOverrides: { API_HOST: bindings.text(upstream.url) },			},		],	});	await server.listen();});afterAll(async () => {	await server.close();	await upstream.close();});
+
+const server = createTestServer();let upstream: { url: string; close(): Promise<void> };beforeAll(async () => {	upstream = await startLocalApi();	await server.update({		workers: [			{				projectDir: "./",				envOverrides: { API_HOST: bindings.text(upstream.url) },			},		],	});	await server.listen();});afterAll(async () => {	await server.close();	await upstream.close();});
+
+const server = createTestHarness();let upstream;beforeAll(async () => {	upstream = await startLocalApi();	await server.update({		workers: [			{				configPath: "./wrangler.jsonc",				vars: { API_HOST: upstream.url },			},		],	});	await server.listen();});afterAll(async () => {	await server.close();	await upstream.close();});
+
+const server = createTestHarness();let upstream: { url: string; close(): Promise<void> };beforeAll(async () => {	upstream = await startLocalApi();	await server.update({		workers: [			{				configPath: "./wrangler.jsonc",				vars: { API_HOST: upstream.url },			},		],	});	await server.listen();});afterAll(async () => {	await server.close();	await upstream.close();});
+
+
+RESET THE TEST SERVER BETWEEN TESTS
+
+./wrangler-configure.txt
+
+When reusing a server across tests, callserver.reset()after each test. It
+recreates local storage and restores Workers to the options used when the
+current session started.
+
+afterEach(async () => {	await server.reset();});
+
+afterEach(async () => {	await server.reset();});
+
+After a reset, apply any required schema migrations and seed data again. For
+examples, refer toPrepare test state [./wrangler-prepare-test-state.txt].
+
+
+PRINT DEBUG OUTPUT WHEN TESTS FAIL
+
+./wrangler-configure.txt
+
+server.debug()prints the server timeline and captured Workers runtime logs. Call
+it when a test throws an exception or fails and you need more information to
+debug it.
+
+The following example uses a cleanup hook from Vitest:
+
+afterEach(({ task }) => {	if (task.result?.state === "fail") {		server.debug();	}});
+
+afterEach(({ task }) => {	if (task.result?.state === "fail") {		server.debug();	}});
+
+
+SPECIFY TYPES FOR WORKER HANDLES
+
+./wrangler-configure.txt
+
+Pass the type of a Worker'scloudflare.config.tsmodule toserver.getWorker(). The
+handle infers the Worker's environment and exports from it, including the
+default export's RPC methods:
+
+const apiWorker = server.getWorker("api-worker");
+
+const apiWorker = server.getWorker<	typeof import("../workers/api/cloudflare.config.ts")>("api-worker");
+
+Without a config type, the handle's environment and exports areany. To type them
+directly, pass the types togetEnv()andgetExport():
+
+const apiWorker = server.getWorker("api-worker");const env = await apiWorker.getEnv();const api = await apiWorker.getExport();
+
+const apiWorker = server.getWorker("api-worker");const env = await apiWorker.getEnv<{ API_HOST: string }>();const api = await apiWorker.getExport<{ getMessage(): string }>();
+
+Resource bindings, such as D1 and KV, use the global types
+from@cloudflare/workers-types. Include them in the TypeScript configuration for
+your tests, or these bindings are typed asany:
+
+{	"compilerOptions": {		"types": ["@cloudflare/workers-types", "node"]	}}
+
+server.getWorker()accepts types for the Worker environment and module exports.
+You can define these types manually. But to keep them aligned with your Worker,
+you can generate the env type from the Wrangler configuration and derive the
+exports from its source module.
+
+Give each Worker a distinct environment interface so the generated declarations
+can be used together:
+
+npmyarnpnpm
+
+npx wrangler types ./workers/api/worker-configuration.d.ts --config ./workers/api/wrangler.jsonc --env-interface ApiEnv
+
+yarn wrangler types ./workers/api/worker-configuration.d.ts --config ./workers/api/wrangler.jsonc --env-interface ApiEnv
+
+pnpm wrangler types ./workers/api/worker-configuration.d.ts --config ./workers/api/wrangler.jsonc --env-interface ApiEnv
+
+Repeat this command for each Worker and include the generated files in the
+TypeScript configuration for your tests:
+
+{	"include": ["./workers/*/worker-configuration.d.ts", "./tests/**/*.ts"]}
+
+Pass the generated environment interface toserver.getWorker(). Usetypeof
+import()to derive the Worker exports from its source module:
+
+const apiWorker = server.getWorker("api-worker");
+
+const apiWorker = server.getWorker<	ApiEnv,	typeof import("../workers/api/index")>("api-worker");
+
+In this example,ApiEnvcomes fromworker-configuration.d.ts. The module type
+includes the default export and its RPC methods. Re-runwrangler types
+[./wrangler-typescript-2.txt]when the Worker configuration changes.
+
+PreviousGet started [./wrangler-get-started-3.txt]NextPrepare test state
+[./wrangler-prepare-test-state.txt]
+
+Was this helpful?
+
+YesNo
+Edit page
+[https://github.com/cloudflare/cloudflare-docs/edit/production/src/content/docs/workers/testing/test-server/configure.mdx]Report
+issue [https://github.com/cloudflare/cloudflare-docs/issues/new/choose]

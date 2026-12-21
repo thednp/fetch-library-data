@@ -1,0 +1,226 @@
+1. Home [./wrangler-index.txt]
+ 2. /Workers [./wrangler-workers.txt]
+ 3. / …
+    Framework guides
+ 4. /Web applications
+ 5. /Remix 3
+
+
+REMIX 3
+
+Last updatedDec 9, 2026Copy as MarkdownView as Markdown [index.md]Agent setup
+[./wrangler-agent-setup.txt]
+OverviewPrerequisitesCreate and deploy a Remix appStream a FrameNext steps
+
+
+Create aRemix 3↗︎ [https://remix.run/]application withVite+↗︎
+[https://viteplus.dev/guide/]and deploy it using theCloudflare CLI (cf)
+[https://developers.cloudflare.com/cf/]. The application renders HTML, hydrates
+a counter, and reads aWorkers binding [./wrangler-bindings.txt].
+
+This guide combines the third-partyPitlane Remix Vite plugin↗︎
+[https://pitlane.tools/guides/vite-plugin]with theCloudflare Vite plugin
+[./wrangler-vite-plugin.txt]. Pitlane handles Remix components and browser
+assets. The Cloudflare plugin runs the server in Workers.
+
+For Remix v2 applications, refer to theReact Router guide
+[./wrangler-react-router.txt].
+
+
+PREREQUISITES
+
+./wrangler-remix.txt
+ * Node.js 24 or later
+ * Vite+↗︎ [https://viteplus.dev/guide/#install-vp-globally]
+ * Cloudflare CLI [https://developers.cloudflare.com/cf/get-started/#install-cf]
+
+
+CREATE AND DEPLOY A REMIX APP
+
+./wrangler-remix.txt
+
+ 1. Create a project
+    
+    cf init my-remix-app --package-manager pnpm --no-installcd my-remix-app
+    
+    Replacepackage.jsonwith the following configuration:
+    
+    package.jsonjson
+    
+    {  "name": "my-remix-app",  "private": true,  "type": "module",  "scripts": {    "dev": "vp dev",    "build": "vp build",    "deploy": "cf deploy",    "check": "cf workers types && vp check"  },  "dependencies": {    "@pitlane/assets": "0.2.1",    "remix": "3.2.0"  },  "devDependencies": {    "@cloudflare/vite-plugin": "2.0.1",    "@pitlane/vite-plugin-remix": "0.9.1",    "cf": "1.0.0",    "typescript": "7.0.2",    "vite": "npm:@voidzero-dev/vite-plus-core@1.6.0",    "vite-plus": "1.6.0"  }}
+    
+    Createpnpm-workspace.yamlto use the same Vite+ core throughout the project:
+    
+    pnpm-workspace.yamlyaml
+    
+    overrides:  "vite@*": "npm:@voidzero-dev/vite-plus-core@1.6.0"allowBuilds:  esbuild: true  workerd: true
+
+ 2. Configure the Worker and Vite+
+    
+    Replacecloudflare.config.ts. TheWORLDtext binding supplies the greeting:
+    
+    cloudflare.config.jsjs
+    
+    import { bindings, defineConfig } from "cf/config";import * as entrypoint from "./src/index.ts" with { type: "cf-worker" };export default defineConfig({	worker: {		name: "my-remix-app",		compatibilityDate: "2026-12-09",		compatibilityFlags: ["nodejs_compat"],		entrypoint,		env: {			WORLD: bindings.text("World"),		},	},});
+    
+    cloudflare.config.tsts
+    
+    import { bindings, defineConfig } from "cf/config";import * as entrypoint from "./src/index.ts" with { type: "cf-worker" };export default defineConfig({  worker: {    name: "my-remix-app",    compatibilityDate: "2026-12-09",    compatibilityFlags: ["nodejs_compat"],    entrypoint,    env: {      WORLD: bindings.text("World"),    },  },});
+    
+    Replacevite.config.tsto configure both plugins:
+    
+    vite.config.jsjs
+    
+    import { cloudflare } from "@cloudflare/vite-plugin";import { remix } from "@pitlane/vite-plugin-remix";import { defineConfig } from "vite-plus";export default defineConfig({	plugins: [		remix({			serverEntry: "src/index.ts",			clientEntry: "src/entry.browser.ts",			serverHandler: false,			assets: {				allowFiles: [					"src/entry.browser.ts",					"src/**/public/**",					"src/routes.ts",				],				allowPackages: ["remix", "@pitlane/vite-plugin-remix"],				denyFiles: ["**/*.server.*", "**/*.test.*"],			},		}),		cloudflare({ viteEnvironment: { name: "ssr" } }),	],	oxc: {		jsx: {			runtime: "automatic",			importSource: "remix/component",		},	},	lint: { options: { typeAware: true, typeCheck: true } },});
+    
+    vite.config.tsts
+    
+    import { cloudflare } from "@cloudflare/vite-plugin";import { remix } from "@pitlane/vite-plugin-remix";import { defineConfig } from "vite-plus";export default defineConfig({  plugins: [    remix({      serverEntry: "src/index.ts",      clientEntry: "src/entry.browser.ts",      serverHandler: false,      assets: {        allowFiles: ["src/entry.browser.ts", "src/**/public/**", "src/routes.ts"],        allowPackages: ["remix", "@pitlane/vite-plugin-remix"],        denyFiles: ["**/*.server.*", "**/*.test.*"],      },    }),    cloudflare({ viteEnvironment: { name: "ssr" } }),  ],  oxc: {    jsx: {      runtime: "automatic",      importSource: "remix/component",    },  },  lint: { options: { typeAware: true, typeCheck: true } },});
+    
+    Replacetsconfig.jsonto configure Remix JSX and browser types:
+    
+    tsconfig.jsonjson
+    
+    {  "compilerOptions": {    "target": "es2024",    "lib": ["es2024"],    "module": "preserve",    "moduleResolution": "bundler",    "types": ["vite/client"],    "strict": true,    "noEmit": true,    "allowImportingTsExtensions": true,    "isolatedModules": true,    "verbatimModuleSyntax": true,    "skipLibCheck": true,    "jsx": "react-jsx",    "jsxImportSource": "remix/component"  },  "include": [    "src",    "cloudflare.config.ts",    "vite.config.ts",    ".cloudflare/types"  ]}
+
+ 3. Connect the browser assets
+    
+    Createsrc/assets.tsto resolve browser modules and stylesheets:
+    
+    src/assets.jsjs
+    
+    import { createAssetResolver } from "@pitlane/assets";import manifest from "@pitlane/assets/manifest";export const assets = createAssetResolver(manifest);export const scriptEntry = await assets.getScriptEntry("src/entry.browser.ts");export const stylesheets = await assets.getStylesheets("src/index.ts");
+    
+    src/assets.tsts
+    
+    import { createAssetResolver } from "@pitlane/assets";import manifest from "@pitlane/assets/manifest";export const assets = createAssetResolver(manifest);export const scriptEntry = await assets.getScriptEntry("src/entry.browser.ts");export const stylesheets = await assets.getStylesheets("src/index.ts");
+    
+    Createsrc/entry.browser.tsto start Remix in the browser:
+    
+    src/entry.browser.jsjs
+    
+    import { run } from "remix/component";export const app = run({	async loadModule(moduleUrl, exportName) {		const module = await import(/* @vite-ignore */ moduleUrl);		const component = module[exportName];		if (typeof component !== "function") {			throw new Error(`Missing client entry: ${moduleUrl}#${exportName}`);		}		return component;	},});app.addEventListener("error", (event) => console.error(event.error));await app.ready();if (import.meta.hot) {	const { revalidate } = await import("@pitlane/vite-plugin-remix/hmr");	import.meta.hot.on("server:update", () => revalidate(app));}
+    
+    src/entry.browser.tsts
+    
+    import { run } from "remix/component";export const app = run({  async loadModule(moduleUrl, exportName) {    const module = await import(/* @vite-ignore */ moduleUrl);    const component = module[exportName];    if (typeof component !== "function") {      throw new Error(`Missing client entry: ${moduleUrl}#${exportName}`);    }    return component;  },});app.addEventListener("error", (event) => console.error(event.error));await app.ready();if (import.meta.hot) {  const { revalidate } = await import("@pitlane/vite-plugin-remix/hmr");  import.meta.hot.on("server:update", () => revalidate(app));}
+    
+    Createsrc/document.tsxto load the entry, import map, and stylesheets:
+    
+    src/document.tsxtsx
+    
+    import type { Handle, RemixNode } from "remix/component";import { ImportMap } from "remix/component/server";import { scriptEntry, stylesheets } from "./assets.ts";export function Document(handle: Handle<{ children?: RemixNode }>) {  return () => (    <html lang="en">      <head>        <meta charset="utf-8" />        <meta          name="viewport"          content="width=device-width, initial-scale=1"        />        <title>Remix on Cloudflare</title>        {stylesheets.map((href) => (          <link key={href} rel="stylesheet" href={href} />        ))}        <ImportMap value={scriptEntry.importMap} />        {scriptEntry.preloads.map((href) => (          <link key={href} rel="modulepreload" href={href} />        ))}        <script type="module" src={scriptEntry.href} />      </head>      <body>{handle.props.children}</body>    </html>  );}
+
+ 4. Add an interactive component and routes
+    
+    Createsrc/public/counter.tsx. Keep browser components and their local
+    dependencies in apublic/directory:
+    
+    src/public/counter.tsxtsx
+    
+    import { clientEntry, on, type Handle } from "remix/component";export const Counter = clientEntry(  import.meta.url,  function Counter(handle: Handle) {    let count = 0;    return () => (      <button        type="button"        mix={on("click", async () => {          count++;          await handle.update();        })}      >        Count: {count}      </button>    );  },);
+    
+    Use a named export and callclientEntrydirectly. Pitlane rewrites the source
+    identity and maps it to a browser asset. Hydration then works independently
+    of the bundled Worker file paths.
+    
+    Createsrc/router.tsx. Pass the asset resolver torender():
+    
+    src/router.tsxtsx
+    
+    import { env } from "cloudflare:workers";import { render } from "remix/middleware/render";import { createRouter } from "remix/router";import { assets } from "./assets.ts";import { Document } from "./document.tsx";import { Counter } from "./public/counter.tsx";export const router = createRouter({ middleware: [render({ assets })] });router.get("/", ({ render }) =>  render(    <Document>      <h1>Hello {env.WORLD}!</h1>      <Counter />      <a href="/api/hello">Get the greeting as JSON</a>    </Document>,  ),);router.get("/api/hello", () =>  Response.json({ message: `Hello ${env.WORLD}!` }),);
+    
+    Replacesrc/index.tsto pass incoming requests to Remix:
+    
+    src/index.jsjs
+    
+    import { router } from "./router.tsx";export default {	fetch(request) {		return router.fetch(request);	},};
+    
+    src/index.tsts
+    
+    import { router } from "./router.tsx";export default {  fetch(request: Request): Promise<Response> {    return router.fetch(request);  },} satisfies ExportedHandler;
+    
+    Project structure
+    
+     * my-remix-app/
+       * src/
+         * public/
+           * counter.tsx
+         * assets.ts
+         * document.tsx
+         * entry.browser.ts
+         * index.ts
+         * router.tsx
+       * cloudflare.config.ts
+       * package.json
+       * pnpm-workspace.yaml
+       * tsconfig.json
+       * vite.config.ts
+
+ 5. Develop locally
+    
+    vp installvp dev
+    
+    Openhttp://localhost:5173/and selectCount: 0. The counter changes toCount:
+    1without reloading the page.
+    
+    Edit the greeting insrc/router.tsx. The page updates while preserving the
+    counter value.
+    
+    In another terminal, test the JSON route:
+    
+    curl http://localhost:5173/api/hello
+    
+    { "message": "Hello World!" }
+
+ 6. Deploy your project
+    
+    Format and check the project, then sign in and deploy:
+    
+    vp check --fixvp run checkcf auth logincf deploy
+    
+    cf deploybuilds with Vite+ and prints yourworkers.devURL. If prompted,
+    select your Cloudflare account.
+    
+    Open the deployed URL and select the counter. Test the JSON route,
+    replacing<YOUR_SUBDOMAIN>with your account subdomain:
+    
+    curl https://my-remix-app.<YOUR_SUBDOMAIN>.workers.dev/api/hello
+    
+    { "message": "Hello World!" }
+
+
+STREAM A FRAME
+
+./wrangler-remix.txt
+
+Add these imports and routes tosrc/router.tsx. The Frame streams server-rendered
+content containing another interactive counter:
+
+src/router.tsxtsx
+
+import { Frame } from "remix/component";router.get("/frames", ({ render }) =>	render(		<Document>			<h1>Streamed content</h1>			<Frame src="/panel" fallback={<p>Loading panel...</p>} />		</Document>,	),);router.get("/panel", ({ render }) =>	render(		<section>			<h2>Hello {env.WORLD}!</h2>			<Counter />		</section>,	),);
+
+Open/frameslocally or after deploying. SelectCount: 0inside the streamed content
+to confirm that it hydrates.
+
+
+NEXT STEPS
+
+./wrangler-remix.txt
+ * Add browser packages or shared files
+   toassets.allowPackagesorassets.allowFilesinvite.config.ts.
+ * Configure morebindings incloudflare.config.ts
+   [./wrangler-cloudflare-config.txt].
+ * Addforms, navigation, and sessions↗︎
+   [https://github.com/remix-run/remix/tree/main/packages/remix/guides].
+
+PreviousReact Router (formerly Remix) [./wrangler-react-router.txt]NextNext.js
+[./wrangler-nextjs.txt]
+
+Was this helpful?
+
+YesNo
+Edit page
+[https://github.com/cloudflare/cloudflare-docs/edit/production/src/content/docs/workers/framework-guides/web-apps/remix.mdx]Report
+issue [https://github.com/cloudflare/cloudflare-docs/issues/new/choose]

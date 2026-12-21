@@ -1,0 +1,212 @@
+version
+latest
+(v5.12.8)v5.12.8v5.11.3v5.10.0v5.9.0v5.8.5v5.7.4v5.6.2v5.5.0v5.4.0v5.3.3v5.2.2v5.1.0v5.0.0v4.29.1v3.29.5
+Search⌘K
+
+Overview
+
+ * Introduction [./fastify-latest.txt]
+
+Guides
+
+ * Guides [./fastify-guides.txt]
+ * Getting Started [./fastify-getting-started.txt]
+ * Recommendations [./fastify-recommendations.txt]
+ * Database [./fastify-database.txt]
+ * Testing [./fastify-testing.txt]
+ * How to write a good plugin [./fastify-write-plugin.txt]
+ * Should you use Fastify in a serverless platform? [./fastify-serverless.txt]
+ * V5 Migration Guide [./fastify-migration-guide-v5.txt]
+ * V4 Migration Guide [./fastify-migration-guide-v4.txt]
+ * V3 Migration Guide [./fastify-migration-guide-v3.txt]
+ * Benchmarking [./fastify-benchmarking.txt]
+ * Detecting When Clients Abort [./fastify-detecting-when-clients-abort.txt]
+ * Fluent Schema [./fastify-fluent-schema.txt]
+ * History behind prototype poisoning [./fastify-prototype-poisoning.txt]
+ * Ecosystem [./fastify-ecosystem.txt]
+ * Contributing To Fastify [./fastify-contributing.txt]
+ * Fastify Style Guide [./fastify-style-guide.txt]
+ * Delay Accepting Requests [./fastify-delay-accepting-requests.txt]
+ * How to write your own type provider [./fastify-write-type-provider.txt]
+ * The hitchhiker's guide to plugins [./fastify-plugins-guide.txt]
+
+Reference
+
+ * Reference [./fastify-reference.txt]
+ * Content-Type Parser [./fastify-contenttypeparser.txt]
+ * Decorators [./fastify-decorators.txt]
+ * Encapsulation [./fastify-encapsulation.txt]
+ * Errors [./fastify-errors.txt]
+ * Factory [./fastify-server.txt]
+ * Hooks [./fastify-hooks.txt]
+ * HTTP/2 [./fastify-http2.txt]
+ * Lifecycle [./fastify-lifecycle.txt]
+ * Logging [./fastify-logging.txt]
+ * Long Term Support [./fastify-lts.txt]
+ * Middleware [./fastify-middleware.txt]
+ * Plugins [./fastify-plugins.txt]
+ * Reply [./fastify-reply.txt]
+ * Request [./fastify-request.txt]
+ * Routes [./fastify-routes.txt]
+ * Technical Principles [./fastify-principles.txt]
+ * Type Providers [./fastify-type-providers.txt]
+ * TypeScript [./fastify-typescript.txt]
+ * Validation and Serialization [./fastify-validation-and-serialization.txt]
+ * Warnings [./fastify-warnings.txt]
+
+Select documentation version
+latest
+(v5.12.8)v5.12.8v5.11.3v5.10.0v5.9.0v5.8.5v5.7.4v5.6.2v5.5.0v5.4.0v5.3.3v5.2.2v5.1.0v5.0.0v4.29.1v3.29.5
+Search
+Navigation
+
+Overview
+
+ * Introduction [./fastify-latest.txt]
+
+Guides
+
+ * Guides [./fastify-guides.txt]
+ * Getting Started [./fastify-getting-started.txt]
+ * Recommendations [./fastify-recommendations.txt]
+ * Database [./fastify-database.txt]
+ * Testing [./fastify-testing.txt]
+ * How to write a good plugin [./fastify-write-plugin.txt]
+ * Should you use Fastify in a serverless platform? [./fastify-serverless.txt]
+ * V5 Migration Guide [./fastify-migration-guide-v5.txt]
+ * V4 Migration Guide [./fastify-migration-guide-v4.txt]
+ * V3 Migration Guide [./fastify-migration-guide-v3.txt]
+ * Benchmarking [./fastify-benchmarking.txt]
+ * Detecting When Clients Abort [./fastify-detecting-when-clients-abort.txt]
+ * Fluent Schema [./fastify-fluent-schema.txt]
+ * History behind prototype poisoning [./fastify-prototype-poisoning.txt]
+ * Ecosystem [./fastify-ecosystem.txt]
+ * Contributing To Fastify [./fastify-contributing.txt]
+ * Fastify Style Guide [./fastify-style-guide.txt]
+ * Delay Accepting Requests [./fastify-delay-accepting-requests.txt]
+ * How to write your own type provider [./fastify-write-type-provider.txt]
+ * The hitchhiker's guide to plugins [./fastify-plugins-guide.txt]
+
+Reference
+
+ * Reference [./fastify-reference.txt]
+ * Content-Type Parser [./fastify-contenttypeparser.txt]
+ * Decorators [./fastify-decorators.txt]
+ * Encapsulation [./fastify-encapsulation.txt]
+ * Errors [./fastify-errors.txt]
+ * Factory [./fastify-server.txt]
+ * Hooks [./fastify-hooks.txt]
+ * HTTP/2 [./fastify-http2.txt]
+ * Lifecycle [./fastify-lifecycle.txt]
+ * Logging [./fastify-logging.txt]
+ * Long Term Support [./fastify-lts.txt]
+ * Middleware [./fastify-middleware.txt]
+ * Plugins [./fastify-plugins.txt]
+ * Reply [./fastify-reply.txt]
+ * Request [./fastify-request.txt]
+ * Routes [./fastify-routes.txt]
+ * Technical Principles [./fastify-principles.txt]
+ * Type Providers [./fastify-type-providers.txt]
+ * TypeScript [./fastify-typescript.txt]
+ * Validation and Serialization [./fastify-validation-and-serialization.txt]
+ * Warnings [./fastify-warnings.txt]
+
+On this page
+ * Benchmarking [./fastify-benchmarking.txt]
+ * Simple [./fastify-benchmarking.txt]
+ * Run the test in the current branch [./fastify-benchmarking.txt]
+ * Run the test against different Node.js versions ✨
+   [./fastify-benchmarking.txt]
+ * Advanced [./fastify-benchmarking.txt]
+ * Run the test in different branches [./fastify-benchmarking.txt]
+ * Run the test in different branches against different Node.js versions ✨
+   [./fastify-benchmarking.txt]
+ * Compare current branch with main (Gitflow) [./fastify-benchmarking.txt]
+ * Run different examples [./fastify-benchmarking.txt]
+
+docs [./fastify-latest.txt]latest/Guides/Benchmarking
+
+
+
+BENCHMARKING
+
+Benchmarking is important if you want to measure how a change can affect your
+application’s performance. We provide a simple way to benchmark your application
+from the point of view of a user and contributor. The setup allows you to
+automate benchmarks in different branches and on different Node.js versions.
+
+The modules we will use:
+
+ * Autocannon [https://github.com/mcollina/autocannon]: An HTTP/1.1 benchmarking
+   tool written in node.
+ * Branch-comparer [https://github.com/StarpTech/branch-comparer]: Checkout
+   multiple git branches, execute scripts, and log the results.
+ * Concurrently [https://github.com/open-cli-tools/concurrently]: Run commands
+   concurrently.
+ * Npx [https://github.com/npm/npx]: NPM package runner used to run scripts
+   against different Node.js Versions and execute local binaries. Shipped with
+   npm@5.2.0.
+
+
+SIMPLE
+
+
+RUN THE TEST IN THE CURRENT BRANCH
+
+npm run benchmark
+
+
+RUN THE TEST AGAINST DIFFERENT NODE.JS VERSIONS ✨
+
+npx -p node@10 -- npm run benchmark
+
+
+ADVANCED
+
+
+RUN THE TEST IN DIFFERENT BRANCHES
+
+branchcmp --rounds 2 --script "npm run benchmark"
+
+
+RUN THE TEST IN DIFFERENT BRANCHES AGAINST DIFFERENT NODE.JS VERSIONS ✨
+
+branchcmp --rounds 2 --script "npm run benchmark"
+
+
+COMPARE CURRENT BRANCH WITH MAIN (GITFLOW)
+
+branchcmp --rounds 2 --gitflow --script "npm run benchmark"
+
+or
+
+npm run bench
+
+
+RUN DIFFERENT EXAMPLES
+
+branchcmp --rounds 2 -s "node ./node_modules/concurrently -k -s first \"node ./examples/asyncawait.js\" \"node ./node_modules/autocannon -c 100 -d 5 -p 10 localhost:3000/\""
+
+← Previous
+V3 Migration Guide
+[./fastify-migration-guide-v3.txt] Next →
+Detecting When Clients Abort
+[./fastify-detecting-when-clients-abort.txt]
+Reading time 1 min read
+View as Markdown [https://fastify.dev/docs/latest/Guides/Benchmarking.md]
+Contribute Edit this page
+[https://github.com/fastify/fastify/edit/main/docs/Guides/Benchmarking.md]
+
+On this page
+
+ * Benchmarking [./fastify-benchmarking.txt]
+ * Simple [./fastify-benchmarking.txt]
+ * Run the test in the current branch [./fastify-benchmarking.txt]
+ * Run the test against different Node.js versions ✨
+   [./fastify-benchmarking.txt]
+ * Advanced [./fastify-benchmarking.txt]
+ * Run the test in different branches [./fastify-benchmarking.txt]
+ * Run the test in different branches against different Node.js versions ✨
+   [./fastify-benchmarking.txt]
+ * Compare current branch with main (Gitflow) [./fastify-benchmarking.txt]
+ * Run different examples [./fastify-benchmarking.txt]

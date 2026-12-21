@@ -1,0 +1,50 @@
+1. Home [./wrangler-index.txt]
+ 2. /Workers [./wrangler-workers.txt]
+ 3. / …
+    Languages [./wrangler-languages.txt]Python Workers [./wrangler-python.txt]
+ 4. /Packages [./wrangler-packages.txt]
+ 5. /Langchain
+
+
+LANGCHAIN
+
+Last updatedAug 26, 2026Copy as MarkdownView as Markdown [index.md]Agent setup
+[./wrangler-agent-setup.txt]
+OverviewGet StartedExample code
+
+
+LangChain↗︎ [https://www.langchain.com/]is the most popular framework for
+building AI applications powered by large language models (LLMs).
+
+LangChain publishes multiple Python packages. The following are provided by the
+Workers runtime:
+
+ * langchain↗︎ [https://pypi.org/project/langchain/](version0.1.8)
+ * langchain-core↗︎ [https://pypi.org/project/langchain-core/](version0.1.25)
+ * langchain-openai↗︎ [https://pypi.org/project/langchain-openai/](version0.0.6)
+
+
+GET STARTED
+
+./wrangler-langchain.txt
+
+Clone thecloudflare/python-workers-examplesrepository and run the LangChain
+example:
+
+git clone https://github.com/cloudflare/python-workers-examplescd python-workers-examples/langchainuv run pywrangler dev
+
+
+EXAMPLE CODE
+
+./wrangler-langchain.txt
+
+from workers import WorkerEntrypoint, Responsefrom langchain_core.prompts import PromptTemplatefrom langchain_openai import OpenAIclass Default(WorkerEntrypoint):    async def fetch(self, request):        prompt = PromptTemplate.from_template("Complete the following sentence: I am a {profession} and ")        llm = OpenAI(api_key=self.env.API_KEY)        chain = prompt | llm        res = await chain.ainvoke({"profession": "electrician"})        return Response(res.split(".")[0].strip())
+
+PreviousExo ↗︎ [./wrangler-exo.txt]NextOverview [./wrangler-static-assets.txt]
+
+Was this helpful?
+
+YesNo
+Edit page
+[https://github.com/cloudflare/cloudflare-docs/edit/production/src/content/docs/workers/languages/python/packages/langchain.mdx]Report
+issue [https://github.com/cloudflare/cloudflare-docs/issues/new/choose]

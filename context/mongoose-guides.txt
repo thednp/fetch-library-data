@@ -1,0 +1,70 @@
+GUIDES [./mongoose-guides.txt]
+
+https://github.com/Automattic/mongoose/edit/master/docs/guides.md
+https://localizejs.com/?utm_campaign=Mongoose&utm_source=mongoose&utm_medium=banner
+
+Mongoose guides provide detailed tutorials on Mongoose's core concepts and
+integrating Mongoose with external tools and frameworks.
+
+
+MONGOOSE CORE CONCEPTS [./mongoose-guides.txt]
+
+ * Schemas [./mongoose-guide.txt]
+ * SchemaTypes [./mongoose-schematypes.txt]
+ * Connections [./mongoose-connections.txt]
+ * Models [./mongoose-models.txt]
+ * Documents [./mongoose-documents.txt]
+ * Subdocuments [./mongoose-subdocs.txt]
+ * Queries [./mongoose-queries.txt]
+ * Validation [./mongoose-validation.txt]
+ * Middleware [./mongoose-middleware.txt]
+ * Populate [./mongoose-populate.txt]
+ * Discriminators [./mongoose-discriminators.txt]
+ * Plugins [./mongoose-plugins.txt]
+ * Faster Mongoose Queries With Lean [tutorials/lean.html]
+ * Query Casting [tutorials/query_casting.html]
+ * findOneAndUpdate [tutorials/findoneandupdate.html]
+ * Getters and Setters [tutorials/getters-setters.html]
+ * Virtuals [tutorials/virtuals.html]
+
+
+ADVANCED TOPICS [./mongoose-guides.txt]
+
+ * Working with Dates [tutorials/dates.html]
+ * Custom Casting For Built-in Types [tutorials/custom-casting.html]
+ * Custom SchemaTypes [customschematypes.html]
+ * Advanced Schemas [advanced_schemas.html]
+ * Sharing Schemas Between Mongoose Projects [shared-schemas.html]
+
+
+PRODUCTION [./mongoose-guides.txt]
+
+ * Indexes [./mongoose-indexes.txt]
+
+
+INTEGRATIONS [./mongoose-guides.txt]
+
+ * Promises [promises.html]
+ * Lodash [lodash.html]
+ * AWS Lambda [lambda.html]
+ * Next.js [nextjs.html]
+ * Browser Library [browser.html]
+ * GeoJSON [geojson.html]
+ * Transactions [./mongoose-transactions.txt]
+ * MongoDB Driver Deprecation Warnings [deprecations.html]
+ * Testing with Jest [jest.html]
+ * TLS/SSL Connections [tutorials/ssl.html]
+ * MongoDB Client Side Field Level Encryption [field-level-encryption.html]
+
+
+OTHER GUIDES [./mongoose-guides.txt]
+
+ * How to Check Your Mongoose Version [check-version.html]
+
+
+MIGRATION GUIDES [./mongoose-guides.txt]
+
+ * Mongoose 8.x to 9.x [./mongoose-migrating_to_9.txt]
+ * Mongoose 7.x to 8.x [migrating_to_8.html]
+ * Mongoose 6.x to 7.x [migrating_to_7.html]
+ * Mongoose 5.x to 6.x [migrating_to_6.html]

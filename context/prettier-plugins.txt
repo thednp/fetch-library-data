@@ -1,0 +1,1707 @@
+On this page
+
+
+PLUGINS
+
+Plugins are ways of adding new languages or formatting rules to Prettier.
+Prettier’s own implementations of all languages are expressed using the plugin
+API. The coreprettierpackage contains JavaScript and other web-focused languages
+built in. For additional languages you’ll need to install a plugin.
+
+
+USING PLUGINS ./prettier-plugins.txt
+
+You can load plugins with:
+
+ * TheCLI [./prettier-cli.txt], via--plugin:
+   
+   
+                           
+   prettier --write main.foo --plugin=prettier-plugin-foo
+   
+   
+   
+   tip
+   
+   You can set--pluginoptions multiple times.
+
+ * TheAPI [./prettier-api.txt], via thepluginsoptions:
+   
+   
+                           
+   import*as prettierPluginFoofrom"prettier-plugin-foo";
+   
+                           
+   
+   
+                           
+   await prettier.format("code",{
+   
+                           
+   parser:"foo",
+   
+                           
+   plugins:[prettierPluginFoo],
+   
+                           
+   });
+   
+   
+
+ * TheConfiguration File [./prettier-configuration.txt]:
+   
+   prettier.config.mjs
+   
+   
+                           
+   import*as prettierPluginFoofrom"prettier-plugin-foo";
+   
+                           
+   
+   
+                           
+   /**
+   
+                           
+    * @see https://prettier.io/docs/configuration
+   
+                           
+    * @type{import("prettier").Config}
+   
+                           
+    */
+   
+                           
+   const config ={
+   
+                           
+   plugins:[prettierPluginFoo],
+   
+                           
+   };
+   
+                           
+   
+   
+                           
+   exportdefault config;
+   
+   
+
+Strings provided topluginsare ultimately passed toimport()expression
+[https://nodejs.org/api/esm.html#import-expressions], so you can provide a
+module/package name, a path, or anything elseimport()takes.
+
+
+OFFICIAL PLUGINS ./prettier-plugins.txt
+
+ * @prettier/plugin-php [https://github.com/prettier/plugin-php]
+ * @prettier/plugin-pug [https://github.com/prettier/plugin-pug]by@Shinigami92
+   [https://github.com/Shinigami92]
+ * @prettier/plugin-ruby [https://github.com/prettier/plugin-ruby]
+ * @prettier/plugin-xml [https://github.com/prettier/plugin-xml]
+
+
+COMMUNITY PLUGINS ./prettier-plugins.txt
+
+ * @htnabe/prettier-plugin-go-template
+   [https://github.com/htnabe/prettier-plugin-go-template]by@htnabe
+   [https://github.com/htnabe]
+ * @htnabe/prettier-plugin-hugo-post
+   [https://github.com/htnabe/prettier-plugin-hugo-post]by@htnabe
+   [https://github.com/htnabe]
+ * @poliklot/prettier-plugin-handlebars
+   [https://github.com/Poliklot/prettier-plugin-handlebars]by@Poliklot
+   [https://github.com/Poliklot]
+ * prettier-plugin-apex
+   [https://github.com/dangmai/prettier-plugin-apex]by@dangmai
+   [https://github.com/dangmai]
+ * prettier-plugin-astro
+   [https://github.com/withastro/prettier-plugin-astro]by@withastro contributors
+   [https://github.com/withastro/prettier-plugin-astro/graphs/contributors]
+ * prettier-plugin-bigcommerce-stencil
+   [https://github.com/phoenix128/prettier-plugin-bigcommerce-stencil]by@phoenix128
+   [https://github.com/phoenix128]
+ * prettier-plugin-elm
+   [https://github.com/gicentre/prettier-plugin-elm]by@giCentre
+   [https://github.com/gicentre]
+ * prettier-plugin-erb
+   [https://github.com/adamzapasnik/prettier-plugin-erb]by@adamzapasnik
+   [https://github.com/adamzapasnik]
+ * prettier-plugin-gherkin
+   [https://github.com/mapado/prettier-plugin-gherkin]by@mapado
+   [https://github.com/mapado]
+ * prettier-plugin-glsl
+   [https://github.com/NaridaL/glsl-language-toolkit/tree/main/packages/prettier-plugin-glsl]by@NaridaL
+   [https://github.com/NaridaL]
+ * prettier-plugin-java [https://github.com/jhipster/prettier-java]by@JHipster
+   [https://github.com/jhipster]
+ * prettier-plugin-jinja-template
+   [https://github.com/davidodenwald/prettier-plugin-jinja-template]by@davidodenwald
+   [https://github.com/davidodenwald]
+ * prettier-plugin-jte
+   [https://github.com/sgruendel/prettier-plugin-jte]by@sgruendel
+   [https://github.com/sgruendel]
+ * prettier-plugin-kotlin
+   [https://github.com/Angry-Potato/prettier-plugin-kotlin]by@Angry-Potato
+   [https://github.com/Angry-Potato]
+ * prettier-plugin-markdown-compact-tables
+   [https://github.com/cudoment/prettier-plugin-markdown-compact-tables]by@cudoment
+   [https://github.com/cudoment]
+ * prettier-plugin-markdown-html
+   [https://github.com/porada/prettier-plugin-markdown-html]by@porada
+   [https://github.com/porada]
+ * prettier-plugin-marko [https://github.com/marko-js/prettier]by@marko-js
+   [https://github.com/marko-js]
+ * prettier-plugin-motoko
+   [https://github.com/dfinity/prettier-plugin-motoko]by@dfinity
+   [https://github.com/dfinity]
+ * prettier-plugin-mustache
+   [https://github.com/Poliklot/prettier-plugin-mustache]by@Poliklot
+   [https://github.com/Poliklot]
+ * prettier-plugin-nginx
+   [https://github.com/jxddk/prettier-plugin-nginx]by@jxddk
+   [https://github.com/jxddk]
+ * prettier-plugin-nunjucks
+   [https://github.com/Poliklot/prettier-plugin-nunjucks]by@Poliklot
+   [https://github.com/Poliklot]
+ * prettier-plugin-prisma
+   [https://github.com/umidbekk/prettier-plugin-prisma]by@umidbekk
+   [https://github.com/umidbekk]
+ * prettier-plugin-properties
+   [https://github.com/eemeli/prettier-plugin-properties]by@eemeli
+   [https://github.com/eemeli]
+ * prettier-plugin-powershell
+   [https://github.com/Nick2bad4u/Prettier-Plugin-Powershell]by@Nick2bad4u
+   [https://github.com/Nick2bad4u]
+ * prettier-plugin-rust
+   [https://github.com/jinxdash/prettier-plugin-rust]by@jinxdash
+   [https://github.com/jinxdash]
+ * prettier-plugin-sh
+   [https://github.com/un-ts/prettier/tree/master/packages/sh]by@JounQin
+   [https://github.com/JounQin]
+ * prettier-plugin-sql
+   [https://github.com/un-ts/prettier/tree/master/packages/sql]by@JounQin
+   [https://github.com/JounQin]
+ * prettier-plugin-sql-cst
+   [https://github.com/nene/prettier-plugin-sql-cst]by@nene
+   [https://github.com/nene]
+ * prettier-plugin-solidity
+   [https://github.com/prettier-solidity/prettier-plugin-solidity]by@mattiaerre
+   [https://github.com/mattiaerre]
+ * prettier-plugin-svelte
+   [https://github.com/sveltejs/prettier-plugin-svelte]by@sveltejs
+   [https://github.com/sveltejs]
+ * prettier-plugin-toml
+   [https://github.com/un-ts/prettier/tree/master/packages/toml]by@JounQin
+   [https://github.com/JounQin]and@so1ve [https://github.com/so1ve]
+ * prettier-plugin-xquery
+   [https://github.com/drrataplan/prettier-plugin-xquery]by@DrRataplan
+   [https://github.com/drrataplan]
+ * prettier-plugin-yaml
+   [https://github.com/porada/prettier-plugin-yaml]by@porada
+   [https://github.com/porada]
+
+
+DEVELOPING PLUGINS ./prettier-plugins.txt
+
+Prettier plugins are regular JavaScript modules with the following five exports
+or default export with the following properties:
+
+ * languages
+ * parsers
+ * printers
+ * options
+ * defaultOptions
+
+
+LANGUAGES ./prettier-plugins.txt
+
+Languages is an array of language definitions that your plugin will contribute
+to Prettier. It can include all of the fields specified
+inprettier.getSupportInfo() [./prettier-api.txt].
+
+Itmustincludenameandparsers.
+
+
+                    
+exportconst languages =[
+
+                    
+{
+
+                    
+// The language name
+
+                    
+name:"InterpretedDanceScript",
+
+                    
+// Parsers that can parse this language.
+
+                    
+// This can be built-in parsers, or parsers you have contributed via this plugin.
+
+                    
+parsers:["dance-parse"],
+
+                    
+},
+
+                    
+];
+
+
+
+
+PARSERS ./prettier-plugins.txt
+
+Parsers convert code as a string into anAST
+[https://en.wikipedia.org/wiki/Abstract_syntax_tree].
+
+The key must match the name in theparsersarray fromlanguages. The value contains
+a parse function, an AST format name, and two location extraction functions
+(locStartandlocEnd).
+
+
+                    
+exportconst parsers ={
+
+                    
+"dance-parse":{
+
+                    
+    parse,
+
+                    
+// The name of the AST that the parser produces.
+
+                    
+astFormat:"dance-ast",
+
+                    
+    hasPragma,
+
+                    
+    hasIgnorePragma,
+
+                    
+    locStart,
+
+                    
+    locEnd,
+
+                    
+    preprocess,
+
+                    
+},
+
+                    
+};
+
+
+
+The signature of theparsefunction is:
+
+
+                    
+functionparse(text:string, options: object):Promise<AST>|AST;
+
+
+
+The location extraction functions (locStartandlocEnd) return the starting and
+ending locations of a given AST node:
+
+
+                    
+functionlocStart(node: object):number;
+
+
+
+(Optional)The pragma detection function (hasPragma) should return if the text
+contains the pragma comment.
+
+
+                    
+functionhasPragma(text:string):boolean;
+
+
+
+(Optional)The "ignore pragma" detection function (hasIgnorePragma) should return
+if the text contains a pragma indicating the text should not be formatted.
+
+
+                    
+functionhasIgnorePragma(text:string):boolean;
+
+
+
+(Optional)The preprocess function can process the input text before passing
+intoparsefunction.
+
+
+                    
+functionpreprocess(text:string, options: object):string|Promise<string>;
+
+
+
+Support for async preprocess first added in v3.7.0
+
+
+PRINTERS ./prettier-plugins.txt
+
+Printers convert ASTs into a Prettier intermediate representation, also known as
+a Doc.
+
+The key must match theastFormatthat the parser produces. The value contains an
+object with aprintfunction. All other properties (embed,preprocess, etc.) are
+optional.
+
+
+                    
+exportconst printers ={
+
+                    
+"dance-ast":{
+
+                    
+    print,
+
+                    
+    embed,
+
+                    
+    preprocess,
+
+                    
+    getVisitorKeys,
+
+                    
+    insertPragma,
+
+                    
+    canAttachComment,
+
+                    
+    isBlockComment,
+
+                    
+    printComment,
+
+                    
+    getCommentChildNodes,
+
+                    
+    hasPrettierIgnore,
+
+                    
+    printPrettierIgnored,
+
+                    
+handleComments:{
+
+                    
+      ownLine,
+
+                    
+      endOfLine,
+
+                    
+      remaining,
+
+                    
+},
+
+                    
+},
+
+                    
+};
+
+
+
+THE PRINTING PROCESS ./prettier-plugins.txt
+
+Prettier uses an intermediate representation, called a Doc, which Prettier then
+turns into a string (based on options likeprintWidth). Aprinter's job is to take
+the AST generated byparsers[<parser name>].parseand return a Doc. A Doc is
+constructed usingbuilder commands
+[https://github.com/prettier/prettier/blob/main/commands.md]:
+
+
+                    
+import*as prettierfrom"prettier";
+
+                    
+
+
+                    
+const{ join, line, ifBreak, group }= prettier.doc.builders;
+
+
+
+The printing process consists of the following steps:
+
+ 1. AST preprocessing(optional). Seepreprocess [./prettier-plugins.txt].
+ 2. Comment attachment(optional). SeeHandling comments in a printer
+    [./prettier-plugins.txt].
+ 3. Processing embedded languages(optional). Theembed
+    [./prettier-plugins.txt]method, if defined, is called for each node,
+    depth-first. While, for performance reasons, the recursion itself is
+    synchronous,embedmay return asynchronous functions that can call other
+    parsers and printers to compose docs for embedded syntaxes like CSS-in-JS.
+    These returned functions are queued up and sequentially executed before the
+    next step.
+ 4. Recursive printing. A doc is recursively constructed from the AST. Starting
+    from the root node:
+    * If, from the step 3, there is an embedded language doc associated with the
+      current node, this doc is used.
+    * Otherwise, theprint(path, options, print): Docmethod is called. It
+      composes a doc for the current node, often by printing child nodes using
+      theprintcallback.
+
+PRINT ./prettier-plugins.txt
+
+Most of the work of a plugin's printer will take place in itsprintfunction,
+whose signature is:
+
+
+                    
+functionprint(
+
+                    
+// Path to the AST node to print
+
+                    
+  path: AstPath,
+
+                    
+  options: object,
+
+                    
+// Recursively print a child node
+
+                    
+print:(selector?:string|number|Array<string|number>| AstPath)=> Doc,
+
+                    
+): Doc;
+
+
+
+Theprintfunction is passed the following parameters:
+
+ * path: An object, which can be used to access nodes in the AST. It’s a
+   stack-like data structure that maintains the current state of the recursion.
+   It is called “path” because it represents the path to the current node from
+   the root of the AST. The current node is returned bypath.node.
+ * options: A persistent object, which contains global options and which a
+   plugin may mutate to store contextual data.
+ * print: A callback for printing sub-nodes. This function contains the core
+   printing logic that consists of steps whose implementation is provided by
+   plugins. In particular, it calls the printer’sprintfunction and passes itself
+   to it. Thus, the twoprintfunctions – the one from the core and the one from
+   the plugin – call each other while descending down the AST recursively.
+
+Here’s a simplified example to give an idea of what a typical implementation
+ofprintlooks like:
+
+
+                    
+import*as prettierfrom"prettier";
+
+                    
+
+
+                    
+const{ group, indent, join, line, softline }= prettier.doc.builders;
+
+                    
+
+
+                    
+functionprint(path, options, print){
+
+                    
+const node = path.node;
+
+                    
+
+
+                    
+switch(node.type){
+
+                    
+case"list":
+
+                    
+returngroup([
+
+                    
+"(",
+
+                    
+indent([softline,join(line, path.map(print,"elements"))]),
+
+                    
+        softline,
+
+                    
+")",
+
+                    
+]);
+
+                    
+
+
+                    
+case"pair":
+
+                    
+returngroup([
+
+                    
+"(",
+
+                    
+indent([softline,print("left"), line,". ",print("right")]),
+
+                    
+        softline,
+
+                    
+")",
+
+                    
+]);
+
+                    
+
+
+                    
+case"symbol":
+
+                    
+return node.name;
+
+                    
+}
+
+                    
+
+
+                    
+thrownewError(`Unknown node type: ${node.type}`);
+
+                    
+}
+
+
+
+Check outprettier-python's printer
+[https://github.com/prettier/prettier-python/blob/034ba8a9551f3fa22cead41b323be0b28d06d13b/src/printer.js#L174]for
+some examples of what is possible.
+
+(OPTIONAL)EMBED ./prettier-plugins.txt
+
+A printer can have theembedmethod to print one language inside another. Examples
+of this are printing CSS-in-JS or fenced code blocks in Markdown. The signature
+is:
+
+
+                    
+functionembed(
+
+                    
+// Path to the current AST node
+
+                    
+  path: AstPath,
+
+                    
+// Current options
+
+                    
+  options: Options,
+
+                    
+):
+
+                    
+|((
+
+                    
+// Parses and prints the passed text using a different parser.
+
+                    
+// You should set `options.parser` to specify which parser to use.
+
+                    
+textToDoc:(text:string, options: Options)=>Promise<Doc>,
+
+                    
+// Prints the current node or its descendant node with the current printer
+
+                    
+print:(
+
+                    
+        selector?:string|number|Array<string|number>| AstPath,
+
+                    
+)=> Doc,
+
+                    
+// The following two arguments are passed for convenience.
+
+                    
+// They're the same `path` and `options` that are passed to `embed`.
+
+                    
+      path: AstPath,
+
+                    
+      options: Options,
+
+                    
+)=>Promise<Doc |undefined>| Doc |undefined)
+
+                    
+| Doc
+
+                    
+|undefined;
+
+
+
+Theembedmethod is similar to theprintmethod in that it maps AST nodes to docs,
+but unlikeprint, it has power to do async work by returning an async function.
+That function's first parameter, thetextToDocasync function, can be used to
+render a doc using a different plugin.
+
+If a function returned fromembedreturns a doc or a promise that resolves to a
+doc, that doc will be used in printing, and theprintmethod won’t be called for
+this node. It's also possible and, in rare situations, might be convenient to
+return a doc synchronously directly fromembed, howevertextToDocand
+theprintcallback aren’t available at that case. Return a function to get them.
+
+Ifembedreturnsundefined, or if a function it returned returnsundefinedor a
+promise that resolves toundefined, the node will be printed normally with
+theprintmethod. Same will happen if a returned function throws an error or
+returns a promise that rejects (e.g., if a parsing error has happened). Set
+thePRETTIER_DEBUGenvironment variable to a non-empty value if you want Prettier
+to rethrow these errors.
+
+For example, a plugin that has nodes with embedded JavaScript might have the
+followingembedmethod:
+
+
+                    
+functionembed(path, options){
+
+                    
+const node = path.node;
+
+                    
+if(node.type==="javascript"){
+
+                    
+returnasync(textToDoc)=>{
+
+                    
+return[
+
+                    
+"<script>",
+
+                    
+        hardline,
+
+                    
+awaittextToDoc(node.javaScriptCode,{parser:"babel"}),
+
+                    
+        hardline,
+
+                    
+"</script>",
+
+                    
+];
+
+                    
+};
+
+                    
+}
+
+                    
+}
+
+
+
+If the--embedded-language-formatting [./prettier-options.txt]option is set
+tooff, the embedding step is entirely skipped,embedisn’t called, and all nodes
+are printed with theprintmethod.
+
+(OPTIONAL)PREPROCESS ./prettier-plugins.txt
+
+Thepreprocessmethod can process the AST from the parser before passing it into
+theprintmethod.
+
+
+                    
+functionpreprocess(ast:AST, options: Options):AST|Promise<AST>;
+
+
+
+(OPTIONAL)GETVISITORKEYS ./prettier-plugins.txt
+
+This property might come in handy if the plugin uses comment attachment or
+embedded languages. These features traverse the AST iterating through all the
+own enumerable properties of each node starting from the root. If the AST
+hascycles [https://en.wikipedia.org/wiki/Cycle_(graph_theory)], such a traverse
+ends up in an infinite loop. Also, nodes might contain non-node objects (e.g.,
+location data), iterating through which is a waste of resources. To solve these
+issues, the printer can define a function to return property names that should
+be traversed.
+
+Its signature is:
+
+
+                    
+functiongetVisitorKeys(node, nonTraversableKeys: Set<string>):string[];
+
+
+
+The defaultgetVisitorKeys:
+
+
+                    
+functiongetVisitorKeys(node, nonTraversableKeys){
+
+                    
+returnObject.keys(node).filter((key)=>!nonTraversableKeys.has(key));
+
+                    
+}
+
+
+
+The second argumentnonTraversableKeysis a set of common keys and keys that
+prettier used internal.
+
+If you have full list of visitor keys
+
+
+                    
+const visitorKeys ={
+
+                    
+Program:["body"],
+
+                    
+Identifier:[],
+
+                    
+// ...
+
+                    
+};
+
+                    
+
+
+                    
+functiongetVisitorKeys(node /* , nonTraversableKeys*/){
+
+                    
+// Return `[]` for unknown node to prevent Prettier fallback to use `Object.keys()`
+
+                    
+return visitorKeys[node.type]??[];
+
+                    
+}
+
+
+
+If you only need exclude a small set of keys
+
+
+                    
+const ignoredKeys =newSet(["prev","next","range"]);
+
+                    
+
+
+                    
+functiongetVisitorKeys(node, nonTraversableKeys){
+
+                    
+returnObject.keys(node).filter(
+
+                    
+(key)=>!nonTraversableKeys.has(key)&&!ignoredKeys.has(key),
+
+                    
+);
+
+                    
+}
+
+
+
+(OPTIONAL)INSERTPRAGMA ./prettier-plugins.txt
+
+A plugin can implement how a pragma comment is inserted in the resulting code
+when the--insert-pragmaoption is used, in theinsertPragmafunction. Its signature
+is:
+
+
+                    
+functioninsertPragma(text:string):string;
+
+
+
+HANDLING COMMENTS IN A PRINTER ./prettier-plugins.txt
+
+Comments are often not part of a language's AST and present a challenge for
+pretty printers. A Prettier plugin can either print comments itself in
+itsprintfunction or rely on Prettier's comment algorithm.
+
+To use Prettier's comment algorithm, return an array of comment nodes in the AST
+root'scommentsproperty and implement bothcanAttachCommentandprintCommenton your
+printer. The parser'slocStartandlocEndfunctions must work on comment nodes as
+well as other AST nodes. Give each comment a stringvalueso Prettier can identify
+it in an error message if it goes unprinted.
+
+Prettier removescommentsfrom the AST root, then attaches each comment to a node
+based on its location. This mutates the AST. Prettier callsprintCommentto print
+leading and trailing comments around the node's output. Your printer is
+responsible for placing dangling comments.
+
+(OPTIONAL)GETCOMMENTCHILDNODES ./prettier-plugins.txt
+
+By default, Prettier searches all object properties (except for a few predefined
+ones) of each node recursively. This function can be provided to override that
+behavior. It has the signature:
+
+
+                    
+functiongetCommentChildNodes(
+
+                    
+// The node whose children should be returned.
+
+                    
+  node:AST,
+
+                    
+// Current options
+
+                    
+  options: object,
+
+                    
+):AST[]|undefined;
+
+
+
+Return[]if the node has no children orundefinedto fall back on the default
+behavior.
+
+
+(OPTIONAL)HASPRETTIERIGNORE ./prettier-plugins.txt
+
+
+                    
+functionhasPrettierIgnore(path: AstPath):boolean;
+
+
+
+Returns whether or not the AST node isprettier-ignored.
+
+
+(OPTIONAL)PRINTPRETTIERIGNORED ./prettier-plugins.txt
+
+If the AST node isprettier-ignored, Prettier will slice for the text for parsing
+without callingprintfunction by default, however plugin can also handle
+theprettier-ignored node print by adding this property.
+
+This property have the same signature as theprintproperty.
+
+First available in v3.7.0
+
+(OPTIONAL)PRINTCOMMENT ./prettier-plugins.txt
+
+Returns the Doc for a comment node when using Prettier's comment printing. It
+has the signature:
+
+
+                    
+functionprintComment(
+
+                    
+// Path to the current comment node
+
+                    
+  commentPath: AstPath,
+
+                    
+// Current options
+
+                    
+  options: object,
+
+                    
+): Doc;
+
+
+
+(OPTIONAL)CANATTACHCOMMENT ./prettier-plugins.txt
+
+
+                    
+functioncanAttachComment(node:AST, ancestors:T[]):boolean;
+
+
+
+This function is used for deciding whether a comment can be attached to a
+particular AST node. By default,allAST properties are traversed searching for
+nodes that comments can be attached to. This function is used to prevent
+comments from being attached to a particular node. A typical implementation
+looks like
+
+
+                    
+functioncanAttachComment(node,[parent]){
+
+                    
+return!(
+
+                    
+    node.type==="comment"||
+
+                    
+(parent?.type ==="shorthand-property"&&
+
+                    
+      parent.key=== node &&
+
+                    
+      parent.key!== parent.value)
+
+                    
+);
+
+                    
+}
+
+
+
+The second parameterancestorsfirst added in v3.7.0.
+
+(OPTIONAL)ISBLOCKCOMMENT ./prettier-plugins.txt
+
+
+                    
+functionisBlockComment(node:AST):boolean;
+
+
+
+Returns whether or not the AST node is a block comment.
+
+(OPTIONAL)HANDLECOMMENTS ./prettier-plugins.txt
+
+ThehandleCommentsobject contains three optional functions, each with signature
+
+
+                    
+(
+
+                    
+// The AST node corresponding to the comment
+
+                    
+  comment:AST,
+
+                    
+// The full source code text
+
+                    
+  text:string,
+
+                    
+// The global options object
+
+                    
+  options: object,
+
+                    
+// The AST
+
+                    
+  ast:AST,
+
+                    
+// Whether this comment is the last comment
+
+                    
+  isLastComment:boolean,
+
+                    
+)=>boolean;
+
+
+
+These functions override Prettier's default comment attachment. Returntrueafter
+manually attaching a comment, or returnfalseto let Prettier attach it.
+
+Prettier checks for line breaks around the comment, ignoring spaces and tabs and
+accounting for adjacent comments. It calls:
+
+ * ownLineif it finds a line break before the comment.
+ * endOfLineif it finds a line break after the comment but not before it.
+ * remainingotherwise, for example, for a block comment between two tokens on
+   the same line.
+
+When calling these functions, Prettier makes the nearby AST nodes available
+asenclosingNode,precedingNode, andfollowingNodeon the comment. Some or all of
+these may be absent, for example, when the file contains only comments.
+
+MANUALLY ATTACHING A COMMENT ./prettier-plugins.txt
+
+ThehandleCommentscallbacks are selected by the comment's position in the source
+text. When you attach a comment, choose how to print it relative to the target
+node:
+
+ * prettier.util.addLeadingComment(node, comment)attaches a comment to print
+   before the node.
+ * prettier.util.addTrailingComment(node, comment)attaches a comment to print
+   after the node.
+ * prettier.util.addDanglingComment(node, comment)attaches a comment whose
+   placement the node's printer must decide, such as a comment inside an empty
+   block.
+
+For example, anownLinecallback can attach a comment as a trailing comment of
+apunctuationnode (a node type made up for this example):
+
+
+                    
+import*as prettierfrom"prettier";
+
+                    
+
+
+                    
+functionownLine(comment, text, options, ast, isLastComment){
+
+                    
+const{ precedingNode }= comment;
+
+                    
+if(precedingNode?.type ==="punctuation"){
+
+                    
+return prettier.util.addTrailingComment(precedingNode, comment);
+
+                    
+}
+
+                    
+returnfalse;
+
+                    
+}
+
+
+
+warning
+
+prettier.util.add{Trailing,Leading,Dangling}Comment()returnsvoiduntil v3.10; if
+older versions of Prettier are supported, pleasereturn trueexplicitly after the
+function call.
+
+
+                          
+- return prettier.util.addTrailingComment(precedingNode, comment);
+
+                          
++ prettier.util.addTrailingComment(precedingNode, comment);
+
+                          
++ return true;
+
+
+
+Or
+
+
+                            
+- return prettier.util.addTrailingComment(precedingNode, comment);
+
+                            
++ return prettier.util.addTrailingComment(precedingNode, comment) ?? true;
+
+
+
+
+
+
+
+Nodes with comments are expected to have acommentsproperty containing an array
+of comments. Each comment is expected to have the following
+properties:leading,trailing,printed.
+
+The example above usesprettier.util.addTrailingComment, which automatically
+setscomment.leading/trailing/printedto appropriate values and adds the comment
+to the AST node'scommentsarray.
+
+PRINTING DANGLING COMMENTS ./prettier-plugins.txt
+
+When printing a node, handle its comments that have
+neitherleadingnortrailingset. Add each dangling comment's Doc where it belongs
+and setcomment.printed = true. For example, a printer for an empty block could
+reuse itsprintCommentfunction like this:
+
+
+                    
+import{ doc }from"prettier";
+
+                    
+
+
+                    
+const{ hardline, indent, join }= doc.builders;
+
+                    
+
+
+                    
+functionprintEmptyBlock(path, options){
+
+                    
+const dangling =[];
+
+                    
+if(path.node.comments){
+
+                    
+    path.each((commentPath)=>{
+
+                    
+const comment = commentPath.node;
+
+                    
+if(!comment.leading&&!comment.trailing){
+
+                    
+        comment.printed=true;
+
+                    
+        dangling.push(printComment(commentPath, options));
+
+                    
+}
+
+                    
+},"comments");
+
+                    
+}
+
+                    
+return dangling.length===0
+
+                    
+?"{}"
+
+                    
+:["{",indent([hardline,join(hardline, dangling)]), hardline,"}"];
+
+                    
+}
+
+
+
+The--debug-print-commentsCLI flag can help with debugging comment attachment
+issues. It prints a detailed list of comments, which includes information on how
+every comment was classified
+(ownLine/endOfLine/remaining,leading/trailing/dangling) and to which node it was
+attached. For Prettier’s built-in languages, this information is also available
+on the Playground (the 'show comments' checkbox in the Debug section).
+
+
+OPTIONS ./prettier-plugins.txt
+
+optionsis an object containing the custom options your plugin supports.
+
+Example:
+
+
+                    
+// ... plugin implementation
+
+                    
+
+
+                    
+exportconst options ={
+
+                    
+openingBraceNewLine:{
+
+                    
+type:"boolean",
+
+                    
+category:"Global",
+
+                    
+default:true,
+
+                    
+description:"Move open brace for code blocks onto new line.",
+
+                    
+},
+
+                    
+};
+
+
+
+
+DEFAULTOPTIONS ./prettier-plugins.txt
+
+If your plugin requires different default values for some of Prettier’s core
+options, you can specify them indefaultOptions:
+
+
+                    
+// ... plugin implementation
+
+                    
+
+
+                    
+exportconst defaultOptions ={
+
+                    
+tabWidth:4,
+
+                    
+};
+
+
+
+
+UTILITY FUNCTIONS ./prettier-plugins.txt
+
+prettier.utilprovides the following limited set of utility functions for
+plugins:
+
+
+                    
+import*as prettierfrom"prettier";
+
+                    
+
+
+                    
+const{ getStringWidth }= prettier.util;
+
+                    
+
+
+                    
+console.log(getStringWidth("prettier"));
+
+                    
+// -> 8
+
+
+
+
+                    
+typeQuote='"'|"'";
+
+                    
+typeSkipOptions={ backwards?:boolean};
+
+                    
+
+
+                    
+functiongetMaxContinuousCount(text:string, searchString:string):number;
+
+                    
+
+
+                    
+functiongetStringWidth(text:string):number;
+
+                    
+
+
+                    
+functiongetAlignmentSize(
+
+                    
+  text:string,
+
+                    
+  tabWidth:number,
+
+                    
+  startIndex?:number,
+
+                    
+):number;
+
+                    
+
+
+                    
+functiongetIndentSize(value:string, tabWidth:number):number;
+
+                    
+
+
+                    
+functionskip(
+
+                    
+  characters:string| RegExp,
+
+                    
+):(
+
+                    
+  text:string,
+
+                    
+  startIndex:number|false,
+
+                    
+  options?: SkipOptions,
+
+                    
+)=>number|false;
+
+                    
+
+
+                    
+functionskipWhitespace(
+
+                    
+  text:string,
+
+                    
+  startIndex:number|false,
+
+                    
+  options?: SkipOptions,
+
+                    
+):number|false;
+
+                    
+
+
+                    
+functionskipSpaces(
+
+                    
+  text:string,
+
+                    
+  startIndex:number|false,
+
+                    
+  options?: SkipOptions,
+
+                    
+):number|false;
+
+                    
+
+
+                    
+functionskipToLineEnd(
+
+                    
+  text:string,
+
+                    
+  startIndex:number|false,
+
+                    
+  options?: SkipOptions,
+
+                    
+):number|false;
+
+                    
+
+
+                    
+functionskipEverythingButNewLine(
+
+                    
+  text:string,
+
+                    
+  startIndex:number|false,
+
+                    
+  options?: SkipOptions,
+
+                    
+):number|false;
+
+                    
+
+
+                    
+functionskipInlineComment(
+
+                    
+  text:string,
+
+                    
+  startIndex:number|false,
+
+                    
+):number|false;
+
+                    
+
+
+                    
+functionskipTrailingComment(
+
+                    
+  text:string,
+
+                    
+  startIndex:number|false,
+
+                    
+):number|false;
+
+                    
+
+
+                    
+functionskipNewline(
+
+                    
+  text:string,
+
+                    
+  startIndex:number|false,
+
+                    
+  options?: SkipOptions,
+
+                    
+):number|false;
+
+                    
+
+
+                    
+functionhasNewline(
+
+                    
+  text:string,
+
+                    
+  startIndex:number,
+
+                    
+  options?: SkipOptions,
+
+                    
+):boolean;
+
+                    
+
+
+                    
+functionhasNewlineInRange(
+
+                    
+  text:string,
+
+                    
+  startIndex:number,
+
+                    
+  startIndex:number,
+
+                    
+):boolean;
+
+                    
+
+
+                    
+functionhasSpaces(
+
+                    
+  text:string,
+
+                    
+  startIndex:number,
+
+                    
+  options?: SkipOptions,
+
+                    
+):boolean;
+
+                    
+
+
+                    
+functiongetPreferredQuote(
+
+                    
+  text:string,
+
+                    
+  preferredQuoteOrPreferSingleQuote: Quote |boolean,
+
+                    
+): Quote;
+
+                    
+
+
+                    
+functionmakeString(
+
+                    
+  rawText:string,
+
+                    
+  enclosingQuote: Quote,
+
+                    
+  unescapeUnnecessaryEscapes?:boolean,
+
+                    
+):string;
+
+                    
+
+
+                    
+functiongetNextNonSpaceNonCommentCharacter(
+
+                    
+  text:string,
+
+                    
+  startIndex:number,
+
+                    
+):string;
+
+                    
+
+
+                    
+functiongetNextNonSpaceNonCommentCharacterIndex(
+
+                    
+  text:string,
+
+                    
+  startIndex:number,
+
+                    
+):number|false;
+
+                    
+
+
+                    
+functionisNextLineEmpty(text:string, startIndex:number):boolean;
+
+                    
+
+
+                    
+functionisPreviousLineEmpty(text:string, startIndex:number):boolean;
+
+
+
+
+TUTORIALS ./prettier-plugins.txt
+
+ * How to write a plugin for Prettier
+   [https://medium.com/@fvictorio/how-to-write-a-plugin-for-prettier-a0d98c845e70]:
+   Teaches you how to write a very basic Prettier plugin for TOML.
+
+
+TESTING PLUGINS ./prettier-plugins.txt
+
+Since plugins can be resolved using relative paths, when working on one you can
+do:
+
+
+                    
+import*as prettierfrom"prettier";
+
+                    
+
+
+                    
+const code ="(add 1 2)";
+
+                    
+await prettier.format(code,{
+
+                    
+parser:"lisp",
+
+                    
+plugins:["./index.js"],
+
+                    
+});
+
+
+
+This will resolve a plugin relative to the current working directory.
+
+Edit this page [https://github.com/prettier/prettier/edit/main/docs/plugins.md]
+
+Previous
+Pre-commit Hook
+[./prettier-precommit.txt]
+Next
+CLI
+[./prettier-cli.txt]
+ * Using Plugins [./prettier-plugins.txt]
+ * Official Plugins [./prettier-plugins.txt]
+ * Community Plugins [./prettier-plugins.txt]
+ * Developing Plugins [./prettier-plugins.txt]
+   * languages [./prettier-plugins.txt]
+   * parsers [./prettier-plugins.txt]
+   * printers [./prettier-plugins.txt]
+   * (optional)hasPrettierIgnore [./prettier-plugins.txt]
+   * (optional)printPrettierIgnored [./prettier-plugins.txt]
+   * options [./prettier-plugins.txt]
+   * defaultOptions [./prettier-plugins.txt]
+   * Utility functions [./prettier-plugins.txt]
+   * Tutorials [./prettier-plugins.txt]
+
+Testing Plugins [./prettier-plugins.txt]

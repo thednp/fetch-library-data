@@ -1,0 +1,1540 @@
+* 
+ * Guides
+ * Locators
+
+On this page
+
+
+LOCATORS
+
+
+INTRODUCTION ./playwright-locators.txt
+
+Locator [https://playwright.dev/docs/api/class-locator]s are the central piece
+of Playwright's auto-waiting and retry-ability. In a nutshell, locators
+represent a way to find element(s) on the page at any moment.
+
+
+QUICK GUIDE ./playwright-locators.txt
+
+These are the recommended built-in locators.
+
+ * page.getByRole() [./playwright-locators.txt]to locate by explicit and
+   implicit accessibility attributes.
+ * page.getByText() [./playwright-locators.txt]to locate by text content.
+ * page.getByLabel() [./playwright-locators.txt]to locate a form control by
+   associated label's text.
+ * page.getByPlaceholder() [./playwright-locators.txt]to locate an input by
+   placeholder.
+ * page.getByAltText() [./playwright-locators.txt]to locate an element, usually
+   image, by its text alternative.
+ * page.getByTitle() [./playwright-locators.txt]to locate an element by its
+   title attribute.
+ * page.getByTestId() [./playwright-locators.txt]to locate an element based on
+   itsdata-testidattribute (other attributes can be configured).
+
+
+                    
+await page.getByLabel('User Name').fill('John');
+
+                    
+
+
+                    
+await page.getByLabel('Password').fill('secret-password');
+
+                    
+
+
+                    
+await page.getByRole('button',{name:'Sign in'}).click();
+
+                    
+
+
+                    
+awaitexpect(page.getByText('Welcome, John!')).toBeVisible();
+
+
+
+
+LOCATING ELEMENTS ./playwright-locators.txt
+
+Playwright comes with multiple built-in locators. To make tests resilient, we
+recommend prioritizing user-facing attributes and explicit contracts such
+aspage.getByRole()
+[https://playwright.dev/docs/api/class-page#page-get-by-role].
+
+For example, consider the following DOM structure.
+
+http://localhost:3000
+
+Sign in
+
+
+                          
+<button>Sign in</button>
+
+
+
+Locate the element by its role ofbuttonwith name "Sign in".
+
+
+                    
+await page.getByRole('button',{name:'Sign in'}).click();
+
+
+
+note
+
+Use thecode generator [./playwright-codegen.txt]to generate a locator, and then
+edit it as you'd like.
+
+Every time a locator is used for an action, an up-to-date DOM element is located
+in the page. In the snippet below, the underlying DOM element will be located
+twice, once prior to every action. This means that if the DOM changes in between
+the calls due to re-render, the new element corresponding to the locator will be
+used.
+
+
+                    
+const locator = page.getByRole('button',{name:'Sign in'});
+
+                    
+
+
+                    
+await locator.hover();
+
+                    
+await locator.click();
+
+
+
+Note that all methods that create a locator, such aspage.getByLabel()
+[https://playwright.dev/docs/api/class-page#page-get-by-label], are also
+available on theLocator
+[https://playwright.dev/docs/api/class-locator]andFrameLocator
+[https://playwright.dev/docs/api/class-framelocator]classes, so you can chain
+them and iteratively narrow down your locator.
+
+
+                    
+const locator = page
+
+                    
+.frameLocator('#my-frame')
+
+                    
+.getByRole('button',{name:'Sign in'});
+
+                    
+
+
+                    
+await locator.click();
+
+
+
+
+LOCATE BY ROLE ./playwright-locators.txt
+
+Thepage.getByRole()
+[https://playwright.dev/docs/api/class-page#page-get-by-role]locator reflects
+how users and assistive technology perceive the page, for example whether some
+element is a button or a checkbox. When locating by role, you should usually
+pass the accessible name as well, so that the locator pinpoints the exact
+element.
+
+For example, consider the following DOM structure.
+
+http://localhost:3000
+
+
+
+SIGN UP
+
+Subscribe
+
+
+Submit
+
+
+                          
+<h3>Sign up</h3>
+
+                          
+<label>
+
+                          
+<inputtype="checkbox"/> Subscribe
+
+                          
+</label>
+
+                          
+<br/>
+
+                          
+<button>Submit</button>
+
+
+
+You can locate each element by its implicit role:
+
+
+                    
+awaitexpect(page.getByRole('heading',{name:'Sign up'})).toBeVisible();
+
+                    
+
+
+                    
+await page.getByRole('checkbox',{name:'Subscribe'}).check();
+
+                    
+
+
+                    
+await page.getByRole('button',{name:/submit/i}).click();
+
+
+
+Role locators includebuttons, checkboxes, headings, links, lists, tables, and
+many more [https://www.w3.org/TR/html-aria/#docconformance]and follow W3C
+specifications forARIA role [https://www.w3.org/TR/wai-aria-1.2/#roles],ARIA
+attributes [https://www.w3.org/TR/wai-aria-1.2/#aria-attributes]andaccessible
+name [https://w3c.github.io/accname/#dfn-accessible-name]. Note that many html
+elements like<button>have animplicitly defined role
+[https://w3c.github.io/html-aam/#html-element-role-mappings]that is recognized
+by the role locator.
+
+Note that role locatorsdo not replaceaccessibility audits and conformance tests,
+but rather give early feedback about the ARIA guidelines.
+
+When to use role locators
+
+We recommend prioritizing role locators to locate elements, as it is the closest
+way to how users and assistive technology perceive the page.
+
+
+LOCATE BY LABEL ./playwright-locators.txt
+
+Most form controls usually have dedicated labels that could be conveniently used
+to interact with the form. In this case, you can locate the control by its
+associated label usingpage.getByLabel()
+[https://playwright.dev/docs/api/class-page#page-get-by-label].
+
+For example, consider the following DOM structure.
+
+http://localhost:3000
+
+Password
+
+
+                          
+<label>Password <inputtype="password"/></label>
+
+                          
+
+
+
+
+You can fill the input after locating it by the label text:
+
+
+                    
+await page.getByLabel('Password').fill('secret');
+
+
+
+When to use label locators
+
+Use this locator when locating form fields.
+
+
+LOCATE BY PLACEHOLDER ./playwright-locators.txt
+
+Inputs may have a placeholder attribute to hint to the user what value should be
+entered. You can locate such an input usingpage.getByPlaceholder()
+[https://playwright.dev/docs/api/class-page#page-get-by-placeholder].
+
+For example, consider the following DOM structure.
+
+http://localhost:3000
+
+
+
+                          
+<inputtype="email"placeholder="name@example.com"/>
+
+
+
+You can fill the input after locating it by the placeholder text:
+
+
+                    
+await page
+
+                    
+.getByPlaceholder('name@example.com')
+
+                    
+.fill('playwright@microsoft.com');
+
+
+
+When to use placeholder locators
+
+Use this locator when locating form elements that do not have labels but do have
+placeholder texts.
+
+
+LOCATE BY TEXT ./playwright-locators.txt
+
+Find an element by the text it contains. You can match by a substring, exact
+string, or a regular expression when usingpage.getByText()
+[https://playwright.dev/docs/api/class-page#page-get-by-text].
+
+For example, consider the following DOM structure.
+
+http://localhost:3000
+
+Welcome, John
+
+
+                          
+<span>Welcome, John</span>
+
+
+
+You can locate the element by the text it contains:
+
+
+                    
+awaitexpect(page.getByText('Welcome, John')).toBeVisible();
+
+
+
+Set an exact match:
+
+
+                    
+awaitexpect(page.getByText('Welcome, John',{exact:true})).toBeVisible();
+
+
+
+Match with a regular expression:
+
+
+                    
+awaitexpect(page.getByText(/welcome, [A-Za-z]+$/i)).toBeVisible();
+
+
+
+note
+
+Matching by text always normalizes whitespace, even with exact match. For
+example, it turns multiple spaces into one, turns line breaks into spaces and
+ignores leading and trailing whitespace.
+
+When to use text locators
+
+We recommend using text locators to find non interactive elements
+likediv,span,p, etc. For interactive elements likebutton,a,input, etc. userole
+locators [./playwright-locators.txt].
+
+You can alsofilter by text [./playwright-locators.txt]which can be useful when
+trying to find a particular item in a list.
+
+
+LOCATE BY ALT TEXT ./playwright-locators.txt
+
+All images should have analtattribute that describes the image. You can locate
+an image based on the text alternative usingpage.getByAltText()
+[https://playwright.dev/docs/api/class-page#page-get-by-alt-text].
+
+For example, consider the following DOM structure.
+
+http://localhost:3000
+
+
+
+                          
+<imgalt="playwright logo"src="/img/playwright-logo.svg"width="100"/>
+
+
+
+You can click on the image after locating it by the text alternative:
+
+
+                    
+await page.getByAltText('playwright logo').click();
+
+
+
+When to use alt locators
+
+Use this locator when your element supports alt text such asimgandareaelements.
+
+
+LOCATE BY TITLE ./playwright-locators.txt
+
+Locate an element with a matching title attribute usingpage.getByTitle()
+[https://playwright.dev/docs/api/class-page#page-get-by-title].
+
+For example, consider the following DOM structure.
+
+http://localhost:3000
+
+25 issues
+
+
+                          
+<spantitle='Issues count'>25 issues</span>
+
+
+
+You can check the issues count after locating it by the title text:
+
+
+                    
+awaitexpect(page.getByTitle('Issues count')).toHaveText('25 issues');
+
+
+
+When to use title locators
+
+Use this locator when your element has thetitleattribute.
+
+
+LOCATE BY TEST ID ./playwright-locators.txt
+
+Testing by test ids is the most resilient way of testing as even if your text or
+role of the attribute changes, the test will still pass. QA's and developers
+should define explicit test ids and query them withpage.getByTestId()
+[https://playwright.dev/docs/api/class-page#page-get-by-test-id]. However
+testing by test ids is not user facing. If the role or text value is important
+to you then consider using user facing locators such asrole
+[./playwright-locators.txt]andtext locators [./playwright-locators.txt].
+
+For example, consider the following DOM structure.
+
+http://localhost:3000
+
+Itinéraire
+
+
+                          
+<buttondata-testid="directions">Itinéraire</button>
+
+
+
+You can locate the element by its test id:
+
+
+                    
+await page.getByTestId('directions').click();
+
+
+
+When to use testid locators
+
+You can also use test ids when you choose to use the test id methodology or when
+you can't locate byrole [./playwright-locators.txt]ortext
+[./playwright-locators.txt].
+
+SET A CUSTOM TEST ID ATTRIBUTE ./playwright-locators.txt
+
+By default,page.getByTestId()
+[https://playwright.dev/docs/api/class-page#page-get-by-test-id]will locate
+elements based on thedata-testidattribute, but you can configure it in your test
+config or by callingselectors.setTestIdAttribute()
+[https://playwright.dev/docs/api/class-selectors#selectors-set-test-id-attribute].
+
+Set the test id to use a custom data attribute for your tests.
+
+playwright.config.ts
+
+
+                    
+import{ defineConfig }from'@playwright/test';
+
+                    
+
+
+                    
+exportdefaultdefineConfig({
+
+                    
+use:{
+
+                    
+testIdAttribute:'data-pw'
+
+                    
+}
+
+                    
+});
+
+
+
+In your html you can now usedata-pwas your test id instead of the
+defaultdata-testid.
+
+http://localhost:3000
+
+Itinéraire
+
+
+                          
+<buttondata-pw="directions">Itinéraire</button>
+
+
+
+And then locate the element as you would normally do:
+
+
+                    
+await page.getByTestId('directions').click();
+
+
+
+
+LOCATE BY CSS OR XPATH ./playwright-locators.txt
+
+If you absolutely must use CSS or XPath locators, you can usepage.locator()
+[https://playwright.dev/docs/api/class-page#page-locator]to create a locator
+that takes a selector describing how to find an element in the page. Playwright
+supports CSS and XPath selectors, and auto-detects them if you
+omitcss=orxpath=prefix.
+
+
+                    
+await page.locator('css=button').click();
+
+                    
+await page.locator('xpath=//button').click();
+
+                    
+
+
+                    
+await page.locator('button').click();
+
+                    
+await page.locator('//button').click();
+
+
+
+XPath and CSS selectors can be tied to the DOM structure or implementation.
+These selectors can break when the DOM structure changes. Long CSS or XPath
+chains below are an example of abad practicethat leads to unstable tests:
+
+
+                    
+await page.locator(
+
+                    
+'#tsf > div:nth-child(2) > div.A8SBwf > div.RNNXgb > div > div.a4bIc > input'
+
+                    
+).click();
+
+                    
+
+
+                    
+await page
+
+                    
+.locator('//*[@id="tsf"]/div[2]/div[1]/div[1]/div/div[2]/input')
+
+                    
+.click();
+
+
+
+When to use this
+
+CSS and XPath are not recommended as the DOM can often change leading to non
+resilient tests. Instead, try to come up with a locator that is close to how the
+user perceives the page such asrole locators [./playwright-locators.txt]ordefine
+an explicit testing contract [./playwright-locators.txt]using test ids.
+
+
+LOCATE IN SHADOW DOM ./playwright-locators.txt
+
+All locators in Playwrightby defaultwork with elements in Shadow DOM. The
+exceptions are:
+
+ * Locating by XPath does not pierce shadow roots.
+ * Closed-mode shadow roots
+   [https://developer.mozilla.org/en-US/docs/Web/API/Element/attachShadow#parameters]are
+   not supported.
+
+Consider the following example with a custom web component:
+
+
+                    
+<x-detailsrole=buttonaria-expanded=truearia-controls=inner-details>
+
+                    
+<div>Title</div>
+
+                    
+  #shadow-root
+
+                    
+<divid=inner-details>Details</div>
+
+                    
+</x-details>
+
+
+
+You can locate in the same way as if the shadow root was not present at all.
+
+To click<div>Details</div>:
+
+
+                    
+await page.getByText('Details').click();
+
+
+
+
+                    
+<x-detailsrole=buttonaria-expanded=truearia-controls=inner-details>
+
+                    
+<div>Title</div>
+
+                    
+  #shadow-root
+
+                    
+<divid=inner-details>Details</div>
+
+                    
+</x-details>
+
+
+
+To click<x-details>:
+
+
+                    
+await page.locator('x-details',{hasText:'Details'}).click();
+
+
+
+
+                    
+<x-detailsrole=buttonaria-expanded=truearia-controls=inner-details>
+
+                    
+<div>Title</div>
+
+                    
+  #shadow-root
+
+                    
+<divid=inner-details>Details</div>
+
+                    
+</x-details>
+
+
+
+To ensure that<x-details>contains the text "Details":
+
+
+                    
+awaitexpect(page.locator('x-details')).toContainText('Details');
+
+
+
+
+FILTERING LOCATORS ./playwright-locators.txt
+
+Consider the following DOM structure where we want to click on the buy button of
+the second product card. We have a few options in order to filter the locators
+to get the right one.
+
+http://localhost:3000
+
+
+
+ * PRODUCT 1
+   
+   Add to cart
+
+
+ * PRODUCT 2
+   
+   Add to cart
+
+
+                          
+<ul>
+
+                          
+<li>
+
+                          
+<h3>Product 1</h3>
+
+                          
+<button>Add to cart</button>
+
+                          
+</li>
+
+                          
+<li>
+
+                          
+<h3>Product 2</h3>
+
+                          
+<button>Add to cart</button>
+
+                          
+</li>
+
+                          
+</ul>
+
+
+
+
+FILTER BY TEXT ./playwright-locators.txt
+
+Locators can be filtered by text with thelocator.filter()
+[https://playwright.dev/docs/api/class-locator#locator-filter]method. It will
+search for a particular string somewhere inside the element, possibly in a
+descendant element, case-insensitively. You can also pass a regular expression.
+
+
+                    
+await page
+
+                    
+.getByRole('listitem')
+
+                    
+.filter({hasText:'Product 2'})
+
+                    
+.getByRole('button',{name:'Add to cart'})
+
+                    
+.click();
+
+
+
+Use a regular expression:
+
+
+                    
+await page
+
+                    
+.getByRole('listitem')
+
+                    
+.filter({hasText:/Product 2/})
+
+                    
+.getByRole('button',{name:'Add to cart'})
+
+                    
+.click();
+
+
+
+
+FILTER BY NOT HAVING TEXT ./playwright-locators.txt
+
+Alternatively, filter bynot havingtext:
+
+
+                    
+// 5 in-stock items
+
+                    
+awaitexpect(page.getByRole('listitem').filter({hasNotText:'Out of stock'})).toHaveCount(5);
+
+
+
+
+FILTER BY CHILD/DESCENDANT ./playwright-locators.txt
+
+Locators support an option to only select elements that have or have not a
+descendant matching another locator. You can therefore filter by any other
+locator such as alocator.getByRole()
+[https://playwright.dev/docs/api/class-locator#locator-get-by-role],locator.getByTestId()
+[https://playwright.dev/docs/api/class-locator#locator-get-by-test-id],locator.getByText()
+[https://playwright.dev/docs/api/class-locator#locator-get-by-text]etc.
+
+http://localhost:3000
+
+
+
+ * PRODUCT 1
+   
+   Add to cart
+
+
+ * PRODUCT 2
+   
+   Add to cart
+
+
+                          
+<ul>
+
+                          
+<li>
+
+                          
+<h3>Product 1</h3>
+
+                          
+<button>Add to cart</button>
+
+                          
+</li>
+
+                          
+<li>
+
+                          
+<h3>Product 2</h3>
+
+                          
+<button>Add to cart</button>
+
+                          
+</li>
+
+                          
+</ul>
+
+
+
+
+                    
+await page
+
+                    
+.getByRole('listitem')
+
+                    
+.filter({has: page.getByRole('heading',{name:'Product 2'})})
+
+                    
+.getByRole('button',{name:'Add to cart'})
+
+                    
+.click();
+
+
+
+We can also assert the product card to make sure there is only one:
+
+
+                    
+awaitexpect(page
+
+                    
+.getByRole('listitem')
+
+                    
+.filter({has: page.getByRole('heading',{name:'Product 2'})}))
+
+                    
+.toHaveCount(1);
+
+
+
+The filtering locatormust be relativeto the original locator and is queried
+starting with the original locator match, not the document root. Therefore, the
+following will not work, because the filtering locator starts matching from
+the<ul>list element that is outside of the<li>list item matched by the original
+locator:
+
+
+                    
+// ✖ WRONG
+
+                    
+awaitexpect(page
+
+                    
+.getByRole('listitem')
+
+                    
+.filter({has: page.getByRole('list').getByText('Product 2')}))
+
+                    
+.toHaveCount(1);
+
+
+
+
+FILTER BY NOT HAVING CHILD/DESCENDANT ./playwright-locators.txt
+
+We can also filter bynot havinga matching element inside.
+
+
+                    
+awaitexpect(page
+
+                    
+.getByRole('listitem')
+
+                    
+.filter({hasNot: page.getByText('Product 2')}))
+
+                    
+.toHaveCount(1);
+
+
+
+Note that the inner locator is matched starting from the outer one, not from the
+document root.
+
+
+LOCATOR OPERATORS ./playwright-locators.txt
+
+
+MATCHING INSIDE A LOCATOR ./playwright-locators.txt
+
+You can chain methods that create a locator, likepage.getByText()
+[https://playwright.dev/docs/api/class-page#page-get-by-text]orlocator.getByRole()
+[https://playwright.dev/docs/api/class-locator#locator-get-by-role], to narrow
+down the search to a particular part of the page.
+
+In this example we first create a locator called product by locating its role
+oflistitem. We then filter by text. We can use the product locator again to get
+by role of button and click it and then use an assertion to make sure there is
+only one product with the text "Product 2".
+
+
+                    
+const product = page.getByRole('listitem').filter({hasText:'Product 2'});
+
+                    
+
+
+                    
+await product.getByRole('button',{name:'Add to cart'}).click();
+
+                    
+
+
+                    
+awaitexpect(product).toHaveCount(1);
+
+
+
+You can also combine two locators withlocator.within()
+[https://playwright.dev/docs/api/class-locator#locator-within], for example to
+find a "Save" button inside a particular dialog:
+
+
+                    
+const saveButton = page.getByRole('button',{name:'Save'});
+
+                    
+// ...
+
+                    
+const dialog = page.getByTestId('settings-dialog');
+
+                    
+await saveButton.within(dialog).click();
+
+
+
+
+MATCHING TWO LOCATORS SIMULTANEOUSLY ./playwright-locators.txt
+
+Methodlocator.and()
+[https://playwright.dev/docs/api/class-locator#locator-and]narrows down an
+existing locator by matching an additional locator. For example, you can
+combinepage.getByRole()
+[https://playwright.dev/docs/api/class-page#page-get-by-role]andpage.getByTitle()
+[https://playwright.dev/docs/api/class-page#page-get-by-title]to match by both
+role and title.
+
+
+                    
+const button = page.getByRole('button').and(page.getByTitle('Subscribe'));
+
+
+
+
+MATCHING ONE OF THE TWO ALTERNATIVE LOCATORS ./playwright-locators.txt
+
+If you'd like to target one of the two or more elements, and you don't know
+which one it will be, uselocator.or()
+[https://playwright.dev/docs/api/class-locator#locator-or]to create a locator
+that matches any one or both of the alternatives.
+
+For example, consider a scenario where you'd like to click on a "New email"
+button, but sometimes a security settings dialog shows up instead. In this case,
+you can wait for either a "New email" button, or a dialog and act accordingly.
+
+note
+
+If both "New email" button and security dialog appear on screen, the "or"
+locator will match both of them, possibly throwing the"strict mode violation"
+error [./playwright-locators.txt]. In this case, you can uselocator.first()
+[https://playwright.dev/docs/api/class-locator#locator-first]to only match one
+of them.
+
+
+                    
+const newEmail = page.getByRole('button',{name:'New'});
+
+                    
+const dialog = page.getByText('Confirm security settings');
+
+                    
+awaitexpect(newEmail.or(dialog).first()).toBeVisible();
+
+                    
+if(await dialog.isVisible())
+
+                    
+await page.getByRole('button',{name:'Dismiss'}).click();
+
+                    
+await newEmail.click();
+
+
+
+
+MATCHING ONLY VISIBLE ELEMENTS ./playwright-locators.txt
+
+note
+
+It's usually better to find amore reliable way [./playwright-locators.txt]to
+uniquely identify the element instead of checking the visibility.
+
+Consider a page with two buttons, the first invisible and the secondvisible
+[./playwright-actionability.txt].
+
+
+                    
+<buttonstyle='display: none'>Invisible</button>
+
+                    
+<button>Visible</button>
+
+
+
+ * This will find both buttons and throw astrictness
+   [./playwright-locators.txt]violation error:
+   
+   
+                           
+   await page.locator('button').click();
+   
+   
+
+ * This will only find a second button, because it is visible, and then click
+   it.
+   
+   
+                           
+   await page.locator('button').visible().click();
+   
+   
+
+To match invisible elements instead, uselocator.filter()
+[https://playwright.dev/docs/api/class-locator#locator-filter]with thevisible
+[https://playwright.dev/docs/api/class-locator#locator-filter-option-visible]option
+set tofalse.
+
+
+LISTS ./playwright-locators.txt
+
+
+COUNT ITEMS IN A LIST ./playwright-locators.txt
+
+You can assert locators in order to count the items in a list.
+
+For example, consider the following DOM structure:
+
+http://localhost:3000
+
+ * apple
+ * banana
+ * orange
+
+
+                          
+<ul>
+
+                          
+<li>apple</li>
+
+                          
+<li>banana</li>
+
+                          
+<li>orange</li>
+
+                          
+</ul>
+
+
+
+Use the count assertion to ensure that the list has 3 items.
+
+
+                    
+awaitexpect(page.getByRole('listitem')).toHaveCount(3);
+
+
+
+
+ASSERT ALL TEXT IN A LIST ./playwright-locators.txt
+
+You can assert locators in order to find all the text in a list.
+
+For example, consider the following DOM structure:
+
+http://localhost:3000
+
+ * apple
+ * banana
+ * orange
+
+
+                          
+<ul>
+
+                          
+<li>apple</li>
+
+                          
+<li>banana</li>
+
+                          
+<li>orange</li>
+
+                          
+</ul>
+
+
+
+Useexpect(locator).toHaveText()
+[https://playwright.dev/docs/api/class-locatorassertions#locator-assertions-to-have-text]to
+ensure that the list has the text "apple", "banana" and "orange".
+
+
+                    
+awaitexpect(page
+
+                    
+.getByRole('listitem'))
+
+                    
+.toHaveText(['apple','banana','orange']);
+
+
+
+
+GET A SPECIFIC ITEM ./playwright-locators.txt
+
+There are many ways to get a specific item in a list.
+
+GET BY TEXT ./playwright-locators.txt
+
+Use thepage.getByText()
+[https://playwright.dev/docs/api/class-page#page-get-by-text]method to locate an
+element in a list by its text content and then click on it.
+
+For example, consider the following DOM structure:
+
+http://localhost:3000
+
+ * apple
+ * banana
+ * orange
+
+
+                          
+<ul>
+
+                          
+<li>apple</li>
+
+                          
+<li>banana</li>
+
+                          
+<li>orange</li>
+
+                          
+</ul>
+
+
+
+Locate an item by its text content and click it.
+
+
+                    
+await page.getByText('orange').click();
+
+
+
+FILTER BY TEXT ./playwright-locators.txt
+
+Use thelocator.filter()
+[https://playwright.dev/docs/api/class-locator#locator-filter]to locate a
+specific item in a list.
+
+For example, consider the following DOM structure:
+
+http://localhost:3000
+
+ * apple
+ * banana
+ * orange
+
+
+                          
+<ul>
+
+                          
+<li>apple</li>
+
+                          
+<li>banana</li>
+
+                          
+<li>orange</li>
+
+                          
+</ul>
+
+
+
+Locate an item by the role of "listitem" and then filter by the text of "orange"
+and then click it.
+
+
+                    
+await page
+
+                    
+.getByRole('listitem')
+
+                    
+.filter({hasText:'orange'})
+
+                    
+.click();
+
+
+
+GET BY TEST ID ./playwright-locators.txt
+
+Use thepage.getByTestId()
+[https://playwright.dev/docs/api/class-page#page-get-by-test-id]method to locate
+an element in a list. You may need to modify the html and add a test id if you
+don't already have a test id.
+
+For example, consider the following DOM structure:
+
+http://localhost:3000
+
+ * apple
+ * banana
+ * orange
+
+
+                          
+<ul>
+
+                          
+<lidata-testid='apple'>apple</li>
+
+                          
+<lidata-testid='banana'>banana</li>
+
+                          
+<lidata-testid='orange'>orange</li>
+
+                          
+</ul>
+
+
+
+Locate an item by its test id of "orange" and then click it.
+
+
+                    
+await page.getByTestId('orange').click();
+
+
+
+GET BY NTH ITEM ./playwright-locators.txt
+
+If you have a list of identical elements, and the only way to distinguish
+between them is the order, you can choose a specific element from a list
+withlocator.first()
+[https://playwright.dev/docs/api/class-locator#locator-first],locator.last()
+[https://playwright.dev/docs/api/class-locator#locator-last]orlocator.nth()
+[https://playwright.dev/docs/api/class-locator#locator-nth].
+
+
+                    
+const banana =await page.getByRole('listitem').nth(1);
+
+
+
+However, use this method with caution. Often times, the page might change, and
+the locator will point to a completely different element from the one you
+expected. Instead, try to come up with a unique locator that will pass
+thestrictness criteria [./playwright-locators.txt].
+
+
+CHAINING FILTERS ./playwright-locators.txt
+
+When you have elements with various similarities, you can use
+thelocator.filter()
+[https://playwright.dev/docs/api/class-locator#locator-filter]method to select
+the right one. You can also chain multiple filters to narrow down the selection.
+
+For example, consider the following DOM structure:
+
+http://localhost:3000
+
+ * John
+   Say hello
+ * Mary
+   Say hello
+ * John
+   Say goodbye
+ * Mary
+   Say goodbye
+
+
+                          
+<ul>
+
+                          
+<li>
+
+                          
+<div>John</div>
+
+                          
+<div><button>Say hello</button></div>
+
+                          
+</li>
+
+                          
+<li>
+
+                          
+<div>Mary</div>
+
+                          
+<div><button>Say hello</button></div>
+
+                          
+</li>
+
+                          
+<li>
+
+                          
+<div>John</div>
+
+                          
+<div><button>Say goodbye</button></div>
+
+                          
+</li>
+
+                          
+<li>
+
+                          
+<div>Mary</div>
+
+                          
+<div><button>Say goodbye</button></div>
+
+                          
+</li>
+
+                          
+</ul>
+
+
+
+To take a screenshot of the row with "Mary" and "Say goodbye":
+
+
+                    
+const rowLocator = page.getByRole('listitem');
+
+                    
+
+
+                    
+await rowLocator
+
+                    
+.filter({hasText:'Mary'})
+
+                    
+.filter({has: page.getByRole('button',{name:'Say goodbye'})})
+
+                    
+.screenshot({path:'screenshot.png'});
+
+
+
+You should now have a "screenshot.png" file in your project's root directory.
+
+
+RARE USE CASES ./playwright-locators.txt
+
+DO SOMETHING WITH EACH ELEMENT IN THE LIST ./playwright-locators.txt
+
+Iterate elements:
+
+
+                    
+for(const row ofawait page.getByRole('listitem').all())
+
+                    
+console.log(await row.textContent());
+
+
+
+Iterate using regular for loop:
+
+
+                    
+const rows = page.getByRole('listitem');
+
+                    
+const count =await rows.count();
+
+                    
+for(let i =0; i < count;++i)
+
+                    
+console.log(await rows.nth(i).textContent());
+
+
+
+EVALUATE IN THE PAGE ./playwright-locators.txt
+
+The code insidelocator.evaluateAll()
+[https://playwright.dev/docs/api/class-locator#locator-evaluate-all]runs in the
+page, you can call any DOM apis there.
+
+
+                    
+const rows = page.getByRole('listitem');
+
+                    
+const texts =await rows.evaluateAll(
+
+                    
+list=> list.map(element=> element.textContent));
+
+
+
+
+STRICTNESS ./playwright-locators.txt
+
+Locators are strict. This means that all operations on locators that imply some
+target DOM element will throw an exception if more than one element matches. For
+example, the following call throws if there are several buttons in the DOM:
+
+THROWS AN ERROR IF MORE THAN ONE ./playwright-locators.txt
+
+
+                    
+await page.getByRole('button').click();
+
+
+
+On the other hand, Playwright understands when you perform a multiple-element
+operation, so the following call works perfectly fine when the locator resolves
+to multiple elements.
+
+WORKS FINE WITH MULTIPLE ELEMENTS ./playwright-locators.txt
+
+
+                    
+await page.getByRole('button').count();
+
+
+
+You can explicitly opt-out from strictness check by telling Playwright which
+element to use when multiple elements match, throughlocator.first()
+[https://playwright.dev/docs/api/class-locator#locator-first],locator.last()
+[https://playwright.dev/docs/api/class-locator#locator-last], andlocator.nth()
+[https://playwright.dev/docs/api/class-locator#locator-nth]. These methods
+arenot recommendedbecause when your page changes, Playwright may click on an
+element you did not intend. Instead, follow best practices above to create a
+locator that uniquely identifies the target element.
+
+
+MORE LOCATORS ./playwright-locators.txt
+
+For less commonly used locators, look at theother locators
+[./playwright-other-locators.txt]guide.
+
+Previous
+Isolation
+[./playwright-browser-contexts.txt]
+Next
+Mock APIs
+[./playwright-mock.txt]
+ * Introduction [./playwright-locators.txt]
+   * Quick Guide [./playwright-locators.txt]
+ * Locating elements [./playwright-locators.txt]
+   * Locate by role [./playwright-locators.txt]
+   * Locate by label [./playwright-locators.txt]
+   * Locate by placeholder [./playwright-locators.txt]
+   * Locate by text [./playwright-locators.txt]
+   * Locate by alt text [./playwright-locators.txt]
+   * Locate by title [./playwright-locators.txt]
+   * Locate by test id [./playwright-locators.txt]
+   * Locate by CSS or XPath [./playwright-locators.txt]
+
+Locate in Shadow DOM [./playwright-locators.txt] Filtering Locators
+[./playwright-locators.txt]
+* Filter by text [./playwright-locators.txt]
+* Filter by not having text [./playwright-locators.txt]
+* Filter by child/descendant [./playwright-locators.txt]
+* Filter by not having child/descendant [./playwright-locators.txt]
+Locator operators [./playwright-locators.txt]
+* Matching inside a locator [./playwright-locators.txt]
+* Matching two locators simultaneously [./playwright-locators.txt]
+* Matching one of the two alternative locators [./playwright-locators.txt]
+* Matching only visible elements [./playwright-locators.txt]
+Lists [./playwright-locators.txt]
+* Count items in a list [./playwright-locators.txt]
+* Assert all text in a list [./playwright-locators.txt]
+* Get a specific item [./playwright-locators.txt]
+* Chaining filters [./playwright-locators.txt]
+* Rare use cases [./playwright-locators.txt]
+Strictness [./playwright-locators.txt] More Locators [./playwright-locators.txt]

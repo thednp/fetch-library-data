@@ -1,0 +1,851 @@
+Was this page helpful?
+
+
+ * Get Started
+   * TS for the New Programmer [./typescript-typescript-from-scratch.txt]
+   * TypeScript for JS Programmers [./typescript-typescript-in-5-minutes.txt]
+   * TS for Java/C# Programmers [./typescript-typescript-in-5-minutes-oop.txt]
+   * TS for Functional Programmers
+     [./typescript-typescript-in-5-minutes-func.txt]
+   * TypeScript Tooling in 5 minutes
+     [./typescript-typescript-tooling-in-5-minutes.txt]
+ * Handbook
+   * The TypeScript Handbook [./typescript-intro.txt]
+   * The Basics [./typescript-basic-types.txt]
+   * Everyday Types [./typescript-everyday-types.txt]
+   * Narrowing [./typescript-narrowing.txt]
+   * More on Functions [./typescript-functions.txt]
+   * Object Types [./typescript-objects.txt]
+   * Type Manipulation
+     * Creating Types from Types [./typescript-types-from-types.txt]
+     * Generics [./typescript-generics.txt]
+     * Keyof Type Operator [./typescript-keyof-types.txt]
+     * Typeof Type Operator [./typescript-typeof-types.txt]
+     * Indexed Access Types [./typescript-indexed-access-types.txt]
+     * Conditional Types [./typescript-conditional-types.txt]
+     * Mapped Types [./typescript-mapped-types.txt]
+     * Template Literal Types [./typescript-template-literal-types.txt]
+   * Classes [./typescript-classes.txt]
+   * Modules [./typescript-modules.txt]
+ * Reference
+   * Utility Types [./typescript-utility-types.txt]
+   * Cheat Sheets [./typescript-cheatsheets.txt]
+   * Decorators [./typescript-decorators.txt]
+   * Declaration Merging [./typescript-declaration-merging.txt]
+   * Enums [./typescript-enums.txt]
+   * Iterators and Generators [./typescript-iterators-and-generators.txt]
+   * JSX [./typescript-jsx.txt]
+   * Mixins [./typescript-mixins.txt]
+   * Namespaces [./typescript-namespaces.txt]
+   * Namespaces and Modules [./typescript-namespaces-and-modules.txt]
+   * Symbols [./typescript-symbols.txt]
+   * Triple-Slash Directives [./typescript-triple-slash-directives.txt]
+   * Type Compatibility [./typescript-type-compatibility.txt]
+   * Type Inference [./typescript-type-inference.txt]
+   * Variable Declaration [./typescript-variable-declarations.txt]
+ * Modules Reference
+   * Introduction [./typescript-introduction.txt]
+   * Theory [./typescript-theory.txt]
+   * Guides
+     * Choosing Compiler Options [./typescript-choosing-compiler-options.txt]
+   * Reference [./typescript-reference.txt]
+   * Appendices
+     * ESM/CJS Interoperability [./typescript-esm-cjs-interop.txt]
+ * Tutorials
+   * ASP.NET Core [./typescript-asp-net-core.txt]
+   * Gulp [./typescript-gulp.txt]
+   * DOM Manipulation [./typescript-dom-manipulation.txt]
+   * Migrating from JavaScript [./typescript-migrating-from-javascript.txt]
+   * Using Babel with TypeScript [./typescript-babel-with-typescript.txt]
+ * What's New
+   * TypeScript 6.0
+     [https://www.typescriptlang.org/docs/handbook/release-notes/typescript-6-0.html]
+   * TypeScript 5.9
+     [https://www.typescriptlang.org/docs/handbook/release-notes/typescript-5-9.html]
+   * TypeScript 5.8
+     [https://www.typescriptlang.org/docs/handbook/release-notes/typescript-5-8.html]
+   * TypeScript 5.7
+     [https://www.typescriptlang.org/docs/handbook/release-notes/typescript-5-7.html]
+   * TypeScript 5.6
+     [https://www.typescriptlang.org/docs/handbook/release-notes/typescript-5-6.html]
+   * TypeScript 5.5
+     [https://www.typescriptlang.org/docs/handbook/release-notes/typescript-5-5.html]
+   * TypeScript 5.4
+     [https://www.typescriptlang.org/docs/handbook/release-notes/typescript-5-4.html]
+   * TypeScript 5.3
+     [https://www.typescriptlang.org/docs/handbook/release-notes/typescript-5-3.html]
+   * TypeScript 5.2
+     [https://www.typescriptlang.org/docs/handbook/release-notes/typescript-5-2.html]
+   * TypeScript 5.1
+     [https://www.typescriptlang.org/docs/handbook/release-notes/typescript-5-1.html]
+   * TypeScript 5.0
+     [https://www.typescriptlang.org/docs/handbook/release-notes/typescript-5-0.html]
+   * TypeScript 4.9
+     [https://www.typescriptlang.org/docs/handbook/release-notes/typescript-4-9.html]
+   * TypeScript 4.8
+     [https://www.typescriptlang.org/docs/handbook/release-notes/typescript-4-8.html]
+   * TypeScript 4.7
+     [https://www.typescriptlang.org/docs/handbook/release-notes/typescript-4-7.html]
+   * TypeScript 4.6
+     [https://www.typescriptlang.org/docs/handbook/release-notes/typescript-4-6.html]
+   * TypeScript 4.5
+     [https://www.typescriptlang.org/docs/handbook/release-notes/typescript-4-5.html]
+   * TypeScript 4.4
+     [https://www.typescriptlang.org/docs/handbook/release-notes/typescript-4-4.html]
+   * TypeScript 4.3
+     [https://www.typescriptlang.org/docs/handbook/release-notes/typescript-4-3.html]
+   * TypeScript 4.2
+     [https://www.typescriptlang.org/docs/handbook/release-notes/typescript-4-2.html]
+   * TypeScript 4.1
+     [https://www.typescriptlang.org/docs/handbook/release-notes/typescript-4-1.html]
+   * TypeScript 4.0
+     [https://www.typescriptlang.org/docs/handbook/release-notes/typescript-4-0.html]
+   * TypeScript 3.9
+     [https://www.typescriptlang.org/docs/handbook/release-notes/typescript-3-9.html]
+   * TypeScript 3.8
+     [https://www.typescriptlang.org/docs/handbook/release-notes/typescript-3-8.html]
+   * TypeScript 3.7
+     [https://www.typescriptlang.org/docs/handbook/release-notes/typescript-3-7.html]
+   * TypeScript 3.6
+     [https://www.typescriptlang.org/docs/handbook/release-notes/typescript-3-6.html]
+   * TypeScript 3.5
+     [https://www.typescriptlang.org/docs/handbook/release-notes/typescript-3-5.html]
+   * TypeScript 3.4
+     [https://www.typescriptlang.org/docs/handbook/release-notes/typescript-3-4.html]
+   * TypeScript 3.3
+     [https://www.typescriptlang.org/docs/handbook/release-notes/typescript-3-3.html]
+   * TypeScript 3.2
+     [https://www.typescriptlang.org/docs/handbook/release-notes/typescript-3-2.html]
+   * TypeScript 3.1
+     [https://www.typescriptlang.org/docs/handbook/release-notes/typescript-3-1.html]
+   * TypeScript 3.0
+     [https://www.typescriptlang.org/docs/handbook/release-notes/typescript-3-0.html]
+   * TypeScript 2.9
+     [https://www.typescriptlang.org/docs/handbook/release-notes/typescript-2-9.html]
+   * TypeScript 2.8
+     [https://www.typescriptlang.org/docs/handbook/release-notes/typescript-2-8.html]
+   * TypeScript 2.7
+     [https://www.typescriptlang.org/docs/handbook/release-notes/typescript-2-7.html]
+   * TypeScript 2.6
+     [https://www.typescriptlang.org/docs/handbook/release-notes/typescript-2-6.html]
+   * TypeScript 2.5
+     [https://www.typescriptlang.org/docs/handbook/release-notes/typescript-2-5.html]
+   * TypeScript 2.4
+     [https://www.typescriptlang.org/docs/handbook/release-notes/typescript-2-4.html]
+   * TypeScript 2.3
+     [https://www.typescriptlang.org/docs/handbook/release-notes/typescript-2-3.html]
+   * TypeScript 2.2
+     [https://www.typescriptlang.org/docs/handbook/release-notes/typescript-2-2.html]
+   * TypeScript 2.1
+     [https://www.typescriptlang.org/docs/handbook/release-notes/typescript-2-1.html]
+   * TypeScript 2.0
+     [https://www.typescriptlang.org/docs/handbook/release-notes/typescript-2-0.html]
+   * TypeScript 1.8
+     [https://www.typescriptlang.org/docs/handbook/release-notes/typescript-1-8.html]
+   * TypeScript 1.7
+     [https://www.typescriptlang.org/docs/handbook/release-notes/typescript-1-7.html]
+   * TypeScript 1.6
+     [https://www.typescriptlang.org/docs/handbook/release-notes/typescript-1-6.html]
+   * TypeScript 1.5
+     [https://www.typescriptlang.org/docs/handbook/release-notes/typescript-1-5.html]
+   * TypeScript 1.4
+     [https://www.typescriptlang.org/docs/handbook/release-notes/typescript-1-4.html]
+   * TypeScript 1.3
+     [https://www.typescriptlang.org/docs/handbook/release-notes/typescript-1-3.html]
+   * TypeScript 1.1
+     [https://www.typescriptlang.org/docs/handbook/release-notes/typescript-1-1.html]
+ * Declaration Files
+   * Introduction [./typescript-introduction-2.txt]
+   * Declaration Reference [./typescript-by-example.txt]
+   * Library Structures [./typescript-library-structures.txt]
+   * .d.ts Templates
+     * Modules .d.ts [./typescript-module-d-ts.txt]
+     * Module: Plugin [./typescript-module-plugin-d-ts.txt]
+     * Module: Class [./typescript-module-class-d-ts.txt]
+     * Module: Function [./typescript-module-function-d-ts.txt]
+     * Global .d.ts [./typescript-global-d-ts.txt]
+     * Global: Modifying Module [./typescript-global-modifying-module-d-ts.txt]
+   * Do's and Don'ts [./typescript-do-s-and-don-ts.txt]
+   * Deep Dive [./typescript-deep-dive.txt]
+   * Publishing [./typescript-publishing.txt]
+   * Consumption [./typescript-consumption.txt]
+ * JavaScript
+   * JS Projects Utilizing TypeScript [./typescript-intro-to-js-ts.txt]
+   * Type Checking JavaScript Files
+     [./typescript-type-checking-javascript-files.txt]
+   * JSDoc Reference [./typescript-jsdoc-supported-types.txt]
+   * Creating .d.ts Files from .js files [./typescript-dts-from-js.txt]
+ * Project Configuration
+   * What is a tsconfig.json [./typescript-tsconfig-json.txt]
+   * Compiler Options in MSBuild [./typescript-compiler-options-in-msbuild.txt]
+   * TSConfig Reference [./typescript-tsconfig.txt]
+   * tsc CLI Options [./typescript-compiler-options.txt]
+   * Project References [./typescript-project-references.txt]
+   * Integrating with Build Tools
+     [./typescript-integrating-with-build-tools.txt]
+   * Configuring Watch [./typescript-configuring-watch.txt]
+   * Nightly Builds [./typescript-nightly-builds.txt]
+
+
+INTEGRATING WITH BUILD TOOLS
+
+
+./typescript-integrating-with-build-tools.txtBABEL
+
+
+./typescript-integrating-with-build-tools.txtINSTALL
+
+
+            
+sh
+            
+
+                
+npm install @babel/cli @babel/core @babel/preset-typescript --save-dev
+
+          
+
+
+./typescript-integrating-with-build-tools.txt.BABELRC
+
+
+            
+js
+            
+
+                
+{
+                
+"presets": ["@babel/preset-typescript"]
+                
+}
+
+          
+
+
+./typescript-integrating-with-build-tools.txtUSING COMMAND LINE INTERFACE
+
+
+            
+sh
+            
+
+                
+./node_modules/.bin/babel --out-file bundle.js src/index.ts
+
+          
+
+
+./typescript-integrating-with-build-tools.txtPACKAGE.JSON
+
+
+            
+js
+            
+
+                
+{
+                
+"scripts": {
+                
+"build":"babel --out-file bundle.js main.ts"
+                
+  },
+                
+}
+
+          
+
+
+./typescript-integrating-with-build-tools.txtEXECUTE BABEL FROM THE COMMAND LINE
+
+
+            
+sh
+            
+
+                
+npm run build
+
+          
+
+
+./typescript-integrating-with-build-tools.txtBROWSERIFY
+
+
+./typescript-integrating-with-build-tools.txtINSTALL
+
+
+            
+sh
+            
+
+                
+npm install tsify
+
+          
+
+
+./typescript-integrating-with-build-tools.txtUSING COMMAND LINE INTERFACE
+
+
+            
+sh
+            
+
+                
+browserify main.ts -p [ tsify --noImplicitAny ] > bundle.js
+
+          
+
+
+./typescript-integrating-with-build-tools.txtUSING API
+
+
+            
+js
+            
+
+                
+varbrowserify = require("browserify");
+                
+vartsify = require("tsify");
+                
+
+                
+browserify()
+                
+  .add("main.ts")
+                
+  .plugin("tsify", { noImplicitAny:true })
+                
+  .bundle()
+                
+  .pipe(process.stdout);
+
+          
+
+More details:smrq/tsify [https://github.com/smrq/tsify]
+
+
+./typescript-integrating-with-build-tools.txtGRUNT
+
+
+./typescript-integrating-with-build-tools.txtUSINGGRUNT-TS(NO LONGER MAINTAINED)
+
+./typescript-integrating-with-build-tools.txtINSTALL
+
+
+            
+sh
+            
+
+                
+npm install grunt-ts --save-dev
+
+          
+
+./typescript-integrating-with-build-tools.txtBASIC GRUNTFILE.JS
+
+
+            
+js
+            
+
+                
+module.exports = function (grunt) {
+                
+grunt.initConfig({
+                
+ts: {
+                
+default: {
+                
+src: ["**/*.ts", "!node_modules/**/*.ts"],
+                
+      },
+                
+    },
+                
+  });
+                
+grunt.loadNpmTasks("grunt-ts");
+                
+grunt.registerTask("default", ["ts"]);
+                
+};
+
+          
+
+More details:TypeStrong/grunt-ts [https://github.com/TypeStrong/grunt-ts]
+
+
+./typescript-integrating-with-build-tools.txtUSINGGRUNT-BROWSERIFYCOMBINED
+WITHTSIFY
+
+./typescript-integrating-with-build-tools.txtINSTALL
+
+
+            
+sh
+            
+
+                
+npm install grunt-browserify tsify --save-dev
+
+          
+
+./typescript-integrating-with-build-tools.txtBASIC GRUNTFILE.JS
+
+
+            
+js
+            
+
+                
+module.exports = function (grunt) {
+                
+grunt.initConfig({
+                
+browserify: {
+                
+all: {
+                
+src:"src/main.ts",
+                
+dest:"dist/main.js",
+                
+options: {
+                
+plugin: ["tsify"],
+                
+        },
+                
+      },
+                
+    },
+                
+  });
+                
+grunt.loadNpmTasks("grunt-browserify");
+                
+grunt.registerTask("default", ["browserify"]);
+                
+};
+
+          
+
+More details:jmreidy/grunt-browserify
+[https://github.com/jmreidy/grunt-browserify],TypeStrong/tsify
+[https://github.com/TypeStrong/tsify]
+
+
+./typescript-integrating-with-build-tools.txtGULP
+
+
+./typescript-integrating-with-build-tools.txtINSTALL
+
+
+            
+sh
+            
+
+                
+npm install gulp-typescript
+
+          
+
+
+./typescript-integrating-with-build-tools.txtBASIC GULPFILE.JS
+
+
+            
+js
+            
+
+                
+vargulp = require("gulp");
+                
+varts = require("gulp-typescript");
+                
+
+                
+gulp.task("default", function () {
+                
+vartsResult = gulp.src("src/*.ts").pipe(
+                
+ts({
+                
+noImplicitAny:true,
+                
+out:"output.js",
+                
+    })
+                
+  );
+                
+returntsResult.js.pipe(gulp.dest("built/local"));
+                
+});
+
+          
+
+More details:ivogabe/gulp-typescript
+[https://github.com/ivogabe/gulp-typescript]
+
+
+./typescript-integrating-with-build-tools.txtJSPM
+
+
+./typescript-integrating-with-build-tools.txtINSTALL
+
+
+            
+sh
+            
+
+                
+npm install -g jspm@beta
+
+          
+
+Note: Currently TypeScript support in jspm is in 0.16beta
+
+More details:TypeScriptSamples/jspm
+[https://github.com/Microsoft/TypeScriptSamples/tree/master/jspm]
+
+
+./typescript-integrating-with-build-tools.txtMSBUILD
+
+Update project file to include locally
+installedMicrosoft.TypeScript.Default.props(at the top)
+andMicrosoft.TypeScript.targets(at the bottom) files:
+
+
+            
+xml
+            
+
+                
+<?xml version="1.0" encoding="utf-8"?>
+                
+<ProjectToolsVersion="4.0"DefaultTargets="Build"xmlns="http://schemas.microsoft.com/developer/msbuild/2003">
+                
+<!-- Include default props at the top -->
+                
+<Import
+                
+Project="$(MSBuildExtensionsPath32)\Microsoft\VisualStudio\v$(VisualStudioVersion)\TypeScript\Microsoft.TypeScript.Default.props"
+                
+Condition="Exists('$(MSBuildExtensionsPath32)\Microsoft\VisualStudio\v$(VisualStudioVersion)\TypeScript\Microsoft.TypeScript.Default.props')"/>
+                
+
+                
+<!-- TypeScript configurations go here -->
+                
+<PropertyGroupCondition="'$(Configuration)' == 'Debug'">
+                
+<TypeScriptRemoveComments>false</TypeScriptRemoveComments>
+                
+<TypeScriptSourceMap>true</TypeScriptSourceMap>
+                
+</PropertyGroup>
+                
+<PropertyGroupCondition="'$(Configuration)' == 'Release'">
+                
+<TypeScriptRemoveComments>true</TypeScriptRemoveComments>
+                
+<TypeScriptSourceMap>false</TypeScriptSourceMap>
+                
+</PropertyGroup>
+                
+
+                
+<!-- Include default targets at the bottom -->
+                
+<Import
+                
+Project="$(MSBuildExtensionsPath32)\Microsoft\VisualStudio\v$(VisualStudioVersion)\TypeScript\Microsoft.TypeScript.targets"
+                
+Condition="Exists('$(MSBuildExtensionsPath32)\Microsoft\VisualStudio\v$(VisualStudioVersion)\TypeScript\Microsoft.TypeScript.targets')"/>
+                
+</Project>
+
+          
+
+More details about defining MSBuild compiler options:Setting Compiler Options in
+MSBuild projects [./typescript-compiler-options-in-msbuild.txt]
+
+
+./typescript-integrating-with-build-tools.txtNUGET
+
+ * Right-Click -> Manage NuGet Packages
+ * Search forMicrosoft.TypeScript.MSBuild
+ * HitInstall
+ * When install is complete, rebuild!
+
+More details can be found atPackage Manager Dialog
+[http://docs.nuget.org/Consume/Package-Manager-Dialog]andusing nightly builds
+with NuGet
+[https://github.com/Microsoft/TypeScript/wiki/Nightly-drops#using-nuget-with-msbuild]
+
+
+./typescript-integrating-with-build-tools.txtROLLUP
+
+
+./typescript-integrating-with-build-tools.txtINSTALL
+
+
+            
+
+                
+npm install @rollup/plugin-typescript --save-dev
+
+          
+
+Note that bothtypescriptandtslibare peer dependencies of this plugin that need
+to be installed separately.
+
+
+./typescript-integrating-with-build-tools.txtUSAGE
+
+Create arollup.config.jsconfiguration file
+[https://www.rollupjs.org/guide/en/#configuration-files]and import the plugin:
+
+
+            
+js
+            
+
+                
+// rollup.config.js
+                
+importtypescriptfrom'@rollup/plugin-typescript';
+                
+
+                
+exportdefault {
+                
+input:'src/index.ts',
+                
+output: {
+                
+dir:'output',
+                
+format:'cjs'
+                
+  },
+                
+plugins: [typescript()]
+                
+};
+
+          
+
+
+./typescript-integrating-with-build-tools.txtSVELTE COMPILER
+
+
+./typescript-integrating-with-build-tools.txtINSTALL
+
+
+            
+
+                
+npm install --save-dev svelte-preprocess
+
+          
+
+Note thattypescriptis an optional peer dependencies of this plugin and needs to
+be installed separately.tslibis not provided either.
+
+You may also considersvelte-check
+[https://www.npmjs.com/package/svelte-check]for CLI type checking.
+
+
+./typescript-integrating-with-build-tools.txtUSAGE
+
+Create asvelte.config.jsconfiguration file and import the plugin:
+
+
+            
+js
+            
+
+                
+// svelte.config.js
+                
+importpreprocessfrom'svelte-preprocess';
+                
+
+                
+constconfig = {
+                
+// Consult https://github.com/sveltejs/svelte-preprocess
+                
+// for more information about preprocessors
+                
+preprocess:preprocess()
+                
+};
+                
+
+                
+exportdefaultconfig;
+
+          
+
+You can now specify that script blocks are written in TypeScript:
+
+
+            
+
+                
+<script lang="ts">
+
+          
+
+
+./typescript-integrating-with-build-tools.txtVITE
+
+Vite supports importing.tsfiles out-of-the-box. It only performs transpilation
+and not type checking. It also requires that somecompilerOptionshave certain
+values. See theVite docs [https://vitejs.dev/guide/features.html#typescript]for
+more details.
+
+
+./typescript-integrating-with-build-tools.txtWEBPACK
+
+
+./typescript-integrating-with-build-tools.txtINSTALL
+
+
+            
+sh
+            
+
+                
+npm install ts-loader --save-dev
+
+          
+
+
+./typescript-integrating-with-build-tools.txtBASIC WEBPACK.CONFIG.JS WHEN USING
+WEBPACK 5 OR 4
+
+
+            
+js
+            
+
+                
+constpath = require('path');
+                
+
+                
+module.exports = {
+                
+entry:'./src/index.ts',
+                
+module: {
+                
+rules: [
+                
+      {
+                
+test: /\.tsx?$/,
+                
+use:'ts-loader',
+                
+exclude: /node_modules/,
+                
+      },
+                
+    ],
+                
+  },
+                
+resolve: {
+                
+extensions: ['.tsx', '.ts', '.js'],
+                
+  },
+                
+output: {
+                
+filename:'bundle.js',
+                
+path:path.resolve(__dirname, 'dist'),
+                
+  },
+                
+};
+
+          
+
+Seemore details on ts-loader here [https://www.npmjs.com/package/ts-loader].
+
+Alternatives:
+
+ * awesome-typescript-loader
+   [https://www.npmjs.com/package/awesome-typescript-loader]
+
+
+ON THIS PAGE
+
+ * Babel [./typescript-integrating-with-build-tools.txt]
+   * Install [./typescript-integrating-with-build-tools.txt]
+   * .babelrc [./typescript-integrating-with-build-tools.txt]
+   * Using Command Line Interface
+     [./typescript-integrating-with-build-tools.txt]
+   * package.json [./typescript-integrating-with-build-tools.txt]
+   * Execute Babel from the command line
+     [./typescript-integrating-with-build-tools.txt]
+ * Browserify [./typescript-integrating-with-build-tools.txt]
+   * Install [./typescript-integrating-with-build-tools.txt]
+   * Using Command Line Interface
+     [./typescript-integrating-with-build-tools.txt]
+   * Using API [./typescript-integrating-with-build-tools.txt]
+ * Grunt [./typescript-integrating-with-build-tools.txt]
+   * Using grunt-ts (no longer maintained)
+     [./typescript-integrating-with-build-tools.txt]
+   * Using grunt-browserify combined with tsify
+     [./typescript-integrating-with-build-tools.txt]
+ * Gulp [./typescript-integrating-with-build-tools.txt]
+   * Install [./typescript-integrating-with-build-tools.txt]
+   * Basic gulpfile.js [./typescript-integrating-with-build-tools.txt]
+ * Jspm [./typescript-integrating-with-build-tools.txt]
+   * Install [./typescript-integrating-with-build-tools.txt]
+ * MSBuild [./typescript-integrating-with-build-tools.txt]
+ * NuGet [./typescript-integrating-with-build-tools.txt]
+ * Rollup [./typescript-integrating-with-build-tools.txt]
+   * Install [./typescript-integrating-with-build-tools.txt]
+   * Usage [./typescript-integrating-with-build-tools.txt]
+ * Svelte Compiler [./typescript-integrating-with-build-tools.txt]
+   * Install [./typescript-integrating-with-build-tools.txt]
+   * Usage [./typescript-integrating-with-build-tools.txt]
+ * Vite [./typescript-integrating-with-build-tools.txt]
+ * Webpack [./typescript-integrating-with-build-tools.txt]
+   * Install [./typescript-integrating-with-build-tools.txt]
+   * Basic webpack.config.js when using Webpack 5 or 4
+     [./typescript-integrating-with-build-tools.txt]
+
+
+IS THIS PAGE HELPFUL?
+
+YesNo
+
+The TypeScript docs are an open source project. Help us improve these pagesby
+sending a Pull Request
+[https://github.com/microsoft/TypeScript-Website/blob/v2/packages/documentation/copy/en/project-config/Integrating
+with Build Tools.md]❤
+
+
+Contributors to this page:
+
+MH
+OT
+MDB
+RC
+DR
+15+

@@ -1,0 +1,44 @@
+1. Home [./wrangler-index.txt]
+ 2. /Workers [./wrangler-workers.txt]
+ 3. / …
+    Testing [./wrangler-testing.txt]Miniflare [./wrangler-miniflare.txt]
+ 4. /Storage
+ 5. /R2
+
+
+R2
+
+Last updatedJan 28, 2026Copy as MarkdownView as Markdown [index.md]Agent setup
+[./wrangler-agent-setup.txt]
+OverviewBucketsManipulating Outside Workers
+
+ * R2 Reference [./wrangler-workers-api-reference.txt]
+
+
+BUCKETS
+
+./wrangler-r2.txt
+
+Specify R2 Buckets to add to your environment as follows:
+
+const mf = new Miniflare({	r2Buckets: ["BUCKET1", "BUCKET2"],});
+
+
+MANIPULATING OUTSIDE WORKERS
+
+./wrangler-r2.txt
+
+For testing, it can be useful to put/get data from R2 storage outside a worker.
+You can do this with thegetR2Bucketmethod:
+
+import { Miniflare } from "miniflare";const mf = new Miniflare({	modules: true,	script: `  export default {    async fetch(request, env, ctx) {      const object = await env.BUCKET.get("count");      const value = parseInt(await object.text()) + 1;      await env.BUCKET.put("count", value.toString());      return new Response(value.toString());    }  }  `,	r2Buckets: ["BUCKET"],});const bucket = await mf.getR2Bucket("BUCKET");await bucket.put("count", "1");const res = await mf.dispatchFetch("http://localhost:8787/");console.log(await res.text()); // 2console.log(await (await bucket.get("count")).text()); // 2
+
+PreviousKV [./wrangler-kv.txt]NextWrangler's unstable_startWorker()
+[./wrangler-unstable_startworker.txt]
+
+Was this helpful?
+
+YesNo
+Edit page
+[https://github.com/cloudflare/cloudflare-docs/edit/production/src/content/docs/workers/testing/miniflare/storage/r2.md]Report
+issue [https://github.com/cloudflare/cloudflare-docs/issues/new/choose]

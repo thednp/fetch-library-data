@@ -1,0 +1,142 @@
+1. ArkType [./arktype-setup.txt]
+ 2. Get started
+
+
+YOUR FIRST TYPE
+
+Copy page
+View as Markdown/docs/intro/your-first-type.md
+[https://arktype.io/docs/intro/your-first-type.md]Open in Claudeask about this
+page
+[https://claude.ai/new?q=Read+https%3A%2F%2Farktype.io%2Fdocs%2Fintro%2Fyour-first-type.md%2C+I+want+to+ask+questions+about+it.]Open
+in ChatGPTask about this page
+[https://chatgpt.com/?prompt=Read+https%3A%2F%2Farktype.io%2Fdocs%2Fintro%2Fyour-first-type.md%2C+I+want+to+ask+questions+about+it.&hints=search]Open
+in Cursoradd as context
+[https://cursor.com/link/prompt?text=Read+https%3A%2F%2Farktype.io%2Fdocs%2Fintro%2Fyour-first-type.md%2C+I+want+to+ask+questions+about+it.]
+
+Define a type with TypeScript syntax, compose it, and validate data with it.
+
+If you already know TypeScript, you already know most of ArkType's syntax.
+
+
+DEFINE
+
+copied
+
+import { type } from "arktype"const
+                  
+
+const User: Type<{    name: string;    platform: "android" | "ios";    versions?: (string | number)[];}>
+User=type({name:"string",platform:"'android'|'ios'","versions?":"(number|string)[]"})// { name: string; platform: "android" | "ios"; versions?: (number | string)[] }type
+                  
+
+type User = {    name: string;    platform: "android" | "ios";    versions?: (string | number)[];}
+User=typeof
+                  
+
+const User: Type<{    name: string;    platform: "android" | "ios";    versions?: (string | number)[];}>
+User.infer
+
+A key ending in?is optional, as in TypeScript. String literals like'android'need
+their own quotes inside the definition.
+
+Definitions are checked by TypeScript, so a mistake is an error in your editor,
+with autocomplete to help fix it:
+
+copied
+
+
+const
+                  
+
+const User: Type<{    name: never;}>
+User=type({name:"strng"
+        
+
+TypeScript: 'strng' is unresolvable​
+})
+
+
+
+COMPOSE
+
+Suppose we want to moveplatformandversionsfrom our original type to a
+newdeviceproperty.
+
+copied
+
+const
+                  
+
+const User: Type<{    name: string;    device: {        platform: "android" | "ios";        versions?: (string | number)[];    };}>
+User=type({name:"string",// nested definitions don't need to be wrappeddevice:{platform:"'android'|'ios'","versions?":"(number|string)[]"}})
+
+To decoupledevicefromUser, move it to its own type and reference it.
+
+copied
+
+const
+                  
+
+const Device: Type<{    platform: "android" | "ios";    versions?: (string | number)[];}>
+Device=type({platform:"'android'|'ios'","versions?":"(number|string)[]"})const
+                  
+
+const User: Type<{    name: string;    device: {        platform: "android" | "ios";        versions?: (string | number)[];    };}>
+User=type({name:"string",device:
+                  
+
+const Device: Type<{    platform: "android" | "ios";    versions?: (string | number)[];}>
+Device})
+
+
+VALIDATE
+
+Call a type withunknowndata to get back either the validated data or
+anArkErrorsobject describing every problem.
+
+copied
+
+const
+                  
+
+const out: {    name: string;    device: {        platform: "android" | "ios";        versions?: (string | number)[];    };} | ArkErrors
+out=User({name:"Alan Turing",device:{platform:"enigma",versions:[0,"1",0n]}})if(
+                  
+
+const out: {    name: string;    device: {        platform: "android" | "ios";        versions?: (string | number)[];    };} | ArkErrors
+outinstanceoftype.errors){// ArkErrors: device.platform must be "android" or "ios"//            device.versions[2] must be a number or a stringconsole.error(constout:ArkErrorsout.summary)}else{// out is narrowed to the validated Userconsole.log(`Hello,${
+                  
+
+const out: {    name: string;    device: {        platform: "android" | "ios";        versions?: (string | number)[];    };}
+out.name}`)}
+
+Calling a type never throws for invalid data. Each problem is inout.issues, with
+itspath,codeandmessage; seeErrors [./arktype-errors.txt].
+
+Where invalid data is a bug rather than something to handle, use.assert. It
+returns the validated data or throws aTraversalErrordescribing the same
+problems.
+
+copied
+
+// TraversalError: name must be a string (was missing)const
+                  
+
+const user: {    name: string;}
+user=
+                  
+
+const User: Type<{    name: string;}>
+User.assert({})
+
+You now know how to define aTypeand use it to check your data at runtime.
+
+Next, we'll look at how ArkType extends TypeScript's type system with runtime
+constraints likestring.emailornumber.integer < 100.
+
+PreviousSetup [./arktype-setup.txt]NextAdding constraints
+[./arktype-adding-constraints.txt]
+Edit this page on GitHub
+[https://github.com/arktypeio/arktype/edit/main/ark/docs/content/docs/(arktype)/intro/your-first-type.mdx]View
+as Markdown [https://arktype.io/docs/intro/your-first-type.md]UpdatedNov 8, 2026

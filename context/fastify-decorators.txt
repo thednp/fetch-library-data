@@ -1,0 +1,370 @@
+version
+latest
+(v5.12.8)v5.12.8v5.11.3v5.10.0v5.9.0v5.8.5v5.7.4v5.6.2v5.5.0v5.4.0v5.3.3v5.2.2v5.1.0v5.0.0v4.29.1v3.29.5
+Search⌘K
+
+Overview
+
+ * Introduction [./fastify-latest.txt]
+
+Guides
+
+ * Guides [./fastify-guides.txt]
+ * Getting Started [./fastify-getting-started.txt]
+ * Recommendations [./fastify-recommendations.txt]
+ * Database [./fastify-database.txt]
+ * Testing [./fastify-testing.txt]
+ * How to write a good plugin [./fastify-write-plugin.txt]
+ * Should you use Fastify in a serverless platform? [./fastify-serverless.txt]
+ * V5 Migration Guide [./fastify-migration-guide-v5.txt]
+ * V4 Migration Guide [./fastify-migration-guide-v4.txt]
+ * V3 Migration Guide [./fastify-migration-guide-v3.txt]
+ * Benchmarking [./fastify-benchmarking.txt]
+ * Detecting When Clients Abort [./fastify-detecting-when-clients-abort.txt]
+ * Fluent Schema [./fastify-fluent-schema.txt]
+ * History behind prototype poisoning [./fastify-prototype-poisoning.txt]
+ * Ecosystem [./fastify-ecosystem.txt]
+ * Contributing To Fastify [./fastify-contributing.txt]
+ * Fastify Style Guide [./fastify-style-guide.txt]
+ * Delay Accepting Requests [./fastify-delay-accepting-requests.txt]
+ * How to write your own type provider [./fastify-write-type-provider.txt]
+ * The hitchhiker's guide to plugins [./fastify-plugins-guide.txt]
+
+Reference
+
+ * Reference [./fastify-reference.txt]
+ * Content-Type Parser [./fastify-contenttypeparser.txt]
+ * Decorators [./fastify-decorators.txt]
+ * Encapsulation [./fastify-encapsulation.txt]
+ * Errors [./fastify-errors.txt]
+ * Factory [./fastify-server.txt]
+ * Hooks [./fastify-hooks.txt]
+ * HTTP/2 [./fastify-http2.txt]
+ * Lifecycle [./fastify-lifecycle.txt]
+ * Logging [./fastify-logging.txt]
+ * Long Term Support [./fastify-lts.txt]
+ * Middleware [./fastify-middleware.txt]
+ * Plugins [./fastify-plugins.txt]
+ * Reply [./fastify-reply.txt]
+ * Request [./fastify-request.txt]
+ * Routes [./fastify-routes.txt]
+ * Technical Principles [./fastify-principles.txt]
+ * Type Providers [./fastify-type-providers.txt]
+ * TypeScript [./fastify-typescript.txt]
+ * Validation and Serialization [./fastify-validation-and-serialization.txt]
+ * Warnings [./fastify-warnings.txt]
+
+Select documentation version
+latest
+(v5.12.8)v5.12.8v5.11.3v5.10.0v5.9.0v5.8.5v5.7.4v5.6.2v5.5.0v5.4.0v5.3.3v5.2.2v5.1.0v5.0.0v4.29.1v3.29.5
+Search
+Navigation
+
+Overview
+
+ * Introduction [./fastify-latest.txt]
+
+Guides
+
+ * Guides [./fastify-guides.txt]
+ * Getting Started [./fastify-getting-started.txt]
+ * Recommendations [./fastify-recommendations.txt]
+ * Database [./fastify-database.txt]
+ * Testing [./fastify-testing.txt]
+ * How to write a good plugin [./fastify-write-plugin.txt]
+ * Should you use Fastify in a serverless platform? [./fastify-serverless.txt]
+ * V5 Migration Guide [./fastify-migration-guide-v5.txt]
+ * V4 Migration Guide [./fastify-migration-guide-v4.txt]
+ * V3 Migration Guide [./fastify-migration-guide-v3.txt]
+ * Benchmarking [./fastify-benchmarking.txt]
+ * Detecting When Clients Abort [./fastify-detecting-when-clients-abort.txt]
+ * Fluent Schema [./fastify-fluent-schema.txt]
+ * History behind prototype poisoning [./fastify-prototype-poisoning.txt]
+ * Ecosystem [./fastify-ecosystem.txt]
+ * Contributing To Fastify [./fastify-contributing.txt]
+ * Fastify Style Guide [./fastify-style-guide.txt]
+ * Delay Accepting Requests [./fastify-delay-accepting-requests.txt]
+ * How to write your own type provider [./fastify-write-type-provider.txt]
+ * The hitchhiker's guide to plugins [./fastify-plugins-guide.txt]
+
+Reference
+
+ * Reference [./fastify-reference.txt]
+ * Content-Type Parser [./fastify-contenttypeparser.txt]
+ * Decorators [./fastify-decorators.txt]
+ * Encapsulation [./fastify-encapsulation.txt]
+ * Errors [./fastify-errors.txt]
+ * Factory [./fastify-server.txt]
+ * Hooks [./fastify-hooks.txt]
+ * HTTP/2 [./fastify-http2.txt]
+ * Lifecycle [./fastify-lifecycle.txt]
+ * Logging [./fastify-logging.txt]
+ * Long Term Support [./fastify-lts.txt]
+ * Middleware [./fastify-middleware.txt]
+ * Plugins [./fastify-plugins.txt]
+ * Reply [./fastify-reply.txt]
+ * Request [./fastify-request.txt]
+ * Routes [./fastify-routes.txt]
+ * Technical Principles [./fastify-principles.txt]
+ * Type Providers [./fastify-type-providers.txt]
+ * TypeScript [./fastify-typescript.txt]
+ * Validation and Serialization [./fastify-validation-and-serialization.txt]
+ * Warnings [./fastify-warnings.txt]
+
+On this page
+ * Decorators [./fastify-decorators.txt]
+ * Usage [./fastify-decorators.txt]
+ * Decorators and Encapsulation [./fastify-decorators.txt]
+ * Getters and Setters [./fastify-decorators.txt]
+
+docs [./fastify-latest.txt]latest/Reference/Decorators
+
+
+
+DECORATORS
+
+The decorators API customizes core Fastify objects, such as the server instance
+and any request and reply objects used during the HTTP request lifecycle. It can
+attach any type of property to core objects, e.g., functions, plain objects, or
+native types.
+
+This API issynchronous. Defining a decoration asynchronously could result in the
+Fastify instance booting before the decoration completes. To register an
+asynchronous decoration, use theregisterAPI withfastify-plugin. See thePlugins
+[./fastify-plugins.txt]documentation for more details.
+
+Decorating core objects with this API allows the underlying JavaScript engine to
+optimize the handling of server, request, and reply objects. This is
+accomplished by defining the shape of all such object instances before they are
+instantiated and used. As an example, the following is not recommended because
+it will change the shape of objects during their lifecycle:
+
+// Bad example! Continue reading.// Attach a user property to the incoming request before the request// handler is invoked.fastify.addHook('preHandler', function (req, reply, done) {  req.user = 'Bob Dylan'  done()})// Use the attached user property in the request handler.fastify.get('/', function (req, reply) {  reply.send(`Hello, ${req.user}`)})
+
+The above example mutates the request object after instantiation, causing the
+JavaScript engine to deoptimize access. Using the decoration API avoids this
+deoptimization:
+
+// Decorate request with a 'user' propertyfastify.decorateRequest('user', '')// Update our propertyfastify.addHook('preHandler', (req, reply, done) => {  req.user = 'Bob Dylan'  done()})// And finally access itfastify.get('/', (req, reply) => {  reply.send(`Hello, ${req.user}!`)})
+
+Keep the initial shape of a decorated field close to its future dynamic value.
+Initialize a decorator as''for strings andnullfor objects or functions. This
+works only with value types; reference types will throw an error during Fastify
+startup. SeedecorateRequest [./fastify-decorators.txt]andJavaScript engine
+fundamentals: Shapes and Inline Caches
+[https://mathiasbynens.be/notes/shapes-ics]for more information.
+
+
+USAGE
+
+
+
+DECORATE(NAME, VALUE, [DEPENDENCIES])
+
+
+
+This method customizes the Fastifyserver [./fastify-server.txt]instance.
+
+For example, to attach a new method to the server instance:
+
+fastify.decorate('utility', function () {  // Something very useful})
+
+Non-function values can also be attached to the server instance:
+
+fastify.decorate('conf', {  db: 'some.db',  port: 3000})
+
+To access decorated properties, use the name provided to the decoration API:
+
+fastify.utility()console.log(fastify.conf.db)
+
+The decoratedFastify server [./fastify-server.txt]is bound tothisinroute
+[./fastify-routes.txt]handlers:
+
+fastify.decorate('db', new DbConnection())fastify.get('/', async function (request, reply) {  // using return  return { hello: await this.db.query('world') }  // or  // using reply.send()  reply.send({ hello: await this.db.query('world') })  await reply})
+
+Thedependenciesparameter is an optional list of decorators that the decorator
+being defined relies upon. This list contains the names of other decorators. In
+the following example, the “utility” decorator depends on the “greet” and “hi”
+decorators:
+
+async function greetDecorator (fastify, opts) {  fastify.decorate('greet', () => {    return 'greet message'  })}async function hiDecorator (fastify, opts) {  fastify.decorate('hi', () => {    return 'hi message'  })}async function utilityDecorator (fastify, opts) {  fastify.decorate('utility', () => {    return `${fastify.greet()} | ${fastify.hi()}`  })}fastify.register(fastifyPlugin(greetDecorator, { name: 'greet' }))fastify.register(fastifyPlugin(hiDecorator, { name: 'hi' }))fastify.register(fastifyPlugin(utilityDecorator, { dependencies: ['greet', 'hi'] }))fastify.get('/', function (req, reply) {  // Response: {"hello":"greet message | hi message"}  reply.send({ hello: fastify.utility() })})fastify.listen({ port: 3000 }, (err, address) => {  if (err) throw err})
+
+Using an arrow function breaks the binding ofthisto theFastifyInstance.
+
+If a dependency is not satisfied, thedecoratemethod throws an exception. The
+dependency check occurs before the server instance boots, not during runtime.
+
+DECORATEREPLY(NAME, VALUE, [DEPENDENCIES])
+
+
+
+This API adds new methods/properties to the coreReplyobject:
+
+fastify.decorateReply('utility', function () {  // Something very useful})
+
+Using an arrow function will break the binding ofthisto the
+FastifyReplyinstance.
+
+UsingdecorateReplywill throw and error if used with a reference type:
+
+// Don't do thisfastify.decorateReply('foo', { bar: 'fizz'})
+
+In this example, the object reference would be shared with all requests, andany
+mutation will impact all requests, potentially creating security vulnerabilities
+or memory leaks. Fastify blocks this.
+
+To achieve proper encapsulation across requests configure a new value for each
+incoming request in the'onRequest'hook [./fastify-hooks.txt].
+
+const fp = require('fastify-plugin')async function myPlugin (app) {  app.decorateReply('foo')  app.addHook('onRequest', async (req, reply) => {    reply.foo = { bar: 42 }  })}module.exports = fp(myPlugin)
+
+Seedecorate [./fastify-decorators.txt]for information about
+thedependenciesparameter.
+
+DECORATEREQUEST(NAME, VALUE, [DEPENDENCIES])
+
+
+
+As withdecorateReply [./fastify-decorators.txt], this API adds new
+methods/properties to the coreRequestobject:
+
+fastify.decorateRequest('utility', function () {  // something very useful})
+
+Using an arrow function will break the binding ofthisto the
+FastifyRequestinstance.
+
+UsingdecorateRequestwill emit an error if used with a reference type:
+
+// Don't do thisfastify.decorateRequest('foo', { bar: 'fizz'})
+
+In this example, the object reference would be shared with all requests, andany
+mutation will impact all requests, potentially creating security vulnerabilities
+or memory leaks. Fastify blocks this.
+
+To achieve proper encapsulation across requests configure a new value for each
+incoming request in the'onRequest'hook [./fastify-hooks.txt].
+
+Example:
+
+const fp = require('fastify-plugin')async function myPlugin (app) {  app.decorateRequest('foo')  app.addHook('onRequest', async (req, reply) => {    req.foo = { bar: 42 }  })}module.exports = fp(myPlugin)
+
+The hook solution is more flexible and allows for more complex initialization
+because more logic can be added to theonRequesthook.
+
+Another approach is to use the getter/setter pattern, but it requires 2
+decorators:
+
+fastify.decorateRequest('my_decorator_holder') // define the holderfastify.decorateRequest('user', {  getter () {    this.my_decorator_holder ??= {} // initialize the holder    return this.my_decorator_holder  }})fastify.get('/', async function (req, reply) {  req.user.access = 'granted'  // other code})
+
+This ensures that theuserproperty is always unique for each request.
+
+Seedecorate [./fastify-decorators.txt]for information about
+thedependenciesparameter.
+
+HASDECORATOR(NAME)
+
+
+
+Used to check for the existence of a server instance decoration:
+
+fastify.hasDecorator('utility')
+
+HASREQUESTDECORATOR
+
+
+
+Used to check for the existence of a Request decoration:
+
+fastify.hasRequestDecorator('utility')
+
+HASREPLYDECORATOR
+
+
+
+Used to check for the existence of a Reply decoration:
+
+fastify.hasReplyDecorator('utility')
+
+
+DECORATORS AND ENCAPSULATION
+
+
+
+Defining a decorator (usingdecorate,decorateRequest, ordecorateReply) with the
+same name more than once in the sameencapsulatedcontext will throw an exception.
+For example, the following will throw:
+
+const server = require('fastify')()server.decorateReply('view', function (template, args) {  // Amazing view rendering engine})server.get('/', (req, reply) => {  reply.view('/index.html', { hello: 'world' })})// Somewhere else in our codebase, we define another// view decorator. This throws.server.decorateReply('view', function (template, args) {  // Another rendering engine})server.listen({ port: 3000 })
+
+But this will not:
+
+const server = require('fastify')()server.decorateReply('view', function (template, args) {  // Amazing view rendering engine.})server.register(async function (server, opts) {  // We add a view decorator to the current encapsulated  // plugin. This will not throw as outside of this encapsulated  // plugin view is the old one, while inside it is the new one.  server.decorateReply('view', function (template, args) {    // Another rendering engine  })  server.get('/', (req, reply) => {    reply.view('/index.page', { hello: 'world' })  })}, { prefix: '/bar' })server.listen({ port: 3000 })
+
+
+GETTERS AND SETTERS
+
+
+
+Decorators accept special “getter/setter” objects withgetterand
+optionalsetterfunctions. This allows defining properties via decorators, for
+example:
+
+fastify.decorate('foo', {  getter () {    return 'a getter'  }})
+
+Will define thefooproperty on the Fastify instance:
+
+console.log(fastify.foo) // 'a getter'
+
+GETDECORATOR(NAME)
+
+
+
+Used to retrieve an existing decorator from the Fastify instance,Request,
+orReply. If the decorator is not defined, anFST_ERR_DEC_UNDECLAREDerror is
+thrown.
+
+// Get a decorator from the Fastify instanceconst utility = fastify.getDecorator('utility')// Get a decorator from the request objectconst user = request.getDecorator('user')// Get a decorator from the reply objectconst helper = reply.getDecorator('helper')
+
+ThegetDecoratormethod is useful for dependency validation - it can be used to
+check for required decorators at registration time. If any are missing, it fails
+at boot, ensuring dependencies are available during the request lifecycle.
+
+fastify.register(async function (fastify) {  // Verify the decorator exists before using it  const usersRepository = fastify.getDecorator('usersRepository')  fastify.get('/users', async function (request, reply) {    return usersRepository.findAll()  })})
+
+> ℹ️ Note: For TypeScript users,getDecoratorsupports generic type parameters.
+> See theTypeScript documentation [./fastify-typescript.txt]for advanced typing
+> examples.
+
+SETDECORATOR(NAME, VALUE)
+
+
+
+Used to safely update the value of aRequestdecorator. If the decorator does not
+exist, aFST_ERR_DEC_UNDECLAREDerror is thrown.
+
+fastify.decorateRequest('user', null)fastify.addHook('preHandler', async (req, reply) => {  // Safely set the decorator value  req.setDecorator('user', 'Bob Dylan')})
+
+ThesetDecoratormethod provides runtime safety by ensuring the decorator exists
+before setting its value, preventing errors from typos in decorator names.
+
+fastify.decorateRequest('account', null)fastify.addHook('preHandler', async (req, reply) => {  // This will throw FST_ERR_DEC_UNDECLARED due to typo in decorator name  req.setDecorator('acount', { id: 123 })})
+
+> ℹ️ Note: For TypeScript users, see theTypeScript documentation
+> [./fastify-typescript.txt]for advanced typing examples usingsetDecorator<T>.
+
+← Previous
+Content-Type Parser
+[./fastify-contenttypeparser.txt] Next →
+Encapsulation
+[./fastify-encapsulation.txt]
+Reading time 7 min read
+View as Markdown [https://fastify.dev/docs/latest/Reference/Decorators.md]
+Contribute Edit this page
+[https://github.com/fastify/fastify/edit/main/docs/Reference/Decorators.md]
+
+On this page
+
+ * Decorators [./fastify-decorators.txt]
+ * Usage [./fastify-decorators.txt]
+ * Decorators and Encapsulation [./fastify-decorators.txt]
+ * Getters and Setters [./fastify-decorators.txt]

@@ -1,0 +1,682 @@
+MIGRATE TO V10.X
+
+
+TABLE OF CONTENTS
+
+ 1.  Use migration codemods [./eslint-migrate-to-10-0-0.txt]
+ 2.  Table of Contents [./eslint-migrate-to-10-0-0.txt]
+     1. Breaking changes for users [./eslint-migrate-to-10-0-0.txt]
+     2. Breaking changes for plugin developers [./eslint-migrate-to-10-0-0.txt]
+     3. Breaking changes for integration developers
+        [./eslint-migrate-to-10-0-0.txt]
+ 3.  Node.jsv20.19, v21, v23 are no longer supported
+     [./eslint-migrate-to-10-0-0.txt]
+ 4.  eslint:recommended has been updated [./eslint-migrate-to-10-0-0.txt]
+ 5.  New configuration file lookup algorithm [./eslint-migrate-to-10-0-0.txt]
+ 6.  Old config format no longer supported [./eslint-migrate-to-10-0-0.txt]
+ 7.  JSX references are now tracked [./eslint-migrate-to-10-0-0.txt]
+ 8.  eslint-env comments are reported as errors [./eslint-migrate-to-10-0-0.txt]
+ 9.  Jitiv2.2.0 are no longer supported [./eslint-migrate-to-10-0-0.txt]
+ 10. POSIX character classes in glob patterns [./eslint-migrate-to-10-0-0.txt]
+ 11. stylish formatter now uses native styleText instead of chalk
+     [./eslint-migrate-to-10-0-0.txt]
+ 12. Deprecated options of the radix rule [./eslint-migrate-to-10-0-0.txt]
+ 13. no-shadow-restricted-names now reports globalThis by default
+     [./eslint-migrate-to-10-0-0.txt]
+ 14. func-names schema is stricter [./eslint-migrate-to-10-0-0.txt]
+ 15. allowConstructorFlags option of no-invalid-regexp now accepts only unique
+     items [./eslint-migrate-to-10-0-0.txt]
+ 16. name property added to ESLint core configs [./eslint-migrate-to-10-0-0.txt]
+ 17. Removal of type property in errors of invalid RuleTester cases
+     [./eslint-migrate-to-10-0-0.txt]
+ 18. Program AST node range spans entire source text
+     [./eslint-migrate-to-10-0-0.txt]
+ 19. Fixer methods now require string text arguments
+     [./eslint-migrate-to-10-0-0.txt]
+ 20. New requirements for ScopeManager implementations
+     [./eslint-migrate-to-10-0-0.txt]
+ 21. Removal of deprecated context members [./eslint-migrate-to-10-0-0.txt]
+ 22. Removal of deprecated SourceCode methods [./eslint-migrate-to-10-0-0.txt]
+ 23. Prohibiting errors or output of valid RuleTester test cases
+     [./eslint-migrate-to-10-0-0.txt]
+ 24. Removal of nodeType property in LintMessage objects
+     [./eslint-migrate-to-10-0-0.txt]
+
+ESLint v10.0.0 is a major release of ESLint, and as such, has several breaking
+changes that you need to be aware of. This guide is intended to walk you through
+the breaking changes.
+
+To help with this migration, ESLint provides migration codemods to automate many
+of the changes described in this guide. All official ESLint codemods are
+available in theeslint/codemods [https://github.com/eslint/codemods]repository
+and through theCodemod Registry
+[https://app.codemod.com/registry?q=scope%3Aeslint].
+
+
+USE MIGRATION CODEMODS
+
+The@eslint/v9-to-v10codemod upgrades ESLint projects from v9 to v10. It includes
+four individual codemods that can also be run independently:
+
+ * @eslint/v9-to-v10-config: Remove legacy env vars and CLI flags
+ * @eslint/v9-to-v10-custom-rules: Replace removedcontextandSourceCodemethods
+ * @eslint/v9-to-v10-ruletester: Clean upRuleTestertest cases
+ * @eslint/v9-to-v10-linter-api: FixLinter/ESLintAPI usage
+
+npx codemod @eslint/v9-to-v10
+
+
+Copy code to clipboard
+
+Learn more in theCodemod Registry
+[https://app.codemod.com/registry?q=scope%3Aeslint].
+
+Codemods are a starting point. Review the changes and consult the breaking
+changes below for anything the codemods do not cover.
+
+The lists below are ordered roughly by the number of users each change is
+expected to affect, where the first items are expected to affect the most users.
+
+
+TABLE OF CONTENTS
+
+
+BREAKING CHANGES FOR USERS
+
+ * Node.js < v20.19, v21, v23 are no longer supported
+   [./eslint-migrate-to-10-0-0.txt]
+ * eslint:recommendedhas been updated [./eslint-migrate-to-10-0-0.txt]
+ * New configuration file lookup algorithm [./eslint-migrate-to-10-0-0.txt]
+ * Old config format no longer supported [./eslint-migrate-to-10-0-0.txt]
+ * JSX references are now tracked [./eslint-migrate-to-10-0-0.txt]
+ * eslint-envcomments are reported as errors [./eslint-migrate-to-10-0-0.txt]
+ * Jiti < v2.2.0 are no longer supported [./eslint-migrate-to-10-0-0.txt]
+ * POSIX character classes in glob patterns [./eslint-migrate-to-10-0-0.txt]
+ * stylishformatter now uses nativestyleTextinstead ofchalk
+   [./eslint-migrate-to-10-0-0.txt]
+ * Deprecated options of theradixrule [./eslint-migrate-to-10-0-0.txt]
+ * no-shadow-restricted-namesnow reportsglobalThisby default
+   [./eslint-migrate-to-10-0-0.txt]
+ * func-namesschema is stricter [./eslint-migrate-to-10-0-0.txt]
+ * allowConstructorFlagsoption ofno-invalid-regexpnow accepts only unique items
+   [./eslint-migrate-to-10-0-0.txt]
+ * nameproperty added to ESLint core configs [./eslint-migrate-to-10-0-0.txt]
+
+
+BREAKING CHANGES FOR PLUGIN DEVELOPERS
+
+ * Node.js < v20.19, v21, v23 are no longer supported
+   [./eslint-migrate-to-10-0-0.txt]
+ * Old config format no longer supported [./eslint-migrate-to-10-0-0.txt]
+ * JSX references are now tracked [./eslint-migrate-to-10-0-0.txt]
+ * Removal oftypeproperty in errors of invalidRuleTestercases
+   [./eslint-migrate-to-10-0-0.txt]
+ * ProgramAST node range spans entire source text
+   [./eslint-migrate-to-10-0-0.txt]
+ * Fixer methods now require stringtextarguments
+   [./eslint-migrate-to-10-0-0.txt]
+ * New requirements forScopeManagerimplementations
+   [./eslint-migrate-to-10-0-0.txt]
+ * Removal of deprecatedcontextmembers [./eslint-migrate-to-10-0-0.txt]
+ * Removal of deprecatedSourceCodemethods [./eslint-migrate-to-10-0-0.txt]
+ * Prohibitingerrorsoroutputof valid RuleTester test cases
+   [./eslint-migrate-to-10-0-0.txt]
+ * POSIX character classes in glob patterns [./eslint-migrate-to-10-0-0.txt]
+
+
+BREAKING CHANGES FOR INTEGRATION DEVELOPERS
+
+ * Node.js < v20.19, v21, v23 are no longer supported
+   [./eslint-migrate-to-10-0-0.txt]
+ * New configuration file lookup algorithm [./eslint-migrate-to-10-0-0.txt]
+ * Old config format no longer supported [./eslint-migrate-to-10-0-0.txt]
+ * Removal ofnodeTypeproperty inLintMessageobjects
+   [./eslint-migrate-to-10-0-0.txt]
+ * POSIX character classes in glob patterns [./eslint-migrate-to-10-0-0.txt]
+
+--------------------------------------------------------------------------------
+
+
+NODE.JS < V20.19, V21, V23 ARE NO LONGER SUPPORTED
+
+ESLint is officially dropping support for these versions of Node.js starting
+with ESLint v10.0.0. ESLint now supports the following versions of Node.js:
+
+ * Node.js v20.19.0 and above
+ * Node.js v22.13.0 and above
+ * Node.js v24 and above
+
+To address:Make sure you upgrade to at least Node.js v20.19.0 when using ESLint
+v10.0.0. One important thing to double check is the Node.js version supported by
+your editor when using ESLint via editor integrations. If you are unable to
+upgrade, we recommend continuing to use ESLint v9 until you are able to upgrade
+Node.js.
+
+Related issue(s):#19969 [https://github.com/eslint/eslint/issues/19969]
+
+
+ESLINT:RECOMMENDEDHAS BEEN UPDATED
+
+Three new rules have been enabled ineslint:recommended:
+
+ * no-unassigned-vars [../rules/no-unassigned-vars]
+ * no-useless-assignment [../rules/no-useless-assignment]
+ * preserve-caught-error [../rules/preserve-caught-error]
+
+To address:Fix errors or disable these rules.
+
+Related issue(s):#19966 [https://github.com/eslint/eslint/issues/19966]
+
+
+NEW CONFIGURATION FILE LOOKUP ALGORITHM
+
+In ESLint v9, the alternate config lookup behavior could be enabled with
+thev10_config_lookup_from_filefeature flag. This behavior made ESLint
+locateeslint.config.*by starting from the directory of each linted file and
+searching up towards the filesystem root. In ESLint v10.0.0, this behavior is
+now the default and thev10_config_lookup_from_fileflag has been removed.
+Attempting to use this flag will now result in an error.
+
+Codemod:Use the@eslint/v9-to-v10-config [./eslint-migrate-to-10-0-0.txt]codemod
+to remove legacy flags from your setup.
+
+To address:
+
+ * Remove legacy flags manually:
+   * CLI: remove--flag v10_config_lookup_from_file.
+   * Environment: removev10_config_lookup_from_filefromESLINT_FLAGS.
+   * API: remove"v10_config_lookup_from_file"from theflagsarray passed tonew
+     ESLint()ornew Linter().
+ * If you relied on the previous (cwd-based) lookup behavior, provide an
+   explicit config path with--config path/to/eslint.config.js.
+
+Related issue(s):RFC120
+[https://github.com/eslint/rfcs/tree/main/designs/2024-config-lookup-from-file],#19967
+[https://github.com/eslint/eslint/issues/19967]
+
+
+OLD CONFIG FORMAT NO LONGER SUPPORTED
+
+ESLint v9 introduced anew default configuration format
+[./eslint-configuration-files.txt]based on theeslint.config.jsfile. The old
+format, which used.eslintrcor.eslintrc.json, could still be enabled in v9 by
+setting theESLINT_USE_FLAT_CONFIGenvironment variable tofalse.
+
+Starting with ESLint v10.0.0, the old configuration format is no longer
+supported.
+
+Codemod:Use the@eslint/v9-to-v10 [./eslint-migrate-to-10-0-0.txt]codemod to
+automate much of this migration. Use the@eslint/v9-to-v10-linter-api
+[./eslint-migrate-to-10-0-0.txt]codemod to update
+deprecatedFlatESLintandLegacyESLintusage.
+
+To address:
+
+ * Or follow the instructions in theconfiguration migration guide
+   [./eslint-migration-guide.txt].
+ * Be aware that the deprecated APIsFlatESLintandLegacyESLinthave been removed.
+   Always useESLintinstead.
+ * TheconfigTypeoption of theLinterclass can no longer be set to"eslintrc".
+   Remove the option to use the new configuration format.
+
+Related issue(s):#13481 [https://github.com/eslint/eslint/issues/13481]
+
+
+JSX REFERENCES ARE NOW TRACKED
+
+ESLint v10.0.0 now tracks JSX references, enabling correct scope analysis of JSX
+elements.
+
+Previously, ESLint did not track references created by JSX identifiers, which
+could lead to incorrect results from rules that rely on scope information. For
+example:
+
+import{ Card }from"./card.jsx";exportfunctioncreateCard(name){return<Cardname={name}/>;}
+
+Copy code to clipboard
+
+Prior to v10.0.0, ESLint did not recognize that<Card>is a reference to the
+importedCard, which could result in false positives such as reportingCardas
+“defined but never used” (no-unused-vars [../rules/no-unused-vars]) or false
+negatives such as failing to reportCardas undefined (no-undef
+[../rules/no-undef]) if the import is removed. Starting with v10.0.0,<Card>is
+treated as a normal reference to the variable in scope. This brings JSX handling
+in line with developer expectations and improves the linting experience for
+modern JavaScript applications using JSX.
+
+To address:
+
+ * For users:
+   * New linting reports may appear in files with JSX. Update your code
+     accordingly or adjust rule configurations if needed.
+   * Rules previously used to work around ESLint’s lack of JSX reference
+     tracking (for example,@eslint-react/jsx-uses-vars
+     [https://www.eslint-react.xyz/docs/rules/jsx-uses-vars]) are no longer
+     needed. Remove or disable them in your configuration.
+ * For plugin developers: Custom rules relying on scope analysis may now
+   encounterJSXIdentifierreferences. Update rules to handle these correctly.
+
+Related issue(s):#19495 [https://github.com/eslint/eslint/issues/19495]
+
+
+ESLINT-ENVCOMMENTS ARE REPORTED AS ERRORS
+
+In the now obsolete ESLint v8 configuration system,/* eslint-env */comments
+could be used to define globals for a file. The current configuration system
+does not support such comments, and starting with ESLint v10.0.0, they are
+reported as errors during linting.
+
+error: /* eslint-env */ comments are no longer supported at file.js:1:1:
+> 1 | /* eslint-env node -- Used in Node.js */
+    | ^
+
+
+Copy code to clipboard
+
+To address:Remove anyeslint-envcomments from your code. If you are still using
+the old configuration system and need help migrating, check themigration guide
+[./eslint-migration-guide.txt].
+
+Related issue(s):#13481 [https://github.com/eslint/eslint/issues/13481]
+
+
+JITI < V2.2.0 ARE NO LONGER SUPPORTED
+
+ESLint is officially dropping support for versions ofjitithat are less than
+v2.2.0.
+
+To address:If you’ve authored your config file inTypeScriptand havejitiv2.1.2 or
+earlier installed, be sure to update it to at least2.2.0when using ESLint
+v10.0.0.
+
+Related issue(s):#19765 [https://github.com/eslint/eslint/issues/19765]
+
+
+POSIX CHARACTER CLASSES IN GLOB PATTERNS
+
+ESLint v10.0.0 uses the latest version ofminimatch
+[https://github.com/isaacs/minimatch], which supportsPOSIX character classes
+[https://www.gnu.org/software/bash/manual/html_node/Pattern-Matching.html]in
+bracket expressions. ESLint relies on minimatch to match file names against glob
+patterns, such as those defined infiles,ignores, andglobalIgnores()within a
+config, or passed via the CLI.
+
+For example, to lint all.jsfiles whose names begin with an uppercase letter, you
+can now run:
+
+npx eslint "**/[[:upper:]]*.js"
+
+Copy code to clipboard
+
+Here,[[:upper:]]is a POSIX character class that matches uppercase letters in
+different alphabets.
+
+To address:If any of the glob patterns in your configuration, CLI arguments, or
+Node.js API calls look like containing a POSIX character class, verify that they
+match files as intended.
+
+Related issue(s):eslint/rewrite#66 [https://github.com/eslint/rewrite/issues/66]
+
+
+STYLISHFORMATTER NOW USES NATIVESTYLETEXTINSTEAD OFCHALK
+
+Starting in ESLint v10.0.0, the built-instylish
+[./eslint-formatters.txt]formatter no longer depends on the third-partychalk
+[https://github.com/chalk/chalk]library for colorized output. Instead, it now
+uses Node.js’s nativestyleText
+[https://nodejs.org/api/util.html#utilstyletextformat-text-options]API, which
+introduces two breaking changes regarding how colorized output is determined:
+
+ 1. First,styleTextchecks more environment variables when determining whether to
+    disable colorized output and follows Node.js’s own rules for when to enable
+    or disable colors. This means it respects a wider set of environment
+    variables and terminal capabilities than ESLint’s previouschalk-based logic.
+    For example:
+    
+    * NO_COLOR [https://nodejs.org/api/cli.html#no_colorany]now disables colors
+      consistently across tools that honor this convention.
+    * NODE_DISABLE_COLORS
+      [https://nodejs.org/api/cli.html#node_disable_colors1]is also respected,
+      aligning ESLint’s behavior with Node.js itself.
+    
+    Please note that theFORCE_COLOR
+    [https://nodejs.org/api/cli.html#force_color1-2-3]environment variable is
+    still supported to force-enable colors.
+
+ 2. Second,--colorand--no-colorCLI flags now have higher precedence than
+    environment variables when determining whether to use colorized output. This
+    change ensures that explicit user preferences via CLI flags are prioritized.
+    However, if neither flag is provided, environment variables will be
+    considered as before.
+
+To address:
+
+ * Review any environment configuration related to terminal colors (for example,
+   CI defaults or shell profiles). If ESLint’s output appears uncolored after
+   upgrading to v10.0.0, check whetherNO_COLORorNODE_DISABLE_COLORS(or similar
+   settings) are being set in your environment.
+ * If you rely on mixed approaches (for example, using--colorflag but also
+   settingNO_COLORenvironment variable), be aware that the CLI flags now take
+   precedence and adjust your setup accordingly.
+
+Related issue(s):#20012 [https://github.com/eslint/eslint/issues/20012]
+
+
+DEPRECATED OPTIONS OF THERADIXRULE
+
+As of ESLint v10.0.0, string options"always"and"as-needed"of theradix
+[../rules/radix]rule are deprecated. Setting either of these options doesn’t
+change the behavior of this rule, which now always enforces providing a radix,
+as it was the case when the"always"option (default) was specified. Since the
+default radix depends on the first argument ofparseInt(), this rule assumes that
+the second argument (the radix) is always needed.
+
+The default behavior of this rule has not been changed.
+
+To address:
+
+ * If you are using this rule without any options specified, there is no action
+   required.
+ * If you are using this rule with the"always"option explicitly specified,
+   remove the option. The behavior of this rule will remain the same.
+ * If you are using this rule with the"as-needed"option, remove the option and
+   update your code to always provide the second argument to
+   theparseInt()function. Alternatively, you can disable this rule.
+
+Related issue(s):#19916 [https://github.com/eslint/eslint/issues/19916]
+
+
+NO-SHADOW-RESTRICTED-NAMESNOW REPORTSGLOBALTHISBY DEFAULT
+
+In ESLint v10.0.0, theno-shadow-restricted-names
+[../rules/no-shadow-restricted-names]rule now treatsglobalThisas a restricted
+name by default. Consequently, thereportGlobalThisoption now defaults
+totrue(previouslyfalse). As a result, declarations such asconst globalThis =
+"foo";orfunction globalThis() {}will now be reported by default.
+
+To address:
+
+ * Rename local identifiers namedglobalThisto avoid shadowing the global.
+ * Or restore the previous behavior by configuring the rule explicitly:
+
+{"rules":{"no-shadow-restricted-names":["error",{"reportGlobalThis":false}]}}
+
+Copy code to clipboard
+
+Related issue(s):#19673 [https://github.com/eslint/eslint/issues/19673]
+
+
+FUNC-NAMESSCHEMA IS STRICTER
+
+In ESLint v10.0.0, thefunc-names [../rules/func-names]rule schema now disallows
+extra items in the options array. Previously, configurations that included
+additional array elements beyond the allowed options were accepted but ignored.
+Such configurations are now considered invalid.
+
+For example, this configuration is now invalid due to the extra element"foo":
+
+/*eslint func-names: ["error", "always", { "generators": "never" }, "foo"]*/
+
+Copy code to clipboard
+
+To address:
+
+ * Remove any extra array elements from yourfunc-namesconfiguration so that it
+   contains only:
+   * a base string option:"always" | "as-needed" | "never", and
+   * optionally, an object option:{ "generators": "always" | "as-needed" |
+     "never" }.
+
+Related issue(s):#20134 [https://github.com/eslint/eslint/issues/20134]
+
+
+ALLOWCONSTRUCTORFLAGSOPTION OFNO-INVALID-REGEXPNOW ACCEPTS ONLY UNIQUE ITEMS
+
+In ESLint v10.0.0, theallowConstructorFlagsoption ofno-invalid-regexpno longer
+accepts duplicate flags as input. Previously, configurations with duplicate
+flags in the array were accepted but treated the same as having unique flags.
+Such configurations are now considered invalid and will result in a
+configuration error.
+
+For example, this configuration is now invalid due to the duplicate"u"flag:
+
+/*eslint no-invalid-regexp: ["error", { "allowConstructorFlags": ["u", "y", "u"] }]*/
+
+Copy code to clipboard
+
+To address:Remove any duplicate flags from yourallowConstructorFlagsarray
+configuration ofno-invalid-regexprule. Each flag should appear only once in the
+array.
+
+Related issue(s):#18755 [https://github.com/eslint/eslint/issues/18755]
+
+
+NAMEPROPERTY ADDED TO ESLINT CORE CONFIGS
+
+In ESLint v10.0.0, thenameproperty has been restored to the ESLint core configs
+exported from@eslint/js. This property was previously removed due to
+incompatibility with the legacy eslintrc configuration system. Now that eslintrc
+is no longer supported, thenameproperty has been added back.
+
+This change should not require any action for most users. However, if you are
+using@eslint/jsv10.x with theFlatCompatutility from@eslint/eslintrc, you should
+upgrade@eslint/eslintrcto the latest version to ensure compatibility.
+
+To address:Upgrade@eslint/eslintrcto the latest version if you are
+usingFlatCompat.
+
+Related issue(s):#19864 [https://github.com/eslint/eslint/issues/19864]
+
+
+REMOVAL OFTYPEPROPERTY IN ERRORS OF INVALIDRULETESTERCASES
+
+In ESLint v10.0.0, the deprecatedtypeproperty in errors of invalid test cases
+for rules has been removed. Using thetypeproperty in test cases now throws an
+error.
+
+Codemod:Use the@eslint/v9-to-v10-ruletester
+[./eslint-migrate-to-10-0-0.txt]codemod to automate this change.
+
+To address:Remove thetypeproperty from error objects in invalid test cases
+manually.
+
+Related issue(s):#19029 [https://github.com/eslint/eslint/issues/19029]
+
+
+PROGRAMAST NODE RANGE SPANS ENTIRE SOURCE TEXT
+
+ESLint v10.0.0 changes how theProgramAST node’s range is calculated: it now
+spans the entire source text, including any leading and trailing comments and
+whitespace.
+
+Previously, theProgramnode’s range excluded leading and trailing
+comments/whitespace, which could be unintuitive. For example:
+
+// Leading commentconst x =1;// Trailing comment
+
+Copy code to clipboard
+
+In ESLint v9 and earlier,Program.rangecovers onlyconst x = 1;(excludes
+surrounding comments/whitespace).
+
+Starting with ESLint v10.0.0,Program.rangecovers the entire source text,
+including the leading and trailing comments/whitespace.
+
+To address:
+
+ * For rule and plugin authors: If your code depends on the
+   previousProgram.rangebehavior, or onSourceCodemethods that assume it (such
+   assourceCode.getCommentsBefore(programNode)to retrieve all leading comments),
+   update your logic. If your code reports on theProgramnode, update your logic
+   to report on the first statement within theProgramnode, i.e.node.body[0] ??
+   node, to ensure the directive/* eslint-disable your-rule */can still work.
+ * For custom parsers: SetProgram.rangeto cover the full source text
+   (typically[0, code.length]).
+
+Related issue(s):eslint/js#648 [https://github.com/eslint/js/issues/648]
+
+
+FIXER METHODS NOW REQUIRE STRINGTEXTARGUMENTS
+
+In ESLint v10.0.0, all rule fixer methods that accept atextargument now require
+that it be a string. Providing a non-string value will throw aTypeError.
+
+Affected methods:
+
+ * insertTextBefore(nodeOrToken, text)
+ * insertTextBeforeRange(range, text)
+ * insertTextAfter(nodeOrToken, text)
+ * insertTextAfterRange(range, text)
+ * replaceText(nodeOrToken, text)
+ * replaceTextRange(range, text)
+
+To address:Ensure thetextvalue you pass to fixer methods is a string.
+
+Related issue(s):#18807 [https://github.com/eslint/eslint/issues/18807]
+
+
+NEW REQUIREMENTS FORSCOPEMANAGERIMPLEMENTATIONS
+
+In ESLint v10.0.0, customScopeManagerimplementations must automatically resolve
+references to global variables declared in the code,
+includingvarandfunctiondeclarations, and provide an instance
+methodaddGlobals(names: string[])that creates variables with the given names in
+the global scope and resolves references to them.
+
+The defaultScopeManagerimplementationeslint-scope
+[https://www.npmjs.com/package/eslint-scope]has already been updated.
+
+This change does not affect custom rules.
+
+To address:If you maintain a custom parser that provides a
+customScopeManagerimplementation, update your customScopeManagerimplementation.
+
+Related issue(s):eslint/js#665 [https://github.com/eslint/js/issues/665]
+
+
+REMOVAL OF DEPRECATEDCONTEXTMEMBERS
+
+In ESLint v9.x, we deprecated the followingmethods
+[https://eslint.org/blog/2023/09/preparing-custom-rules-eslint-v9/#context-methods-becoming-properties]andproperties
+[https://eslint.org/blog/2023/09/preparing-custom-rules-eslint-v9/#context-properties%3A-parseroptions-and-parserpath-being-removed]:
+
+ * context.getCwd()
+ * context.getFilename()
+ * context.getPhysicalFilename()
+ * context.getSourceCode()
+ * context.parserOptions
+ * context.parserPath
+
+In ESLint v10.0.0, all of these members have been removed.
+
+Codemod:Use the@eslint/v9-to-v10-custom-rules
+[./eslint-migrate-to-10-0-0.txt]codemod to automate this change.
+
+To address:In your custom rules, make the following changes:
+
+REMOVED ONCONTEXT               REPLACEMENT ONCONTEXT
+context.getCwd()                context.cwd
+context.getFilename()           context.filename
+context.getPhysicalFilename()   context.physicalFilename
+context.getSourceCode()         context.sourceCode
+context.parserOptions           context.languageOptionsorcontext.languageOptions.parserOptions
+context.parserPath              No replacement.
+
+You can make changes for the removedcontextmethods using theeslint-transforms
+[https://www.npmjs.com/package/eslint-transforms]utility. To use the utility,
+first install it and then run thev9-rule-migrationtransform, like this:
+
+# install the utilitynpminstall eslint-transforms -g# apply the transform to one file
+eslint-transforms v9-rule-migration rule.js
+
+# apply the transform to all files in a directory
+eslint-transforms v9-rule-migration rules/
+
+
+Copy code to clipboard
+
+The removedcontextproperties must be done manually as there may not be a direct
+one-to-one replacement.
+
+Related issue(s):eslint/eslint#16999
+[https://github.com/eslint/eslint/issues/16999]
+
+
+REMOVAL OF DEPRECATEDSOURCECODEMETHODS
+
+The following deprecatedSourceCodemethods have been removed in ESLint v10.0.0:
+
+ * getTokenOrCommentBefore()
+ * getTokenOrCommentAfter()
+ * isSpaceBetweenTokens()
+ * getJSDocComment()
+
+These methods have been deprecated for multiple major versions and were
+primarily used by deprecated formatting rules and internal ESLint utilities.
+Custom rules using these methods must be updated to use their modern
+replacements.
+
+Codemod:Use the@eslint/v9-to-v10-custom-rules
+[./eslint-migrate-to-10-0-0.txt]codemod to automate this change.
+
+To address:In your custom rules, make the following changes:
+
+REMOVED ONSOURCECODE                         REPLACEMENT
+getTokenOrCommentBefore(nodeOrToken, skip)   getTokenBefore(nodeOrToken, { includeComments: true, skip })
+getTokenOrCommentAfter(nodeOrToken, skip)    getTokenAfter(nodeOrToken, { includeComments: true, skip })
+isSpaceBetweenTokens(first, second)          isSpaceBetween(first, second)
+getJSDocComment(node)                        No replacement
+
+Compatibility patches are available in the@eslint/compat
+[https://www.npmjs.com/package/@eslint/compat]package to help with the
+transition.
+
+Related issue(s):#20113 [https://github.com/eslint/eslint/issues/20113]
+
+
+PROHIBITINGERRORSOROUTPUTOF VALID RULETESTER TEST CASES
+
+In ESLint v10.0.0, the RuleTester has become more strict about test case
+structure. Valid test cases (those that should not produce any linting errors)
+are no longer allowed to haveerrorsoroutputproperties.
+
+What changed:
+
+ * Previously, valid test cases could includeerrorsoroutputproperties, which
+   were ignored.
+ * Now, including these properties in valid test cases will cause the test to
+   fail.
+
+Example of invalid usage:
+
+// This will now throw an error in ESLint v10.0.0const validTestCases =[{code:"const foo = 'bar';",errors:0,// ❌ Not allowed in valid test casesoutput:"const foo = 'bar';",// ❌ Not allowed in valid test cases},];
+
+ruleTester.run("rule-id", rule,{valid: validTestCases,invalid:[]});
+
+Copy code to clipboard
+
+Codemod:Use the@eslint/v9-to-v10-ruletester
+[./eslint-migrate-to-10-0-0.txt]codemod to automate this change.
+
+To address:Remove anyerrors/outputproperties from valid test cases manually.
+
+Related issue(s):#18960 [https://github.com/eslint/eslint/issues/18960]
+
+
+REMOVAL OFNODETYPEPROPERTY INLINTMESSAGEOBJECTS
+
+In ESLint v10.0.0, the deprecatednodeTypeproperty onLintMessageobjects has been
+removed. This affects consumers of the Node.js API (for example, custom
+formatters and editor/tool integrations) that previously relied
+onmessage.nodeType.
+
+Codemod:Use the@eslint/v9-to-v10-linter-api
+[./eslint-migrate-to-10-0-0.txt]codemod to automate this change.
+
+To address:Remove all usages ofmessage.nodeTypein your integrations and
+formatters manually.
+
+Related issue(s):#19029 [https://github.com/eslint/eslint/issues/19029]
+
+Edit this page
+[https://github.com/eslint/eslint/edit/main/docs/./src/use/migrate-to-10.0.0.md]

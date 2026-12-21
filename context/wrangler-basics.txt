@@ -1,0 +1,169 @@
+1. Home [./wrangler-index.txt]
+ 2. /Workers [./wrangler-workers.txt]
+ 3. / …
+    Languages [./wrangler-languages.txt]
+ 4. /Python Workers [./wrangler-python.txt]
+ 5. /The Basics
+
+
+THE BASICS
+
+Last updatedJun 22, 2026Copy as MarkdownView as Markdown [index.md]Agent setup
+[./wrangler-agent-setup.txt]
+OverviewFetch HandlerThe Request InterfaceReturn JSON responsesThe env
+AttributeModulesTypes and AutocompletionUpgrading pywranglerNext Up
+
+
+
+FETCH HANDLER
+
+./wrangler-basics.txt
+
+As mentioned in theintroduction to Python Workers [./wrangler-python.txt], a
+Python Worker can be as simple as four lines of code:
+
+from workers import WorkerEntrypoint, Responseclass Default(WorkerEntrypoint):    async def fetch(self, request):        return Response("Hello World!")
+
+Similar to other Workers, the main entry point for a Python worker is
+thefetchhandler [./wrangler-fetch-2.txt]which handles incoming requests sent to
+the Worker.
+
+In a Python Worker, this handler is placed in aDefaultclass that extends
+theWorkerEntrypointclass (which you can import from theworkersSDK module).
+
+
+THEREQUESTINTERFACE
+
+./wrangler-basics.txt
+
+Therequestparameter passed to yourfetchhandler is a JavaScript Request object,
+exposed via theforeign function interface (FFI) [./wrangler-ffi.txt], allowing
+you to access it directly from your Python code.
+
+Let's try editing the worker to accept a POST request. We know from
+thedocumentation forRequest [./wrangler-request.txt]that we can callawait
+request.json()within anasyncfunction to parse the request body as JSON.
+
+In a Python Worker, you would write:
+
+from workers import WorkerEntrypoint, Responsefrom hello import helloclass Default(WorkerEntrypoint):    async def fetch(self, request):        body = await request.json()        name = body["name"]        return Response(hello(name))
+
+Many other JavaScript APIs are available in Python Workers via the FFI, so you
+can call other methods in a similar way.
+
+Once you edit thesrc/entry.py, Wrangler will automatically restart the local
+development server.
+
+Now, if you send a POST request with the appropriate body, your Worker will
+respond with a personalized message.
+
+curl --header "Content-Type: application/json" \  --request POST \  --data '{"name": "Python"}' http://localhost:8787
+
+Hello, Python!
+
+
+RETURN JSON RESPONSES
+
+./wrangler-basics.txt
+
+To return JSON from a Python Worker, useResponse.json():
+
+from workers import WorkerEntrypoint, Responseclass Default(WorkerEntrypoint):    async def fetch(self, request):        data = {"message": "Hello", "status": "ok"}        return Response.json(data)
+
+
+THEENVATTRIBUTE
+
+./wrangler-basics.txt
+
+Theenvattribute on theWorkerEntrypointcan be used to accessenvironment variables
+[./wrangler-environment-variables-2.txt],secrets [./wrangler-secrets.txt],
+andbindings [./wrangler-bindings.txt].
+
+For example, let us try setting and using an environment variable in a Python
+Worker. First, add the environment variable to your Worker'sWrangler
+configuration file [./wrangler-configuration-8.txt]:
+
+{	"$schema": "./node_modules/wrangler/config-schema.json",	"name": "hello-python-worker",	"main": "src/entry.py",	"compatibility_flags": [		"python_workers"	],	// Set this to today's date	"compatibility_date": "2026-12-09",	"vars": {		"API_HOST": "example.com"	}}
+
+"$schema" = "./node_modules/wrangler/config-schema.json"name = "hello-python-worker"main = "src/entry.py"compatibility_flags = [ "python_workers" ]# Set this to today's datecompatibility_date = "2026-12-09"[vars]API_HOST = "example.com"
+
+Then, you can access theAPI_HOSTenvironment variable via theenvparameter:
+
+from workers import WorkerEntrypoint, Responseclass Default(WorkerEntrypoint):    async def fetch(self, request):        return Response(self.env.API_HOST)
+
+
+MODULES
+
+./wrangler-basics.txt
+
+Python workers can be split across multiple files.
+
+Let's create a new Python file, calledsrc/hello.py:
+
+def hello(name):    return "Hello, " + name + "!"
+
+Now, we can modifysrc/entry.pyto make use of the new module.
+
+from hello import hellofrom workers import WorkerEntrypoint, Responseclass Default(WorkerEntrypoint):    async def fetch(self, request):        return Response(hello("World"))
+
+Once you editsrc/entry.py,pywrangler [./wrangler-python.txt]will automatically
+detect the change and reload your Worker.
+
+
+TYPES AND AUTOCOMPLETION
+
+./wrangler-basics.txt
+
+Theworkers-runtime-sdkpackage provides the runtime SDK for Python Workers. This
+package is automatically installed and included in your worker when you
+usepywrangler, but you can also install it manually to take advantage of type
+hints and autocompletion in your IDE.
+
+To enable them, add theworkers-runtime-sdkpackage to yourpyproject.tomlfile.
+
+dependencies = [  "workers-runtime-sdk"]
+
+Additionally, you can generate types based on your Worker configuration usinguv
+run pywrangler types
+
+This includesEnvtypes based on your bindings, module rules, and runtime types
+based on thecompatibility_dateandcompatibility_flagsin your config file. See
+
+
+UPGRADINGPYWRANGLER
+
+./wrangler-basics.txt
+
+To upgrade to the latest version ofpywrangler [./wrangler-python.txt]globally,
+run the following command:
+
+uv tool upgrade workers-py
+
+To upgrade to the latest version ofpywranglerin a specific project, run the
+following command:
+
+uv lock --upgrade-package workers-py
+
+
+NEXT UP
+
+./wrangler-basics.txt
+ * Learn details about local development, deployment, andhow Python Workers work
+   [./wrangler-how-python-workers-work.txt].
+ * Explore thepackage [./wrangler-packages.txt]docs for instructions on how to
+   use packages with Python Workers.
+ * Understand which parts of thePython Standard Library
+   [./wrangler-stdlib.txt]are supported in Python Workers.
+ * Learn about Python Workers'foreign function interface (FFI)
+   [./wrangler-ffi.txt], and how to use it to work withbindings
+   [./wrangler-bindings.txt]andRuntime APIs [./wrangler-runtime-apis.txt].
+
+PreviousOverview [./wrangler-python.txt]NextHow Python Workers Work
+[./wrangler-how-python-workers-work.txt]
+
+Was this helpful?
+
+YesNo
+Edit page
+[https://github.com/cloudflare/cloudflare-docs/edit/production/src/content/docs/workers/languages/python/basics.mdx]Report
+issue [https://github.com/cloudflare/cloudflare-docs/issues/new/choose]

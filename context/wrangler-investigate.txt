@@ -1,0 +1,116 @@
+1. Home [./wrangler-index.txt]
+ 2. /Workers [./wrangler-workers.txt]
+ 3. / …
+    Observability [./wrangler-observability.txt]
+ 4. /Issues [./wrangler-issues.txt]
+ 5. /Investigate issues
+
+
+INVESTIGATE ISSUES
+
+Last updatedSep 30, 2026Copy as MarkdownView as Markdown [index.md]Agent setup
+[./wrangler-agent-setup.txt]
+OverviewDetected failuresReview issue detailsAdd application contextIssue
+statusesRetention
+
+
+You can investigate an issue by comparing its occurrences and reviewing the
+available diagnostic context.
+
+
+DETECTED FAILURES
+
+./wrangler-investigate.txt
+
+Issues detects uncaught exceptions, failed invocations, HTTP5xxresponses
+returned by the Worker, and console logs written at error level or containing
+anErrorobject or stack trace.
+
+Issues detection does not require Workers Logs or tracing. Tracing is only
+required to add custom application context.
+
+
+REVIEW ISSUE DETAILS
+
+./wrangler-investigate.txt
+
+Open theIssues overview↗︎
+[https://dash.cloudflare.com/?to=/:account/workers/services/view/:worker/production/issues?status=active],
+then select an issue.
+
+The issue details page shows when the failure started, how often it occurred,
+and its current status.
+
+Select an occurrence to review its available diagnostic context:
+
+ * The detected error and a stack trace, when available.
+ * Logs and traces related to the failure.
+ * The Worker version that produced the occurrence.
+ * Invocation and request details.
+ * Application context attached to the active trace span.
+
+The available context depends on the failure type and the telemetry captured for
+that invocation.
+
+
+ADD APPLICATION CONTEXT
+
+./wrangler-investigate.txt
+
+Cloudflare automatically captures platform context, but it does not know which
+application users, accounts, or sessions are relevant. Add these identifiers as
+early as possible in each invocation so they are attached when an issue occurs.
+
+You can add attributes to the active span withtracing.getActiveSpan()or to a
+span created with thecustom spans API [./wrangler-custom-spans.txt].Turn on
+tracing [./wrangler-traces.txt]before you use either method.
+
+src/index.jsjs
+
+import { tracing } from "cloudflare:workers";export default {	async fetch(request) {		const { userId, accountId, sessionId } = await getAuthDetails(request);		const span = tracing.getActiveSpan();		span?.setAttribute("user.id", userId);		span?.setAttribute("account.id", accountId);		span?.setAttribute("session.id", sessionId);		return handleRequest(request);	},};
+
+src/index.tsts
+
+import { tracing } from "cloudflare:workers";export default {	async fetch(request: Request): Promise<Response> {		const { userId, accountId, sessionId } = await getAuthDetails(request);		const span = tracing.getActiveSpan();		span?.setAttribute("user.id", userId);		span?.setAttribute("account.id", accountId);		span?.setAttribute("session.id", sessionId);		return handleRequest(request);	},} satisfies ExportedHandler;
+
+These attributes appear with related occurrences.
+
+Do not add secrets, access tokens, or sensitive request content to span
+attributes, logs, or error messages. Handle application identifiers and personal
+data according to your privacy and data-handling policies.
+
+
+ISSUE STATUSES
+
+./wrangler-investigate.txt
+
+STATUS     BEHAVIOR
+Active     The issue is unresolved. New issues start with this status.
+Resolved   The issue is considered fixed. A newer occurrence changes
+           the status back toActive.
+Ignored    The issue remains ignored when new occurrences arrive.
+           Change the status to review it again.
+
+Issues do not resolve automatically. Update the status after you investigate or
+deploy a fix. A delayed occurrence observed before an issue was resolved does
+not reopen it.
+
+
+RETENTION
+
+./wrangler-investigate.txt
+
+Occurrence details are available for seven days. Issues remain listed after
+their occurrences expire. To turn off Issues through Wrangler,
+setobservability.issues.enabledtofalseand deploy your Worker. Issues stops
+detecting new failures.
+
+PreviousOverview [./wrangler-issues.txt]NextSet up an automation
+[./wrangler-automations.txt]
+
+Was this helpful?
+
+YesNo
+Edit page
+[https://github.com/cloudflare/cloudflare-docs/edit/production/src/content/docs/workers/observability/issues/investigate.mdx]Report
+issue [https://github.com/cloudflare/cloudflare-docs/issues/new/choose]

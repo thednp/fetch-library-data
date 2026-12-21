@@ -1,0 +1,61 @@
+1. Home [./wrangler-index.txt]
+ 2. /Workers [./wrangler-workers.txt]
+ 3. / …
+    CI/CD [./wrangler-ci-cd.txt]
+ 4. /Builds [./wrangler-builds.txt]
+ 5. /Limits & pricing
+
+
+LIMITS & PRICING
+
+Last updatedOct 28, 2026Copy as MarkdownView as Markdown [index.md]Agent setup
+[./wrangler-agent-setup.txt]
+OverviewDefinitions
+
+
+Workers Builds has the following limits.
+
+METRIC                          FREE PLAN                                PAID PLANS
+Build minutes                   3,000 per month                          6,000 per month (then, +$0.005 per minute)
+Concurrent builds               1                                        6
+Build timeout                   20 minutes                               20 minutes
+Deploy Hooks                    10/min per Worker, 100/min per account   10/min per Worker, 100/min per account
+CPU                             2 vCPU                                   4 vCPU
+Memory                          8 GB                                     8 GB
+Disk space                      20 GB                                    20 GB
+Environment variables           64                                       64
+Size per environment variable   5 KB                                     5 KB
+Build and build log retention   90 days                                  90 days
+
+
+DEFINITIONS
+
+./wrangler-limits-and-pricing.txt
+ * Build minutes: The number of minutes that it takes to build a project.
+ * Concurrent builds: The number of builds that can run in parallel across an
+   account.
+ * Build timeout: The amount of time that a build can be run before it is
+   terminated.
+ * Deploy Hooks: The rate limit for builds triggered byDeploy Hooks
+   [./wrangler-deploy-hooks.txt].
+ * vCPU: The number of CPU cores available to your build.
+ * Memory: The amount of memory available to your build.
+ * Disk space: The amount of disk space available to your build.
+ * Environment variables: The number of custom environment variables you can
+   configure per Worker.
+ * Size per environment variable: The maximum size for each individual
+   environment variable.
+ * Build and build log retention: How long a build and its build logs are
+   retained after the build finishes. Versions and deployments created by the
+   build are not removed, and you can stillroll back
+   [./wrangler-rollbacks.txt]to them.
+
+PreviousBuilds API reference [./wrangler-api-reference.txt]NextOverview
+[./wrangler-external-cicd.txt]
+
+Was this helpful?
+
+YesNo
+Edit page
+[https://github.com/cloudflare/cloudflare-docs/edit/production/src/content/docs/workers/ci-cd/builds/limits-and-pricing.mdx]Report
+issue [https://github.com/cloudflare/cloudflare-docs/issues/new/choose]

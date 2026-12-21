@@ -1,0 +1,53 @@
+ACCEPTS HELPER ./hono-accepts.txt
+
+Accepts Helper helps to handle Accept headers in the Requests.
+
+
+IMPORT ./hono-accepts.txt
+
+ts
+
+import { Hono } from 'hono'import { accepts } from 'hono/accepts'
+
+
+ACCEPTS() ./hono-accepts.txt
+
+Theaccepts()function looks at the Accept header, such as Accept-Encoding and
+Accept-Language, and returns the proper value.
+
+ts
+
+import { accepts } from 'hono/accepts'app.get('/', (c) => {  const accept = accepts(c, {    header: 'Accept-Language',    supports: ['en', 'ja', 'zh'],    default: 'en',  })  return c.json({ lang: accept })})
+
+
+ACCEPTHEADERTYPE ./hono-accepts.txt
+
+The definition of theAcceptHeadertype is as follows.
+
+ts
+
+export type AcceptHeader =  | 'Accept'  | 'Accept-Charset'  | 'Accept-Encoding'  | 'Accept-Language'  | 'Accept-Patch'  | 'Accept-Post'  | 'Accept-Ranges'
+
+
+OPTIONS ./hono-accepts.txt
+
+
+REQUIREDHEADER:ACCEPTHEADER ./hono-accepts.txt
+
+The target accept header.
+
+
+REQUIREDSUPPORTS:STRING[] ./hono-accepts.txt
+
+The header values which your application supports.
+
+
+REQUIREDDEFAULT:STRING ./hono-accepts.txt
+
+The default values.
+
+
+OPTIONALMATCH:(ACCEPTS: ACCEPT[], CONFIG: ACCEPTSCONFIG) => STRING
+./hono-accepts.txt
+
+The custom match function.

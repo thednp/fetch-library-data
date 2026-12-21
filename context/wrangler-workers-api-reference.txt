@@ -1,0 +1,690 @@
+1. Home [./wrangler-index.txt]
+ 2. /R2 [https://developers.cloudflare.com/r2/]
+ 3. / …
+    API [https://developers.cloudflare.com/r2/api/]
+ 4. /Workers API
+ 5. /Workers API reference
+
+
+WORKERS API REFERENCE
+
+Last updatedDec 8, 2026Copy as MarkdownView as Markdown [index.md]Agent setup
+[./wrangler-agent-setup.txt]
+OverviewConceptsCreate a bindingBucket method definitionsR2Object
+definitionR2ObjectBody definitionR2MultipartUpload definitionMethod-specific
+typesR2GetOptionsR2PutOptionsR2MultipartOptionsR2ListOptionsR2ObjectsConditional
+operationsHTTP MetadataChecksumsR2UploadedPartStorage Class
+
+
+The in-Worker R2 API is accessed by binding an R2 bucket to aWorker
+[./wrangler-workers.txt]. The Worker you write can expose external access to
+buckets via a route or manipulate R2 objects internally.
+
+The R2 API includes some extensions and semantic differences from the S3 API. If
+you need S3 compatibility, consider using theS3-compatible API
+[https://developers.cloudflare.com/r2/api/s3/].
+
+
+CONCEPTS
+
+./wrangler-workers-api-reference.txt
+
+R2 organizes the data you store, called objects, into containers, called
+buckets. Buckets are the fundamental unit of performance, scaling, and access
+within R2.
+
+
+CREATE A BINDING
+
+./wrangler-workers-api-reference.txt
+
+Bindings
+
+A binding is how your Worker interacts with external resources such asKV
+Namespaces
+[https://developers.cloudflare.com/kv/concepts/kv-namespaces/],Durable Objects
+[https://developers.cloudflare.com/durable-objects/], orR2 Buckets
+[https://developers.cloudflare.com/r2/buckets/]. A binding is a runtime variable
+that the Workers runtime provides to your code. You can declare a variable name
+in your Worker configuration (cloudflare.config.tsor your Wrangler configuration
+file) that will be bound to these resources at runtime, and interact with them
+through this variable. Every binding's variable name and behavior is determined
+by you when deploying the Worker. Refer toEnvironment Variables
+[./wrangler-environment-variables-2.txt]for more information.
+
+To bind your R2 bucket to your Worker, add the following to your Worker
+configuration:
+
+cloudflare.config.tsts
+
+import { bindings, defineConfig } from "cf/config";import * as entrypoint from "./src/index.ts" with { type: "cf-worker" };export default defineConfig({  worker: {  	name: "my-worker",  	entrypoint,  	// Set this to today's date  	compatibilityDate: "2026-12-09",  	env: {  		MY_BUCKET: bindings.r2(),  	},  },});
+
+{	"r2_buckets": [		{			"binding": "MY_BUCKET", // <~ valid JavaScript variable name			"bucket_name": "<YOUR_BUCKET_NAME>"		}	]}
+
+[[r2_buckets]]binding = "MY_BUCKET"bucket_name = "<YOUR_BUCKET_NAME>"
+
+Incloudflare.config.ts, omittingnameletscf deployautomatically provision a
+bucket on first deploy. Pass{ name: "<YOUR_BUCKET_NAME>" }to bind an existing
+bucket. In a Wrangler configuration file, updatebindingto a valid JavaScript
+variable identifier andbucket_nameto the name of your R2 bucket.
+
+Within your Worker, your bucket binding is now available under
+theMY_BUCKETvariable and you can begin interacting with it using thebucket
+methods [./wrangler-workers-api-reference.txt]described below.
+
+
+BUCKET METHOD DEFINITIONS
+
+./wrangler-workers-api-reference.txt
+
+The following methods are available on the bucket binding object injected into
+your code.
+
+For example, to issue aPUTobject request using the binding above:
+
+export default {	async fetch(request, env) {		const url = new URL(request.url);		const key = url.pathname.slice(1);		switch (request.method) {			case "PUT":				await env.MY_BUCKET.put(key, request.body);				return new Response(`Put ${key} successfully!`);			default:				return new Response(`${request.method} is not allowed.`, {					status: 405,					headers: {						Allow: "PUT",					},				});		}	},};
+
+from workers import WorkerEntrypoint, Responsefrom urllib.parse import urlparseclass Default(WorkerEntrypoint):	async def fetch(self, request):		url = urlparse(request.url)		key = url.path[1:]		if request.method == "PUT":			await self.env.MY_BUCKET.put(key, request.body)			return Response(f"Put {key} successfully!")		else:			return Response(				f"{request.method} is not allowed.",				status=405,				headers={"Allow": "PUT"}			)
+
+ * head(key: string): Promise<R2Object | null>
+   
+   * Retrieves theR2Objectfor the given key containing only object metadata, if
+     the key exists, andnullif the key does not exist.
+
+ * get(key: string, options?: R2GetOptions): Promise<R2ObjectBody | R2Object |
+   null>
+   
+   * Retrieves theR2ObjectBodyfor the given key containing object metadata and
+     the object body as aReadableStream, if the key exists, andnullif the key
+     does not exist.
+   * In the event that a precondition specified inoptionsfails,get()returns
+     anR2Objectwithbodyundefined.
+   * Pass anR2RangeorHeaderstooptions.rangeforranged reads
+     [./wrangler-workers-api-reference.txt]. If R2 cannot satisfy the
+     range,get()throws an error whose message ends with(10039).
+
+ * put(key: string, value: ReadableStream | ArrayBuffer | ArrayBufferView |
+   string | null | Blob, options?: R2PutOptions): Promise<R2Object | null>
+   
+   * Stores the givenvalueand metadata under the associatedkey. Once the write
+     succeeds, returns anR2Objectcontaining metadata about the stored Object.
+   * Ifvalueis aReadableStream, its length must be known: for example, a request
+     body with aContent-Lengthheader, or the readable half of aFixedLengthStream
+     [./wrangler-transformstream.txt]. Otherwise,put()throwsTypeError: Provided
+     readable stream must have a known length (request/response body or readable
+     half of FixedLengthStream). This includes a request body sent
+     withoutContent-Length(chunked) and the readable side of aTransformStream.
+     To store such a stream, buffer it first, for example withawait
+     request.arrayBuffer(), or pipe it through aFixedLengthStreamif you know its
+     length.
+   * In the event that a precondition specified inoptionsfails,put()returnsnull,
+     and the object will not be stored.
+   * R2 writes are strongly consistent. Once the Promise resolves, all
+     subsequent read operations will see this key value pair globally.
+
+ * delete(key: string | string[]): Promise<void>
+   
+   * Deletes the givenvaluesand metadata under the associatedkeys. Once the
+     delete succeeds, returnsvoid.
+   * R2 deletes are strongly consistent. Once the Promise resolves, all
+     subsequent read operations will no longer see the provided key value pairs
+     globally.
+   * Up to 1000 keys may be deleted per call.
+
+ * list(options?: R2ListOptions): Promise<R2Objects>
+   
+   * Returns anR2Objectscontaining a list ofR2Objectcontained within the bucket.
+   * The returned list of objects is ordered lexicographically.
+   * Returns up to 1000 entries, but may return less in order to minimize memory
+     pressure within the Worker.
+   * To explicitly set the number of objects to list, provide anR2ListOptions
+     [./wrangler-workers-api-reference.txt]object with thelimitproperty set.
+
+ * createMultipartUpload(key: string, options?: R2MultipartOptions):
+   Promise<R2MultipartUpload>
+   
+   * Creates a multipart upload.
+   * Returns Promise which resolves to anR2MultipartUploadobject representing
+     the newly created multipart upload. Once the multipart upload has been
+     created, the multipart upload can be immediately interacted with globally,
+     either through the Workers API, or through the S3 API.
+
+ * resumeMultipartUpload(key: string, uploadId: string): R2MultipartUpload
+   
+   * Returns an object representing a multipart upload with the given key and
+     uploadId.
+   * The resumeMultipartUpload operation does not perform any checks to ensure
+     the validity of the uploadId, nor does it verify the existence of a
+     corresponding active multipart upload. This is done to minimize latency
+     before being able to call subsequent operations on
+     theR2MultipartUploadobject.
+
+
+R2OBJECTDEFINITION
+
+./wrangler-workers-api-reference.txt
+
+R2Objectis created when youPUTan object into an R2 bucket.R2Objectrepresents the
+metadata of an object based on the information provided by the uploader. Every
+object that youPUTinto an R2 bucket will have anR2Objectcreated.
+
+ * keystring
+   
+   * The object's key.
+
+ * versionstring
+   
+   * Random unique string associated with a specific upload of a key.
+
+ * sizenumber
+   
+   * Size of the object in bytes.
+
+ * etagstring
+
+Note
+
+Cloudflare recommends using thehttpEtagfield when returning an etag in a
+response header. This ensures the etag is quoted and conforms toRFC 9110↗︎
+[https://www.rfc-editor.org/rfc/rfc9110#section-8.8.3].
+
+ * The etag associated with the object upload.
+
+ * httpEtagstring
+   
+   * The object's etag, in quotes so as to be returned as a header.
+
+ * uploadedDate
+   
+   * A Date object representing the time the object was uploaded.
+
+ * httpMetadataR2HTTPMetadata
+   
+   * Various HTTP headers associated with the object. Refer toHTTP Metadata
+     [./wrangler-workers-api-reference.txt].
+
+ * customMetadataRecord<string, string>
+   
+   * A map of custom, user-defined metadata associated with the object.
+
+ * rangeR2Rangeoptional
+   
+   * Forget(),offsetandlengthdescribe the bytes in the returned body, even if
+     you requested a suffix. This property can also describe the full object, so
+     its presence does not imply a partial read.
+
+ * checksumsR2Checksums
+   
+   * AR2Checksumsobject containing the stored checksums of the object. Refer
+     tochecksums [./wrangler-workers-api-reference.txt].
+
+ * writeHttpMetadata(headers: Headers): void
+   
+   * Retrieves thehttpMetadatafrom theR2Objectand applies their corresponding
+     HTTP headers to theHeadersinput object. Refer toHTTP Metadata
+     [./wrangler-workers-api-reference.txt].
+
+ * storageClass'Standard' | 'InfrequentAccess'
+   
+   * The storage class associated with the object. Refer toStorage Classes
+     [./wrangler-workers-api-reference.txt].
+
+ * ssecKeyMd5stringoptional
+   
+   * Hex-encoded MD5 hash of theSSE-C
+     [https://developers.cloudflare.com/r2/examples/ssec]key used for encryption
+     (if one was provided). Hash can be used to identify which key is needed to
+     decrypt object.
+
+
+R2OBJECTBODYDEFINITION
+
+./wrangler-workers-api-reference.txt
+
+R2ObjectBodyrepresents an object's metadata combined with its body. It is
+returned when youGETan object from an R2 bucket. The full list of keys
+forR2ObjectBodyincludes the list below and all keys inherited fromR2Object
+[./wrangler-workers-api-reference.txt].
+
+ * bodyReadableStream
+   
+   * The object's value.
+
+ * bodyUsedboolean
+   
+   * Whether the object's value has been consumed or not.
+
+ * arrayBuffer(): Promise<ArrayBuffer>
+   
+   * Returns a Promise that resolves to anArrayBuffercontaining the object's
+     value.
+
+ * text(): Promise<string>
+   
+   * Returns a Promise that resolves to a string containing the object's value.
+
+ * json<T>() : Promise<T>
+   
+   * Returns a Promise that resolves to the given object containing the object's
+     value.
+
+ * blob(): Promise<Blob>
+   
+   * Returns a Promise that resolves to a binary Blob containing the object's
+     value.
+
+
+R2MULTIPARTUPLOADDEFINITION
+
+./wrangler-workers-api-reference.txt
+
+AnR2MultipartUploadobject is created when you
+callcreateMultipartUploadorresumeMultipartUpload.R2MultipartUploadis a
+representation of an ongoing multipart upload.
+
+Uncompleted multipart uploads will be automatically aborted after 7 days.
+
+Note
+
+AnR2MultipartUploadobject does not guarantee that there is an active underlying
+multipart upload corresponding to that object.
+
+A multipart upload can be completed or aborted at any time, either through the
+S3 API, or by a parallel invocation of your Worker. Therefore it is important to
+add the necessary error handling code around each operation on
+aR2MultipartUploadobject in case the underlying multipart upload no longer
+exists.
+
+ * keystring
+   
+   * Thekeyfor the multipart upload.
+
+ * uploadIdstring
+   
+   * TheuploadIdfor the multipart upload.
+
+ * uploadPart(partNumber: number, value: ReadableStream | ArrayBuffer |
+   ArrayBufferView | string | Blob, options?: R2MultipartOptions):
+   Promise<R2UploadedPart>
+   
+   * Uploads a single part with the specified part number to this multipart
+     upload. Each part must be uniform in size with an exception for the final
+     part which can be smaller.
+   * Ifvalueis aReadableStream, its length must be known, as forput().
+     Otherwise,uploadPart()throws the sameTypeError.
+   * Returns anR2UploadedPartobject containing theetagandpartNumber.
+     TheseR2UploadedPartobjects are required when completing the multipart
+     upload.
+
+ * abort(): Promise<void>
+   
+   * Aborts the multipart upload. Returns a Promise that resolves when the
+     upload has been successfully aborted.
+
+ * complete(uploadedParts: R2UploadedPart[]): Promise<R2Object>
+   
+   * Completes the multipart upload with the given parts.
+   * Returns a Promise that resolves when the complete operation has finished.
+     Once this happens, the object is immediately accessible globally by any
+     subsequent read operation.
+
+
+METHOD-SPECIFIC TYPES
+
+./wrangler-workers-api-reference.txt
+
+
+R2GETOPTIONS
+
+./wrangler-workers-api-reference.txt
+
+ * onlyIfR2Conditional | Headers
+   
+   * Specifies that the object should only be returned given satisfaction of
+     certain conditions in theR2Conditionalor in the conditional Headers. Refer
+     toConditional operations [./wrangler-workers-api-reference.txt].
+
+ * rangeR2Range | Headersoptional
+   
+   * Specifies that only a specific length (from an optional offset) or suffix
+     of bytes from the object should be returned given the range in theR2Rangeor
+     in the rangeHeaders. Refer toRanged reads
+     [./wrangler-workers-api-reference.txt].
+
+ * ssecKeyArrayBuffer | string
+   
+   * Specifies a key to be used forSSE-C
+     [https://developers.cloudflare.com/r2/examples/ssec]. Key must be 32 bytes
+     in length, in the form of a hex-encoded string or an ArrayBuffer.
+
+RANGED READS
+
+./wrangler-workers-api-reference.txt
+
+R2GetOptionsaccepts arangeparameter, which can be used to restrict the data
+returned inbody.
+
+There are 3 variations of arguments that can be used in a range:
+
+ * An offset with an optional length.
+
+ * An optional offset with a length.
+
+ * A suffix.
+
+ * offsetnumber
+   
+   * The byte to begin returning data from, inclusive.
+
+ * lengthnumber
+   
+   * The number of bytes to return. If more bytes are requested than exist in
+     the object, fewer bytes than this number may be returned.
+
+ * suffixnumber
+   
+   * The number of bytes to return from the end of the file, starting from the
+     last byte. If more bytes are requested than exist in the object, fewer
+     bytes than this number may be returned.
+
+Pass aHeadersobject (such asrequest.headers) to let R2 parse an incoming
+HTTPRangeheader. R2 supports a single byte range. If the header is missing,
+malformed, or specifies multiple ranges, R2 reads the full object.
+
+Unsatisfiable ranges
+
+If R2 cannot satisfy a well-formed byte range (for example, the start offset is
+at or beyond the object size),get()throws an error whosemessageends with(10039).
+For more information, refer toError codes
+[https://developers.cloudflare.com/r2/api/error-codes/]. To return HTTP416from a
+Worker, refer toHandle range requests
+[https://developers.cloudflare.com/r2/api/workers/workers-api-usage/#handle-range-requests].
+
+
+R2PUTOPTIONS
+
+./wrangler-workers-api-reference.txt
+
+ * onlyIfR2Conditional | Headers
+   
+   * Specifies that the object should only be stored given satisfaction of
+     certain conditions in theR2Conditional. Refer toConditional operations
+     [./wrangler-workers-api-reference.txt].
+
+ * httpMetadataR2HTTPMetadata | Headersoptional
+   
+   * Various HTTP headers associated with the object. Refer toHTTP Metadata
+     [./wrangler-workers-api-reference.txt].
+
+ * customMetadataRecord<string, string>optional
+   
+   * A map of custom, user-defined metadata that will be stored with the object.
+
+Note
+
+Only a single hashing algorithm can be specified at once.
+
+ * md5ArrayBuffer | stringoptional
+   
+   * A md5 hash to use to check the received object's integrity.
+
+ * sha1ArrayBuffer | stringoptional
+   
+   * A SHA-1 hash to use to check the received object's integrity.
+
+ * sha256ArrayBuffer | stringoptional
+   
+   * A SHA-256 hash to use to check the received object's integrity.
+
+ * sha384ArrayBuffer | stringoptional
+   
+   * A SHA-384 hash to use to check the received object's integrity.
+
+ * sha512ArrayBuffer | stringoptional
+   
+   * A SHA-512 hash to use to check the received object's integrity.
+
+ * storageClass'Standard' | 'InfrequentAccess'
+   
+   * Sets the storage class of the object if provided. Otherwise, the object
+     will be stored in the default storage class associated with the bucket.
+     Refer toStorage Classes [./wrangler-workers-api-reference.txt].
+
+ * ssecKeyArrayBuffer | string
+   
+   * Specifies a key to be used forSSE-C
+     [https://developers.cloudflare.com/r2/examples/ssec]. Key must be 32 bytes
+     in length, in the form of a hex-encoded string or an ArrayBuffer.
+
+
+R2MULTIPARTOPTIONS
+
+./wrangler-workers-api-reference.txt
+
+ * httpMetadataR2HTTPMetadata | Headersoptional
+   
+   * Various HTTP headers associated with the object. Refer toHTTP Metadata
+     [./wrangler-workers-api-reference.txt].
+
+ * customMetadataRecord<string, string>optional
+   
+   * A map of custom, user-defined metadata that will be stored with the object.
+
+ * storageClassstring
+   
+   * Sets the storage class of the object if provided. Otherwise, the object
+     will be stored in the default storage class associated with the bucket.
+     Refer toStorage Classes [./wrangler-workers-api-reference.txt].
+
+ * ssecKeyArrayBuffer | string
+   
+   * Specifies a key to be used forSSE-C
+     [https://developers.cloudflare.com/r2/examples/ssec]. Key must be 32 bytes
+     in length, in the form of a hex-encoded string or an ArrayBuffer.
+
+
+R2LISTOPTIONS
+
+./wrangler-workers-api-reference.txt
+
+ * limitnumberoptional
+   
+   * The number of results to return. Defaults to1000, with a maximum of1000.
+   
+   * Ifincludeis set, you may receive fewer thanlimitresults in your response to
+     accommodate metadata.
+
+ * prefixstringoptional
+   
+   * The prefix to match keys against. Keys will only be returned if they start
+     with given prefix.
+
+ * cursorstringoptional
+   
+   * An opaque token that indicates where to continue listing objects from. A
+     cursor can be retrieved from a previous list operation.
+
+ * delimiterstringoptional
+   
+   * The character to use when grouping keys.
+
+ * includeArray<string>optional
+   
+   * Can includehttpMetadataand/orcustomMetadata. If included, items returned by
+     the list will include the specified metadata.
+   
+   * Note that there is a limit on the total amount of data that a
+     singlelistoperation can return. If you request data, you may receive fewer
+     thanlimitresults in your response to accommodate metadata.
+   
+   * Thecompatibility date [./wrangler-compatibility-dates.txt]must be set
+     to2022-08-04or later in your Worker configuration (cloudflare.config.tsor
+     Wrangler configuration file). If not, then
+     ther2_list_honor_includecompatibility flag must be set. Otherwise it is
+     treated asinclude: ['httpMetadata', 'customMetadata']regardless of what
+     theincludeoption provided actually is.
+   
+   This means applications must be careful to avoid comparing the amount of
+   returned objects against yourlimit. Instead, use thetruncatedproperty to
+   determine if thelistrequest has more data to be returned.
+
+const options = {	limit: 500,	include: ["customMetadata"],};const listed = await env.MY_BUCKET.list(options);let truncated = listed.truncated;let cursor = truncated ? listed.cursor : undefined;// ❌ - if your limit can't fit into a single response or your// bucket has less objects than the limit, it will get stuck here.while (listed.objects.length < options.limit) {	// ...}// ✅ - use the truncated property to check if there are more// objects to be returnedwhile (truncated) {	const next = await env.MY_BUCKET.list({		...options,		cursor: cursor,	});	listed.objects.push(...next.objects);	truncated = next.truncated;	cursor = next.cursor;}
+
+limit = 500include = ["customMetadata"]listed = await self.env.MY_BUCKET.list(limit=limit, include=include)truncated = listed.truncatedcursor = listed.cursor if truncated else None# ❌ - if your limit can't fit into a single response or your# bucket has less objects than the limit, it will get stuck here.while len(listed.objects) < limit:    ...# ✅ - use the truncated property to check if there are more# objects to be returnedwhile truncated:    next_page = await self.env.MY_BUCKET.list(limit=limit, include=include, cursor=cursor)    listed.objects.extend(next_page.objects)    truncated = next_page.truncated    cursor = next_page.cursor
+
+
+R2OBJECTS
+
+./wrangler-workers-api-reference.txt
+
+An object containing anR2Objectarray, returned byBUCKET_BINDING.list().
+
+ * objectsArray<R2Object>
+   
+   * An array of objects matching thelistrequest.
+
+ * truncatedboolean
+   
+   * If true, indicates there are more results to be retrieved for the
+     currentlistrequest.
+
+ * cursorstringoptional
+   
+   * A token that can be passed to futurelistcalls to resume listing from that
+     point. Only present if truncated is true.
+
+ * delimitedPrefixesArray<string>
+   
+   * If a delimiter has been specified, contains all prefixes between the
+     specified prefix and the next occurrence of the delimiter.
+   
+   * For example, if no prefix is provided and the delimiter is
+     '/',foo/bar/bazwould returnfooas a delimited prefix. Iffoo/was passed as a
+     prefix with the same structure and delimiter,foo/barwould be returned as a
+     delimited prefix.
+
+
+CONDITIONAL OPERATIONS
+
+./wrangler-workers-api-reference.txt
+
+You can pass anR2Conditionalobject toR2GetOptionsandR2PutOptions. If the
+condition check forget()fails, the body will not be returned. This will
+makeget()have lower latency.
+
+If the condition check forput()fails,nullwill be returned instead of
+theR2Object.
+
+ * etagMatchesstringoptional
+   
+   * Performs the operation if the object's etag matches the given string.
+
+ * etagDoesNotMatchstringoptional
+   
+   * Performs the operation if the object's etag does not match the given
+     string.
+
+ * uploadedBeforeDateoptional
+   
+   * Performs the operation if the object was uploaded before the given date.
+
+ * uploadedAfterDateoptional
+   
+   * Performs the operation if the object was uploaded after the given date.
+
+Alternatively, you can pass aHeadersobject containing conditional headers
+toR2GetOptionsandR2PutOptions. For information on these conditional headers,
+refer tothe MDN docs on conditional requests↗︎
+[https://developer.mozilla.org/en-US/docs/Web/HTTP/Conditional_requests#conditional_headers].
+All conditional headers aside fromIf-Rangeare supported.
+
+For more specific information about conditional requests, refer toRFC 7232↗︎
+[https://datatracker.ietf.org/doc/html/rfc7232].
+
+
+HTTP METADATA
+
+./wrangler-workers-api-reference.txt
+
+Generally, these fields match the HTTP metadata passed when the object was
+created. They can be overridden when issuingGETrequests, in which case, the
+given values will be echoed back in the response.
+
+ * contentTypestringoptional
+
+ * contentLanguagestringoptional
+
+ * contentDispositionstringoptional
+
+ * contentEncodingstringoptional
+
+ * cacheControlstringoptional
+
+ * cacheExpiryDateoptional
+
+
+CHECKSUMS
+
+./wrangler-workers-api-reference.txt
+
+If a checksum was provided when using theput()binding, it will be available on
+the returned object under thechecksumsproperty. The MD5 checksum will be
+included by default for non-multipart objects.
+
+ * md5ArrayBufferoptional
+   
+   * The MD5 checksum of the object.
+
+ * sha1ArrayBufferoptional
+   
+   * The SHA-1 checksum of the object.
+
+ * sha256ArrayBufferoptional
+   
+   * The SHA-256 checksum of the object.
+
+ * sha384ArrayBufferoptional
+   
+   * The SHA-384 checksum of the object.
+
+ * sha512ArrayBufferoptional
+   
+   * The SHA-512 checksum of the object.
+
+
+R2UPLOADEDPART
+
+./wrangler-workers-api-reference.txt
+
+AnR2UploadedPartobject represents a part that has been
+uploaded.R2UploadedPartobjects are returned fromuploadPartoperations and must be
+passed tocompleteMultipartUploadoperations.
+
+ * partNumbernumber
+   
+   * The number of the part.
+
+ * etagstring
+   
+   * Theetagof the part.
+
+
+STORAGE CLASS
+
+./wrangler-workers-api-reference.txt
+
+The storage class where anR2Objectis stored. The available storage classes
+areStandardandInfrequentAccess. Refer toStorage classes
+[https://developers.cloudflare.com/r2/buckets/storage-classes/]for more
+information.
+
+PreviousUse the R2 multipart API from Workers
+[https://developers.cloudflare.com/r2/api/workers/workers-multipart-usage/]NextS3
+API compatibility [https://developers.cloudflare.com/r2/api/s3/api/]
+
+Was this helpful?
+
+YesNo
+Edit page
+[https://github.com/cloudflare/cloudflare-docs/edit/production/src/content/docs/r2/api/workers/workers-api-reference.mdx]Report
+issue [https://github.com/cloudflare/cloudflare-docs/issues/new/choose]

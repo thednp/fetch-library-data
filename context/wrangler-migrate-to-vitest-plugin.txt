@@ -1,0 +1,76 @@
+1. Home [./wrangler-index.txt]
+ 2. /Workers [./wrangler-workers.txt]
+ 3. / …
+    Testing [./wrangler-testing.txt]Vitest integration
+    [./wrangler-vitest-integration.txt]
+ 4. /Migration guides
+ 5. /Migrate to Vitest plugin
+
+
+MIGRATE TO VITEST PLUGIN
+
+Last updatedNov 18, 2026Copy as MarkdownView as Markdown [index.md]Agent setup
+[./wrangler-agent-setup.txt]
+OverviewRun the codemodUpdate manuallyUpdate request mocking
+
+
+@cloudflare/vitest-pluginreplaces@cloudflare/vitest-pool-workers. Configuration
+helpers move from the/configsubpath to the package root; other APIs and Vitest
+options are unchanged.
+
+
+RUN THE CODEMOD
+
+./wrangler-migrate-to-vitest-plugin.txt
+
+To update your project automatically, run the following command from the project
+root:
+
+npmyarnpnpm
+
+npx @cloudflare/codemods vitest:pool-workers-to-vitest-plugin
+
+yarn @cloudflare/codemods vitest:pool-workers-to-vitest-plugin
+
+pnpm @cloudflare/codemods vitest:pool-workers-to-vitest-plugin
+
+Use--dry-runto preview the changes. Use--files <glob>to limit the files the
+codemod updates.
+
+The codemod updates your dependency, imports, and test TypeScript configuration.
+It renames the package in imports but leaves/configsubpaths in place. Update
+those helper importsmanually [./wrangler-migrate-to-vitest-plugin.txt].
+
+
+UPDATE MANUALLY
+
+./wrangler-migrate-to-vitest-plugin.txt
+
+If you cannot run the codemod, update the package name in yourpackage.json,
+imports, and testtsconfig.json:
+
+- "@cloudflare/vitest-pool-workers": "^0.16.0"+ "@cloudflare/vitest-plugin": "^1.0.0"- import { cloudflareTest } from "@cloudflare/vitest-pool-workers";+ import { cloudflareTest } from "@cloudflare/vitest-plugin";- "types": ["@cloudflare/vitest-pool-workers/types"]+ "types": ["@cloudflare/vitest-plugin/types"]
+
+Import configuration helpers from the package root.@cloudflare/vitest-plugindoes
+not export a/configsubpath.
+
+- import { readD1Migrations } from "@cloudflare/vitest-pool-workers/config";+ import { readD1Migrations } from "@cloudflare/vitest-plugin";
+
+
+UPDATE REQUEST MOCKING
+
+./wrangler-migrate-to-vitest-plugin.txt
+
+To mock outbound requests, use@msw/cloudflare↗︎
+[https://github.com/mswjs/cloudflare]. For setup instructions, refer toMock
+outbound requests [./wrangler-mock-outbound-requests.txt].
+
+PreviousKnown issues [./wrangler-known-issues.txt]NextMigrate from Vitest 3 to
+Vitest 4 [./wrangler-migrate-from-vitest-3-to-vitest-4.txt]
+
+Was this helpful?
+
+YesNo
+Edit page
+[https://github.com/cloudflare/cloudflare-docs/edit/production/src/content/docs/workers/testing/vitest-integration/migration-guides/migrate-to-vitest-plugin.mdx]Report
+issue [https://github.com/cloudflare/cloudflare-docs/issues/new/choose]

@@ -1,0 +1,319 @@
+version
+latest
+(v5.12.8)v5.12.8v5.11.3v5.10.0v5.9.0v5.8.5v5.7.4v5.6.2v5.5.0v5.4.0v5.3.3v5.2.2v5.1.0v5.0.0v4.29.1v3.29.5
+Search⌘K
+
+Overview
+
+ * Introduction [./fastify-latest.txt]
+
+Guides
+
+ * Guides [./fastify-guides.txt]
+ * Getting Started [./fastify-getting-started.txt]
+ * Recommendations [./fastify-recommendations.txt]
+ * Database [./fastify-database.txt]
+ * Testing [./fastify-testing.txt]
+ * How to write a good plugin [./fastify-write-plugin.txt]
+ * Should you use Fastify in a serverless platform? [./fastify-serverless.txt]
+ * V5 Migration Guide [./fastify-migration-guide-v5.txt]
+ * V4 Migration Guide [./fastify-migration-guide-v4.txt]
+ * V3 Migration Guide [./fastify-migration-guide-v3.txt]
+ * Benchmarking [./fastify-benchmarking.txt]
+ * Detecting When Clients Abort [./fastify-detecting-when-clients-abort.txt]
+ * Fluent Schema [./fastify-fluent-schema.txt]
+ * History behind prototype poisoning [./fastify-prototype-poisoning.txt]
+ * Ecosystem [./fastify-ecosystem.txt]
+ * Contributing To Fastify [./fastify-contributing.txt]
+ * Fastify Style Guide [./fastify-style-guide.txt]
+ * Delay Accepting Requests [./fastify-delay-accepting-requests.txt]
+ * How to write your own type provider [./fastify-write-type-provider.txt]
+ * The hitchhiker's guide to plugins [./fastify-plugins-guide.txt]
+
+Reference
+
+ * Reference [./fastify-reference.txt]
+ * Content-Type Parser [./fastify-contenttypeparser.txt]
+ * Decorators [./fastify-decorators.txt]
+ * Encapsulation [./fastify-encapsulation.txt]
+ * Errors [./fastify-errors.txt]
+ * Factory [./fastify-server.txt]
+ * Hooks [./fastify-hooks.txt]
+ * HTTP/2 [./fastify-http2.txt]
+ * Lifecycle [./fastify-lifecycle.txt]
+ * Logging [./fastify-logging.txt]
+ * Long Term Support [./fastify-lts.txt]
+ * Middleware [./fastify-middleware.txt]
+ * Plugins [./fastify-plugins.txt]
+ * Reply [./fastify-reply.txt]
+ * Request [./fastify-request.txt]
+ * Routes [./fastify-routes.txt]
+ * Technical Principles [./fastify-principles.txt]
+ * Type Providers [./fastify-type-providers.txt]
+ * TypeScript [./fastify-typescript.txt]
+ * Validation and Serialization [./fastify-validation-and-serialization.txt]
+ * Warnings [./fastify-warnings.txt]
+
+Select documentation version
+latest
+(v5.12.8)v5.12.8v5.11.3v5.10.0v5.9.0v5.8.5v5.7.4v5.6.2v5.5.0v5.4.0v5.3.3v5.2.2v5.1.0v5.0.0v4.29.1v3.29.5
+Search
+Navigation
+
+Overview
+
+ * Introduction [./fastify-latest.txt]
+
+Guides
+
+ * Guides [./fastify-guides.txt]
+ * Getting Started [./fastify-getting-started.txt]
+ * Recommendations [./fastify-recommendations.txt]
+ * Database [./fastify-database.txt]
+ * Testing [./fastify-testing.txt]
+ * How to write a good plugin [./fastify-write-plugin.txt]
+ * Should you use Fastify in a serverless platform? [./fastify-serverless.txt]
+ * V5 Migration Guide [./fastify-migration-guide-v5.txt]
+ * V4 Migration Guide [./fastify-migration-guide-v4.txt]
+ * V3 Migration Guide [./fastify-migration-guide-v3.txt]
+ * Benchmarking [./fastify-benchmarking.txt]
+ * Detecting When Clients Abort [./fastify-detecting-when-clients-abort.txt]
+ * Fluent Schema [./fastify-fluent-schema.txt]
+ * History behind prototype poisoning [./fastify-prototype-poisoning.txt]
+ * Ecosystem [./fastify-ecosystem.txt]
+ * Contributing To Fastify [./fastify-contributing.txt]
+ * Fastify Style Guide [./fastify-style-guide.txt]
+ * Delay Accepting Requests [./fastify-delay-accepting-requests.txt]
+ * How to write your own type provider [./fastify-write-type-provider.txt]
+ * The hitchhiker's guide to plugins [./fastify-plugins-guide.txt]
+
+Reference
+
+ * Reference [./fastify-reference.txt]
+ * Content-Type Parser [./fastify-contenttypeparser.txt]
+ * Decorators [./fastify-decorators.txt]
+ * Encapsulation [./fastify-encapsulation.txt]
+ * Errors [./fastify-errors.txt]
+ * Factory [./fastify-server.txt]
+ * Hooks [./fastify-hooks.txt]
+ * HTTP/2 [./fastify-http2.txt]
+ * Lifecycle [./fastify-lifecycle.txt]
+ * Logging [./fastify-logging.txt]
+ * Long Term Support [./fastify-lts.txt]
+ * Middleware [./fastify-middleware.txt]
+ * Plugins [./fastify-plugins.txt]
+ * Reply [./fastify-reply.txt]
+ * Request [./fastify-request.txt]
+ * Routes [./fastify-routes.txt]
+ * Technical Principles [./fastify-principles.txt]
+ * Type Providers [./fastify-type-providers.txt]
+ * TypeScript [./fastify-typescript.txt]
+ * Validation and Serialization [./fastify-validation-and-serialization.txt]
+ * Warnings [./fastify-warnings.txt]
+
+On this page
+ * Note [./fastify-contributing.txt]
+ * Table Of Contents [./fastify-contributing.txt]
+ * Types Of Contributions We’re Looking For [./fastify-contributing.txt]
+ * Ground Rules & Expectations [./fastify-contributing.txt]
+ * How To Contribute [./fastify-contributing.txt]
+ * Setting Up Your Environment [./fastify-contributing.txt]
+ * Using Visual Studio Code [./fastify-contributing.txt]
+
+docs [./fastify-latest.txt]latest/Guides/Contributing
+
+
+
+CONTRIBUTING TO FASTIFY
+
+
+
+Thank you for taking an interest in contributing to Fastify. We are excited to
+receive your support and knowledge. This guide is our attempt to help you help
+us.
+
+
+> NOTE
+> 
+> This is an informal guide. For full details, please review the
+> formalCONTRIBUTING document
+> [https://github.com/fastify/fastify/blob/main/CONTRIBUTING.md]ourDeveloper
+> Certificate of Origin
+> [https://en.wikipedia.org/wiki/Developer_Certificate_of_Origin].
+
+
+TABLE OF CONTENTS
+
+
+
+ * Table Of Contents [./fastify-contributing.txt]
+ * Types Of Contributions We’re Looking For [./fastify-contributing.txt]
+ * Ground Rules & Expectations [./fastify-contributing.txt]
+ * How To Contribute [./fastify-contributing.txt]
+ * Setting Up Your Environment [./fastify-contributing.txt]
+   * Using Visual Studio Code [./fastify-contributing.txt]
+
+
+TYPES OF CONTRIBUTIONS WE’RE LOOKING FOR
+
+
+
+In short, we welcome any type of contribution you are willing to provide. No
+contribution is too small. We gladly accept contributions such as:
+
+ * Documentation improvements: from small typo corrections to major document
+   reworks
+ * Helping others by answering questions in pull requests anddiscussions
+   [https://github.com/fastify/fastify/discussions]
+ * Fixingknown bugs
+   [https://github.com/fastify/fastify/issues?q=is%3Aissue+is%3Aopen+label%3Abug]
+ * Reporting previously unknown bugs by opening an issue with a minimal
+   reproduction
+
+
+GROUND RULES & EXPECTATIONS
+
+
+
+Before we get started, here are a few things we expect from you (and that you
+should expect from others):
+
+ * Be respectful and thoughtful in your conversations around this project. This
+   project is maintained by a diverse set of people from all across the globe.
+   Each person has their own views and opinions about the project. Try to listen
+   to each other and reach an agreement or compromise.
+ * We have aCode of Conduct
+   [https://github.com/fastify/fastify/blob/main/CODE_OF_CONDUCT.md]. You must
+   adhere to it to participate in this project.
+ * If you open a pull request, please ensure your contribution passes all tests.
+   If there are test failures, you will need to address them before we can merge
+   your contribution.
+
+
+HOW TO CONTRIBUTE
+
+
+
+If you’d like to contribute, start by searching through theissues
+[https://github.com/fastify/fastify/issues]andpull requests
+[https://github.com/fastify/fastify/pulls]to see whether someone else has raised
+a similar idea or question.
+
+If you don’t see your idea listed, and you think it fits into the goals of this
+guide, do one of the following:
+
+ * If your contribution is minor,such as a typo fix, open a pull request.
+ * If your contribution is major,such as a new feature, start by opening an
+   issue first. That way, other people can weigh in on the discussion before you
+   do any work.
+
+
+SETTING UP YOUR ENVIRONMENT
+
+
+
+Please adhere to the project’s code and documentation style. Some popular tools
+that automatically “correct” code and documentation do not follow a style that
+conforms to this project’s styles. Notably, this project usesStandardJS
+[https://standardjs.com]for code formatting.
+
+https://gitpod.io/#https://github.com/fastify/fastify
+
+
+USING VISUAL STUDIO CODE
+
+
+
+What follows is how to useVisual Studio Code (VSCode) portable
+[https://code.visualstudio.com/docs/setup/portable]to create a Fastify specific
+environment. This guide is written as if you are setting up the environment on
+macOS, but the principles are the same across all platforms. See the previously
+linked VSCode portable guide for help with other platforms.
+
+First,download VSCode [https://code.visualstudio.com/download]and unpackage it
+to/Applications/VSCodeFastify/. Upon doing so, the following should output
+“found” when run in a terminal:
+
+[ -d /Applications/VSCodeFastify/Visual\ Studio\ Code.app ] && echo "found"
+
+As mentioned in the VSCode portable guide, we need to unsandbox the application
+for the portable mode to work correctly. So issue the following in a terminal:
+
+xattr -dr com.apple.quarantine /Applications/VSCodeFastify/Visual\ Studio\ Code.app
+
+Next, create the required data directories for VSCode:
+
+mkdir -p /Applications/VSCodeFastify/code-portable-data/{user-data,extensions}
+
+Before continuing, we need to add thecodecommand to your terminal’sPATH. To do
+so, we willmanually add VSCode to thePATH
+[https://code.visualstudio.com/docs/setup/mac#_launch-vs-code-from-the-command-line].
+As outlined in that document, the instructions vary depending on your default
+shell, so you should follow the instructions in that guide as relates to your
+preferred shell. However, we will tweak them slightly by defining an alias
+instead of a direct reference to thecodetool. This is so we do not conflict with
+any other installation of VSCode you may have, and to keep this guide specific
+to Fastify. So, ultimately, we want the following:
+
+alias code-fastify="/Applications/VSCodeFastify/Visual\ Studio\ Code.app/Contents/Resources/app/bin/code"
+
+The result should be thatcode-fastify --versionresults in something like:
+
+❯ code-fastify --version1.50.093c2f0fbf16c5a4b10e4d5f89737d9c2c25488a3x64
+
+Now that VSCode is installed, and we can work with it via the command line, we
+need to install an extension that will aid in keeping any JavaScript you write
+for the project formatted according to the project’s style:
+
+code-fastify --install-extension dbaeumer.vscode-eslint
+
+Upon successful execution of the previous command, the following command should
+result in “found” being output:
+
+[ -d /Applications/VSCodeFastify/code-portable-data/extensions/dbaeumer.vscode-eslint-* ] && echo "found"
+
+Now, from within the directory of your local clone of the Fastify project, we
+can open VSCode:
+
+code-fastify .
+
+A new VSCode window should open and you should see the Fastify project files in
+the left sidebar. But wait! We are not quite done yet. There are a few more
+baseline settings that should be set before VSCode is ready.
+
+Presscmd+shift+pto bring up the VSCode command input prompt. Typeopen settings
+(json). ThreeVSCode Setting
+[https://code.visualstudio.com/docs/configure/settings]options will appear in
+the dropdown: Workspace, Default, and User settings. We recommend selecting
+Default. This will open a document that is the settings for the editor. Paste
+the following JSON into this document, overwriting any text already present, and
+save it:
+
+{    "[javascript]": {        "editor.defaultFormatter": "dbaeumer.vscode-eslint",        "editor.codeActionsOnSave": {            "source.fixAll": true        }    },    "workbench.colorCustomizations": {        "statusBar.background": "#178bb9"    }}
+
+Finally, from the menu bar, select “Terminal > New Terminal” to open a new
+terminal in the editor. Runnpm ito install the Fastify dependencies.
+
+At this point, you are all setup with a custom VSCode instance that can be used
+to work on Fastify contributions. As you edit and save JavaScript files, the
+editor will autocorrect any style issues.
+
+← Previous
+Ecosystem
+[./fastify-ecosystem.txt] Next →
+Fastify Style Guide
+[./fastify-style-guide.txt]
+Reading time 5 min read
+View as Markdown [https://fastify.dev/docs/latest/Guides/Contributing.md]
+Contribute Edit this page
+[https://github.com/fastify/fastify/edit/main/docs/Guides/Contributing.md]
+
+On this page
+
+ * Note [./fastify-contributing.txt]
+ * Table Of Contents [./fastify-contributing.txt]
+ * Types Of Contributions We’re Looking For [./fastify-contributing.txt]
+ * Ground Rules & Expectations [./fastify-contributing.txt]
+ * How To Contribute [./fastify-contributing.txt]
+ * Setting Up Your Environment [./fastify-contributing.txt]
+ * Using Visual Studio Code [./fastify-contributing.txt]

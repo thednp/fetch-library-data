@@ -1,0 +1,129 @@
+1. Home [./wrangler-index.txt]
+ 2. /Workers [./wrangler-workers.txt]
+ 3. /Glossary
+
+
+GLOSSARY
+
+Last updatedNov 28, 2026Copy as MarkdownView as Markdown [index.md]Agent setup
+[./wrangler-agent-setup.txt]
+
+
+Review the definitions for terms used across Cloudflare's Workers documentation.
+
+
+
+TERM                                             DEFINITION
+Auxiliary Worker                                 A Worker created locally via theWorkers Vitest integration
+                                                 [./wrangler-vitest-integration.txt]that runs in a separate
+                                                 isolate to the test runner, with a different global scope.
+binding                                          Bindings [./wrangler-bindings.txt]allow your Workers to
+                                                 interact with resources on the Cloudflare Developer
+                                                 Platform.
+C3                                               C3
+                                                 [https://developers.cloudflare.com/learning-paths/workers/get-started/c3-and-wrangler/]is
+                                                 a command-line tool designed to help you set up and deploy
+                                                 new applications to Cloudflare.
+CPU time                                         CPU time [./wrangler-limits.txt]is the amount of time the
+                                                 central processing unit (CPU) actually spends doing work,
+                                                 during a given request.
+Cron Triggers                                    Cron Triggers [./wrangler-cron-triggers.txt]allow users to
+                                                 map a cron expression to a Worker using ascheduled()handler
+                                                 [./wrangler-scheduled.txt]that enables Workers to be
+                                                 executed on a schedule.
+D1                                               D1 [./wrangler-d1.txt]is Cloudflare's native serverless
+                                                 database.
+deployment                                       Deployments [./wrangler-versions-and-deployments.txt]track
+                                                 the version(s) of your Worker that are actively serving
+                                                 traffic.
+Durable Objects                                  Durable Objects
+                                                 [https://developers.cloudflare.com/durable-objects/]is a
+                                                 globally distributed coordination API with strongly
+                                                 consistent storage.
+duration                                         Duration [./wrangler-limits.txt]is a measurement of
+                                                 wall-clock time — the total amount of time from the start to
+                                                 end of an invocation of a Worker.
+environment                                      Environments [./wrangler-environments.txt]allow you to
+                                                 deploy the same Worker application with different
+                                                 configuration for each environment. Only available for use
+                                                 with aWrangler configuration file
+                                                 [./wrangler-configuration-8.txt].
+environment variable                             Environment variables
+                                                 [./wrangler-environment-variables-2.txt]are a type of
+                                                 binding that allow you to attach text strings or JSON values
+                                                 to your Worker.
+handler                                          Handlers [./wrangler-handlers.txt]are methods on Workers
+                                                 that can receive and process external inputs, and can be
+                                                 invoked from outside your Worker.
+isolate                                          Isolates [./wrangler-how-workers-works.txt]are lightweight
+                                                 contexts that provide your code with variables it can access
+                                                 and a safe environment to be executed within.
+KV                                               Workers KV [https://developers.cloudflare.com/kv/]is
+                                                 Cloudflare's key-value data storage.
+module Worker                                    Refers to a Worker written inmodule syntax
+                                                 [./wrangler-migrate-to-module-workers.txt].
+origin                                           Origin
+                                                 [https://www.cloudflare.com/learning/cdn/glossary/origin-server/]generally
+                                                 refers to the web server behind Cloudflare where your
+                                                 application is hosted.
+Pages                                            Cloudflare Pages
+                                                 [https://developers.cloudflare.com/pages/]is Cloudflare's
+                                                 product for hosting JAMstack sites and full-stack
+                                                 applications. For new static and full-stack applications,
+                                                 Cloudflare recommendsCloudflare Workers
+                                                 [./wrangler-static-assets.txt].
+Queues                                           Queues [https://developers.cloudflare.com/queues/]integrates
+                                                 with Cloudflare Workers and enables you to build
+                                                 applications that can guarantee delivery.
+R2                                               R2 [https://developers.cloudflare.com/r2/]is an
+                                                 S3-compatible distributed object storage designed to
+                                                 eliminate the obstacles of sharing data across clouds.
+rollback                                         Rollbacks [./wrangler-rollbacks.txt]are a way to deploy an
+                                                 older deployment to the Cloudflare global network.
+secret                                           Secrets [./wrangler-secrets.txt]are a type of binding that
+                                                 allow you to attach encrypted text values to your Worker.
+service Worker                                   Refers to a Worker written inservice worker
+                                                 [https://developer.mozilla.org/en-US/docs/Web/API/Service_Worker_API]syntax
+                                                 [./wrangler-migrate-to-module-workers.txt].
+subrequest                                       A subrequest is any request that a Worker makes to either
+                                                 Internet resources using theFetch API
+                                                 [./wrangler-fetch.txt]or requests to other Cloudflare
+                                                 services likeR2 [https://developers.cloudflare.com/r2/],KV
+                                                 [https://developers.cloudflare.com/kv/], orD1
+                                                 [./wrangler-d1.txt].
+Tail Worker                                      ATail Worker [./wrangler-tail-workers.txt]receives
+                                                 information about the execution of other Workers (known as
+                                                 producer Workers), such as HTTP statuses, data passed
+                                                 toconsole.log()or uncaught exceptions.
+V8                                               Chrome V8 is aJavaScript engine
+                                                 [https://www.cloudflare.com/learning/serverless/glossary/what-is-chrome-v8/],
+                                                 which means that itexecutes JavaScript code
+                                                 [./wrangler-how-workers-works.txt].
+version                                          Aversion [./wrangler-versions-and-deployments.txt]is defined
+                                                 by the state of code as well as the state of configuration
+                                                 in a Worker's Wrangler file.
+wall-clock time                                  Wall-clock time [./wrangler-limits.txt]is the total amount
+                                                 of time from the start to end of an invocation of a Worker.
+workerd                                          workerd
+                                                 [https://github.com/cloudflare/workerd?cf_target_id=D15F29F105B3A910EF4B2ECB12D02E2A]is
+                                                 a JavaScript / Wasm server runtime based on the same code
+                                                 that powers Cloudflare Workers.
+Wrangler                                         Wrangler
+                                                 [https://developers.cloudflare.com/learning-paths/workers/get-started/c3-and-wrangler/]is
+                                                 the Cloudflare Developer Platform command-line interface
+                                                 (CLI) that allows you to manage projects, such as Workers,
+                                                 created from the Cloudflare Developer Platform product
+                                                 offering.
+wrangler.toml / wrangler.json / wrangler.jsonc   Theconfiguration [./wrangler-configuration-8.txt]used to
+                                                 customize the development and deployment setup for a Worker
+                                                 or a Pages Function.
+
+View more terms
+PreviousPlayground [./wrangler-playground.txt]
+
+Was this helpful?
+
+YesNo
+Edit page
+[https://github.com/cloudflare/cloudflare-docs/edit/production/src/content/docs/workers/glossary.mdx]Report
+issue [https://github.com/cloudflare/cloudflare-docs/issues/new/choose]

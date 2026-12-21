@@ -1,0 +1,329 @@
+CSP (CONTENT-SECURITY POLICY) BUILD
+
+In order for Alpine to execute JavaScript expressions from HTML attributes
+likex-on:click="console.log()", it needs to use utilities that violate the
+"unsafe-eval"Content Security Policy
+[https://developer.mozilla.org/en-US/docs/Web/HTTP/CSP]that some applications
+enforce for security purposes.
+
+> Under the hood, Alpine doesn't actually use eval() itself because it's slow
+> and problematic. Instead it uses Function declarations, which are much better,
+> but still violate "unsafe-eval".
+
+Alpine offers an alternate build that doesn't violate "unsafe-eval" and supports
+most of Alpine's inline expression syntax.
+
+
+INSTALLATION [./alpinejs-csp.txt]
+
+You can use this build by either including it from a<script>tag or installing it
+via NPM:
+
+
+VIA CDN
+
+You can include this build's CDN as a<script>tag just like you would normally
+with standard Alpine build:
+
+
+      
+<!-- Alpine's CSP-friendly Core -->
+      
+<scriptdefersrc="https://cdn.jsdelivr.net/npm/@alpinejs/[email protected]https://alpinejs.dev/cdn-cgi/l/email-protection/dist/cdn.min.js"></script>
+
+
+
+VIA NPM
+
+You can alternatively install this build from NPM for use inside your bundle
+like so:
+
+
+      
+npminstall@alpinejs/csp
+
+
+Then initialize it from your bundle:
+
+
+      
+import Alpine from'@alpinejs/csp'
+      
+ 
+      
+window.Alpine = Alpine
+      
+ 
+      
+Alpine.start()
+
+
+
+BASIC EXAMPLE [./alpinejs-csp.txt]
+
+Here's a working counter component using Alpine's CSP build. Notice how most
+expressions work exactly like regular Alpine:
+
+
+      
+<html>
+      
+    <head>
+      
+        <metahttp-equiv="Content-Security-Policy"content="default-src 'self'; script-src 'nonce-a23gbfz9e'">
+      
+        <scriptdefernonce="a23gbfz9e"src="https://cdn.jsdelivr.net/npm/@alpinejs/[email protected]https://alpinejs.dev/cdn-cgi/l/email-protection/dist/cdn.min.js"></script>
+      
+    </head>
+      
+    <body>
+      
+        <divx-data="{ count: 0, message: 'Hello' }">
+      
+            <buttonx-on:click="count++">Increment</button>
+      
+            <buttonx-on:click="count =0">Reset</button>
+      
+ 
+      
+            <spanx-text="count"></span>
+      
+            <spanx-text="message +' World'"></span>
+      
+            <spanx-show="count >5">Count is greater than 5!</span>
+      
+        </div>
+      
+    </body>
+      
+</html>
+
+
+
+WHAT'S SUPPORTED [./alpinejs-csp.txt]
+
+The CSP build supports most JavaScript expressions you'd want to use in Alpine:
+
+
+OBJECT AND ARRAY LITERALS
+
+
+      
+<!-- ✅ These work -->
+      
+<divx-data="{ user: { name: 'John', age: 30 }, items: [1, 2, 3] }">
+      
+    <spanx-text="user.name"></span>
+      
+    <spanx-text="items[0]"></span>
+      
+</div>
+
+
+
+BASIC OPERATIONS
+
+
+      
+<!-- ✅ These work -->
+      
+<divx-data="{ count: 5, name: 'Alpine' }">
+      
+    <spanx-text="count +10"></span>
+      
+    <spanx-text="count >3"></span>
+      
+    <spanx-text="count ===5?'Yes':'No'"></span>
+      
+    <spanx-text="'Hello '+ name"></span>
+      
+    <divx-show="!loading && count >0"></div>
+      
+</div>
+
+
+
+ASSIGNMENTS AND UPDATES
+
+
+      
+<!-- ✅ These work -->
+      
+<divx-data="{ count: 0, user: { name: '' } }">
+      
+    <buttonx-on:click="count++">Increment</button>
+      
+    <buttonx-on:click="count =0">Reset</button>
+      
+    <inputx-model="user.name">
+      
+</div>
+
+
+
+METHOD CALLS
+
+
+      
+<!-- ✅ These work -->
+      
+<divx-data="{ items: ['a', 'b'] }">
+      
+    <buttonx-on:click="items.push('c')">Add Item</button>
+      
+</div>
+
+
+
+WHAT'S NOT SUPPORTED [./alpinejs-csp.txt]
+
+Some advanced and potentially dangerous JavaScript features aren't supported:
+
+
+COMPLEX EXPRESSIONS
+
+
+      
+<!-- ❌ These don't work -->
+      
+<divx-data="{ user: { name: '' } }">
+      
+<!-- Property assignments -->
+      
+    <buttonx-on:click="user.name ='John'">Bad</button>
+      
+ 
+      
+<!-- Arrow functions -->
+      
+    <buttonx-on:click="() => console.log('hi')">Bad</button>
+      
+ 
+      
+<!-- Destructuring -->
+      
+    <divx-text="{ name } = user">Bad</div>
+      
+ 
+      
+<!-- Template literals -->
+      
+    <divx-text="`Hello ${name}`">Bad</div>
+      
+ 
+      
+<!-- Spread operator -->
+      
+    <divx-data="{ ...defaults }">Bad</div>
+      
+</div>
+
+
+
+GLOBAL VARIABLES AND FUNCTIONS
+
+
+      
+<!-- ❌ These don't work -->
+      
+<divx-data>
+      
+    <buttonx-on:click="console.log('hi')"></button>
+      
+    <spanx-text="document.title"></span>
+      
+    <spanx-text="window.innerWidth"></span>
+      
+    <spanx-text="Math.max(count, 100)"></span>
+      
+    <spanx-text="parseInt('123') + count"></span>
+      
+    <spanx-text="JSON.stringify({ value: count })"></span>
+      
+</div>
+
+
+
+HTML INJECTION
+
+
+      
+<!-- ❌ These don't work -->
+      
+<divx-data="{ message: 'Hello <span>World</span>' }">
+      
+    <spanx-html="message"></span>
+      
+    <spanx-init="$el.insertAdjacentHTML('beforeend', message)"></span>
+      
+</div>
+
+
+
+WHEN TO EXTRACT LOGIC [./alpinejs-csp.txt]
+
+While the CSP build supports simple inline expressions, you'll want to extract
+complex logic into dedicated functions or Alpine.data() components for better
+organization:
+
+
+      
+<!-- Instead of this -->
+      
+<divx-data="{ users: [] }"x-show="users.filter(u=> u.active && u.role ==='admin').length>0">
+
+
+
+      
+<!-- Do this -->
+      
+<divx-data="userManager"x-show="hasActiveAdmins">
+      
+ 
+      
+<scriptnonce="...">
+      
+    Alpine.data('userManager', () => ({
+      
+        users: [],
+      
+ 
+      
+gethasActiveAdmins() {
+      
+returnthis.users.filter(u=> u.active && u.role ==='admin').length>0
+      
+        }
+      
+    }))
+      
+</script>
+
+
+This approach makes your code more readable, testable, and maintainable,
+especially for complex applications.
+
+
+CSP HEADERS [./alpinejs-csp.txt]
+
+Here's an example CSP header that works with Alpine's CSP build:
+
+
+      
+Content-Security-Policy: default-src 'self'; script-src 'nonce-[random]' 'strict-dynamic';
+
+
+The key is removing'unsafe-eval'from yourscript-srcdirective while still
+allowing your nonce-based scripts to run.
+
+Ecosystem sponsor
+
+Postmark delivers your app's transactional and broadcast email fast, with
+industry-leading deliverability and the tools developers need to see exactly
+what happened to every message.
+
+postmarkapp.com → [https://postmarkapp.com]
+← Sort [./alpinejs-sort.txt]
+Reactivity → [./alpinejs-reactivity.txt]
+
+Code highlighting provided byTorchlight [https://torchlight.dev]

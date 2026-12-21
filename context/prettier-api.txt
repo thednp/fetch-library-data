@@ -1,0 +1,393 @@
+On this page
+
+
+API
+
+If you want to run Prettier programmatically, check this page out.
+
+
+                    
+import*as prettierfrom"prettier";
+
+
+
+Our public APIs are all asynchronous, if you must use synchronous version for
+some reason, you can try@prettier/sync
+[https://github.com/prettier/prettier-synchronized].
+
+
+PRETTIER.FORMAT(SOURCE, OPTIONS) ./prettier-api.txt
+
+formatis used to format text using Prettier.options.parsermust be set according
+to the language you are formatting (see thelist of available parsers
+[./prettier-options.txt]). Alternatively,options.filepathcan be specified for
+Prettier to infer the parser from the file extension. Otheroptions
+[./prettier-options.txt]may be provided to override the defaults.
+
+
+                    
+await prettier.format("foo ( );",{semi:false,parser:"babel"});
+
+                    
+// -> 'foo()\n'
+
+
+
+
+PRETTIER.CHECK(SOURCE [, OPTIONS]) ./prettier-api.txt
+
+checkchecks to see if the file has been formatted with Prettier given those
+options and returns aPromise<boolean>. This is similar to
+the--checkor--list-differentparameter in the CLI and is useful for running
+Prettier in CI scenarios.
+
+
+PRETTIER.FORMATWITHCURSOR(SOURCE [, OPTIONS]) ./prettier-api.txt
+
+formatWithCursorboth formats the code, and translates a cursor position from
+unformatted code to formatted code. This is useful for editor integrations, to
+prevent the cursor from moving when code is formatted.
+
+ThecursorOffsetoption should be provided, to specify where the cursor is.
+
+
+                    
+await prettier.formatWithCursor(" 1",{cursorOffset:2,parser:"babel"});
+
+                    
+// -> { formatted: '1;\n', cursorOffset: 1 }
+
+
+
+
+PRETTIER.RESOLVECONFIG(FILEURLORPATH [, OPTIONS]) ./prettier-api.txt
+
+resolveConfigcan be used to resolve configuration for a given source file,
+passing its path or url as the first argument. The config search will start at
+the directory of the file location and continue to search up the directory. Or
+you can pass directly the path of the config file asoptions.configif you don’t
+wish to search for it. A promise is returned which will resolve to:
+
+ * An options object, providing aconfig file [./prettier-configuration.txt]was
+   found.
+ * null, if no file was found.
+
+The promise will be rejected if there was an error parsing the configuration
+file.
+
+Ifoptions.useCacheisfalse, all caching will be bypassed.
+
+
+                    
+const text =await fs.readFile(filePath,"utf8");
+
+                    
+const options =await prettier.resolveConfig(filePath);
+
+                    
+const formatted =await prettier.format(text,{
+
+                    
+...options,
+
+                    
+filepath: filePath,
+
+                    
+});
+
+
+
+Ifoptions.editorconfigistrueand an.editorconfigfile
+[https://editorconfig.org/]is in your project, Prettier will parse it and
+convert its properties to the corresponding Prettier configuration. This
+configuration will be overridden by.prettierrc, etc. Currently, the following
+EditorConfig properties are supported:
+
+ * end_of_line
+ * indent_style
+ * indent_size/tab_width
+ * max_line_length
+
+
+PRETTIER.RESOLVECONFIGFILE([FILEURLORPATH]) ./prettier-api.txt
+
+resolveConfigFilecan be used to find the path of the Prettier configuration file
+that will be used when resolving the config (i.e. when callingresolveConfig). A
+promise is returned which will resolve to:
+
+ * The path of the configuration file.
+ * null, if no file was found.
+
+The promise will be rejected if there was an error parsing the configuration
+file.
+
+The search starts atprocess.cwd(), or at the directory offileUrlOrPathif
+provided.
+
+
+                    
+const configFile =await prettier.resolveConfigFile(filePath);
+
+                    
+// you got the path of the configuration file
+
+
+
+
+PRETTIER.CLEARCONFIGCACHE() ./prettier-api.txt
+
+When Prettier loads configuration files and plugins, the file system structure
+is cached for performance. This function will clear the cache. Generally this is
+only needed for editor integrations that know that the file system has changed
+since the last format took place.
+
+
+PRETTIER.GETFILEINFO(FILEURLORPATH [, OPTIONS]) ./prettier-api.txt
+
+getFileInfocan be used by editor extensions to decide if a particular file needs
+to be formatted. This method returns a promise, which resolves to an object with
+the following properties:
+
+
+                    
+{
+
+                    
+  ignored:boolean;
+
+                    
+  inferredParser:string|null;
+
+                    
+}
+
+
+
+The promise will be rejected if the type offileUrlOrPathis notstringorURL.
+
+Settingoptions.ignorePath(string | URL | (string | URL)[])
+andoptions.withNodeModules(boolean) influence the value ofignored(falseby
+default).
+
+If the givenfileUrlOrPathis ignored, theinferredParseris alwaysnull.
+
+Providingplugin [./prettier-plugins.txt]paths inoptions.plugins((string | URL |
+Plugin)[]) helps extractinferredParserfor files that are not supported by
+Prettier core.
+
+When settingoptions.resolveConfig(boolean, defaulttrue) tofalse, Prettier will
+not search for configuration file. This can be useful if this function is only
+used to check if file is ignored.
+
+
+PRETTIER.GETSUPPORTINFO() ./prettier-api.txt
+
+Returns a promise which resolves to an object representing the options, parsers,
+languages and file types Prettier supports.
+
+The support information looks like this:
+
+
+                    
+{
+
+                    
+  languages:Array<{
+
+                    
+    name:string;
+
+                    
+    parsers:string[];
+
+                    
+    group?:string;
+
+                    
+    tmScope?:string;
+
+                    
+    aceMode?:string;
+
+                    
+    codemirrorMode?:string;
+
+                    
+    codemirrorMimeType?:string;
+
+                    
+    aliases?:string[];
+
+                    
+    extensions?:string[];
+
+                    
+    filenames?:string[];
+
+                    
+    linguistLanguageId?:number;
+
+                    
+    vscodeLanguageIds?:string[];
+
+                    
+    isSupported?(options:{ filepath:string}):boolean;
+
+                    
+}>;
+
+                    
+}
+
+
+
+note
+
+Prettier can not ensure thatfilepathexists on disk.
+When using from APIs(eg:prettier.format()), Prettier can not ensure it's a valid
+path either.
+
+
+CUSTOM PARSER API (REMOVED) ./prettier-api.txt
+
+Removed in v3.0.0 (superseded by the Plugin API)
+
+Beforeplugins [./prettier-plugins.txt]were a thing, Prettier had a similar but
+more limited feature called custom parsers. It’s been removed in v3.0.0 as its
+functionality was a subset of what the Plugin API did. If you used it, please
+check the example below on how to migrate.
+
+❌ Custom parser API (removed):
+
+
+                    
+import{ format }from"prettier";
+
+                    
+
+
+                    
+format("lodash ( )",{
+
+                    
+parser(text,{ babel }){
+
+                    
+const ast =babel(text);
+
+                    
+    ast.program.body[0].expression.callee.name="_";
+
+                    
+return ast;
+
+                    
+},
+
+                    
+});
+
+                    
+// -> "_();\n"
+
+
+
+✔️ Plugin API:
+
+
+                    
+import{ format }from"prettier";
+
+                    
+import*as prettierPluginBabelfrom"prettier/plugins/babel";
+
+                    
+
+
+                    
+const myCustomPlugin ={
+
+                    
+parsers:{
+
+                    
+"my-custom-parser":{
+
+                    
+asyncparse(text){
+
+                    
+const ast =await prettierPluginBabel.parsers.babel.parse(text);
+
+                    
+        ast.program.body[0].expression.callee.name="_";
+
+                    
+return ast;
+
+                    
+},
+
+                    
+astFormat:"estree",
+
+                    
+},
+
+                    
+},
+
+                    
+};
+
+                    
+
+
+                    
+awaitformat("lodash ( )",{
+
+                    
+parser:"my-custom-parser",
+
+                    
+plugins:[myCustomPlugin],
+
+                    
+});
+
+                    
+// -> "_();\n"
+
+
+
+note
+
+Overall, doing codemods this way isn’t recommended. Prettier uses the location
+data of AST nodes for many things like preserving blank lines and attaching
+comments. When the AST is modified after the parsing, the location data often
+gets out of sync, which may lead to unpredictable results. Consider
+usingjscodeshift [https://github.com/facebook/jscodeshift]if you need codemods.
+
+As part of the removed Custom parser API, it was previously possible to pass a
+path to a module exporting aparsefunction via the--parseroption. Use
+the--pluginCLI option or thepluginsAPI option instead toload plugins
+[./prettier-plugins.txt].
+
+Edit this page [https://github.com/prettier/prettier/edit/main/docs/api.md]
+
+Previous
+CLI
+[./prettier-cli.txt]
+Next
+Browser
+[./prettier-browser.txt]
+ * prettier.format(source, options) [./prettier-api.txt]
+ * prettier.check(source [, options]) [./prettier-api.txt]
+ * prettier.formatWithCursor(source [, options]) [./prettier-api.txt]
+ * prettier.resolveConfig(fileUrlOrPath [, options]) [./prettier-api.txt]
+ * prettier.resolveConfigFile([fileUrlOrPath]) [./prettier-api.txt]
+ * prettier.clearConfigCache() [./prettier-api.txt]
+ * prettier.getFileInfo(fileUrlOrPath [, options]) [./prettier-api.txt]
+ * prettier.getSupportInfo() [./prettier-api.txt]
+ * Custom Parser API (removed) [./prettier-api.txt]

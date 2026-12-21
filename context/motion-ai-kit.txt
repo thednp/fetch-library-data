@@ -1,0 +1,151 @@
+MOTION AI KIT:MAKE YOUR AI AGENT A MOTION EXPERT.
+
+Give your agent specialist animation skills from the Motion team. Current docs,
+580+ examples, Performance Doctor and more.
+
+Search 580+ examples from your agent.
+
+npx motion-ai
+Get Motion+ [./motion-ai-kit.txt]
+Read AI Kit docs [./motion-ai-kit-2.txt]
+
+
+EVERYTHING YOUR AGENT NEEDS TO ANIMATE WELL.
+
+AI is trained on old code and forum answers. AI Kit gives your agent the current
+Motion docs, the source of every Motion+ example and the tools to check its own
+work.
+
+Context
+
+
+BUILDS WITH THE RIGHT PATTERNS
+
+Ask for an interaction. Your agent reads the current docs and the source
+of580+examples first, so it uses the patterns the Motion team recommends.
+
+Docs and examples [https://motion.dev/docs/ai-kit-context]
+CSS springs
+
+
+DESCRIBE THE FEEL. GET PRODUCTION CSS.
+
+Ask for something “bouncier” or “slower”. The /motion skill writes the spring as
+a CSSlinear()curve, with no animation library in your bundle.
+
+Spring generation [https://motion.dev/docs/ai-kit-generate-css]
+Transition editor
+
+
+TUNE TRANSITIONS WITHOUT LEAVING YOUR EDITOR
+
+Your agent opens the transition editor as a card in the chat. Tune the spring,
+preview it, then Apply. Save the ones you like, and your agent can use them in
+any project.
+
+Transition editor [https://motion.dev/docs/ai-kit-transition-editor]
+
+
+FIND SLOW ANIMATIONS.
+FIX THEM FROM THE CHAT.
+
+Ask your agent for a performance audit. Performance Doctor grades every
+animation by render cost, then your agent fixes the slow ones.
+
+
+
+
+ * CODE AND RUNTIME AUDITS
+   
+   It reads Motion, CSS, GSAP and Anime.js source, and can profile a page on
+   your running local site.
+
+
+ * GRADED S TO F
+   
+   Each animation gets a MotionScore grade for its render cost, and the report
+   ranks the whole project.
+
+
+ * FIXED FROM THE CHAT
+   
+   Click Fix on a finding and your agent rewrites it, checks it and marks it
+   fixed with its new grade.
+
+About Performance Doctor [https://motion.dev/docs/performance-doctor]
+
+
+ONE COMMAND.
+EVERY AGENT.
+
+The installer sets up the /motion skill and the MCP server for the agents you
+use.
+
+npx motion-ai
+ * Claude Code
+ * Codex
+ * Cursor
+ * Gemini CLI
+ * Copilot
+ * OpenCode
+ * Amp
+
+
+ * FREE TO START
+   
+   Best practices and the docs search are free and open source, with no account.
+   Motion+ unlocks the rest of the kit.
+   
+   Source on GitHub [https://github.com/motiondivision/ai-kit]
+
+
+ * THIS PROJECT OR EVERY PROJECT
+   
+   Install for one project, or globally for every project on your machine.
+   
+   Install guide [https://motion.dev/docs/ai-kit-install]
+
+
+ * YOUR SAVED TRANSITIONS
+   
+   Transitions you save in the editor follow you to every project, and your
+   agent can read them.
+   
+   Saved transitions [https://motion.dev/docs/ai-kit-context]
+
+
+INCLUDED IN MOTION+
+
+Best practices and docs search are free. Motion+ adds examples search,
+Performance Doctor, CSS springs and the transition editor.
+
+MOTIONFREE              MOTION+…
+MOTION AI KIT
+MOTION BEST PRACTISES   Included       Included
+DOCS SEARCH             Included       Included
+EXAMPLES SEARCH         Not included   Included
+CSS SPRING GENERATION   Not included   Included
+MCP TRANSITION EDITOR   Not included   Included
+PERFORMANCE DOCTOR      Not included   Included
+
+Learn more about Motion+ [https://motion.dev/plus?referral=AI%20Kit%20pricing]
+
+Already have access?Set up AI Kit [./motion-ai-kit-2.txt].
+
+
+FAQS
+
+QUESTION                                          ANSWER
+WHICH AGENTS DOES AI KIT WORK WITH?               Any agent that supports skills or MCP servers. The installer
+                                                  sets up Claude Code, Cursor, Amp, OpenCode, Gemini CLI and
+                                                  Copilot, or a custom folder.
+WHAT IS FREE, AND WHAT NEEDS MOTION+?             The /motion skill’s best practices and the docs search are
+                                                  free and open source. Motion+ adds the source of every
+                                                  premium example, Performance Doctor, CSS spring generation,
+                                                  the transition editor and saved transitions.
+DOES PERFORMANCE DOCTOR ONLY CHECK MOTION CODE?   No. It grades Motion, CSS, GSAP and Anime.js animations by
+                                                  what they ask of the browser, so it works on any codebase.
+IS AI KIT A SUBSCRIPTION?                         No. AI Kit is part of Motion+, which you pay for once and
+                                                  keep, with lifetime updates.
+
+Explore Motion+ [./motion-plus.txt]

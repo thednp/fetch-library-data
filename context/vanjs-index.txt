@@ -1,0 +1,242 @@
+VANJS: A 1.0KB GRAB 'N GO REACTIVE UI FRAMEWORK WITHOUT REACT/JSX
+
+
+
+📣IntroducingVanX→ [https://github.com/vanjs-org/van/discussions/144]
+
+
+
+> Enable everyone to build useful UI apps with a few lines of code, anywhere,
+> any time, on any device.
+
+VanJS(abbreviatedVanillaJavaScript [./vanjs-about.txt]) is
+anultra-lightweight,zero-dependency, andunopinionatedReactive UI framework based
+on pure vanilla JavaScript and DOM. Programming withVanJSfeels like building
+React apps in ascripting language [./vanjs-about.txt], without JSX. Check-out
+theHello Worldcode below:
+
+// Reusable components can be just pure vanilla JavaScript functions.
+// Here we capitalize the first letter to follow React conventions.
+const Hello = () => div(
+  p("👋Hello"),
+  ul(
+    li("🗺️World"),
+    li(a({href: "https://vanjs.org/"}, "🍦VanJS")),
+  ),
+)
+
+van.add(document.body, Hello())
+// Alternatively, you can write:
+// document.body.appendChild(Hello())
+
+
+Try on jsfiddle
+[https://jsfiddle.net/gh/get/library/pure/vanjs-org/vanjs-org.github.io/tree/master/jsfiddle/home/hello]
+
+You can convert any HTML or MD snippet intoVanJScode with our onlineconverter
+[./vanjs-convert.txt].
+
+VanJShelps you manage states and UI bindings as well, with a more natural API:
+
+const Counter = () => {
+  const counter = van.state(0)
+  return span(
+    "❤️ ", counter, " ",
+    button({onclick: () => ++counter.val}, "👍"),
+    button({onclick: () => --counter.val}, "👎"),
+  )
+}
+
+van.add(document.body, Counter())
+
+
+Demo:
+
+Try on jsfiddle
+[https://jsfiddle.net/gh/get/library/pure/vanjs-org/vanjs-org.github.io/tree/master/jsfiddle/home/counter]
+
+
+WHY VANJS?
+
+--------------------------------------------------------------------------------
+
+
+REACTIVE PROGRAMMING WITHOUT REACT/JSX
+
+Declarative DOM tree composition, reusable components, reactive state binding
+-VanJSoffers every good aspect that React does, but without the need of React,
+JSX, transpiling, virtual DOM, or any hidden logic. Everything is built with
+simple JavaScript functions and DOM.
+
+
+GRAB 'N GO
+
+No installation,no configuration,no dependencies,no transpiling,no IDE setups.
+Adding a line to your script or HTML file is all you need to start coding. And
+any code withVanJScan be pasted and executed directly in your browser's
+developer console.VanJSallows you to focus on the business logic of your
+application, rather than getting bogged down in frameworks and tools.
+
+
+ULTRA-LIGHTWEIGHT
+
+VanJSis the smallest reactive UI framework in the world, with just 1.0kB in the
+gzipped minified bundle. It's50~100 timessmaller than most popular alternatives.
+Guess what you can get from this 1.0kB framework? All essential features of
+modern web frameworks - DOM templating, state, state binding, state derivation,
+effect, SPA, client-side routing and even hydration!
+
+
+
+.min.js.gz.min.js
+
+
+
+
+> Perfection is achieved, not when there is nothing more to add, but when there
+> is nothing left to take away.
+> 
+> -- Antoine de Saint-Exupéry, Airman's Odyssey
+
+
+EASY TO LEARN
+
+Simplicity at its core. Only 5 functions
+(van.tags,van.add,van.state,van.derive,van.hydrate). The entire tutorial plus
+the API reference isjust one single web page [./vanjs-tutorial.txt], and can be
+learned within 1 hour for most developers.
+
+
+PERFORMANCE
+
+VanJSis among the fastest web frameworks, according to theresults
+[https://krausest.github.io/js-framework-benchmark/2023/table_chrome_117.0.5938.62.html]bykrausest/js-framework-benchmark
+[https://github.com/krausest/js-framework-benchmark]. For
+SSR,Mini-Vanis1.75Xto2.25Xmore efficient
+[https://github.com/vanjs-org/mini-van/tree/main/bench#react-vs-mini-van]compared
+to React.
+
+
+TYPESCRIPT SUPPORT
+
+VanJSprovides first-class support for TypeScript. With the.d.tsfile in place,
+you'll be able to take advantage of type-checking, IntelliSense, large-scale
+refactoring provided by your preferred development environment. Refer to
+theDownload Table [./vanjs-start.txt]to find the right.d.tsfile to work with.
+
+
+WANT TO LEARN MORE?
+
+--------------------------------------------------------------------------------
+
+ * Get Started [./vanjs-start.txt](CDN, NPM or local download)
+ * Learn from theTutorial [./vanjs-tutorial.txt]
+ * Learn byExamples [./vanjs-demo.txt](and alsoCommunity Examples
+   [./vanjs-demo.txt])
+ * Get bored?🎮 Play a fun game [./vanjs-demo.txt]built withVanJSunder 60 lines
+ * Convert HTML or MD snippet toVanJScode with our onlineHTML/MD
+   toVanJSConverter [./vanjs-convert.txt]
+ * Check outVanUI [./vanjs-vanui.txt]- A collection of grab 'n go reusable
+   utility and UI components forVanJS
+ * Want reactive list, global app state, server-driven UI, serialization and
+   more? Check outVanX [./vanjs-x.txt]- The 1.3kB officialVanJSextension
+ * Want server-side rendering? Check outMini-Van
+   [./vanjs-minivan.txt]andHydration [./vanjs-ssr.txt](the entire vanjs.org site
+   is built on top ofMini-Van)
+ * Debugging complex dependencies in your app? checkoutVanGraph
+   [https://vanjs.org/graph]
+ * For questions, feedback or general discussions, visit ourDiscussions
+   [https://github.com/vanjs-org/van/discussions]page
+
+
+SOURCE CODE
+
+--------------------------------------------------------------------------------
+
+github.com/vanjs-org/van [https://github.com/vanjs-org/van]
+
+See also:A Guide to ReadingVanJSCodebase [./vanjs-about.txt]
+
+
+IDE PLUG-INS
+
+--------------------------------------------------------------------------------
+
+VS Code Extension
+[https://marketplace.visualstudio.com/items?itemName=TaoXin.vanjs-importtag]
+
+
+COMMUNITY ADD-ONS
+
+--------------------------------------------------------------------------------
+
+VanJScan be extended via add-ons. Add-ons add more features toVanJSand/or
+provide an alternative styled API. Below is a curated list of add-ons built
+byVanJScommunity:
+
+ADD-ON                                                              DESCRIPTION                                                    AUTHOR
+Van Cone [https://medium-tech.github.io/van-cone-website/]          An SPA framework add-on forVanJS                               b-rad-c [https://github.com/b-rad-c]
+van_element [https://van-element.pages.dev/]                        Web Components withVanJS                                       Atmos4 [https://github.com/Atmos4]
+VanJS Prerender                                                     SSR support forVanJS(alternative toMini-Van)                   Binh Tran [https://github.com/binhtran432k]
+[https://github.com/vanjs-org/van/blob/main/addons/van_prerender]
+VanJS Feather [https://thednp.github.io/vanjs-feather/]             Feather Icons forVanJS                                         thednp [https://github.com/thednp]
+van_dml.js                                                          A new flavour of composition forVanJS                          Eckehard [https://github.com/efpage]
+[https://github.com/vanjs-org/van/blob/main/addons/van_dml]
+van-jsx                                                             A JSX wrapper forVanJS, for people who like the JSX syntax     cqh963852 [https://github.com/cqh963852]
+[https://github.com/vanjs-org/van/blob/main/addons/van_jsx]         more
+vanjs-router [https://github.com/iuroc/vanjs-router]                A router solution forVanJS(README.mdin simplified Chinese)     欧阳鹏 [https://github.com/iuroc]
+VanJS Routing                                                       Yet another routing solution forVanJS                          Kwame Opare Asiedu [https://github.com/kwameopareasiedu]
+[https://github.com/kwameopareasiedu/vanjs-routing]
+VanJS Form [https://github.com/kwameopareasiedu/vanjs-form]         Fully typed form state management library (with validation)    Kwame Opare Asiedu [https://github.com/kwameopareasiedu]
+                                                                    forVanJS
+vanjs-bootstrap                                                     VanJSBootstrap Components                                      Willi Commer [https://github.com/WilliCommer]
+[https://github.com/WilliCommer/vanjs-bootstrap]
+vanrx [https://github.com/MeddahAbdellah/vanrx]                     An ultra-lightweight Redux addon forVanJS                      Meddah Abdallah [https://github.com/MeddahAbdellah]
+VanFS [https://github.com/ken-okabe/vanfs]                          1:1 bindings from F# toVanJS                                   Ken Okabe [https://github.com/ken-okabe]
+Van-wrapper [https://github.com/zakarialaoui10/van-wrapper]         A tool that facilitates the rendering ofVanJSelements within   Zakaria Elalaoui [https://github.com/zakarialaoui10]
+                                                                    other popular frameworks
+Create VanJS [https://github.com/thednp/create-vanjs]               The fastest way to kickstart your firstVanJSProject:npm        thednp [https://github.com/thednp]
+                                                                    create vanjs@latest
+Vite Plugin for VanJS                                               A mini meta-framework forVanJSfeaturing routing, metadata,     thednp [https://github.com/thednp]
+[https://github.com/thednp/vite-plugin-vanjs]                       isomorphic rendering and JSX transformation
+Vite VanJS SVG [https://github.com/thednp/vite-vanjs-svg]           A Vite plugin to transform SVG files toVanJScomponents on      thednp [https://github.com/thednp]
+                                                                    the fly
+VanJS Lucide [https://thednp.github.io/vanjs-lucide]                Lucide Icons forVanJS                                          thednp [https://github.com/thednp]
+P5.wrapper [https://github.com/zakarialaoui10/p5.wrapper]           A p5.js wrapper forVanJSbuilt on top of ZikoJS                 Zakaria Elalaoui [https://github.com/zakarialaoui10]
+Van-Mdx [https://github.com/zakarialaoui10/van-mdx]                 A Markdown preprocessor forVanJS                               Zakaria Elalaoui [https://github.com/zakarialaoui10]
+Van-Server [https://github.com/zakarialaoui10/van-server]           Server-side rendering forVanJSwith file-based routing and      Zakaria Elalaoui [https://github.com/zakarialaoui10]
+                                                                    client-side hydration
+Ufbr [https://github.com/zakarialaoui10/ufbr]                       Universal client side file based routing forVanJSand others    Zakaria Elalaoui [https://github.com/zakarialaoui10]
+Van I18n [https://github.com/zakarialaoui10/van-i18n]               Reactive i18n provider forVanJSapps                            Zakaria Elalaoui [https://github.com/zakarialaoui10]
+
+
+SUPPORT & FEEDBACK
+
+--------------------------------------------------------------------------------
+
+🙏VanJSaims to build a better world by reducing the entry barrier of UI
+programming, with no intention or plan on commercialization whatsoever. If you
+findVanJSinteresting, or could be useful for you some day, please consider
+starring the project onGitHub [https://github.com/vanjs-org/van]. It takes just
+a few seconds but your support means the world to us and helps spreadVanJSto a
+wider audience.
+
+Star [https://github.com/vanjs-org/van]Watch
+[https://github.com/vanjs-org/van/subscription]Discuss
+[https://github.com/vanjs-org/van/discussions]Issue
+[https://github.com/vanjs-org/van/issues]Follow @vanjs-org
+[https://github.com/vanjs-org]
+
+> In the name ofVanilla of the HouseJavaScript,the First of its name
+> [./vanjs-about.txt], Smallest Reactive UI Framework, 1.0kB JSX-free Grab 'n Go
+> Library,Scripting Language [./vanjs-about.txt]for GUI,GPT-Empowered
+> [https://chat.openai.com/g/g-7tcSHUu27-vanjs-app-builder]Toolkit, by the word
+> of Tao of the House Xin, Founder and Maintainer ofVanJS, I do hereby grant you
+> the permission ofVanJSunderMIT License
+> [https://github.com/vanjs-org/van/blob/main/LICENSE].
+
+Contact us:@taoxin
+[https://x.com/intent/follow?region=follow_link&screen_name=taoxin]/Tao Xin
+[https://github.com/Tao-VanJS]/[email protected]
+[https://vanjs.org/cdn-cgi/l/email-protection#1460757b5462757a7e673a7b6673]/Tao
+Xin [https://www.linkedin.com/in/taoxin/]

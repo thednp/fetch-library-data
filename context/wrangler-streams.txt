@@ -1,0 +1,49 @@
+1. Home [./wrangler-index.txt]
+ 2. /Workers [./wrangler-workers.txt]
+ 3. / …
+    Runtime APIs [./wrangler-runtime-apis.txt]
+ 4. /Node.js compatibility [./wrangler-nodejs.txt]
+ 5. /Streams
+
+
+STREAMS
+
+Last updatedApr 23, 2026Copy as MarkdownView as Markdown [index.md]Agent setup
+[./wrangler-agent-setup.txt]
+
+
+Note
+
+For compatibility dates of2026-08-04or later, Workers enables
+bothnodejs_compatandnodejs_compat_v2by default. These flags are not used for
+these compatibility dates. Existing projects do not need to remove them when
+updating their compatibility date. For earlier dates, addnodejs_compatto
+yourWrangler configuration file [./wrangler-configuration-8.txt]to opt in. For
+instructions to turn off Node.js compatibility, refer to theNode.js
+compatibility flag [./wrangler-compatibility-flags.txt].
+
+TheNode.js streams API↗︎ [https://nodejs.org/api/stream.html]is the original API
+for working with streaming data in JavaScript, predating theWHATWG
+ReadableStream standard↗︎ [https://streams.spec.whatwg.org/]. A stream is an
+abstract interface for working with streaming data in Node.js. Streams can be
+readable, writable, or both. All streams are instances ofEventEmitter
+[./wrangler-eventemitter.txt].
+
+Where possible, you should use theWHATWG standard "Web Streams" API↗︎
+[https://streams.spec.whatwg.org/], which issupported in Workers↗︎
+[https://streams.spec.whatwg.org/].
+
+import { Readable, Transform } from "node:stream";import { text } from "node:stream/consumers";import { pipeline } from "node:stream/promises";// A Node.js-style Transform that converts data to uppercase// and appends a newline to the end of the output.class MyTransform extends Transform {	constructor() {		super({ encoding: "utf8" });	}	_transform(chunk, _, cb) {		this.push(chunk.toString().toUpperCase());		cb();	}	_flush(cb) {		this.push("\n");		cb();	}}export default {	async fetch() {		const chunks = [			"hello ",			"from ",			"the ",			"wonderful ",			"world ",			"of ",			"node.js ",			"streams!",		];		function nextChunk(readable) {			readable.push(chunks.shift());			if (chunks.length === 0) readable.push(null);			else queueMicrotask(() => nextChunk(readable));		}		// A Node.js-style Readable that emits chunks from the		// array...		const readable = new Readable({			encoding: "utf8",			read() {				nextChunk(readable);			},		});		const transform = new MyTransform();		await pipeline(readable, transform);		return new Response(await text(transform));	},};
+
+Refer to theNode.js documentation forstream↗︎
+[https://nodejs.org/api/stream.html]for more information.
+
+Previousprocess [./wrangler-process.txt]NextStringDecoder
+[./wrangler-string-decoder.txt]
+
+Was this helpful?
+
+YesNo
+Edit page
+[https://github.com/cloudflare/cloudflare-docs/edit/production/src/content/docs/workers/runtime-apis/nodejs/streams.mdx]Report
+issue [https://github.com/cloudflare/cloudflare-docs/issues/new/choose]

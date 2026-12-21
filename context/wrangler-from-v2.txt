@@ -1,0 +1,218 @@
+1. Home [./wrangler-index.txt]
+ 2. /Workers [./wrangler-workers.txt]
+ 3. / …
+    Testing [./wrangler-testing.txt]Miniflare [./wrangler-miniflare.txt]
+ 4. /Migrations
+ 5. /Migrating from Version 2
+
+
+MIGRATING FROM VERSION 2
+
+Last updatedApr 23, 2026Copy as MarkdownView as Markdown [index.md]Agent setup
+[./wrangler-agent-setup.txt]
+OverviewCLI ChangesAPI ChangesUpdated OptionsRemoved OptionsUpdated
+MethodsRemoved MethodsRemoved Packages
+
+
+Miniflare v3 now usesworkerd↗︎ [https://github.com/cloudflare/workerd], the
+open-source Cloudflare Workers runtime. This is the same runtime that's deployed
+on Cloudflare's network, giving bug-for-bug compatibility and practically
+eliminating behavior mismatches. Refer to theMiniflare v3↗︎
+[https://blog.cloudflare.com/miniflare-and-workerd/]andWrangler v3
+announcements↗︎ [https://blog.cloudflare.com/wrangler3/]for more information.
+
+
+CLI CHANGES
+
+./wrangler-from-v2.txt
+
+Miniflare v3 no longer includes a standalone CLI. To get the same functionality,
+you will need to switch over toWrangler [./wrangler-wrangler.txt]. Wrangler v3
+uses Miniflare v3 by default. To start a local development server, run:
+
+$ npx wrangler@3 dev
+
+If there are features from the Miniflare CLI you would like to see in Wrangler,
+please open an issue onGitHub↗︎
+[https://github.com/cloudflare/workers-sdk/issues/new/choose].
+
+
+API CHANGES
+
+./wrangler-from-v2.txt
+
+We have tried to keep Miniflare v3's API close to Miniflare v2 where possible,
+but many options and methods have been removed or changed with the switch to the
+open-sourceworkerdruntime. See theGetting Started guide for the new API docs
+[./wrangler-get-started-4.txt]
+
+
+UPDATED OPTIONS
+
+./wrangler-from-v2.txt
+
+ * kvNamespaces/r2Buckets/d1Databases
+   
+   * In addition tostring[]s, these options now acceptRecord<string, string>s,
+     mapping binding names to namespace IDs/bucket names/database IDs. This
+     means multiple Workers can bind to the same namespace/bucket/database under
+     different names.
+
+ * queueBindings
+   
+   * Renamed toqueueProducers. This either accepts aRecord<string,
+     string>mapping binding names to queue names, or astring[]of binding names
+     to queues of the same name.
+
+ * queueConsumers
+   
+   * Either accepts aRecord<string, QueueConsumerOptions>mapping queue names to
+     consumer options, or astring[]of queue names to consume with default
+     options.QueueConsumerOptionshas the following type:
+     
+     interface QueueConsumerOptions {	// /queues/platform/configuration/#consumer	maxBatchSize?: number; // default: 5	maxBatchTimeout?: number /* seconds */; // default: 1	maxRetries?: number; // default: 2	deadLetterQueue?: string; // default: none}
+
+ * cfFetch
+   
+   * Renamed tocf. Either accepts aboolean,string(as before), or an object to
+     use a thecfobject for incoming requests.
+
+
+REMOVED OPTIONS
+
+./wrangler-from-v2.txt
+
+ * wranglerConfigPath/wranglerConfigEnv
+   
+   * Miniflare no longer handles Wrangler's configuration. To programmatically
+     start up a Worker based on Wrangler configuration, use theunstable_dev()
+     [./wrangler-api-3.txt]API.
+
+ * packagePath
+   
+   * Miniflare no longer loads script paths frompackage.jsonfiles. Use
+     thescriptPathoption to specify your script instead.
+
+ * watch
+   
+   * Miniflare's API is primarily intended for testing use cases, where file
+     watching isn't usually required. This option was here to enable Miniflare's
+     CLI which has now been removed. If you need to watch files, consider using
+     a separate file watcher likefs.watch()↗︎
+     [https://nodejs.org/api/fs.html#fswatchfilename-options-listener]orchokidar↗︎
+     [https://github.com/paulmillr/chokidar], and callingsetOptions()with your
+     original configuration on change.
+
+ * logUnhandledRejections
+   
+   * Unhandled rejections can be handled in Workers
+     withaddEventListener("unhandledrejection")↗︎
+     [https://community.cloudflare.com/t/2021-10-21-workers-runtime-release-notes/318571].
+
+ * globals
+   
+   * Injecting arbitrary globals is not supported byworkerd↗︎
+     [https://github.com/cloudflare/workerd]. If you're using a service
+     worker,bindingswill be injected as globals, but these must be
+     JSON-serialisable.
+
+ * https/httpsKey(Path)/httpsCert(Path)/httpsPfx(Path)/httpsPassphrase
+   
+   * Miniflare does not support starting HTTPS servers yet. These options may be
+     added back in a future release.
+
+ * crons
+   
+   * workerd↗︎ [https://github.com/cloudflare/workerd]does not support
+     triggering scheduled events yet. This option may be added back in a future
+     release.
+
+ * mounts
+   
+   * Miniflare no longer has the concept of parent and child Workers. Instead,
+     all Workers can be defined at the same level, using the newworkersoption.
+     Here's an example that uses a service binding to increment a value in a
+     shared KV namespace:
+     
+     import { Miniflare, Response } from "miniflare";const message = "The count is ";const mf = new Miniflare({	// Options shared between Workers such as HTTP and persistence configuration	// should always be defined at the top level.	host: "0.0.0.0",	port: 8787,	kvPersist: true,	workers: [		{			name: "worker",			kvNamespaces: { COUNTS: "counts" },			serviceBindings: {				INCREMENTER: "incrementer",				// Service bindings can also be defined as custom functions, with access				// to anything defined outside Miniflare.				async CUSTOM(request) {					// `request` is the incoming `Request` object.					return new Response(message);				},			},			modules: true,			script: `export default {        async fetch(request, env, ctx) {          // Get the message defined outside          const response = await env.CUSTOM.fetch("http://host/");          const message = await response.text();          // Increment the count 3 times          await env.INCREMENTER.fetch("http://host/");          await env.INCREMENTER.fetch("http://host/");          await env.INCREMENTER.fetch("http://host/");          const count = await env.COUNTS.get("count");          return new Response(message + count);        }      }`,		},		{			name: "incrementer",			// Note we're using the same `COUNTS` namespace as before, but binding it			// to `NUMBERS` instead.			kvNamespaces: { NUMBERS: "counts" },			// Worker formats can be mixed-and-matched			script: `addEventListener("fetch", (event) => {        event.respondWith(handleRequest());      })      async function handleRequest() {        const count = parseInt((await NUMBERS.get("count")) ?? "0") + 1;        await NUMBERS.put("count", count.toString());        return new Response(count.toString());      }`,		},	],});const res = await mf.dispatchFetch("http://localhost");console.log(await res.text()); // "The count is 3"await mf.dispose();
+
+ * metaProvider
+   
+   * Thecfobject andX-Forwarded-Proto/X-Real-IPheaders can be specified when
+     callingdispatchFetch()instead. A defaultcfobject can be specified using the
+     newcfoption too.
+
+ * durableObjectAlarms
+   
+   * Miniflare now always enables Durable Object alarms.
+
+ * globalAsyncIO/globalTimers/globalRandom
+   
+   * workerd↗︎ [https://github.com/cloudflare/workerd]cannot support these
+     options without fundamental changes.
+
+ * actualTime
+   
+   * Miniflare now always returns the current time.
+
+ * inaccurateCpu
+   
+   * Set theinspectorPort: 9229option to enable the V8 inspector.
+     Visitchrome://inspectin Google Chrome to open DevTools and perform CPU
+     profiling.
+
+
+UPDATED METHODS
+
+./wrangler-from-v2.txt
+ * setOptions()
+   * Miniflare v3 now requires a full configuration object to be passed, instead
+     of a partial patch.
+
+
+REMOVED METHODS
+
+./wrangler-from-v2.txt
+ * reload()
+   * CallsetOptions()with the original configuration object to reload Miniflare.
+ * createServer()/startServer()
+   * Miniflare now always starts aworkerd↗︎
+     [https://github.com/cloudflare/workerd]server listening on the
+     configuredhostandport, so these methods are redundant.
+ * dispatchScheduled()/startScheduled()
+   * The functionality ofdispatchScheduledcan now be done viagetWorker(). For
+     more information read thescheduled events documentation
+     [./wrangler-scheduled-2.txt].
+ * dispatchQueue()
+   * Use thequeue()method onservice bindings
+     [./wrangler-service-bindings.txt]orqueue producer bindings
+     [https://developers.cloudflare.com/queues/configuration/configure-queues/#producer-worker-configuration]instead.
+ * getGlobalScope()/getBindings()/getModuleExports()
+   * These methods returned objects from inside the Workers sandbox. Since
+     Miniflare now usesworkerd↗︎ [https://github.com/cloudflare/workerd], which
+     runs in a different process, these methods can no longer be supported.
+ * addEventListener()/removeEventListener()
+   * Miniflare no longer emitsreloadevents. As Miniflare no longer watches
+     files, reloads are only triggered by initialisation orsetOptions()calls. In
+     these cases, it's possible to wait for the reload with eitherawait
+     mf.readyorawait mf.setOptions()respectively.
+ * Response#waitUntil()
+   * workerd↗︎ [https://github.com/cloudflare/workerd]does not support waiting
+     for allwaitUntil()ed promises yet.
+
+
+REMOVED PACKAGES
+
+./wrangler-from-v2.txt
+ * @miniflare/*
+   * Miniflare is now contained within a singleminiflarepackage.
+
+PreviousLive Reload [./wrangler-live-reload.txt]NextCache
+[./wrangler-cache-3.txt]
+
+Was this helpful?
+
+YesNo
+Edit page
+[https://github.com/cloudflare/cloudflare-docs/edit/production/src/content/docs/workers/testing/miniflare/migrations/from-v2.mdx]Report
+issue [https://github.com/cloudflare/cloudflare-docs/issues/new/choose]

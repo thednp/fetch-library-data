@@ -1,0 +1,112 @@
+* 
+ * Getting Started
+ * Generating tests
+
+On this page
+
+
+GENERATING TESTS
+
+
+INTRODUCTION ./playwright-codegen-intro.txt
+
+Playwright can generate tests automatically, providing a quick way to get
+started with testing. Codegen opens a browser window for interaction and the
+Playwright Inspector for recording, copying, and managing your generated tests.
+
+You will learn
+
+ * How to record a test [./playwright-codegen.txt]
+ * How to generate locators [./playwright-codegen.txt]
+
+
+RUNNING CODEGEN ./playwright-codegen-intro.txt
+
+Use thecodegencommand to run the test generator followed by the URL of the
+website you want to generate tests for. The URL is optional and can be added
+directly in the browser window if omitted.
+
+
+                    
+npx playwright codegen demo.playwright.dev/todomvc
+
+
+
+
+RECORDING A TEST ./playwright-codegen-intro.txt
+
+Runcodegenand perform actions in the browser. Playwright generates code for your
+interactions automatically. Codegen analyzes the rendered page and recommends
+the best locator, prioritizing role, text, and test id locators. When multiple
+elements match a locator, the generator improves it to uniquely identify the
+target element, reducing test failures and flakiness.
+
+With the test generator you can record:
+
+ * Actions like click or fill by interacting with the page
+ * Assertions by clicking a toolbar icon, then clicking a page element to assert
+   against. You can choose:
+   * 'assert visibility'to assert that an element is visible
+   * 'assert text'to assert that an element contains specific text
+   * 'assert value'to assert that an element has a specific value
+
+
+
+
+
+./playwright-codegen-intro.txt
+
+When you finish interacting with the page, press the'record'button to stop
+recording and use the'copy'button to copy the generated code to your editor.
+
+Use the'clear'button to clear the code and start recording again. Once finished,
+close the Playwright Inspector window or stop the terminal command.
+
+To learn more about generating tests, check out our detailed guide onCodegen
+[./playwright-codegen.txt].
+
+
+GENERATING LOCATORS ./playwright-codegen-intro.txt
+
+You can generatelocators [./playwright-locators.txt]with the test generator.
+
+ * Press the'Record'button to stop recording and the'Pick Locator'button will
+   appear
+ * Click the'Pick Locator'button and hover over elements in the browser window
+   to see the locator highlighted underneath each element
+ * Click the element you want to locate and the code for that locator will
+   appear in the locator playground next to the Pick Locator button
+ * Edit the locator in the locator playground to fine-tune it and see the
+   matching element highlighted in the browser window
+ * Use the copy button to copy the locator and paste it into your code
+
+./playwright-codegen-intro.txt
+
+
+
+
+EMULATION ./playwright-codegen-intro.txt
+
+You can generate tests using emulation for specific viewports, devices, color
+schemes, geolocation, language, or timezone. The test generator can also
+preserve authenticated state. Check out theTest Generator
+[./playwright-codegen.txt]guide to learn more.
+
+
+WHAT'S NEXT ./playwright-codegen-intro.txt
+
+ * See a trace of your tests [./playwright-trace-viewer-intro.txt]
+
+Previous
+Writing tests
+[./playwright-writing-tests.txt]
+Next
+Running and debugging tests
+[./playwright-running-tests.txt]
+ * Introduction [./playwright-codegen-intro.txt]
+ * Running Codegen [./playwright-codegen-intro.txt]
+   * Recording a test [./playwright-codegen-intro.txt]
+   * Generating locators [./playwright-codegen-intro.txt]
+   * Emulation [./playwright-codegen-intro.txt]
+
+What's Next [./playwright-codegen-intro.txt]

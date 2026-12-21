@@ -1,0 +1,55 @@
+$REFS
+
+$refsis a magic property that can be used to retrieve DOM elements marked
+withx-refinside the component. This is useful when you need to manually
+manipulate DOM elements. It's often used as a more succinct, scoped, alternative
+todocument.querySelector.
+
+
+      
+<button @click="$refs.text.remove()">Remove Text</button>
+      
+ 
+      
+<spanx-ref="text">Hello 👋</span>
+
+
+Remove Text
+Hello 👋
+
+Now, when the<button>is pressed, the<span>will be removed.
+
+
+LIMITATIONS [./alpinejs-refs.txt]
+
+In V2 it was possible to bind$refsto elements dynamically, like seen below:
+
+
+      
+<templatex-for="item in items" :key="item.id" >
+      
+    <div :x-ref="item.name">
+      
+    some content ...
+      
+    </div>
+      
+</template>
+
+
+However, in V3,$refscan only be accessed for elements that are created
+statically. So for the example above: if you were expecting the value
+ofitem.nameinside of$refsto be something likeBatteries, you should be aware
+that$refswill actually contain the literal string'item.name'and notBatteries.
+
+Ecosystem sponsor
+
+Postmark delivers your app's transactional and broadcast email fast, with
+industry-leading deliverability and the tools developers need to see exactly
+what happened to every message.
+
+postmarkapp.com → [https://postmarkapp.com]
+← $el [./alpinejs-el.txt]
+$store → [./alpinejs-store.txt]
+
+Code highlighting provided byTorchlight [https://torchlight.dev]

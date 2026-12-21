@@ -1,0 +1,115 @@
+1. Home [./wrangler-index.txt]
+ 2. /Workers [./wrangler-workers.txt]
+ 3. / …
+    Runtime APIs [./wrangler-runtime-apis.txt]
+ 4. /Streams [./wrangler-streams-2.txt]
+ 5. /ReadableStream BYOBReader
+
+
+READABLESTREAM BYOBREADER
+
+Last updatedMay 1, 2026Copy as MarkdownView as Markdown [index.md]Agent setup
+[./wrangler-agent-setup.txt]
+OverviewBackgroundMethodsCommon issuesRelated resources
+
+
+
+BACKGROUND
+
+./wrangler-readablestreambyobreader.txt
+
+BYOBis an abbreviation of bring your own buffer. AReadableStreamBYOBReaderallows
+reading into a developer-supplied buffer, thus minimizing copies.
+
+An instance ofReadableStreamBYOBReaderis functionally identical
+toReadableStreamDefaultReader [./wrangler-readablestreamdefaultreader.txt]with
+the exception of thereadmethod.
+
+AReadableStreamBYOBReaderis not instantiated via its constructor. Rather, it is
+retrieved from aReadableStream [./wrangler-readablestream.txt]:
+
+const { readable, writable } = new TransformStream();const reader = readable.getReader({ mode: 'byob' });
+
+--------------------------------------------------------------------------------
+
+
+METHODS
+
+./wrangler-readablestreambyobreader.txt
+
+ * read(bufferArrayBufferView): Promise<ReadableStreamBYOBReadResult>
+   
+   * Returns a promise with the next available chunk of data read into a
+     passed-in buffer.
+
+ * readAtLeast(minElements, bufferArrayBufferView):
+   Promise<ReadableStreamBYOBReadResult>
+   
+   * Returns a promise with the next available chunk of data read into a
+     passed-in buffer. The promise will not resolve until at
+     leastminElementselements have been read. The element size is determined
+     bybufferArrayBufferView, for example 4 bytes per element for aUint32Array.
+     However, fewer thanminElementselements may be returned if the end of the
+     stream is reached or the underlying stream is closed. Specifically:
+     
+     * IfminElementsor more elements are available, the promise resolves with{
+       value: <buffer view sized to bytes read>, done: false }.
+     * If the stream ends after some data has been read but fewer
+       thanminElementselements, the promise resolves with the partial data:{
+       value: <buffer view sized to bytes actually read>, done: false }. The
+       next call toreadorreadAtLeastwill then return{ value: undefined, done:
+       true }.
+     * If the stream ends with zero bytes available (that is, the stream is
+       already at EOF), the promise resolves with{ value: <zero-length view>,
+       done: true }.
+     * If the stream errors, the promise rejects.
+     * minElementsmust be at least 1, andminElements * elementSizemust not
+       exceed the byte length ofbufferArrayBufferView, or the promise rejects
+       with aTypeError. For aUint8Array, element size is 1, sominElementsis
+       effectively a byte count.
+
+--------------------------------------------------------------------------------
+
+
+COMMON ISSUES
+
+./wrangler-readablestreambyobreader.txt
+
+Warning
+
+readprovides no control over the minimum number of bytes that should be read
+into the buffer. Even if you allocate a 1 MiB buffer, the kernel is perfectly
+within its rights to fulfill this read with a single byte, whether or not an EOF
+immediately follows.
+
+In practice, the Workers team has found thatreadtypically fills only 1% of the
+provided buffer.
+
+readAtLeastis a non-standard extension to the Streams API which allows users to
+specify that at leastminElementselements must be read into the buffer before
+resolving the read. For aUint8Array(the most common case), each element is one
+byte, sominElementsis effectively a byte count. If the stream ends
+beforeminElementselements are available, the partial data that was read is still
+returned rather than throwing an error — refer to thereadAtLeastmethod
+documentation above [./wrangler-readablestreambyobreader.txt]for the full
+details.
+
+--------------------------------------------------------------------------------
+
+
+RELATED RESOURCES
+
+./wrangler-readablestreambyobreader.txt
+ * Streams [./wrangler-streams-2.txt]
+ * Background about BYOB readers in the Streams API WHATWG specification↗︎
+   [https://streams.spec.whatwg.org/#byob-readers]
+
+PreviousReadableStream [./wrangler-readablestream.txt]NextReadableStream
+DefaultReader [./wrangler-readablestreamdefaultreader.txt]
+
+Was this helpful?
+
+YesNo
+Edit page
+[https://github.com/cloudflare/cloudflare-docs/edit/production/src/content/docs/workers/runtime-apis/streams/readablestreambyobreader.mdx]Report
+issue [https://github.com/cloudflare/cloudflare-docs/issues/new/choose]

@@ -1,0 +1,77 @@
+1. Home [./wrangler-index.txt]
+ 2. /Workers [./wrangler-workers.txt]
+ 3. /CI/CD
+
+
+CI/CD
+
+Last updatedNov 28, 2026Copy as MarkdownView as Markdown [index.md]Agent setup
+[./wrangler-agent-setup.txt]
+OverviewWhy use CI/CD?Which CI/CD should I use?Workers BuildsExternal CI/CD
+
+
+You can set up continuous integration and continuous deployment (CI/CD) for your
+Workers by using either the integrated build system,Workers Builds
+[./wrangler-ci-cd.txt], or usingexternal providers [./wrangler-ci-cd.txt]to
+optimize your development workflow.
+
+
+WHY USE CI/CD?
+
+./wrangler-ci-cd.txt
+
+Using a CI/CD pipeline to deploy your Workers is a best practice because it:
+
+ * Automates the build and deployment process, removing the need for
+   manualwrangler deploycommands.
+ * Ensures consistent builds and deployments across your team by using the same
+   source control management (SCM) system.
+ * Reduces variability and errors by deploying in a uniform environment.
+ * Simplifies managing access to production credentials.
+
+
+WHICH CI/CD SHOULD I USE?
+
+./wrangler-ci-cd.txt
+
+ChooseWorkers Builds [./wrangler-builds.txt]if you want a fully integrated
+solution within Cloudflare's ecosystem for Artifacts, GitHub, or GitLab
+repositories.
+
+We recommend usingexternal CI/CD providers [./wrangler-external-cicd.txt]if:
+
+ * You have a self-hosted instance of GitHub or GitLab, which is currently not
+   supported in Workers Builds'Git integration [./wrangler-git-integration.txt]
+ * You are using a Git provider other than Artifacts, GitHub, or GitLab
+
+
+WORKERS BUILDS
+
+./wrangler-ci-cd.txt
+
+Workers Builds [./wrangler-builds.txt]is Cloudflare's native CI/CD system that
+allows you to integrate with Artifacts, GitHub, or GitLab to automatically
+deploy changes with each new push to a selected branch (e.g.main).
+
+Ready to streamline your Workers deployments? Get started withWorkers Builds
+[./wrangler-builds.txt].
+
+
+EXTERNAL CI/CD
+
+./wrangler-ci-cd.txt
+
+You can also choose to set up your CI/CD pipeline with an external provider.
+
+ * GitHub Actions [./wrangler-github-actions.txt]
+ * GitLab CI/CD [./wrangler-gitlab-cicd.txt]
+
+PreviousVersion URLs [./wrangler-version-urls.txt]NextOverview
+[./wrangler-builds.txt]
+
+Was this helpful?
+
+YesNo
+Edit page
+[https://github.com/cloudflare/cloudflare-docs/edit/production/src/content/docs/workers/ci-cd/index.mdx]Report
+issue [https://github.com/cloudflare/cloudflare-docs/issues/new/choose]

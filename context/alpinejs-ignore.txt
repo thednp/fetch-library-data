@@ -1,0 +1,35 @@
+X-IGNORE
+
+By default, Alpine will crawl and initialize the entire DOM tree of an element
+containingx-initorx-data.
+
+If for some reason, you don't want Alpine to touch a specific section of your
+HTML, you can prevent it from doing so usingx-ignore.
+
+
+      
+<divx-data="{ label: 'From Alpine' }">
+      
+    <divx-ignore>
+      
+        <spanx-text="label"></span>
+      
+    </div>
+      
+</div>
+
+
+In the above example, the<span>tag will not contain "From Alpine" because we
+told Alpine to ignore the contents of thedivcompletely.
+
+Ecosystem sponsor
+
+Postmark delivers your app's transactional and broadcast email fast, with
+industry-leading deliverability and the tools developers need to see exactly
+what happened to every message.
+
+postmarkapp.com → [https://postmarkapp.com]
+← x-effect [./alpinejs-effect.txt]
+x-ref → [./alpinejs-ref.txt]
+
+Code highlighting provided byTorchlight [https://torchlight.dev]

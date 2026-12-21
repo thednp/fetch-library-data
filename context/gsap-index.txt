@@ -1,0 +1,99 @@
+ANIMATE ANYTHING
+
+GSAP – A WILDLY ROBUST JAVASCRIPT ANIMATION LIBRARY BUILT FOR PROFESSIONALS
+
+
+
+
+GetGSAP [https://gsap.com/docs/v3/Installation]
+
+WHY GSAP®
+
+
+
+
+GSAP ALLOWS YOU TO EFFORTLESSLY ANIMATE ANYTHING JS CAN TOUCH. DELIVERING
+SILKY-SMOOTH PERFORMANCE AND UNMATCHED SUPPORT SO YOU CAN FOCUS ON THE FUN
+STUFF.
+
+
+ANIMATE ANYTHING
+
+That's right, Anything
+
+
+
+Whether you're animating UI, SVG or creating immersive WebGL experiences, GSAP
+has your back.
+
+Nice and Easy Easings
+
+Add personality to your animations with a huge variety of super plug and play
+eases or build your own custom curves.
+
+Arrange, Control and Choreograph animation sequences in a snap.
+
+Nice and easy easing. Add personality to your animations with a huge variety of
+super plug-and-play eases, or build your own custom curves. Choreograph
+animation sequences in a snap.
+
+GSAP® TOOLS
+
+
+
+SCROLL
+
+[./gsap-scroll.txt]
+
+Turn scrolling into silky-smooth storytelling.
+
+Explore Scroll [./gsap-scroll.txt]
+
+SVG
+
+[./gsap-svg.txt]
+
+Move, morph and much more with our SVG plugins
+
+Explore SVG [./gsap-svg.txt]
+
+TEXT
+
+[./gsap-text.txt]
+
+Leave them lost for words with seamless text effects.
+
+Explore Text [./gsap-text.txt]
+
+UI INTERACTIONS
+
+[./gsap-ui.txt]
+
+Create polished, engaging and accessible interactions.
+
+Explore UI [./gsap-ui.txt]
+
+BRANDS USING GSAP®
+
+
+
+
+
+
+SHOWCASE
+
+GSAP Showreel 2025 [https://www.youtube.com/watch?v=rOs-TFUeuSg]
+
+Autopilot/ OFF+BRAND. [https://launch.joinautopilot.com/]
+
+
+
+
+
+
+
+
+
+ScrollTrigger, Draggable, SplitText, Inertia, CustomEase
+
+Explore All Showcases [https://gsap.com/showcases]

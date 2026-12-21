@@ -1,0 +1,105 @@
+1. Home [./wrangler-index.txt]
+ 2. /Workers [./wrangler-workers.txt]
+ 3. /Runtime APIs [./wrangler-runtime-apis.txt]
+ 4. /Console
+
+
+CONSOLE
+
+Last updatedSep 8, 2026Copy as MarkdownView as Markdown [index.md]Agent setup
+[./wrangler-agent-setup.txt]
+
+
+Theconsoleobject provides a set of methods to help you emit logs, warnings, and
+debug code.
+
+All standardmethods of theconsoleAPI↗︎
+[https://developer.mozilla.org/en-US/docs/Web/API/console]are present on
+theconsoleobject in Workers.
+
+However, some methods are no ops — they can be called, and do not emit an error,
+but do not do anything. This ensures compatibility with libraries which may use
+these APIs.
+
+The table below enumerates each method, and the extent to which it is supported
+in Workers.
+
+All methods noted as "✅ supported" have the following behavior:
+
+ * They will be written to the console in local dev (npx wrangler@latest dev)
+ * They will appear in real-time logs when tailing logs in the dashboard or
+   runningwrangler tail [./wrangler-real-time-logs.txt]
+ * They will create entries in thelogsfield ofTail Worker
+   [./wrangler-tail-workers.txt]events andWorkers Trace Events
+   [https://developers.cloudflare.com/logs/logpush/logpush-job/datasets/account/workers_trace_events/].
+   You can useLogpush [./wrangler-logpush.txt]to send Workers Trace Event Logs
+   to a supported destination.
+
+All methods noted as "🟡 partial support" have the following behavior:
+
+ * In both production and local development the method can be safely called, but
+   will do nothing (no op)
+ * In theWorkers Playground↗︎ [https://workers.cloudflare.com/playground], Quick
+   Editor in the Workers dashboard, and remote preview mode (wrangler dev
+   --remote) calling the method will behave as expected, print to the console,
+   etc.
+
+Refer toLogs [./wrangler-logs.txt]for more information about debugging and
+adding logs to Workers.
+
+METHOD                                                                                   BEHAVIOR
+console.debug()↗︎                                                                        ✅ supported
+[https://developer.mozilla.org/en-US/docs/Web/API/console/debug_static]
+console.error()↗︎                                                                        ✅ supported
+[https://developer.mozilla.org/en-US/docs/Web/API/console/error_static]
+console.info()↗︎                                                                         ✅ supported
+[https://developer.mozilla.org/en-US/docs/Web/API/console/info_static]
+console.log()↗︎                                                                          ✅ supported
+[https://developer.mozilla.org/en-US/docs/Web/API/console/log_static]
+console.warn()↗︎                                                                         ✅ supported
+[https://developer.mozilla.org/en-US/docs/Web/API/console/warn_static]
+console.clear()↗︎                                                                        🟡 partial support
+[https://developer.mozilla.org/en-US/docs/Web/API/console/clear_static]
+console.count()↗︎                                                                        🟡 partial support
+[https://developer.mozilla.org/en-US/docs/Web/API/console/count_static]
+console.group()↗︎                                                                        🟡 partial support
+[https://developer.mozilla.org/en-US/docs/Web/API/console/group_static]
+console.table()↗︎                                                                        🟡 partial support
+[https://developer.mozilla.org/en-US/docs/Web/API/console/table_static]
+console.trace()↗︎                                                                        🟡 partial support
+[https://developer.mozilla.org/en-US/docs/Web/API/console/trace_static]
+console.assert()↗︎                                                                       ⚪ no op
+[https://developer.mozilla.org/en-US/docs/Web/API/console/assert_static]
+console.countReset()↗︎                                                                   ⚪ no op
+[https://developer.mozilla.org/en-US/docs/Web/API/console/countreset_static]
+console.dir()↗︎                                                                          ⚪ no op
+[https://developer.mozilla.org/en-US/docs/Web/API/console/dir_static]
+console.dirxml()↗︎                                                                       ⚪ no op
+[https://developer.mozilla.org/en-US/docs/Web/API/console/dirxml_static]
+console.groupCollapsed()↗︎                                                               ⚪ no op
+[https://developer.mozilla.org/en-US/docs/Web/API/console/groupcollapsed_static]
+console.groupEnd↗︎                                                                       ⚪ no op
+[https://developer.mozilla.org/en-US/docs/Web/API/console/groupend_static]
+console.profile()↗︎                                                                      ⚪ no op
+[https://developer.mozilla.org/en-US/docs/Web/API/console/profile_static]
+console.profileEnd()↗︎                                                                   ⚪ no op
+[https://developer.mozilla.org/en-US/docs/Web/API/console/profileend_static]
+console.time()↗︎                                                                         ⚪ no op
+[https://developer.mozilla.org/en-US/docs/Web/API/console/time_static]
+console.timeEnd()↗︎                                                                      ⚪ no op
+[https://developer.mozilla.org/en-US/docs/Web/API/console/timeend_static]
+console.timeLog()↗︎                                                                      ⚪ no op
+[https://developer.mozilla.org/en-US/docs/Web/API/console/timelog_static]
+console.timeStamp()↗︎                                                                    ⚪ no op
+[https://developer.mozilla.org/en-US/docs/Web/API/console/timestamp_static]
+console.createTask()↗︎                                                                   🔴 Will throw an exception in production, but works in local
+[https://developer.chrome.com/blog/devtools-modern-web-debugging/#linked-stack-traces]   dev, Quick Editor, and remote preview
+
+PreviousCache [./wrangler-cache.txt]NextContext (ctx) [./wrangler-context.txt]
+
+Was this helpful?
+
+YesNo
+Edit page
+[https://github.com/cloudflare/cloudflare-docs/edit/production/src/content/docs/workers/runtime-apis/console.mdx]Report
+issue [https://github.com/cloudflare/cloudflare-docs/issues/new/choose]

@@ -1,0 +1,533 @@
+Was this page helpful?
+
+
+ * Get Started
+   * TS for the New Programmer [./typescript-typescript-from-scratch.txt]
+   * TypeScript for JS Programmers [./typescript-typescript-in-5-minutes.txt]
+   * TS for Java/C# Programmers [./typescript-typescript-in-5-minutes-oop.txt]
+   * TS for Functional Programmers
+     [./typescript-typescript-in-5-minutes-func.txt]
+   * TypeScript Tooling in 5 minutes
+     [./typescript-typescript-tooling-in-5-minutes.txt]
+ * Handbook
+   * The TypeScript Handbook [./typescript-intro.txt]
+   * The Basics [./typescript-basic-types.txt]
+   * Everyday Types [./typescript-everyday-types.txt]
+   * Narrowing [./typescript-narrowing.txt]
+   * More on Functions [./typescript-functions.txt]
+   * Object Types [./typescript-objects.txt]
+   * Type Manipulation
+     * Creating Types from Types [./typescript-types-from-types.txt]
+     * Generics [./typescript-generics.txt]
+     * Keyof Type Operator [./typescript-keyof-types.txt]
+     * Typeof Type Operator [./typescript-typeof-types.txt]
+     * Indexed Access Types [./typescript-indexed-access-types.txt]
+     * Conditional Types [./typescript-conditional-types.txt]
+     * Mapped Types [./typescript-mapped-types.txt]
+     * Template Literal Types [./typescript-template-literal-types.txt]
+   * Classes [./typescript-classes.txt]
+   * Modules [./typescript-modules.txt]
+ * Reference
+   * Utility Types [./typescript-utility-types.txt]
+   * Cheat Sheets [./typescript-cheatsheets.txt]
+   * Decorators [./typescript-decorators.txt]
+   * Declaration Merging [./typescript-declaration-merging.txt]
+   * Enums [./typescript-enums.txt]
+   * Iterators and Generators [./typescript-iterators-and-generators.txt]
+   * JSX [./typescript-jsx.txt]
+   * Mixins [./typescript-mixins.txt]
+   * Namespaces [./typescript-namespaces.txt]
+   * Namespaces and Modules [./typescript-namespaces-and-modules.txt]
+   * Symbols [./typescript-symbols.txt]
+   * Triple-Slash Directives [./typescript-triple-slash-directives.txt]
+   * Type Compatibility [./typescript-type-compatibility.txt]
+   * Type Inference [./typescript-type-inference.txt]
+   * Variable Declaration [./typescript-variable-declarations.txt]
+ * Modules Reference
+   * Introduction [./typescript-introduction.txt]
+   * Theory [./typescript-theory.txt]
+   * Guides
+     * Choosing Compiler Options [./typescript-choosing-compiler-options.txt]
+   * Reference [./typescript-reference.txt]
+   * Appendices
+     * ESM/CJS Interoperability [./typescript-esm-cjs-interop.txt]
+ * Tutorials
+   * ASP.NET Core [./typescript-asp-net-core.txt]
+   * Gulp [./typescript-gulp.txt]
+   * DOM Manipulation [./typescript-dom-manipulation.txt]
+   * Migrating from JavaScript [./typescript-migrating-from-javascript.txt]
+   * Using Babel with TypeScript [./typescript-babel-with-typescript.txt]
+ * What's New
+   * TypeScript 6.0
+     [https://www.typescriptlang.org/docs/handbook/release-notes/typescript-6-0.html]
+   * TypeScript 5.9
+     [https://www.typescriptlang.org/docs/handbook/release-notes/typescript-5-9.html]
+   * TypeScript 5.8
+     [https://www.typescriptlang.org/docs/handbook/release-notes/typescript-5-8.html]
+   * TypeScript 5.7
+     [https://www.typescriptlang.org/docs/handbook/release-notes/typescript-5-7.html]
+   * TypeScript 5.6
+     [https://www.typescriptlang.org/docs/handbook/release-notes/typescript-5-6.html]
+   * TypeScript 5.5
+     [https://www.typescriptlang.org/docs/handbook/release-notes/typescript-5-5.html]
+   * TypeScript 5.4
+     [https://www.typescriptlang.org/docs/handbook/release-notes/typescript-5-4.html]
+   * TypeScript 5.3
+     [https://www.typescriptlang.org/docs/handbook/release-notes/typescript-5-3.html]
+   * TypeScript 5.2
+     [https://www.typescriptlang.org/docs/handbook/release-notes/typescript-5-2.html]
+   * TypeScript 5.1
+     [https://www.typescriptlang.org/docs/handbook/release-notes/typescript-5-1.html]
+   * TypeScript 5.0
+     [https://www.typescriptlang.org/docs/handbook/release-notes/typescript-5-0.html]
+   * TypeScript 4.9
+     [https://www.typescriptlang.org/docs/handbook/release-notes/typescript-4-9.html]
+   * TypeScript 4.8
+     [https://www.typescriptlang.org/docs/handbook/release-notes/typescript-4-8.html]
+   * TypeScript 4.7
+     [https://www.typescriptlang.org/docs/handbook/release-notes/typescript-4-7.html]
+   * TypeScript 4.6
+     [https://www.typescriptlang.org/docs/handbook/release-notes/typescript-4-6.html]
+   * TypeScript 4.5
+     [https://www.typescriptlang.org/docs/handbook/release-notes/typescript-4-5.html]
+   * TypeScript 4.4
+     [https://www.typescriptlang.org/docs/handbook/release-notes/typescript-4-4.html]
+   * TypeScript 4.3
+     [https://www.typescriptlang.org/docs/handbook/release-notes/typescript-4-3.html]
+   * TypeScript 4.2
+     [https://www.typescriptlang.org/docs/handbook/release-notes/typescript-4-2.html]
+   * TypeScript 4.1
+     [https://www.typescriptlang.org/docs/handbook/release-notes/typescript-4-1.html]
+   * TypeScript 4.0
+     [https://www.typescriptlang.org/docs/handbook/release-notes/typescript-4-0.html]
+   * TypeScript 3.9
+     [https://www.typescriptlang.org/docs/handbook/release-notes/typescript-3-9.html]
+   * TypeScript 3.8
+     [https://www.typescriptlang.org/docs/handbook/release-notes/typescript-3-8.html]
+   * TypeScript 3.7
+     [https://www.typescriptlang.org/docs/handbook/release-notes/typescript-3-7.html]
+   * TypeScript 3.6
+     [https://www.typescriptlang.org/docs/handbook/release-notes/typescript-3-6.html]
+   * TypeScript 3.5
+     [https://www.typescriptlang.org/docs/handbook/release-notes/typescript-3-5.html]
+   * TypeScript 3.4
+     [https://www.typescriptlang.org/docs/handbook/release-notes/typescript-3-4.html]
+   * TypeScript 3.3
+     [https://www.typescriptlang.org/docs/handbook/release-notes/typescript-3-3.html]
+   * TypeScript 3.2
+     [https://www.typescriptlang.org/docs/handbook/release-notes/typescript-3-2.html]
+   * TypeScript 3.1
+     [https://www.typescriptlang.org/docs/handbook/release-notes/typescript-3-1.html]
+   * TypeScript 3.0
+     [https://www.typescriptlang.org/docs/handbook/release-notes/typescript-3-0.html]
+   * TypeScript 2.9
+     [https://www.typescriptlang.org/docs/handbook/release-notes/typescript-2-9.html]
+   * TypeScript 2.8
+     [https://www.typescriptlang.org/docs/handbook/release-notes/typescript-2-8.html]
+   * TypeScript 2.7
+     [https://www.typescriptlang.org/docs/handbook/release-notes/typescript-2-7.html]
+   * TypeScript 2.6
+     [https://www.typescriptlang.org/docs/handbook/release-notes/typescript-2-6.html]
+   * TypeScript 2.5
+     [https://www.typescriptlang.org/docs/handbook/release-notes/typescript-2-5.html]
+   * TypeScript 2.4
+     [https://www.typescriptlang.org/docs/handbook/release-notes/typescript-2-4.html]
+   * TypeScript 2.3
+     [https://www.typescriptlang.org/docs/handbook/release-notes/typescript-2-3.html]
+   * TypeScript 2.2
+     [https://www.typescriptlang.org/docs/handbook/release-notes/typescript-2-2.html]
+   * TypeScript 2.1
+     [https://www.typescriptlang.org/docs/handbook/release-notes/typescript-2-1.html]
+   * TypeScript 2.0
+     [https://www.typescriptlang.org/docs/handbook/release-notes/typescript-2-0.html]
+   * TypeScript 1.8
+     [https://www.typescriptlang.org/docs/handbook/release-notes/typescript-1-8.html]
+   * TypeScript 1.7
+     [https://www.typescriptlang.org/docs/handbook/release-notes/typescript-1-7.html]
+   * TypeScript 1.6
+     [https://www.typescriptlang.org/docs/handbook/release-notes/typescript-1-6.html]
+   * TypeScript 1.5
+     [https://www.typescriptlang.org/docs/handbook/release-notes/typescript-1-5.html]
+   * TypeScript 1.4
+     [https://www.typescriptlang.org/docs/handbook/release-notes/typescript-1-4.html]
+   * TypeScript 1.3
+     [https://www.typescriptlang.org/docs/handbook/release-notes/typescript-1-3.html]
+   * TypeScript 1.1
+     [https://www.typescriptlang.org/docs/handbook/release-notes/typescript-1-1.html]
+ * Declaration Files
+   * Introduction [./typescript-introduction-2.txt]
+   * Declaration Reference [./typescript-by-example.txt]
+   * Library Structures [./typescript-library-structures.txt]
+   * .d.ts Templates
+     * Modules .d.ts [./typescript-module-d-ts.txt]
+     * Module: Plugin [./typescript-module-plugin-d-ts.txt]
+     * Module: Class [./typescript-module-class-d-ts.txt]
+     * Module: Function [./typescript-module-function-d-ts.txt]
+     * Global .d.ts [./typescript-global-d-ts.txt]
+     * Global: Modifying Module [./typescript-global-modifying-module-d-ts.txt]
+   * Do's and Don'ts [./typescript-do-s-and-don-ts.txt]
+   * Deep Dive [./typescript-deep-dive.txt]
+   * Publishing [./typescript-publishing.txt]
+   * Consumption [./typescript-consumption.txt]
+ * JavaScript
+   * JS Projects Utilizing TypeScript [./typescript-intro-to-js-ts.txt]
+   * Type Checking JavaScript Files
+     [./typescript-type-checking-javascript-files.txt]
+   * JSDoc Reference [./typescript-jsdoc-supported-types.txt]
+   * Creating .d.ts Files from .js files [./typescript-dts-from-js.txt]
+ * Project Configuration
+   * What is a tsconfig.json [./typescript-tsconfig-json.txt]
+   * Compiler Options in MSBuild [./typescript-compiler-options-in-msbuild.txt]
+   * TSConfig Reference [./typescript-tsconfig.txt]
+   * tsc CLI Options [./typescript-compiler-options.txt]
+   * Project References [./typescript-project-references.txt]
+   * Integrating with Build Tools
+     [./typescript-integrating-with-build-tools.txt]
+   * Configuring Watch [./typescript-configuring-watch.txt]
+   * Nightly Builds [./typescript-nightly-builds.txt]
+
+
+PROJECT REFERENCES
+
+Project references allows you to structure your TypeScript programs into smaller
+pieces, available in TypeScript 3.0 and newer.
+
+By doing this, you can greatly improve build times, enforce logical separation
+between components, and organize your code in new and better ways.
+
+We’re also introducing a new mode fortsc, the--buildflag, that works hand in
+hand with project references to enable faster TypeScript builds.
+
+
+./typescript-project-references.txtAN EXAMPLE PROJECT
+
+Let’s look at a fairly normal program and see how project references can help us
+better organize it. Imagine you have a project with two
+modules,converterandunits, and a corresponding test file for each:
+
+
+            
+
+                
+/
+                
+├── src/
+                
+│   ├── converter.ts
+                
+│   └── units.ts
+                
+├── test/
+                
+│   ├── converter-tests.ts
+                
+│   └── units-tests.ts
+                
+└── tsconfig.json
+
+          
+
+The test files import the implementation files and do some testing:
+
+
+            
+ts
+            
+
+                
+// converter-tests.ts
+                
+import*asconverterfrom"../src/converter";
+                
+
+                
+assert.areEqual(converter.celsiusToFahrenheit(0), 32);
+
+          
+
+Previously, this structure was rather awkward to work with if you used a single
+tsconfig file:
+
+ * It was possible for the implementation files to import the test files
+ * It wasn’t possible to buildtestandsrcat the same time without havingsrcappear
+   in the output folder name, which you probably don’t want
+ * Changing just theinternalsin the implementation files requiredtypecheckingthe
+   tests again, even though this wouldn’t ever cause new errors
+ * Changing just the tests required typechecking the implementation again, even
+   if nothing changed
+
+You could use multiple tsconfig files to solvesomeof those problems, but new
+ones would appear:
+
+ * There’s no built-in up-to-date checking, so you end up always runningtsctwice
+ * Invokingtsctwice incurs more startup time overhead
+ * tsc -wcan’t run on multiple config files at once
+
+Project references can solve all of these problems and more.
+
+
+./typescript-project-references.txtWHAT IS A PROJECT REFERENCE?
+
+tsconfig.jsonfiles have a new top-level property,references
+[./typescript-tsconfig.txt]. It’s an array of objects that specifies projects to
+reference:
+
+
+            
+js
+            
+
+                
+{
+                
+"compilerOptions": {
+                
+// The usual
+                
+    },
+                
+"references": [
+                
+        { "path":"../src" }
+                
+    ]
+                
+}
+
+          
+
+Thepathproperty of each reference can point to a directory containing
+atsconfig.jsonfile, or to the config file itself (which may have any name).
+
+When you reference a project, new things happen:
+
+ * Importing modules from a referenced project will instead load
+   itsoutputdeclaration file (.d.ts)
+ * If the referenced project produces anoutFile [./typescript-tsconfig.txt], the
+   output file.d.tsfile’s declarations will be visible in this project
+ * Build mode (see below) will automatically build the referenced project if
+   needed
+
+By separating into multiple projects, you can greatly improve the speed of
+typechecking and compiling, reduce memory usage when using an editor, and
+improve enforcement of the logical groupings of your program.
+
+
+./typescript-project-references.txtCOMPOSITE
+
+Referenced projects must have the newcomposite
+[./typescript-tsconfig.txt]setting enabled. This setting is needed to ensure
+TypeScript can quickly determine where to find the outputs of the referenced
+project. Enabling thecomposite [./typescript-tsconfig.txt]flag changes a few
+things:
+
+ * TherootDir [./typescript-tsconfig.txt]setting, if not explicitly set,
+   defaults to the directory containing thetsconfigfile
+ * All implementation files must be matched by aninclude
+   [./typescript-tsconfig.txt]pattern or listed in thefiles
+   [./typescript-tsconfig.txt]array. If this constraint is violated,tscwill
+   inform you which files weren’t specified
+ * declaration [./typescript-tsconfig.txt]must be turned on
+
+
+./typescript-project-references.txtDECLARATIONMAP
+
+We’ve also added support fordeclaration source maps
+[https://github.com/Microsoft/TypeScript/issues/14479]. If you
+enabledeclarationMap [./typescript-tsconfig.txt], you’ll be able to use editor
+features like “Go to Definition” and Rename to transparently navigate and edit
+code across project boundaries in supported editors.
+
+
+./typescript-project-references.txtCAVEATS FOR PROJECT REFERENCES
+
+Project references have a few trade-offs you should be aware of.
+
+Because dependent projects make use of.d.tsfiles that are built from their
+dependencies, you’ll either have to check in certain build outputsorbuild a
+project after cloning it before you can navigate the project in an editor
+without seeing spurious errors.
+
+When using VS Code (since TS 3.7) we have a behind-the-scenes
+in-memory.d.tsgeneration process that should be able to mitigate this, but it
+has some perf implications. For very large composite projects you might want to
+disable this usingdisableSourceOfProjectReferenceRedirect option
+[./typescript-tsconfig.txt].
+
+Additionally, to preserve compatibility with existing build
+workflows,tscwillnotautomatically build dependencies unless invoked with
+the--buildswitch. Let’s learn more about--build.
+
+
+./typescript-project-references.txtBUILD MODE FOR TYPESCRIPT
+
+A long-awaited feature is smart incremental builds for TypeScript projects. In
+3.0 you can use the--buildflag withtsc. This is effectively a new entry point
+fortscthat behaves more like a build orchestrator than a simple compiler.
+
+Runningtsc --build(tsc -bfor short) will do the following:
+
+ * Find all referenced projects
+ * Detect if they are up-to-date
+ * Build out-of-date projects in the correct order
+
+You can providetsc -bwith multiple config file paths (e.g.tsc -b src test). Just
+liketsc -p, specifying the config file name itself is unnecessary if it’s
+namedtsconfig.json.
+
+
+./typescript-project-references.txtTSC -BCOMMANDLINE
+
+You can specify any number of config files:
+
+
+            
+shell
+            
+
+                
+ > tsc -b                            # Use the tsconfig.json in the current directory
+                
+ > tsc -b src                        # Use src/tsconfig.json
+                
+ > tsc -b foo/prd.tsconfig.json bar  # Use foo/prd.tsconfig.json and bar/tsconfig.json
+
+          
+
+Don’t worry about ordering the files you pass on the commandline -tscwill
+re-order them if needed so that dependencies are always built first.
+
+There are also some flags specific totsc -b:
+
+ * --verbose [./typescript-tsconfig.txt]: Prints out verbose logging to explain
+   what’s going on (may be combined with any other flag)
+ * --dry: Shows what would be done but doesn’t actually build anything
+ * --clean: Deletes the outputs of the specified projects (may be combined
+   with--dry)
+ * --force [./typescript-tsconfig.txt]: Act as if all projects are out of date
+ * --watch: Watch mode (may not be combined with any flag except--verbose
+   [./typescript-tsconfig.txt])
+
+
+./typescript-project-references.txtCAVEATS
+
+Normally,tscwill produce outputs (.jsand.d.ts) in the presence of syntax or type
+errors, unlessnoEmitOnError [./typescript-tsconfig.txt]is on. Doing this in an
+incremental build system would be very bad - if one of your out-of-date
+dependencies had a new error, you’d only see itoncebecause a subsequent build
+would skip building the now up-to-date project. For this reason,tsc
+-beffectively acts as ifnoEmitOnError [./typescript-tsconfig.txt]is enabled for
+all projects.
+
+If you check in any build outputs (.js,.d.ts,.d.ts.map, etc.), you may need to
+run a--force [./typescript-tsconfig.txt]build after certain source control
+operations depending on whether your source control tool preserves timestamps
+between the local copy and the remote copy.
+
+
+./typescript-project-references.txtMSBUILD
+
+If you have an msbuild project, you can enable build mode by adding
+
+
+            
+xml
+            
+
+                
+<TypeScriptBuildMode>true</TypeScriptBuildMode>
+
+          
+
+to your proj file. This will enable automatic incremental build as well as
+cleaning.
+
+Note that as withtsconfig.json/-p, existing TypeScript project properties will
+not be respected - all settings should be managed using your tsconfig file.
+
+Some teams have set up msbuild-based workflows wherein tsconfig files have the
+sameimplicitgraph ordering as the managed projects they are paired with. If your
+solution is like this, you can continue to usemsbuildwithtsc -palong with
+project references; these are fully interoperable.
+
+
+./typescript-project-references.txtGUIDANCE
+
+
+./typescript-project-references.txtOVERALL STRUCTURE
+
+With moretsconfig.jsonfiles, you’ll usually want to useConfiguration file
+inheritance [./typescript-tsconfig-json.txt]to centralize your common compiler
+options. This way you can change a setting in one file rather than having to
+edit multiple files.
+
+Another good practice is to have a “solution”tsconfig.jsonfile that simply
+hasreferences [./typescript-tsconfig.txt]to all of your leaf-node projects and
+setsfiles [./typescript-tsconfig.txt]to an empty array (otherwise the solution
+file will cause double compilation of files). Note that starting with 3.0, it is
+no longer an error to have an emptyfiles [./typescript-tsconfig.txt]array if you
+have at least onereferencein atsconfig.jsonfile.
+
+This presents a simple entry point; e.g. in the TypeScript repo we simply runtsc
+-b srcto build all endpoints because we list all the subprojects
+insrc/tsconfig.json
+
+You can see these patterns in the TypeScript repo -
+seesrc/tsconfig-base.json,src/tsconfig.json, andsrc/tsc/tsconfig.jsonas key
+examples.
+
+
+./typescript-project-references.txtSTRUCTURING FOR RELATIVE MODULES
+
+In general, not much is needed to transition a repo using relative modules.
+Simply place atsconfig.jsonfile in each subdirectory of a given parent folder,
+and addreferences to these config files to match the intended layering of the
+program. You will need to either set theoutDir [./typescript-tsconfig.txt]to an
+explicit subfolder of the output folder, or set therootDir
+[./typescript-tsconfig.txt]to the common root of all project folders.
+
+
+./typescript-project-references.txtSTRUCTURING FOR OUTFILES
+
+Layout for compilations usingoutFile [./typescript-tsconfig.txt]is more flexible
+because relative paths don’t matter as much. The TypeScript repo itself is a
+good reference here - we have some “library” projects and some “endpoint”
+projects; “endpoint” projects are kept as small as possible and pull in only the
+libraries they need.
+
+
+ON THIS PAGE
+
+ * An Example Project [./typescript-project-references.txt]
+ * What is a Project Reference? [./typescript-project-references.txt]
+ * composite [./typescript-project-references.txt]
+ * declarationMap [./typescript-project-references.txt]
+ * Caveats for Project References [./typescript-project-references.txt]
+ * Build Mode for TypeScript [./typescript-project-references.txt]
+   * tsc -b Commandline [./typescript-project-references.txt]
+ * Caveats [./typescript-project-references.txt]
+ * MSBuild [./typescript-project-references.txt]
+ * Guidance [./typescript-project-references.txt]
+   * Overall Structure [./typescript-project-references.txt]
+   * Structuring for relative modules [./typescript-project-references.txt]
+   * Structuring for outFiles [./typescript-project-references.txt]
+
+
+IS THIS PAGE HELPFUL?
+
+YesNo
+
+The TypeScript docs are an open source project. Help us improve these pagesby
+sending a Pull Request
+[https://github.com/microsoft/TypeScript-Website/blob/v2/packages/documentation/copy/en/project-config/Project
+References.md]❤
+
+
+Contributors to this page:
+
+MH
+OT
+RC
+T
+MK
+23+

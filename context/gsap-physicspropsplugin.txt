@@ -1,0 +1,94 @@
+* more plugins
+ * PhysicsProps
+
+On this page
+
+
+PHYSICSPROPS
+
+Quick Start
+
+CDN LINK
+
+Copy
+
+gsap.registerPlugin(PhysicsPropsPlugin)
+
+
+MINIMAL USAGE
+
+gsap.to(obj,{
+duration:2,
+physicsProps:{
+x:{velocity:100,acceleration:200},
+y:{velocity:-200,friction:0.1},
+},
+});
+
+
+
+DESCRIPTION ./gsap-physicspropsplugin.txt
+
+Sometimes it's useful to tween a value at a particular velocity and/or
+acceleration without a specific end value in mind. PhysicsPropsPlugin allows you
+to tweenanynumeric property ofanyobject based on these concepts. Keep in mind
+that any easing equation you define for your tween will be completely ignored
+for these properties. Instead, the physics parameters will determine the
+movement/easing.
+
+
+CONFIG OBJECT ./gsap-physicspropsplugin.txt
+
+
+   PROPERTY
+   
+   
+   DESCRIPTION
+
+ * VELOCITY./gsap-physicspropsplugin.txt
+   
+   Number- The initial velocity of the object measured in units per second.
+   Default:0.
+
+ * ACCELERATION./gsap-physicspropsplugin.txt
+   
+   Number- The amount of acceleration applied to the object, measured in units
+   per second. Default:0.
+
+ * FRICTION./gsap-physicspropsplugin.txt
+   
+   Number- A value between 0 and 1 where 0 is no friction, 0.08 is a small
+   amount of friction, and 1 will completely prevent any movement. This is not
+   meant to be precise or scientific in any way, but it serves as an easy way to
+   apply a friction-like physics effect to your tween. Generally it is best to
+   experiment with this number a bit, starting at a very low value like0.02.
+   Also note that friction requires more processing than physics tweens without
+   any friction. Default:0.
+
+info
+
+These parameters are not intended to be dynamically updateable. But one unique
+convenience is that everything is reverseable. So if you create several
+physics-based tweens, for example, and throw them into a timeline, you could
+simply call reverse() on the timeline to watch the objects retrace their steps
+right back to the beginning. Here are the parameters you can define (note
+thatfrictionandaccelerationare both completely optional):
+
+
+DEMOS ./gsap-physicspropsplugin.txt
+
+ * PhysicsProps demos [https://codepen.io/collection/nwMRgp]
+
+Previous
+Physics2D
+[./gsap-physics2dplugin.txt]
+Next
+Pixi
+[https://gsap.com/docs/v3/Plugins/PixiPlugin/]
+
+
+CONTENTS
+
+ * Description [./gsap-physicspropsplugin.txt]
+ * Config Object [./gsap-physicspropsplugin.txt]
+ * Demos [./gsap-physicspropsplugin.txt]

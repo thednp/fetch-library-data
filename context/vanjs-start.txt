@@ -1,0 +1,118 @@
+VANJS: GETTING STARTED
+
+> Truth is ever to be found in the simplicity, and not in the multiplicity and
+> confusion of things.
+> 
+> -- Isaac Newton
+
+To get started, add the line below to your script:
+
+import van from "https://cdn.jsdelivr.net/gh/vanjs-org/van/public/van-1.6.2.min.js"
+
+To code without ES6 modules, add the following line to your HTML file instead:
+
+<script type="text/javascript" src="https://cdn.jsdelivr.net/gh/vanjs-org/van/public/van-1.6.2.nomodule.min.js"></script>
+
+Alternative, you can download the files (van-1.6.2.min.js
+[https://vanjs.org/code/van-1.6.2.min.js],van-1.6.2.nomodule.min.js
+[https://vanjs.org/code/van-1.6.2.nomodule.min.js]) and serve them locally.
+
+
+NPM INTEGRATION
+
+--------------------------------------------------------------------------------
+
+It's also possible to integrate withVanJSvia NPM, making it handy to build web
+applications with tools likeVite [https://vitejs.dev/]orParcel
+[https://parceljs.org/]. You can also build your own NPM packages that depend
+onVanJS. To get started withVanJSvia NPM, run:
+
+npm install vanjs-core
+
+To use theVanJSNPM package, add this line to your script:
+
+import van from "vanjs-core"
+
+or this line if you want to import the debug version ofVanJS:
+
+import van from "vanjs-core/debug"
+
+You can check out theHello World
+[https://codesandbox.io/p/sandbox/github/vanjs-org/van/tree/main/npm-examples/hello?file=%2Fsrc%2Fmain.ts%3A1%2C1]app
+built withVanJSNPM + Vite (source code
+[https://github.com/vanjs-org/van/tree/main/npm-examples/hello]).
+
+
+TYPESCRIPT SUPPORT FOR NON-NPM INTEGRATION
+
+--------------------------------------------------------------------------------
+
+
+FOR ESM MODULES
+
+To get TypeScript support for your ESM modules, download the
+corresponding.d.tsfile from theDownload Tableand store it alongside the.jssource
+file, and then import the.jsfile as normal:
+
+import van from "./van-1.6.2.min.js"
+
+
+FOR SCRIPT TAG
+
+To get TypeScript support for code that would be imported via a<script>tag,
+download a.d.tsfile from theDownload Table(any file from the table would work),
+and then add the following code at the top of your.tsfile:
+
+import type { Van } from "./van-1.6.2.d.ts"
+
+declare const van: Van
+
+
+
+TEST IT OUT
+
+--------------------------------------------------------------------------------
+
+The following code will produce a funnierHellocomponent:
+
+const {button, div, pre} = van.tags
+
+const sleep = ms => new Promise(resolve => setTimeout(resolve, ms))
+
+const Run = ({sleepMs}) => {
+  const steps = van.state(0)
+  ;(async () => { for (; steps.val < 40; ++steps.val) await sleep(sleepMs) })()
+  return pre(() => `${" ".repeat(40 - steps.val)}🚐💨Hello VanJS!${"_".repeat(steps.val)}`)
+}
+
+const Hello = () => {
+  const dom = div()
+  return div(
+    dom,
+    button({onclick: () => van.add(dom, Run({sleepMs: 2000}))}, "Hello 🐌"),
+    button({onclick: () => van.add(dom, Run({sleepMs: 500}))}, "Hello 🐢"),
+    button({onclick: () => van.add(dom, Run({sleepMs: 100}))}, "Hello 🚶‍♂️"),
+    button({onclick: () => van.add(dom, Run({sleepMs: 10}))}, "Hello 🏎️"),
+    button({onclick: () => van.add(dom, Run({sleepMs: 2}))}, "Hello 🚀"),
+  )
+}
+
+van.add(document.body, Hello())
+
+
+Demo:
+
+
+
+Try on jsfiddle
+[https://jsfiddle.net/gh/get/library/pure/vanjs-org/vanjs-org.github.io/tree/master/jsfiddle/start/hello-fun]
+
+If you encounter problems after pasting the code above to your HTML file, be
+mindful of where to place your script. See#9
+[https://github.com/vanjs-org/vanjs-org.github.io/pull/9]for a detailed
+discussion.
+
+
+DOWNLOAD TABLE
+
+--------------------------------------------------------------------------------

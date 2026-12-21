@@ -1,0 +1,71 @@
+ConsoleIntroduction
+Copy
+
+
+CONSOLE
+
+Learn how to use the Console to manage and integrate Prisma products into your
+application.
+
+
+OVERVIEW [./prisma-console.txt]
+
+TheConsole
+[https://console.prisma.io/login?utm_source=docs&utm_medium=content&utm_content=console]enables
+you to manage and configure your projects that use Prisma products, and helps
+you integrate them into your application:
+
+ * Query Insights [./prisma-query-insights.txt]: Inspect slow queries, connect
+   Prisma calls to SQL, and apply focused fixes.
+ * Prisma Postgres [./prisma-postgres.txt]: A managed PostgreSQL database that
+   is optimized for Prisma ORM.
+ * Prisma Compute [./prisma-compute.txt]: Runs your app next to your Prisma
+   Postgres database. Inspect projects, branches, apps, and deployments in the
+   Console; deploy with thePrisma CLI
+   [https://www.prisma.io/docs/compute/getting-started].
+
+
+GETTING STARTED [./prisma-console.txt]
+
+To start using Prisma products, you'll need to:
+
+ 1. Create a Console account
+ 2. Set up a workspace for your team
+ 3. Create a project for your application
+ 4. Generate connection strings for your resources
+
+Learn more in theGetting Started
+[https://www.prisma.io/docs/console/getting-started]guide.
+
+
+CORE CONCEPTS [./prisma-console.txt]
+
+The Console is organized around four main concepts:
+
+ * User account [https://www.prisma.io/docs/console/concepts#user-account]: Your
+   personal account to manage workspaces and projects
+ * Workspaces [https://www.prisma.io/docs/console/concepts#workspace]:
+   Team-level container where billing is managed
+ * Projects [https://www.prisma.io/docs/console/concepts#project]:
+   Application-level container within a workspace
+ * Resources [https://www.prisma.io/docs/console/concepts#resources]: Actual
+   services or databases within a project (databases for Prisma Postgres)
+
+Read more aboutConsole concepts [https://www.prisma.io/docs/console/concepts].
+
+
+CONSOLE CLI [./prisma-console.txt]
+
+In addition to the web interface, the Prisma CLI provides another way to
+interact with your Console account and manage Prisma products. This can be
+useful for programmatic access, such as integrating into CI workflows.
+
+Learn more about theConsole CLI commands
+[https://www.prisma.io/docs/cli/v7/console].
+
+Getting StartedQuick start guide for setting up and using the Prisma Console
+[https://www.prisma.io/docs/console/getting-started]
+Edit this page on GitHub
+[https://github.com/prisma/docs/edit/main/apps/docs/content/docs/console/index.mdx]
+
+Updated

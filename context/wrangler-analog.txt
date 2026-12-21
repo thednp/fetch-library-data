@@ -1,0 +1,146 @@
+1. Home [./wrangler-index.txt]
+ 2. /Workers [./wrangler-workers.txt]
+ 3. / …
+    Framework guidesWeb applications
+ 4. /More guides...
+ 5. /Analog
+
+
+ANALOG
+
+Last updatedApr 23, 2026Copy as MarkdownView as Markdown [index.md]Agent setup
+[./wrangler-agent-setup.txt]
+Overview1. Set up a new project2. Develop locally3. Deploy your ProjectBindings
+
+
+In this guide, you will create a newAnalog↗︎ [https://analogjs.org/]application
+and deploy to Cloudflare Workers.
+
+Analog↗︎ [https://analogjs.org/]is a fullstack meta-framework for Angular,
+powered byVite↗︎ [https://vitejs.dev/]andNitro↗︎ [https://nitro.unjs.io/].
+
+Already have an Analog project?
+
+Runwrangler deployin a project without a Wrangler configuration file and
+Wrangler will automatically detect Analog, generate the necessary configuration,
+and deploy your project.
+
+npmyarnpnpm
+
+npx wrangler deploy
+
+yarn wrangler deploy
+
+pnpm wrangler deploy
+
+Learn more aboutautomatic project configuration
+[./wrangler-automatic-configuration.txt].
+
+AnalogDetected
+
+Generated configuration
+wrangler.jsonc
+main:.output/server/index.mjs
+wrangler.jsonc
+assets:directory: .output/public
+wrangler.jsonc
+compatibility_flags:nodejs_compat
+wrangler.jsonc
+observability:enabled: true
+
+WorkersDeployed
+
+Wrangler handles configuration automatically
+
+
+1. SET UP A NEW PROJECT
+
+./wrangler-analog.txt
+
+Use thecreate-cloudflare↗︎ [https://www.npmjs.com/package/create-cloudflare]CLI
+(C3) to set up a new project. C3 will create a new project directory, initiate
+Analog's official setup tool, and provide the option to deploy instantly.
+
+To usecreate-cloudflareto create a new Analog project, run the following
+command:
+
+npmyarnpnpm
+
+npm create cloudflare@latest -- my-analog-app --framework=analog
+
+yarn create cloudflare my-analog-app --framework=analog
+
+pnpm create cloudflare@latest my-analog-app --framework=analog
+
+After setting up your project, change your directory by running the following
+command:
+
+cd my-analog-app
+
+
+2. DEVELOP LOCALLY
+
+./wrangler-analog.txt
+
+After you have created your project, run the following command in the project
+directory to start a local server. This will allow you to preview your project
+locally during development.
+
+npmyarnpnpm
+
+npm run dev
+
+yarn run dev
+
+pnpm run dev
+
+
+3. DEPLOY YOUR PROJECT
+
+./wrangler-analog.txt
+
+Your project can be deployed to a*.workers.devsubdomain or aCustom Domain
+[./wrangler-custom-domains.txt], from your own machine or from any CI/CD system,
+includingCloudflare's own [./wrangler-builds.txt].
+
+The following command will build and deploy your project. If you're using CI,
+ensure you update your"deploy command"
+[./wrangler-configuration-4.txt]configuration appropriately.
+
+npmyarnpnpm
+
+npm run deploy
+
+yarn run deploy
+
+pnpm run deploy
+
+--------------------------------------------------------------------------------
+
+
+BINDINGS
+
+./wrangler-analog.txt
+
+Your Analog application can be fully integrated with the Cloudflare Developer
+Platform, in both local development and in production, by using product
+bindings. TheNitro documentation↗︎
+[https://nitro.unjs.io/deploy/providers/cloudflare#direct-access-to-cloudflare-bindings]provides
+information about configuring bindings and how you can access them in your
+Analog API routes.
+
+With bindings, your application can be fully integrated with the Cloudflare
+Developer Platform, giving you access to compute, storage, AI and more.
+
+
+BINDINGS [./wrangler-bindings.txt]
+
+Access to compute, storage, AI and more.
+Previousfate [./wrangler-fate.txt]NextAngular [./wrangler-angular.txt]
+
+Was this helpful?
+
+YesNo
+Edit page
+[https://github.com/cloudflare/cloudflare-docs/edit/production/src/content/docs/workers/framework-guides/web-apps/more-web-frameworks/analog.mdx]Report
+issue [https://github.com/cloudflare/cloudflare-docs/issues/new/choose]

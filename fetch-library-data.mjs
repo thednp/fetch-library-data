@@ -1,9 +1,9 @@
-import fs from 'node:fs';
-import path from 'node:path';
-import { DomParser } from '@thednp/domparser/dom-parser';
-import { Parser } from '@thednp/domparser/parser';
-import jsdom from 'jsdom';
-import { convert } from 'html-to-text';
+import fs from "node:fs";
+import path from "node:path";
+import { DomParser } from "@thednp/domparser/dom-parser";
+import { Parser } from "@thednp/domparser/parser";
+import jsdom from "jsdom";
+import { convert } from "html-to-text";
 
 /** @typedef {import("@thednp/domparser").RootNode} RootNode */
 
@@ -15,7 +15,7 @@ import { convert } from 'html-to-text';
  * `html-to-text` ignores attributes, so keeping them is harmless.
  * @type {Set<string>}
  */
-const KEEP_ATTRS = new Set(['href', 'aria-hidden', 'hidden', 'class', 'id']);
+const KEEP_ATTRS = new Set(["href", "aria-hidden", "hidden", "class", "id"]);
 
 /**
  * Rewrites a tag, it keeps the attributes of `KEEP_ATTRS` and encodes the `>`
@@ -35,17 +35,17 @@ function sanitizeTag(tag) {
   while ((attr = attrRe.exec(attrs)) !== null) {
     const attrName = attr[1];
     if (!KEEP_ATTRS.has(attrName.toLowerCase())) continue;
-    let value = attr[2] || '';
+    let value = attr[2] || "";
     if (value) {
       const quote = value[0];
       const quoted = quote === '"' || quote === "'";
       const inner = quoted ? value.slice(1, -1) : value;
-      const safe = inner.replace(/>/g, '>');
+      const safe = inner.replace(/>/g, ">");
       value = quoted ? `${quote}${safe}${quote}` : safe;
     }
     out += value ? ` ${attrName}=${value}` : ` ${attrName}`;
   }
-  out += selfClose ? ' />' : '>';
+  out += selfClose ? " />" : ">";
   return out;
 }
 
@@ -59,11 +59,11 @@ function sanitizeTag(tag) {
  * @returns {string} sanitized HTML
  */
 function sanitizeHtml(html) {
-  let out = '';
+  let out = "";
   let index = 0;
   const len = html.length;
   while (index < len) {
-    const start = html.indexOf('<', index);
+    const start = html.indexOf("<", index);
     if (start < 0) {
       out += html.slice(index);
       break;
@@ -71,14 +71,14 @@ function sanitizeHtml(html) {
     out += html.slice(index, start);
     // find the end of the tag, the quoted values may contain a `>`
     let end = start + 1;
-    let quote = '';
+    let quote = "";
     while (end < len) {
       const char = html[end];
       if (quote) {
-        if (char === quote) quote = '';
+        if (char === quote) quote = "";
       } else if (char === '"' || char === "'") {
         quote = char;
-      } else if (char === '>') {
+      } else if (char === ">") {
         break;
       }
       end += 1;
@@ -104,7 +104,7 @@ const supportsLenient = (() => {
   const { warn, error, log } = console;
   console.warn = console.error = console.log = () => {};
   try {
-    DomParser({ lenient: true }).parseFromString('<div><p>a</div>');
+    DomParser({ lenient: true }).parseFromString("<div><p>a</div>");
     return true;
   } catch {
     return false;
@@ -166,7 +166,7 @@ function parseHtml(html) {
 function queryMain(root, selector) {
   let main = root.querySelector(selector);
   if (main) return main;
-  for (const part of selector.split(',')) {
+  for (const part of selector.split(",")) {
     const component = /[.#][\w-]+/.exec(part.trim());
     if (component) {
       main = root.querySelector(component[0]);
@@ -196,10 +196,10 @@ function ensureQueryable(root) {
   }
   // Simple tag/class/id selector shim for light Parser nodes
   function match(node, selector) {
-    if (selector.startsWith('.')) {
+    if (selector.startsWith(".")) {
       return node.attributes && node.attributes.class === selector.slice(1);
     }
-    if (selector.startsWith('#')) {
+    if (selector.startsWith("#")) {
       return node.attributes && node.attributes.id === selector.slice(1);
     }
     return node.tagName && node.tagName.toLowerCase() === selector.toLowerCase();
@@ -220,14 +220,18 @@ function ensureQueryable(root) {
     return found[0] || null;
   }
   function innerHTML(node) {
-    if (!node.children) return '';
-    return node.children.map(c => {
-      if (c.nodeName === '#text') return c.nodeValue || '';
-      if (c.nodeName === '#comment') return `<!--${c.nodeValue}-->`;
-      const attrs = Object.entries(c.attributes || {}).map(([k, v]) => ` ${k}="${v}"`).join('');
-      const childrenHtml = innerHTML(c);
-      return `<${c.tagName.toLowerCase()}${attrs}>${childrenHtml}</${c.tagName.toLowerCase()}>`;
-    }).join('');
+    if (!node.children) return "";
+    return node.children
+      .map((c) => {
+        if (c.nodeName === "#text") return c.nodeValue || "";
+        if (c.nodeName === "#comment") return `<!--${c.nodeValue}-->`;
+        const attrs = Object.entries(c.attributes || {})
+          .map(([k, v]) => ` ${k}="${v}"`)
+          .join("");
+        const childrenHtml = innerHTML(c);
+        return `<${c.tagName.toLowerCase()}${attrs}>${childrenHtml}</${c.tagName.toLowerCase()}>`;
+      })
+      .join("");
   }
   function remove(node) {
     if (node.parentNode) {
@@ -248,15 +252,20 @@ function ensureQueryable(root) {
     if (!node.querySelector) node.querySelector = (s) => qs(node, s);
     if (!node.querySelectorAll) node.querySelectorAll = (s) => qsa(node, s);
     if (node.innerHTML === undefined) {
-      Object.defineProperty(node, 'innerHTML', { get: () => innerHTML(node), configurable: true });
+      Object.defineProperty(node, "innerHTML", { get: () => innerHTML(node), configurable: true });
     }
     if (!node.remove) node.remove = () => remove(node);
     if (!node.setAttribute) node.setAttribute = (k, v) => setAttribute(node, k, v);
     if (!node.getAttribute) node.getAttribute = (k) => getAttribute(node, k);
-    if (!node.removeAttribute) node.removeAttribute = (k) => { if (node.attributes) delete node.attributes[k]; };
+    if (!node.removeAttribute)
+      node.removeAttribute = (k) => {
+        if (node.attributes) delete node.attributes[k];
+      };
     if (node.children) {
       for (const child of node.children) {
-        try { child.parentNode = node; } catch {}
+        try {
+          child.parentNode = node;
+        } catch {}
         attach(child);
       }
     }
@@ -272,7 +281,7 @@ function ensureQueryable(root) {
  * @param {object} root domparser root node
  */
 function stripAriaHidden(root) {
-  root?.querySelectorAll?.('[aria-hidden="true"]').forEach(el => el.remove());
+  root?.querySelectorAll?.('[aria-hidden="true"]').forEach((el) => el.remove());
 }
 
 /**
@@ -285,8 +294,8 @@ function stripAriaHidden(root) {
 function normalizeUrl(url) {
   try {
     const u = new URL(url);
-    u.hash = '';
-    if (u.pathname !== '/' && u.pathname.endsWith('/')) {
+    u.hash = "";
+    if (u.pathname !== "/" && u.pathname.endsWith("/")) {
       u.pathname = u.pathname.slice(0, -1);
     }
     return u.href;
@@ -307,35 +316,38 @@ function slugify(url) {
   try {
     pathname = new URL(url).pathname;
   } catch {
-    return 'page';
+    return "page";
   }
-  const segments = pathname.split('/').filter(Boolean);
-  let last = (segments.pop() || 'index').replace(/\.(html?|mdx?)$/i, '');
-  last = last.toLowerCase().replace(/[^a-z0-9-_$]+/g, '-').replace(/^-+|-+$/g, '');
-  return last || 'index';
+  const segments = pathname.split("/").filter(Boolean);
+  let last = (segments.pop() || "index").replace(/\.(html?|mdx?)$/i, "");
+  last = last
+    .toLowerCase()
+    .replace(/[^a-z0-9-_$]+/g, "-")
+    .replace(/^-+|-+$/g, "");
+  return last || "index";
 }
 
 /**
  * Utility that finds a nav element and extracts an array of all links
- * @param {string | undefined} page 
- * @param {Document | undefined} doc the document context 
+ * @param {string | undefined} page
+ * @param {Document | undefined} doc the document context
  * @param {string | undefined} navSelector the CSS selector for the navigation element
  * @returns {string[]} an array with all pages
  */
 function getPages(page, doc, navSelector) {
-  if (!doc)
-    return console.warn("Document context not provided");
-  if (!page || !page?.length)
-    return console.warn("Page URL not provided");
-  const {host} = new URL(page || '');
+  if (!doc) return console.warn("Document context not provided");
+  if (!page || !page?.length) return console.warn("Page URL not provided");
+  const { host } = new URL(page || "");
 
-  if (!host?.length)
-    return console.warn("Page URL not provided");
+  if (!host?.length) return console.warn("Page URL not provided");
 
   const pages = [];
   // identify all potential nav elements
-  const ALL = [...doc.body.getElementsByTagName('*')]
-    .filter(n => navSelector && n.matches(navSelector) || n.matches('nav,.nav,ul,[class^=nav-],[class*=nav],[class^=list-],aside'));
+  const ALL = [...doc.body.getElementsByTagName("*")].filter(
+    (n) =>
+      (navSelector && n.matches(navSelector)) ||
+      n.matches("nav,.nav,ul,[class^=nav-],[class*=nav],[class^=list-],aside"),
+  );
   const LENGTH = ALL.length;
   let INDEX = 0;
   let potentialNavs = [];
@@ -345,11 +357,11 @@ function getPages(page, doc, navSelector) {
   while (INDEX < LENGTH) {
     currentElement = ALL[INDEX];
     INDEX += 1;
-    currentLinks = [...currentElement.getElementsByTagName('A')];
+    currentLinks = [...currentElement.getElementsByTagName("A")];
 
     if (currentLinks.length) potentialNavs.push({ element: currentElement, links: currentLinks });
   }
-  const max = potentialNavs.length ? Math.max(...potentialNavs.map(n => n.links.length)) : 0;
+  const max = potentialNavs.length ? Math.max(...potentialNavs.map((n) => n.links.length)) : 0;
   // identify the main nav element
   const nav = max ? potentialNavs.find((n) => n.links.length === max) : null;
 
@@ -357,7 +369,7 @@ function getPages(page, doc, navSelector) {
     throw new Error("x Error: a valid nav element not found. Aborting...");
   }
 
-  nav.links.forEach(link => {
+  nav.links.forEach((link) => {
     const href = link.getAttribute("href");
     const target = link.getAttribute("target");
     if (target === "_blank") return;
@@ -365,7 +377,7 @@ function getPages(page, doc, navSelector) {
     try {
       const resolved = new URL(href, page);
       // skip malformed / external / fragment / non-http(s) URLs (mailto:, javascript:, ...)
-      if (resolved.protocol !== 'http:' && resolved.protocol !== 'https:') return;
+      if (resolved.protocol !== "http:" && resolved.protocol !== "https:") return;
       if (resolved.href.includes(host)) {
         pages.push(resolved.href);
       }
@@ -378,7 +390,7 @@ function getPages(page, doc, navSelector) {
 
 /**
  * Returns the latest version
- * @param {string} libraryName 
+ * @param {string} libraryName
  * @returns {Promise<string>}
  */
 async function checkLatestVersion(libraryName) {
@@ -387,7 +399,7 @@ async function checkLatestVersion(libraryName) {
   // Return the latest version
   if (response.status === 200) {
     return data.version;
-  // Throw an error
+    // Throw an error
   } else {
     throw new Error(`x Error fetching latest version for "${libraryName}" package: ` + data);
   }
@@ -401,7 +413,8 @@ async function checkLatestVersion(libraryName) {
 function getJSDOM(url) {
   // const host = new URL(url).host;
   const { JSDOM } = jsdom;
-  const { window } = new JSDOM(`<!DOCTYPE html>
+  const { window } = new JSDOM(
+    `<!DOCTYPE html>
     <html lang="en">
     <head>
     <meta charset="UTF-8">
@@ -409,25 +422,26 @@ function getJSDOM(url) {
     <title>Test Document</title>
     </head>
     <body></body>
-    </html>`, {
+    </html>`,
+    {
       url: url,
       referrer: url,
-      contentType: 'text/html',
+      contentType: "text/html",
       includeNodeLocations: true,
-      runScripts: 'dangerously',
-    }
+      runScripts: "dangerously",
+    },
   );
   return window.document;
 }
 
 /**
  * Check for latest library version and update documentation
- * 
+ *
  * @param {string} library the library name and instruction
  * @param {string} baseUrl the base URL of the documentation
  * @param {string?} mainSelector the selector for the main element
  * @param {string?} navSelector the CSS selector for the navigation element
- * 
+ *
  * @example
  * // Example usage
  * fetchLibraryData(
@@ -444,14 +458,16 @@ function getJSDOM(url) {
  * );
  */
 async function fetchLibraryData(library, baseUrl, mainSelector, navSelector) {
-  const [libraryName, instruction] = library.split('[').map(s => s.replace(']', ''));
-  const contextFolderPath = path.resolve('context');
-  const selector = mainSelector || 'article,main';
+  const [libraryName, instruction] = library.split("[").map((s) => s.replace("]", ""));
+  const contextFolderPath = path.resolve("context");
+  const selector = mainSelector || "article,main";
   // base name for all output files: <lib>.json/.txt (the index) and
   // <lib>-<page-slug>.txt (one file per page)
-  const fileBase = libraryName.replace(/@/g, '').replace(/\//g, '-') + (instruction && instruction !== 'single' ? '-' + instruction : '');
-  const jsonFile = path.resolve(contextFolderPath, fileBase + '.json');
-  const docFile = path.resolve(contextFolderPath, fileBase + '.txt');
+  const fileBase =
+    libraryName.replace(/@/g, "").replace(/\//g, "-") +
+    (instruction && instruction !== "single" ? "-" + instruction : "");
+  const jsonFile = path.resolve(contextFolderPath, fileBase + ".json");
+  const docFile = path.resolve(contextFolderPath, fileBase + ".txt");
 
   // Check for latest version first, the package may not exist
   const latestVersion = await checkLatestVersion(libraryName);
@@ -459,28 +475,32 @@ async function fetchLibraryData(library, baseUrl, mainSelector, navSelector) {
   if (!fs.existsSync(contextFolderPath)) {
     fs.mkdirSync(contextFolderPath, { recursive: true });
     console.log(`✔️ Context folder created at ${contextFolderPath}.`);
-    console.warn(`ℹ️  IMPORTANT: don't forget to add the "context" folder to your ".gitignore" and ".npmignore" files!`);
+    console.warn(
+      `ℹ️  IMPORTANT: don't forget to add the "context" folder to your ".gitignore" and ".npmignore" files!`,
+    );
   }
 
   if (!fs.existsSync(jsonFile)) {
-    fs.writeFileSync(jsonFile, JSON.stringify({ name: libraryName, version: '0.0.0' }, null, 2));
+    fs.writeFileSync(jsonFile, JSON.stringify({ name: libraryName, version: "0.0.0" }, null, 2));
     console.log(`✔️ JSON file created for "${libraryName}"`);
   } else {
     console.log(`✔️ JSON file already exists for "${libraryName}"`);
   }
-  const currentVersion = JSON.parse(await fs.promises.readFile(jsonFile, 'utf-8')).version;
+  const currentVersion = JSON.parse(await fs.promises.readFile(jsonFile, "utf-8")).version;
 
   if (latestVersion === currentVersion) {
     console.log(`✔️ Documentation is up to date for "${libraryName}"`);
     return;
   } else {
-    console.log(`✔️ Updating documentation for "${libraryName}" from ${currentVersion} to ${latestVersion}...`);
+    console.log(
+      `✔️ Updating documentation for "${libraryName}" from ${currentVersion} to ${latestVersion}...`,
+    );
   }
 
   // 0. Remove the per-page files of the previous version (tracked in the JSON),
   //    so pages that disappeared from the new docs version don't linger.
   try {
-    const previous = JSON.parse(await fs.promises.readFile(jsonFile, 'utf-8'));
+    const previous = JSON.parse(await fs.promises.readFile(jsonFile, "utf-8"));
     for (const oldFile of previous.pages || []) {
       const oldPath = path.join(contextFolderPath, oldFile);
       if (fs.existsSync(oldPath)) {
@@ -501,22 +521,24 @@ async function fetchLibraryData(library, baseUrl, mainSelector, navSelector) {
       doc = getJSDOM(baseUrl);
       // 2. Fetch the main page to get all links using getPages
       const root = await getDom(baseUrl);
-      const body = root.querySelector('body');
-      let mainPageHtml = '';
+      const body = root.querySelector("body");
+      let mainPageHtml = "";
       if (body) {
-        const unwanted = body.querySelectorAll('img,svg,video,script,style,link,meta,noscript,iframe,canvas,audio,video,embed,object');
-        unwanted.forEach(el => el.remove());
+        const unwanted = body.querySelectorAll(
+          "img,svg,video,script,style,link,meta,noscript,iframe,canvas,audio,video,embed,object",
+        );
+        unwanted.forEach((el) => el.remove());
         stripAriaHidden(body);
-        mainPageHtml = body.innerHTML || '';
+        mainPageHtml = body.innerHTML || "";
       }
       doc.body.innerHTML = mainPageHtml;
 
       // 3. Get all pages using your getPages function
-      allPages = instruction === 'single' ? [baseUrl] : getPages(baseUrl, doc, navSelector);
-      console.log('> Main page:', baseUrl);
-      console.log('> Total pages:', allPages?.length || 0);
+      allPages = instruction === "single" ? [baseUrl] : getPages(baseUrl, doc, navSelector);
+      console.log("> Main page:", baseUrl);
+      console.log("> Total pages:", allPages?.length || 0);
     } catch (error) {
-      throw new Error(`Error fetching "${libraryName}": ` +  error?.message || error);
+      throw new Error(`Error fetching "${libraryName}": ` + error?.message || error);
     }
 
     // 3.1 Deduplicate the page list and assign each page its output file:
@@ -553,21 +575,23 @@ async function fetchLibraryData(library, baseUrl, mainSelector, navSelector) {
         // 4.1 Extract content from the element matching mainSelector
         const main = queryMain(root, selector);
         if (!main) continue;
-        const unwanted = main.querySelectorAll('img,svg,video,script,style,link,meta,noscript,iframe,canvas,audio,video,embed,object');
-        unwanted.forEach(el => el.remove());
+        const unwanted = main.querySelectorAll(
+          "img,svg,video,script,style,link,meta,noscript,iframe,canvas,audio,video,embed,object",
+        );
+        unwanted.forEach((el) => el.remove());
         stripAriaHidden(main);
-        let pageHtml = main.innerHTML || '';
+        let pageHtml = main.innerHTML || "";
 
         // 4.2 Rewrite links: pages of this docs set point at their sibling
         //     .txt file, other relative links become absolute URLs
         if (pageHtml?.length) {
           const wrapper = parseHtml(`<div>${sanitizeHtml(pageHtml)}</div>`);
-          const div = wrapper.querySelector('div');
+          const div = wrapper.querySelector("div");
           if (div) {
             // domparser supports no attribute selectors, so select all <a>
             // and filter by hand
-            div.querySelectorAll('a').forEach(el => {
-              const href = el.getAttribute('href');
+            div.querySelectorAll("a").forEach((el) => {
+              const href = el.getAttribute("href");
               if (!href?.length) return;
               let resolved;
               try {
@@ -576,25 +600,30 @@ async function fetchLibraryData(library, baseUrl, mainSelector, navSelector) {
                 return;
               }
               // in-page anchors (#section) stay as they are
-              if (normalizeUrl(resolved.href) === normalizeUrl(pageUrl) && href.startsWith('#')) {
+              if (normalizeUrl(resolved.href) === normalizeUrl(pageUrl) && href.startsWith("#")) {
                 return;
               }
               const targetFile = pageFileByUrl.get(normalizeUrl(resolved.href));
               if (targetFile) {
-                el.setAttribute('href', './' + targetFile);
-              } else if (href.startsWith('/')) {
-                el.setAttribute('href', resolved.href);
+                el.setAttribute("href", "./" + targetFile);
+              } else if (href.startsWith("/")) {
+                el.setAttribute("href", resolved.href);
               }
             });
             pageHtml = div.innerHTML || pageHtml;
           }
         }
 
-        console.log('> Current page: ' + pageUrl, pageHtml?.length + ' characters');
+        console.log("> Current page: " + pageUrl, pageHtml?.length + " characters");
 
         // 4.3 Skip pages whose title was already parsed for this library
-        const title = (main.querySelector('h1')?.textContent || root.querySelector('title')?.textContent || '')
-          .replace(/\s+/g, ' ').trim();
+        const title = (
+          main.querySelector("h1")?.textContent ||
+          root.querySelector("title")?.textContent ||
+          ""
+        )
+          .replace(/\s+/g, " ")
+          .trim();
         const dedupeKey = title || pageUrl;
         if (seenTitles.has(dedupeKey)) {
           console.log(`> Skipping ${pageUrl}: same title "${dedupeKey}" already parsed`);
@@ -603,19 +632,19 @@ async function fetchLibraryData(library, baseUrl, mainSelector, navSelector) {
         seenTitles.add(dedupeKey);
 
         // 4.4 Convert the page to text and write its file
-        let pageText = '';
+        let pageText = "";
         try {
           pageText = convert(pageHtml, { tables: true });
           // Strip footer chrome ("Last updated", "Edit this page", ...) at the end of the page
-          pageText = pageText.replace(/Last updated:[\s\S]*$/g, '');
+          pageText = pageText.replace(/Last updated:[\s\S]*$/g, "");
         } catch (error) {
           throw new Error(`x Error converting "${pageUrl}" to text: ` + error?.message || error);
         }
         if (!pageText.trim().length) continue;
-        fs.writeFileSync(path.join(contextFolderPath, pageFile), pageText.trim() + '\n', 'utf-8');
+        fs.writeFileSync(path.join(contextFolderPath, pageFile), pageText.trim() + "\n", "utf-8");
         writtenPages.push({ title: title || slugify(pageUrl), url: pageUrl, file: pageFile });
       } catch (er) {
-        console.error(`x ${String(er)} Skipping ${pageUrl}...`)
+        console.error(`x ${String(er)} Skipping ${pageUrl}...`);
       }
     }
     console.log(`✔️ Documentation for "${libraryName}" successfully converted to text!`);
@@ -626,15 +655,26 @@ async function fetchLibraryData(library, baseUrl, mainSelector, navSelector) {
       for (const page of writtenPages) {
         index += `- [${page.title}](./${page.file}) — ${page.url}\n`;
       }
-      fs.writeFileSync(docFile, index, 'utf-8');
-      console.log(`✔️ Index for "${libraryName}" updated in ${path.basename(docFile)} (${writtenPages.length} pages)`);
+      fs.writeFileSync(docFile, index, "utf-8");
+      console.log(
+        `✔️ Index for "${libraryName}" updated in ${path.basename(docFile)} (${writtenPages.length} pages)`,
+      );
     } catch (error) {
-      throw new Error(`x Error updating documentation for "${libraryName}": ` + error?.message || error);
+      throw new Error(
+        `x Error updating documentation for "${libraryName}": ` + error?.message || error,
+      );
     }
 
     // 6. Update the JSON: version + the list of page files (used to remove
     //    stale page files on the next version update)
-    fs.writeFileSync(jsonFile, JSON.stringify({ name: libraryName, version: latestVersion, pages: writtenPages.map(p => p.file) }, null, 2));
+    fs.writeFileSync(
+      jsonFile,
+      JSON.stringify(
+        { name: libraryName, version: latestVersion, pages: writtenPages.map((p) => p.file) },
+        null,
+        2,
+      ),
+    );
     console.log(`✔️ All tasks completed for "${libraryName}".`);
   } catch (error) {
     throw new Error(error?.message || error);

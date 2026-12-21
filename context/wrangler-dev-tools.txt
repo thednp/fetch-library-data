@@ -1,0 +1,80 @@
+1. Home [./wrangler-index.txt]
+ 2. /Workers [./wrangler-workers.txt]
+ 3. /Observability [./wrangler-observability.txt]
+ 4. /DevTools
+
+
+DEVTOOLS
+
+Last updatedJun 25, 2026Copy as MarkdownView as Markdown [index.md]Agent setup
+[./wrangler-agent-setup.txt]
+OverviewUsing DevToolsOpening DevToolsWranglerViteDashboard editor &
+playgroundRelated resources
+
+
+
+USING DEVTOOLS
+
+./wrangler-dev-tools.txt
+
+When running your Worker locally using theWrangler CLI↗︎
+[./wrangler-wrangler.txt](wrangler dev) or usingVite↗︎ [https://vite.dev/]with
+theCloudflare Vite plugin↗︎ [./wrangler-vite-plugin.txt], you automatically have
+access toCloudflare's implementation↗︎
+[https://github.com/cloudflare/workers-sdk/tree/main/packages/chrome-devtools-patches]ofChrome
+DevTools↗︎ [https://developer.chrome.com/docs/devtools/overview].
+
+You can use Chrome DevTools to:
+
+ * View logs directly in the Chrome console
+ * Debug code by setting breakpoints [./wrangler-breakpoints.txt]
+ * Profile CPU usage [./wrangler-cpu-usage.txt]
+ * Observe memory usage and debug memory leaks in your code that can cause
+   out-of-memory (OOM) errors [./wrangler-memory-usage.txt]
+
+
+OPENING DEVTOOLS
+
+./wrangler-dev-tools.txt
+
+
+WRANGLER
+
+./wrangler-dev-tools.txt
+ * Run your Worker locally, by runningwrangler dev
+ * Press theDkey from your terminal to open DevTools in a browser tab
+
+
+VITE
+
+./wrangler-dev-tools.txt
+ * Run your Worker locally by runningvite
+ * In a new Chrome tab, open the debug URL that shows in your console (for
+   example,http://localhost:5173/__debug)
+
+
+DASHBOARD EDITOR & PLAYGROUND
+
+./wrangler-dev-tools.txt
+
+Both theCloudflare dashboard↗︎ [https://dash.cloudflare.com/]and theWorker's
+Playground↗︎ [https://workers.cloudflare.com/playground]include DevTools in the
+UI.
+
+
+RELATED RESOURCES
+
+./wrangler-dev-tools.txt
+ * Local development [./wrangler-local-development.txt]- Develop your Workers
+   and connected resources locally via Wrangler and workerd, for a fast,
+   accurate feedback loop.
+
+PreviousKnown limitations [./wrangler-known-limitations.txt]NextBreakpoints
+[./wrangler-breakpoints.txt]
+
+Was this helpful?
+
+YesNo
+Edit page
+[https://github.com/cloudflare/cloudflare-docs/edit/production/src/content/docs/workers/observability/dev-tools/index.mdx]Report
+issue [https://github.com/cloudflare/cloudflare-docs/issues/new/choose]

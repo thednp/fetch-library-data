@@ -1,0 +1,281 @@
+1. Home [./wrangler-index.txt]
+ 2. /Workers [./wrangler-workers.txt]
+ 3. /Local development [./wrangler-local-development.txt]
+ 4. /Local Explorer
+
+
+LOCAL EXPLORER
+
+Last updatedNov 28, 2026Copy as MarkdownView as Markdown [index.md]Agent setup
+[./wrangler-agent-setup.txt]
+OverviewPrerequisitesOpen Local ExplorerSupported bindingsD1 and Durable Objects
+SQL StudioTest Cron TriggersBuild an ad hoc
+expressionObservabilityLogsTracesAPIUse with AI agents
+
+
+Local Explorer is a browser-based interface for viewing and editing the data in
+your localbindings [./wrangler-bindings.txt]and debugging Worker invocations
+during development. It is available at/cdn-cgi/local/exploreron your local
+development server.
+
+Instead of running CLI commands or writing throwaway code to inspect local
+state, you can open Local Explorer in your browser to work with your data, view
+traces, and search logs. This is useful when you want to seed test data, verify
+what your Worker wrote, debug a failing request, or run SQL queries against a
+localD1 [./wrangler-d1.txt]database.
+
+Local Explorer works with theCloudflare CLI
+[https://developers.cloudflare.com/cf/](cf dev),Wrangler
+[./wrangler-wrangler.txt], and theCloudflare Vite plugin
+[./wrangler-vite-plugin.txt].cf devstarts the development server provided by
+your framework or installed Cloudflare build tool.
+
+
+PREREQUISITES
+
+./wrangler-local-explorer.txt
+
+Use Wrangler 4.118.0 or later, orCloudflare Vite plugin
+[./wrangler-vite-plugin.txt]1.50.0 or later. Forcf dev, these requirements apply
+to the development server it starts. For details, refer toHowcfruns your project
+[https://developers.cloudflare.com/cf/projects/#how-cf-runs-your-project].
+
+
+OPEN LOCAL EXPLORER
+
+./wrangler-local-explorer.txt
+
+ 1. Start a local development session:
+    
+    In a project configured withcloudflare.config.ts
+    [./wrangler-cloudflare-config.txt], run:
+    
+    cf dev
+    
+    npmyarnpnpm
+    
+    npx wrangler dev
+    
+    yarn wrangler dev
+    
+    pnpm wrangler dev
+    
+    npmyarnpnpm
+    
+    npx vite
+    
+    yarn vite
+    
+    pnpm vite
+
+ 2. Append/cdn-cgi/local/explorerto the URL printed by your development server
+    and open it in your browser. For example,
+    usehttp://localhost:5173/cdn-cgi/local/explorerfor the default Vite port,
+    orhttp://localhost:8787/cdn-cgi/local/explorerfor the default Wrangler port.
+
+Local Explorer is available by default and detects the bindings defined
+incloudflare.config.ts [./wrangler-cloudflare-config.txt]or yourWrangler
+configuration [./wrangler-configuration-8.txt]automatically.
+
+
+SUPPORTED BINDINGS
+
+./wrangler-local-explorer.txt
+
+Local Explorer supports the following binding types:
+
+BINDING                                                                                                  VIEW                                             EDIT
+KV [https://developers.cloudflare.com/kv/]                                                               Browse keys, view values and metadata            Create, update, and delete key-value pairs
+R2 [https://developers.cloudflare.com/r2/]                                                               List objects, view metadata                      Upload and delete objects
+D1 [./wrangler-d1.txt]                                                                                   Browse tables and rows, run SQL queries          Insert, update, and delete rows through SQL
+Durable Objects                                                                                          Browse SQLite tables and rows, run SQL queries   Insert, update, and delete rows through SQL
+[https://developers.cloudflare.com/durable-objects/](SQLite
+storage)
+Workflows [./wrangler-workflows.txt]                                                                     List instances, view status and step history     Trigger new runs, retry failed instances
+Email sending                                                                                            List sent emails, view content and headers       View only
+[https://developers.cloudflare.com/email-service/observability/local-development/sending/](send_email)
+Flagship [https://developers.cloudflare.com/flagship/]                                                   List feature flags, test flag evaluations        Create, update, and delete flags, edit targeting rules and
+                                                                                                                                                          rollouts
+
+Local Explorer also supports the following Worker triggers:
+
+TRIGGER                                                                                      VIEW                                                       TEST
+Email Routing                                                                                List received emails, view content, headers, and handler   Send test emails, resend or edit and resend captured emails
+[https://developers.cloudflare.com/email-service/observability/local-development/routing/]   outcomes
+Cron Triggers [./wrangler-cron-triggers.txt]                                                 View configured cron schedules and invocation results      Invoke thescheduled()handler with configured or ad hoc cron
+                                                                                                                                                        expressions and a chosen scheduled time
+
+
+D1 AND DURABLE OBJECTS SQL STUDIO
+
+./wrangler-local-explorer.txt
+
+ForD1 [./wrangler-d1.txt]databases andDurable Objects
+[https://developers.cloudflare.com/durable-objects/]that use theSQLite storage
+API [https://developers.cloudflare.com/durable-objects/api/sqlite-storage-api/],
+Local Explorer includes a SQL Studio. This is the same experience available in
+the Cloudflare dashboard for deployed D1 databases. It provides both a visual
+table browser with inline editing and a SQL query editor where you can run
+arbitrary queries.
+
+
+TEST CRON TRIGGERS
+
+./wrangler-local-explorer.txt
+
+Local Explorer can send one-off invocations to thescheduled()handler
+[./wrangler-scheduled.txt]for your Worker. It supports both configured Cron
+Triggers and ad hoc expressions.
+
+Cron Trigger testing requires Wrangler 4.139.0 or later, or Cloudflare Vite
+plugin 1.60.0 or later. These requirements also apply to the development server
+started bycf dev.
+
+Your Worker must export ascheduled()handler. To test a configured expression,
+define at least oneCron Trigger [./wrangler-cron-triggers.txt]for the active
+environment. Ad hoc expressions do not require configuration.
+
+ 1. In Local Explorer, select the Worker you want to test, then selectCron
+    Triggers>Configured Crons.
+ 2. UnderScheduled time, selectNow. To test another time, selectAdd presetand
+    enter a UTC date and time or epoch milliseconds.
+ 3. SelectTriggernext to a configured cron expression.
+ 4. Review the outcome,noRetry()status, dispatched expression, and scheduled
+    time.
+ 5. (Optional) To test another expression, selectCron Triggers>Ad-Hoc Triggers.
+    SelectAdd trigger, enter or build an expression, and then selectTrigger.
+
+Full invocation logs are available in the development session that owns the
+Worker. That session must haveObservabilityturned on.
+
+
+BUILD AN AD HOC EXPRESSION
+
+./wrangler-local-explorer.txt
+
+UnderAd-Hoc Triggers, selectExpressionto enter an exact expression. SelectBuild
+expressionto create a common five-field UTC expression. The exact expression
+shown in the row is always dispatched.
+
+The builder supports minute, hour, day-of-month, and month intervals. It also
+supports daily, selected-weekday, and monthly schedules. Use these Quartz-like
+options for more specific schedules:
+
+OPTION   BEHAVIOR
+L        Select the last day or last named weekday
+W        Select the nearest weekday
+LW       Select the last weekday of the month
+#        Select an occurrence of a named weekday
+
+Step values start at the field minimum and reset at its boundary. Day steps
+start on day1, and month steps start in January. Dates29through31do not run in
+months without that date.
+
+Switching toBuild expressiondoes not replace the current expression. Changing a
+valid builder field regenerates the expression. To use syntax that the builder
+does not provide, selectExpressionand enter it directly.
+
+Ad hoc triggers and scheduled time presets are stored in your browser. Local
+Explorer scopes them to the local project and Worker. They do not
+changecloudflare.config.ts, your Wrangler configuration, or deployed Cron
+Triggers.
+
+Each invocation is a one-off local test. Local development does not run Cron
+Triggers automatically.
+
+
+OBSERVABILITY
+
+./wrangler-local-explorer.txt
+
+Local Explorer automatically captures traces and logs from every Worker
+invocation during local development withcf dev,wrangler dev, or the Cloudflare
+Vite plugin without modifying your code. You get the same instrumentation as
+productionWorkers Logs [./wrangler-workers-logs.txt]andTraces
+[./wrangler-traces.txt], including invocation logs, binding operations, timing,
+and console output, directly in your browser during development.
+
+
+LOGS
+
+./wrangler-local-explorer.txt
+
+TheLogsview captures allconsole.*output from your Worker. Filter by level
+(error, warn, info, log, debug) or search by text to find specific messages.
+
+
+TRACES
+
+./wrangler-local-explorer.txt
+
+Each Worker invocation appears as a trace. Select any trace to see every binding
+operation with timing, status, and error details.
+
+Tracing also captures operations made throughremote bindings
+[./wrangler-local-development.txt], so you can inspect calls from your locally
+running Worker to deployed resources.
+
+For example, if a request makes two D1 calls and the second one fails, the trace
+shows you exactly which call succeeded and which errored without
+addingconsole.log()or try/catch blocks.
+
+
+API
+
+./wrangler-local-explorer.txt
+
+Local Explorer exposes an API at/cdn-cgi/local/explorer/apithat provides
+programmatic access to the same operations available in the browser interface.
+The API serves anOpenAPI specification↗︎ [https://www.openapis.org/]that
+describes all available endpoints, parameters, and response formats.
+
+The following examples use port8787. Replace it with your development server
+port, such as5173for Vite.
+
+To retrieve the OpenAPI spec:
+
+curl http://localhost:8787/cdn-cgi/local/explorer/api
+
+The API includesPOST
+/cdn-cgi/local/explorer/api/local/scheduled?worker=<WORKER_NAME>for scheduled
+invocations. The request targets an exact Worker and accepts a required cron
+expression and an optional scheduled time. For a request example, refer toTest
+Cron Triggers locally [./wrangler-cron-triggers.txt].
+
+
+USE WITH AI AGENTS
+
+./wrangler-local-explorer.txt
+
+The development server prints a hint with the Local Explorer API endpoint when
+it detects an AI agent. This also works when you start the server withcf dev.
+The agent can fetch theOpenAPI specification↗︎ [https://www.openapis.org/]from
+that endpoint to discover all available operations, then make API calls to read
+or modify local data, query traces and logs, and debug your Worker.
+
+The hint includes the API URL and relevant endpoints:
+
+This dev session is running in an AI agent.The Local Explorer API is available athttp://localhost:8787/cdn-cgi/local/explorer/api...Debug with traces:POST /cdn-cgi/local/explorer/api/local/observability/query -- query traces and logs with SQL
+
+This can be useful as an alternative to the CLI when you want an agent to:
+
+ * Populate test data in your localKV
+   [https://developers.cloudflare.com/kv/]namespaces orD1
+   [./wrangler-d1.txt]databases
+ * Inspect the state of aDurable Object
+   [https://developers.cloudflare.com/durable-objects/]during debugging
+ * Trigger or retry aWorkflow [./wrangler-workflows.txt]run with different input
+   data
+ * Invoke ascheduled()handler with a chosen cron expression and time
+ * Upload test files to a localR2 [https://developers.cloudflare.com/r2/]bucket
+ * Find recent requests with errors and drill into failing spans
+
+PreviousAdding local data [./wrangler-local-data.txt]NextDeveloping with
+multiple Workers [./wrangler-multi-workers.txt]
+
+Was this helpful?
+
+YesNo
+Edit page
+[https://github.com/cloudflare/cloudflare-docs/edit/production/src/content/docs/workers/local-development/local-explorer.mdx]Report
+issue [https://github.com/cloudflare/cloudflare-docs/issues/new/choose]

@@ -1,0 +1,139 @@
+1. ArkType [./arktype-setup.txt]
+ 2. Reference
+
+
+PACKAGES
+
+Copy page
+View as Markdown/docs/packages.md [https://arktype.io/docs/packages.md]Open in
+Claudeask about this page
+[https://claude.ai/new?q=Read+https%3A%2F%2Farktype.io%2Fdocs%2Fpackages.md%2C+I+want+to+ask+questions+about+it.]Open
+in ChatGPTask about this page
+[https://chatgpt.com/?prompt=Read+https%3A%2F%2Farktype.io%2Fdocs%2Fpackages.md%2C+I+want+to+ask+questions+about+it.&hints=search]Open
+in Cursoradd as context
+[https://cursor.com/link/prompt?text=Read+https%3A%2F%2Farktype.io%2Fdocs%2Fpackages.md%2C+I+want+to+ask+questions+about+it.]
+
+Every package ArkType publishes, its entrypoints, and what to import from each.
+
+To define and validate Types, installarktype. It has zero runtime dependencies
+and exposes its regex parser, schema layer, and utilities under subpaths
+(arktype/regex,arktype/schema,arktype/util). Each package publishes under
+exactly one name, the one listed
+here;@ark/type,@ark/regex,@ark/schema,@ark/util,@ark/json-schemaand
+the@arktype/*names areno longer published [./arktype-upgrading.txt].
+
+PACKAGE           INSTALL IT TO                                       DOCS
+arktype           define Types and validate data                      Setup [./arktype-setup.txt]
+@ark/aot          construct your Types when you build                 Precompile [./arktype-precompile.txt]
+arkregex          write regular expressions with inferred types       ArkRegex [./arktype-regex.txt]
+@ark/attest       assert types and benchmark them in your tests       Attest [./arktype-attest.txt]
+@ark/fast-check   generate test data from a Type with fast-check      fast-check [./arktype-fast-check.txt]
+@ark/fs           nothing: it's the filesystem layer@ark/attestuses   
+
+Editor integrations for VS Code (and its forks), JetBrains IDEs, Zed, Neovim and
+Helix, plus "ArkThemes" for VS Code, are on theEditor
+[./arktype-editor.txt]page.
+
+
+ARKTYPE
+
+ENTRYPOINT                               IMPORT IT FOR
+arktype                                  everything you use day to day (below)
+arktype/codecs                           codec, and the.encodeevery Type has once it's imported
+                                         (Codecs [./arktype-codecs.txt])
+arktype/errors                           installserrors: "first"and"none"(errors
+                                         [./arktype-configuration.txt])
+arktype/mutatesInput                     installsmutatesInput: trueand"always"(mutatesInput
+                                         [./arktype-configuration.txt])
+arktype/regex                            regexand theRegextype (ArkRegex [./arktype-regex.txt])
+arktype/schema                           schema nodes,rootSchema,schemaScopeandArkErrorsinternals
+                                         (Internals [./arktype-internals.txt], not semver-stable)
+arktype/util                             shared utilities used by ArkType (not semver-stable)
+arktype/runtime                          whatprecompiled [./arktype-precompile.txt]validators run on.
+                                         A build resolvesarktypeto it; you don't import it yourself
+arktype/config                           configure, before anything else fromarktypeis imported
+arktype/locales/en,arktype/locales/de    theenanddelocales [./arktype-i18n.txt]
+arktype/i18n                             helpers thata locale
+                                         [./arktype-i18n.txt]uses:listPattern,isolate,labelOf,groupByPath,printedActualOf,describeCause,describeMissing,writeKeywordExpected
+arktype/internal,arktype/internal/*.ts   every module's exports, for tools built on ArkType. Not
+                                         semver-stable.
+
+These entrypoints arearktype's whole public surface. Any other subpath it
+exports,
+likearktype/schema/internal,arktype/schema/issueFeaturesorarktype/schema/runtime/*,
+is not semver-stable.
+
+arktypeis ES2022 that calls only ES2020 built-ins, so it runs wherever both are
+supported. CI tests it on the two latest Node LTS lines and Node's current
+release, Deno, Bun, Chrome and Firefox, and on the TypeScript versionsSetup
+[./arktype-setup.txt]lists.
+
+arktypeexports:
+
+ * type,scope,match,generic,declare,defineandfnto define Types,
+   andkeywordsandark, the keywords as a module and as a scope.
+ * fromJsonSchema, which reads a JSON Schema or a Standard JSON Schema, like a
+   Zod schema, into a Type (From JSON Schema
+   [https://arktype.io/docs/json-schema/from-json-schema]).
+ * regex, the same functionarkregexexports.
+ * Type,ModuleandGenericto check a value withinstanceof, andHktto write
+   ahigher-kinded generic [./arktype-generics.txt].
+ * ArkErrors,TraversalError,ParseErrorandToJsonSchemaError, theerrors
+   [./arktype-errors.txt]ArkType returns and throws,ArkError, the type of one
+   issue, andTraversal, the type of thectxanarrow or morph
+   [./arktype-traversal-api.txt]receives.
+ * byPath,flatByPath,flatMessagesByPath,byAncestorPath,firstIssue,lineOfandmessageIn,
+   whichread anArkErrorsorArkError [./arktype-errors.txt].
+ * annotatingFallback, aJSON Schema fallback
+   [https://arktype.io/docs/json-schema/to-json-schema#annotatingfallback],
+   andinferred, the symbol key a Type's inferred type is declared under.
+ * types such
+   asOut,Brand,Json,JsonSchema,ArkErrorCode,Locale,Scope,BaseTypeandinferDefinition/validateDefinitionforwrappingtype
+   [./arktype-generics.txt].
+
+arktypeexportsconfiguretoo, but importing it from there loads all
+ofarktypefirst. Configure in a file of its own, and import that file before
+anything else:
+
+config.tscopied
+
+import { configure } from "arktype/config"configure({ onUndeclaredKey: "delete" })
+
+app.tscopied
+
+import "./config.ts"import { type } from "arktype"
+
+arktypealso installs anarkCLI (init,migrate,skill,
+andcheck,emitanddeclarevia@ark/aot). Outside a project witharktypeinstalled,
+invoke it asnpx arktyperather thannpx ark(arkon npm is an unrelated package).
+
+
+OTHER PACKAGES
+
+ * @ark/aothas an entrypoint for each way to run
+   it:@ark/aot/unplugin(precompile.vite(),.rollup(),.webpack()and the other
+   bundlers),@ark/aot/node(register()),@ark/aot/bun(precompile()),@ark/aot/turbopack(a
+   loader,withPrecompile()fornext.configand@ark/aot/turbopack/runtimefor its
+   alias) and@ark/aot/eslint(configs.recommended). Its CLI commands run
+   throughark(ark check,ark emit,ark declare, ornpx arktype check/emit/declare),
+   and@ark/aotitself exportsPrecompiler, whoseanalyze()the CLI and ESLint rule
+   run. It needs Node 22.12 or later, andtypescript5.5 to 6 (or TypeScript 7.1+
+   viatsgoortsrs) for declarations. SeeSetup
+   [https://arktype.io/docs/precompile/setup].
+ * arkregexexportsregex, which is also exported fromarktype, and theRegextype.
+ * @ark/attestexportsattest,bench,setupandteardown, and installs anattestCLI.
+   Install it as a dev dependency.
+ * @ark/fast-checkexportsarkToArbitrary. It needsfast-check3 or 4 installed
+   beside it.
+
+@ark/fast-checkand@ark/attesteach peer on an exact version ofarktype,
+and@ark/aotprecompiles with thearktypeit imports. Install the versions released
+alongside yourarktypeso your project doesn't load two copies of it.
+
+arkregexalso has an./internalentrypoint likearktype's, and every package above
+has./internal/*.tsdeep imports. None of them are semver-stable.
+
+PreviousType API [./arktype-type-api.txt]NextFAQ [./arktype-faq.txt]
+Edit this page on GitHub
+[https://github.com/arktypeio/arktype/edit/main/ark/docs/content/docs/(arktype)/packages.mdx]View
+as Markdown [https://arktype.io/docs/packages.md]UpdatedDec 1, 2026

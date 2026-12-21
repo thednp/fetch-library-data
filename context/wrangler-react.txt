@@ -1,0 +1,467 @@
+1. Home [./wrangler-index.txt]
+ 2. /Workers [./wrangler-workers.txt]
+ 3. / …
+    Framework guides
+ 4. /Web applications
+ 5. /React + Vite
+
+
+REACT + VITE
+
+Last updatedSep 5, 2026Copy as MarkdownView as Markdown [index.md]Agent setup
+[./wrangler-agent-setup.txt]
+OverviewAdd the Cloudflare dependenciesAdd the Cloudflare Vite plugin to your
+projectCreate your Worker config fileUpdate the .gitignore fileRun the
+development serverBuild your applicationPreview your applicationDeploy to
+CloudflareAdd an API Worker to an existing projectAdd Workers TypeScript
+typesAdd the Worker entrypoint to your configurationAdd your API WorkerAsset
+RoutingUse bindings with React
+
+
+React↗︎ [https://react.dev/]is a framework for building user interfaces. It
+allows you to create reusable UI components and manage the state of your
+application efficiently. You can use React to build a single-page application
+(SPA), and combine it with a backend API running on Cloudflare Workers to create
+a full-stack application.
+
+This guide shows you how to deploy a React + Vite application to Cloudflare
+Workers. You can either create a new project using thecreate-cloudflareCLI (C3)
+or adapt an existing React + Vite project.
+
+Start from CLI- scaffold a full-stack app with a React SPA, Cloudflare Workers
+API, and theCloudflare Vite plugin [./wrangler-vite-plugin.txt]for
+lightning-fast development.
+
+npmyarnpnpm
+
+npm create cloudflare@latest -- my-react-app --framework=react
+
+yarn create cloudflare my-react-app --framework=react
+
+pnpm create cloudflare@latest my-react-app --framework=react
+
+--------------------------------------------------------------------------------
+
+Or just deploy- create a full-stack app using React, a Workers API, and Vite,
+with CI/CD and previews all set up for you.
+
+https://dash.cloudflare.com/?to=/:account/workers-and-pages/create/deploy-to-workers&repository=https://github.com/cloudflare/templates/tree/main/react-starter-template
+
+ 1. Create a new project with the create-cloudflare CLI (C3)
+    
+    npmyarnpnpm
+    
+    npm create cloudflare@latest -- my-react-app --framework=react
+    
+    yarn create cloudflare my-react-app --framework=react
+    
+    pnpm create cloudflare@latest my-react-app --framework=react
+    
+    How is this project set up?
+    
+    The following is a simplified file tree of the project.
+    
+     * my-react-app
+       * src/
+         * App.tsx
+       * worker/
+         * index.ts
+       * index.html
+       * vite.config.ts
+       * wrangler.jsonc
+    
+    wrangler.jsoncis yourWrangler configuration file
+    [./wrangler-configuration-8.txt]. In this file:
+    
+     * mainpoints toworker/index.ts. This is your Worker, which is going to act
+       as your backend API.
+     * assets.not_found_handlingis set tosingle-page-application, which means
+       that routes that are handled by your React SPA do not go to the Worker,
+       and are thus free.
+     * If you want to add bindings to resources on Cloudflare's developer
+       platform, you configure them here. Read more aboutbindings
+       [./wrangler-bindings.txt].
+    
+    vite.config.tsis set up to use theCloudflare Vite plugin
+    [./wrangler-vite-plugin.txt]. This runs your Worker in the Cloudflare
+    Workers runtime, ensuring your local development environment is as close to
+    production as possible.
+    
+    worker/index.tsis your backend API, which contains a single endpoint,/api/,
+    that returns a text response. Atsrc/App.tsx, your React app calls this
+    endpoint to get a message back and displays this.
+
+ 2. Develop locally with theCloudflare Vite plugin [./wrangler-vite-plugin.txt]
+    
+    After creating your project, run the following command in your project
+    directory to start a local development server.
+    
+    npmyarnpnpm
+    
+    npm run dev
+    
+    yarn run dev
+    
+    pnpm run dev
+    
+    What's happening in local development?
+    
+    This project uses Vite for local development and build, and thus comes with
+    all of Vite's features, including hot module replacement (HMR).
+    
+    In addition,vite.config.tsis set up to use the Cloudflare Vite plugin. This
+    runs your application in the Cloudflare Workers runtime, just like in
+    production, and enables access to local emulations of bindings.
+
+ 3. Deploy your project
+    
+    Your project can be deployed to a*.workers.devsubdomain or aCustom Domain
+    [./wrangler-custom-domains.txt], from your own machine or from any CI/CD
+    system, including Cloudflare's ownWorkers Builds [./wrangler-builds.txt].
+    
+    The following command will build and deploy your project. If you are using
+    CI, ensure you update your"deploy command"
+    [./wrangler-configuration-4.txt]configuration appropriately.
+    
+    npmyarnpnpm
+    
+    npm run deploy
+    
+    yarn run deploy
+    
+    pnpm run deploy
+
+If you already have a React + Vite application, you can adapt it to deploy to
+Cloudflare Workers using the Cloudflare Vite plugin. This approach preserves
+your existing code while adding the ability to deploy to Cloudflare's edge
+network with static assets and an optional API Worker.
+
+ 1. Navigate to your project directory
+    
+    Open your existing React + Vite project in your editor of choice. If you do
+    not have one yet, scaffold a new project with Vite first:
+    
+    npmyarnpnpm
+    
+    npm create vite@latest -- my-react-app --template react-ts
+    
+    yarn create vite my-react-app --template react-ts
+    
+    pnpm create vite@latest my-react-app --template react-ts
+    
+    Next, open themy-react-appdirectory in your editor of choice.
+
+ 2. Add the Cloudflare Vite plugin
+    
+    
+    ADD THE CLOUDFLARE DEPENDENCIES
+    
+    ./wrangler-react.txt
+    npmyarnpnpmbun
+    
+    npm i -D @cloudflare/vite-plugin wrangler
+    
+    yarn add -D @cloudflare/vite-plugin wrangler
+    
+    pnpm add -D @cloudflare/vite-plugin wrangler
+    
+    bun add -d @cloudflare/vite-plugin wrangler
+    
+    
+    ADD THE CLOUDFLARE VITE PLUGIN TO YOUR PROJECT
+    
+    ./wrangler-react.txt
+    
+    In yourvite.config.ts, add the Cloudflare Vite plugin after your framework
+    plugin:
+    
+    vite.config.tsts
+    
+    import { defineConfig } from "vite";import react from "@vitejs/plugin-react";import { cloudflare } from "@cloudflare/vite-plugin";export default defineConfig({	plugins: [react(), cloudflare({ viteEnvironment: { name: "worker" } })],	environments: {		worker: { build: { sourcemap: true } },	},});
+    
+    The Cloudflare Vite plugin looks for awrangler.jsonc,wrangler.json,
+    orwrangler.tomlin the root of your application.
+    
+    Theworkerenvironment generatessource maps [./wrangler-source-maps.txt]for
+    your Worker. The client environment keeps its existing source map settings.
+    
+    Refer to theAPI reference [./wrangler-api-4.txt]for configuration options.
+
+ 3. Add a Wrangler configuration file
+    
+    
+    CREATE YOUR WORKER CONFIG FILE
+    
+    ./wrangler-react.txt
+    
+    Create awrangler.jsoncfile in the root of your project:
+    
+    {  "$schema": "./node_modules/wrangler/config-schema.json",  "name": "my-app",  // Set this to today's date  "compatibility_date": "2026-12-09",  "assets": {    "not_found_handling": "single-page-application"  }}
+    
+    name = "my-app"# Set this to today's datecompatibility_date = "2026-12-09"[assets]not_found_handling = "single-page-application"
+    
+    Thenot_found_handling [./wrangler-single-page-application.txt]value has been
+    set tosingle-page-application. This means that all not-found requests will
+    serve theindex.htmlfile, which is required for React Router and other
+    client-side routing solutions.
+    
+    With the Cloudflare plugin, theassetsrouting configuration is used in place
+    of Vite's default behavior. This ensures that your application'srouting
+    configuration
+    [https://developers.cloudflare.com/workers/static-assets/routing/]works the
+    same way while developing as it does when deployed to production.
+    
+    Thedirectory [./wrangler-binding.txt]field is not used when configuring
+    assets with Vite. Thedirectoryin the output configuration will automatically
+    point to the client build output. Refer toStatic Assets
+    [./wrangler-static-assets-2.txt]for more information.
+    
+    Note
+    
+    When using the Cloudflare Vite plugin, the Worker config (for
+    example,wrangler.jsonc) that you provide is the input configuration file. A
+    separate outputwrangler.jsonfile is created when you runvite build. This
+    output file is a snapshot of your configuration at the time of the build and
+    is modified to reference your build artifacts. It is the configuration that
+    is used for preview and deployment.
+
+ 4. Update the.gitignorefile
+    
+    
+    UPDATE THE.GITIGNOREFILE
+    
+    ./wrangler-react.txt
+    
+    When developing Workers, additional files are used and/or generated that
+    should not be stored in Git. Add the following lines to your.gitignorefile:
+    
+    .gitignoretxt
+    
+    .wrangler.dev.vars*
+
+ 5. Develop locally
+    
+    
+    RUN THE DEVELOPMENT SERVER
+    
+    ./wrangler-react.txt
+    
+    Run your framework's development command to start the Vite development
+    server and verify that your application is working as expected.
+    
+    npmyarnpnpm
+    
+    npm run dev
+    
+    yarn run dev
+    
+    pnpm run dev
+    
+    For a purely front-end application, you could now build, preview, and deploy
+    your application. The following sections will show you how to go further and
+    add an API Worker.
+
+ 6. Build and deploy your project
+    
+    
+    BUILD YOUR APPLICATION
+    
+    ./wrangler-react.txt
+    
+    Run the build command to build your application.
+    
+    npmyarnpnpm
+    
+    npm run build
+    
+    yarn run build
+    
+    pnpm run build
+    
+    Thedistdirectory will contain your client build output in
+    theclientsubdirectory and your Worker code alongside the
+    outputwrangler.jsonconfiguration file.
+    
+    
+    PREVIEW YOUR APPLICATION
+    
+    ./wrangler-react.txt
+    
+    Run the preview command to validate that your application runs as expected.
+    
+    npmyarnpnpm
+    
+    npm run preview
+    
+    yarn run preview
+    
+    pnpm run preview
+    
+    This command will run your build output locally in the Workers runtime,
+    closely matching its behavior in production.
+    
+    
+    DEPLOY TO CLOUDFLARE
+    
+    ./wrangler-react.txt
+    
+    Run the deploy command to deploy your application to Cloudflare.
+    
+    npmyarnpnpm
+    
+    npx wrangler deploy
+    
+    yarn wrangler deploy
+    
+    pnpm wrangler deploy
+    
+    This command will automatically use the outputwrangler.jsonthat was included
+    in the build output.
+
+
+ADD AN API WORKER TO AN EXISTING PROJECT
+
+./wrangler-react.txt
+
+If you want to add an API Worker to your existing React + Vite project, follow
+these additional steps:
+
+ 1. Configure TypeScript for your Worker code
+    
+    
+    ADD WORKERS TYPESCRIPT TYPES
+    
+    ./wrangler-react.txt
+    npmyarnpnpmbun
+    
+    npm i -D @cloudflare/workers-types
+    
+    yarn add -D @cloudflare/workers-types
+    
+    pnpm add -D @cloudflare/workers-types
+    
+    bun add -d @cloudflare/workers-types
+    
+    Create atsconfig.worker.jsonthat extends your Node TypeScript configuration
+    and adds the Workers types:
+    
+    tsconfig.worker.jsonjsonc
+    
+    {	"extends": "./tsconfig.node.json",	"compilerOptions": {		"tsBuildInfoFile": "./node_modules/.tmp/tsconfig.worker.tsbuildinfo",		"types": ["@cloudflare/workers-types/2023-07-01", "vite/client"],	},	"include": ["worker"],}
+    
+    Then add a reference to this new configuration in your roottsconfig.json:
+    
+    tsconfig.jsonjsonc
+    
+    {	"files": [],	"references": [		{ "path": "./tsconfig.app.json" },		{ "path": "./tsconfig.node.json" },		{ "path": "./tsconfig.worker.json" },	],}
+
+ 2. Add the Worker entrypoint to your configuration
+    
+    
+    ADD THE WORKER ENTRYPOINT TO YOUR CONFIGURATION
+    
+    ./wrangler-react.txt
+    
+    Update your Wrangler configuration file to add amainfield that points to
+    your Worker entrypoint:
+    
+    {  "$schema": "./node_modules/wrangler/config-schema.json",  "name": "my-app",  // Set this to today's date  "compatibility_date": "2026-12-09",  "main": "./worker/index.ts",  "upload_source_maps": true,  "assets": {    "not_found_handling": "single-page-application"  }}
+    
+    name = "my-app"# Set this to today's datecompatibility_date = "2026-12-09"main = "./worker/index.ts"upload_source_maps = true[assets]not_found_handling = "single-page-application"
+    
+    Themainfield specifies the entry file for your Worker code.
+
+ 3. Add your API Worker
+    
+    
+    ADD YOUR API WORKER
+    
+    ./wrangler-react.txt
+    
+    Create aworker/index.tsfile with the following contents:
+    
+    worker/index.tsts
+    
+    export default {	fetch(request) {		const url = new URL(request.url);		if (url.pathname.startsWith("/api/")) {			return Response.json({				name: "Cloudflare",			});		}		return new Response(null, { status: 404 });	},} satisfies ExportedHandler;
+    
+    The Worker defined in the preceding code block will be invoked for any
+    non-navigation request that does not match a static asset. It returns a JSON
+    response if thepathnamestarts with/api/and otherwise returns a404response.
+    
+    Note
+    
+    For top-level navigation requests, browsers send aSec-Fetch-Mode:
+    navigateheader. If this is present and the URL does not match a static
+    asset, thenot_found_handlingbehavior will be invoked rather than the Worker.
+    This implicit routing is the default behavior.
+    
+    If you would instead like to define the routes that invoke your Worker
+    explicitly, you can provide an array of route patterns torun_worker_first
+    [./wrangler-binding.txt]. This opts out of interpreting
+    theSec-Fetch-Modeheader.
+    
+    {  "$schema": "./node_modules/wrangler/config-schema.json",  "name": "cloudflare-vite-tutorial",  // Set this to today's date  "compatibility_date": "2026-12-09",  "main": "./worker/index.ts",  "upload_source_maps": true,  "assets": {    "not_found_handling": "single-page-application",    "run_worker_first": [      "/api/*"    ]  }}
+    
+    name = "cloudflare-vite-tutorial"# Set this to today's datecompatibility_date = "2026-12-09"main = "./worker/index.ts"upload_source_maps = true[assets]not_found_handling = "single-page-application"run_worker_first = ["/api/*"]
+
+ 4. Call the API from the client
+    
+    You can now call your API from your React components. For example,
+    insrc/App.tsx:
+    
+    src/App.tsxtsx
+    
+    import { useState } from "react";function App() {	const [name, setName] = useState("unknown");	return (		<div className="card">			<button				onClick={() => {					fetch("/api/")						.then((res) => res.json() as Promise<{ name: string }>)						.then((data) => setName(data.name));				}}			>				Name from API is: {name}			</button>		</div>	);}export default App;
+
+--------------------------------------------------------------------------------
+
+
+ASSET ROUTING
+
+./wrangler-react.txt
+
+If you're using React as a SPA, you will want to setnot_found_handling =
+"single-page-application"in your Wrangler configuration file.
+
+By default, Cloudflare first tries to match a request path against a static
+asset path, which is based on the file structure of the uploaded asset
+directory. This is either the directory specified byassets.directoryin your
+Wrangler config or, in the case of theCloudflare Vite plugin
+[./wrangler-vite-plugin.txt], the output directory of the client build. Failing
+that, we invoke a Worker if one is present. If there is no Worker, or the Worker
+then uses the asset binding, Cloudflare will fallback to the behaviour set
+bynot_found_handling [./wrangler-static-assets.txt].
+
+Refer to therouting documentation
+[https://developers.cloudflare.com/workers/static-assets/routing/]for more
+information about how routing works with static assets, and how to customize
+this behavior.
+
+
+USE BINDINGS WITH REACT
+
+./wrangler-react.txt
+
+Your project can also contain a Worker at./worker/index.ts, which you can use as
+a backend API for your React application. While your React application cannot
+directly access Workers bindings, it can interact with them through this Worker.
+You can makefetch()requests [./wrangler-fetch.txt]from your React application to
+the Worker, which can then handle the request and use bindings. Learn how
+toconfigure Workers bindings [./wrangler-bindings.txt].
+
+With bindings, your application can be fully integrated with the Cloudflare
+Developer Platform, giving you access to compute, storage, AI and more.
+
+
+BINDINGS [./wrangler-bindings.txt]
+
+Access to compute, storage, AI and more.
+PreviousDeploy an existing project
+[./wrangler-automatic-configuration.txt]NextAstro [./wrangler-astro.txt]
+
+Was this helpful?
+
+YesNo
+Edit page
+[https://github.com/cloudflare/cloudflare-docs/edit/production/src/content/docs/workers/framework-guides/web-apps/react.mdx]Report
+issue [https://github.com/cloudflare/cloudflare-docs/issues/new/choose]

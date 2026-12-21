@@ -1,0 +1,60 @@
+Matt Perry
+
+
+THE BOOK OF MOTION
+
+Matt Perry
+
+
+MOTION IS POWER.
+
+Most animation resources start by talking about code, or taste. This book starts
+at the start: Perception.
+
+Whether you intend for it or not, every animation communicates something to the
+user. About your brand, about your interface. About what is happening, or what
+has just happened. So, better you intend it!
+
+From there, we'll explore mechanics (timing, keyframes, springs), engineering
+(the render pipeline, performance, layout projection), and in practice
+(animating a button, a modal, a page). Each topic illustrated with animated
+diagrams and performance-graded examples.
+
+The last time I sat down to write a book about motion, I ended up spending 12
+years writing animation libraries instead. This time, it's finally happening.
+
+Start reading [https://book.motion.dev/chapters/the-scenic-route]
+Get notified
+
+
+SIGN UP FOR UPDATES.
+
+The Book of Motion is a work in progress. Sign up to the Motion newsletter to be
+the first to know when Early Access opens.
+
+Subscribe
+
+
+
+FAQs
+
+
+BEFORE YOU BUY.
+
+QUESTION                                 ANSWER
+WILL THIS BOOK BE INCLUDED IN MOTION+?   No. The Book of Motion will be a standalone purchase,
+                                         although everyMotion+ [./motion-plus.txt]member will receive
+                                         a 10% voucher towards the book.
+DOES THIS BOOK ONLY COVER MOTION?        This book isn't aboutMotion [./motion-index.txt], the
+                                         animation library, but the mechanics, engineering and
+                                         practice of motion in UI design. We'll look under the hood
+                                         of Motion to describe concepts, and use Motion (as well as
+                                         CSS) to implement ideas - but the book is far more general
+                                         to animation.
+WHEN WILL THE FULL BOOK BE RELEASED?     Each chapter is published when it is ready. I'm writing the
+                                         book alongside maintaining Motion, but I aim to release
+                                         chapters regularly.
+DO YOU OFFER STUDENT DISCOUNTS OR PPP?   I've tried to price early access affordably, so not for now.
+
+The Book of Motion [./motion-index-2.txt]©2026Motion Divisionmotion.dev
+[./motion-index.txt]

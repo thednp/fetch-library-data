@@ -1,0 +1,433 @@
+1. Home [./wrangler-index.txt]
+ 2. /Workers [./wrangler-workers.txt]
+ 3. / …
+    Testing [./wrangler-testing.txt]
+ 4. /Vitest integration [./wrangler-vitest-integration.txt]
+ 5. /Test APIs
+
+
+TEST APIS
+
+Last updatedNov 30, 2026Copy as MarkdownView as Markdown [index.md]Agent setup
+[./wrangler-agent-setup.txt]
+Overviewcloudflare:workers exportscloudflare:test exportsEventsDurable
+ObjectsD1Secrets StoreWorkflows
+
+
+The Workers Vitest integration provides runtime helpers for writing tests. Some
+helpers are exported from thecloudflare:workersmodule, and others from
+thecloudflare:testmodule. Both modules are provided by
+the@cloudflare/vitest-pluginpackage, but can only be imported from test files
+that execute in the Workers runtime.
+
+
+CLOUDFLARE:WORKERSEXPORTS
+
+./wrangler-test-apis.txt
+
+ * env: import("cloudflare:workers").ProvidedEnv
+   
+   * Exposes theenvobject [./wrangler-fetch-2.txt]for use as the second argument
+     passed to ES modules format exported handlers. This provides access
+     tobindings [./wrangler-bindings.txt]that you have defined in yourVitest
+     configuration file [./wrangler-configuration-6.txt].
+     
+     
+     import { env } from "cloudflare:workers";it("uses binding", async () => {  await env.KV_NAMESPACE.put("key", "value");  expect(await env.KV_NAMESPACE.get("key")).toBe("value");});
+     
+     To configure the type of this value, use an ambient module type:
+     
+     declare module "cloudflare:workers" {  interface ProvidedEnv {    KV_NAMESPACE: KVNamespace;  }  // ...or if you have an existing `Env` type...  interface ProvidedEnv extends Env {}}
+
+ * exports: object
+   
+   * Provides access to the exports of themainWorker.
+     Useexports.default.fetch()to write integration tests against your Worker's
+     default export handler. ThemainWorker runs in the same isolate/context as
+     tests so any global mocks will apply to it too. Unlike the
+     previousSELFbinding,exportsdoes not expose Assets. To test assets,
+     usestartDevWorker() [./wrangler-unstable_startworker.txt].
+     
+     
+     import { exports } from "cloudflare:workers";it("dispatches fetch event", async () => {  const response = await exports.default.fetch("https://example.com");  expect(await response.text()).toMatchInlineSnapshot(...);});
+
+
+CLOUDFLARE:TESTEXPORTS
+
+./wrangler-test-apis.txt
+
+
+EVENTS
+
+./wrangler-test-apis.txt
+
+ * createExecutionContext(): ExecutionContext
+   
+   * Creates an instance of thecontextobject [./wrangler-fetch-2.txt]for use as
+     the third argument to ES modules format exported handlers.
+
+ * waitOnExecutionContext(ctx:ExecutionContext): Promise<void>
+   
+   * Use this to wait for all Promises passed toctx.waitUntil()to settle, before
+     running test assertions on any side effects. Only accepts instances
+     ofExecutionContextreturned bycreateExecutionContext().
+     
+     
+     import { env } from "cloudflare:workers";import { createExecutionContext, waitOnExecutionContext } from "cloudflare:test";import { it, expect } from "vitest";import worker from "./index.mjs";it("calls fetch handler", async () => {  const request = new Request("https://example.com");  const ctx = createExecutionContext();  const response = await worker.fetch(request, env, ctx);  await waitOnExecutionContext(ctx);  expect(await response.text()).toMatchInlineSnapshot(...);});
+
+ * createScheduledController(options?:FetcherScheduledOptions):
+   ScheduledController
+   
+   * Creates an instance ofScheduledControllerfor use as the first argument to
+     modules-formatscheduled() [./wrangler-scheduled.txt]exported handlers.
+     
+     
+     import { env } from "cloudflare:workers";import { createScheduledController, createExecutionContext, waitOnExecutionContext } from "cloudflare:test";import { it, expect } from "vitest";import worker from "./index.mjs";it("calls scheduled handler", async () => {  const ctrl = createScheduledController({    scheduledTime: new Date(1000),    cron: "30 * * * *"  });  const ctx = createExecutionContext();  await worker.scheduled(ctrl, env, ctx);  await waitOnExecutionContext(ctx);});
+
+ * createMessageBatch(queueName:string, messages:ServiceBindingQueueMessage[]):
+   MessageBatch
+   
+   * Creates an instance ofMessageBatchfor use as the first argument to
+     modules-formatqueue() [./wrangler-javascript-apis.txt]exported handlers.
+
+ * getQueueResult(batch:MessageBatch, ctx:ExecutionContext):
+   Promise<FetcherQueueResult>
+   
+   * Gets the acknowledged/retry state of messages in theMessageBatch, and waits
+     for allExecutionContext#waitUntil()edPromises to settle. Only accepts
+     instances ofMessageBatchreturned bycreateMessageBatch(), and instances
+     ofExecutionContextreturned bycreateExecutionContext().
+     
+     
+     import { env } from "cloudflare:workers";import { createMessageBatch, createExecutionContext, getQueueResult } from "cloudflare:test";import { it, expect } from "vitest";import worker from "./index.mjs";it("calls queue handler", async () => {  const batch = createMessageBatch("my-queue", [    {      id: "message-1",      timestamp: new Date(1000),      body: "body-1",      attempts: 1    }  ]);  const ctx = createExecutionContext();  await worker.queue(batch, env, ctx);  const result = await getQueueResult(batch, ctx);  expect(result.ackAll).toBe(false);  expect(result.retryBatch).toMatchObject({ retry: false });  expect(result.explicitAcks).toStrictEqual(["message-1"]);  expect(result.retryMessages).toStrictEqual([]);});
+
+
+DURABLE OBJECTS
+
+./wrangler-test-apis.txt
+
+ * runInDurableObject<O extends DurableObject, R>(stub:DurableObjectStub,
+   callback:(instance: O, state: DurableObjectState) => R | Promise<R>):
+   Promise<R>
+   
+   * Runs the providedcallbackinside the Durable Object that corresponds to the
+     providedstub.
+     
+     
+     This temporarily replaces your Durable Object'sfetch()handler withcallback,
+     then sends a request to it, returning the result. This can be used to
+     call/spy-on Durable Object methods or seed/get persisted data. Note this
+     can only be used withstubs pointing to Durable Objects defined in
+     themainWorker.
+     
+     
+     export class Counter {  constructor(readonly state: DurableObjectState) {}  async fetch(request: Request): Promise<Response> {    let count = (await this.state.storage.get<number>("count")) ?? 0;    void this.state.storage.put("count", ++count);    return new Response(count.toString());	}}
+     
+     import { env } from "cloudflare:workers";import { runInDurableObject } from "cloudflare:test";import { it, expect } from "vitest";import { Counter } from "./index.ts";it("increments count", async () => {  const id = env.COUNTER.newUniqueId();  const stub = env.COUNTER.get(id);  let response = await stub.fetch("https://example.com");  expect(await response.text()).toBe("1");  response = await runInDurableObject(stub, async (instance: Counter, state) => {    expect(instance).toBeInstanceOf(Counter);    expect(await state.storage.get<number>("count")).toBe(1);    const request = new Request("https://example.com");    return instance.fetch(request);  });  expect(await response.text()).toBe("2");});
+
+ * runDurableObjectAlarm(stub:DurableObjectStub): Promise<boolean>
+   
+   * Immediately runs and removes the Durable Object pointed to bystub's alarm
+     if one is scheduled. Returnstrueif an alarm ran, andfalseotherwise. Note
+     this can only be used withstubs pointing to Durable Objects defined in
+     themainWorker.
+
+ * evictDurableObject(stub:DurableObjectStub,
+   options?:DurableObjectEvictionOptions): Promise<void>
+   
+   * Evicts the currently-running Durable Object pointed to bystub, tearing down
+     its instance to reset in-memory state. By default, hibernatable WebSockets
+     are hibernated rather than closed, and eviction waits up to 30 seconds for
+     in-flight requests to drain.
+     
+     
+     Useful for testing how a Durable Object behaves across evictions, such as
+     recovering state from storage or resuming hibernated WebSockets.
+     
+     
+     Rejects ifstubis not a Durable Object stub, if the target Durable Object is
+     not currently running, or if its namespace has eviction prevented. Note
+     this can only be used withstubs pointing to Durable Objects defined in
+     themainWorker.
+     
+     
+     import { env } from "cloudflare:workers";import { evictDurableObject } from "cloudflare:test";import { it, expect } from "vitest";it("preserves stored data across eviction", async () => {  const id = env.COUNTER.idFromName("evict-test");  const stub = env.COUNTER.get(id);  // Each request increments and persists the count to storage  expect(await (await stub.fetch("https://example.com")).text()).toBe("1");  expect(await (await stub.fetch("https://example.com")).text()).toBe("2");  // Evict the Durable Object. The in-memory instance is torn down,  // but durable storage is preserved.  await evictDurableObject(stub);  // The next request reconstructs the instance and reads the persisted count  expect(await (await stub.fetch("https://example.com")).text()).toBe("3");});
+   
+   * TheDurableObjectEvictionOptionsinterface controls eviction behavior:
+     
+     PROPERTY     TYPE                    DEFAULT       DESCRIPTION
+     webSockets   "close" | "hibernate"   "hibernate"   Controls what happens to hibernatable WebSockets when
+                                                        evicting a Durable Object. With"hibernate", WebSockets are
+                                                        hibernated and can resume after eviction. With"close",
+                                                        WebSockets are closed.
+
+ * listDurableObjectIds(namespace:DurableObjectNamespace):
+   Promise<DurableObjectId[]>
+   
+   * Gets the IDs of all objects that have been created in thenamespace.
+     Respects per-file storage isolation, meaning objects created in a different
+     test file will not be returned.
+     
+     
+     import { env } from "cloudflare:workers";import { listDurableObjectIds } from "cloudflare:test";import { it, expect } from "vitest";it("increments count", async () => {  const id = env.COUNTER.newUniqueId();  const stub = env.COUNTER.get(id);  const response = await stub.fetch("https://example.com");  expect(await response.text()).toBe("1");  const ids = await listDurableObjectIds(env.COUNTER);  expect(ids.length).toBe(1);  expect(ids[0].equals(id)).toBe(true);});
+
+ * reset(): Promise<void>
+   
+   * Clears simulated KV, R2, D1, and Cache API storage, as well as storage in
+     evictable Durable Object namespaces. It does not clear remote bindings or
+     restore seeded state. For D1, it deletes tables and migration history as
+     well as rows. For an example of resetting storage between sequential tests
+     and reapplying D1 migrations, refer toClean up state between tests in the
+     same file [./wrangler-isolation-and-concurrency.txt].
+
+ * abortAllDurableObjects(): Promise<void>
+   
+   * Resets all Durable Object instances. Unlikereset(), this does not delete
+     persisted data. This forcibly tears down all running Durable Object
+     instances, discarding in-memory state without waiting for in-flight
+     requests to drain.
+     
+     
+     import { abortAllDurableObjects } from "cloudflare:test";import { afterEach } from "vitest";afterEach(async () => {  await abortAllDurableObjects();});
+
+ * evictAllDurableObjects(options?:DurableObjectEvictionOptions): Promise<void>
+   
+   * Evicts all currently-running Durable Objects in evictable namespaces.
+     UnlikeabortAllDurableObjects(), eviction is graceful: hibernatable
+     WebSockets are hibernated rather than closed by default, and eviction waits
+     up to 30 seconds for in-flight requests to drain. In-memory state is reset
+     by tearing down each instance.
+     
+     
+     Non-running or idle Durable Objects are skipped, and namespaces with
+     eviction prevented are respected. Accepts the
+     sameDurableObjectEvictionOptions
+     [./wrangler-test-apis.txt]asevictDurableObject().
+     
+     
+     import { evictAllDurableObjects } from "cloudflare:test";import { afterEach } from "vitest";afterEach(async () => {  await evictAllDurableObjects();});
+
+
+D1
+
+./wrangler-test-apis.txt
+
+ * applyD1Migrations(db:D1Database, migrations:D1Migration[],
+   migrationTableName?:string): Promise<void>
+   
+   * Applies all un-appliedD1 migrations
+     [https://developers.cloudflare.com/d1/reference/migrations/]stored in
+     themigrationsarray to databasedb, recording migrations state in
+     themigrationsTableNametable.migrationsTableNamedefaults tod1_migrations.
+     Call thereadD1Migrations() [./wrangler-configuration-6.txt]function from
+     the@cloudflare/vitest-pluginpackage inside Node.js to get
+     themigrationsarray. Refer to theD1 recipe↗︎
+     [https://github.com/cloudflare/workers-sdk/tree/main/fixtures/vitest-plugin-examples/d1]for
+     an example project using migrations.
+
+
+SECRETS STORE
+
+./wrangler-test-apis.txt
+
+Version
+
+Available in@cloudflare/vitest-pool-workersversion0.13.5and later, and in all
+versions of@cloudflare/vitest-plugin.
+
+ * adminSecretsStore(binding:SecretsStoreSecret): SecretsStoreSecretAdmin
+   
+   * Returns an admin API for aSecrets Store binding [./wrangler-workers-2.txt].
+     Secrets Store bindings only expose a read-onlyget()method, so use this
+     helper to seed, update, or remove secret values from within a test. After
+     you create a secret,binding.get()returns its value.
+     
+     
+     Declare the result withusingso the admin API is released at the end of the
+     scope. If the admin API is not disposed, workerd logs a warning.
+     
+     
+     On@cloudflare/vitest-pool-workers, declare the result withconstinstead,
+     becauseusingrequires@cloudflare/vitest-pluginversion 1.2.4 or later.
+     
+     
+     import { adminSecretsStore } from "cloudflare:test";import { env } from "cloudflare:workers";import { expect, it } from "vitest";it("reads a seeded secret", async () => {  using admin = adminSecretsStore(env.MY_SECRET);  await admin.create("test-value");  expect(await env.MY_SECRET.get()).toBe("test-value");});
+     
+     The returnedSecretsStoreSecretAdminobject has the following methods:
+     
+     * create(value:string): Promise<string>
+       * Creates a secret with the given value and returns its ID.
+     * update(value:string, id:string): Promise<string>
+       * Updates the secret with the given ID to a new value and returns its ID.
+     * duplicate(id:string, newName:string): Promise<string>
+       * Duplicates the secret with the given ID under a new name and returns
+         the new secret's ID.
+     * delete(id:string): Promise<void>
+       * Deletes the secret with the given ID.
+     * list(): Promise<{ name: string; metadata?: { uuid: string } }[]>
+       * Lists all secrets in the store.
+     * get(id:string): Promise<string>
+       * Returns the name of the secret with the given ID. To read a secret's
+         value, callget()on the binding instead.
+
+
+WORKFLOWS
+
+./wrangler-test-apis.txt
+
+Workflows with storage isolation
+
+To ensure proper test isolation in Workflows with per-file storage isolation,
+introspectors should be disposed at the end of each test. This is accomplished
+by either:
+
+ * Using anawait usingstatement on the introspector.
+ * Explicitly calling the introspectordispose()method.
+
+Version
+
+Available in@cloudflare/vitest-pluginversion1.0.0and later.
+
+ * introspectWorkflowInstance(workflow: Workflow, instanceId: string):
+   Promise<WorkflowInstanceIntrospector>
+   
+   * Creates anintrospectorfor a specific Workflow instance, used tomodifyits
+     behavior,awaitoutcomes, andclearits state during tests. This is the primary
+     entry point for testing individual Workflow instances with a known ID.
+     
+     
+     import { env } from "cloudflare:workers";import { introspectWorkflowInstance } from "cloudflare:test";it("should disable all sleeps, mock an event and complete", async () => {  // 1. CONFIGURATION  await using instance = await introspectWorkflowInstance(env.MY_WORKFLOW, "123456");  await instance.modify(async (m) => {    await m.disableSleeps();    await m.mockEvent({      type: "user-approval",      payload: { approved: true, approverId: "user-123" },    });  });  // 2. EXECUTION  await env.MY_WORKFLOW.create({ id: "123456" });  // 3. ASSERTION  await expect(instance.waitForStatus("complete")).resolves.not.toThrow();  const output = await instance.getOutput();  expect(output).toEqual({ success: true });  // 4. DISPOSE: is implicit and automatic here.});
+   
+   * The returnedWorkflowInstanceIntrospectorobject has the following methods:
+     
+     * modify(fn: (m: WorkflowInstanceModifier) => Promise<void>):
+       Promise<void>: Applies modifications to the Workflow instance's behavior.
+     * waitForStepResult(step: { name: string; index?: number }):
+       Promise<unknown>: Waits for a specific step to complete and returns a
+       result. If multiple steps share the same name, use the
+       optionalindexproperty (1-based, defaults to1) to target a specific
+       occurrence.
+     * waitForStatus(status: InstanceStatus["status"]): Promise<void>: Waits for
+       the Workflow instance to reach a specificstatus
+       [https://developers.cloudflare.com/workflows/build/workers-api/#instancestatus](e.g.,
+       'running', 'complete').
+     * getOutput(): Promise<unknown>: Returns the output value of the successful
+       completed Workflow instance.
+     * getError(): Promise<{name: string, message: string}>: Returns the error
+       information of the errored Workflow instance. The error information
+       follows the form{ name: string; message: string }.
+     * dispose(): Promise<void>: Disposes the Workflow instance, which is
+       crucial for test isolation. If this function isn't called andawait
+       usingis not used, isolated storage will fail and the instance's state
+       will persist across subsequent tests. For example, an instance that
+       becomes completed in one test will already be completed at the start of
+       the next.
+     * [Symbol.asyncDispose](): Promise<void>: Provides automatic dispose. It's
+       invoked by theawait usingstatement, which callsdispose().
+
+ * introspectWorkflow(workflow: Workflow): Promise<WorkflowIntrospector>
+   
+   * Creates anintrospectorfor a Workflow where instance IDs are unknown
+     beforehand. This allows for defining modifications that will apply toall
+     subsequently created instances.
+     
+     
+     import { env, exports } from "cloudflare:workers";import { introspectWorkflow } from "cloudflare:test";it("should disable all sleeps, mock an event and complete", async () => {  // 1. CONFIGURATION  await using introspector = await introspectWorkflow(env.MY_WORKFLOW);  await introspector.modifyAll(async (m) => {    await m.disableSleeps();    await m.mockEvent({      type: "user-approval",      payload: { approved: true, approverId: "user-123" },    });  });  // 2. EXECUTION  await env.MY_WORKFLOW.create();  // 3. ASSERTION  const instances = await introspector.get();  for(const instance of instances) {    await expect(instance.waitForStatus("complete")).resolves.not.toThrow();    const output = await instance.getOutput();    expect(output).toEqual({ success: true });  }  // 4. DISPOSE: is implicit and automatic here.});
+     
+     The workflow instance doesn't have to be created directly inside the test.
+     The introspector will captureallinstances created after it is initialized.
+     For example, you could trigger the creation ofone or multipleinstances via
+     a singlefetchevent to your Worker:
+     
+     // This also works for the EXECUTION phase:await exports.default.fetch("https://example.com/trigger-workflows");
+   
+   * The returnedWorkflowIntrospectorobject has the following methods:
+     
+     * modifyAll(fn: (m: WorkflowInstanceModifier) => Promise<void>):
+       Promise<void>: Applies modifications to all Workflow instances created
+       after callingintrospectWorkflow.
+     * get(): Promise<WorkflowInstanceIntrospector[]>: Returns
+       allWorkflowInstanceIntrospectorobjects from instances created
+       afterintrospectWorkflowwas called.
+     * dispose(): Promise<void>: Disposes the Workflow introspector.
+       AllWorkflowInstanceIntrospectorfrom created instances will also be
+       disposed. This is crucial to prevent modifications and captured instances
+       from leaking between tests. After calling this method,
+       theWorkflowIntrospectorshould not be reused.
+     * [Symbol.asyncDispose](): Promise<void>: Provides automatic dispose. It's
+       invoked by theawait usingstatement, which callsdispose().
+
+ * WorkflowInstanceModifier
+   
+   * This object is provided to themodifyandmodifyAllcallbacks to mock or alter
+     the behavior of a Workflow instance's steps, events, and sleeps.
+     
+     * disableSleeps(steps?: { name: string; index?: number }[]): Disables
+       sleeps, causingstep.sleep()andstep.sleepUntil()to resolve immediately.
+       Ifstepsis omitted, all sleeps are disabled.
+     * disableRetryDelays(steps?: { name: string; index?: number }[]): Disables
+       retry backoff delays, causing retry attempts of a failingstep.do()to
+       execute immediately without waiting. The retries still happen — only the
+       delay between them is removed. Ifstepsis omitted, all retry delays are
+       disabled.
+     * mockStepResult(step: { name: string; index?: number }, stepResult:
+       unknown): Mocks the result of astep.do(), causing it to return the
+       specified value instantly without executing the step's implementation.
+     * mockStepError(step: { name: string; index?: number }, error: Error,
+       times?: number): Forces astep.do()to throw an error, simulating a
+       failure.timesis an optional number that sets how many times the step
+       should error. Iftimesis omitted, the step will error on every attempt,
+       making the Workflow instance fail.
+     * forceStepTimeout(step: { name: string; index?: number }, times?: number):
+       Forces astep.do()to fail by timing out immediately.timesis an optional
+       number that sets how many times the step should timeout. Iftimesis
+       omitted, the step will timeout on every attempt, making the Workflow
+       instance fail.
+     * mockEvent(event: { type: string; payload: unknown }): Sends a mock event
+       to the Workflow instance, causing astep.waitForEvent()to resolve with the
+       provided payload.typemust match thewaitForEventtype.
+     * forceEventTimeout(step: { name: string; index?: number }): Forces
+       astep.waitForEvent()to time out instantly, causing the step to fail.
+     
+     
+     import { env } from "cloudflare:workers";import { introspectWorkflowInstance } from "cloudflare:test";// This example showcases explicit disposalit("should apply all modifier functions", async () => {  // 1. CONFIGURATION  const instance = await introspectWorkflowInstance(env.COMPLEX_WORKFLOW, "123456");  try {    // Modify instance behavior    await instance.modify(async (m) => {      // Disables all sleeps to make the test run instantly      await m.disableSleeps();      // Disables retry backoff delays so retries execute without waiting      await m.disableRetryDelays();      // Mocks the successful result of a data-fetching step      await m.mockStepResult(        { name: "get-order-details" },        { orderId: "abc-123", amount: 99.99 }      );      // Mocks an incoming event to satisfy a `step.waitForEvent()`      await m.mockEvent({        type: "user-approval",        payload: { approved: true, approverId: "user-123" },      });      // Forces a step to fail once with a specific error to test retry logic      await m.mockStepError(        { name: "process-payment" },        new Error("Payment gateway timeout"),        1 // Fail only the first time      );      // Forces a `step.do()` to time out immediately      await m.forceStepTimeout({ name: "notify-shipping-partner" });      // Forces a `step.waitForEvent()` to time out      await m.forceEventTimeout({ name: "wait-for-fraud-check" });    });    // 2. EXECUTION    await env.COMPLEX_WORKFLOW.create({ id: "123456" });    // 3. ASSERTION    expect(await instance.waitForStepResult({ name: "get-order-details" })).toEqual({      orderId: "abc-123",      amount: 99.99,    });    // Given the forced timeouts, the workflow will end in an errored state    await expect(instance.waitForStatus("errored")).resolves.not.toThrow();    const error = await instance.getError();    expect(error.name).toEqual("Error");    expect(error.message).toContain("Execution timed out");  } finally {    // 4. DISPOSE    await instance.dispose();  }});
+     
+     When targeting a step, use itsname. If multiple steps share the same name,
+     use the optionalindexproperty (1-based, defaults to1) to specify the
+     occurrence.
+
+INTROSPECT WORKFLOWS DECLARED INEXPORTS
+
+./wrangler-test-apis.txt
+
+Note
+
+Requires@cloudflare/vitest-plugin1.3.0 or above.
+
+introspectWorkflow()andintrospectWorkflowInstance()need a Workflow binding
+fromenv. They throw an error if you pass a Workflow fromctx.exports
+[https://developers.cloudflare.com/workflows/build/workers-api/#call-a-workflow-through-ctxexports].
+
+To introspect a Workflow declared in theexports
+[./wrangler-configuration-8.txt]field of your Wrangler configuration, add a
+test-only binding to it in theminiflare.workflowsoption:
+
+vitest.config.tsts
+
+import { cloudflareTest } from "@cloudflare/vitest-plugin";import { defineConfig } from "vitest/config";export default defineConfig({	plugins: [		cloudflareTest({			wrangler: {				configPath: "./wrangler.jsonc",			},			miniflare: {				// Test-only binding to the Workflow declared in `exports`				workflows: {					MY_WORKFLOW: { name: "my-workflow", className: "MyWorkflow" },				},			},		}),	],});
+
+The introspector also captures instances that your Worker creates
+throughctx.exports:
+
+import { env, exports } from "cloudflare:workers";import { introspectWorkflow } from "cloudflare:test";it("introspects instances created through ctx.exports", async () => {	await using introspector = await introspectWorkflow(env.MY_WORKFLOW);	// The Worker creates an instance through `ctx.exports.MyWorkflow`	await exports.default.fetch("https://example.com/");	const instances = await introspector.get();	expect(instances).toHaveLength(1);	await instances[0].waitForStatus("complete");});
+
+PreviousMock outbound requests
+[./wrangler-mock-outbound-requests.txt]NextIsolation and concurrency
+[./wrangler-isolation-and-concurrency.txt]
+
+Was this helpful?
+
+YesNo
+Edit page
+[https://github.com/cloudflare/cloudflare-docs/edit/production/src/content/docs/workers/testing/vitest-integration/test-apis.mdx]Report
+issue [https://github.com/cloudflare/cloudflare-docs/issues/new/choose]

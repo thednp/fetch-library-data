@@ -1,0 +1,372 @@
+DOCUMENTS [./mongoose-documents.txt]
+
+https://github.com/Automattic/mongoose/edit/master/docs/documents.md
+https://localizejs.com/?utm_campaign=Mongoose&utm_source=mongoose&utm_medium=banner
+
+Mongoose documents are Mongoose Document class instances backed by MongoDB data.
+Mongoose'sDocument class [./mongoose-document.txt]has built-in support for
+change tracking, casting, validation, middleware, and persistence.
+
+ * What is a Document [./mongoose-documents.txt]
+ * Hydrated Documents vs Lean Documents [./mongoose-documents.txt]
+ * Updating Usingsave() [./mongoose-documents.txt]
+ * Setting Nested Properties [./mongoose-documents.txt]
+ * Casting and Validation [./mongoose-documents.txt]
+ * Required Properties [./mongoose-documents.txt]
+ * Middleware [./mongoose-documents.txt]
+
+
+WHAT IS A DOCUMENT? [./mongoose-documents.txt]
+
+A Mongoosedocument [./mongoose-document.txt]is an instance of aModel class
+[./mongoose-model.txt].ModelandDocumentare separate classes in
+Mongoose:Modelextends fromDocument.
+
+// `User` is a Model classconstUser = mongoose.model('User', newSchema({
+  name: String
+}));
+
+// `doc` is a documentconst doc = newUser({ name: 'John Smith' });
+
+// The class hierarchy is User extends from Model extends from Document
+doc instanceofUser; // true
+doc instanceof mongoose.Model; // true
+doc instanceof mongoose.Document; // true
+
+Mongoose documents represent individual documents stored in a MongoDB
+collection. For example, documents created from theUsermodel in the above
+example are stored in theuserscollection by default.
+
+You can create a new document usingnew User()orawait User.create(); or load an
+existing document from MongoDB using queries likefindOne().
+
+// Create a new document in memoryconst doc = newUser({ name: 'John Smith' });
+// Persist the document to MongoDB:// the document is not persisted to MongoDB until you call `save()`.await doc.save();
+
+// Load an existing documentconst existingDoc = awaitUser.findOne({ name: 'John Smith' });
+
+existingDoc instanceofUser; // true
+existingDoc instanceof mongoose.Model; // true
+existingDoc instanceof mongoose.Document; // true
+
+
+HYDRATED DOCUMENTS VS LEAN DOCUMENTS [./mongoose-documents.txt]
+
+When you create a new document or load a document using a query, Mongoose
+returns ahydrated document. Mongoose documents are notplain-old JavaScript
+objects [https://masteringjs.io/tutorials/fundamentals/pojo]: they are an
+instance of Mongoose'sDocumentclass. In particular, Mongoose documents store
+internal state for:
+
+ * change tracking
+ * validation
+ * middleware
+ * document methods
+ * save()
+ * getters, setters, and virtuals
+
+That means some JavaScript object operations behave differently with documents,
+most notably operations that depend on own enumerable properties or assignment
+semantics.
+
+ * Using thedeleteoperator will not unset the document property. For
+   example,delete doc.namehas no effect on the MongoDB document. To remove a
+   property, usedoc.name = undefinedand thensave()the document.
+ * Using thespread operator
+   [https://masteringjs.io/tutorials/fundamentals/spread]on a Mongoose document
+   does not create a shallow clone of the underlying object, you'll get an
+   object with an_docproperty instead.
+ * Functions likeObject.keys(),Object.values(), andObject.entries()inspect the
+   document instance itself rather than the underlying document data.
+   Usedoc.toObject()first if you want to enumerate document properties. For
+   example,Object.keys(doc.toObject()).
+ * Usinginon a document will always returntruefor properties that are in the
+   Mongoose schema. For example, ifuserDocis an instance of a User model with
+   anameproperty,'name' in userDocwill always evaluate totrue. UseuserDoc.name
+   !== undefinedto check for existence instead. Mongoose does not store
+   properties in MongoDB that are=== undefined.
+ * Usingnullish coalescing assignments??=
+   [https://developer.mozilla.org/en-US/docs/Web/JavaScript/Reference/Operators/Nullish_coalescing_assignment]can
+   be surprising if you are using them to set nested paths. For
+   example,(doc.nested ??= {}).name = 'John Smith'will be a no-op
+   because(doc.nested ??= {})evaluates to a temporary object, and the
+   subsequent.nameassignment happens on that object rather than on the document
+   path itself. Usedoc.set('nested.name', 'John Smith')instead.
+
+If you want a plain-old JavaScript object (POJO) representation of a Mongoose
+document, use thetoObject()method [./mongoose-document.txt].
+
+const doc = awaitUser.findOne();
+
+// NOT RECOMMENDEDconst copy = { ...doc };
+copy.name; // undefined
+copy; // { _doc: { name: 'John Smith' }, ... }// To get a plain object clone of a document, use `toObject()`const obj = doc.toObject();
+obj.name; // 'John Smith'
+
+You can use thelean()method [./mongoose-query.txt]to make Mongoose queries
+return POJOs instead of hydrated documents. Lean queries are often faster and
+use less memory, making them a good choice for read-only operations where you
+don't need document functionality.
+
+const doc = awaitUser.findOne().lean();
+
+doc instanceofUser; // false
+doc.name; // 'John Smith'
+
+However, keep in mind thatlean()bypasses many Mongoose document features,
+including:
+
+ * change tracking
+ * validation
+ * save()
+ * getters
+ * defaults
+ * virtuals (including populated virtuals)
+
+If you need some of these features on lean results, Mongoose provides helpers
+likeModel.applyDefaults() [./mongoose-model.txt]andModel.applyVirtuals()
+[./mongoose-model.txt], and there are plugins that can applygetters
+[https://www.npmjs.com/package/mongoose-lean-getters],virtuals
+[https://www.npmjs.com/package/mongoose-lean-virtuals], anddefaults
+[https://www.npmjs.com/package/mongoose-lean-defaults]to lean query results.
+When usinglean(), you are responsible for explicitly enabling any document
+features that your app needs.
+
+
+UPDATING USINGSAVE() [./mongoose-documents.txt]
+
+Mongoose documents have asave()method that persists the current document state
+to MongoDB. For new documents,save()inserts the document.
+
+const doc = newUser({ name: 'John Smith' });
+// Inserts a new documentawait doc.save();
+
+For existing documents,save()sends anupdateOne()that updates just the modified
+paths.
+
+const doc = awaitUser.findOne();
+
+doc.name = 'Something else';
+// Sends an updateOne with `{ $set: { name: 'Something else' } }` to MongoDBawait doc.save();
+
+Mongoose documents track changes. When you assign to a document property,
+Mongoose marks that path as modified. TheisModified()method
+[./mongoose-document.txt]lets you check whether a given path is modified, and
+the$getChanges()method [./mongoose-document.txt]returns the changes that will be
+sent to MongoDB when you callsave().
+
+doc.name = 'Something else';
+
+doc.isModified('name'); // true
+doc.$getChanges(); // { $set: { name: 'Something else' } }
+
+In particular, this meanssave()only updates modified paths: it doesnotoverwrite
+the entire document.
+
+
+SETTING NESTED PROPERTIES [./mongoose-documents.txt]
+
+Mongoose documents have aset()function that you can use to safely set deeply
+nested properties.
+
+const schema = newSchema({
+  subdoc: newSchema({
+    subdocLevel2: newSchema({
+      name: String
+    }, { _id: false })
+  }, { _id: false })
+});
+constTestModel = mongoose.model('Test', schema);
+
+const doc = newTestModel();
+doc.set('subdoc.subdocLevel2.name', 'John Smith');
+doc.subdoc.subdocLevel2.name; // 'John Smith'
+
+Mongoose documents also have aget()function that lets you safely read deeply
+nested properties.get()lets you avoid having to explicitly check for nullish
+values, similar to JavaScript'soptional chaining operator?.
+[https://masteringjs.io/tutorials/fundamentals/optional-chaining-array].
+
+const doc2 = newTestModel();
+
+doc2.get('subdoc.subdocLevel2.name'); // undefined
+doc2.subdoc?.subdocLevel2?.name; // undefined
+
+doc2.set('subdoc.subdocLevel2.name', 'Will Smith');
+doc2.get('subdoc.subdocLevel2.name'); // 'Will Smith'
+
+
+CASTING AND VALIDATION [./mongoose-documents.txt]
+
+Before saving a document, Mongoose:
+
+ * casts values to match the schema
+ * validates the resulting values
+
+Casting and validation are related, but they are different concepts and happen
+at different times.
+
+Castingmeans converting values to the schema's configured type. Mongoose handles
+certain type conversions automatically, like converting the string'42'to a
+number for number paths or converting the number0tofalsefor boolean paths.
+
+const schema = newSchema({
+  age: Number,
+  isEnabled: Boolean
+});
+constPerson = mongoose.model('Person', schema);
+
+const doc = newPerson();
+doc.age = '42';
+doc.isEnabled = 0;
+
+doc.age; // 42 as a number
+doc.isEnabled; // false
+
+doc.isEnabled = 1;
+doc.isEnabled; // true
+
+If Mongoose cannot convert a value to the expected type, it creates a cast error
+and stores it on the document. Most importantly, assigning an invalid value
+doesnotthrow immediately. Instead, Mongoose will report an error when
+youvalidate() [./mongoose-document.txt]the document (or callsave(), which
+callsvalidate()).
+
+// Does **not** throw
+doc.age = 'not a number';
+
+// Throws a ValidationError with a CastError for path `age`await doc.validate();
+
+This behavior allows Mongoose to collect multiple validation and casting errors
+together. Also, if you set a value multiple times, the last value wins, so if
+you overwrite an invalid value then validation will succeed.
+
+doc.age = 'not a number';
+doc.age = 42;
+
+// Validation succeedsawait doc.validate();
+
+Validationis a separate step that runs when you call the
+document'svalidate()method. Thesave()method callsvalidate()internally,
+sosave()also triggers validation. Validation checks whether the document
+satisfies schema rules, which includes checking for cast errors, but also:
+
+ * required [./mongoose-schematype.txt]
+ * min
+   [https://mongoosejs.com/docs/api/schemanumber.html#SchemaNumber.prototype.min()]
+ * max
+   [https://mongoosejs.com/docs/api/schemanumber.html#SchemaNumber.prototype.max()]
+ * enum
+   [https://mongoosejs.com/docs/api/schemastring.html#SchemaString.prototype.enum()]
+ * custom validators [./mongoose-validation.txt]
+
+If validation fails, Mongoose doesnotsave the document.
+
+const schema = newSchema({
+  age: {
+    type: Number,
+    min: 0
+  }
+});
+
+constPerson = mongoose.model('Person', schema);
+
+const doc = newPerson({ age: -1 });
+
+// Throws an error "Path `age` (-1) is less than minimum allowed value (0)"await doc.validate();
+
+
+REQUIRED PROPERTIES [./mongoose-documents.txt]
+
+The most commonly used validator in Mongoose isrequired. If a required path is
+missing when you validate or save a document, Mongoose throws a validation
+error.
+
+const schema = newSchema({
+  name: {
+    type: String,
+    required: true
+  }
+});
+
+constUser = mongoose.model('User', schema);
+
+const doc = newUser();
+
+// Throws an error "Path `name` is required"await doc.validate();
+
+For most schema types, any value that is notnullorundefinedwill pass the
+required validator. The exceptions are strings and buffers: empty string and
+empty buffer cause aValidationErrorifrequiredis set.
+
+const doc = newUser({ name: '' });
+
+// Throws an error "Path `name` is required"await doc.validate();
+
+Note that empty arrays donotcause aValidationErrorif the array isrequired.
+
+
+MIDDLEWARE [./mongoose-documents.txt]
+
+Documentmiddleware [./mongoose-middleware.txt]lets you run code during key parts
+of a document's lifecycle. The most common document middleware hooks are
+forvalidate()andsave().
+
+At a high level, saving a document looks like this:
+
+For example, the following shows using apre('validate')hook to set
+anormalizedNameproperty.
+
+const userSchema = newSchema({
+  name: String,
+  normalizedName: String
+});
+
+userSchema.pre('validate', function() {
+  if (this.name != null) {
+    this.normalizedName = this.name.trim().toLowerCase();
+  }
+});
+
+userSchema.pre('save', function() {
+  console.log('Saving user:', this.name);
+});
+
+constUser = mongoose.model('User', userSchema);
+
+const user = newUser({ name: '  JOHN SMITH  ' });
+await user.save();
+user.normalizedName; // 'john smith'
+
+Document middleware is a good fit for logic that is closely tied to the document
+itself, such as:
+
+ * normalizing values before validation
+ * deriving one path from another
+ * enforcing document-level invariants
+ * logging or auditing document saves
+ * updating timestamps or metadata
+
+However, use middleware sparingly. Middleware is usually not a good place for
+complex application logic. In particular, we recommend avoiding code in
+middleware that:
+
+ * makes network calls to unrelated services
+ * depends heavily on request-specific context
+ * performs expensive work that should be explicit
+
+Also note that document middleware only runs for document operations. Query
+updates likeupdateOne()andfindOneAndUpdate()donotrunsave()middleware.
+
+const doc = awaitUser.findOne();
+
+doc.name = 'Jane Doe';
+// runs validate and save middlewareawait doc.save();
+
+// does not run save middlewareawait doc.updateOne({ name: 'John Doe' });
+
+
+NEXT UP [./mongoose-documents.txt]
+
+Now that we've covered Documents, let's take a look atSubdocuments
+[./mongoose-subdocs.txt].

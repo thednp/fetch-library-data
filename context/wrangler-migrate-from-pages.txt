@@ -1,0 +1,810 @@
+1. Home [./wrangler-index.txt]
+ 2. /Workers [./wrangler-workers.txt]
+ 3. / …
+    Static Assets [./wrangler-static-assets.txt]
+ 4. /Migration Guides
+ 5. /Migrate from Pages to Workers
+
+
+MIGRATE FROM PAGES TO WORKERS
+
+Last updatedNov 30, 2026Copy as MarkdownView as Markdown [index.md]Agent setup
+[./wrangler-agent-setup.txt]
+OverviewMigrationDeployments and asset availabilityFrameworksProject
+configurationVariables, secrets and bindingsWrangler commandsBuildsPreview
+environmentHeaders and redirectsCaching and Cache Rulespages.devCustom
+domainsRolloutMigrate your project using an AI coding assistantCompatibility
+matrix
+
+
+You can deploy full-stack applications, including front-end static assets and
+back-end APIs, as well as server-side rendered pages (SSR), withCloudflare
+Workers [./wrangler-static-assets.txt].
+
+Like Pages, requests for static assets on Workers are free, andPages Functions
+[./wrangler-migrate-from-pages.txt]invocations are charged at the same rate as
+Workers, so you can expecta similar cost structure [./wrangler-pricing.txt].
+
+Unlike Pages, Workers has a broader set of features available, including Durable
+Objects, Workflows, Containers, Cron Triggers, and comprehensive Observability.
+A complete list is in thecompatibility matrix
+[./wrangler-migrate-from-pages.txt].
+
+
+MIGRATION
+
+./wrangler-migrate-from-pages.txt
+
+Migrating from Cloudflare Pages to Cloudflare Workers is often straightforward.
+The following are the most common steps to migrate your project.
+
+
+DEPLOYMENTS AND ASSET AVAILABILITY
+
+./wrangler-migrate-from-pages.txt
+
+Each Worker version has its own set of static assets. HTML and asset requests
+can use different versions while a deployment change spreads across the network,
+or during a gradual deployment. Older pages can also request files after a newer
+release starts serving traffic.
+
+ReviewVersion skew and static assets [./wrangler-version-skew.txt]when migrating
+your release process. How long a file stays cached is separate from which
+versions can serve it. The Pages cache-retention description does not tell you
+how long Workers stores assets.
+
+
+FRAMEWORKS
+
+./wrangler-migrate-from-pages.txt
+
+If your Pages project usesa popular framework
+[https://developers.cloudflare.com/workers/framework-guides/], most frameworks
+already have adapters available for Cloudflare Workers. Switch out any
+Pages-specific adapters for the Workers equivalent and follow the framework
+guide.
+
+For supported frameworks without an existing Workers configuration file,
+Wrangler can detect your framework, install the Workers adapter, and generate
+awrangler.jsoncfile withwrangler setup [./wrangler-automatic-configuration.txt].
+
+wrangler setuprefuses to run while a Pages configuration file
+withpages_build_output_diris present. If Wrangler does not detect a framework,
+afunctions/directory also identifies the project as Pages. For a supported
+framework, save the Pages configuration for rollback and move it out of the
+project before running setup. Otherwise, follow theframework guide
+[https://developers.cloudflare.com/workers/framework-guides/]or migrate the
+Pages Functions manually.
+
+
+PROJECT CONFIGURATION
+
+./wrangler-migrate-from-pages.txt
+
+If your project does not already have one, create aWrangler configuration file
+[./wrangler-configuration-8.txt](eitherwrangler.jsonc,wrangler.json,
+orwrangler.toml) in the root of your project. The two mandatory fields are:
+
+ * name [./wrangler-configuration-8.txt]
+   
+   Set this to the name of the Worker you want to deploy to. This can be the
+   same as your existing Pages project name, as long as it conforms to Workers'
+   name restrictions (for example, max length).
+
+ * compatibility_date [./wrangler-compatibility-dates.txt]
+   
+   If you were already usingPages Functions
+   [https://developers.cloudflare.com/pages/functions/wrangler-configuration/#inheritable-keys],
+   set this to the same date configured there. Otherwise, set it to the current
+   date.
+
+BUILD OUTPUT DIRECTORY
+
+./wrangler-migrate-from-pages.txt
+
+Where you previously configured a build output directory for Pages (in either
+aWrangler configuration file
+[https://developers.cloudflare.com/pages/functions/wrangler-configuration/#inheritable-keys]or
+inthe Cloudflare dashboard
+[https://developers.cloudflare.com/pages/configuration/build-configuration/#build-commands-and-directories]),
+set theassets.directory [./wrangler-binding.txt]value for a Worker project.
+
+Before, withCloudflare Pages:
+
+{	"name": "my-pages-project",	"pages_build_output_dir": "./dist/client/"}
+
+name = "my-pages-project"pages_build_output_dir = "./dist/client/"
+
+Now, withCloudflare Workers:
+
+{	"name": "my-worker",	// Set this to today's date	"compatibility_date": "2026-12-09",	"assets": {		"directory": "./dist/client/"	}}
+
+name = "my-worker"# Set this to today's datecompatibility_date = "2026-12-09"[assets]directory = "./dist/client/"
+
+Note
+
+If your Worker only contains assets and no Worker script, remove the"binding":
+"ASSETS"field from your configuration file, because it is only valid if you have
+a Worker script indicated by a"main"property. Refer to theAssets binding
+[./wrangler-migrate-from-pages.txt]section.
+
+SERVING BEHAVIOR
+
+./wrangler-migrate-from-pages.txt
+
+Pages would automatically attempt to determine the type of project you deployed.
+It would look for404.htmlandindex.htmlfiles as signals for whether the project
+was likely aSingle Page Application (SPA)
+[https://developers.cloudflare.com/pages/configuration/serving-pages/#single-page-application-spa-rendering]or
+if it shouldserve custom 404 pages
+[https://developers.cloudflare.com/pages/configuration/serving-pages/#not-found-behavior].
+
+In Workers, to prevent accidental misconfiguration, this behavior is explicit
+andmust be set up manually
+[https://developers.cloudflare.com/workers/static-assets/routing/].
+
+For a Single Page Application (SPA):
+
+{	"name": "my-worker",	// Set this to today's date	"compatibility_date": "2026-12-09",	"assets": {		"directory": "./dist/client/",		"not_found_handling": "single-page-application"	}}
+
+name = "my-worker"# Set this to today's datecompatibility_date = "2026-12-09"[assets]directory = "./dist/client/"not_found_handling = "single-page-application"
+
+For custom 404 pages:
+
+{	"name": "my-worker",	// Set this to today's date	"compatibility_date": "2026-12-09",	"assets": {		"directory": "./dist/client/",		"not_found_handling": "404-page"	}}
+
+name = "my-worker"# Set this to today's datecompatibility_date = "2026-12-09"[assets]directory = "./dist/client/"not_found_handling = "404-page"
+
+IGNORING ASSETS
+
+./wrangler-migrate-from-pages.txt
+
+Pages would automatically exclude some files and folders from being uploaded as
+static assets such asnode_modules,.DS_Store, and.git. If you wish to also avoid
+uploading these files to Workers, you can create an.assetsignorefile
+[./wrangler-binding.txt]in your project's static asset directory.
+
+dist/client/.assetsignoretxt
+
+**/node_modules**/.DS_Store**/.git
+
+PAGES FUNCTIONS
+
+./wrangler-migrate-from-pages.txt
+
+FULL-STACK FRAMEWORK
+
+./wrangler-migrate-from-pages.txt
+
+If you use a full-stack framework powered byPages Functions
+[https://developers.cloudflare.com/pages/functions/], ensure you haveupdated
+your framework [./wrangler-migrate-from-pages.txt]to target Workers instead of
+Pages.
+
+FRAMEWORK                                PAGES SETUP                                   WORKERS EQUIVALENT
+Astro [./wrangler-astro.txt]             @astrojs/cloudflaretargeting Pages            @astrojs/cloudflaretargeting Workers withwrangler.jsonc
+SvelteKit [./wrangler-sveltekit.txt]     @sveltejs/adapter-cloudflaretargeting Pages   @sveltejs/adapter-cloudflarewithwrangler.jsonc
+Nuxt [./wrangler-nuxt.txt]               Nitrocloudflare_pagespreset                   Nitrocloudflare_modulepreset withwrangler.jsonc
+Remix v2 [./wrangler-react-router.txt]   @remix-run/cloudflare-pages                   Upgrade to React Router v7 with@cloudflare/vite-plugin
+                                                                                       [./wrangler-vite-plugin.txt].
+Next.js [./wrangler-nextjs.txt]          @cloudflare/next-on-pages                     vinext [./wrangler-nextjs.txt]orOpenNext
+                                                                                       [./wrangler-opennext.txt]
+Hono [./wrangler-hono.txt]               hono/cloudflare-pagesadapter                  StandardhonoWorker entrypoint with@cloudflare/vite-plugin
+                                                                                       [./wrangler-vite-plugin.txt]
+SolidStart [./wrangler-solid.txt]        Nitrocloudflare_pagespreset                   Nitro Workers output withwrangler.jsonc
+
+PAGES FUNCTIONS WITH AN "ADVANCED MODE"_WORKER.JSFILE
+
+./wrangler-migrate-from-pages.txt
+
+If you use Pages Functions with an"advanced mode"_worker.jsfile
+[https://developers.cloudflare.com/pages/functions/advanced-mode/], ensure this
+script does not get uploaded as a static asset. Either move_worker.jsout of the
+static asset directory (recommended), or createan.assetsignorefile
+[./wrangler-binding.txt]in the static asset directory and
+include_worker.jswithin it.
+
+dist/client/.assetsignoretxt
+
+_worker.js
+
+Then, update your configuration file'smainfield to point to the location of this
+Worker script. If your script callsenv.ASSETS.fetch(), configure
+theASSETSbinding as shown below:
+
+{	"name": "my-worker",	// Set this to today's date	"compatibility_date": "2026-12-09",	"main": "./dist/client/_worker.js",	"upload_source_maps": true,	"assets": {		"directory": "./dist/client/",		"binding": "ASSETS"	}}
+
+name = "my-worker"# Set this to today's datecompatibility_date = "2026-12-09"main = "./dist/client/_worker.js"upload_source_maps = true[assets]directory = "./dist/client/"binding = "ASSETS"
+
+PAGES FUNCTIONS WITH AFUNCTIONS/FOLDER
+
+./wrangler-migrate-from-pages.txt
+
+If you usePages Functions with afolder offunctions/
+[https://developers.cloudflare.com/pages/functions/], you must first compile
+these functions into a single Worker script with thewrangler pages functions
+build [./wrangler-pages.txt]command.
+
+npmyarnpnpm
+
+npx wrangler pages functions build --outdir=./dist/worker/
+
+yarn wrangler pages functions build --outdir=./dist/worker/
+
+pnpm wrangler pages functions build --outdir=./dist/worker/
+
+The standalone Pages build command does not read compatibility settings from
+your Workers configuration. Pass the original Pages project's compatibility date
+with--compatibility-dateand any compatibility flags with--compatibility-flags.
+
+Although this command will remain available to you to run at any time, we do
+recommend considering using another framework if you wish to continue to use
+file-based routing.HonoX↗︎ [https://github.com/honojs/honox]is one popular
+option.
+
+Setmainto the compiled Worker script and configure theASSETSbinding. The
+compiled script usesenv.ASSETS.fetch()when no Function handles a request or
+middleware passes the request through without a response:
+
+{	"name": "my-worker",	// Set this to today's date	"compatibility_date": "2026-12-09",	"main": "./dist/worker/index.js",	"upload_source_maps": true,	"assets": {		"directory": "./dist/client/",		"binding": "ASSETS"	}}
+
+name = "my-worker"# Set this to today's datecompatibility_date = "2026-12-09"main = "./dist/worker/index.js"upload_source_maps = true[assets]directory = "./dist/client/"binding = "ASSETS"
+
+_ROUTES.JSONAND PAGES FUNCTIONS MIDDLEWARE
+
+./wrangler-migrate-from-pages.txt
+
+If you authoreda_routes.jsonfile
+[https://developers.cloudflare.com/pages/functions/routing/#create-a-_routesjson-file]in
+your Pages project, or usedmiddleware
+[https://developers.cloudflare.com/pages/functions/middleware/]in Pages
+Functions, review how your Worker script routes requests. Pages defaults to
+running Pages Functions ahead of static assets, and_routes.jsonand middleware
+customize that behavior.
+
+By default, Workers serves a matching static asset before invoking your Worker
+script. Setassets.run_worker_first [./wrangler-worker-script.txt]totrueto run
+your script before static assets on every request.
+
+If you pass an array of route patterns (such as["/api", "/api/*", "!/api/docs",
+"!/api/docs/*"]), positive matches run your Worker script first and negative (!)
+matches go directly to static assets. Paths that match neither keep the default
+behavior: a request can still invoke your Worker script if no asset matches
+andnot_found_handling [./wrangler-static-assets.txt]does not serve a fallback.
+In Pages_routes.json,/api/*also matches/api, but inrun_worker_firstit does not.
+List the bare path separately for any include or exclude that needs to match it.
+
+Unlike_routes.json, an array does not limit Worker invocations to the listed
+paths. To preserve where your Pages Functions and middleware run, apply the
+original include and exclude rules in your Worker before dispatching to the
+compiled Functions. For requests outside that scope,
+returnenv.ASSETS.fetch(request)without dispatching to the Functions.
+
+{	"name": "my-worker",	// Set this to today's date	"compatibility_date": "2026-12-09",	"main": "./dist/worker/index.js",	"upload_source_maps": true,	"assets": {		"directory": "./dist/client/",		"binding": "ASSETS",		"run_worker_first": ["/api", "/api/*", "!/api/docs", "!/api/docs/*"]	}}
+
+name = "my-worker"# Set this to today's datecompatibility_date = "2026-12-09"main = "./dist/worker/index.js"upload_source_maps = true[assets]directory = "./dist/client/"binding = "ASSETS"run_worker_first = [ "/api", "/api/*", "!/api/docs", "!/api/docs/*" ]
+
+After migrating your routing rules, remove_routes.jsonfrom your static asset
+directory or add/_routes.jsonto.assetsignore [./wrangler-binding.txt]. Workers
+does not exclude this file from static asset uploads by default.
+
+STARTING FROM SCRATCH
+
+./wrangler-migrate-from-pages.txt
+
+You can also start a new Worker script from scratch and use Wrangler's latest
+runtime features, such asWorkerEntrypoint [./wrangler-rpc-2.txt],TypeScript
+support [./wrangler-typescript-2.txt], andbundling [./wrangler-bundling.txt]:
+
+./worker/index.jsjs
+
+import { WorkerEntrypoint } from "cloudflare:workers";export default class extends WorkerEntrypoint {	async fetch(request) {		return new Response("Hello, world!");	}}
+
+./worker/index.tsts
+
+import { WorkerEntrypoint } from "cloudflare:workers";export default class extends WorkerEntrypoint {	async fetch(request: Request) {		return new Response("Hello, world!");	}}
+
+{	"name": "my-worker",	// Set this to today's date	"compatibility_date": "2026-12-09",	"main": "./worker/index.ts",	"upload_source_maps": true,	"assets": {		"directory": "./dist/client/"	}}
+
+name = "my-worker"# Set this to today's datecompatibility_date = "2026-12-09"main = "./worker/index.ts"upload_source_maps = true[assets]directory = "./dist/client/"
+
+TRANSLATE PAGES FUNCTIONS, MIDDLEWARE, AND PAGES PLUGINS
+
+./wrangler-migrate-from-pages.txt
+
+When rewritingfunctions/handlers into a native Worker instead of compiling them
+withwrangler pages functions build, map the PagesEventContextAPI to the standard
+Workersfetch(request, env, ctx)handler:
+
+PAGES FUNCTIONS (EVENTCONTEXT)     CLOUDFLARE WORKERS (FETCH(REQUEST, ENV, CTX))
+context.request                    request
+context.env                        env(configureassets.bindingforenv.ASSETS.fetch(request))
+context.waitUntil(promise)         ctx.waitUntil(promise)
+context.passThroughOnException()   To preserve an intentional static asset fallback, catch the
+                                   error and
+                                   returnenv.ASSETS.fetch(request).ctx.passThroughOnException()falls
+                                   back to an origin server on aWorker Route
+                                   [./wrangler-routes.txt], not to Worker assets.
+context.next()                     env.ASSETS.fetch(request)(orawait next()inHono
+                                   [./wrangler-hono.txt]middleware)
+context.paramsandcontext.data      Framework router (such as
+                                   Honoc.req.param()andc.set()/c.get()) orURLPattern
+
+For example, a Pages_middleware.tsfile that wraps static assets with a custom
+response header:
+
+functions/_middleware.jsjs
+
+export const onRequest = async (context) => {	const response = await context.next();	const updated = new Response(response.body, response);	updated.headers.set("X-Frame-Options", "DENY");	return updated;};
+
+functions/_middleware.tsts
+
+export const onRequest: PagesFunction = async (context) => {	const response = await context.next();	const updated = new Response(response.body, response);	updated.headers.set("X-Frame-Options", "DENY");	return updated;};
+
+Becomes a Workersfetchhandler (withassets.bindingset
+to"ASSETS"andassets.run_worker_firstconfigured for the paths you want to
+intercept):
+
+src/index.jsjs
+
+export default {	async fetch(request, env) {		const response = await env.ASSETS.fetch(request);		const updated = new Response(response.body, response);		updated.headers.set("X-Frame-Options", "DENY");		return updated;	},};
+
+src/index.tsts
+
+interface Env {	ASSETS: Fetcher;}export default {	async fetch(request: Request, env: Env): Promise<Response> {		const response = await env.ASSETS.fetch(request);		const updated = new Response(response.body, response);		updated.headers.set("X-Frame-Options", "DENY");		return updated;	},} satisfies ExportedHandler<Env>;
+
+If your project usesPages Plugins
+[https://developers.cloudflare.com/pages/functions/plugins/](@cloudflare/pages-plugin-*),wrangler
+pages functions buildcompiles them into the generated Worker as a transition
+step. When moving to a native Worker, replace plugins with standard Workers
+integrations, such as calling theTurnstile siteverify API
+[https://developers.cloudflare.com/turnstile/get-started/server-side-validation/],
+validatingCloudflare Access JWTs
+[https://developers.cloudflare.com/cloudflare-one/access-controls/applications/http-apps/authorization-cookie/validating-json/],
+or using framework middleware.
+
+ASSETS BINDING
+
+./wrangler-migrate-from-pages.txt
+
+Pages automatically providedanASSETSbinding
+[https://developers.cloudflare.com/pages/functions/api-reference/#envassetsfetch]to
+access static assets from Pages Functions. In Workers, the name of this binding
+is customizable and it must be manually configured:
+
+{	"name": "my-worker",	// Set this to today's date	"compatibility_date": "2026-12-09",	"main": "./worker/index.ts",	"upload_source_maps": true,	"assets": {		"directory": "./dist/client/",		"binding": "ASSETS"	}}
+
+name = "my-worker"# Set this to today's datecompatibility_date = "2026-12-09"main = "./worker/index.ts"upload_source_maps = true[assets]directory = "./dist/client/"binding = "ASSETS"
+
+RUNTIME
+
+./wrangler-migrate-from-pages.txt
+
+If you had customizedplacement [./wrangler-placement.txt], or set acompatibility
+date [./wrangler-compatibility-dates.txt]or anycompatibility flags
+[./wrangler-compatibility-flags.txt]in your Pages project, you can define the
+same in your Wrangler configuration file:
+
+{	"name": "my-worker",	// Set this to today's date	"compatibility_date": "2026-12-09",	"compatibility_flags": ["nodejs_compat"],	"main": "./worker/index.ts",	"upload_source_maps": true,	"placement": {		"mode": "smart"	},	"assets": {		"directory": "./dist/client/",		"binding": "ASSETS"	}}
+
+name = "my-worker"# Set this to today's datecompatibility_date = "2026-12-09"compatibility_flags = [ "nodejs_compat" ]main = "./worker/index.ts"upload_source_maps = true[placement]mode = "smart"[assets]directory = "./dist/client/"binding = "ASSETS"
+
+
+VARIABLES, SECRETS AND BINDINGS
+
+./wrangler-migrate-from-pages.txt
+
+Variables [./wrangler-environment-variables-2.txt]andbindings
+[./wrangler-bindings.txt]can be set in yourWrangler configuration file
+[./wrangler-configuration-8.txt]and are made available in your Worker's
+environment (env).Secrets [./wrangler-secrets.txt]can be uploaded with Wrangler
+or defined in the Cloudflare dashboard forproduction
+[./wrangler-secrets.txt]and.dev.varsfor local development
+[./wrangler-secrets.txt].
+
+If you areusing Workers Builds [./wrangler-migrate-from-pages.txt], ensure you
+alsoconfigure any variables relevant to the build environment there
+[./wrangler-configuration-4.txt]. Unlike Pages, Workers does not share the same
+set of runtime and build-time variables.
+
+
+WRANGLER COMMANDS
+
+./wrangler-migrate-from-pages.txt
+
+Where previously you usedwrangler pages dev [./wrangler-pages.txt]andwrangler
+pages deploy [./wrangler-pages.txt], now instead usewrangler dev
+[./wrangler-workers-3.txt]andwrangler deploy [./wrangler-workers-3.txt].
+Additionally, if you are using a Vite-powered framework, theCloudflare Vite
+plugin [./wrangler-vite-plugin.txt]may be able to offer you an even simpler
+development experience.
+
+Wrangler uses a different default port for local development
+
+wrangler pages devexposes the local development server athttp://localhost:8788by
+default, whereaswrangler devexposes it athttp://localhost:8787/.
+
+You can customize the port using--port.
+
+
+BUILDS
+
+./wrangler-migrate-from-pages.txt
+
+If you are using Pages' built-in CI/CD system, you can swap this for Workers
+Builds by firstconnecting your repository to Workers Builds
+[./wrangler-builds.txt]and thendisabling automatic deployments on your Pages
+project
+[https://developers.cloudflare.com/pages/configuration/git-integration/#disable-automatic-deployments].
+
+BUILD ENVIRONMENT VARIABLES
+
+./wrangler-migrate-from-pages.txt
+
+If your build scripts read default Cloudflare Pages build environment variables,
+update them to theWorkers Builds default variables
+[./wrangler-configuration-4.txt]:
+
+PAGES BUILD VARIABLE   WORKERS BUILDS EQUIVALENT   NOTES
+CF_PAGES               WORKERS_CI                  Set to1during CI builds.
+CF_PAGES_BRANCH        WORKERS_CI_BRANCH           Branch name from the push event.
+CF_PAGES_COMMIT_SHA    WORKERS_CI_COMMIT_SHA       Full SHA-1 hash of the commit being built.
+CF_PAGES_URL           None                        Workers Builds does not inject a deployment URL at build
+                                                   time. Use acustom environment variable
+                                                   [./wrangler-configuration-4.txt]for canonical site URLs, or
+                                                   useWORKERS_CI_BUILD_UUIDto identify a build.
+
+CI/CD FEATURE MAPPING
+
+./wrangler-migrate-from-pages.txt
+
+PAGES FEATURE                                                                WORKERS BUILDS EQUIVALENT
+Deploy Hooks                                                                 Workers Builds Deploy Hooks [./wrangler-deploy-hooks.txt]
+[https://developers.cloudflare.com/pages/configuration/deploy-hooks/]
+Build watch paths                                                            Workers Builds watch paths
+[https://developers.cloudflare.com/pages/configuration/build-watch-paths/]   [./wrangler-build-watch-paths.txt]
+Monorepos                                                                    Workers Builds monorepos [./wrangler-advanced-setups.txt]
+[https://developers.cloudflare.com/pages/configuration/monorepos/]
+Build caching                                                                Workers Builds caching [./wrangler-build-caching.txt]
+[https://developers.cloudflare.com/pages/configuration/build-caching/]
+Custom branch aliases                                                        Custom domain Preview URLs [./wrangler-custom-domains-2.txt]
+[https://developers.cloudflare.com/pages/how-to/custom-branch-aliases/]
+
+
+PREVIEW ENVIRONMENT
+
+./wrangler-migrate-from-pages.txt
+
+Pages automatically creates a preview environment for each project, and can be
+independently configured.
+
+To get a similar experience in Workers:
+
+ 1. Add apreviewsblock and enableworkers.devPreview URLs in your Wrangler
+    configuration file.
+    
+    {    "name": "my-worker",    // Set this to today's date    "compatibility_date": "2026-12-09",    "main": "./worker/index.ts",    "upload_source_maps": true,    "assets": {        "directory": "./dist/client/"    },    "preview_urls": true,    "previews": {}}
+    
+    name = "my-worker"# Set this to today's datecompatibility_date = "2026-12-09"main = "./worker/index.ts"upload_source_maps = truepreview_urls = truepreviews = { }[assets]directory = "./dist/client/"
+
+ 2. Enable preview builds [./wrangler-build-branches.txt]in Workers Builds.
+
+ 3. If an existing Workers Builds project still uses the previous preview model,
+    complete theone-time switch to Worker Previews
+    [./wrangler-build-branches.txt].
+
+Optionally, you can alsoprotect these Preview URLs with Cloudflare Access
+[./wrangler-previews.txt].
+
+Note
+
+Previews support different runtime settings for preview builds and production
+builds. UsePreview settings [./wrangler-configuration-3.txt]or thepreviewsblock
+in your Wrangler configuration to point preview builds at test bindings,
+variables, secrets, and resources.
+
+For new Workers created with Workers Builds, preview builds usewrangler
+previewby default. Existing projects may need to update theirPreview command
+[./wrangler-configuration-4.txt]tonpx wrangler preview.
+
+
+HEADERS AND REDIRECTS
+
+./wrangler-migrate-from-pages.txt
+
+_headers [./wrangler-headers.txt]and_redirects [./wrangler-redirects.txt]files
+are supported natively in Workers with static assets. Ensure that, just like for
+Pages, these files are included in the static asset directory of your project.
+
+
+CACHING AND CACHE RULES
+
+./wrangler-migrate-from-pages.txt
+
+Static assets on Workers are cached automatically across Cloudflare's network.
+By default, matching assets are served without invoking your Worker script.
+
+On Pages, zone-levelCache Rules
+[https://developers.cloudflare.com/cache/how-to/cache-rules/]on a custom domain
+can cache responses from Pages Functions or anadvanced mode_worker.js
+[https://developers.cloudflare.com/pages/functions/advanced-mode/]. On Workers,
+your Worker runsbefore the zone cache [./wrangler-how-the-cache-works.txt], so
+Cache Rules do not cache the responses it generates. To cache eligible
+Worker-generated responses, enableWorkers Cache
+[./wrangler-cache-2.txt]with"cache": { "enabled": true }in Wrangler and set
+appropriateCache-Controlheaders on the responses you want to cache.
+
+Cache Rules still apply to subrequests made withfetch(). Whether your Worker's
+cache settings override those rules depends on its compatibility flags. Refer
+toHow Workers interact with Cache Rules
+[https://developers.cloudflare.com/cache/interaction-cloudflare-products/workers-cache-rules/].
+
+
+PAGES.DEV
+
+./wrangler-migrate-from-pages.txt
+
+Where previously you were offered apages.devsubdomain for your Pages project,
+you can now configure a personalizedworkers.devsubdomain for all of your Worker
+projects. You canconfigure this subdomain in the Cloudflare dashboard
+[./wrangler-workers-dev.txt], and opt-in to using it with theworkers_devoption
+[./wrangler-workers-dev.txt]in your configuration file.
+
+{	"name": "my-worker",	// Set this to today's date	"compatibility_date": "2026-12-09",	"main": "./worker/index.ts",	"upload_source_maps": true,	"workers_dev": true}
+
+name = "my-worker"# Set this to today's datecompatibility_date = "2026-12-09"main = "./worker/index.ts"upload_source_maps = trueworkers_dev = true
+
+
+CUSTOM DOMAINS
+
+./wrangler-migrate-from-pages.txt
+
+If your domain's nameservers are managed by Cloudflare, you can, like Pages,
+configure acustom domain [./wrangler-custom-domains.txt]for your Worker.
+Additionally, you can configure aroute [./wrangler-routes.txt]if you only want a
+subset of paths to be served by your Worker.
+
+Note
+
+Unlike Pages, Workers does not support any domain whose nameservers are not
+managed by Cloudflare.
+
+MIGRATE A LIVE CUSTOM DOMAIN
+
+./wrangler-migrate-from-pages.txt
+
+The dashboard cannot add a WorkersCustom Domain
+[./wrangler-custom-domains.txt]on a hostname that already has aCNAMErecord,
+including a Pages custom domain. Wrangler can replace an existing record during
+Custom Domain setup. Review the DNS change before proceeding, regardless of
+which tool you use.
+
+To move a live custom domain from Pages to Workers with minimal disruption:
+
+ 1. Deploy your Worker and verify it on its*.workers.devsubdomain or aPreview
+    URL [./wrangler-previews.txt]. Record the existing DNS record and Pages
+    custom domain settings so you can restore them if needed.
+ 2. (Optional) To test production traffic before changing DNS records, add a
+    temporaryWorker Route [./wrangler-routes.txt]matching your custom domain
+    (for example,example.com/*) while the Pages custom domain is still active.
+    Verify traffic reaches your Worker. At this stage, you can remove the route
+    to return traffic to Pages.
+ 3. For a dashboard cutover, delete the PagesCNAMEinDNS>Records, thenremove the
+    custom domain from Pages
+    [https://developers.cloudflare.com/pages/configuration/custom-domains/#delete-a-custom-domain].
+    Plan for a possible interruption between deleting the record and adding the
+    Worker Custom Domain.
+ 4. Immediately add theCustom Domain [./wrangler-custom-domains.txt]to your
+    Worker, remove the temporary Route if you created one, and verify traffic on
+    the hostname again.
+
+Keep the Pages project until you have verified the cutover. To roll back after
+the move, remove the Worker Custom Domain and restore the Pages custom domain
+and DNS configuration you recorded.
+
+
+ROLLOUT
+
+./wrangler-migrate-from-pages.txt
+
+Once you have validated the behavior of your Worker, are satisfied with the
+development workflows, and have migrated all of your production traffic, you can
+delete your Pages project in the Cloudflare dashboard or with Wrangler:
+
+npmyarnpnpm
+
+npx wrangler pages project delete
+
+yarn wrangler pages project delete
+
+pnpm wrangler pages project delete
+
+
+MIGRATE YOUR PROJECT USING AN AI CODING ASSISTANT
+
+./wrangler-migrate-from-pages.txt
+
+You can add the followingmigration prompt
+[https://developers.cloudflare.com/workers/prompts/pages-to-workers.txt]in your
+coding assistant (for example, Claude Code or Cursor) to help migrate your
+project to Workers:
+
+https://developers.cloudflare.com/workers/prompts/pages-to-workers.txt
+
+You can also connect theCloudflare documentation MCP server
+[https://developers.cloudflare.com/agents/model-context-protocol/cloudflare/servers-for-cloudflare/](https://docs.mcp.cloudflare.com/mcp)
+in your coding assistant so your agent has up-to-date context when migrating
+from Pages to Workers.
+
+
+COMPATIBILITY MATRIX
+
+./wrangler-migrate-from-pages.txt
+
+This compatibility matrix compares the features of Workers and Pages. Unless
+otherwise stated, what works in Pages works in Workers, and what works in
+Workers works in Pages. Think something is missing from this list?Open a pull
+request↗︎
+[https://github.com/cloudflare/cloudflare-docs/edit/production/src/content/docs/workers/static-assets/migration-guides/migrate-from-pages.mdx]orcreate
+a GitHub issue↗︎ [https://github.com/cloudflare/cloudflare-docs/issues/new].
+
+Legend
+✅: Supported
+🟡: Unsupported, workaround available
+❌: Unsupported
+
+                                                                                                           WORKERS                                   PAGES
+Writing, Testing, and Deploying Code                                                                                                                 
+Cloudflare Vite plugin [./wrangler-vite-plugin.txt]                                                        ✅                                         ❌
+Rollbacks [./wrangler-rollbacks.txt]                                                                       ✅                                         ✅
+Gradual Deployments                                                                                        ✅                                         ❌
+[./wrangler-versions-and-deployments.txt]
+Preview URLs [./wrangler-previews.txt]                                                                     ✅                                         ✅
+Testing tools [./wrangler-testing.txt]                                                                     ✅                                         ✅
+Local Development [./wrangler-local-development.txt]                                                       ✅                                         ✅
+Remote Development (--remote) [./wrangler-commands-2.txt]                                                  ✅                                         ❌
+Quick Editor in Dashboard↗︎                                                                                ✅                                         ❌
+[https://blog.cloudflare.com/improved-quick-edit]
+Static Assets                                                                                                                                        
+Early Hints                                                                                                🟡1 [./wrangler-migrate-from-pages.txt]   ✅
+[https://developers.cloudflare.com/pages/configuration/early-hints/]
+Custom HTTP headers for static assets                                                                      ✅                                         ✅
+[./wrangler-headers.txt]
+Middleware [./wrangler-binding.txt]                                                                        ✅2 [./wrangler-migrate-from-pages.txt]    ✅
+Redirects [./wrangler-redirects.txt]                                                                       ✅                                         ✅
+Smart Placement [./wrangler-placement.txt]                                                                 ✅                                         ✅
+Serve assets on a path                                                                                     ✅                                         ❌
+[./wrangler-serving-a-subdirectory.txt]
+Observability                                                                                                                                        
+Workers Logs [./wrangler-observability.txt]                                                                ✅                                         ❌
+Logpush [./wrangler-logpush.txt]                                                                           ✅                                         ❌
+Tail Workers [./wrangler-tail-workers.txt]                                                                 ✅                                         ❌
+Real-time logs [./wrangler-real-time-logs.txt]                                                             ✅                                         ✅
+Source Maps [./wrangler-source-maps.txt]                                                                   ✅                                         ✅3 [./wrangler-migrate-from-pages.txt]
+Runtime APIs & Compute Models                                                                                                                        
+Node.js Compatibility Mode [./wrangler-nodejs.txt]                                                         ✅                                         ✅
+Durable Objects [./wrangler-api.txt]                                                                       ✅                                         🟡4 [./wrangler-migrate-from-pages.txt]
+Workflows [./wrangler-workflows.txt]                                                                       ✅                                         🟡5 [./wrangler-migrate-from-pages.txt]
+Containers [https://developers.cloudflare.com/containers/]                                                 ✅                                         ❌
+Cron Triggers [./wrangler-cron-triggers.txt]                                                               ✅                                         ❌
+Bindings                                                                                                                                             
+AI [./wrangler-workers-wrangler.txt]                                                                       ✅                                         ✅
+Analytics Engine [./wrangler-analytics-engine.txt]                                                         ✅                                         ✅
+Assets [./wrangler-binding.txt]                                                                            ✅                                         ✅
+Browser Run [./wrangler-browser-run.txt]                                                                   ✅                                         ✅
+D1 [./wrangler-worker-api.txt]                                                                             ✅                                         ✅
+Email Workers                                                                                              ✅                                         ❌
+[https://developers.cloudflare.com/email-service/api/send-emails/workers-api/]
+Environment Variables                                                                                      ✅                                         ✅
+[./wrangler-environment-variables-2.txt]
+Hyperdrive [./wrangler-hyperdrive.txt]                                                                     ✅                                         ✅
+Image Resizing [./wrangler-binding-2.txt]                                                                  ✅                                         ❌
+KV [https://developers.cloudflare.com/kv/]                                                                 ✅                                         ✅
+mTLS [./wrangler-mtls.txt]                                                                                 ✅                                         ✅
+Queue Producers                                                                                            ✅                                         ✅
+[https://developers.cloudflare.com/queues/configuration/configure-queues/#producer-worker-configuration]
+Queue Consumers                                                                                            ✅                                         ❌
+[https://developers.cloudflare.com/queues/configuration/configure-queues/#consumer-worker-configuration]
+R2 [https://developers.cloudflare.com/r2/]                                                                 ✅                                         ✅
+Rate Limiting [./wrangler-rate-limit.txt]                                                                  ✅                                         ❌
+Secrets [./wrangler-secrets.txt]                                                                           ✅                                         ✅
+Secrets Store                                                                                              ✅                                         ❌
+[https://developers.cloudflare.com/secrets-store/]
+Service bindings [./wrangler-service-bindings.txt]                                                         ✅                                         ✅
+Vectorize                                                                                                  ✅                                         ✅
+[https://developers.cloudflare.com/vectorize/get-started/intro/#3-bind-your-worker-to-your-index]
+Builds (CI/CD)                                                                                                                                       
+Monorepos [./wrangler-advanced-setups.txt]                                                                 ✅                                         ✅
+Build Watch Paths [./wrangler-build-watch-paths.txt]                                                       ✅                                         ✅
+Build Caching [./wrangler-build-caching.txt]                                                               ✅                                         ✅
+Deploy Hooks [./wrangler-deploy-hooks.txt]                                                                 ✅                                         ✅
+Branch Deploy Controls                                                                                     🟡6 [./wrangler-migrate-from-pages.txt]   ✅
+[https://developers.cloudflare.com/pages/configuration/branch-build-controls/]
+Custom Branch Aliases                                                                                      ✅7 [./wrangler-migrate-from-pages.txt]    ✅
+[https://developers.cloudflare.com/pages/how-to/custom-branch-aliases/]
+Pages Functions                                                                                                                                      
+File-based Routing                                                                                         🟡8 [./wrangler-migrate-from-pages.txt]   ✅
+[https://developers.cloudflare.com/pages/functions/routing/]
+Pages Plugins                                                                                              🟡9 [./wrangler-migrate-from-pages.txt]   ✅
+[https://developers.cloudflare.com/pages/functions/plugins/]
+Domain Configuration                                                                                                                                 
+Custom domains [./wrangler-custom-domains.txt]                                                             ✅                                         ✅
+Custom subdomains [./wrangler-custom-domains.txt]                                                          ✅                                         ✅
+Custom domains outside Cloudflare zones                                                                    ❌                                         ✅
+[https://developers.cloudflare.com/pages/configuration/custom-domains/#add-a-custom-cname-record]
+Non-root routes [./wrangler-routes.txt]                                                                    ✅                                         ❌
+
+
+FOOTNOTES
+
+./wrangler-migrate-from-pages.txt
+
+ 1. Workers can use Early Hints when the zone setting is turned on. Your Worker
+    must send the appropriateLinkheaders. For more information, refer to the103
+    Early Hints
+    [https://developers.cloudflare.com/workers/examples/103-early-hints/]example.↩
+    [./wrangler-migrate-from-pages.txt]
+
+ 2. Therun_worker_first [./wrangler-binding.txt]option controls whether your
+    Worker script runs before static assets. With an array of patterns, a
+    request that matches none of the patterns can still invoke the script if no
+    asset matches andnot_found_handlingdoes not serve a fallback. Requests
+    routed to the Worker script are billed as normal Worker invocations.↩
+    [./wrangler-migrate-from-pages.txt]
+
+ 3. Pages Functions source maps
+    [https://developers.cloudflare.com/pages/functions/source-maps/]require
+    explicit opt-in (upload_source_maps: trueor--upload-source-maps) and only
+    apply to real-time logs.Workers source maps
+    [./wrangler-source-maps.txt]upload by default starting in Wrangler 4.150.0.
+    On earlier versions, setupload_source_maps: trueto opt in. Workers also
+    supports source maps for Tail Workers andWorkers Issues
+    [./wrangler-issues.txt].↩ [./wrangler-migrate-from-pages.txt]
+
+ 4. Touse Durable Objects with your Cloudflare Pages project
+    [https://developers.cloudflare.com/pages/functions/bindings/#durable-objects],
+    you must create a separate Worker with a Durable Object and then declare a
+    binding to it in both your Production and Preview environments. Using
+    Durable Objects with Workers is simpler and recommended.↩
+    [./wrangler-migrate-from-pages.txt]
+
+ 5. Tocall Workflows from Pages
+    [https://developers.cloudflare.com/workflows/build/call-workflows-from-pages/],
+    you must deploy your Workflow in a separate Worker and invoke it via a
+    Service Binding orfetch(). Defining Workflows directly inside a Static
+    Assets Worker is simpler and recommended.↩
+    [./wrangler-migrate-from-pages.txt]
+
+ 6. Workers Builds supports enablingpreview builds
+    [./wrangler-build-branches.txt], though it does not have the same level of
+    configurability as Pages.↩ [./wrangler-migrate-from-pages.txt]
+
+ 7. Usecustom domain Preview URLs [./wrangler-custom-domains-2.txt]to serve
+    branch Previews on your own domain. Unlike Pages, where you can point any
+    hostname at a branch, Workers serves each Preview
+    at<preview-name>.<your-domain>, and the Preview name defaults to the branch
+    name. Cloudflare creates a wildcard DNS record and certificate for the
+    domain you choose.↩ [./wrangler-migrate-from-pages.txt]
+
+ 8. Workerssupports popular frameworks
+    [https://developers.cloudflare.com/workers/framework-guides/], many of which
+    implement file-based routing. Additionally, you can use Wrangler tocompile
+    your folder offunctions/ [./wrangler-migrate-from-pages.txt]into a Worker to
+    help ease the migration from Pages to Workers.↩
+    [./wrangler-migrate-from-pages.txt]
+
+ 9. As with file-based routing, Wrangler cancompile your Pages Functions into a
+    Worker [./wrangler-migrate-from-pages.txt]. Or if you are starting from
+    scratch, everything that is possible with Pages Functions can also be
+    achieved by adding code to your Worker or by using framework-specific
+    plugins for relevant third-party tools.↩ [./wrangler-migrate-from-pages.txt]
+
+PreviousStatic site or SPA [./wrangler-static-site.txt]NextMigrate from Firebase
+Hosting to Workers [./wrangler-firebase-to-workers.txt]
+
+Was this helpful?
+
+YesNo
+Edit page
+[https://github.com/cloudflare/cloudflare-docs/edit/production/src/content/docs/workers/static-assets/migration-guides/migrate-from-pages.mdx]Report
+issue [https://github.com/cloudflare/cloudflare-docs/issues/new/choose]

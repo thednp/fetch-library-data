@@ -1,0 +1,329 @@
+1. ArkType [./arktype-setup.txt]
+ 2. Validation
+
+
+TRAVERSAL API
+
+Copy page
+View as Markdown/docs/traversal-api.md
+[https://arktype.io/docs/traversal-api.md]Open in Claudeask about this page
+[https://claude.ai/new?q=Read+https%3A%2F%2Farktype.io%2Fdocs%2Ftraversal-api.md%2C+I+want+to+ask+questions+about+it.]Open
+in ChatGPTask about this page
+[https://chatgpt.com/?prompt=Read+https%3A%2F%2Farktype.io%2Fdocs%2Ftraversal-api.md%2C+I+want+to+ask+questions+about+it.&hints=search]Open
+in Cursoradd as context
+[https://cursor.com/link/prompt?text=Read+https%3A%2F%2Farktype.io%2Fdocs%2Ftraversal-api.md%2C+I+want+to+ask+questions+about+it.]
+
+The ctx argument that narrow and pipe functions receive for reading the current
+path and reporting errors.
+
+Functions you pass to.narrow [./arktype-expressions.txt]and.pipe
+[./arktype-expressions.txt]receive actxas their second argument. Use it to
+report errors that read like ArkType's own:
+
+copied
+
+constconst PowerOfTwo: Type<number>PowerOfTwo = type("number").narrow(	(n, ctx) => Number.isInteger(Math.log2(n)) || ctx.mustBe("a power of 2"))// ArkErrors: must be a power of 2PowerOfTwo(6)
+
+A narrow returnsctx.mustBe(...)orctx.reject(...), which add an error and
+returnfalse. A morph returnsctx.error(...), which adds an error and returns it:
+
+copied
+
+constconst prices: Map<string, number>prices = new Map([	["apple", 1.25],	["pear", 0.75]])constconst priceOf: Type<(In: string) => Out<number>>priceOf = type("string").pipe(	(name, ctx) =>const prices: Map<string, number>prices.get(name) ?? ctx.error("a product we sell"))// ArkErrors: must be a product we sellpriceOf("kiwi")
+
+rejecttakes theparts of an error
+[./arktype-configuration.txt]:expectedandactual, or amessagethat replaces the
+whole sentence. It doesn't take a string, which would read as a sentence but say
+what the value must be: pass that tomustBe.errortakes either, its string being
+what the value must be.relativePathreports it below the value being checked,
+wherepathwould replace its whole path from the root of the data:
+
+copied
+
+const
+                  
+
+const Range: Type<{    start: number;    end: number;}>
+Range=type({start:"number",end:"number"}).narrow((range,ctx)=>range.start<=range.end||ctx.reject({expected:"at least start",actual:`${range.end}`,relativePath:["end"]}))// ArkErrors: end must be at least start (was 1)Range({start:2,end:1})const
+                  
+
+const Booking: Type<{    stay: {        start: number;        end: number;    };}>
+Booking=type({stay:
+                  
+
+const Range: Type<{    start: number;    end: number;}>
+Range}).narrow((booking,ctx)=>booking.stay.end-booking.stay.start<=30||ctx.reject({message:"Book 30 nights or fewer",relativePath:["stay"]}))// ArkErrors: stay: Book 30 nights or fewerBooking({stay:{start:1,end:60}})
+
+To write a check outside the call, typectxwithTraversal:
+
+copied
+
+import { type, type Traversal } from "arktype"const isPowerOfTwo = (n: number, ctx: Traversal) =>	Number.isInteger(Math.log2(n)) || ctx.mustBe("a power of 2")constconst PowerOfTwo: Type<number>PowerOfTwo = type("number").narrow(isPowerOfTwo)
+
+
+CONTEXT
+
+A check that depends on something the caller has, like a form's saved values,
+reads it asctx.context. Bind it with.withContext, so the Type stays defined once
+and can beprecompiled [./arktype-precompile.txt], instead of being created again
+for each value it closes over. Declare its shape onArkEnv:
+
+copied
+
+import { type } from "arktype"declare module "arktype" {	interface ArkEnv {		context(): { savedStreet?: string }	}}// a street saved under older rules stays valid until it's editedconstconst Street: Type<string>Street = type("string").narrow(	(s, ctx) =>		s === ctx.context?.savedStreet ||		s.length > 3 ||		ctx.mustBe("a full street"))const
+                  
+
+const Address: Type<{    street: string;    city: string;}>
+Address=type({street:constStreet:Type<string>Street,city:"string"})// ArkErrors: street must be a full streetAddress({street:"Elm",city:"Springfield"})// { street: "Elm", city: "Springfield" }
+                  
+
+const Address: Type<{    street: string;    city: string;}>
+Address.withContext({savedStreet:"Elm"})({street:"Elm",city:"Springfield"})
+
+.withContextcreates no Type. It returns a validator
+withassert,allowsand~standard, which is a Standard Schema a form library can
+take as is. Every narrow and morph the call reaches reads the same context, at
+any depth, and it'sundefinedin a call without one. A Standard Schema caller can
+also pass it without binding, asT["~standard"].validate(data, { libraryOptions:
+{ context } }).
+
+
+MEMBERS
+
+
+.PATH [./arktype-traversal-api.txt]
+
+traversal
+
+the path being validated or morphed
+
+ * array indices represented as numbers
+ * warningmutated during traversal - usepath.slice(0)to snapshot
+ * usepropString [./arktype-traversal-api.txt]for a stringified version
+
+
+.ROOT [./arktype-traversal-api.txt]
+
+traversal
+
+the original value being traversed
+
+
+.CONFIG [./arktype-traversal-api.txt]
+
+traversal
+
+configuration for this traversal
+
+ * options can affect traversal results and error messages
+ * defaults < global config < scope config
+ * does not include options configured on individual types
+
+
+.CONTEXT [./arktype-traversal-api.txt]
+
+traversal
+
+the context this validation was called with
+
+ * the same object at every path, for predicates and morphs to read
+ * undefinedwhen a call passes none
+ * typed as declared onArkEnv:interface ArkEnv { context(): {...} }
+
+
+.HASERROR() [./arktype-traversal-api.txt]
+
+traversal
+
+whethercurrentBranch(or the traversal root, outside a union) has one or more
+errors
+
+
+.ERRORS [./arktype-traversal-api.txt]
+
+traversal
+
+ArkErrors [./arktype-errors.txt]that will be part of this traversal's finalized
+result
+
+ * will always be empty for a valid traversal
+
+
+.DATA [./arktype-traversal-api.txt]
+
+traversal
+
+the data being validated or morphed
+
+ * the value atpath [./arktype-traversal-api.txt], as transformed by any morphs
+   that have already run
+
+
+.PROPSTRING [./arktype-traversal-api.txt]
+
+traversal
+
+a string representingpath [./arktype-traversal-api.txt]
+
+ * uses.accesswhere allowed by JS
+   [https://developer.mozilla.org/en-US/docs/Web/JavaScript/Reference/Operators/Property_accessors#dot_notation],
+   falling back to[indexAccess]
+
+example copied
+
+const path = ["key1", Symbol("key2"), "key3", 4, "~key5"]constconst propString: "key1[Symbol(key2)].key3[4][\"~key5\"]"propString = 'key1[Symbol(key2)].key3[4]["~key5"]'
+
+
+.REJECT(INPUT) [./arktype-traversal-api.txt]
+
+traversal
+
+add anArkError [./arktype-errors.txt]and returnfalse
+
+ * useful for predicates like.narrow
+ * { message: "Enter a valid email" }is the whole sentence an issue says
+ * to say what the value must be, asmust be even, pass"even"tomustBe
+   [./arktype-traversal-api.txt]
+
+
+.MUSTBE(EXPECTED) [./arktype-traversal-api.txt]
+
+traversal
+
+add anArkError [./arktype-errors.txt]from a description and returnfalse
+
+ * useful for predicates like.narrow
+ * equivalent toreject [./arktype-traversal-api.txt]({ expected })
+
+
+.ERROR(INPUT) [./arktype-traversal-api.txt]
+
+traversal
+
+add and return anArkError [./arktype-errors.txt]
+
+ * useful for morphs like.pipe
+ * warninga string is what the value must be:error("valid JSON")readsmust be
+   valid JSON, so pass a sentence as{ message }
+
+
+.PATH [./arktype-traversal-api.txt]
+
+traversal
+
+the path being validated or morphed
+
+ * array indices represented as numbers
+ * warningmutated during traversal - usepath.slice(0)to snapshot
+ * usepropString [./arktype-traversal-api.txt]for a stringified version
+
+
+.ROOT [./arktype-traversal-api.txt]
+
+traversal
+
+the original value being traversed
+
+
+.CONFIG [./arktype-traversal-api.txt]
+
+traversal
+
+configuration for this traversal
+
+ * options can affect traversal results and error messages
+ * defaults < global config < scope config
+ * does not include options configured on individual types
+
+
+.CONTEXT [./arktype-traversal-api.txt]
+
+traversal
+
+the context this validation was called with
+
+ * the same object at every path, for predicates and morphs to read
+ * undefinedwhen a call passes none
+ * typed as declared onArkEnv:interface ArkEnv { context(): {...} }
+
+
+.HASERROR() [./arktype-traversal-api.txt]
+
+traversal
+
+whethercurrentBranch(or the traversal root, outside a union) has one or more
+errors
+
+
+.ERRORS [./arktype-traversal-api.txt]
+
+traversal
+
+ArkErrors [./arktype-errors.txt]that will be part of this traversal's finalized
+result
+
+ * will always be empty for a valid traversal
+
+
+.DATA [./arktype-traversal-api.txt]
+
+traversal
+
+the data being validated or morphed
+
+ * the value atpath [./arktype-traversal-api.txt], as transformed by any morphs
+   that have already run
+
+
+.PROPSTRING [./arktype-traversal-api.txt]
+
+traversal
+
+a string representingpath [./arktype-traversal-api.txt]
+
+ * uses.accesswhere allowed by JS
+   [https://developer.mozilla.org/en-US/docs/Web/JavaScript/Reference/Operators/Property_accessors#dot_notation],
+   falling back to[indexAccess]
+
+example copied
+
+const path = ["key1", Symbol("key2"), "key3", 4, "~key5"]constconst propString: "key1[Symbol(key2)].key3[4][\"~key5\"]"propString = 'key1[Symbol(key2)].key3[4]["~key5"]'
+
+
+.REJECT(INPUT) [./arktype-traversal-api.txt]
+
+traversal
+
+add anArkError [./arktype-errors.txt]and returnfalse
+
+ * useful for predicates like.narrow
+ * { message: "Enter a valid email" }is the whole sentence an issue says
+ * to say what the value must be, asmust be even, pass"even"tomustBe
+   [./arktype-traversal-api.txt]
+
+
+.MUSTBE(EXPECTED) [./arktype-traversal-api.txt]
+
+traversal
+
+add anArkError [./arktype-errors.txt]from a description and returnfalse
+
+ * useful for predicates like.narrow
+ * equivalent toreject [./arktype-traversal-api.txt]({ expected })
+
+
+.ERROR(INPUT) [./arktype-traversal-api.txt]
+
+traversal
+
+add and return anArkError [./arktype-errors.txt]
+
+ * useful for morphs like.pipe
+ * warninga string is what the value must be:error("valid JSON")readsmust be
+   valid JSON, so pass a sentence as{ message }
+
+PreviousErrors [./arktype-errors.txt]NextConfiguration
+[./arktype-configuration.txt]
+Edit this page on GitHub
+[https://github.com/arktypeio/arktype/edit/main/ark/docs/content/docs/(arktype)/traversal-api.mdx]View
+as Markdown [https://arktype.io/docs/traversal-api.md]UpdatedNov 25, 2026

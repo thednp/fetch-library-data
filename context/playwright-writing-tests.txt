@@ -1,0 +1,357 @@
+* 
+ * Getting Started
+ * Writing tests
+
+On this page
+
+
+WRITING TESTS
+
+
+INTRODUCTION ./playwright-writing-tests.txt
+
+Playwright tests are simple: theyperform actionsandassert the stateagainst
+expectations.
+
+Playwright automatically waits foractionability
+[./playwright-actionability.txt]checks to pass before performing each action.
+You don't need to add manual waits or deal with race conditions. Playwright
+assertions are designed to describe expectations that will eventually be met,
+eliminating flaky timeouts and racy checks.
+
+You will learn
+
+ * How to write the first test [./playwright-writing-tests.txt]
+ * How to perform actions [./playwright-writing-tests.txt]
+ * How to use assertions [./playwright-writing-tests.txt]
+ * How tests run in isolation [./playwright-writing-tests.txt]
+ * How to use test hooks [./playwright-writing-tests.txt]
+
+
+FIRST TEST ./playwright-writing-tests.txt
+
+Take a look at the following example to see how to write a test.
+
+tests/example.spec.ts
+
+
+                    
+import{ test, expect }from'@playwright/test';
+
+                    
+
+
+                    
+test('has title',async({ page })=>{
+
+                    
+await page.goto('https://playwright.dev/');
+
+                    
+
+
+                    
+// Expect a title "to contain" a substring.
+
+                    
+awaitexpect(page).toHaveTitle(/Playwright/);
+
+                    
+});
+
+                    
+
+
+                    
+test('get started link',async({ page })=>{
+
+                    
+await page.goto('https://playwright.dev/');
+
+                    
+
+
+                    
+// Click the get started link.
+
+                    
+await page.getByRole('link',{name:'Get started'}).click();
+
+                    
+
+
+                    
+// Expects page to have a heading with the name of Installation.
+
+                    
+awaitexpect(page.getByRole('heading',{name:'Installation'})).toBeVisible();
+
+                    
+});
+
+
+
+note
+
+Add// @ts-checkat the start of each test file when using JavaScript in VS Code
+to get automatic type checking.
+
+
+ACTIONS ./playwright-writing-tests.txt
+
+
+NAVIGATION ./playwright-writing-tests.txt
+
+Most tests start by navigating to a URL. After that, the test interacts with
+page elements.
+
+
+                    
+await page.goto('https://playwright.dev/');
+
+
+
+Playwright waits for the page to reach the load state before continuing. Learn
+more aboutpage.goto()
+[https://playwright.dev/docs/api/class-page#page-goto]options.
+
+
+INTERACTIONS ./playwright-writing-tests.txt
+
+Performing actions starts with locating elements. Playwright usesLocators API
+[./playwright-locators.txt]for that. Locators represent a way to find element(s)
+on the page at any moment. Learn more about thedifferent types
+[./playwright-locators.txt]of locators available.
+
+Playwright waits for the element to beactionable
+[./playwright-actionability.txt]before performing the action, so you don't need
+to wait for it to become available.
+
+
+                    
+// Create a locator.
+
+                    
+const getStarted = page.getByRole('link',{name:'Get started'});
+
+                    
+
+
+                    
+// Click it.
+
+                    
+await getStarted.click();
+
+
+
+In most cases, it'll be written in one line:
+
+
+                    
+await page.getByRole('link',{name:'Get started'}).click();
+
+
+
+
+BASIC ACTIONS ./playwright-writing-tests.txt
+
+Here are the most popular Playwright actions. For the complete list, check
+theLocator API [https://playwright.dev/docs/api/class-locator]section.
+
+ACTION   DESCRIPTION LOCATOR.CHECK()
+         [https://playwright.dev/docs/api/class-locator#locator-check]
+         CHECK THE INPUT CHECKBOX LOCATOR.CLICK()
+         [https://playwright.dev/docs/api/class-locator#locator-click]
+         CLICK THE ELEMENT LOCATOR.UNCHECK()
+         [https://playwright.dev/docs/api/class-locator#locator-uncheck]
+         UNCHECK THE INPUT CHECKBOX LOCATOR.HOVER()
+         [https://playwright.dev/docs/api/class-locator#locator-hover]
+         HOVER MOUSE OVER THE ELEMENT LOCATOR.FILL()
+         [https://playwright.dev/docs/api/class-locator#locator-fill]
+         FILL THE FORM FIELD, INPUT TEXT LOCATOR.FOCUS()
+         [https://playwright.dev/docs/api/class-locator#locator-focus]
+         FOCUS THE ELEMENT LOCATOR.PRESS()
+         [https://playwright.dev/docs/api/class-locator#locator-press]
+         PRESS SINGLE KEY LOCATOR.SETINPUTFILES()
+         [https://playwright.dev/docs/api/class-locator#locator-set-input-files]
+         PICK FILES TO UPLOAD LOCATOR.SELECTOPTION()
+         [https://playwright.dev/docs/api/class-locator#locator-select-option]
+         SELECT OPTION IN THE DROP DOWN
+
+
+ASSERTIONS ./playwright-writing-tests.txt
+
+Playwright includestest assertions [./playwright-test-assertions.txt]in the form
+ofexpectfunction. To make an assertion, callexpect(value)and choose a matcher
+that reflects the expectation.
+
+Playwright includes async matchers that wait until the expected condition is
+met. Using these matchers makes tests non-flaky and resilient. For example, this
+code waits until the page gets the title containing "Playwright":
+
+
+                    
+awaitexpect(page).toHaveTitle(/Playwright/);
+
+
+
+Here are the most popular async assertions. For the complete list, seeassertions
+guide [./playwright-test-assertions.txt]:
+
+ASSERTION   DESCRIPTION EXPECT(LOCATOR).TOBECHECKED()
+            [https://playwright.dev/docs/api/class-locatorassertions#locator-assertions-to-be-checked]
+            CHECKBOX IS CHECKED EXPECT(LOCATOR).TOBEENABLED()
+            [https://playwright.dev/docs/api/class-locatorassertions#locator-assertions-to-be-enabled]
+            CONTROL IS ENABLED EXPECT(LOCATOR).TOBEVISIBLE()
+            [https://playwright.dev/docs/api/class-locatorassertions#locator-assertions-to-be-visible]
+            ELEMENT IS VISIBLE EXPECT(LOCATOR).TOCONTAINTEXT()
+            [https://playwright.dev/docs/api/class-locatorassertions#locator-assertions-to-contain-text]
+            ELEMENT CONTAINS TEXT EXPECT(LOCATOR).TOHAVEATTRIBUTE()
+            [https://playwright.dev/docs/api/class-locatorassertions#locator-assertions-to-have-attribute]
+            ELEMENT HAS ATTRIBUTE EXPECT(LOCATOR).TOHAVECOUNT()
+            [https://playwright.dev/docs/api/class-locatorassertions#locator-assertions-to-have-count]
+            LIST OF ELEMENTS HAS GIVEN LENGTH
+            EXPECT(LOCATOR).TOHAVETEXT()
+            [https://playwright.dev/docs/api/class-locatorassertions#locator-assertions-to-have-text]
+            ELEMENT MATCHES TEXT EXPECT(LOCATOR).TOHAVEVALUE()
+            [https://playwright.dev/docs/api/class-locatorassertions#locator-assertions-to-have-value]
+            INPUT ELEMENT HAS VALUE EXPECT(PAGE).TOHAVETITLE()
+            [https://playwright.dev/docs/api/class-pageassertions#page-assertions-to-have-title]
+            PAGE HAS TITLE EXPECT(PAGE).TOHAVEURL()
+            [https://playwright.dev/docs/api/class-pageassertions#page-assertions-to-have-url]
+            PAGE HAS URL
+
+Playwright also includes generic matchers liketoEqual,toContain,toBeTruthythat
+can be used to assert any conditions. These assertions do not use
+theawaitkeyword as they perform immediate synchronous checks on already
+available values.
+
+
+                    
+expect(success).toBeTruthy();
+
+
+
+
+TEST ISOLATION ./playwright-writing-tests.txt
+
+Playwright Test is based on the concept oftest fixtures
+[./playwright-test-fixtures.txt]such as thebuilt in page fixture
+[./playwright-test-fixtures.txt], which is passed into your test. Pages
+areisolated between tests due to the Browser Context
+[./playwright-browser-contexts.txt], which is equivalent to a brand new browser
+profile. Every test gets a fresh environment, even when multiple tests run in a
+single browser.
+
+tests/example.spec.ts
+
+
+                    
+import{ test }from'@playwright/test';
+
+                    
+
+
+                    
+test('example test',async({ page })=>{
+
+                    
+// "page" belongs to an isolated BrowserContext, created for this specific test.
+
+                    
+});
+
+                    
+
+
+                    
+test('another test',async({ page })=>{
+
+                    
+// "page" in this second test is completely isolated from the first test.
+
+                    
+});
+
+
+
+
+USING TEST HOOKS ./playwright-writing-tests.txt
+
+You can use varioustest hooks [https://playwright.dev/docs/api/class-test]such
+astest.describeto declare a group of tests
+andtest.beforeEachandtest.afterEachwhich are executed before/after each test.
+Other hooks include thetest.beforeAllandtest.afterAllwhich are executed once per
+worker before/after all tests.
+
+tests/example.spec.ts
+
+
+                    
+import{ test, expect }from'@playwright/test';
+
+                    
+
+
+                    
+test.describe('navigation',()=>{
+
+                    
+  test.beforeEach(async({ page })=>{
+
+                    
+// Go to the starting url before each test.
+
+                    
+await page.goto('https://playwright.dev/');
+
+                    
+});
+
+                    
+
+
+                    
+test('main navigation',async({ page })=>{
+
+                    
+// Assertions use the expect API.
+
+                    
+awaitexpect(page).toHaveURL('https://playwright.dev/');
+
+                    
+});
+
+                    
+});
+
+
+
+
+WHAT'S NEXT ./playwright-writing-tests.txt
+
+ * Run single test, multiple tests, headed mode [./playwright-running-tests.txt]
+ * Generate tests with Codegen [./playwright-codegen-intro.txt]
+ * See a trace of your tests [./playwright-trace-viewer-intro.txt]
+ * Explore UI Mode [./playwright-test-ui-mode.txt]
+ * Run tests on CI with GitHub Actions [./playwright-ci-intro.txt]
+
+Previous
+Installation
+[./playwright-intro.txt]
+Next
+Generating tests
+[./playwright-codegen-intro.txt]
+ * Introduction [./playwright-writing-tests.txt]
+ * First test [./playwright-writing-tests.txt]
+ * Actions [./playwright-writing-tests.txt]
+   * Navigation [./playwright-writing-tests.txt]
+   * Interactions [./playwright-writing-tests.txt]
+   * Basic actions [./playwright-writing-tests.txt]
+
+Assertions [./playwright-writing-tests.txt]
+* Test Isolation [./playwright-writing-tests.txt]
+* Using Test Hooks [./playwright-writing-tests.txt]
+What's Next [./playwright-writing-tests.txt]

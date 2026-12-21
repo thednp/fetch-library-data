@@ -1,0 +1,55 @@
+1. Home [./wrangler-index.txt]
+ 2. /Workers [./wrangler-workers.txt]
+ 3. / …
+    Runtime APIs [./wrangler-runtime-apis.txt]
+ 4. /Node.js compatibility [./wrangler-nodejs.txt]
+ 5. /url
+
+
+URL
+
+Last updatedApr 23, 2026Copy as MarkdownView as Markdown [index.md]Agent setup
+[./wrangler-agent-setup.txt]
+OverviewdomainToASCIIdomainToUnicode
+
+
+Note
+
+For compatibility dates of2026-08-04or later, Workers enables
+bothnodejs_compatandnodejs_compat_v2by default. These flags are not used for
+these compatibility dates. Existing projects do not need to remove them when
+updating their compatibility date. For earlier dates, addnodejs_compatto
+yourWrangler configuration file [./wrangler-configuration-8.txt]to opt in. For
+instructions to turn off Node.js compatibility, refer to theNode.js
+compatibility flag [./wrangler-compatibility-flags.txt].
+
+
+DOMAINTOASCII
+
+./wrangler-url.txt
+
+Returns the Punycode ASCII serialization of the domain. If domain is an invalid
+domain, the empty string is returned.
+
+import { domainToASCII } from "node:url";console.log(domainToASCII("español.com"));// Prints xn--espaol-zwa.comconsole.log(domainToASCII("中文.com"));// Prints xn--fiq228c.comconsole.log(domainToASCII("xn--iñvalid.com"));// Prints an empty string
+
+
+DOMAINTOUNICODE
+
+./wrangler-url.txt
+
+Returns the Unicode serialization of the domain. If domain is an invalid domain,
+the empty string is returned.
+
+It performs the inverse operation todomainToASCII().
+
+import { domainToUnicode } from "node:url";console.log(domainToUnicode("xn--espaol-zwa.com"));// Prints español.comconsole.log(domainToUnicode("xn--fiq228c.com"));// Prints 中文.comconsole.log(domainToUnicode("xn--iñvalid.com"));// Prints an empty string
+
+Previoustls [./wrangler-tls.txt]Nextutil [./wrangler-util.txt]
+
+Was this helpful?
+
+YesNo
+Edit page
+[https://github.com/cloudflare/cloudflare-docs/edit/production/src/content/docs/workers/runtime-apis/nodejs/url.mdx]Report
+issue [https://github.com/cloudflare/cloudflare-docs/issues/new/choose]

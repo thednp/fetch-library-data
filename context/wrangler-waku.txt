@@ -1,0 +1,180 @@
+1. Home [./wrangler-index.txt]
+ 2. /Workers [./wrangler-workers.txt]
+ 3. / …
+    Framework guidesWeb applications
+ 4. /More guides...
+ 5. /Waku
+
+
+WAKU
+
+Last updatedAug 25, 2026Copy as MarkdownView as Markdown [index.md]Agent setup
+[./wrangler-agent-setup.txt]
+Overview1. Set up a new project2. Develop locally3. Deploy your
+projectBindingsStatic assets
+
+
+In this guide, you will create a newWaku↗︎ [https://waku.gg/]application and
+deploy to Cloudflare Workers (with the newWorkers Assets
+[./wrangler-static-assets.txt]). Waku is a minimal React framework built
+forReact 19↗︎ [https://react.dev/blog/2024/12/05/react-19]andReact Server
+Components↗︎ [https://react.dev/reference/rsc/server-components]. The use of
+Server Components is completely optional. It can be configured to run Server
+Components during build and output static HTML or it can be configured to run
+with dynamic React server rendering. It is built on top ofHono↗︎
+[https://hono.dev/]andVite↗︎ [https://vite.dev/].
+
+Already have a Waku project?
+
+Runwrangler deployin a project without a Wrangler configuration file and
+Wrangler will automatically detect Waku, generate the necessary configuration,
+and deploy your project.
+
+npmyarnpnpm
+
+npx wrangler deploy
+
+yarn wrangler deploy
+
+pnpm wrangler deploy
+
+Learn more aboutautomatic project configuration
+[./wrangler-automatic-configuration.txt].
+
+WakuDetected
+
+Generated configuration
+wrangler.jsonc
+main:dist/worker.js
+wrangler.jsonc
+assets:directory: dist/public
+wrangler.jsonc
+compatibility_flags:nodejs_compat
+wrangler.jsonc
+observability:enabled: true
+
+WorkersDeployed
+
+Wrangler handles configuration automatically
+
+
+1. SET UP A NEW PROJECT
+
+./wrangler-waku.txt
+
+Use thecreate-cloudflare↗︎ [https://www.npmjs.com/package/create-cloudflare]CLI
+(C3) to set up a new project. C3 will create a new project directory, initiate
+Waku's official setup tool, and provide the option to deploy instantly.
+
+To usecreate-cloudflareto create a new Waku project with Workers Assets, run the
+following command:
+
+npmyarnpnpm
+
+npm create cloudflare@latest my-waku-app -- --framework=waku
+
+yarn create cloudflare@latest my-waku-app --framework=waku
+
+pnpm create cloudflare@latest my-waku-app --framework=waku
+
+For setup, select the following options:
+
+ * ForWhat would you like to start with?, chooseFramework Starter.
+ * ForWhich development framework do you want to use?, chooseWaku.
+ * Complete the framework's own CLI wizard.
+ * ForDo you want to use git for version control?, chooseYes.
+ * ForDo you want to deploy your application?, chooseNo(we will be making some
+   changes before deploying).
+
+After setting up your project, change your directory by running the following
+command:
+
+cd my-waku-app
+
+
+2. DEVELOP LOCALLY
+
+./wrangler-waku.txt
+
+After you have created your project, run the following command in the project
+directory to start a local server. This will allow you to preview your project
+locally during development.
+
+npmyarnpnpm
+
+npm run dev
+
+yarn run dev
+
+pnpm run dev
+
+
+3. DEPLOY YOUR PROJECT
+
+./wrangler-waku.txt
+
+Your project can be deployed to a*.workers.devsubdomain or aCustom Domain
+[./wrangler-custom-domains.txt], from your own machine or from any CI/CD system,
+includingCloudflare's own [./wrangler-builds.txt].
+
+The following command will build and deploy your project. If you are using CI,
+ensure you update your"deploy command"
+[./wrangler-configuration-4.txt]configuration appropriately.
+
+npmyarnpnpm
+
+npm run deploy
+
+yarn run deploy
+
+pnpm run deploy
+
+--------------------------------------------------------------------------------
+
+
+BINDINGS
+
+./wrangler-waku.txt
+
+Your Waku application can be fully integrated with the Cloudflare Developer
+Platform, in both local development and in production, by using product
+bindings. TheWaku Cloudflare documentation↗︎
+[https://waku.gg/guides/cloudflare#accessing-cloudflare-bindings-execution-context-and-request-response-objects]provides
+information about configuring bindings and how you can access them in your React
+Server Components.
+
+
+STATIC ASSETS
+
+./wrangler-waku.txt
+
+You can serve static assets in your Waku application by adding them to
+the./public/directory. Common examples include images, stylesheets, fonts, and
+web manifests.
+
+During the build process, Waku copies.js,.css,.html, and.txtfiles from this
+directory into the final assets output..txtfiles are used for storing data used
+by Server Components that are rendered at build time.
+
+By default, Cloudflare first tries to match a request path against a static
+asset path, which is based on the file structure of the uploaded asset
+directory. This is either the directory specified byassets.directoryin your
+Wrangler config or, in the case of theCloudflare Vite plugin
+[./wrangler-vite-plugin.txt], the output directory of the client build. Failing
+that, we invoke a Worker if one is present. If there is no Worker, or the Worker
+then uses the asset binding, Cloudflare will fallback to the behaviour set
+bynot_found_handling [./wrangler-static-assets.txt].
+
+Refer to therouting documentation
+[https://developers.cloudflare.com/workers/static-assets/routing/]for more
+information about how routing works with static assets, and how to customize
+this behavior.
+
+PreviousSolid [./wrangler-solid.txt]NextFastAPI ↗︎ [./wrangler-fastapi.txt]
+
+Was this helpful?
+
+YesNo
+Edit page
+[https://github.com/cloudflare/cloudflare-docs/edit/production/src/content/docs/workers/framework-guides/web-apps/more-web-frameworks/waku.mdx]Report
+issue [https://github.com/cloudflare/cloudflare-docs/issues/new/choose]

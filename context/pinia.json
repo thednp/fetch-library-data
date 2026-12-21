@@ -1,0 +1,5 @@
+{
+  "name": "pinia",
+  "version": "4.1.0",
+  "pages": ["pinia-core-concepts.txt", "pinia-api.txt", "pinia-cookbook.txt"]
+}

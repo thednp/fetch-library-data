@@ -1,0 +1,506 @@
+COMPARISON WITH OTHER TOOLS
+
+Biome can replace both your formatter and your linter. See how it compares with
+Prettier, ESLint, and Oxc in compatibility, performance, and language support.
+
+
+BIOME VS PRETTIER
+
+Section titled “Biome vs Prettier”
+[./biomejs-biome-comparison-with-other-tools.txt]
+
+Prettier [https://prettier.io/]is the most widely used formatter for the web,
+and Biome’s formatter is built to work as a drop-in replacement for it.
+
+
+OUTPUT AND COMPATIBILITY
+
+Section titled “Output and compatibility”
+[./biomejs-biome-comparison-with-other-tools.txt]
+
+Biome’s formatter matches Prettier’s output in 97% of cases. It won thePrettier
+challenge [https://biomejs.dev/blog/biome-wins-prettier-challenge/], launched by
+Christopher Chedeau, one of Prettier’s creators.
+
+Some output differences exist, and they are intentional. You can find them
+inFormatting differences [./biomejs-biome-comparison-with-other-tools.txt]below.
+
+Biome’s default options also differ from Prettier’s. For example, Biome indents
+with tabs while Prettier uses spaces.
+
+Runbiome migrate prettierin your project to convert your Prettier configuration
+file into abiome.jsonconfiguration file. SeeMigrate from other tools
+[https://biomejs.dev/installation/migrate-from-other-tools#migrate-from-prettier]for
+details.
+
+
+PERFORMANCE
+
+Section titled “Performance” [./biomejs-biome-comparison-with-other-tools.txt]
+
+According to theofficial benchmark
+[https://github.com/biomejs/benchmark#results], Biome formats about 25 times
+faster than Prettier.
+
+The performance difference is especially noticeable where formatting speed gets
+in your way: formatting on save, pre-commit hooks, and CI jobs that check the
+whole repository.
+
+
+LANGUAGE SUPPORT
+
+Section titled “Language support”
+[./biomejs-biome-comparison-with-other-tools.txt]
+
+Prettier and Biome support a different set of languages out of the box. Prettier
+has more stable support for HTML and for HTML super languages such as Vue and
+Angular, and it has a large ecosystem of community plugins.
+
+SeePrettier’s documentation [https://prettier.io/docs/]andBiome’s language
+support [https://biomejs.dev/introduction/language-support]page for details.
+
+
+FORMATTING DIFFERENCES
+
+Section titled “Formatting differences”
+[./biomejs-biome-comparison-with-other-tools.txt]
+
+In a few cases, Biome intentionally formats code differently from Prettier,
+usually to be more consistent. You are unlikely to run into most of them, but
+they explain why a migration might change a handful of lines.
+
+UNQUOTED OBJECT PROPERTIES
+
+Section titled “Unquoted object properties”
+[./biomejs-biome-comparison-with-other-tools.txt]
+
+Both formatters remove quotes from property names that are valid identifiers.
+Prettier only does so for identifiers that were valid in ES5, while Biome does
+so for any identifier that is valid today:
+
+example.js
+
+
+              
+
+                
+
+                
+const obj = {
+              
+              
+
+                
+
+                
+a: true,
+              
+              
+
+                
+
+                
+b: true,
+              
+              
+
+                
+
+                
+"𐊧": true, // Prettier
+              
+              
+
+                
+
+                
+𐊧: true, // Biome
+              
+              
+
+                
+
+                
+};
+              
+
+
+
+
+ASSIGNMENTS IN COMPUTED KEYS
+
+Section titled “Assignments in computed keys”
+[./biomejs-biome-comparison-with-other-tools.txt]
+
+Prettier wraps an assignment in a computed key with parentheses in object
+literals, but not in classes. Biome never adds them, in both cases:
+
+example.js
+
+
+              
+
+                
+
+                
+a= {
+              
+              
+
+                
+
+                
+[(x=0)]: 1, // Prettier
+              
+              
+
+                
+
+                
+[x=0]: 1, // Biome
+              
+              
+
+                
+
+                
+};
+              
+              
+
+                
+
+                
+
+              
+              
+
+                
+
+                
+classC {
+              
+              
+
+                
+
+                
+[x=0] =1;
+              
+              
+
+                
+
+                
+}
+              
+
+
+
+
+TRAILING COMMAS IN ARROW FUNCTION TYPE PARAMETERS
+
+Section titled “Trailing commas in arrow function type parameters”
+[./biomejs-biome-comparison-with-other-tools.txt]
+
+In.tsxfiles, a type parameter list sometimes needs a trailing comma so that it
+is not mistaken for a JSX element. Prettier adds the comma even when a default
+type already makes the code unambiguous. Biome only adds it when it is needed:
+
+example.tsx
+
+
+              
+
+                
+
+                
+<T=unknown,>()=>{};// Prettier
+              
+              
+
+                
+
+                
+<T=unknown>() => {}; // Biome
+              
+
+
+
+
+PARENTHESES AROUND NON-NULL ASSERTIONS
+
+Section titled “Parentheses around non-null assertions”
+[./biomejs-biome-comparison-with-other-tools.txt]
+
+In TypeScript,(a?.b)!,(a?.b!), anda?.b!all mean the same thing. Prettier keeps
+the parentheses, and moves the!outside of them. Biome removes the parentheses so
+that all three are written the same way:
+
+example.ts
+
+
+              
+
+                
+
+                
+(a?.b)!// Prettier
+              
+              
+
+                
+
+                
+a?.b!// Biome
+              
+
+
+
+
+CODE WITH SYNTAX ERRORS
+
+Section titled “Code with syntax errors”
+[./biomejs-biome-comparison-with-other-tools.txt]
+
+Biome’s parser is stricter than Prettier’s. It reports errors that Prettier
+accepts, such as duplicate class modifiers, areturnoutside of a function, or an
+assignment to an optional chain.
+
+When a piece of code contains such an error, Biome leaves it exactly as you
+wrote it instead of formatting it, because formatting invalid code could change
+what it means. Prettier formats it as if it were valid, and can silently drop
+part of it:
+
+example.ts
+
+
+              
+
+                
+
+                
+classFoo {
+              
+              
+
+                
+
+                
+private a =1; // Prettier
+              
+              
+
+                
+
+                
+privatepublic a  =1; // Biome
+              
+              
+
+                
+
+                
+}
+              
+              
+
+                
+
+                
+
+              
+              
+
+                
+
+                
+a?.b= c; // Prettier
+              
+              
+
+                
+
+                
+(a?.b) = c; // Biome
+              
+
+
+
+
+Once you fix the error, Biome formats the code normally.
+
+
+BIOME VS ESLINT
+
+Section titled “Biome vs ESLint”
+[./biomejs-biome-comparison-with-other-tools.txt]
+
+ESLint [https://eslint.org/]is the standard linter for JavaScript, with a decade
+of rules and plugins behind it. Biome’s linter takes a lot from it, but is not
+built to be a drop-in replacement.
+
+
+RULES AND COMPATIBILITY
+
+Section titled “Rules and compatibility”
+[./biomejs-biome-comparison-with-other-tools.txt]
+
+Biome ships880 rules, most of them ported from ESLint and its popular plugins,
+such aseslint-plugin-react,eslint-plugin-jsx-a11y,eslint-plugin-import,
+andeslint-plugin-unicorn. You can find the origin of each Biome rule in therule
+sources [./biomejs-biome-rules.txt].
+
+The Biome team curates every lint rule, and each one follows therule pillars
+[https://biomejs.dev/introduction/why-biome#informative-and-actionable]. As a
+result, some rules have different names from their ESLint counterparts, support
+fewer options, or behave slightly differently, in favor of a more consistent
+experience across languages.
+
+Rule names usecamelCaserather than ESLint’skebab-case, and Biome often chooses a
+different name to make a rule’s intent clearer. For example, ESLint’seqeqeqis
+Biome’snoDoubleEquals.
+
+Runbiome migrate eslintin your project to convert your ESLint configuration into
+abiome.jsonconfiguration file. SeeMigrate from other tools
+[https://biomejs.dev/installation/migrate-from-other-tools#migrate-from-eslint]for
+details.
+
+
+PERFORMANCE
+
+Section titled “Performance” [./biomejs-biome-comparison-with-other-tools.txt]
+
+According to theofficial benchmark
+[https://github.com/biomejs/benchmark#results], Biome lints about 15 times
+faster than ESLint.
+
+The performance difference is especially noticeable where linting speed gets in
+your way: diagnostics that keep up with you as you type, and CI jobs that lint
+the whole repository.
+
+
+CONFIGURATION AND PLUGINS
+
+Section titled “Configuration and plugins”
+[./biomejs-biome-comparison-with-other-tools.txt]
+
+In a typical ESLint setup, you wire together a parser, the TypeScript plugin,
+framework and library plugins, andeslint-config-prettierfor Prettier
+compatibility.
+
+Biome only needs@biomejs/biomeand, optionally, abiome.jsonconfiguration file for
+finer control.
+
+ESLint has an ecosystem of JavaScript plugins that Biome cannot run. Instead,
+you write Biome plugins inGritQL [https://biomejs.dev/guides/plugins], a pattern
+language that matches code and reports a diagnostic, or inJavaScript
+[https://biomejs.dev/guides/plugins#create-a-javascript-plugin]with Biome’s own
+plugin API.
+
+
+TYPE-AWARE LINTING
+
+Section titled “Type-aware linting”
+[./biomejs-biome-comparison-with-other-tools.txt]
+
+ESLint needstypescript-eslintand the TypeScript compiler for type-aware linting.
+Biome comes with its own set oftype-aware rules
+[https://biomejs.dev/linter/domains#types]that do not depend on
+thetypescriptpackage.
+
+Type-aware rules were added to Biome in thev2 release
+[https://biomejs.dev/blog/biome-v2/]. The rule count is considerably smaller
+thantypescript-eslint’s, but coverage is growing.
+
+
+BIOME VS OXC
+
+Section titled “Biome vs Oxc” [./biomejs-biome-comparison-with-other-tools.txt]
+
+Oxc [https://oxc.rs/]is a collection of JavaScript tools written in Rust: a
+parser, a linter (oxlint), a formatter (oxfmt), a transformer, and a minifier.
+It was inspired by Rome, the same project Biome forked from, so both share the
+goal of fast, native tooling for the web.
+
+
+SCOPE AND COMPATIBILITY
+
+Section titled “Scope and compatibility”
+[./biomejs-biome-comparison-with-other-tools.txt]
+
+Oxc takes a different approach from Biome: each of its tools is a drop-in
+replacement for an existing one, with its own configuration file.
+
+Oxlint uses the same rule names and options as ESLint, and its alpha plugin API
+is compatible with ESLint’s, so most existing ESLint plugins work out of the
+box. Oxfmt matches Prettier’s output and passes Prettier’s JavaScript and
+TypeScript conformance tests.
+
+Biome’s tools all come in the same package and share the same configuration
+file. Its formatter is Prettier-compatible and its linter ports most ESLint
+rules, but Biome is more opinionated: it changes some rules and formatting
+options in favor of a more integrated experience across the toolchain.
+
+
+PERFORMANCE AND ARCHITECTURE
+
+Section titled “Performance and architecture”
+[./biomejs-biome-comparison-with-other-tools.txt]
+
+Both projects are fast. InOxc’s official benchmark
+[https://oxc.rs/docs/guide/benchmarks.html], Oxc’s parser is 5 times faster than
+Biome’s and Oxfmt is 3 times faster than Biome’s formatter. Both projects are
+many times faster than Prettier and ESLint.
+
+Part of the difference comes from a design choice. Biome’s parser produces
+aconcrete syntax tree
+[https://biomejs.dev/internals/architecture/#parser-and-cst]and is built to
+beresilient and recoverable
+[https://biomejs.dev/internals/architecture/#resilient-and-recoverable-parser],
+which costs some speed but lets Biome format and lint your code while it is
+still malformed, so you get feedback as you type.
+
+
+LANGUAGE SUPPORT
+
+Section titled “Language support”
+[./biomejs-biome-comparison-with-other-tools.txt]
+
+Oxlint is scoped as a linter for JavaScript and TypeScript only, while Biome
+also lints CSS, SCSS, JSON, GraphQL, HTML, YAML, and Markdown.
+
+Oxfmt and Biome support a different set of languages out of the box. Oxfmt
+supports more languages overall, because it bundles Prettier for the languages
+it has not implemented natively yet. Biome implements every language it supports
+natively.
+
+See theOxfmt language support
+[https://oxc.rs/docs/guide/usage/formatter/language-support.html]andBiome
+language support [https://biomejs.dev/introduction/language-support]pages for
+details.
+
+
+TYPE-AWARE LINTING
+
+Section titled “Type-aware linting”
+[./biomejs-biome-comparison-with-other-tools.txt]
+
+Oxlint adds type-aware linting through theoxlint-tsgolintpackage. It is built on
+top oftypescript-goand includes most oftypescript-eslint’s type-aware rules.
+
+Biome infers types itself and does not need TypeScript installed. Its type-aware
+rule count is considerably smaller than Oxlint’s, but coverage is growing.
+
+Edit page
+[https://github.com/biomejs/website/edit/main/src/content/docs/en/introduction/comparison-with-other-tools.mdx]
+Previous
+Why Biome? [https://biomejs.dev/introduction/why-biome]Next
+Language support [https://biomejs.dev/introduction/language-support]
+
+Sponsored by
+
+https://depot.devhttps://codspeed.io/docs
+
+© 2023-presentBiome developers and contributors
+[./biomejs-biome-people-and-credits.txt].

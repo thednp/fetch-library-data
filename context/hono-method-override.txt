@@ -1,0 +1,67 @@
+METHOD OVERRIDE MIDDLEWARE ./hono-method-override.txt
+
+This middleware executes the handler of the specified method, which is different
+from the actual method of the request, depending on the value of the form,
+header, or query, and returns its response.
+
+
+IMPORT ./hono-method-override.txt
+
+ts
+
+import { Hono } from 'hono'import { methodOverride } from 'hono/method-override'
+
+
+USAGE ./hono-method-override.txt
+
+ts
+
+const app = new Hono()// If no options are specified, the value of `_method` in the form,// e.g. DELETE, is used as the method.app.use('/posts', methodOverride({ app }))app.delete('/posts', (c) => {  // ....})
+
+
+FOR EXAMPLE ./hono-method-override.txt
+
+Since HTML forms cannot send a DELETE method, you can put the valueDELETEin the
+property named_methodand send it. And the handler forapp.delete()will be
+executed.
+
+The HTML form:
+
+html
+
+<form action="/posts" method="POST">  <input type="hidden" name="_method" value="DELETE" />  <input type="text" name="id" /></form>
+
+The application:
+
+ts
+
+import { methodOverride } from 'hono/method-override'const app = new Hono()app.use('/posts', methodOverride({ app }))app.delete('/posts', () => {  // ...})
+
+You can change the default values or use the header value and query value:
+
+ts
+
+app.use('/posts', methodOverride({ app, form: '_custom_name' }))app.use(  '/posts',  methodOverride({ app, header: 'X-METHOD-OVERRIDE' }))app.use('/posts', methodOverride({ app, query: '_method' }))
+
+
+OPTIONS ./hono-method-override.txt
+
+
+REQUIREDAPP:HONO ./hono-method-override.txt
+
+The instance ofHonois used in your application.
+
+
+OPTIONALFORM:STRING ./hono-method-override.txt
+
+Form key with a value containing the method name. The default is_method.
+
+
+OPTIONALHEADER:STRING ./hono-method-override.txt
+
+Header name with a value containing the method name.
+
+
+OPTIONALQUERY:STRING ./hono-method-override.txt
+
+Query parameter key with a value containing the method name.

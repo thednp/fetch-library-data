@@ -11,12 +11,12 @@
 
 ## Key scripts (package.json)
 
-| Script | What it does |
-|--------|--------------|
-| `pnpm fetch:<lib>` | Fetch one library's docs |
-| `pnpm fetch-all` | Run all `fetch:*` scripts serially (one at a time), continuing on failure |
-| `pnpm copy` | `cp ./context/*.txt ./llm/` |
-| `pnpm upd` | `vp update --latest && vpr fetch-all && vpr copy` |
+| Script             | What it does                                                              |
+| ------------------ | ------------------------------------------------------------------------- |
+| `pnpm fetch:<lib>` | Fetch one library's docs                                                  |
+| `pnpm fetch-all`   | Run all `fetch:*` scripts serially (one at a time), continuing on failure |
+| `pnpm copy`        | `cp ./context/*.txt ./llm/`                                               |
+| `pnpm upd`         | `vp update --latest && vpr fetch-all && vpr copy`                         |
 
 Available `fetch:*` scripts: tailwind, valibot:guide, valibot:api, solid, drizzle, svelte, svelte-kit, react, react-router, nextjs, vite, vitest, vanjs, vue, angular, vite-plus, astro, daisyui, zod, typescript, eslint, prettier, biome, tanstack, pinia, vueuse, arktype, effect, hono, fastify, prisma, mongoose, gsap, motion, lit, alpine, htmx, playwright, expo, react-native, wrangler
 

@@ -1,0 +1,658 @@
+Was this page helpful?
+
+
+ * Get Started
+   * TS for the New Programmer [./typescript-typescript-from-scratch.txt]
+   * TypeScript for JS Programmers [./typescript-typescript-in-5-minutes.txt]
+   * TS for Java/C# Programmers [./typescript-typescript-in-5-minutes-oop.txt]
+   * TS for Functional Programmers
+     [./typescript-typescript-in-5-minutes-func.txt]
+   * TypeScript Tooling in 5 minutes
+     [./typescript-typescript-tooling-in-5-minutes.txt]
+ * Handbook
+   * The TypeScript Handbook [./typescript-intro.txt]
+   * The Basics [./typescript-basic-types.txt]
+   * Everyday Types [./typescript-everyday-types.txt]
+   * Narrowing [./typescript-narrowing.txt]
+   * More on Functions [./typescript-functions.txt]
+   * Object Types [./typescript-objects.txt]
+   * Type Manipulation
+     * Creating Types from Types [./typescript-types-from-types.txt]
+     * Generics [./typescript-generics.txt]
+     * Keyof Type Operator [./typescript-keyof-types.txt]
+     * Typeof Type Operator [./typescript-typeof-types.txt]
+     * Indexed Access Types [./typescript-indexed-access-types.txt]
+     * Conditional Types [./typescript-conditional-types.txt]
+     * Mapped Types [./typescript-mapped-types.txt]
+     * Template Literal Types [./typescript-template-literal-types.txt]
+   * Classes [./typescript-classes.txt]
+   * Modules [./typescript-modules.txt]
+ * Reference
+   * Utility Types [./typescript-utility-types.txt]
+   * Cheat Sheets [./typescript-cheatsheets.txt]
+   * Decorators [./typescript-decorators.txt]
+   * Declaration Merging [./typescript-declaration-merging.txt]
+   * Enums [./typescript-enums.txt]
+   * Iterators and Generators [./typescript-iterators-and-generators.txt]
+   * JSX [./typescript-jsx.txt]
+   * Mixins [./typescript-mixins.txt]
+   * Namespaces [./typescript-namespaces.txt]
+   * Namespaces and Modules [./typescript-namespaces-and-modules.txt]
+   * Symbols [./typescript-symbols.txt]
+   * Triple-Slash Directives [./typescript-triple-slash-directives.txt]
+   * Type Compatibility [./typescript-type-compatibility.txt]
+   * Type Inference [./typescript-type-inference.txt]
+   * Variable Declaration [./typescript-variable-declarations.txt]
+ * Modules Reference
+   * Introduction [./typescript-introduction.txt]
+   * Theory [./typescript-theory.txt]
+   * Guides
+     * Choosing Compiler Options [./typescript-choosing-compiler-options.txt]
+   * Reference [./typescript-reference.txt]
+   * Appendices
+     * ESM/CJS Interoperability [./typescript-esm-cjs-interop.txt]
+ * Tutorials
+   * ASP.NET Core [./typescript-asp-net-core.txt]
+   * Gulp [./typescript-gulp.txt]
+   * DOM Manipulation [./typescript-dom-manipulation.txt]
+   * Migrating from JavaScript [./typescript-migrating-from-javascript.txt]
+   * Using Babel with TypeScript [./typescript-babel-with-typescript.txt]
+ * What's New
+   * TypeScript 6.0
+     [https://www.typescriptlang.org/docs/handbook/release-notes/typescript-6-0.html]
+   * TypeScript 5.9
+     [https://www.typescriptlang.org/docs/handbook/release-notes/typescript-5-9.html]
+   * TypeScript 5.8
+     [https://www.typescriptlang.org/docs/handbook/release-notes/typescript-5-8.html]
+   * TypeScript 5.7
+     [https://www.typescriptlang.org/docs/handbook/release-notes/typescript-5-7.html]
+   * TypeScript 5.6
+     [https://www.typescriptlang.org/docs/handbook/release-notes/typescript-5-6.html]
+   * TypeScript 5.5
+     [https://www.typescriptlang.org/docs/handbook/release-notes/typescript-5-5.html]
+   * TypeScript 5.4
+     [https://www.typescriptlang.org/docs/handbook/release-notes/typescript-5-4.html]
+   * TypeScript 5.3
+     [https://www.typescriptlang.org/docs/handbook/release-notes/typescript-5-3.html]
+   * TypeScript 5.2
+     [https://www.typescriptlang.org/docs/handbook/release-notes/typescript-5-2.html]
+   * TypeScript 5.1
+     [https://www.typescriptlang.org/docs/handbook/release-notes/typescript-5-1.html]
+   * TypeScript 5.0
+     [https://www.typescriptlang.org/docs/handbook/release-notes/typescript-5-0.html]
+   * TypeScript 4.9
+     [https://www.typescriptlang.org/docs/handbook/release-notes/typescript-4-9.html]
+   * TypeScript 4.8
+     [https://www.typescriptlang.org/docs/handbook/release-notes/typescript-4-8.html]
+   * TypeScript 4.7
+     [https://www.typescriptlang.org/docs/handbook/release-notes/typescript-4-7.html]
+   * TypeScript 4.6
+     [https://www.typescriptlang.org/docs/handbook/release-notes/typescript-4-6.html]
+   * TypeScript 4.5
+     [https://www.typescriptlang.org/docs/handbook/release-notes/typescript-4-5.html]
+   * TypeScript 4.4
+     [https://www.typescriptlang.org/docs/handbook/release-notes/typescript-4-4.html]
+   * TypeScript 4.3
+     [https://www.typescriptlang.org/docs/handbook/release-notes/typescript-4-3.html]
+   * TypeScript 4.2
+     [https://www.typescriptlang.org/docs/handbook/release-notes/typescript-4-2.html]
+   * TypeScript 4.1
+     [https://www.typescriptlang.org/docs/handbook/release-notes/typescript-4-1.html]
+   * TypeScript 4.0
+     [https://www.typescriptlang.org/docs/handbook/release-notes/typescript-4-0.html]
+   * TypeScript 3.9
+     [https://www.typescriptlang.org/docs/handbook/release-notes/typescript-3-9.html]
+   * TypeScript 3.8
+     [https://www.typescriptlang.org/docs/handbook/release-notes/typescript-3-8.html]
+   * TypeScript 3.7
+     [https://www.typescriptlang.org/docs/handbook/release-notes/typescript-3-7.html]
+   * TypeScript 3.6
+     [https://www.typescriptlang.org/docs/handbook/release-notes/typescript-3-6.html]
+   * TypeScript 3.5
+     [https://www.typescriptlang.org/docs/handbook/release-notes/typescript-3-5.html]
+   * TypeScript 3.4
+     [https://www.typescriptlang.org/docs/handbook/release-notes/typescript-3-4.html]
+   * TypeScript 3.3
+     [https://www.typescriptlang.org/docs/handbook/release-notes/typescript-3-3.html]
+   * TypeScript 3.2
+     [https://www.typescriptlang.org/docs/handbook/release-notes/typescript-3-2.html]
+   * TypeScript 3.1
+     [https://www.typescriptlang.org/docs/handbook/release-notes/typescript-3-1.html]
+   * TypeScript 3.0
+     [https://www.typescriptlang.org/docs/handbook/release-notes/typescript-3-0.html]
+   * TypeScript 2.9
+     [https://www.typescriptlang.org/docs/handbook/release-notes/typescript-2-9.html]
+   * TypeScript 2.8
+     [https://www.typescriptlang.org/docs/handbook/release-notes/typescript-2-8.html]
+   * TypeScript 2.7
+     [https://www.typescriptlang.org/docs/handbook/release-notes/typescript-2-7.html]
+   * TypeScript 2.6
+     [https://www.typescriptlang.org/docs/handbook/release-notes/typescript-2-6.html]
+   * TypeScript 2.5
+     [https://www.typescriptlang.org/docs/handbook/release-notes/typescript-2-5.html]
+   * TypeScript 2.4
+     [https://www.typescriptlang.org/docs/handbook/release-notes/typescript-2-4.html]
+   * TypeScript 2.3
+     [https://www.typescriptlang.org/docs/handbook/release-notes/typescript-2-3.html]
+   * TypeScript 2.2
+     [https://www.typescriptlang.org/docs/handbook/release-notes/typescript-2-2.html]
+   * TypeScript 2.1
+     [https://www.typescriptlang.org/docs/handbook/release-notes/typescript-2-1.html]
+   * TypeScript 2.0
+     [https://www.typescriptlang.org/docs/handbook/release-notes/typescript-2-0.html]
+   * TypeScript 1.8
+     [https://www.typescriptlang.org/docs/handbook/release-notes/typescript-1-8.html]
+   * TypeScript 1.7
+     [https://www.typescriptlang.org/docs/handbook/release-notes/typescript-1-7.html]
+   * TypeScript 1.6
+     [https://www.typescriptlang.org/docs/handbook/release-notes/typescript-1-6.html]
+   * TypeScript 1.5
+     [https://www.typescriptlang.org/docs/handbook/release-notes/typescript-1-5.html]
+   * TypeScript 1.4
+     [https://www.typescriptlang.org/docs/handbook/release-notes/typescript-1-4.html]
+   * TypeScript 1.3
+     [https://www.typescriptlang.org/docs/handbook/release-notes/typescript-1-3.html]
+   * TypeScript 1.1
+     [https://www.typescriptlang.org/docs/handbook/release-notes/typescript-1-1.html]
+ * Declaration Files
+   * Introduction [./typescript-introduction-2.txt]
+   * Declaration Reference [./typescript-by-example.txt]
+   * Library Structures [./typescript-library-structures.txt]
+   * .d.ts Templates
+     * Modules .d.ts [./typescript-module-d-ts.txt]
+     * Module: Plugin [./typescript-module-plugin-d-ts.txt]
+     * Module: Class [./typescript-module-class-d-ts.txt]
+     * Module: Function [./typescript-module-function-d-ts.txt]
+     * Global .d.ts [./typescript-global-d-ts.txt]
+     * Global: Modifying Module [./typescript-global-modifying-module-d-ts.txt]
+   * Do's and Don'ts [./typescript-do-s-and-don-ts.txt]
+   * Deep Dive [./typescript-deep-dive.txt]
+   * Publishing [./typescript-publishing.txt]
+   * Consumption [./typescript-consumption.txt]
+ * JavaScript
+   * JS Projects Utilizing TypeScript [./typescript-intro-to-js-ts.txt]
+   * Type Checking JavaScript Files
+     [./typescript-type-checking-javascript-files.txt]
+   * JSDoc Reference [./typescript-jsdoc-supported-types.txt]
+   * Creating .d.ts Files from .js files [./typescript-dts-from-js.txt]
+ * Project Configuration
+   * What is a tsconfig.json [./typescript-tsconfig-json.txt]
+   * Compiler Options in MSBuild [./typescript-compiler-options-in-msbuild.txt]
+   * TSConfig Reference [./typescript-tsconfig.txt]
+   * tsc CLI Options [./typescript-compiler-options.txt]
+   * Project References [./typescript-project-references.txt]
+   * Integrating with Build Tools
+     [./typescript-integrating-with-build-tools.txt]
+   * Configuring Watch [./typescript-configuring-watch.txt]
+   * Nightly Builds [./typescript-nightly-builds.txt]
+
+
+DECLARATION REFERENCE
+
+The purpose of this guide is to teach you how to write a high-quality definition
+file. This guide is structured by showing documentation for some API, along with
+sample usage of that API, and explaining how to write the corresponding
+declaration.
+
+These examples are ordered in approximately increasing order of complexity.
+
+
+./typescript-by-example.txtOBJECTS WITH PROPERTIES
+
+Documentation
+
+> The global variablemyLibhas a functionmakeGreetingfor creating greetings, and
+> a propertynumberOfGreetingsindicating the number of greetings made so far.
+
+Code
+
+
+            
+ts
+            
+
+                
+letresult = myLib.makeGreeting("hello, world");
+                
+console.log("The computed greeting is:" + result);
+                
+
+                
+letcount = myLib.numberOfGreetings;
+
+          
+
+Declaration
+
+Usedeclare namespaceto describe types or values accessed by dotted notation.
+
+
+            
+ts
+            
+
+                
+declarenamespacemyLib {
+                
+functionmakeGreeting(s: string): string;
+                
+letnumberOfGreetings: number;
+                
+}
+
+          
+
+
+./typescript-by-example.txtOVERLOADED FUNCTIONS
+
+Documentation
+
+ThegetWidgetfunction accepts a number and returns a Widget, or accepts a string
+and returns a Widget array.
+
+Code
+
+
+            
+ts
+            
+
+                
+letx: Widget = getWidget(43);
+                
+
+                
+letarr: Widget[] = getWidget("all of them");
+
+          
+
+Declaration
+
+
+            
+ts
+            
+
+                
+declarefunctiongetWidget(n: number): Widget;
+                
+declarefunctiongetWidget(s: string): Widget[];
+
+          
+
+
+./typescript-by-example.txtREUSABLE TYPES (INTERFACES)
+
+Documentation
+
+> When specifying a greeting, you must pass aGreetingSettingsobject. This object
+> has the following properties:
+> 
+> 1 - greeting: Mandatory string
+> 
+> 2 - duration: Optional length of time (in milliseconds)
+> 
+> 3 - color: Optional string, e.g. ‘#ff00ff’
+
+Code
+
+
+            
+ts
+            
+
+                
+greet({
+                
+greeting:"hello world",
+                
+duration:4000
+                
+});
+
+          
+
+Declaration
+
+Use aninterfaceto define a type with properties.
+
+
+            
+ts
+            
+
+                
+interfaceGreetingSettings {
+                
+greeting: string;
+                
+duration?: number;
+                
+color?: string;
+                
+}
+                
+
+                
+declarefunctiongreet(setting: GreetingSettings): void;
+
+          
+
+
+./typescript-by-example.txtREUSABLE TYPES (TYPE ALIASES)
+
+Documentation
+
+> Anywhere a greeting is expected, you can provide astring, a function returning
+> astring, or aGreeterinstance.
+
+Code
+
+
+            
+ts
+            
+
+                
+functiongetGreeting() {
+                
+return"howdy";
+                
+}
+                
+classMyGreeterextendsGreeter {}
+                
+
+                
+greet("hello");
+                
+greet(getGreeting);
+                
+greet(newMyGreeter());
+
+          
+
+Declaration
+
+You can use a type alias to make a shorthand for a type:
+
+
+            
+ts
+            
+
+                
+typeGreetingLike = string | (() =>string) | MyGreeter;
+                
+
+                
+declarefunctiongreet(g: GreetingLike): void;
+
+          
+
+
+./typescript-by-example.txtORGANIZING TYPES
+
+Documentation
+
+> Thegreeterobject can log to a file or display an alert. You can provide
+> LogOptions to.log(...)and alert options to.alert(...)
+
+Code
+
+
+            
+ts
+            
+
+                
+constg = newGreeter("Hello");
+                
+g.log({ verbose:true });
+                
+g.alert({ modal:false, title:"Current Greeting" });
+
+          
+
+Declaration
+
+Use namespaces to organize types.
+
+
+            
+ts
+            
+
+                
+declarenamespaceGreetingLib {
+                
+interfaceLogOptions {
+                
+verbose?: boolean;
+                
+  }
+                
+interfaceAlertOptions {
+                
+modal: boolean;
+                
+title?: string;
+                
+color?: string;
+                
+  }
+                
+}
+
+          
+
+You can also create nested namespaces in one declaration:
+
+
+            
+ts
+            
+
+                
+declarenamespaceGreetingLib.Options {
+                
+// Refer to via GreetingLib.Options.Log
+                
+interfaceLog {
+                
+verbose?: boolean;
+                
+  }
+                
+interfaceAlert {
+                
+modal: boolean;
+                
+title?: string;
+                
+color?: string;
+                
+  }
+                
+}
+
+          
+
+
+./typescript-by-example.txtCLASSES
+
+Documentation
+
+> You can create a greeter by instantiating theGreeterobject, or create a
+> customized greeter by extending from it.
+
+Code
+
+
+            
+ts
+            
+
+                
+constmyGreeter = newGreeter("hello, world");
+                
+myGreeter.greeting = "howdy";
+                
+myGreeter.showGreeting();
+                
+
+                
+classSpecialGreeterextendsGreeter {
+                
+constructor() {
+                
+super("Very special greetings");
+                
+  }
+                
+}
+
+          
+
+Declaration
+
+Usedeclare classto describe a class or class-like object. Classes can have
+properties and methods as well as a constructor.
+
+
+            
+ts
+            
+
+                
+declareclassGreeter {
+                
+constructor(greeting: string);
+                
+
+                
+greeting: string;
+                
+showGreeting(): void;
+                
+}
+
+          
+
+
+./typescript-by-example.txtGLOBAL VARIABLES
+
+Documentation
+
+> The global variablefoocontains the number of widgets present.
+
+Code
+
+
+            
+ts
+            
+
+                
+console.log("Half the number of widgets is " + foo / 2);
+
+          
+
+Declaration
+
+Usedeclare varto declare variables. If the variable is read-only, you can
+usedeclare const. You can also usedeclare letif the variable is block-scoped.
+
+
+            
+ts
+            
+
+                
+/** The number of widgets present */
+                
+declarevarfoo: number;
+
+          
+
+
+./typescript-by-example.txtGLOBAL FUNCTIONS
+
+Documentation
+
+> You can call the functiongreetwith a string to show a greeting to the user.
+
+Code
+
+
+            
+ts
+            
+
+                
+greet("hello, world");
+
+          
+
+Declaration
+
+Usedeclare functionto declare functions.
+
+
+            
+ts
+            
+
+                
+declarefunctiongreet(greeting: string): void;
+
+          
+
+
+ON THIS PAGE
+
+ * Objects with Properties [./typescript-by-example.txt]
+ * Overloaded Functions [./typescript-by-example.txt]
+ * Reusable Types (Interfaces) [./typescript-by-example.txt]
+ * Reusable Types (Type Aliases) [./typescript-by-example.txt]
+ * Organizing Types [./typescript-by-example.txt]
+ * Classes [./typescript-by-example.txt]
+ * Global Variables [./typescript-by-example.txt]
+ * Global Functions [./typescript-by-example.txt]
+
+
+IS THIS PAGE HELPFUL?
+
+YesNo
+Previous
+
+
+INTRODUCTION
+
+How to write a high-quality TypeScript Declaration (d.ts) file
+
+[./typescript-introduction-2.txt]
+
+Next
+
+
+LIBRARY STRUCTURES
+
+How to structure your d.ts files
+
+[./typescript-library-structures.txt]
+
+The TypeScript docs are an open source project. Help us improve these pagesby
+sending a Pull Request
+[https://github.com/microsoft/TypeScript-Website/blob/v2/packages/documentation/copy/en/declaration-files/By
+Example.md]❤
+
+
+Contributors to this page:
+
+MH
+OT
+Y
+PB
+RK
+7+

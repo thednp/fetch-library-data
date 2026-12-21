@@ -1,0 +1,274 @@
+MOTION+ (MOTION PLUS):BUILD EXCEPTIONAL ANIMATIONS. SHIP THEM FASTER.
+
+From beginners to experts, Motion+ helps you ship animations that look great and
+perform even better. Components, examples, tutorials, visual editing, and our
+powerful AI Kit.
+
+Get Motion+ [./motion-plus.txt]Compare plans [./motion-plus.txt]
+Learn more [./motion-plus.txt]
+
+
+EVERYTHING YOU NEED TO SHIP GREAT ANIMATION.
+
+One membership for every tool. Use them together, or start with the one your
+project needs today.
+
+ * 
+ * 
+ * 
+ * 
+ * 
+ * 
+ * 
+ * 
+ * 
+ * 
+ * 
+ * 
+ * 
+
+
+PREMIUM MOTION UI COMPONENTS
+
+Accessible, beautiful components that adopt to your existing design with CSS, AI
+or shadcn.
+
+Explore Motion UI [https://motion.dev/ui]
+
+
+ACCESS THE FULL VAULT
+
+A trove of performance-graded examples and tutorials for React, JavaScript and
+Vue. Adapt to your site with one click.
+
+Browse the examples [./motion-examples.txt]
+
+
+YOUR AGENT, NOW A MOTION EXPERT
+
+Give your agent the latest docs, the full examples vault, and access to Motion
+UI, before it writes an animation.
+
+About AI Kit [./motion-ai-kit.txt]
+
+
+FIND AND FIX SLOW ANIMATIONS
+
+The Performance Doctor skill finds and fixes slow animations via code analysis
+and local runtime audits.
+
+About Performance Doctor [https://motion.dev/docs/performance-doctor]
+0.00.51.01.5
+h1
+
+.description
+
+buttons
+
+
+0.00/1.52s
+
+
+EDIT ANIMATIONS VISUALLY
+
+Tune timing, easing and springs on a visual timeline editor directly in your
+real website, then send changes to your local coding agent to implement with one
+click.
+
+About Motion Studio [./motion-studio.txt]
+Examples with source 0+
+Tutorials 0+
+Motion UI components 0
+Motion UI sections 0
+See pricing [./motion-plus.txt]
+
+
+GIVE THEM A SPIN.
+
+Each Motion UI component is accessible, adapts to your design system and
+installs with one command.
+
+HelixBarrelRingSphere
+ * 
+ * 
+ * 
+ * 
+ * 
+ * 
+ * 
+ * 
+ * 
+ * 
+ * 
+ * 
+
+FXhttps://motion.dev/docs/react-fx
+Gallery,01/08
+
+ShowcaseGallery
+
+Motion+exclusive
+https://motion.dev/docs/react-gallery
+
+
+WHAT PEOPLE ARE SAYING
+
+ * > “The detailed examples and premium components in Motion+ cut my dev time in
+   > half. Incredible value, and a steady stream of feature-rich updates!”
+   
+   Sander VonkIndependent developer
+
+ * > “Motion+ is my favorite library for transforming a UI from 'good' to
+   > 'excellent'. Its user-friendly API makes it remarkably easy to bring any UI
+   > to a whole new level of refinement and interactivity.”
+   
+   Hugo RichardVercel
+
+ * > “Motion+ has been a go-to reference for me whenever I'm building UI. The
+   > attention to detail on each of their components is world-class.”
+   
+   Kaiyu HsuSequoia
+
+ * > “Ticker and splitText being robust first-party replacements to our existing
+   > custom utilities meant that we could forget the maintenance overhead and
+   > just focus on building.”
+   
+   SamHumaan
+
+ * > “The Motion+ examples and components made implementing advanced UI elements
+   > like carousels, tabs, and modals effortless, streamlining my workflow and
+   > saving development time.”
+   
+   PritamIndependent developer
+
+ * > “Motion+ helped me learn by doing. I love the "Edit with AI" button and
+   > step by step tutorials. Motion+ has provided instant value to my workflow.”
+   
+   Jonathan PadillaIndependent developer
+
+ * > “As a designer, I always felt like great motion tools were out of reach.
+   > Motion+, with its Discord community, is by far the best jumping off point
+   > for anyone looking to level up their interactive designs.”
+   
+   SidHelmer
+
+ * > “The examples provide a great starting point for common animations. A huge
+   > time-saver and well worth the money. And if you're stuck? The Discord
+   > community has got your back.”
+   
+   TobiasIndependent developer
+
+ * > “Motion+ accelerates my development cycle. Its curated component library
+   > and flexible primitives let me craft polished, purposeful interfaces
+   > without sacrificing speed or design integrity.”
+   
+   Anders Bech MellsonEnerginet
+
+ * > “Loving Motion+, really great resource. Worth the $!”
+   
+   James Seymour-LockRakuten
+
+Testimonial1of10
+
+
+PRICING
+
+PersonalBusiness
+
+…once
+
+The complete toolkit for one developer. Pay once, keep it forever.
+
+Get Motion+
+
+Included
+
+ * Examples and tutorials
+ * Motion UI
+ * AI Kit
+ * Studio
+ * Lifetime updates
+
+
+COMPARE PLANS.
+
+Compare the open-source library and the complete Motion+ toolkit.
+
+MOTIONFREE                           MOTION+…
+MOTION
+OPEN-SOURCE ANIMATION LIBRARY        Included       Included
+MOTION UI
+PRODUCTION-READY ANIMATED SECTIONS   Not included   50 sections
+GALLERY                              Not included   Included
+MOTION FX                            Not included   Included
+CAROUSEL                             Not included   Included
+TICKER                               Not included   Included
+CURSOR                               Not included   Included
+ANIMATENUMBER                        Not included   Included
+TYPEWRITER                           Not included   Included
+SCRAMBLETEXT                         Not included   Included
+ANIMATEVIEW                          Not included   Included
+ANIMATEACTIVITY (EARLY ACCESS)       Not included   Included
+CURTAINS                             Not included   Included
+SPLITTEXT                            Not included   Included
+SHADCN INSTALLATION                  Not included   Included
+AI KIT INSTALLATION                  Not included   Included
+MOTION EXAMPLES
+EXAMPLE SOURCE CODE                  Basics         580+
+TUTORIALS                            Basics         110+
+MOTION AI KIT
+MOTION BEST PRACTISES                Included       Included
+DOCS SEARCH                          Included       Included
+EXAMPLES SEARCH                      Not included   Included
+CSS SPRING GENERATION                Not included   Included
+MCP TRANSITION EDITOR                Not included   Included
+PERFORMANCE
+PERFORMANCE DOCTOR                   Not included   Included
+MOTION STUDIO
+VISUAL EDITOR                        Included       Included
+APPLY TO CODE WITH LOCAL AGENT       Not included   Included
+EDIT WITH LOCAL AGENT                Not included   Included
+MOTION+ MEMBERSHIP
+EARLY ACCESS                         Not included   Included
+PRIVATE DISCORD                      Not included   Included
+PRIVATE GITHUB                       Not included   Included
+Install Motion [./motion-docs.txt]   Get Motion+
+
+See all features
+
+
+FAQS
+
+QUESTION                                                ANSWER
+WHAT DOES LIFETIME ACCESS COVER?                        One payment covers every Motion+ example, Motion UI
+                                                        component and section, Motion Studio visual editing and AI
+                                                        Kit, with all future updates to them. Teams of two or more
+                                                        are on a yearly plan instead.
+PERSONAL OR BUSINESS?                                   Personal is for one developer, who pays once. A team or
+                                                        business chooses Business and the number of seats, billed
+                                                        yearly per developer. Team seats also include Motion Cloud,
+                                                        which adds Ultramotion and Performance Guard. The purchasing
+                                                        account becomes the team lead and can assign, remove and
+                                                        reassign seats from theteam dashboard
+                                                        [https://motion.dev/dashboard/team]. We can revoke a
+                                                        Personal licence that a team or business uses.
+CAN I USE MOTION+ FOR CLIENT AND COMMERCIAL PROJECTS?   Yes. Most Motion+ APIs and examples are licensed under MIT,
+                                                        so once you've added code to your site, it's yours forever.
+                                                        A few APIs, like FX, are covered by the Motion+ Licence
+                                                        instead. Use them in any site or app you build, for yourself
+                                                        or for clients, but their source code can't be
+                                                        redistributed, ported or used to make another
+                                                        implementation. If your product effectively resells Motion+
+                                                        capabilities to your users, you'll need a Builder's
+                                                        Licence.Contact us for details. [support@motion.dev]
+DO I NEED AN AI AGENT?                                  No. You can install components, copy example source and edit
+                                                        in Motion Studio by hand. AI Kit is there if you want your
+                                                        coding agent to find and adapt Motion sources for you.
+DO YOU OFFER PPP OR STUDENT DISCOUNTS?                  Yes. Student discounts in some countries and PPP in others.
+                                                        Send proof of residence or student ID tosupport@motion.dev
+                                                        [support@motion.dev]for a discount code.
+WHAT IS YOUR REFUND POLICY?                             Contactsupport@motion.dev [support@motion.dev]for a full
+                                                        refund within 14 days of purchase, as long as you haven't
+                                                        yet linked GitHub or accessed the source code.
+
+Get Motion+ [./motion-plus.txt]

@@ -1,0 +1,91 @@
+HONO FOR CODING AGENTS ./hono-agents.txt
+
+Hono is a good fit for coding agents. The API is small and built on Web
+Standards, so an agent already knows most of it. This page lists what we provide
+so that agents work well with Hono.
+
+
+GETTING STARTED ./hono-agents.txt
+
+Create a project, then run your agent in it.
+
+sh
+
+npm create hono@latest my-app
+
+The templates come with what an agent needs: anAGENTS.mdthat tells the agent how
+to check the app, andHono CLI [./hono-cli.txt]as a dev dependency. Nothing else
+to set up.
+
+In a project that already exists, run one command:
+
+sh
+
+npx @hono/cli agent-init
+
+It adds Hono CLI to the project and writes how to use it intoAGENTS.md. It also
+works in a project built on Hono, such asVoid [https://void.cloud].
+
+
+DOCUMENTATION FOR AGENTS ./hono-agents.txt
+
+Every page on this site is available as Markdown. Fetch it with theAccept:
+text/markdownheader:
+
+sh
+
+curl -H 'Accept: text/markdown' https://hono.dev/docs/api/routing
+
+To find the right page, start from/llms.txt [./hono-llms-txt.txt]. It lists
+every page with a one-line description./llms-full.txt
+[./hono-llms-full-txt.txt]has the whole documentation in one file,
+and/llms-small.txt [./hono-llms-small-txt.txt]is a shorter version.
+
+
+HONO SKILLS ./hono-agents.txt
+
+Hono Skills [https://github.com/honojs/skills]areAgent Skills
+[https://agentskills.io]for Hono. Thehonoskill gives an agent an inline API
+reference and the way to test requests with Hono CLI. Thehono-jsxskill covers UI
+withhono/jsx. Thehono-voidskill covers checking aVoid [https://void.cloud]app
+with Hono CLI.
+
+Install them withskills.sh [https://skills.sh]orGitHub CLI
+[https://cli.github.com]. Both put the skills where your agent reads them.
+
+sh
+
+# skills.shnpx skills add honojs/skills# GitHub CLIgh skill install honojs/skills honogh skill install honojs/skills hono-jsxgh skill install honojs/skills hono-void
+
+
+HONO CLI ./hono-agents.txt
+
+Hono CLI [./hono-cli.txt]loads your app directly, so an agent can inspect and
+test it without starting a server. Every command prints JSON.
+
+sh
+
+hono routes          # all routes, without reading the sourcehono request /users  # one request, through app.request()hono batch -         # many requests with expectations, until "failed": 0hono snapshot        # the current behavior, as batch lineshono diff            # what changed vs the last commit
+
+hono --helpstarts with a note for the agent, andhono <command> --helphas
+examples. No other setup.
+
+
+AGENTS.MD ./hono-agents.txt
+
+Agents follow the way your project says to run and check things.npx @hono/cli
+agent-initwrites it for you, and the create-hono templates already have it.
+
+To write it by hand, one line inAGENTS.mdis enough to make them use Hono CLI
+instead of a dev server. The agent learns the rest fromhono --help.
+
+md
+
+## Hono CLIRun `npx hono --help` first, and use the CLI instead of a dev server.
+
+Or say it to the agent directly. The same line works as a prompt.
+
+
+HOW WELL DO AGENTS USE HONO? ./hono-agents.txt
+
+We measure it. SeeAgent DX [https://agent-dx.hono.dev]for the results.

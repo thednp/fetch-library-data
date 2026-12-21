@@ -1,0 +1,64 @@
+1. Home [./wrangler-index.txt]
+ 2. /Workers [./wrangler-workers.txt]
+ 3. / …
+    Wrangler [./wrangler-wrangler.txt]
+ 4. /Commands [./wrangler-commands-2.txt]
+ 5. /Basin Pipelines
+
+
+BASIN PIPELINES
+
+Last updatedOct 1, 2026Copy as MarkdownView as Markdown [index.md]Agent setup
+[./wrangler-agent-setup.txt]
+
+
+Manage yourBasin Pipelines
+[https://developers.cloudflare.com/basin-pipelines/]resources using Wrangler.
+
+Forgetcommands in the Basin Pipelines namespace (basin pipelines get,basin
+pipelines streams get, andbasin pipelines sinks get), you can pass either a
+resource ID or resource name.
+
+npmyarnpnpm
+
+npx wrangler basin pipelines setup
+
+yarn wrangler basin pipelines setup
+
+pnpm wrangler basin pipelines setup
+
+npmyarnpnpm
+
+npx wrangler basin pipelines list
+
+yarn wrangler basin pipelines list
+
+pnpm wrangler basin pipelines list
+
+npmyarnpnpm
+
+npx wrangler basin pipelines streams list
+
+yarn wrangler basin pipelines streams list
+
+pnpm wrangler basin pipelines streams list
+
+npmyarnpnpm
+
+npx wrangler basin pipelines sinks list
+
+yarn wrangler basin pipelines sinks list
+
+pnpm wrangler basin pipelines sinks list
+
+For the complete command list, refer toBasin Pipelines Wrangler commands
+[https://developers.cloudflare.com/basin-pipelines/reference/wrangler-commands/].
+
+PreviousArtifacts [./wrangler-artifacts.txt]NextBrowser [./wrangler-browser.txt]
+
+Was this helpful?
+
+YesNo
+Edit page
+[https://github.com/cloudflare/cloudflare-docs/edit/production/src/content/docs/workers/wrangler/commands/pipelines.mdx]Report
+issue [https://github.com/cloudflare/cloudflare-docs/issues/new/choose]

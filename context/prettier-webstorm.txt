@@ -1,0 +1,47 @@
+On this page
+
+
+WEBSTORM SETUP
+
+
+JETBRAINS IDES (WEBSTORM, INTELLIJ IDEA, PYCHARM, ETC.) ./prettier-webstorm.txt
+
+WebStorm comes with built-in support for Prettier. If you’re using other
+JetBrains IDE like IntelliJ IDEA, PhpStorm, or PyCharm, make sure you have
+thisplugin [https://plugins.jetbrains.com/plugin/10456-prettier]installed and
+enabled inPreferences / Settings | Plugins.
+
+First, you need to install and configure Prettier. You can find instructions on
+how to do ithere
+[https://www.jetbrains.com/help/webstorm/prettier.html#ws_prettier_install].
+
+Once it’s done, you can do a few things in your IDE. You can use theReformat
+with Prettieraction (Opt+Shift+Cmd+Pon macOS orAlt+Shift+Ctrl+Pon Windows and
+Linux) to format the selected code, a file, or a whole directory.
+
+You can also configure WebStorm to run Prettier on save (Cmd+S/Ctrl+S) or use it
+as the default formatter (Opt+Cmd+L/Ctrl+Alt+L). For this, openPreferences /
+Settings | Languages & Frameworks | JavaScript | Prettierand tick the
+corresponding checkbox:On saveand/orOn ‘Reformat Code’action.
+
+
+
+By default, WebStorm will apply formatting to all.js, .ts, .jsx, and.tsxfiles
+that you’ve edited in your project. To apply the formatting to other file types,
+or to limit formatting to files located only in specific directories, you can
+customize the default configuration by usingglob patterns
+[https://github.com/isaacs/node-glob].
+
+For more information, seeWebStorm online help
+[https://www.jetbrains.com/help/webstorm/prettier.html].
+
+Edit this page [https://github.com/prettier/prettier/edit/main/docs/webstorm.md]
+
+Previous
+Editor Integration
+[./prettier-editors.txt]
+Next
+Vim Setup
+[./prettier-vim.txt]
+ * JetBrains IDEs (WebStorm, IntelliJ IDEA, PyCharm, etc.)
+   [./prettier-webstorm.txt]

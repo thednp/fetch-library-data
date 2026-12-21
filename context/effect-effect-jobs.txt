@@ -1,0 +1,211 @@
+// Effect Jobs
+
+
+COMPANIES HIRING EFFECT ENGINEERS
+
+A community-powered directory of open roles where Effect is part of the stack.
+
+Post a job
+[https://github.com/effect-ts/website/issues/new?template=post-a-job.yml]
+
+ * Company:Lamatic
+   
+   
+   ROLE:SENIOR PLATFORM ENGINEER - RUNTIME & INFRASTRUCTURE
+   
+   Location Remote
+   Apply at lamatic.ai (opens in new tab)
+   [https://lamatic.ai/company/career#role-senior-platform-engineer]
+
+ * Company:Aware
+   
+   
+   ROLE:EFFECT ENGINEER
+   
+   Type Freelance
+   Location Brussels, Belgium · Hybrid
+   Apply at Discord #job-board (opens in new tab)
+   [https://discord.com/channels/795981131316985866/796153351372275743/1568638533328044186]
+
+ * Company:Freckle.io
+   
+   
+   ROLE:PLATFORM ENGINEER
+   
+   Location San Francisco · Relocation required
+   Apply at Discord #job-board (opens in new tab)
+   [https://discord.com/channels/795981131316985866/796153351372275743/1565422706885787740]
+
+ * Company:Warp
+   
+   
+   ROLE:EFFECT ENGINEERS
+   
+   Location NYC
+   Apply at x.com (opens in new tab)
+   [https://x.com/wyatt_sg/status/2109865876514324939]
+
+ * Company:Evalucar
+   
+   
+   ROLE:HANDS-ON TECH LEAD
+   
+   Location Remote · France preferred
+   Apply at Discord #job-board (opens in new tab)
+   [https://discord.com/channels/795981131316985866/796153351372275743/1541849283391787109]
+
+ * Company:Springbird
+   
+   
+   ROLE:SOFTWARE ENGINEER
+   
+   Location Remote · US preferred
+   Apply at Discord #job-board (opens in new tab)
+   [https://discord.com/channels/795981131316985866/796153351372275743/1542265726218403861]
+
+ * Company:Superwall
+   
+   
+   ROLE:SUPPORT ENGINEER
+   
+   Pay range $130K/Yr
+   Location Remote · US timezone preferred
+   Apply at x.com (opens in new tab)
+   [https://x.com/Superwall/status/2086887014146982143]
+
+ * Company:Medblocks
+   
+   
+   ROLE:FULL STACK DEVELOPER
+   
+   Location Arekere Gate, Bangalore, India
+   Apply at medblocks.com (opens in new tab)
+   [https://medblocks.com/jobs/full-stack-developer]
+
+ * Company:Datapizza
+   
+   
+   ROLE:SOFTWARE ENGINEER
+   
+   Location Milan, Italy
+   Apply at Discord #job-board (opens in new tab)
+   [https://discord.com/channels/795981131316985866/796153351372275743/1529802533521064062]
+
+ * Company:OpenRouter
+   
+   
+   ROLE:EFFECT ENGINEERS
+   
+   Location New York, USA
+   Apply at x.com (opens in new tab)
+   [https://x.com/louis_g_v/status/2067841625418588233]
+
+ * Company:SynTwin
+   
+   
+   ROLE:PRODUCT ENGINEER
+   
+   Pay range €90K – €120K depending on seniority
+   Location Munich, Germany
+   Apply at syntwin.ai (opens in new tab)
+   [https://syntwin.ai/careers/product-engineer]
+
+ * Company:LEAP Legal Software
+   
+   
+   ROLE:FULL-STACK ENGINEER
+   
+   Location Sydney · Hybrid
+   Apply at Discord #job-board (opens in new tab)
+   [https://discord.com/channels/795981131316985866/796153351372275743/1512445948662386889]
+
+ * Company:ManageSpace
+   
+   
+   ROLE:FULL STACK ENGINEER (MID-LEVEL)
+   
+   Location UK · US · Europe
+   Apply at Discord #job-board (opens in new tab)
+   [https://discord.com/channels/795981131316985866/796153351372275743/1509855152184627340]
+
+ * Company:Joymore
+   
+   
+   ROLE:BACKEND AND FULL STACK ENGINEERS
+   
+   Location Remote · prefer SF / Sacramento area
+   Apply at Discord #job-board (opens in new tab)
+   [https://discord.com/channels/795981131316985866/796153351372275743/1506377610073215118]
+
+ * Company:PhosPhor
+   
+   
+   ROLE:ENGINEERS WITH EFFECT EXPERIENCE
+   
+   Location Remote · NYC
+   Apply at phosphor.co (opens in new tab) [https://phosphor.co/]
+
+ * Company:Reap
+   
+   
+   ROLE:BACKEND / CLOUD ENGINEER
+   
+   Location HK · Remote-friendly
+   Apply at Discord #job-board (opens in new tab)
+   [https://discord.com/channels/795981131316985866/796153351372275743/1494185541233541270]
+
+ * Company:Solid
+   
+   
+   ROLE:EARLY ENGINEERING TEAM
+   
+   Pay range $150K – $250K + equity
+   Location Bay Area
+   Apply at Discord #job-board (opens in new tab)
+   [https://discord.com/channels/795981131316985866/796153351372275743/1455623052636459209]
+
+ * Company:Tranched
+   
+   
+   ROLE:FULL-STACK ENGINEER — WEB3
+   
+   Location Paris · London · Amsterdam
+   Apply at tranched.fi (opens in new tab)
+   [https://tranched.fi/careers/fullstack-developer-web3]
+
+ * // Post a job
+   
+   
+   HIRING EFFECT ENGINEERS?
+   
+   Open a GitHub issue with your role and we'll add it to this board.
+   
+   Opens GitHub issue template in a new tab
+   [https://github.com/effect-ts/website/issues/new?template=post-a-job.yml]
+
+// Disclaimer
+
+Please note that these job postings are shared for informational purposes, and
+we encourage applicants to verify details directly with the hiring companies.
+Inclusion in the above list does not imply endorsement by the Effect team.
+
+// Teams running Effect in production
+
+ * 
+ * 
+ * 
+ * 
+ * 
+ * 
+ * 
+ * 
+ * 
+ * 
+ * 
+ * 
+ * 
+ * 
+ * 
+ * 
+ * 
+ *

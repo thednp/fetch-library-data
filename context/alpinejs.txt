@@ -1,0 +1,60 @@
+alpinejs
+
+version: 3.17.6
+
+last updated: 2026-12-09T19:19:44.852Z
+
+--------------------------------------------------------------------------------
+
+## Pages
+
+- [Start Here](./alpinejs-start-here.txt) — https://alpinejs.dev/start-here
+- [Upgrade from V2](./alpinejs-upgrade-guide.txt) — https://alpinejs.dev/upgrade-guide
+- [Installation](./alpinejs-installation.txt) — https://alpinejs.dev/essentials/installation
+- [State](./alpinejs-state.txt) — https://alpinejs.dev/essentials/state
+- [Templating](./alpinejs-templating.txt) — https://alpinejs.dev/essentials/templating
+- [Events](./alpinejs-events.txt) — https://alpinejs.dev/essentials/events
+- [Lifecycle](./alpinejs-lifecycle.txt) — https://alpinejs.dev/essentials/lifecycle
+- [x-data](./alpinejs-data.txt) — https://alpinejs.dev/directives/data
+- [x-init](./alpinejs-init.txt) — https://alpinejs.dev/directives/init
+- [x-show](./alpinejs-show.txt) — https://alpinejs.dev/directives/show
+- [x-bind](./alpinejs-bind.txt) — https://alpinejs.dev/directives/bind
+- [x-on](./alpinejs-on.txt) — https://alpinejs.dev/directives/on
+- [x-text](./alpinejs-text.txt) — https://alpinejs.dev/directives/text
+- [x-html](./alpinejs-html.txt) — https://alpinejs.dev/directives/html
+- [x-model](./alpinejs-model.txt) — https://alpinejs.dev/directives/model
+- [x-modelable](./alpinejs-modelable.txt) — https://alpinejs.dev/directives/modelable
+- [x-for](./alpinejs-for.txt) — https://alpinejs.dev/directives/for
+- [x-transition](./alpinejs-transition.txt) — https://alpinejs.dev/directives/transition
+- [x-effect](./alpinejs-effect.txt) — https://alpinejs.dev/directives/effect
+- [x-ignore](./alpinejs-ignore.txt) — https://alpinejs.dev/directives/ignore
+- [x-ref](./alpinejs-ref.txt) — https://alpinejs.dev/directives/ref
+- [x-cloak](./alpinejs-cloak.txt) — https://alpinejs.dev/directives/cloak
+- [x-teleport](./alpinejs-teleport.txt) — https://alpinejs.dev/directives/teleport
+- [x-if](./alpinejs-if.txt) — https://alpinejs.dev/directives/if
+- [x-id](./alpinejs-id.txt) — https://alpinejs.dev/directives/id
+- [$el](./alpinejs-el.txt) — https://alpinejs.dev/magics/el
+- [$refs](./alpinejs-refs.txt) — https://alpinejs.dev/magics/refs
+- [$store](./alpinejs-store.txt) — https://alpinejs.dev/magics/store
+- [$watch](./alpinejs-watch.txt) — https://alpinejs.dev/magics/watch
+- [$dispatch](./alpinejs-dispatch.txt) — https://alpinejs.dev/magics/dispatch
+- [$nextTick](./alpinejs-nexttick.txt) — https://alpinejs.dev/magics/nextTick
+- [$root](./alpinejs-root.txt) — https://alpinejs.dev/magics/root
+- [$data](./alpinejs-data-2.txt) — https://alpinejs.dev/magics/data
+- [$id](./alpinejs-id-2.txt) — https://alpinejs.dev/magics/id
+- [Alpine.data](./alpinejs-alpine-data.txt) — https://alpinejs.dev/globals/alpine-data
+- [Alpine.store](./alpinejs-alpine-store.txt) — https://alpinejs.dev/globals/alpine-store
+- [Alpine.bind](./alpinejs-alpine-bind.txt) — https://alpinejs.dev/globals/alpine-bind
+- [Mask Plugin](./alpinejs-mask.txt) — https://alpinejs.dev/plugins/mask
+- [Intersect Plugin](./alpinejs-intersect.txt) — https://alpinejs.dev/plugins/intersect
+- [Resize Plugin](./alpinejs-resize.txt) — https://alpinejs.dev/plugins/resize
+- [Persist Plugin](./alpinejs-persist.txt) — https://alpinejs.dev/plugins/persist
+- [Focus Plugin](./alpinejs-focus.txt) — https://alpinejs.dev/plugins/focus
+- [Collapse Plugin](./alpinejs-collapse.txt) — https://alpinejs.dev/plugins/collapse
+- [Anchor Plugin](./alpinejs-anchor.txt) — https://alpinejs.dev/plugins/anchor
+- [Morph Plugin](./alpinejs-morph.txt) — https://alpinejs.dev/plugins/morph
+- [Sort Plugin](./alpinejs-sort.txt) — https://alpinejs.dev/plugins/sort
+- [CSP (Content-Security Policy) Build](./alpinejs-csp.txt) — https://alpinejs.dev/advanced/csp
+- [Reactivity](./alpinejs-reactivity.txt) — https://alpinejs.dev/advanced/reactivity
+- [Extending](./alpinejs-extending.txt) — https://alpinejs.dev/advanced/extending
+- [Async](./alpinejs-async.txt) — https://alpinejs.dev/advanced/async

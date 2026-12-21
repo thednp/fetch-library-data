@@ -1,0 +1,20 @@
+effect
+
+version: 4.2.1
+
+last updated: 2026-12-09T19:17:51.342Z
+
+--------------------------------------------------------------------------------
+
+## Pages
+
+- [Reliable TypeScript for the AI era](./effect-index.txt) — https://effect.website/
+- [Welcome to Effect](./effect-v4.txt) — https://effect.website/docs/v4
+- [Notes from the Effect team](./effect-blog.txt) — https://effect.website/blog
+- [How companies ship with Effect](./effect-podcast.txt) — https://effect.website/podcast
+- [The lesser-known parts of Effect. By Maxwell Brown.](./effect-module-of-the-week.txt) — https://effect.website/module-of-the-week
+- [Bring Effect to your community events](./effect-community-hub.txt) — https://effect.website/community-hub
+- [Companies hiring Effect engineers](./effect-effect-jobs.txt) — https://effect.website/effect-jobs
+- [Get help adopting Effect with Ziverge](./effect-ziverge.txt) — https://effect.website/adoption-partners/ziverge
+- [Show off yourEffectstyle](./effect-merch.txt) — https://effect.website/merch
+- [Effect Days](./effect-effect-days.txt) — https://effect.website/effect-days

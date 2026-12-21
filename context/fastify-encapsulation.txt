@@ -1,0 +1,222 @@
+version
+latest
+(v5.12.8)v5.12.8v5.11.3v5.10.0v5.9.0v5.8.5v5.7.4v5.6.2v5.5.0v5.4.0v5.3.3v5.2.2v5.1.0v5.0.0v4.29.1v3.29.5
+Search⌘K
+
+Overview
+
+ * Introduction [./fastify-latest.txt]
+
+Guides
+
+ * Guides [./fastify-guides.txt]
+ * Getting Started [./fastify-getting-started.txt]
+ * Recommendations [./fastify-recommendations.txt]
+ * Database [./fastify-database.txt]
+ * Testing [./fastify-testing.txt]
+ * How to write a good plugin [./fastify-write-plugin.txt]
+ * Should you use Fastify in a serverless platform? [./fastify-serverless.txt]
+ * V5 Migration Guide [./fastify-migration-guide-v5.txt]
+ * V4 Migration Guide [./fastify-migration-guide-v4.txt]
+ * V3 Migration Guide [./fastify-migration-guide-v3.txt]
+ * Benchmarking [./fastify-benchmarking.txt]
+ * Detecting When Clients Abort [./fastify-detecting-when-clients-abort.txt]
+ * Fluent Schema [./fastify-fluent-schema.txt]
+ * History behind prototype poisoning [./fastify-prototype-poisoning.txt]
+ * Ecosystem [./fastify-ecosystem.txt]
+ * Contributing To Fastify [./fastify-contributing.txt]
+ * Fastify Style Guide [./fastify-style-guide.txt]
+ * Delay Accepting Requests [./fastify-delay-accepting-requests.txt]
+ * How to write your own type provider [./fastify-write-type-provider.txt]
+ * The hitchhiker's guide to plugins [./fastify-plugins-guide.txt]
+
+Reference
+
+ * Reference [./fastify-reference.txt]
+ * Content-Type Parser [./fastify-contenttypeparser.txt]
+ * Decorators [./fastify-decorators.txt]
+ * Encapsulation [./fastify-encapsulation.txt]
+ * Errors [./fastify-errors.txt]
+ * Factory [./fastify-server.txt]
+ * Hooks [./fastify-hooks.txt]
+ * HTTP/2 [./fastify-http2.txt]
+ * Lifecycle [./fastify-lifecycle.txt]
+ * Logging [./fastify-logging.txt]
+ * Long Term Support [./fastify-lts.txt]
+ * Middleware [./fastify-middleware.txt]
+ * Plugins [./fastify-plugins.txt]
+ * Reply [./fastify-reply.txt]
+ * Request [./fastify-request.txt]
+ * Routes [./fastify-routes.txt]
+ * Technical Principles [./fastify-principles.txt]
+ * Type Providers [./fastify-type-providers.txt]
+ * TypeScript [./fastify-typescript.txt]
+ * Validation and Serialization [./fastify-validation-and-serialization.txt]
+ * Warnings [./fastify-warnings.txt]
+
+Select documentation version
+latest
+(v5.12.8)v5.12.8v5.11.3v5.10.0v5.9.0v5.8.5v5.7.4v5.6.2v5.5.0v5.4.0v5.3.3v5.2.2v5.1.0v5.0.0v4.29.1v3.29.5
+Search
+Navigation
+
+Overview
+
+ * Introduction [./fastify-latest.txt]
+
+Guides
+
+ * Guides [./fastify-guides.txt]
+ * Getting Started [./fastify-getting-started.txt]
+ * Recommendations [./fastify-recommendations.txt]
+ * Database [./fastify-database.txt]
+ * Testing [./fastify-testing.txt]
+ * How to write a good plugin [./fastify-write-plugin.txt]
+ * Should you use Fastify in a serverless platform? [./fastify-serverless.txt]
+ * V5 Migration Guide [./fastify-migration-guide-v5.txt]
+ * V4 Migration Guide [./fastify-migration-guide-v4.txt]
+ * V3 Migration Guide [./fastify-migration-guide-v3.txt]
+ * Benchmarking [./fastify-benchmarking.txt]
+ * Detecting When Clients Abort [./fastify-detecting-when-clients-abort.txt]
+ * Fluent Schema [./fastify-fluent-schema.txt]
+ * History behind prototype poisoning [./fastify-prototype-poisoning.txt]
+ * Ecosystem [./fastify-ecosystem.txt]
+ * Contributing To Fastify [./fastify-contributing.txt]
+ * Fastify Style Guide [./fastify-style-guide.txt]
+ * Delay Accepting Requests [./fastify-delay-accepting-requests.txt]
+ * How to write your own type provider [./fastify-write-type-provider.txt]
+ * The hitchhiker's guide to plugins [./fastify-plugins-guide.txt]
+
+Reference
+
+ * Reference [./fastify-reference.txt]
+ * Content-Type Parser [./fastify-contenttypeparser.txt]
+ * Decorators [./fastify-decorators.txt]
+ * Encapsulation [./fastify-encapsulation.txt]
+ * Errors [./fastify-errors.txt]
+ * Factory [./fastify-server.txt]
+ * Hooks [./fastify-hooks.txt]
+ * HTTP/2 [./fastify-http2.txt]
+ * Lifecycle [./fastify-lifecycle.txt]
+ * Logging [./fastify-logging.txt]
+ * Long Term Support [./fastify-lts.txt]
+ * Middleware [./fastify-middleware.txt]
+ * Plugins [./fastify-plugins.txt]
+ * Reply [./fastify-reply.txt]
+ * Request [./fastify-request.txt]
+ * Routes [./fastify-routes.txt]
+ * Technical Principles [./fastify-principles.txt]
+ * Type Providers [./fastify-type-providers.txt]
+ * TypeScript [./fastify-typescript.txt]
+ * Validation and Serialization [./fastify-validation-and-serialization.txt]
+ * Warnings [./fastify-warnings.txt]
+
+On this page
+ * Encapsulation [./fastify-encapsulation.txt]
+ * Sharing Between Contexts [./fastify-encapsulation.txt]
+
+docs [./fastify-latest.txt]latest/Reference/Encapsulation
+
+
+
+ENCAPSULATION
+
+
+
+A fundamental feature of Fastify is the “encapsulation context.” It governs
+whichdecorators [./fastify-decorators.txt], registeredhooks
+[./fastify-hooks.txt], andplugins [./fastify-plugins.txt]are available toroutes
+[./fastify-routes.txt]. A visual representation of the encapsulation context is
+shown in the following figure:
+
+
+
+In the figure above, there are several entities:
+
+ 1. Theroot context
+ 2. Threeroot plugins
+ 3. Twochild contexts, each with:
+    * Twochild plugins
+    * Onegrandchild context, each with:
+      * Threechild plugins
+
+Everychild contextandgrandchild contexthas access to theroot plugins. Within
+eachchild context, thegrandchild contextshave access to thechild
+pluginsregistered within the containingchild context, but the containingchild
+contextdoes nothave access to thechild pluginsregistered within itsgrandchild
+context.
+
+Given that everything in Fastify is aplugin [./fastify-plugins.txt]except for
+theroot context, every “context” and “plugin” in this example is a plugin that
+can consist of decorators, hooks, plugins, and routes. As plugins, they must
+still signal completion either by returning a Promise (e.g.,
+usingasyncfunctions) or by calling thedonefunction if using the callback style.
+
+To put this example into concrete terms, consider a basic scenario of a REST API
+server with three routes: the first route (/one) requires authentication, the
+second route (/two) does not, and the third route (/three) has access to the
+same context as the second route. Using@fastify/bearer-auth
+[https://github.com/fastify/fastify-bearer-auth]to provide authentication, the
+code for this example is as follows:
+
+'use strict'const fastify = require('fastify')()fastify.decorateRequest('answer', 42)fastify.register(async function authenticatedContext (childServer) {  childServer.register(require('@fastify/bearer-auth'), { keys: ['abc123'] })  childServer.route({    path: '/one',    method: 'GET',    handler (request, reply) {      reply.send({        answer: request.answer,        // request.foo will be undefined as it is only defined in publicContext        foo: request.foo,        // request.bar will be undefined as it is only defined in grandchildContext        bar: request.bar      })    }  })})fastify.register(async function publicContext (childServer) {  childServer.decorateRequest('foo', 'foo')  childServer.route({    path: '/two',    method: 'GET',    handler (request, reply) {      reply.send({        answer: request.answer,        foo: request.foo,        // request.bar will be undefined as it is only defined in grandchildContext        bar: request.bar      })    }  })  childServer.register(async function grandchildContext (grandchildServer) {    grandchildServer.decorateRequest('bar', 'bar')    grandchildServer.route({      path: '/three',      method: 'GET',      handler (request, reply) {        reply.send({          answer: request.answer,          foo: request.foo,          bar: request.bar        })      }    })  })})fastify.listen({ port: 8000 })
+
+The server example above demonstrates the encapsulation concepts from the
+original diagram:
+
+ 1. Eachchild context(authenticatedContext,publicContext, andgrandchildContext)
+    has access to theanswerrequest decorator defined in theroot context.
+ 2. Only theauthenticatedContexthas access to the@fastify/bearer-authplugin.
+ 3. Both thepublicContextandgrandchildContexthave access to thefoorequest
+    decorator.
+ 4. Only thegrandchildContexthas access to thebarrequest decorator.
+
+To see this, start the server and issue requests:
+
+curl -H 'authorization: Bearer abc123' http://127.0.0.1:8000/one# {"answer":42}curl http://127.0.0.1:8000/two# {"answer":42,"foo":"foo"}curl http://127.0.0.1:8000/three# {"answer":42,"foo":"foo","bar":"bar"}
+
+
+SHARING BETWEEN CONTEXTS
+
+
+
+Each context in the previous example inheritsonlyfrom its parent contexts.
+Parent contexts cannot access entities within their descendant contexts. If
+needed, encapsulation can be broken usingfastify-plugin
+[https://github.com/fastify/fastify-plugin], making anything registered in a
+descendant context available to the parent context.
+
+To allowpublicContextto access thebardecorator fromgrandchildContext, update the
+code as follows:
+
+'use strict'const fastify = require('fastify')()const fp = require('fastify-plugin')fastify.decorateRequest('answer', 42)// `authenticatedContext` omitted for clarityfastify.register(async function publicContext (childServer) {  childServer.decorateRequest('foo', 'foo')  childServer.route({    path: '/two',    method: 'GET',    handler (request, reply) {      reply.send({        answer: request.answer,        foo: request.foo,        bar: request.bar      })    }  })  childServer.register(fp(grandchildContext))  async function grandchildContext (grandchildServer) {    grandchildServer.decorateRequest('bar', 'bar')    grandchildServer.route({      path: '/three',      method: 'GET',      handler (request, reply) {        reply.send({          answer: request.answer,          foo: request.foo,          bar: request.bar        })      }    })  }})fastify.listen({ port: 8000 })
+
+Restarting the server and re-issuing the requests for/twoand/three:
+
+curl http://127.0.0.1:8000/two# {"answer":42,"foo":"foo","bar":"bar"}curl http://127.0.0.1:8000/three# {"answer":42,"foo":"foo","bar":"bar"}
+
+fastify-pluginbreaks encapsulation only for the plugin it wraps. Plugins
+registered inside it withoutfastify-pluginstill create new encapsulated
+contexts:
+
+'use strict'const fastify = require('fastify')()const fp = require('fastify-plugin')fastify.register(fp(async function sharedContext (childServer) {  childServer.decorate('foo', 'foo')  childServer.register(async function encapsulatedContext (grandchildServer) {    grandchildServer.decorate('bar', 'bar')  })}))await fastify.ready()console.log(fastify.foo) // 'foo'console.log(fastify.bar) // undefined
+
+Thefoodecorator is available in the root context because it is added directly by
+the plugin wrapped withfastify-plugin. The nestedregistercall still creates a
+grandchild context, so thebardecorator remains available only in that context
+and its children.
+
+← Previous
+Decorators
+[./fastify-decorators.txt] Next →
+Errors
+[./fastify-errors.txt]
+Reading time 4 min read
+View as Markdown [https://fastify.dev/docs/latest/Reference/Encapsulation.md]
+Contribute Edit this page
+[https://github.com/fastify/fastify/edit/main/docs/Reference/Encapsulation.md]
+
+On this page
+
+ * Encapsulation [./fastify-encapsulation.txt]
+ * Sharing Between Contexts [./fastify-encapsulation.txt]

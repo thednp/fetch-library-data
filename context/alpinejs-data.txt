@@ -1,0 +1,264 @@
+X-DATA
+
+Everything in Alpine starts with thex-datadirective.
+
+x-datadefines a chunk of HTML as an Alpine component and provides the reactive
+data for that component to reference.
+
+Here's an example of a contrived dropdown component:
+
+
+      
+<divx-data="{ open: false }">
+      
+    <button @click="open =! open">Toggle Content</button>
+      
+ 
+      
+    <divx-show="open">
+      
+        Content...
+      
+    </div>
+      
+</div>
+
+
+Don't worry about the other directives in this example (@clickandx-show), we'll
+get to those in a bit. For now, let's focus onx-data.
+
+
+SCOPE [./alpinejs-data.txt]
+
+Properties defined in anx-datadirective are available to all element children.
+Even ones inside other, nestedx-datacomponents.
+
+For example:
+
+
+      
+<divx-data="{ foo: 'bar' }">
+      
+    <spanx-text="foo"><!-- Will output: "bar" --></span>
+      
+ 
+      
+    <divx-data="{ bar: 'baz' }">
+      
+        <spanx-text="foo"><!-- Will output: "bar" --></span>
+      
+ 
+      
+        <divx-data="{ foo: 'bob' }">
+      
+            <spanx-text="foo"><!-- Will output: "bob" --></span>
+      
+        </div>
+      
+    </div>
+      
+</div>
+
+
+
+METHODS [./alpinejs-data.txt]
+
+Becausex-datais evaluated as a normal JavaScript object, in addition to state,
+you can store methods and even getters.
+
+For example, let's extract the "Toggle Content" behavior into a method onx-data.
+
+
+      
+<divx-data="{ open: false, toggle() { this.open =!this.open } }">
+      
+    <button @click="toggle()">Toggle Content</button>
+      
+ 
+      
+    <divx-show="open">
+      
+        Content...
+      
+    </div>
+      
+</div>
+
+
+Notice the addedtoggle() { this.open = ! this.open }method onx-data. This method
+can now be called from anywhere inside the component.
+
+You'll also notice the usage ofthis.to access state on the object itself. This
+is because Alpine evaluates this data object like any standard JavaScript object
+with athiscontext.
+
+If you prefer, you can leave the calling parenthesis off of thetogglemethod
+completely. For example:
+
+
+      
+<!-- Before -->
+      
+<button @click="toggle()">...</button>
+      
+ 
+      
+<!-- After -->
+      
+<button @click="toggle">...</button>
+
+
+
+GETTERS [./alpinejs-data.txt]
+
+JavaScriptgetters
+[https://developer.mozilla.org/en-US/docs/Web/JavaScript/Reference/Functions/get]are
+handy when the sole purpose of a method is to return data based on other state.
+
+Think of them like "computed properties" (although, they are not cached like
+Vue's computed properties).
+
+Let's refactor our component to use a getter calledisOpeninstead of
+accessingopendirectly.
+
+
+      
+<divx-data="{
+      
+    open: false,
+      
+getisOpen() { returnthis.open },
+      
+toggle() { this.open =!this.open },
+      
+}">
+      
+    <button @click="toggle()">Toggle Content</button>
+      
+ 
+      
+    <divx-show="isOpen">
+      
+        Content...
+      
+    </div>
+      
+</div>
+
+
+Notice the "Content" now depends on theisOpengetter instead of theopenproperty
+directly.
+
+In this case there is no tangible benefit. But in some cases, getters are
+helpful for providing a more expressive syntax in your components.
+
+
+DATA-LESS COMPONENTS [./alpinejs-data.txt]
+
+Occasionally, you want to create an Alpine component, but you don't need any
+data.
+
+In these cases, you can always pass in an empty object.
+
+
+      
+<divx-data="{}">
+
+
+However, if you wish, you can also eliminate the attribute value entirely if it
+looks better to you.
+
+
+      
+<divx-data>
+
+
+
+SINGLE-ELEMENT COMPONENTS [./alpinejs-data.txt]
+
+Sometimes you may only have a single element inside your Alpine component, like
+the following:
+
+
+      
+<divx-data="{ open: true }">
+      
+    <button @click="open =false"x-show="open">Hide Me</button>
+      
+</div>
+
+
+In these cases, you can declarex-datadirectly on that single element:
+
+
+      
+<buttonx-data="{ open: true }" @click="open =false"x-show="open">
+      
+    Hide Me
+      
+</button>
+
+
+
+RE-USABLE DATA [./alpinejs-data.txt]
+
+If you find yourself duplicating the contents ofx-data, or you find the inline
+syntax verbose, you can extract thex-dataobject out to a dedicated component
+usingAlpine.data.
+
+Here's a quick example:
+
+
+      
+<divx-data="dropdown">
+      
+    <button @click="toggle">Toggle Content</button>
+      
+ 
+      
+    <divx-show="open">
+      
+        Content...
+      
+    </div>
+      
+</div>
+      
+ 
+      
+<script>
+      
+    document.addEventListener('alpine:init', () => {
+      
+        Alpine.data('dropdown', () => ({
+      
+            open: false,
+      
+ 
+      
+toggle() {
+      
+this.open =!this.open
+      
+            },
+      
+        }))
+      
+    })
+      
+</script>
+
+
+→ Read more aboutAlpine.data(...) [./alpinejs-alpine-data.txt]
+
+Ecosystem sponsor
+
+Postmark delivers your app's transactional and broadcast email fast, with
+industry-leading deliverability and the tools developers need to see exactly
+what happened to every message.
+
+postmarkapp.com → [https://postmarkapp.com]
+← Lifecycle [./alpinejs-lifecycle.txt]
+x-init → [./alpinejs-init.txt]
+
+Code highlighting provided byTorchlight [https://torchlight.dev]

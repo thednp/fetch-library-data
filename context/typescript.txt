@@ -1,0 +1,89 @@
+typescript
+
+version: 7.0.2
+
+last updated: 2026-12-09T18:45:05.943Z
+
+--------------------------------------------------------------------------------
+
+## Pages
+
+- [TypeScript Documentation](./typescript-docs.txt) — https://www.typescriptlang.org/docs
+- [TypeScript isJavaScript with syntax for types.](./typescript-index.txt) — https://www.typescriptlang.org/
+- [Download TypeScript](./typescript-download.txt) — https://www.typescriptlang.org/download
+- [The TypeScript Handbook](./typescript-intro.txt) — https://www.typescriptlang.org/docs/handbook/intro.html
+- [Connect with us](./typescript-community.txt) — https://www.typescriptlang.org/community
+- [TS Playground - An online editor for exploring TypeScript and JavaScript](./typescript-play.txt) — https://www.typescriptlang.org/play
+- [Reference Tools](./typescript-tools.txt) — https://www.typescriptlang.org/tools
+- [TypeScript for the New Programmer](./typescript-typescript-from-scratch.txt) — https://www.typescriptlang.org/docs/handbook/typescript-from-scratch.html
+- [TypeScript for JavaScript Programmers](./typescript-typescript-in-5-minutes.txt) — https://www.typescriptlang.org/docs/handbook/typescript-in-5-minutes.html
+- [TypeScript for Java/C# Programmers](./typescript-typescript-in-5-minutes-oop.txt) — https://www.typescriptlang.org/docs/handbook/typescript-in-5-minutes-oop.html
+- [TypeScript for Functional Programmers](./typescript-typescript-in-5-minutes-func.txt) — https://www.typescriptlang.org/docs/handbook/typescript-in-5-minutes-func.html
+- [TypeScript Tooling in 5 minutes](./typescript-typescript-tooling-in-5-minutes.txt) — https://www.typescriptlang.org/docs/handbook/typescript-tooling-in-5-minutes.html
+- [The Basics](./typescript-basic-types.txt) — https://www.typescriptlang.org/docs/handbook/2/basic-types.html
+- [Everyday Types](./typescript-everyday-types.txt) — https://www.typescriptlang.org/docs/handbook/2/everyday-types.html
+- [Narrowing](./typescript-narrowing.txt) — https://www.typescriptlang.org/docs/handbook/2/narrowing.html
+- [More on Functions](./typescript-functions.txt) — https://www.typescriptlang.org/docs/handbook/2/functions.html
+- [Object Types](./typescript-objects.txt) — https://www.typescriptlang.org/docs/handbook/2/objects.html
+- [Creating Types from Types](./typescript-types-from-types.txt) — https://www.typescriptlang.org/docs/handbook/2/types-from-types.html
+- [Generics](./typescript-generics.txt) — https://www.typescriptlang.org/docs/handbook/2/generics.html
+- [Keyof Type Operator](./typescript-keyof-types.txt) — https://www.typescriptlang.org/docs/handbook/2/keyof-types.html
+- [Typeof Type Operator](./typescript-typeof-types.txt) — https://www.typescriptlang.org/docs/handbook/2/typeof-types.html
+- [Indexed Access Types](./typescript-indexed-access-types.txt) — https://www.typescriptlang.org/docs/handbook/2/indexed-access-types.html
+- [Conditional Types](./typescript-conditional-types.txt) — https://www.typescriptlang.org/docs/handbook/2/conditional-types.html
+- [Mapped Types](./typescript-mapped-types.txt) — https://www.typescriptlang.org/docs/handbook/2/mapped-types.html
+- [Template Literal Types](./typescript-template-literal-types.txt) — https://www.typescriptlang.org/docs/handbook/2/template-literal-types.html
+- [Classes](./typescript-classes.txt) — https://www.typescriptlang.org/docs/handbook/2/classes.html
+- [Modules](./typescript-modules.txt) — https://www.typescriptlang.org/docs/handbook/2/modules.html
+- [Utility Types](./typescript-utility-types.txt) — https://www.typescriptlang.org/docs/handbook/utility-types.html
+- [TypeScript: Cheat Sheets](./typescript-cheatsheets.txt) — https://www.typescriptlang.org/cheatsheets
+- [Decorators](./typescript-decorators.txt) — https://www.typescriptlang.org/docs/handbook/decorators.html
+- [Declaration Merging](./typescript-declaration-merging.txt) — https://www.typescriptlang.org/docs/handbook/declaration-merging.html
+- [Enums](./typescript-enums.txt) — https://www.typescriptlang.org/docs/handbook/enums.html
+- [Iterators and Generators](./typescript-iterators-and-generators.txt) — https://www.typescriptlang.org/docs/handbook/iterators-and-generators.html
+- [JSX](./typescript-jsx.txt) — https://www.typescriptlang.org/docs/handbook/jsx.html
+- [Mixins](./typescript-mixins.txt) — https://www.typescriptlang.org/docs/handbook/mixins.html
+- [Namespaces](./typescript-namespaces.txt) — https://www.typescriptlang.org/docs/handbook/namespaces.html
+- [Namespaces and Modules](./typescript-namespaces-and-modules.txt) — https://www.typescriptlang.org/docs/handbook/namespaces-and-modules.html
+- [Symbols](./typescript-symbols.txt) — https://www.typescriptlang.org/docs/handbook/symbols.html
+- [Triple-Slash Directives](./typescript-triple-slash-directives.txt) — https://www.typescriptlang.org/docs/handbook/triple-slash-directives.html
+- [Type Compatibility](./typescript-type-compatibility.txt) — https://www.typescriptlang.org/docs/handbook/type-compatibility.html
+- [Type Inference](./typescript-type-inference.txt) — https://www.typescriptlang.org/docs/handbook/type-inference.html
+- [Variable Declaration](./typescript-variable-declarations.txt) — https://www.typescriptlang.org/docs/handbook/variable-declarations.html
+- [Modules - Introduction](./typescript-introduction.txt) — https://www.typescriptlang.org/docs/handbook/modules/introduction.html
+- [Modules - Theory](./typescript-theory.txt) — https://www.typescriptlang.org/docs/handbook/modules/theory.html
+- [Modules - Choosing Compiler Options](./typescript-choosing-compiler-options.txt) — https://www.typescriptlang.org/docs/handbook/modules/guides/choosing-compiler-options.html
+- [Modules - Reference](./typescript-reference.txt) — https://www.typescriptlang.org/docs/handbook/modules/reference.html
+- [Modules - ESM/CJS Interoperability](./typescript-esm-cjs-interop.txt) — https://www.typescriptlang.org/docs/handbook/modules/appendices/esm-cjs-interop.html
+- [ASP.NET Core](./typescript-asp-net-core.txt) — https://www.typescriptlang.org/docs/handbook/asp-net-core.html
+- [Gulp](./typescript-gulp.txt) — https://www.typescriptlang.org/docs/handbook/gulp.html
+- [DOM Manipulation](./typescript-dom-manipulation.txt) — https://www.typescriptlang.org/docs/handbook/dom-manipulation.html
+- [Migrating from JavaScript](./typescript-migrating-from-javascript.txt) — https://www.typescriptlang.org/docs/handbook/migrating-from-javascript.html
+- [Using Babel with TypeScript](./typescript-babel-with-typescript.txt) — https://www.typescriptlang.org/docs/handbook/babel-with-typescript.html
+- [Introduction](./typescript-introduction-2.txt) — https://www.typescriptlang.org/docs/handbook/declaration-files/introduction.html
+- [Declaration Reference](./typescript-by-example.txt) — https://www.typescriptlang.org/docs/handbook/declaration-files/by-example.html
+- [Library Structures](./typescript-library-structures.txt) — https://www.typescriptlang.org/docs/handbook/declaration-files/library-structures.html
+- [Modules .d.ts](./typescript-module-d-ts.txt) — https://www.typescriptlang.org/docs/handbook/declaration-files/templates/module-d-ts.html
+- [Module: Plugin](./typescript-module-plugin-d-ts.txt) — https://www.typescriptlang.org/docs/handbook/declaration-files/templates/module-plugin-d-ts.html
+- [Module: Class](./typescript-module-class-d-ts.txt) — https://www.typescriptlang.org/docs/handbook/declaration-files/templates/module-class-d-ts.html
+- [Module: Function](./typescript-module-function-d-ts.txt) — https://www.typescriptlang.org/docs/handbook/declaration-files/templates/module-function-d-ts.html
+- [Global .d.ts](./typescript-global-d-ts.txt) — https://www.typescriptlang.org/docs/handbook/declaration-files/templates/global-d-ts.html
+- [Global: Modifying Module](./typescript-global-modifying-module-d-ts.txt) — https://www.typescriptlang.org/docs/handbook/declaration-files/templates/global-modifying-module-d-ts.html
+- [Do&#x27;s and Don&#x27;ts](./typescript-do-s-and-don-ts.txt) — https://www.typescriptlang.org/docs/handbook/declaration-files/do-s-and-don-ts.html
+- [Deep Dive](./typescript-deep-dive.txt) — https://www.typescriptlang.org/docs/handbook/declaration-files/deep-dive.html
+- [Publishing](./typescript-publishing.txt) — https://www.typescriptlang.org/docs/handbook/declaration-files/publishing.html
+- [Consumption](./typescript-consumption.txt) — https://www.typescriptlang.org/docs/handbook/declaration-files/consumption.html
+- [JS Projects Utilizing TypeScript](./typescript-intro-to-js-ts.txt) — https://www.typescriptlang.org/docs/handbook/intro-to-js-ts.html
+- [Type Checking JavaScript Files](./typescript-type-checking-javascript-files.txt) — https://www.typescriptlang.org/docs/handbook/type-checking-javascript-files.html
+- [JSDoc Reference](./typescript-jsdoc-supported-types.txt) — https://www.typescriptlang.org/docs/handbook/jsdoc-supported-types.html
+- [Creating .d.ts Files from .js files](./typescript-dts-from-js.txt) — https://www.typescriptlang.org/docs/handbook/declaration-files/dts-from-js.html
+- [What is a tsconfig.json](./typescript-tsconfig-json.txt) — https://www.typescriptlang.org/docs/handbook/tsconfig-json.html
+- [Compiler Options in MSBuild](./typescript-compiler-options-in-msbuild.txt) — https://www.typescriptlang.org/docs/handbook/compiler-options-in-msbuild.html
+- [TSConfig Reference](./typescript-tsconfig.txt) — https://www.typescriptlang.org/tsconfig
+- [tsc CLI Options](./typescript-compiler-options.txt) — https://www.typescriptlang.org/docs/handbook/compiler-options.html
+- [Project References](./typescript-project-references.txt) — https://www.typescriptlang.org/docs/handbook/project-references.html
+- [Integrating with Build Tools](./typescript-integrating-with-build-tools.txt) — https://www.typescriptlang.org/docs/handbook/integrating-with-build-tools.html
+- [Configuring Watch](./typescript-configuring-watch.txt) — https://www.typescriptlang.org/docs/handbook/configuring-watch.html
+- [Nightly Builds](./typescript-nightly-builds.txt) — https://www.typescriptlang.org/docs/handbook/nightly-builds.html
+- [TypeScript: Why does TypeScript exist?](./typescript-why-create-typescript.txt) — https://www.typescriptlang.org/why-create-typescript
+- [Branding](./typescript-branding.txt) — https://www.typescriptlang.org/branding

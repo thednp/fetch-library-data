@@ -1,0 +1,84 @@
+1. Home [./wrangler-index.txt]
+ 2. /Workers [./wrangler-workers.txt]
+ 3. /Runtime APIs [./wrangler-runtime-apis.txt]
+ 4. /Performance and timers
+
+
+PERFORMANCE AND TIMERS
+
+Last updatedOct 27, 2026Copy as MarkdownView as Markdown [index.md]Agent setup
+[./wrangler-agent-setup.txt]
+OverviewBackgroundperformance.now()performance.timeOrigin
+
+
+
+BACKGROUND
+
+./wrangler-performance.txt
+
+The Workers runtime supports a subset of thePerformanceAPI↗︎
+[https://developer.mozilla.org/en-US/docs/Web/API/Performance], used to measure
+timing and performance, as well as timing of subrequests and other operations.
+
+
+PERFORMANCE.NOW()
+
+./wrangler-performance.txt
+
+Theperformance.now()method↗︎
+[https://developer.mozilla.org/en-US/docs/Web/API/Performance/now]returns
+timestamp in milliseconds, representing the time elapsed
+sinceperformance.timeOrigin.
+
+When Workers are deployed to Cloudflare, as a security measure tomitigate
+against Spectre attacks [./wrangler-security-model.txt], APIs that return
+timers, includingperformance.now()↗︎
+[https://developer.mozilla.org/en-US/docs/Web/API/Performance/now]andDate.now()↗︎
+[https://developer.mozilla.org/en-US/docs/Web/JavaScript/Reference/Global_Objects/Date/now],
+only advance or increment after I/O occurs. Consider the following examples:
+
+Time is frozen — start will have the exact same value as end.typescript
+
+const start = performance.now();for (let i = 0; i < 1e6; i++) {  // do expensive work}const end = performance.now();const timing = end - start; // 0
+
+Time advances, because a subrequest has occurred between start and
+end.typescript
+
+const start = performance.now();const response = await fetch("https://developers.cloudflare.com/");const end = performance.now();const timing = end - start; // duration of the subrequest to developers.cloudflare.com
+
+By wrapping a subrequest in calls toperformance.now()orDate.now()APIs, you can
+measure the timing of a subrequest, fetching a key from KV, an object from R2,
+or any other form of I/O in your Worker.
+
+In local development, however, timers will increment regardless of whether I/O
+happens or not. This means that if you need to measure timing of a piece of code
+that is CPU intensive, that does not involve I/O, you can run your Worker
+locally, viaWrangler [./wrangler-wrangler.txt], which uses the open-source
+Workers runtime,workerd↗︎ [https://github.com/cloudflare/workerd]— the same
+runtime that your Worker runs in when deployed to Cloudflare.
+
+If instead you need to measure the CPU time of a Worker that is already deployed
+to Cloudflare, useProfiling in production
+[./wrangler-profiling-in-production.txt]to capture a CPU profile of a deployed
+Worker or Durable Object, rather than relying on the timer APIs described above.
+
+
+PERFORMANCE.TIMEORIGIN
+
+./wrangler-performance.txt
+
+Theperformance.timeOrigin↗︎
+[https://developer.mozilla.org/en-US/docs/Web/API/Performance/timeOrigin]API is
+a read-only property that returns a baseline timestamp to base other
+measurements off of.
+
+In the Workers runtime, thetimeOriginproperty returns 0.
+
+Previouszlib [./wrangler-zlib.txt]NextRequest [./wrangler-request.txt]
+
+Was this helpful?
+
+YesNo
+Edit page
+[https://github.com/cloudflare/cloudflare-docs/edit/production/src/content/docs/workers/runtime-apis/performance.mdx]Report
+issue [https://github.com/cloudflare/cloudflare-docs/issues/new/choose]

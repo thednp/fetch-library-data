@@ -1,0 +1,100 @@
+1. Home [./wrangler-index.txt]
+ 2. /Workers [./wrangler-workers.txt]
+ 3. / …
+    CI/CD [./wrangler-ci-cd.txt]
+ 4. /Builds [./wrangler-builds.txt]
+ 5. /Build branches
+
+
+BUILD BRANCHES
+
+Last updatedDec 9, 2026Copy as MarkdownView as Markdown [index.md]Agent setup
+[./wrangler-agent-setup.txt]
+OverviewChange production branchConfigure preview buildsExisting Workers
+connected to Builds
+
+
+When you connect a git repository to Workers, commits made on the production
+branch produce a production build. To createPreviews
+[./wrangler-previews.txt]and, for GitHub and GitLab repositories,pull request
+comments [./wrangler-github-integration.txt]for branches that are not your
+production branch, enable preview builds.
+
+
+CHANGE PRODUCTION BRANCH
+
+./wrangler-build-branches.txt
+
+To change the production branch of your project:
+
+ 1. InOverview, select your Workers project.
+ 2. Go toSettings>Build>Branch control. Workers will default to the default
+    branch of your git repository, but this can be changed in the dropdown.
+
+Every push event made to this branch will trigger a build and execute thebuild
+command [./wrangler-configuration-4.txt], followed by thedeploy command
+[./wrangler-configuration-4.txt].
+
+
+CONFIGURE PREVIEW BUILDS
+
+./wrangler-build-branches.txt
+
+Preview builds are builds for branches that are not your production branch.
+
+New Workers use Worker Previews for preview builds by default. Their Preview
+command isnpx wrangler preview.
+
+To enable or disable preview builds:
+
+ 1. InOverview, select your Workers project.
+ 2. Go toSettings>Build>Branch control. The checkboxEnable Preview Buildsallows
+    you to enable or disable Preview Builds.
+
+When enabled, every push to a branch that is not your production branch triggers
+a preview build. Workers Builds runs thebuild command
+[./wrangler-configuration-4.txt], followed by thePreview command
+[./wrangler-configuration-4.txt].
+
+
+EXISTING WORKERS CONNECTED TO BUILDS
+
+./wrangler-build-branches.txt
+
+Workers that were connected to Builds beforeWorker Previews
+[./wrangler-previews.txt]keep the previous preview model until you complete a
+one-time switch.
+
+The switch cannot be reversed
+
+After switching, you cannot return to the previous preview model, which uses
+production settings.
+
+ 1. In the Cloudflare dashboard, go toWorkers & Pages> your Worker
+    >Settings>Builds. In theSet up Worker Previewsbanner, selectSet up.
+    
+    Go toWorkers & Pages ↗
+    [https://dash.cloudflare.com/?to=/:account/workers-and-pages]
+
+ 2. Configure the variables, secrets, and bindings your Worker needs for
+    Previews. Previews do not use production settings. For instructions, refer
+    toGet started [./wrangler-get-started-2.txt].
+
+ 3. Review the new Preview command. Workers Builds replaces the current command
+    withnpx wrangler preview. Custom commands must invokenpx wrangler
+    previewornpx cf previews deploy(cf1.0 or later).
+
+ 4. SelectSwitch to Worker Previews.
+
+After switching, pushes to branches that are not your production branch use
+Worker Previews.
+
+PreviousBuild caching [./wrangler-build-caching.txt]NextBuild watch paths
+[./wrangler-build-watch-paths.txt]
+
+Was this helpful?
+
+YesNo
+Edit page
+[https://github.com/cloudflare/cloudflare-docs/edit/production/src/content/docs/workers/ci-cd/builds/build-branches.mdx]Report
+issue [https://github.com/cloudflare/cloudflare-docs/issues/new/choose]

@@ -1,0 +1,31 @@
+X-REF
+
+x-refin combination with$refsis a useful utility for easily accessing DOM
+elements directly. It's most useful as a replacement for APIs
+likegetElementByIdandquerySelector.
+
+
+      
+<button @click="$refs.text.remove()">Remove Text</button>
+      
+ 
+      
+<spanx-ref="text">Hello 👋</span>
+
+
+Remove Text
+Hello 👋
+
+> Despite not being included in the above snippet,x-refcannot be used if no
+> parent element hasx-datadefined.→ Read more aboutx-data [./alpinejs-data.txt]
+
+Ecosystem sponsor
+
+Neon is a complete backend built around Lakebase Postgres, for developers,
+startups, and agent platforms, by Databricks.
+
+neon.com → [https://neon.com]
+← x-ignore [./alpinejs-ignore.txt]
+x-cloak → [./alpinejs-cloak.txt]
+
+Code highlighting provided byTorchlight [https://torchlight.dev]

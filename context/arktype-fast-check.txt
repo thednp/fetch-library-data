@@ -1,0 +1,130 @@
+1. ArkType [./arktype-setup.txt]
+ 2. Interop
+
+
+FAST-CHECK
+
+Copy page
+View as Markdown/docs/fast-check.md [https://arktype.io/docs/fast-check.md]Open
+in Claudeask about this page
+[https://claude.ai/new?q=Read+https%3A%2F%2Farktype.io%2Fdocs%2Ffast-check.md%2C+I+want+to+ask+questions+about+it.]Open
+in ChatGPTask about this page
+[https://chatgpt.com/?prompt=Read+https%3A%2F%2Farktype.io%2Fdocs%2Ffast-check.md%2C+I+want+to+ask+questions+about+it.&hints=search]Open
+in Cursoradd as context
+[https://cursor.com/link/prompt?text=Read+https%3A%2F%2Farktype.io%2Fdocs%2Ffast-check.md%2C+I+want+to+ask+questions+about+it.]
+
+Generate test data from a Type for property-based tests with @ark/fast-check.
+
+@ark/fast-checkturns a Type into afast-check [https://fast-check.dev]arbitrary,
+so your property-based tests generate data from the same definition you validate
+with. It works with fast-check 3 and 4.
+
+pnpmnpmyarnbun
+copied
+
+pnpm install -D @ark/fast-check fast-check
+
+npm install -D @ark/fast-check fast-check
+
+yarn add -D @ark/fast-check fast-check
+
+bun add -D @ark/fast-check fast-check
+
+
+GENERATING DATA
+
+arkToArbitrarytakes a Type and returns an arbitrary:
+
+copied
+
+import { arkToArbitrary } from "@ark/fast-check"import { type } from "arktype"import * as fc from "fast-check"const
+                  
+
+const User: Type<{    name: string;    age: number;    tags: string[];    email?: string;}>
+User=type({name:"string>0",age:"number.integer>=0","email?":"string.email",tags:"string[]<=3"})const
+                  
+
+const users: fc.Arbitrary<{    name: string;    age: number;    tags: string[];    email?: string;}>
+users=arkToArbitrary(
+                  
+
+const User: Type<{    name: string;    age: number;    tags: string[];    email?: string;}>
+User)// every generated user still validates after a JSON round tripfc.assert(fc.property(
+                  
+
+const users: fc.Arbitrary<{    name: string;    age: number;    tags: string[];    email?: string;}>
+users,user=>
+                  
+
+const User: Type<{    name: string;    age: number;    tags: string[];    email?: string;}>
+User.allows(JSON.parse(JSON.stringify(user)))))
+
+Values are generated for the Type's input, and the arbitrary is typed with
+it:usersis anfc.Arbitrary<typeof User.inferIn>. For a morph likestring.trim, you
+get strings that haven't been trimmed yet. Checks that run inside a morph aren't
+seen, so a morph that can fail rejects some of what's generated.
+
+
+WHAT'S SUPPORTED
+
+These generate only valid data:
+
+ * string,number,bigint,boolean,symbol,null,undefined,unknown, literals and
+   unions
+ * number ranges,number.integerand divisors likenumber % 3
+ * string length bounds, a single regex such asstring.email,string.uuidor your
+   own, and built-in predicate
+   keywordsstring.url,string.url.http,string.jsonandstring.date(including
+   their.parsevariants)
+ * objects with required, optional and index signature keys
+ * arrays with a minimum, maximum or exact length, and tuples with optional or
+   variadic elements
+ * cyclic types, like athisreference, a recursive scope alias orobject.json
+ * Date, with or without bounds,SetandMap, whose elements and entries can be any
+   value, andRegExp,URLandError
+
+These throw when you callarkToArbitrary:
+
+ * instances of any class other thanArray,Date,Set,Map,RegExp,URLandError,
+   includingFunction,Promise,WeakMap, typed arrays andtype.instanceOf(MyClass)
+ * regexes with a lookahead, which fast-check can't generate from
+ * more than one regex on a string, likestring.email & string.alpha
+ * a regex with a length bound, likestring.email < 50
+
+These are ignored, so the arbitrary generates data your Type rejects:
+
+ * customnarrowpredicates (and other custom predicate keywords without a
+   dedicated generator)
+
+A narrow written as a type predicate, like(s): s is "a" | "b", narrows the
+arbitrary's type though not its values. When the Type accepts a reasonable share
+of what the arbitrary generates, filter out the rest:
+
+copied
+
+import { arkToArbitrary } from "@ark/fast-check"const
+                  
+
+const Range: Type<{    min: number;    max: number;}>
+Range=type({min:"number",max:"number"}).narrow((r,ctx)=>r.min<=r.max||ctx.reject({message:"Max must be at least min",relativePath:["max"]}))const
+                  
+
+const ranges: Arbitrary<{    min: number;    max: number;}>
+ranges=arkToArbitrary(
+                  
+
+const Range: Type<{    min: number;    max: number;}>
+Range).filter(r=>
+                  
+
+const Range: Type<{    min: number;    max: number;}>
+Range.allows(r))
+
+When it doesn't, fast-check gives up after too many rejected values, and you'll
+need to write that arbitrary yourself.
+
+PreviousIntegrations [./arktype-integrations.txt]NextEcosystem
+[./arktype-ecosystem.txt]
+Edit this page on GitHub
+[https://github.com/arktypeio/arktype/edit/main/ark/docs/content/docs/(arktype)/fast-check.mdx]View
+as Markdown [https://arktype.io/docs/fast-check.md]UpdatedNov 30, 2026

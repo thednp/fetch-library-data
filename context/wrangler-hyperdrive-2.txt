@@ -1,0 +1,490 @@
+1. Home [./wrangler-index.txt]
+ 2. /Workers [./wrangler-workers.txt]
+ 3. / …
+    Wrangler [./wrangler-wrangler.txt]
+ 4. /Commands [./wrangler-commands-2.txt]
+ 5. /Hyperdrive
+
+
+HYPERDRIVE
+
+Last updatedApr 23, 2026Copy as MarkdownView as Markdown [index.md]Agent setup
+[./wrangler-agent-setup.txt]
+
+
+ManageHyperdrive [./wrangler-hyperdrive.txt]database configurations using
+Wrangler.
+
+To manage mTLS client certificates and CA chain certificates used by Hyperdrive,
+refer toCertificate commands [./wrangler-certificates.txt].
+
+
+HYPERDRIVE CREATE
+
+Create a Hyperdrive config
+
+npmyarnpnpm
+
+npx wrangler hyperdrive create <NAME>
+
+yarn wrangler hyperdrive create <NAME>
+
+pnpm wrangler hyperdrive create <NAME>
+
+ * <NAME>stringrequired
+   
+   The name of the Hyperdrive config
+
+ * --connection-stringstring
+   
+   The connection string for the database you want Hyperdrive to connect to -
+   ex: protocol://user:password@host:port/database
+
+ * --service-idstring
+   
+   The Workers VPC Service ID of the origin database
+
+ * --origin-hoststringalias: --host
+   
+   The host of the origin database
+
+ * --origin-portnumberalias: --port
+   
+   The port number of the origin database
+
+ * --origin-schemestringalias: --schemedefault: postgresql
+   
+   The scheme used to connect to the origin database
+
+ * --databasestring
+   
+   The name of the database within the origin database
+
+ * --origin-userstringalias: --user
+   
+   The username used to connect to the origin database
+
+ * --origin-passwordstringalias: --password
+   
+   The password used to connect to the origin database
+
+ * --access-client-idstring
+   
+   The Client ID of the Access token to use when connecting to the origin
+   database
+
+ * --access-client-secretstring
+   
+   The Client Secret of the Access token to use when connecting to the origin
+   database
+
+ * --caching-disabledboolean
+   
+   Disables the caching of SQL responses
+
+ * --max-agenumber
+   
+   Specifies max duration for which items should persist in the cache, cannot be
+   set when caching is disabled
+
+ * --swrnumber
+   
+   Indicates the number of seconds cache may serve the response after it becomes
+   stale, cannot be set when caching is disabled
+
+ * --ca-certificate-idstringalias: --ca-certificate-uuid
+   
+   Sets custom CA certificate when connecting to origin database. Must be valid
+   UUID of already uploaded CA certificate.
+
+ * --mtls-certificate-idstringalias: --mtls-certificate-uuid
+   
+   Sets custom mTLS client certificates when connecting to origin database. Must
+   be valid UUID of already uploaded public/private key certificates.
+
+ * --sslmodestring
+   
+   Sets sslmode for connecting to database. For PostgreSQL: 'require, verify-ca,
+   verify-full'. For MySQL: 'REQUIRED, VERIFY_CA, VERIFY_IDENTITY'.
+
+ * --origin-connection-limitnumber
+   
+   The (soft) maximum number of connections that Hyperdrive may establish to the
+   origin database
+
+ * --bindingstring
+   
+   The binding name of this resource in your Worker
+
+ * --update-configboolean
+   
+   Automatically update your config file with the newly added resource
+
+Global flags
+
+ * --vbooleanalias: --version
+   
+   Show version number
+
+ * --cwdstring
+   
+   Run as if Wrangler was started in the specified directory instead of the
+   current working directory
+
+ * --configstringalias: --c
+   
+   Path to Wrangler configuration file
+
+ * --envstringalias: --e
+   
+   Environment to use for operations, and for selecting .env and .dev.vars files
+
+ * --env-filestring
+   
+   Path to an .env file to load - can be specified multiple times - values from
+   earlier files are overridden by values in later files
+
+ * --install-skillsbooleandefault: false
+   
+   Install Cloudflare skills for detected AI coding agents before running the
+   command
+
+ * --profilestring
+   
+   Use a specific auth profile
+
+
+HYPERDRIVE DELETE
+
+Delete a Hyperdrive config
+
+npmyarnpnpm
+
+npx wrangler hyperdrive delete <ID>
+
+yarn wrangler hyperdrive delete <ID>
+
+pnpm wrangler hyperdrive delete <ID>
+
+ * <ID>stringrequired
+   
+   The ID of the Hyperdrive config
+
+Global flags
+
+ * --vbooleanalias: --version
+   
+   Show version number
+
+ * --cwdstring
+   
+   Run as if Wrangler was started in the specified directory instead of the
+   current working directory
+
+ * --configstringalias: --c
+   
+   Path to Wrangler configuration file
+
+ * --envstringalias: --e
+   
+   Environment to use for operations, and for selecting .env and .dev.vars files
+
+ * --env-filestring
+   
+   Path to an .env file to load - can be specified multiple times - values from
+   earlier files are overridden by values in later files
+
+ * --install-skillsbooleandefault: false
+   
+   Install Cloudflare skills for detected AI coding agents before running the
+   command
+
+ * --profilestring
+   
+   Use a specific auth profile
+
+
+HYPERDRIVE GET
+
+Get a Hyperdrive config
+
+npmyarnpnpm
+
+npx wrangler hyperdrive get <ID>
+
+yarn wrangler hyperdrive get <ID>
+
+pnpm wrangler hyperdrive get <ID>
+
+ * <ID>stringrequired
+   
+   The ID of the Hyperdrive config
+
+Global flags
+
+ * --vbooleanalias: --version
+   
+   Show version number
+
+ * --cwdstring
+   
+   Run as if Wrangler was started in the specified directory instead of the
+   current working directory
+
+ * --configstringalias: --c
+   
+   Path to Wrangler configuration file
+
+ * --envstringalias: --e
+   
+   Environment to use for operations, and for selecting .env and .dev.vars files
+
+ * --env-filestring
+   
+   Path to an .env file to load - can be specified multiple times - values from
+   earlier files are overridden by values in later files
+
+ * --install-skillsbooleandefault: false
+   
+   Install Cloudflare skills for detected AI coding agents before running the
+   command
+
+ * --profilestring
+   
+   Use a specific auth profile
+
+
+HYPERDRIVE LIST
+
+List Hyperdrive configs
+
+npmyarnpnpm
+
+npx wrangler hyperdrive list
+
+yarn wrangler hyperdrive list
+
+pnpm wrangler hyperdrive list
+
+Global flags
+
+ * --vbooleanalias: --version
+   
+   Show version number
+
+ * --cwdstring
+   
+   Run as if Wrangler was started in the specified directory instead of the
+   current working directory
+
+ * --configstringalias: --c
+   
+   Path to Wrangler configuration file
+
+ * --envstringalias: --e
+   
+   Environment to use for operations, and for selecting .env and .dev.vars files
+
+ * --env-filestring
+   
+   Path to an .env file to load - can be specified multiple times - values from
+   earlier files are overridden by values in later files
+
+ * --install-skillsbooleandefault: false
+   
+   Install Cloudflare skills for detected AI coding agents before running the
+   command
+
+ * --profilestring
+   
+   Use a specific auth profile
+
+
+HYPERDRIVE PLANETSCALE SIGNATURE
+
+
+Experimental
+
+Generate a signed authorization for creating a Cloudflare-billed PlanetScale
+database
+
+npmyarnpnpm
+
+npx wrangler hyperdrive planetscale signature
+
+yarn wrangler hyperdrive planetscale signature
+
+pnpm wrangler hyperdrive planetscale signature
+
+Global flags
+
+ * --vbooleanalias: --version
+   
+   Show version number
+
+ * --cwdstring
+   
+   Run as if Wrangler was started in the specified directory instead of the
+   current working directory
+
+ * --configstringalias: --c
+   
+   Path to Wrangler configuration file
+
+ * --envstringalias: --e
+   
+   Environment to use for operations, and for selecting .env and .dev.vars files
+
+ * --env-filestring
+   
+   Path to an .env file to load - can be specified multiple times - values from
+   earlier files are overridden by values in later files
+
+ * --install-skillsbooleandefault: false
+   
+   Install Cloudflare skills for detected AI coding agents before running the
+   command
+
+ * --profilestring
+   
+   Use a specific auth profile
+
+
+HYPERDRIVE UPDATE
+
+Update a Hyperdrive config
+
+npmyarnpnpm
+
+npx wrangler hyperdrive update <ID>
+
+yarn wrangler hyperdrive update <ID>
+
+pnpm wrangler hyperdrive update <ID>
+
+ * <ID>stringrequired
+   
+   The ID of the Hyperdrive config
+
+ * --namestring
+   
+   Give your config a new name
+
+ * --connection-stringstring
+   
+   The connection string for the database you want Hyperdrive to connect to -
+   ex: protocol://user:password@host:port/database
+
+ * --service-idstring
+   
+   The Workers VPC Service ID of the origin database
+
+ * --origin-hoststringalias: --host
+   
+   The host of the origin database
+
+ * --origin-portnumberalias: --port
+   
+   The port number of the origin database
+
+ * --origin-schemestringalias: --scheme
+   
+   The scheme used to connect to the origin database
+
+ * --databasestring
+   
+   The name of the database within the origin database
+
+ * --origin-userstringalias: --user
+   
+   The username used to connect to the origin database
+
+ * --origin-passwordstringalias: --password
+   
+   The password used to connect to the origin database
+
+ * --access-client-idstring
+   
+   The Client ID of the Access token to use when connecting to the origin
+   database
+
+ * --access-client-secretstring
+   
+   The Client Secret of the Access token to use when connecting to the origin
+   database
+
+ * --caching-disabledboolean
+   
+   Disables the caching of SQL responses
+
+ * --max-agenumber
+   
+   Specifies max duration for which items should persist in the cache, cannot be
+   set when caching is disabled
+
+ * --swrnumber
+   
+   Indicates the number of seconds cache may serve the response after it becomes
+   stale, cannot be set when caching is disabled
+
+ * --ca-certificate-idstringalias: --ca-certificate-uuid
+   
+   Sets custom CA certificate when connecting to origin database. Must be valid
+   UUID of already uploaded CA certificate.
+
+ * --mtls-certificate-idstringalias: --mtls-certificate-uuid
+   
+   Sets custom mTLS client certificates when connecting to origin database. Must
+   be valid UUID of already uploaded public/private key certificates.
+
+ * --sslmodestring
+   
+   Sets sslmode for connecting to database. For PostgreSQL: 'require, verify-ca,
+   verify-full'. For MySQL: 'REQUIRED, VERIFY_CA, VERIFY_IDENTITY'.
+
+ * --origin-connection-limitnumber
+   
+   The (soft) maximum number of connections that Hyperdrive may establish to the
+   origin database
+
+Global flags
+
+ * --vbooleanalias: --version
+   
+   Show version number
+
+ * --cwdstring
+   
+   Run as if Wrangler was started in the specified directory instead of the
+   current working directory
+
+ * --configstringalias: --c
+   
+   Path to Wrangler configuration file
+
+ * --envstringalias: --e
+   
+   Environment to use for operations, and for selecting .env and .dev.vars files
+
+ * --env-filestring
+   
+   Path to an .env file to load - can be specified multiple times - values from
+   earlier files are overridden by values in later files
+
+ * --install-skillsbooleandefault: false
+   
+   Install Cloudflare skills for detected AI coding agents before running the
+   command
+
+ * --profilestring
+   
+   Use a specific auth profile
+
+PreviousFlagship [./wrangler-flagship.txt]NextKV [./wrangler-kv-2.txt]
+
+Was this helpful?
+
+YesNo
+Edit page
+[https://github.com/cloudflare/cloudflare-docs/edit/production/src/content/docs/workers/wrangler/commands/hyperdrive.mdx]Report
+issue [https://github.com/cloudflare/cloudflare-docs/issues/new/choose]

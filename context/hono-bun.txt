@@ -1,0 +1,172 @@
+BUN ./hono-bun.txt
+
+Bun [https://bun.com]is another JavaScript runtime. It's not Node.js or Deno.
+Bun includes a transcompiler, so we can write the code in TypeScript or plain
+JavaScript. Hono also works on Bun.
+
+
+1. INSTALL BUN ./hono-bun.txt
+
+To installbuncommand, follow the instruction inthe official web site
+[https://bun.com].
+
+
+2. SETUP ./hono-bun.txt
+
+
+2.1. SETUP A NEW PROJECT ./hono-bun.txt
+
+A starter for Bun is available. Start your project with "bun create" command.
+Selectbuntemplate for this example.
+
+sh
+
+bun create hono@latest my-app
+
+Move into my-app and install the dependencies.
+
+sh
+
+cd my-appbun install
+
+
+2.2. SETUP AN EXISTING PROJECT ./hono-bun.txt
+
+On an existing Bun project, we only need to installhonodependencies on the
+project root directory via
+
+sh
+
+bun add hono
+
+Then add thedevcommand to your existingpackage.json.
+
+json
+
+{  "scripts": {    "dev": "bun run --hot src/index.ts"  }}
+
+See theBun starter template
+[https://github.com/honojs/starter/tree/main/templates/bun]for a minimal example
+setup. This is the output of runningbun create hono@latest.
+
+
+3. HELLO WORLD ./hono-bun.txt
+
+"Hello World" script is below. Almost the same as writing on other platforms.
+
+ts
+
+import { Hono } from 'hono'const app = new Hono()app.get('/', (c) => c.text('Hello Bun!'))export default app
+
+If you are setting up Hono on an existing project, thebun run devcommand expects
+the "Hello World" script to be placed insrc/index.ts
+
+
+4. RUN ./hono-bun.txt
+
+Run the command.
+
+sh
+
+bun run dev
+
+Then, accesshttp://localhost:3000in your browser.
+
+
+CHANGE PORT NUMBER ./hono-bun.txt
+
+You can specify the port number with exporting theport.
+
+ts
+
+import { Hono } from 'hono'const app = new Hono()app.get('/', (c) => c.text('Hello Bun!'))export default app export default {   port: 3000,   fetch: app.fetch, } 
+
+
+SERVE STATIC FILES ./hono-bun.txt
+
+To serve static files, useserveStaticfrom the@hono/bunpackage.
+
+sh
+
+bun add @hono/bun
+
+ts
+
+import { serveStatic } from '@hono/bun'const app = new Hono()app.use('/static/*', serveStatic({ root: './' }))app.use('/favicon.ico', serveStatic({ path: './favicon.ico' }))app.get('/', (c) => c.text('You can access: /static/hello.txt'))app.get('*', serveStatic({ path: './static/fallback.txt' }))
+
+For the above code, it will work well with the following directory structure.
+
+./├── favicon.ico├── src└── static    ├── demo    │   └── index.html    ├── fallback.txt    ├── hello.txt    └── images        └── dinotocat.png
+
+WARNING
+
+Route matching is case-sensitive, but the file system may not be. On Windows and
+macOS,/ADMIN/secret.txtresolves to the same file as/admin/secret.txt, and
+Windows also accepts 8.3 short names such as/PROTEC~1. Path-scoped middleware
+such asapp.use('/admin/*', auth)does not match those spellings, so do not rely
+on it to protect files under a static root. Keep protected files outside the
+directory you serve, or apply the middleware to every path
+thatserveStatichandles.
+
+
+REWRITEREQUESTPATH ./hono-bun.txt
+
+If you want to maphttp://localhost:3000/static/*to./statics, you can use
+therewriteRequestPathoption:
+
+ts
+
+app.get(  '/static/*',  serveStatic({    root: './',    rewriteRequestPath: (path) =>      path.replace(/^\/static/, '/statics'),  }))
+
+
+MIMES ./hono-bun.txt
+
+You can add MIME types withmimes:
+
+ts
+
+app.get(  '/static/*',  serveStatic({    mimes: {      m3u8: 'application/vnd.apple.mpegurl',      ts: 'video/mp2t',    },  }))
+
+
+ONFOUND ./hono-bun.txt
+
+You can specify handling when the requested file is found withonFound:
+
+ts
+
+app.get(  '/static/*',  serveStatic({    // ...    onFound: (_path, c) => {      c.header('Cache-Control', `public, immutable, max-age=31536000`)    },  }))
+
+
+ONNOTFOUND ./hono-bun.txt
+
+You can specify handling when the requested file is not found withonNotFound:
+
+ts
+
+app.get(  '/static/*',  serveStatic({    onNotFound: (path, c) => {      console.log(`${path} is not found, you access ${c.req.path}`)    },  }))
+
+
+PRECOMPRESSED ./hono-bun.txt
+
+Theprecompressedoption checks if files with extensions like.bror.gzare available
+and serves them based on theAccept-Encodingheader. It prioritizes Brotli, then
+Zstd, and Gzip. If none are available, it serves the original file.
+
+ts
+
+app.get(  '/static/*',  serveStatic({    precompressed: true,  }))
+
+
+TESTING ./hono-bun.txt
+
+You can usebun:testfor testing on Bun.
+
+ts
+
+import { describe, expect, it } from 'bun:test'import app from '.'describe('My first test', () => {  it('Should return 200 Response', async () => {    const req = new Request('http://localhost/')    const res = await app.fetch(req)    expect(res.status).toBe(200)  })})
+
+Then, run the command.
+
+sh
+
+bun test index.test.ts

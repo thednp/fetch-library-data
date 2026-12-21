@@ -1,0 +1,396 @@
+1. Home [./wrangler-index.txt]
+ 2. /Workers [./wrangler-workers.txt]
+ 3. /Workers Cache [./wrangler-cache-2.txt]
+ 4. /Cache keys
+
+
+CACHE KEYS
+
+Last updatedNov 18, 2026Copy as MarkdownView as Markdown [index.md]Agent setup
+[./wrangler-agent-setup.txt]
+OverviewWhat goes into the cache keyThe cache belongs to the Worker, not to a
+domainInvalidating cache across deploymentsShare the cache across versionsTag
+responses by version, purge the tag on rollbackPurge everything after
+deployMulti-tenant safety with ctx.propsService binding URLInspecting the cache
+keyCustom cache keysWhat you can do with a custom cache keyCustom keys apply to
+same-account calls only
+
+
+Every cached response is stored under acache key. When a request arrives,
+Cloudflare computes a cache key for it and looks it up — on a hit, the stored
+response is returned; on a miss, your Worker runs and its response is stored
+under that key for next time.
+
+Two requests that produce the same cache key share the same cached response. Two
+requests that produce different cache keys get independent cached entries.
+
+This page explains what Workers Caching puts into the cache key, why each
+component is there, and how to reason about it when designing your Worker.
+
+
+WHAT GOES INTO THE CACHE KEY
+
+./wrangler-cache-keys.txt
+
+Workers Caching keys responses by:
+
+ * Thetarget entrypoint— which specificnamed entrypoint [./wrangler-rpc-2.txt]of
+   the Worker received the request. Adefaultexport and an exported class are
+   different entrypoints and do not share a cache even if they produce identical
+   responses.
+ * Thepath and query stringof the request URL. Query parameter order matters
+   —?a=1&b=2and?b=2&a=1are different cache keys. Trailing slashes matter too.
+ * TheWorker version, by default. Each deployed version has its own cache, so a
+   new deployment does not serve responses written by a previous version. You
+   can turn this off withcache.cross_version_cache
+   [./wrangler-configuration-5.txt]to share cached responses across versions.
+   SeeInvalidating cache across deployments [./wrangler-cache-keys.txt].
+ * The invocation'sctx.props [./wrangler-rpc-2.txt], when the Worker is invoked
+   through a service binding or RPC. SeeMulti-tenant safety withctx.props
+   [./wrangler-cache-keys.txt].
+
+As anti-cache-poisoning measures, the key also includes:
+
+ * Thex-http-method-override,x-http-method, andx-method-overriderequest headers.
+ * Thex-forwarded-host,x-host,x-forwarded-scheme(unless its value
+   ishttporhttps),x-original-url,x-rewrite-url, andforwardedrequest headers.
+ * The value of theCloudflare-Workers-Version-Keyrequest header. This header is
+   not set by Cloudflare automatically — it is only meaningful if a caller (for
+   example, an upstream Worker or proxy) chooses to include it to explicitly
+   partition the cache further. This is independent of the automatic per-version
+   keying described above, which is controlled bycache.cross_version_cache
+   [./wrangler-configuration-5.txt].
+
+These three bullets are not something you should normally need to reason about.
+Some frameworks interpret the method-override and URL-rewrite headers as
+overriding the effective method or URL of a request, which can lead tocache
+poisoning↗︎ [https://portswigger.net/research/practical-web-cache-poisoning]if
+two requests differ only in those headers but produce materially different
+responses. Including them in the cache key ensures a poisoned entry only affects
+requests that carry the same poisoned header.
+
+Requests that differ only in request headers that are not part of the cache key
+(for example,User-Agent,Accept-Language,Cookie, orAuthorization) return the same
+cached response. This is usually what you want — you do not want every user
+agent string or language preference producing a separate cache entry. If you do
+need content negotiation, setVary [./wrangler-configuration-5.txt]on the
+response, or handle it inside your Worker and produce a canonical response per
+URL.
+
+Notably, the cache key doesnotinclude:
+
+ * The HTTP method.GETandHEADrequests for the same URL share a single cache
+   entry. AHEADrequest can be served from aGETfill (Cloudflare returns the
+   cached headers without the body). In the other direction, aHEADrequest on a
+   cold cache is converted to aGETinternally so the full asset is fetched and
+   stored — a subsequentGETthen hits the entry thatHEADpopulated.
+   (POST,PUT,PATCH, andDELETEare never cached at all, so the question does not
+   arise for them.)
+ * The request's host.The Worker's cache is keyed by path and query string, not
+   the full URL. SeeThe cache belongs to the Worker, not to a domain
+   [./wrangler-cache-keys.txt].
+ * The request body.Since onlyGETandHEADare cacheable, this is rarely relevant —
+   but worth noting if your Worker readsrequest.bodyon a cacheable method, the
+   body does not partition the cache.
+
+At launch, you cannot inspect the exact cache key Cloudflare computed for a
+request. The primary signals you have for understanding cache behavior are
+theCf-Cache-Statusresponse header, per-invocation cache-hit information in
+theWorkers observability dashboard [./wrangler-observability.txt], and cache
+analytics on your Worker'sMetricspage (refer toI need more visibility
+[./wrangler-debugging.txt]). SeeInspecting the cache key
+[./wrangler-cache-keys.txt].
+
+
+THE CACHE BELONGS TO THE WORKER, NOT TO A DOMAIN
+
+./wrangler-cache-keys.txt
+
+A Worker is a zoneless entity. It can be invoked through several different
+paths:
+
+ * Directly on aworkers.devsubdomain.
+ * Through aroute [./wrangler-routes.txt]on any zone you control.
+ * Through acustom domain [./wrangler-custom-domains.txt]— and you can bind the
+   same Worker to many custom domains.
+ * Through aservice binding [./wrangler-service-bindings.txt]from another
+   Worker, with an arbitrary placeholder hostname in the URL.
+
+Workers Caching treats all of these as the same Worker and uses a single shared
+cache across them. The cache key does not include the host, so a request
+to/api/users/42hits the same cached entry whether it came in
+throughapi.example.com,api.example.net, a service binding, or aworkers.devURL.
+
+This is the behavior you almost always want. A Worker's responses are a function
+of its code and its inputs, not of which domain the request arrived through — so
+caching them once and serving that response back to every ingress path maximizes
+the cache hit rate without losing correctness.
+
+If you genuinely need different cached responses for the same path on different
+hostnames — for example, white-labeled tenants
+wheretenant-a.example.com/indexandtenant-b.example.com/indexmust produce
+different content — the cache key does not do this for you automatically.
+Instead, distinguish the tenants at your gateway Worker and pass the tenant
+identifier viactx.props, whichispart of the cache key.
+
+
+INVALIDATING CACHE ACROSS DEPLOYMENTS
+
+./wrangler-cache-keys.txt
+
+By default, the currently invoked Worker versionispart of the cache key. Each
+deployed version has its own cache, so:
+
+ * A new deployment starts from a cold cache and never serves responses that a
+   previous version wrote.
+ * Cache-affecting changes apply immediately when the new version goes live —
+   you do not have to purge anything to stop serving old content.
+ * During agradual deployment [./wrangler-gradual-deployments.txt], the old and
+   new versions populate independent caches, so a slice of traffic on the new
+   version never receives the old version's responses.
+
+This is the default because it is the simplest behavior to reason about. The
+trade-off is thatcache hit rate resets on every deployment— the first requests
+to a new version are misses while its cache fills. This is the most common
+reason a Worker's cache hit rate drops right after a deploy.
+
+
+SHARE THE CACHE ACROSS VERSIONS
+
+./wrangler-cache-keys.txt
+
+If you deploy frequently and your responses rarely change between deployments,
+throwing away a warm cache on every deploy is wasteful.
+Setcache.cross_version_cache [./wrangler-configuration-5.txt]totrueto drop the
+version from the cache key and share cached responses across versions. A
+response written by version A is then still served after version B is deployed,
+as long as its TTL has not expired.
+
+This maximizes cache hit rate at the expense of slower rollouts: because a
+deployment no longer invalidates the cache, a change that alters response
+content will not take effect for already-cached entries until they expire or you
+purge them. When you havecross_version_cacheenabled and need a deployment to
+take effect immediately, use one of the two tools below.
+
+
+TAG RESPONSES BY VERSION, PURGE THE TAG ON ROLLBACK
+
+./wrangler-cache-keys.txt
+
+If you want fine-grained control, tag each cached response with the Worker
+version that produced it. Later, purging that version tag removes every entry
+that version wrote, without affecting cached responses from other versions.
+
+This uses theversion metadata binding [./wrangler-version-metadata.txt]to read
+the current version ID at request time, and prepends it as aCache-Tagvalue.
+SeeVersion-specific purging [./wrangler-purge.txt]for the full pattern with
+code.
+
+This is the best option if you have enabledcross_version_cacheand might need to
+roll back a specific version without blowing away cached content from working
+versions.
+
+
+PURGE EVERYTHING AFTER DEPLOY
+
+./wrangler-cache-keys.txt
+
+The simpler approach: after each deploy, hit a small Worker endpoint from your
+CI that callsctx.cache.purge({ purgeEverything: true }) [./wrangler-purge.txt].
+The next request after the purge re-populates the cache from whichever Worker
+version is live at that moment.
+
+This is coarser but requires zero in-Worker logic. Use it if you have
+enabledcross_version_cachebut still want specific deployments to invalidate the
+cache. With the default per-version cache, deployments already start from a cold
+cache, so this is unnecessary.
+
+
+MULTI-TENANT SAFETY WITHCTX.PROPS
+
+./wrangler-cache-keys.txt
+
+When your Worker is invoked through aservice binding
+[./wrangler-service-bindings.txt]orRPC [./wrangler-rpc-2.txt], the
+caller'sctx.props [./wrangler-rpc-2.txt]is part of the cache key. Two callers
+that invoke your Worker with differentctx.propsgetseparate cached entries— one
+caller can never receive another caller's cached response.
+
+This is the mechanism that makes caching safe for multi-tenant Workers invoked
+over a service binding. If you usectx.propsto carry per-caller authorization
+context — user ID, tenant ID, organization, role — caching is safe by default.
+Responses that logically belong to one caller cannot leak to another through the
+cache.
+
+src/backend.jsjs
+
+import { WorkerEntrypoint } from "cloudflare:workers";export default class Backend extends WorkerEntrypoint {	async fetch(request) {		// ctx.props.userId is set by the caller (for example, an auth gateway).		// Because it is part of the cache key, User A and User B requesting the		// same URL get separate cache entries — there is no way for one to		// see the other's response.		const { userId } = this.ctx.props;		const data = { userId, timestamp: Date.now() };		return new Response(JSON.stringify(data), {			headers: {				"Content-Type": "application/json",				"Cache-Control": "public, max-age=300",			},		});	}}
+
+src/backend.tsts
+
+import { WorkerEntrypoint } from "cloudflare:workers";interface Props {	userId: string;}export default class Backend extends WorkerEntrypoint<Env, Props> {	async fetch(request: Request): Promise<Response> {		// ctx.props.userId is set by the caller (for example, an auth gateway).		// Because it is part of the cache key, User A and User B requesting the		// same URL get separate cache entries — there is no way for one to		// see the other's response.		const { userId } = this.ctx.props;		const data = { userId, timestamp: Date.now() };		return new Response(JSON.stringify(data), {			headers: {				"Content-Type": "application/json",				"Cache-Control": "public, max-age=300",			},		});	}}
+
+Caution
+
+If you authenticate callers through some mechanism other thanctx.props— for
+example, by reading a custom header your gateway Worker attaches — that input
+isnotautomatically part of the cache key. Two callers authenticated by different
+header values but otherwise identical requests will share a single cached entry,
+which means one caller can receive another caller's response.
+
+The fix is to move per-caller authorization state intoctx.props. Your gateway
+Worker should populatectx.propswith whatever distinguishes callers before
+invoking the cached Worker. Cloudflare's standardautomatic bypass rules
+[https://developers.cloudflare.com/cache/concepts/cache-responses/#bypass](Set-Cookie,Authorization)
+can also prevent the problem by disabling caching entirely for authenticated
+requests, butctx.propsis the recommended approach because it still lets you
+cache.
+
+
+SERVICE BINDING URL
+
+./wrangler-cache-keys.txt
+
+Service binding calls deserve a specific note because the URL you pass does not
+mean what you might think it means.
+
+When you call a service binding withfetch() [./wrangler-service-bindings.txt],
+the hostname in the URL is a placeholder. The request is routed via the binding,
+not by DNS — the hostname is never resolved. And because the host is not part of
+the cache key (as described inThe cache belongs to the Worker, not to a domain
+[./wrangler-cache-keys.txt]), the placeholder has no effect on caching either.
+Only thepath(and query string) contribute to the cache key, alongside the target
+entrypoint andctx.props:
+
+src/gateway.jsjs
+
+export default {	async fetch(request, env, ctx) {		// "internal" here is just a placeholder — it is not routed anywhere		// and is not part of the cache key.		//		// What identifies this cached response is:		//   - the BACKEND entrypoint		//   - the path "/api/users/42"		//   - whatever ctx.props the gateway passes along		return env.BACKEND.fetch("http://internal/api/users/42");	},};
+
+src/gateway.tsts
+
+interface Env {	BACKEND: Fetcher;}export default {	async fetch(request, env, ctx): Promise<Response> {		// "internal" here is just a placeholder — it is not routed anywhere		// and is not part of the cache key.		//		// What identifies this cached response is:		//   - the BACKEND entrypoint		//   - the path "/api/users/42"		//   - whatever ctx.props the gateway passes along		return env.BACKEND.fetch("http://internal/api/users/42");	},} satisfies ExportedHandler<Env>;
+
+If you want cached responses to differ for different callers, varyctx.props. If
+you want them to differ by request, vary the path or query string. Varying the
+hostname does nothing.
+
+
+INSPECTING THE CACHE KEY
+
+./wrangler-cache-keys.txt
+
+At launch, two signals give you visibility into cache behavior:
+
+ 1. TheCf-Cache-Statusresponse header.The values you will see most often
+    areHIT,MISS,EXPIRED,REVALIDATED,UPDATING,STALE, andBYPASS.HITmeans
+    Cloudflare returned a cached response without running your Worker.MISSmeans
+    your Worker ran and the response was stored.UPDATINGmeans the cached
+    response was stale and your Worker ran in the background to refresh
+    it.BYPASSmeans caching was disabled for this request. Refer toCloudflare
+    cache responses
+    [https://developers.cloudflare.com/cache/concepts/cache-responses/]for the
+    full set of values.
+
+ 2. Cache hits in theWorkers observability dashboard
+    [./wrangler-observability.txt].Each invocation surfaces whether it was
+    served from cache, so you can filter and aggregate cache-hit behavior across
+    your Worker's traffic.
+
+Cloudflare does not currently expose the cache key composition itself. If two
+requests you expected to share a cached response do not, you have to reason
+about what part of the key differed from the components listed inWhat goes into
+the cache key [./wrangler-cache-keys.txt]. For a walkthrough of common caching
+problems and how to diagnose them, refer toDebugging [./wrangler-debugging.txt].
+
+
+CUSTOM CACHE KEYS
+
+./wrangler-cache-keys.txt
+
+By default, the path and query string of the request URL form the URL component
+of the cache key. When one entrypoint invokes another cached entrypoint through
+actx.exports [./wrangler-rpc-2.txt]loopback, the calling entrypoint can override
+that component by settingcf.cacheKeyon the request.
+
+In the example below, theBackendentrypoint is the cached one. The default
+entrypoint forwards requests to it throughctx.exports, choosing the cache key
+itself:
+
+src/index.jsjs
+
+import { WorkerEntrypoint } from "cloudflare:workers";// Cached entrypoint. Requests routed here through ctx.exports are served// from cache when possible.export class Backend extends WorkerEntrypoint {	async fetch(request) {		return new Response("Hello from the backend", {			headers: {				"Content-Type": "text/html",				"Cache-Control": "public, max-age=3600",			},		});	}}// Gateway entrypoint. Calls the cached Backend entrypoint via ctx.exports,// which routes through the cache, and chooses the cache key for the call.export default {	async fetch(request, env, ctx) {		const url = new URL(request.url);		// Strip a tracking parameter so that requests differing only by		// `utm_source` resolve to the same cached entry.		url.searchParams.delete("utm_source");		return ctx.exports.Backend.fetch(request, {			cf: { cacheKey: url.pathname + url.search },		});	},};
+
+src/index.tsts
+
+import { WorkerEntrypoint } from "cloudflare:workers";// Cached entrypoint. Requests routed here through ctx.exports are served// from cache when possible.export class Backend extends WorkerEntrypoint<Env> {	async fetch(request: Request): Promise<Response> {		return new Response("Hello from the backend", {			headers: {				"Content-Type": "text/html",				"Cache-Control": "public, max-age=3600",			},		});	}}// Gateway entrypoint. Calls the cached Backend entrypoint via ctx.exports,// which routes through the cache, and chooses the cache key for the call.export default {	async fetch(request, env, ctx): Promise<Response> {		const url = new URL(request.url);		// Strip a tracking parameter so that requests differing only by		// `utm_source` resolve to the same cached entry.		url.searchParams.delete("utm_source");		return ctx.exports.Backend.fetch(request, {			cf: { cacheKey: url.pathname + url.search },		});	},} satisfies ExportedHandler<Env>;
+
+A custom cache keyreplaces the path and query stringin the cache key. Everything
+else described inWhat goes into the cache key [./wrangler-cache-keys.txt]still
+applies:
+
+ * The target entrypoint and the caller'sctx.props [./wrangler-rpc-2.txt]remain
+   part of the key. A custom cache key cannot reach across entrypoints or
+   acrossctx.props, so themulti-tenant isolation
+   [./wrangler-cache-keys.txt]described above still holds even when callers
+   choose their own keys. A custom key only ever addresses entries within the
+   callee's own cache namespace.
+ * Two requests withdifferent URLs but the samecf.cacheKeyresolve to the same
+   cache entry. This is how you collapse several URLs onto a single cached
+   response.
+ * Two requests with thesame URL but differentcf.cacheKeyresolve to separate
+   cache entries.
+
+Setcf.cacheKeyto an empty string, or omit it, to fall back to the default
+URL-derived key.
+
+In this pattern the default entrypoint is a gateway that should run on every
+request, so disable caching on it and leave it on forBackend(seePer-entrypoint
+caching [./wrangler-configuration-5.txt]):
+
+{	"name": "my-worker",	"main": "src/index.ts",	"upload_source_maps": true,	// Set this to today's date	"compatibility_date": "2026-12-09",	"cache": { "enabled": true },	"exports": {		"default": { "type": "worker", "cache": { "enabled": false } },		"Backend": { "type": "worker", "cache": { "enabled": true } },	},}
+
+name = "my-worker"main = "src/index.ts"upload_source_maps = true# Set this to today's datecompatibility_date = "2026-12-09"[cache]enabled = true[exports.default]type = "worker"  [exports.default.cache]  enabled = false[exports.Backend]type = "worker"  [exports.Backend.cache]  enabled = true
+
+
+WHAT YOU CAN DO WITH A CUSTOM CACHE KEY
+
+./wrangler-cache-keys.txt
+ * Ignore parts of the URL.Strip tracking parameters (utm_source,gclid), or drop
+   a query string entirely, so that variations that do not change the response
+   share one cache entry.
+ * Key on something other than the URL.Build the key from a value your gateway
+   Worker trusts — for example, a normalized resource identifier — so that
+   several equivalent URLs map to one entry.
+ * Partition the cache yourself.Append a discriminating value to the key (for
+   example, a content version) to force separate entries for requests that would
+   otherwise collide.
+
+For per-caller isolation, continue to usectx.props
+[./wrangler-cache-keys.txt]rather than encoding caller identity into the cache
+key —ctx.propsis part of the key automatically and cannot be bypassed.
+
+
+CUSTOM KEYS APPLY TO SAME-ACCOUNT CALLS ONLY
+
+./wrangler-cache-keys.txt
+
+cf.cacheKeyis honored only when the call stays within your account. Cloudflare
+drops thecfobject whenever a request crosses an account boundary — for example,
+a service binding to a Worker owned by a different account. When that happens,
+the custom key is disregarded and the cache key falls back to the request URL,
+so a caller in one account can never influence (or probe) the cache of a Worker
+in another account.
+
+This also meanscf.cacheKeyhas no effect on eyeball requests. Thecfobject on an
+inbound request from a browser or API client is populated by Cloudflare, not by
+the client, so a client cannot set its own cache key.
+
+PreviousConfiguration [./wrangler-configuration-5.txt]NextPurge and invalidate
+the cache [./wrangler-purge.txt]
+
+Was this helpful?
+
+YesNo
+Edit page
+[https://github.com/cloudflare/cloudflare-docs/edit/production/src/content/docs/workers/cache/cache-keys.mdx]Report
+issue [https://github.com/cloudflare/cloudflare-docs/issues/new/choose]

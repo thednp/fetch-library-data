@@ -1,0 +1,136 @@
+NEXT.JS ./hono-nextjs.txt
+
+Next.js is a flexible React framework that gives you building blocks to create
+fast web applications.
+
+You can run Hono on Next.js when using the Node.js runtime.
+On Vercel, deploying Hono with Next.js is easy by using Vercel Functions.
+
+
+1. SETUP ./hono-nextjs.txt
+
+A starter for Next.js is available. Start your project with "create-hono"
+command. Selectnextjstemplate for this example.
+
+npmyarnpnpmbundeno
+sh
+
+npm create hono@latest my-app
+
+sh
+
+yarn create hono my-app
+
+sh
+
+pnpm create hono my-app
+
+sh
+
+bun create hono@latest my-app
+
+sh
+
+deno init --npm hono my-app
+
+Move intomy-appand install the dependencies.
+
+npmyarnpnpmbun
+sh
+
+cd my-appnpm i
+
+sh
+
+cd my-appyarn
+
+sh
+
+cd my-apppnpm i
+
+sh
+
+cd my-appbun i
+
+
+2. HELLO WORLD ./hono-nextjs.txt
+
+If you use the App Router, Editapp/api/[[...route]]/route.ts. Refer to
+theSupported HTTP Methods
+[https://nextjs.org/docs/app/building-your-application/routing/route-handlers#supported-http-methods]section
+for more options.
+
+ts
+
+import { Hono } from 'hono'import { handle } from '@hono/vercel'const app = new Hono().basePath('/api')app.get('/hello', (c) => {  return c.json({    message: 'Hello Next.js!',  })})export const GET = handle(app)export const POST = handle(app)
+
+handlecomes from the@hono/vercelpackage, which the starter installs. On an
+existing project, add it withnpm i @hono/vercel.
+
+
+3. RUN ./hono-nextjs.txt
+
+Run the development server locally. Then, accesshttp://localhost:3000in your Web
+browser.
+
+npmyarnpnpmbun
+sh
+
+npm run dev
+
+sh
+
+yarn dev
+
+sh
+
+pnpm dev
+
+sh
+
+bun run dev
+
+Now,/api/hellojust returns JSON, but if you build React UIs, you can create a
+full-stack application with Hono.
+
+
+4. DEPLOY ./hono-nextjs.txt
+
+If you have a Vercel account, you can deploy by linking the Git repository.
+
+
+PAGES ROUTER ./hono-nextjs.txt
+
+If you use the Pages Router, you'll need to install the Node.js adapter first.
+
+npmyarnpnpmbun
+sh
+
+npm i @hono/node-server
+
+sh
+
+yarn add @hono/node-server
+
+sh
+
+pnpm add @hono/node-server
+
+sh
+
+bun add @hono/node-server
+
+Then, you can utilize thegetRequestListenerfunction imported
+from@hono/node-serverinpages/api/[[...route]].ts.
+
+ts
+
+import { getRequestListener } from '@hono/node-server'import { Hono } from 'hono'import type { PageConfig } from 'next'export const config: PageConfig = {  api: {    bodyParser: false,  },}const app = new Hono().basePath('/api')app.get('/hello', (c) => {  return c.json({    message: 'Hello Next.js!',  })})export default getRequestListener(app.fetch)
+
+In order for this to work with the Pages Router, it's important to disable
+Vercel Node.js helpers by setting up an environment variable in your project
+dashboard or in your.envfile.
+
+text
+
+NODEJS_HELPERS=0

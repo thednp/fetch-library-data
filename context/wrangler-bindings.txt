@@ -1,0 +1,201 @@
+1. Home [./wrangler-index.txt]
+ 2. /Workers [./wrangler-workers.txt]
+ 3. /Runtime APIs [./wrangler-runtime-apis.txt]
+ 4. /Bindings (env)
+
+
+BINDINGS (ENV)
+
+Last updatedOct 12, 2026Copy as MarkdownView as Markdown [index.md]Agent setup
+[./wrangler-agent-setup.txt]
+OverviewWhat is a binding?Making changes to bindingsHow to access envImporting
+env as a globalOverriding env values
+
+
+Bindings allow your Worker to interact with resources on the Cloudflare
+Developer Platform. Bindings provide better performance and less restrictions
+when accessing resources from Workers than theREST APIs
+[https://developers.cloudflare.com/api/]which are intended for non-Workers
+applications.
+
+During local development, bindings connect to locally simulated resources by
+default. You can also configure them to connect to real, production resources
+usingremote bindings [./wrangler-local-development.txt].
+
+The following bindings are available today:
+
+ * AI [./wrangler-workers-wrangler.txt]
+ * AI Search [./wrangler-workers-binding.txt]
+ * Analytics Engine [./wrangler-analytics-engine.txt]
+ * Analytics SQL binding [./wrangler-analytics-sql.txt]
+ * Assets [./wrangler-binding.txt]
+ * Browser Run [./wrangler-browser-run.txt]
+ * D1 [./wrangler-worker-api.txt]
+ * Dispatcher (Workers for Platforms) [./wrangler-dynamic-dispatch.txt]
+ * Durable Objects [./wrangler-api.txt]
+ * Dynamic Worker Loaders [./wrangler-worker-loader.txt]
+ * Environment Variables [./wrangler-environment-variables-2.txt]
+ * Hyperdrive [./wrangler-hyperdrive.txt]
+ * Images [./wrangler-binding-2.txt]
+ * KV [./wrangler-api-2.txt]
+ * Media Transformations [./wrangler-bindings-2.txt]
+ * mTLS [./wrangler-mtls.txt]
+ * Queues [./wrangler-javascript-apis.txt]
+ * R2 [./wrangler-workers-api-reference.txt]
+ * Rate Limiting [./wrangler-rate-limit.txt]
+ * Secrets [./wrangler-secrets.txt]
+ * Secrets Store [./wrangler-workers-2.txt]
+ * Service bindings [./wrangler-service-bindings.txt]
+ * Stream [./wrangler-bindings-3.txt]
+ * Vectorize [./wrangler-client-api.txt]
+ * Version metadata [./wrangler-version-metadata.txt]
+ * Workflows [./wrangler-workflows.txt]
+
+
+WHAT IS A BINDING?
+
+./wrangler-bindings.txt
+
+When you declare a binding on your Worker, you grant it a specific capability,
+such as being able to read and write files to anR2
+[https://developers.cloudflare.com/r2/]bucket. For example:
+
+{	"main": "./src/index.js",	"upload_source_maps": true,	"r2_buckets": [		{			"binding": "MY_BUCKET",			"bucket_name": "<MY_BUCKET_NAME>"		}	]}
+
+main = "./src/index.js"upload_source_maps = true[[r2_buckets]]binding = "MY_BUCKET"bucket_name = "<MY_BUCKET_NAME>"
+
+export default {	async fetch(request, env) {		const url = new URL(request.url);		const key = url.pathname.slice(1);		await env.MY_BUCKET.put(key, request.body);		return new Response(`Put ${key} successfully!`);	},};
+
+from workers import WorkerEntrypoint, Responsefrom urllib.parse import urlparseclass Default(WorkerEntrypoint):	async def fetch(self, request):		url = urlparse(request.url)		key = url.path[1:]		await self.env.MY_BUCKET.put(key, request.body)		return Response(f"Put {key} successfully!")
+
+You can think of a binding as a permission and an API in one piece. With
+bindings, you never have to add secret keys or tokens to your Worker in order to
+access resources on your Cloudflare account — the permission is embedded within
+the API itself. The underlying secret is never exposed to your Worker's code,
+and therefore can't be accidentally leaked.
+
+
+MAKING CHANGES TO BINDINGS
+
+./wrangler-bindings.txt
+
+When you deploy a change to your Worker, and only change its bindings (i.e. you
+don't change the Worker's code), Cloudflare may reuse existing isolates that are
+already running your Worker. This improves performance — you can change an
+environment variable or other binding without unnecessarily reloading your code.
+
+As a result, you must be careful when "polluting" global scope with derivatives
+of your bindings. Anything you create there might continue to exist despite
+making changes to any underlying bindings. Consider an external client instance
+which uses a secret API key accessed fromenv: if you put this client instance in
+global scope and then make changes to the secret, a client instance using the
+original value might continue to exist. The correct approach would be to create
+a new client instance for each request.
+
+The following is a good approach:
+
+export default {	fetch(request, env) {		let client = new Client(env.MY_SECRET); // `client` is guaranteed to be up-to-date with the latest value of `env.MY_SECRET` since a new instance is constructed with every incoming request		// ... do things with `client`	},};
+
+Compared to this alternative, which might have surprising and unwanted behavior:
+
+let client = undefined;export default {	fetch(request, env) {		client ??= new Client(env.MY_SECRET); // `client` here might not be updated when `env.MY_SECRET` changes, since it may already exist in global scope		// ... do things with `client`	},};
+
+If you have more advanced needs, explore theAsyncLocalStorage API
+[./wrangler-asynclocalstorage.txt], which provides a mechanism for exposing
+values down to child execution handlers.
+
+
+HOW TO ACCESSENV
+
+./wrangler-bindings.txt
+
+Bindings are located on theenvobject, which can be accessed in several ways:
+
+ * It is an argument to entrypoint handlers such asfetch [./wrangler-fetch.txt]:
+   
+   export default {	async fetch(request, env) {		return new Response(`Hi, ${env.NAME}`);	},};
+
+ * It is a class property onWorkerEntrypoint
+   [./wrangler-rpc-2.txt],DurableObject
+   [https://developers.cloudflare.com/durable-objects/], andWorkflow
+   [./wrangler-workflows.txt]:
+   
+   export class MyDurableObject extends DurableObject {	async sayHello() {		return `Hi, ${this.env.NAME}!`;	}}
+   
+   from workers import WorkerEntrypoint, Responseclass Default(WorkerEntrypoint):	async def fetch(self, request):		return Response(f"Hi {self.env.NAME}")
+
+ * It can be imported fromcloudflare:workers:
+   
+   import { env } from "cloudflare:workers";console.log(`Hi, ${env.NAME}`);
+   
+   from workers import envprint(f"Hi, {env.NAME}")
+
+
+IMPORTINGENVAS A GLOBAL
+
+./wrangler-bindings.txt
+
+Importingenvfromcloudflare:workersis useful when you need to access a binding
+such assecrets [./wrangler-secrets.txt]orenvironment variables
+[./wrangler-environment-variables-2.txt]in top-level global scope. For example,
+to initialize an API client:
+
+import { env } from "cloudflare:workers";import ApiClient from "example-api-client";// API_KEY and LOG_LEVEL now usable in top-level scopelet apiClient = ApiClient.new({ apiKey: env.API_KEY });const LOG_LEVEL = env.LOG_LEVEL || "info";export default {	fetch(req) {		// you can use apiClient or LOG_LEVEL, configured before any request is handled	},};
+
+from workers import WorkerEntrypoint, envfrom example_api_client import ApiClientapi_client = ApiClient(api_key=env.API_KEY)LOG_LEVEL = getattr(env, "LOG_LEVEL", "info")class Default(WorkerEntrypoint):	async def fetch(self, request):		# ...
+
+Workers do not allow I/O from outside a request context. This means that even
+thoughenvis accessible from the top-level scope, you will not be able to access
+every binding's methods.
+
+For instance, environment variables and secrets are accessible, and you are able
+to callenv.NAMESPACE.getto get aDurable Object stub
+[https://developers.cloudflare.com/durable-objects/api/stub/]in the top-level
+context. However, calling methods on the Durable Object stub, makingcalls to a
+KV store [./wrangler-api-2.txt], andcalling to other Workers
+[./wrangler-service-bindings.txt]will not work.
+
+import { env } from "cloudflare:workers";// This would error!// env.KV.get('my-key')export default {	async fetch(req) {		// This works		let myVal = await env.KV.get("my-key");		Response.new(myVal);	},};
+
+from workers import Response, WorkerEntrypoint, env# This would fail!# env.KV.get('my-key')class Default(WorkerEntrypoint):	async def fetch(self, request):		# This works		my_val = await env.KV.get("my-key")		return Response(my_val)
+
+Additionally, importingenvfromcloudflare:workerslets you avoid passingenvas an
+argument through many function calls if you need to access a binding from a
+deeply-nested function. This can be helpful in a complex codebase.
+
+import { env } from "cloudflare:workers";export default {	fetch(req) {		Response.new(sayHello());	},};// env is not an argument to sayHello...function sayHello() {	let myName = getName();	return `Hello, ${myName}`;}// ...nor is it an argument to getNamefunction getName() {	return env.MY_NAME;}
+
+from workers import Response, WorkerEntrypoint, envclass Default(WorkerEntrypoint):	def fetch(req):		return Response(say_hello())# env is not an argument to say_hello...def say_hello():	my_name = get_name()	return f"Hello, {my_name}"# ...nor is it an argument to getNamedef get_name():	return env.MY_NAME
+
+Note
+
+While usingenvfromcloudflare:workersmay be simpler to write than passing it
+through a series of function calls, passingenvas an argument is a helpful
+pattern for dependency injection and testing.
+
+
+OVERRIDINGENVVALUES
+
+./wrangler-bindings.txt
+
+ThewithEnvfunction provides a mechanism for overriding values ofenv.
+
+Imagine a user has defined theenvironment variable
+[./wrangler-environment-variables-2.txt]"NAME" to be "Alice" in their Wrangler
+configuration file and deployed a Worker. By default, loggingenv.NAMEwould print
+"Alice". Using thewithEnvfunction, you can override the value of "NAME".
+
+import { env, withEnv } from "cloudflare:workers";function logName() {	console.log(env.NAME);}export default {	fetch(req) {		// this will log "Alice"		logName();		withEnv({ NAME: "Bob" }, () => {			// this will log "Bob"			logName();		});		// ...etc...	},};
+
+from workers import Response, WorkerEntrypoint, env, patch_envdef log_name():	print(env.NAME)class Default(WorkerEntrypoint):	async def fetch(req):		# this will log "Alice"		log_name()		with patch_env(NAME="Bob"):			# this will log "Bob"			log_name()		# ...etc...
+
+This can be useful when testing code that relies on an importedenvobject.
+
+PreviousWorkers Sites configuration [./wrangler-configuration-2.txt]
+
+Was this helpful?
+
+YesNo
+Edit page
+[https://github.com/cloudflare/cloudflare-docs/edit/production/src/content/docs/workers/runtime-apis/bindings/index.mdx]Report
+issue [https://github.com/cloudflare/cloudflare-docs/issues/new/choose]

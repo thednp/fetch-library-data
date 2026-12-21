@@ -1,0 +1,3802 @@
+QUERY
+
+https://github.com/Automattic/mongoose/edit/master/lib/query.js
+Mongoose [./mongoose-mongoose.txt]
+Schema [./mongoose-schema.txt]
+Connection [./mongoose-connection.txt]
+Document [./mongoose-document.txt]
+Model [./mongoose-model.txt]
+Query [./mongoose-query.txt]
+ * Query() [./mongoose-query.txt]
+ * Query.prototype.$where() [./mongoose-query.txt]
+ * Query.prototype.all() [./mongoose-query.txt]
+ * Query.prototype.allowDiskUse() [./mongoose-query.txt]
+ * Query.prototype.and() [./mongoose-query.txt]
+ * Query.prototype.batchSize() [./mongoose-query.txt]
+ * Query.prototype.box() [./mongoose-query.txt]
+ * Query.prototype.cast() [./mongoose-query.txt]
+ * Query.prototype.catch() [./mongoose-query.txt]
+ * Query.prototype.center() [./mongoose-query.txt]
+ * Query.prototype.centerSphere() [./mongoose-query.txt]
+ * Query.prototype.circle() [./mongoose-query.txt]
+ * Query.prototype.clone() [./mongoose-query.txt]
+ * Query.prototype.collation() [./mongoose-query.txt]
+ * Query.prototype.comment() [./mongoose-query.txt]
+ * Query.prototype.countDocuments() [./mongoose-query.txt]
+ * Query.prototype.cursor() [./mongoose-query.txt]
+ * Query.prototype.deleteMany() [./mongoose-query.txt]
+ * Query.prototype.deleteOne() [./mongoose-query.txt]
+ * Query.prototype.distinct() [./mongoose-query.txt]
+ * Query.prototype.elemMatch() [./mongoose-query.txt]
+ * Query.prototype.equals() [./mongoose-query.txt]
+ * Query.prototype.error() [./mongoose-query.txt]
+ * Query.prototype.estimatedDocumentCount() [./mongoose-query.txt]
+ * Query.prototype.exec() [./mongoose-query.txt]
+ * Query.prototype.exists() [./mongoose-query.txt]
+ * Query.prototype.explain() [./mongoose-query.txt]
+ * Query.prototype.finally() [./mongoose-query.txt]
+ * Query.prototype.find() [./mongoose-query.txt]
+ * Query.prototype.findAndCount() [./mongoose-query.txt]
+ * Query.prototype.findById() [./mongoose-query.txt]
+ * Query.prototype.findByIdAndDelete() [./mongoose-query.txt]
+ * Query.prototype.findByIdAndUpdate() [./mongoose-query.txt]
+ * Query.prototype.findOne() [./mongoose-query.txt]
+ * Query.prototype.findOneAndDelete() [./mongoose-query.txt]
+ * Query.prototype.findOneAndReplace() [./mongoose-query.txt]
+ * Query.prototype.findOneAndUpdate() [./mongoose-query.txt]
+ * Query.prototype.geometry() [./mongoose-query.txt]
+ * Query.prototype.get() [./mongoose-query.txt]
+ * Query.prototype.getFilter() [./mongoose-query.txt]
+ * Query.prototype.getOptions() [./mongoose-query.txt]
+ * Query.prototype.getPopulatedPaths() [./mongoose-query.txt]
+ * Query.prototype.getQuery() [./mongoose-query.txt]
+ * Query.prototype.getUpdate() [./mongoose-query.txt]
+ * Query.prototype.gt() [./mongoose-query.txt]
+ * Query.prototype.gte() [./mongoose-query.txt]
+ * Query.prototype.hint() [./mongoose-query.txt]
+ * Query.prototype.in() [./mongoose-query.txt]
+ * Query.prototype.intersects() [./mongoose-query.txt]
+ * Query.prototype.isPathSelectedInclusive() [./mongoose-query.txt]
+ * Query.prototype.j() [./mongoose-query.txt]
+ * Query.prototype.lean() [./mongoose-query.txt]
+ * Query.prototype.limit() [./mongoose-query.txt]
+ * Query.prototype.lt() [./mongoose-query.txt]
+ * Query.prototype.lte() [./mongoose-query.txt]
+ * Query.prototype.maxDistance() [./mongoose-query.txt]
+ * Query.prototype.maxTimeMS() [./mongoose-query.txt]
+ * Query.prototype.merge() [./mongoose-query.txt]
+ * Query.prototype.mod() [./mongoose-query.txt]
+ * Query.prototype.model [./mongoose-query.txt]
+ * Query.prototype.mongooseOptions() [./mongoose-query.txt]
+ * Query.prototype.ne() [./mongoose-query.txt]
+ * Query.prototype.near() [./mongoose-query.txt]
+ * Query.prototype.nearSphere() [./mongoose-query.txt]
+ * Query.prototype.nin() [./mongoose-query.txt]
+ * Query.prototype.nor() [./mongoose-query.txt]
+ * Query.prototype.or() [./mongoose-query.txt]
+ * Query.prototype.orFail() [./mongoose-query.txt]
+ * Query.prototype.polygon() [./mongoose-query.txt]
+ * Query.prototype.populate() [./mongoose-query.txt]
+ * Query.prototype.post() [./mongoose-query.txt]
+ * Query.prototype.pre() [./mongoose-query.txt]
+ * Query.prototype.projection() [./mongoose-query.txt]
+ * Query.prototype.read() [./mongoose-query.txt]
+ * Query.prototype.readConcern() [./mongoose-query.txt]
+ * Query.prototype.regex() [./mongoose-query.txt]
+ * Query.prototype.replaceOne() [./mongoose-query.txt]
+ * Query.prototype.sanitizeProjection() [./mongoose-query.txt]
+ * Query.prototype.schemaLevelProjections() [./mongoose-query.txt]
+ * Query.prototype.select() [./mongoose-query.txt]
+ * Query.prototype.selected() [./mongoose-query.txt]
+ * Query.prototype.selectedExclusively() [./mongoose-query.txt]
+ * Query.prototype.selectedInclusively() [./mongoose-query.txt]
+ * Query.prototype.session() [./mongoose-query.txt]
+ * Query.prototype.set() [./mongoose-query.txt]
+ * Query.prototype.setOptions() [./mongoose-query.txt]
+ * Query.prototype.setQuery() [./mongoose-query.txt]
+ * Query.prototype.setUpdate() [./mongoose-query.txt]
+ * Query.prototype.size() [./mongoose-query.txt]
+ * Query.prototype.skip() [./mongoose-query.txt]
+ * Query.prototype.slice() [./mongoose-query.txt]
+ * Query.prototype.sort() [./mongoose-query.txt]
+ * Query.prototype.tailable() [./mongoose-query.txt]
+ * Query.prototype.then() [./mongoose-query.txt]
+ * Query.prototype.toConstructor() [./mongoose-query.txt]
+ * Query.prototype.transform() [./mongoose-query.txt]
+ * Query.prototype.updateMany() [./mongoose-query.txt]
+ * Query.prototype.updateOne() [./mongoose-query.txt]
+ * Query.prototype.w() [./mongoose-query.txt]
+ * Query.prototype.where() [./mongoose-query.txt]
+ * Query.prototype.within() [./mongoose-query.txt]
+ * Query.prototype.writeConcern() [./mongoose-query.txt]
+ * Query.prototype.wtimeout() [./mongoose-query.txt]
+ * Query.prototype[Symbol.asyncIterator]() [./mongoose-query.txt]
+ * Query.prototype[Symbol.toStringTag]() [./mongoose-query.txt]
+ * canMerge() [./mongoose-query.txt]
+
+QueryCursor [querycursor.html]
+Aggregate [./mongoose-aggregate.txt]
+AggregationCursor [aggregationcursor.html]
+SchemaType [./mongoose-schematype.txt]
+VirtualType [./mongoose-virtualtype.txt]
+Error [error.html]
+SchemaArray [schemaarray.html]
+SchemaDocumentArray [schemadocumentarray.html]
+SchemaSubdocument [schemasubdocument.html]
+SchemaBoolean [schemaboolean.html]
+SchemaBuffer [schemabuffer.html]
+SchemaNumber [schemanumber.html]
+SchemaObjectId [schemaobjectid.html]
+SchemaString [schemastring.html]
+SchemaUuid [schemauuid.html]
+DocumentArray [documentarray.html]
+Subdocument [subdocument.html]
+ArraySubdocument [arraysubdocument.html]
+Buffer [buffer.html]
+Decimal128 [decimal128.html]
+Map [map.html]
+Array [array.html]
+Uuid [uuid.html]
+ * Query() [./mongoose-query.txt]
+ * Query.prototype.$where() [./mongoose-query.txt]
+ * Query.prototype.all() [./mongoose-query.txt]
+ * Query.prototype.allowDiskUse() [./mongoose-query.txt]
+ * Query.prototype.and() [./mongoose-query.txt]
+ * Query.prototype.batchSize() [./mongoose-query.txt]
+ * Query.prototype.box() [./mongoose-query.txt]
+ * Query.prototype.cast() [./mongoose-query.txt]
+ * Query.prototype.catch() [./mongoose-query.txt]
+ * Query.prototype.center() [./mongoose-query.txt]
+ * Query.prototype.centerSphere() [./mongoose-query.txt]
+ * Query.prototype.circle() [./mongoose-query.txt]
+ * Query.prototype.clone() [./mongoose-query.txt]
+ * Query.prototype.collation() [./mongoose-query.txt]
+ * Query.prototype.comment() [./mongoose-query.txt]
+ * Query.prototype.countDocuments() [./mongoose-query.txt]
+ * Query.prototype.cursor() [./mongoose-query.txt]
+ * Query.prototype.deleteMany() [./mongoose-query.txt]
+ * Query.prototype.deleteOne() [./mongoose-query.txt]
+ * Query.prototype.distinct() [./mongoose-query.txt]
+ * Query.prototype.elemMatch() [./mongoose-query.txt]
+ * Query.prototype.equals() [./mongoose-query.txt]
+ * Query.prototype.error() [./mongoose-query.txt]
+ * Query.prototype.estimatedDocumentCount() [./mongoose-query.txt]
+ * Query.prototype.exec() [./mongoose-query.txt]
+ * Query.prototype.exists() [./mongoose-query.txt]
+ * Query.prototype.explain() [./mongoose-query.txt]
+ * Query.prototype.finally() [./mongoose-query.txt]
+ * Query.prototype.find() [./mongoose-query.txt]
+ * Query.prototype.findAndCount() [./mongoose-query.txt]
+ * Query.prototype.findById() [./mongoose-query.txt]
+ * Query.prototype.findByIdAndDelete() [./mongoose-query.txt]
+ * Query.prototype.findByIdAndUpdate() [./mongoose-query.txt]
+ * Query.prototype.findOne() [./mongoose-query.txt]
+ * Query.prototype.findOneAndDelete() [./mongoose-query.txt]
+ * Query.prototype.findOneAndReplace() [./mongoose-query.txt]
+ * Query.prototype.findOneAndUpdate() [./mongoose-query.txt]
+ * Query.prototype.geometry() [./mongoose-query.txt]
+ * Query.prototype.get() [./mongoose-query.txt]
+ * Query.prototype.getFilter() [./mongoose-query.txt]
+ * Query.prototype.getOptions() [./mongoose-query.txt]
+ * Query.prototype.getPopulatedPaths() [./mongoose-query.txt]
+ * Query.prototype.getQuery() [./mongoose-query.txt]
+ * Query.prototype.getUpdate() [./mongoose-query.txt]
+ * Query.prototype.gt() [./mongoose-query.txt]
+ * Query.prototype.gte() [./mongoose-query.txt]
+ * Query.prototype.hint() [./mongoose-query.txt]
+ * Query.prototype.in() [./mongoose-query.txt]
+ * Query.prototype.intersects() [./mongoose-query.txt]
+ * Query.prototype.isPathSelectedInclusive() [./mongoose-query.txt]
+ * Query.prototype.j() [./mongoose-query.txt]
+ * Query.prototype.lean() [./mongoose-query.txt]
+ * Query.prototype.limit() [./mongoose-query.txt]
+ * Query.prototype.lt() [./mongoose-query.txt]
+ * Query.prototype.lte() [./mongoose-query.txt]
+ * Query.prototype.maxDistance() [./mongoose-query.txt]
+ * Query.prototype.maxTimeMS() [./mongoose-query.txt]
+ * Query.prototype.merge() [./mongoose-query.txt]
+ * Query.prototype.mod() [./mongoose-query.txt]
+ * Query.prototype.model [./mongoose-query.txt]
+ * Query.prototype.mongooseOptions() [./mongoose-query.txt]
+ * Query.prototype.ne() [./mongoose-query.txt]
+ * Query.prototype.near() [./mongoose-query.txt]
+ * Query.prototype.nearSphere() [./mongoose-query.txt]
+ * Query.prototype.nin() [./mongoose-query.txt]
+ * Query.prototype.nor() [./mongoose-query.txt]
+ * Query.prototype.or() [./mongoose-query.txt]
+ * Query.prototype.orFail() [./mongoose-query.txt]
+ * Query.prototype.polygon() [./mongoose-query.txt]
+ * Query.prototype.populate() [./mongoose-query.txt]
+ * Query.prototype.post() [./mongoose-query.txt]
+ * Query.prototype.pre() [./mongoose-query.txt]
+ * Query.prototype.projection() [./mongoose-query.txt]
+ * Query.prototype.read() [./mongoose-query.txt]
+ * Query.prototype.readConcern() [./mongoose-query.txt]
+ * Query.prototype.regex() [./mongoose-query.txt]
+ * Query.prototype.replaceOne() [./mongoose-query.txt]
+ * Query.prototype.sanitizeProjection() [./mongoose-query.txt]
+ * Query.prototype.schemaLevelProjections() [./mongoose-query.txt]
+ * Query.prototype.select() [./mongoose-query.txt]
+ * Query.prototype.selected() [./mongoose-query.txt]
+ * Query.prototype.selectedExclusively() [./mongoose-query.txt]
+ * Query.prototype.selectedInclusively() [./mongoose-query.txt]
+ * Query.prototype.session() [./mongoose-query.txt]
+ * Query.prototype.set() [./mongoose-query.txt]
+ * Query.prototype.setOptions() [./mongoose-query.txt]
+ * Query.prototype.setQuery() [./mongoose-query.txt]
+ * Query.prototype.setUpdate() [./mongoose-query.txt]
+ * Query.prototype.size() [./mongoose-query.txt]
+ * Query.prototype.skip() [./mongoose-query.txt]
+ * Query.prototype.slice() [./mongoose-query.txt]
+ * Query.prototype.sort() [./mongoose-query.txt]
+ * Query.prototype.tailable() [./mongoose-query.txt]
+ * Query.prototype.then() [./mongoose-query.txt]
+ * Query.prototype.toConstructor() [./mongoose-query.txt]
+ * Query.prototype.transform() [./mongoose-query.txt]
+ * Query.prototype.updateMany() [./mongoose-query.txt]
+ * Query.prototype.updateOne() [./mongoose-query.txt]
+ * Query.prototype.w() [./mongoose-query.txt]
+ * Query.prototype.where() [./mongoose-query.txt]
+ * Query.prototype.within() [./mongoose-query.txt]
+ * Query.prototype.writeConcern() [./mongoose-query.txt]
+ * Query.prototype.wtimeout() [./mongoose-query.txt]
+ * Query.prototype[Symbol.asyncIterator]() [./mongoose-query.txt]
+ * Query.prototype[Symbol.toStringTag]() [./mongoose-query.txt]
+ * canMerge() [./mongoose-query.txt]
+
+--------------------------------------------------------------------------------
+
+
+QUERY() [./mongoose-query.txt]
+
+PARAMETERS:
+
+ * [options]«object»
+ * [model]«object»
+ * [conditions]«object»
+ * [collection]«object»Mongoose collection
+
+Query constructor used for building queries. You do not need to instantiate
+aQuerydirectly. Instead use Model functions likeModel.find()
+[./mongoose-model.txt].
+
+EXAMPLE: [./mongoose-query.txt]
+
+const query = MyModel.find(); // `query` is an instance of `Query`
+query.setOptions({ lean : true });
+query.collection(MyModel.collection);
+query.where('age').gte(21).exec(callback);
+
+// You can instantiate a query directly. There is no need to do// this unless you're an advanced user with a very good reason to.const query = new mongoose.Query();
+
+--------------------------------------------------------------------------------
+
+
+QUERY.PROTOTYPE.$WHERE() [./mongoose-query.txt]
+
+PARAMETERS:
+
+ * js«string|Function»javascript string or function
+
+RETURNS:
+
+ * «Query»this
+
+SEE:
+
+ * $where [https://www.mongodb.com/docs/manual/reference/operator/where/]
+
+Specifies a javascript function or expression to pass to MongoDBs query system.
+
+EXAMPLE: [./mongoose-query.txt]
+
+query.$where('this.comments.length === 10 || this.name.length === 5')
+
+// or
+
+query.$where(function () {
+  returnthis.comments.length === 10 || this.name.length === 5;
+})
+
+NOTE: [./mongoose-query.txt]
+
+Only use$wherewhen you have a condition that cannot be met using other MongoDB
+operators like$lt.Be sure to read about all ofits caveats
+[https://www.mongodb.com/docs/manual/reference/operator/where/]before using.
+
+--------------------------------------------------------------------------------
+
+
+QUERY.PROTOTYPE.ALL() [./mongoose-query.txt]
+
+PARAMETERS:
+
+ * [path]«string»
+ * val«Array»
+
+SEE:
+
+ * $all [https://www.mongodb.com/docs/manual/reference/operator/all/]
+
+Specifies an$allquery condition.
+
+When called with one argument, the most recent path passed towhere()is used.
+
+EXAMPLE: [./mongoose-query.txt]
+
+MyModel.find().where('pets').all(['dog', 'cat', 'ferret']);
+// Equivalent:MyModel.find().all('pets', ['dog', 'cat', 'ferret']);
+
+--------------------------------------------------------------------------------
+
+
+QUERY.PROTOTYPE.ALLOWDISKUSE() [./mongoose-query.txt]
+
+PARAMETERS:
+
+ * [v]«boolean»Enable/disableallowDiskUse. If called with 0 arguments,
+   setsallowDiskUse: true
+
+RETURNS:
+
+ * «Query»this
+
+Sets theallowDiskUseoption
+[https://www.mongodb.com/docs/manual/reference/method/cursor.allowDiskUse/],
+which allows the MongoDB server to use more than 100 MB for this query'ssort().
+This option can let you work
+aroundQueryExceededMemoryLimitNoDiskUseAllowederrors from the MongoDB server.
+
+Callingquery.allowDiskUse(v)is equivalent toquery.setOptions({ allowDiskUse: v
+})
+
+EXAMPLE: [./mongoose-query.txt]
+
+await query.find().sort({ name: 1 }).allowDiskUse(true);
+// Equivalent:await query.find().sort({ name: 1 }).allowDiskUse();
+
+--------------------------------------------------------------------------------
+
+
+QUERY.PROTOTYPE.AND() [./mongoose-query.txt]
+
+PARAMETERS:
+
+ * array«Array»array of conditions
+
+RETURNS:
+
+ * «Query»this
+
+SEE:
+
+ * $and [https://www.mongodb.com/docs/manual/reference/operator/and/]
+
+Specifies arguments for a$andcondition.
+
+EXAMPLE: [./mongoose-query.txt]
+
+query.and([{ color: 'green' }, { status: 'ok' }])
+
+--------------------------------------------------------------------------------
+
+
+QUERY.PROTOTYPE.BATCHSIZE() [./mongoose-query.txt]
+
+PARAMETERS:
+
+ * val«number»
+
+SEE:
+
+ * batchSize
+   [https://www.mongodb.com/docs/manual/reference/method/cursor.batchSize/]
+
+Specifies the batchSize option.
+
+EXAMPLE: [./mongoose-query.txt]
+
+query.batchSize(100)
+
+NOTE: [./mongoose-query.txt]
+
+Cannot be used withdistinct()
+
+--------------------------------------------------------------------------------
+
+
+QUERY.PROTOTYPE.BOX() [./mongoose-query.txt]
+
+PARAMETERS:
+
+ * val1«object|Array<number>»Lower Left Coordinates OR an object of
+   lower-left(ll) and upper-right(ur) Coordinates
+ * [val2]«Array<number>»Upper Right Coordinates
+
+RETURNS:
+
+ * «Query»this
+
+SEE:
+
+ * $box [https://www.mongodb.com/docs/manual/reference/operator/box/]
+ * within() Query#within [./mongoose-query.txt]
+ * MongoDB Geospatial Indexing
+   [https://www.mongodb.com/docs/manual/core/geospatial-indexes/]
+
+Specifies a$boxcondition
+
+EXAMPLE: [./mongoose-query.txt]
+
+const lowerLeft = [40.73083, -73.99756]
+const upperRight= [40.741404,  -73.988135]
+
+query.where('loc').within().box(lowerLeft, upperRight)
+query.box({ ll : lowerLeft, ur : upperRight })
+
+--------------------------------------------------------------------------------
+
+
+QUERY.PROTOTYPE.CAST() [./mongoose-query.txt]
+
+PARAMETERS:
+
+ * [model]«Model»the model to cast to. If not set, defaults tothis.model
+ * [obj]«object»
+
+RETURNS:
+
+ * «object»
+
+Casts this query to the schema ofmodel
+
+NOTE: [./mongoose-query.txt]
+
+Ifobjis present, it is cast instead of this query.
+
+--------------------------------------------------------------------------------
+
+
+QUERY.PROTOTYPE.CATCH() [./mongoose-query.txt]
+
+PARAMETERS:
+
+ * [reject]«Function»
+
+RETURNS:
+
+ * «Promise»
+
+Executes the query returning aPromisewhich will be resolved with either the
+doc(s) or rejected with the error. Like.then(), but only takes a rejection
+handler.
+
+More aboutPromisecatch()in JavaScript
+[https://masteringjs.io/tutorials/fundamentals/catch].
+
+--------------------------------------------------------------------------------
+
+
+QUERY.PROTOTYPE.CENTER() [./mongoose-query.txt]
+
+~DEPRECATED~
+
+DEPRECATEDAlias forcircle [./mongoose-query.txt]
+
+Deprecated.Usecircle [./mongoose-query.txt]instead.
+
+--------------------------------------------------------------------------------
+
+
+QUERY.PROTOTYPE.CENTERSPHERE() [./mongoose-query.txt]
+
+~DEPRECATED~
+
+PARAMETERS:
+
+ * [path]«string»
+ * val«object»
+
+RETURNS:
+
+ * «Query»this
+
+SEE:
+
+ * MongoDB Geospatial Indexing
+   [https://www.mongodb.com/docs/manual/core/geospatial-indexes/]
+ * $centerSphere
+   [https://www.mongodb.com/docs/manual/reference/operator/centerSphere/]
+
+DEPRECATEDSpecifies a$centerSpherecondition
+
+Deprecated.Usecircle [./mongoose-query.txt]instead.
+
+EXAMPLE: [./mongoose-query.txt]
+
+const area = { center: [50, 50], radius: 10 };
+query.where('loc').within().centerSphere(area);
+
+--------------------------------------------------------------------------------
+
+
+QUERY.PROTOTYPE.CIRCLE() [./mongoose-query.txt]
+
+PARAMETERS:
+
+ * [path]«string»
+ * area«object»
+
+RETURNS:
+
+ * «Query»this
+
+SEE:
+
+ * $center [https://www.mongodb.com/docs/manual/reference/operator/center/]
+ * $centerSphere
+   [https://www.mongodb.com/docs/manual/reference/operator/centerSphere/]
+ * $geoWithin
+   [https://www.mongodb.com/docs/manual/reference/operator/geoWithin/]
+ * MongoDB Geospatial Indexing
+   [https://www.mongodb.com/docs/manual/core/geospatial-indexes/]
+
+Specifies a$centeror$centerSpherecondition.
+
+EXAMPLE: [./mongoose-query.txt]
+
+const area = { center: [50, 50], radius: 10, unique: true }
+query.where('loc').within().circle(area)
+// alternatively
+query.circle('loc', area);
+
+// spherical calculationsconst area = { center: [50, 50], radius: 10, unique: true, spherical: true }
+query.where('loc').within().circle(area)
+// alternatively
+query.circle('loc', area);
+
+--------------------------------------------------------------------------------
+
+
+QUERY.PROTOTYPE.CLONE() [./mongoose-query.txt]
+
+RETURNS:
+
+ * «Query»copy
+
+Make a copy of this query so you can re-execute it.
+
+EXAMPLE: [./mongoose-query.txt]
+
+const q = Book.findOne({ title: 'Casino Royale' });
+await q.exec();
+await q.exec(); // Throws an error because you can't execute a query twiceawait q.clone().exec(); // Works
+
+--------------------------------------------------------------------------------
+
+
+QUERY.PROTOTYPE.COLLATION() [./mongoose-query.txt]
+
+PARAMETERS:
+
+ * value«object»
+
+RETURNS:
+
+ * «Query»this
+
+SEE:
+
+ * MongoDB docs
+   [https://www.mongodb.com/docs/manual/reference/method/cursor.collation/#cursor.collation]
+
+Adds a collation to this op.
+
+--------------------------------------------------------------------------------
+
+
+QUERY.PROTOTYPE.COMMENT() [./mongoose-query.txt]
+
+PARAMETERS:
+
+ * val«string»
+
+SEE:
+
+ * comment [https://www.mongodb.com/docs/manual/reference/operator/comment/]
+
+Specifies thecommentoption.
+
+EXAMPLE: [./mongoose-query.txt]
+
+query.comment('login query')
+
+NOTE: [./mongoose-query.txt]
+
+Cannot be used withdistinct()
+
+--------------------------------------------------------------------------------
+
+
+QUERY.PROTOTYPE.COUNTDOCUMENTS() [./mongoose-query.txt]
+
+PARAMETERS:
+
+ * [filter]«object»mongodb selector
+ * [options]«object»
+
+RETURNS:
+
+ * «Query»this
+
+SEE:
+
+ * countDocuments
+   [https://mongodb.github.io/node-mongodb-native/7.0/classes/Collection.html#countDocuments]
+
+Specifies this query as acountDocuments()query. Behaves likecount(), except it
+always does a full collection scan when passed an empty filter{}.
+
+There are also minor differences in howcountDocuments()handles$whereand a couple
+geospatial operators
+[https://mongodb.github.io/node-mongodb-native/7.0/classes/Collection.html#countDocuments].
+versuscount().
+
+This function triggers the following middleware.
+
+ * countDocuments()
+
+EXAMPLE: [./mongoose-query.txt]
+
+const countQuery = model.where({ 'color': 'black' }).countDocuments();
+
+query.countDocuments({ color: 'black' }).count().exec();
+
+await query.countDocuments({ color: 'black' });
+
+query.where('color', 'black').countDocuments().exec();
+
+ThecountDocuments()function is similar tocount(), but there are afew operators
+thatcountDocuments()does not support
+[https://mongodb.github.io/node-mongodb-native/7.0/classes/Collection.html#countDocuments].
+Below are the operators thatcount()supports butcountDocuments()does not, and the
+suggested replacement:
+
+ * $where:$expr
+   [https://www.mongodb.com/docs/manual/reference/operator/query/expr/]
+ * $near:$geoWithin
+   [https://www.mongodb.com/docs/manual/reference/operator/query/geoWithin/]with$center
+   [https://www.mongodb.com/docs/manual/reference/operator/query/center/#op._S_center]
+ * $nearSphere:$geoWithin
+   [https://www.mongodb.com/docs/manual/reference/operator/query/geoWithin/]with$centerSphere
+   [https://www.mongodb.com/docs/manual/reference/operator/query/centerSphere/#op._S_centerSphere]
+
+--------------------------------------------------------------------------------
+
+
+QUERY.PROTOTYPE.CURSOR() [./mongoose-query.txt]
+
+PARAMETERS:
+
+ * [options]«object»
+    * [options.transform]«Function»optional function which accepts a mongoose
+      document. The return value of the function will be emitted ondataand
+      returned by.next().
+
+    * [options.middleware=true]«boolean|object»set tofalseto skip all
+      user-defined middleware
+
+    * [options.middleware.pre=true]«boolean»set tofalseto skip only pre hooks
+
+    * [options.middleware.post=true]«boolean»set tofalseto skip only post hooks
+
+RETURNS:
+
+ * «QueryCursor»
+
+SEE:
+
+ * QueryCursor [https://mongoosejs.com/docs/api/querycursor.html]
+
+Returns a wrapper around amongodb driver cursor
+[https://mongodb.github.io/node-mongodb-native/7.0/classes/FindCursor.html]. A
+QueryCursor exposes a Streams3 interface, as well as a.next()function.
+
+The.cursor()function triggers pre find hooks before opening the cursor and post
+find hooks once per document, with an array containing that document.
+
+EXAMPLE: [./mongoose-query.txt]
+
+// There are 2 ways to use a cursor. First, as a stream:Thing.
+  find({ name: /^hello/ }).
+  cursor().
+  on('data', function(doc) { console.log(doc); }).
+  on('end', function() { console.log('Done!'); });
+
+// Or you can use `.next()` to manually get the next doc in the stream.// `.next()` returns a promise, so you can use promises or callbacks.const cursor = Thing.find({ name: /^hello/ }).cursor();
+cursor.next(function(error, doc) {
+  console.log(doc);
+});
+
+// Because `.next()` returns a promise, you can use co// to easily iterate through all documents without loading them// all into memory.const cursor = Thing.find({ name: /^hello/ }).cursor();
+for (let doc = await cursor.next(); doc != null; doc = await cursor.next()) {
+  console.log(doc);
+}
+
+VALID OPTIONS [./mongoose-query.txt]
+
+ * transform: optional function which accepts a mongoose document. The return
+   value of the function will be emitted ondataand returned by.next().
+ * middleware [./mongoose-middleware.txt]: set tofalseto skip all user-defined
+   middleware, or{ pre: false }/{ post: false }to skip only pre or post find
+   hooks
+
+--------------------------------------------------------------------------------
+
+
+QUERY.PROTOTYPE.DELETEMANY() [./mongoose-query.txt]
+
+PARAMETERS:
+
+ * [filter]«object|Query»mongodb selector
+ * [options]«object»optional seeQuery.prototype.setOptions()
+   [./mongoose-query.txt]
+    * [options.requireFilter=false]«boolean»If true, throws an error if the
+      filter is empty ({})
+
+RETURNS:
+
+ * «Query»this
+
+SEE:
+
+ * DeleteResult
+   [https://mongodb.github.io/node-mongodb-native/7.0/interfaces/DeleteResult.html]
+ * deleteMany
+   [https://mongodb.github.io/node-mongodb-native/7.0/classes/Collection.html#deleteMany]
+
+Declare and/or execute this query as adeleteMany()operation. Works like remove,
+except it deleteseverydocument that matchesfilterin the collection, regardless
+of the value ofsingle.
+
+This function triggersdeleteManymiddleware.
+
+EXAMPLE: [./mongoose-query.txt]
+
+awaitCharacter.deleteMany({ name: /Stark/, age: { $gte: 18 } });
+
+This function calls the MongoDB driver'sCollection#deleteMany()function
+[https://mongodb.github.io/node-mongodb-native/7.0/classes/Collection.html#deleteMany].
+The returnedpromise [./mongoose-queries.txt]resolves to an object that contains
+2 properties:
+
+ * acknowledged: boolean
+ * deletedCount: the number of documents deleted
+
+EXAMPLE: [./mongoose-query.txt]
+
+const res = awaitCharacter.deleteMany({ name: /Stark/, age: { $gte: 18 } });
+// `0` if no docs matched the filter, number of docs deleted otherwise
+res.deletedCount;
+
+--------------------------------------------------------------------------------
+
+
+QUERY.PROTOTYPE.DELETEONE() [./mongoose-query.txt]
+
+PARAMETERS:
+
+ * [filter]«object|Query»mongodb selector
+ * [options]«object»optional seeQuery.prototype.setOptions()
+   [./mongoose-query.txt]
+    * [options.requireFilter=false]«boolean»If true, throws an error if the
+      filter is empty ({})
+
+RETURNS:
+
+ * «Query»this
+
+SEE:
+
+ * DeleteResult
+   [https://mongodb.github.io/node-mongodb-native/7.0/interfaces/DeleteResult.html]
+ * deleteOne
+   [https://mongodb.github.io/node-mongodb-native/7.0/classes/Collection.html#deleteOne]
+
+Declare and/or execute this query as adeleteOne()operation. Works like remove,
+except it deletes at most one document regardless of thesingleoption.
+
+This function triggersdeleteOnemiddleware.
+
+EXAMPLE: [./mongoose-query.txt]
+
+awaitCharacter.deleteOne({ name: 'Eddard Stark' });
+
+This function calls the MongoDB driver'sCollection#deleteOne()function
+[https://mongodb.github.io/node-mongodb-native/7.0/classes/Collection.html#deleteOne].
+The returnedpromise [./mongoose-queries.txt]resolves to an object that contains
+2 properties:
+
+ * acknowledged: boolean
+ * deletedCount: the number of documents deleted
+
+EXAMPLE: [./mongoose-query.txt]
+
+const res = awaitCharacter.deleteOne({ name: 'Eddard Stark' });
+// `1` if MongoDB deleted a doc, `0` if no docs matched the filter `{ name: ... }`
+res.deletedCount;
+
+--------------------------------------------------------------------------------
+
+
+QUERY.PROTOTYPE.DISTINCT() [./mongoose-query.txt]
+
+PARAMETERS:
+
+ * [field]«string»
+ * [filter]«object|Query»
+ * [options]«object»
+
+RETURNS:
+
+ * «Query»this
+
+SEE:
+
+ * distinct
+   [https://www.mongodb.com/docs/manual/reference/method/db.collection.distinct/]
+
+Declares or executes a distinct() operation.
+
+This function does not trigger any middleware.
+
+EXAMPLE: [./mongoose-query.txt]
+
+distinct(field, conditions, options)
+distinct(field, conditions)
+distinct(field)
+distinct()
+
+--------------------------------------------------------------------------------
+
+
+QUERY.PROTOTYPE.ELEMMATCH() [./mongoose-query.txt]
+
+PARAMETERS:
+
+ * path«string|object|Function»
+ * filter«object|Function»
+
+RETURNS:
+
+ * «Query»this
+
+SEE:
+
+ * $elemMatch
+   [https://www.mongodb.com/docs/manual/reference/operator/elemMatch/]
+
+Specifies an$elemMatchcondition
+
+EXAMPLE: [./mongoose-query.txt]
+
+query.elemMatch('comment', { author: 'autobot', votes: {$gte: 5}})
+
+query.where('comment').elemMatch({ author: 'autobot', votes: {$gte: 5}})
+
+query.elemMatch('comment', function (elem) {
+  elem.where('author').equals('autobot');
+  elem.where('votes').gte(5);
+})
+
+query.where('comment').elemMatch(function (elem) {
+  elem.where({ author: 'autobot' });
+  elem.where('votes').gte(5);
+})
+
+--------------------------------------------------------------------------------
+
+
+QUERY.PROTOTYPE.EQUALS() [./mongoose-query.txt]
+
+PARAMETERS:
+
+ * val«object»
+
+RETURNS:
+
+ * «Query»this
+
+Specifies the complementary comparison value for paths specified withwhere()
+
+EXAMPLE: [./mongoose-query.txt]
+
+User.where('age').equals(49);
+
+// is the same asUser.where('age', 49);
+
+--------------------------------------------------------------------------------
+
+
+QUERY.PROTOTYPE.ERROR() [./mongoose-query.txt]
+
+PARAMETERS:
+
+ * err«Error|null»if set,exec()will fail fast before sending the query to
+   MongoDB
+
+RETURNS:
+
+ * «Query»this
+
+Gets/sets the error flag on this query. If this flag is not null or undefined,
+theexec()promise will reject without executing.
+
+EXAMPLE: [./mongoose-query.txt]
+
+Query().error(); // Get current error valueQuery().error(null); // Unset the current errorQuery().error(newError('test')); // `exec()` will resolve with testSchema.pre('find', function() {
+  if (!this.getQuery().userId) {
+    this.error(newError('Not allowed to query without setting userId'));
+  }
+});
+
+Note that query casting runsafterhooks, so cast errors will override custom
+errors.
+
+EXAMPLE: [./mongoose-query.txt]
+
+constTestSchema = newSchema({ num: Number });
+constTestModel = db.model('Test', TestSchema);
+TestModel.find({ num: 'not a number' }).error(newError('woops')).exec(function(error) {
+  // `error` will be a cast error because `num` failed to cast
+});
+
+--------------------------------------------------------------------------------
+
+
+QUERY.PROTOTYPE.ESTIMATEDDOCUMENTCOUNT() [./mongoose-query.txt]
+
+PARAMETERS:
+
+ * [options]«object»passed transparently to theMongoDB driver
+   [https://mongodb.github.io/node-mongodb-native/7.0/interfaces/EstimatedDocumentCountOptions.html]
+
+RETURNS:
+
+ * «Query»this
+
+SEE:
+
+ * estimatedDocumentCount
+   [https://mongodb.github.io/node-mongodb-native/7.0/classes/Collection.html#estimatedDocumentCount]
+
+Specifies this query as aestimatedDocumentCount()query. Faster than
+usingcountDocuments()for large collections becauseestimatedDocumentCount()uses
+collection metadata rather than scanning the entire collection.
+
+estimatedDocumentCount()doesnotaccept a filter.Model.find({ foo: bar
+}).estimatedDocumentCount()is equivalent toModel.find().estimatedDocumentCount()
+
+This function triggers the following middleware.
+
+ * estimatedDocumentCount()
+
+EXAMPLE: [./mongoose-query.txt]
+
+awaitModel.find().estimatedDocumentCount();
+
+--------------------------------------------------------------------------------
+
+
+QUERY.PROTOTYPE.EXEC() [./mongoose-query.txt]
+
+PARAMETERS:
+
+ * [operation]«string|Function»
+
+RETURNS:
+
+ * «Promise»
+
+Executes the query
+
+EXAMPLE: [./mongoose-query.txt]
+
+const promise = query.exec();
+const promise = query.exec('update');
+
+--------------------------------------------------------------------------------
+
+
+QUERY.PROTOTYPE.EXISTS() [./mongoose-query.txt]
+
+PARAMETERS:
+
+ * [path]«string»
+ * val«boolean»
+
+RETURNS:
+
+ * «Query»this
+
+SEE:
+
+ * $exists [https://www.mongodb.com/docs/manual/reference/operator/exists/]
+
+Specifies an$existscondition
+
+EXAMPLE: [./mongoose-query.txt]
+
+// { name: { $exists: true }}Thing.where('name').exists()
+Thing.where('name').exists(true)
+Thing.find().exists('name')
+
+// { name: { $exists: false }}Thing.where('name').exists(false);
+Thing.find().exists('name', false);
+
+--------------------------------------------------------------------------------
+
+
+QUERY.PROTOTYPE.EXPLAIN() [./mongoose-query.txt]
+
+PARAMETERS:
+
+ * [verbose]«'queryPlanner' | 'executionStats' | 'allPlansExecution'»The
+   verbosity mode. The default is 'queryPlanner'
+
+RETURNS:
+
+ * «Query»this
+
+Sets theexplainoption
+[https://www.mongodb.com/docs/manual/reference/method/cursor.explain/], which
+makes this query return detailed execution stats instead of the actual query
+result. This method is useful for determining what index your queries use.
+
+Callingquery.explain(v)is equivalent toquery.setOptions({ explain: v })
+
+EXAMPLE: [./mongoose-query.txt]
+
+const query = newQuery();
+const res = await query.find({ a: 1 }).explain('queryPlanner');
+console.log(res);
+
+--------------------------------------------------------------------------------
+
+
+QUERY.PROTOTYPE.FINALLY() [./mongoose-query.txt]
+
+PARAMETERS:
+
+ * [onFinally]«Function»
+
+RETURNS:
+
+ * «Promise»
+
+Executes the query returning aPromisewhich will be resolved
+with.finally()chained.
+
+More aboutPromisefinally()in JavaScript
+[https://thecodebarbarian.com/using-promise-finally-in-node-js.html].
+
+--------------------------------------------------------------------------------
+
+
+QUERY.PROTOTYPE.FIND() [./mongoose-query.txt]
+
+PARAMETERS:
+
+ * [filter]«object|ObjectId»mongodb filter. If not specified, returns all
+   documents.
+
+RETURNS:
+
+ * «Query»this
+
+Find all documents that matchselector. The result will be an array of documents.
+
+If there are too many documents in the result to fit in memory,
+useQuery.prototype.cursor() [./mongoose-query.txt]
+
+EXAMPLE: [./mongoose-query.txt]
+
+const arr = awaitMovie.find({ year: { $gte: 1980, $lte: 1989 } });
+
+--------------------------------------------------------------------------------
+
+
+QUERY.PROTOTYPE.FINDANDCOUNT() [./mongoose-query.txt]
+
+RETURNS:
+
+ * «Promise<Array>»a promise that resolves to[documents, total]
+
+Executes the query as afind()and also runs acountDocuments()query on the same
+filter, returning[documents, count]. The count ignoresskipandlimitso that it
+returns the total number of matching documents. Requireslimit, and
+requiressortunless the schema has adefaultSort [./mongoose-guide.txt]. Throws
+ifsortis empty, likesort(null).
+
+EXAMPLE: [./mongoose-query.txt]
+
+const query = Adventure.find({ type: 'animal' }).sort({ name: 1 }).limit(10);
+const [adventures, total] = await query.findAndCount();
+
+--------------------------------------------------------------------------------
+
+
+QUERY.PROTOTYPE.FINDBYID() [./mongoose-query.txt]
+
+PARAMETERS:
+
+ * id«any»value of_idto query by
+ * [projection]«object»optional fields to return
+ * [options]«object»seesetOptions() [./mongoose-query.txt]
+    * [options.translateAliases=null]«boolean»If set totrue, translates any
+      schema-defined aliases inprojection,update, anddistinct. Throws an error
+      if there are any conflicts where both alias and raw property are defined
+      on the same object.
+
+RETURNS:
+
+ * «Query»this
+
+SEE:
+
+ * findOne
+   [https://www.mongodb.com/docs/manual/reference/method/db.collection.findOne/]
+ * Query.select [./mongoose-query.txt]
+
+Finds a single document by its _id field.findById(id)is equivalent tofindOne({
+_id: id }).
+
+Theidis cast based on the Schema before sending the command.
+
+This function triggers the following middleware.
+
+ * findOne()
+
+--------------------------------------------------------------------------------
+
+
+QUERY.PROTOTYPE.FINDBYIDANDDELETE() [./mongoose-query.txt]
+
+PARAMETERS:
+
+ * id«any»value of_idto query by
+ * [options]«object»
+    * [options.includeResultMetadata]«boolean»if true, returns the
+      fullModifyResult from the MongoDB driver
+      [https://mongodb.github.io/node-mongodb-native/7.0/interfaces/ModifyResult.html]rather
+      than just the document
+
+    * [options.session=null]«ClientSession»The session associated with this
+      query. Seetransactions docs [./mongoose-transactions.txt].
+
+    * [options.strict]«boolean | 'throw'»overwrites the schema'sstrict mode
+      option [./mongoose-guide.txt]
+
+RETURNS:
+
+ * «Query»this
+
+SEE:
+
+ * findAndModify command
+   [https://www.mongodb.com/docs/manual/reference/command/findAndModify/]
+
+Issue a MongoDBfindOneAndDelete()command by a document's _id field. In other
+words,findByIdAndDelete(id)is a shorthand forfindOneAndDelete({ _id: id }).
+
+This function triggers the following middleware.
+
+ * findOneAndDelete()
+
+--------------------------------------------------------------------------------
+
+
+QUERY.PROTOTYPE.FINDBYIDANDUPDATE() [./mongoose-query.txt]
+
+PARAMETERS:
+
+ * id«any»value of_idto query by
+ * [doc]«object»
+ * [options]«object»
+    * [options.cloneUpdate=true]«boolean»iffalse, Mongoose will not clone the
+      update before executing the query
+
+    * [options.includeResultMetadata]«boolean»if true, returns the
+      fullModifyResult from the MongoDB driver
+      [https://mongodb.github.io/node-mongodb-native/7.0/interfaces/ModifyResult.html]rather
+      than just the document
+
+    * [options.strict]«boolean | 'throw'»overwrites the schema'sstrict mode
+      option [./mongoose-guide.txt]
+
+    * [options.session=null]«ClientSession»The session associated with this
+      query. Seetransactions docs [./mongoose-transactions.txt].
+
+    * [options.multipleCastError]«boolean»by default, mongoose only returns the
+      first error that occurred in casting the query. Turn on this option to
+      aggregate all the cast errors.
+
+    * [options.new=false]«boolean»By default,findOneAndUpdate()returns the
+      document as it wasbeforeupdatewas applied. If you setnew:
+      true,findOneAndUpdate()will instead give you the object afterupdatewas
+      applied.Deprecated:UsereturnDocument: 'after'instead ofnew: true,
+      orreturnDocument: 'before'instead ofnew: false.
+
+    * [options.lean]«object»if truthy, mongoose will return the document as a
+      plain JavaScript object rather than a mongoose document. SeeQuery.lean()
+      [./mongoose-query.txt]andthe Mongoose lean tutorial
+      [https://mongoosejs.com/docs/tutorials/lean.html].
+
+    * [options.timestamps=null]«boolean»If set tofalseandschema-level timestamps
+      [./mongoose-guide.txt]are enabled, skip timestamps for this update. Note
+      that this allows you to overwrite timestamps. Does nothing if schema-level
+      timestamps are not set.
+
+    * [options.returnOriginal=null]«boolean»An alias for
+      thenewoption.returnOriginal: falseis equivalent tonew:
+      true.Deprecated:UsereturnDocument: 'after'instead ofreturnOriginal: false,
+      orreturnDocument: 'before'instead ofreturnOriginal: true.
+
+    * [options.returnDocument='before']«'before' | 'after'»Has two possible
+      values,'before'and'after'. By default, it will return the document before
+      the update was applied.
+
+    * [options.translateAliases=null]«boolean»If set totrue, translates any
+      schema-defined aliases inprojection,update, anddistinct. Throws an error
+      if there are any conflicts where both alias and raw property are defined
+      on the same object.
+
+    * [options.overwriteDiscriminatorKey=false]«boolean»Mongoose removes
+      discriminator key updates fromupdateby default,
+      setoverwriteDiscriminatorKeytotrueto allow updating the discriminator key
+
+    * [options.overwriteImmutable=false]«boolean»Mongoose removes updated
+      immutable properties fromupdateby default (excluding $setOnInsert).
+      SetoverwriteImmutabletotrueto allow updating immutable properties using
+      other update operators.
+
+RETURNS:
+
+ * «Query»this
+
+SEE:
+
+ * Tutorial [https://mongoosejs.com/docs/tutorials/findoneandupdate.html]
+ * findAndModify command
+   [https://www.mongodb.com/docs/manual/reference/command/findAndModify/]
+ * ModifyResult
+   [https://mongodb.github.io/node-mongodb-native/7.0/interfaces/ModifyResult.html]
+ * findOneAndUpdate
+   [https://mongodb.github.io/node-mongodb-native/7.0/classes/Collection.html#findOneAndUpdate]
+
+Issues a mongodb findOneAndUpdate command by a document's _id
+field.findByIdAndUpdate(id, ...)is equivalent tofindOneAndUpdate({ _id: id },
+...).
+
+Finds a matching document, updates it according to theupdatearg, passing
+anyoptions, and returns the found document (if any).
+
+This function triggers the following middleware.
+
+ * findOneAndUpdate()
+
+--------------------------------------------------------------------------------
+
+
+QUERY.PROTOTYPE.FINDONE() [./mongoose-query.txt]
+
+PARAMETERS:
+
+ * [filter]«object»mongodb selector
+ * [projection]«object»optional fields to return
+ * [options]«object»seesetOptions() [./mongoose-query.txt]
+    * [options.translateAliases=null]«boolean»If set totrue, translates any
+      schema-defined aliases infilter,projection,update, anddistinct. Throws an
+      error if there are any conflicts where both alias and raw property are
+      defined on the same object.
+
+RETURNS:
+
+ * «Query»this
+
+SEE:
+
+ * findOne
+   [https://www.mongodb.com/docs/manual/reference/method/db.collection.findOne/]
+ * Query.select [./mongoose-query.txt]
+
+Declares the query a findOne operation. When executed, the first found document
+is passed to the callback.
+
+The result of the query is a single document, ornullif no document was found.
+
+ * Note:conditionsis optional, and ifconditionsis null or undefined, mongoose
+   will send an emptyfindOnecommand to MongoDB, which will return an arbitrary
+   document. If you're querying by_id, useModel.findById()instead.
+
+This function triggers the following middleware.
+
+ * findOne()
+
+EXAMPLE: [./mongoose-query.txt]
+
+const query = Kitten.where({ color: 'white' });
+const kitten = await query.findOne();
+
+--------------------------------------------------------------------------------
+
+
+QUERY.PROTOTYPE.FINDONEANDDELETE() [./mongoose-query.txt]
+
+PARAMETERS:
+
+ * [filter]«object»
+ * [options]«object»
+    * [options.includeResultMetadata]«boolean»if true, returns the
+      fullModifyResult from the MongoDB driver
+      [https://mongodb.github.io/node-mongodb-native/7.0/interfaces/ModifyResult.html]rather
+      than just the document
+
+    * [options.requireFilter=false]«boolean»If true, throws an error if the
+      filter is empty ({})
+
+    * [options.session=null]«ClientSession»The session associated with this
+      query. Seetransactions docs [./mongoose-transactions.txt].
+
+    * [options.strict]«boolean | 'throw'»overwrites the schema'sstrict mode
+      option [./mongoose-guide.txt]
+
+RETURNS:
+
+ * «Query»this
+
+SEE:
+
+ * findAndModify command
+   [https://www.mongodb.com/docs/manual/reference/command/findAndModify/]
+
+Issues a MongoDBfindOneAndDelete
+[https://www.mongodb.com/docs/manual/reference/method/db.collection.findOneAndDelete/]command.
+
+Finds a matching document, removes it, and returns the found document (if any).
+
+This function triggers the following middleware.
+
+ * findOneAndDelete()
+
+AVAILABLE OPTIONS [./mongoose-query.txt]
+
+ * sort: if multiple docs are found by the conditions, sets the sort order to
+   choose which doc to update
+ * maxTimeMS: puts a time limit on the query
+ * requireFilter: bool - if true, throws an error if the filter is empty ({}).
+   Defaults to false.
+
+EXAMPLE: [./mongoose-query.txt]
+
+A.where().findOneAndDelete(conditions, options)  // return Query
+A.where().findOneAndDelete(conditions) // returns Query
+A.where().findOneAndDelete()           // returns Query
+
+--------------------------------------------------------------------------------
+
+
+QUERY.PROTOTYPE.FINDONEANDREPLACE() [./mongoose-query.txt]
+
+PARAMETERS:
+
+ * [filter]«object»
+ * [replacement]«object»
+ * [options]«object»
+    * [options.cloneUpdate=true]«boolean»iffalse, Mongoose will not clone the
+      update before executing the query
+
+    * [options.includeResultMetadata]«boolean»if true, returns the
+      fullModifyResult from the MongoDB driver
+      [https://mongodb.github.io/node-mongodb-native/7.0/interfaces/ModifyResult.html]rather
+      than just the document
+
+    * [options.session=null]«ClientSession»The session associated with this
+      query. Seetransactions docs [./mongoose-transactions.txt].
+
+    * [options.strict]«boolean | 'throw'»overwrites the schema'sstrict mode
+      option [./mongoose-guide.txt]
+
+    * [options.new=false]«boolean»By default,findOneAndUpdate()returns the
+      document as it wasbeforeupdatewas applied. If you setnew:
+      true,findOneAndUpdate()will instead give you the object afterupdatewas
+      applied.Deprecated:UsereturnDocument: 'after'instead ofnew: true,
+      orreturnDocument: 'before'instead ofnew: false.
+
+    * [options.lean]«object»if truthy, mongoose will return the document as a
+      plain JavaScript object rather than a mongoose document. SeeQuery.lean()
+      [./mongoose-query.txt]andthe Mongoose lean tutorial
+      [https://mongoosejs.com/docs/tutorials/lean.html].
+
+    * [options.session=null]«ClientSession»The session associated with this
+      query. Seetransactions docs [./mongoose-transactions.txt].
+
+    * [options.strict]«boolean | 'throw'»overwrites the schema'sstrict mode
+      option [./mongoose-guide.txt]
+
+    * [options.timestamps=null]«boolean»If set tofalseandschema-level timestamps
+      [./mongoose-guide.txt]are enabled, skip timestamps for this update. Note
+      that this allows you to overwrite timestamps. Does nothing if schema-level
+      timestamps are not set.
+
+    * [options.returnOriginal=null]«boolean»An alias for
+      thenewoption.returnOriginal: falseis equivalent tonew:
+      true.Deprecated:UsereturnDocument: 'after'instead ofreturnOriginal: false,
+      orreturnDocument: 'before'instead ofreturnOriginal: true.
+
+    * [options.returnDocument='before']«'before' | 'after'»Has two possible
+      values,'before'and'after'. By default, it will return the document before
+      the update was applied.
+
+    * [options.translateAliases=null]«boolean»If set totrue, translates any
+      schema-defined aliases infilter,projection,update, anddistinct. Throws an
+      error if there are any conflicts where both alias and raw property are
+      defined on the same object.
+
+    * [options.requireFilter=false]«boolean»If true, throws an error if the
+      filter is empty ({})
+
+RETURNS:
+
+ * «Query»this
+
+Issues a MongoDBfindOneAndReplace
+[https://www.mongodb.com/docs/manual/reference/method/db.collection.findOneAndReplace/]command.
+
+Finds a matching document, removes it, and returns the found document (if any).
+
+This function triggers the following middleware.
+
+ * findOneAndReplace()
+
+AVAILABLE OPTIONS [./mongoose-query.txt]
+
+ * sort: if multiple docs are found by the conditions, sets the sort order to
+   choose which doc to update
+ * maxTimeMS: puts a time limit on the query
+ * includeResultMetadata: if true, returns the fullModifyResult from the MongoDB
+   driver
+   [https://mongodb.github.io/node-mongodb-native/7.0/interfaces/ModifyResult.html]rather
+   than just the document
+ * requireFilter: bool - if true, throws an error if the filter is empty ({}).
+   Defaults to false.
+
+EXAMPLE: [./mongoose-query.txt]
+
+A.where().findOneAndReplace(filter, replacement, options); // return Query
+A.where().findOneAndReplace(filter); // returns Query
+A.where().findOneAndReplace(); // returns Query
+
+--------------------------------------------------------------------------------
+
+
+QUERY.PROTOTYPE.FINDONEANDUPDATE() [./mongoose-query.txt]
+
+PARAMETERS:
+
+ * [filter]«object|Query»
+ * [update]«object»
+ * [options]«object»
+    * [options.cloneUpdate=true]«boolean»iffalse, Mongoose will not clone the
+      update before executing the query
+
+    * [options.includeResultMetadata]«boolean»if true, returns the
+      fullModifyResult from the MongoDB driver
+      [https://mongodb.github.io/node-mongodb-native/7.0/interfaces/ModifyResult.html]rather
+      than just the document
+
+    * [options.strict]«boolean | 'throw'»overwrites the schema'sstrict mode
+      option [./mongoose-guide.txt]
+
+    * [options.session=null]«ClientSession»The session associated with this
+      query. Seetransactions docs [./mongoose-transactions.txt].
+
+    * [options.multipleCastError]«boolean»by default, mongoose only returns the
+      first error that occurred in casting the query. Turn on this option to
+      aggregate all the cast errors.
+
+    * [options.new=false]«boolean»By default,findOneAndUpdate()returns the
+      document as it wasbeforeupdatewas applied. If you setnew:
+      true,findOneAndUpdate()will instead give you the object afterupdatewas
+      applied.Deprecated:UsereturnDocument: 'after'instead ofnew: true,
+      orreturnDocument: 'before'instead ofnew: false.
+
+    * [options.lean]«object»if truthy, mongoose will return the document as a
+      plain JavaScript object rather than a mongoose document. SeeQuery.lean()
+      [./mongoose-query.txt]andthe Mongoose lean tutorial
+      [https://mongoosejs.com/docs/tutorials/lean.html].
+
+    * [options.timestamps=null]«boolean»If set tofalseandschema-level timestamps
+      [./mongoose-guide.txt]are enabled, skip timestamps for this update. Note
+      that this allows you to overwrite timestamps. Does nothing if schema-level
+      timestamps are not set.
+
+    * [options.returnOriginal=null]«boolean»An alias for
+      thenewoption.returnOriginal: falseis equivalent tonew:
+      true.Deprecated:UsereturnDocument: 'after'instead ofreturnOriginal: false,
+      orreturnDocument: 'before'instead ofreturnOriginal: true.
+
+    * [options.returnDocument='before']«'before' | 'after'»Has two possible
+      values,'before'and'after'. By default, it will return the document before
+      the update was applied.
+
+    * [options.translateAliases=null]«boolean»If set totrue, translates any
+      schema-defined aliases infilter,projection,update, anddistinct. Throws an
+      error if there are any conflicts where both alias and raw property are
+      defined on the same object.
+
+    * [options.overwriteDiscriminatorKey=false]«boolean»Mongoose removes
+      discriminator key updates fromupdateby default,
+      setoverwriteDiscriminatorKeytotrueto allow updating the discriminator key
+
+    * [options.overwriteImmutable=false]«boolean»Mongoose removes updated
+      immutable properties fromupdateby default (excluding $setOnInsert).
+      SetoverwriteImmutabletotrueto allow updating immutable properties using
+      other update operators.
+
+    * [options.requireFilter=false]«boolean»If true, throws an error if the
+      filter is empty ({})
+
+RETURNS:
+
+ * «Query»this
+
+SEE:
+
+ * Tutorial [https://mongoosejs.com/docs/tutorials/findoneandupdate.html]
+ * findAndModify command
+   [https://www.mongodb.com/docs/manual/reference/command/findAndModify/]
+ * ModifyResult
+   [https://mongodb.github.io/node-mongodb-native/7.0/interfaces/ModifyResult.html]
+ * findOneAndUpdate
+   [https://mongodb.github.io/node-mongodb-native/7.0/classes/Collection.html#findOneAndUpdate]
+
+Issues a mongodbfindOneAndUpdate()command.
+
+Finds a matching document, updates it according to theupdatearg, passing
+anyoptions, and returns the found document (if any).
+
+This function triggers the following middleware.
+
+ * findOneAndUpdate()
+
+AVAILABLE OPTIONS [./mongoose-query.txt]
+
+ * new: bool - if true, return the modified document rather than the original.
+   defaults to false (changed in 4.0)
+ * upsert: bool - creates the object if it doesn't exist. defaults to false.
+ * fields: {Object|String} - Field selection. Equivalent
+   to.select(fields).findOneAndUpdate()
+ * sort: if multiple docs are found by the filter, sets the sort order to choose
+   which doc to update
+ * maxTimeMS: puts a time limit on the query
+ * runValidators: if true, runsupdate validators [./mongoose-validation.txt]on
+   this command. Update validators validate the update operation against the
+   model's schema.
+ * setDefaultsOnInsert:trueby default. IfsetDefaultsOnInsertandupsertare true,
+   mongoose will apply thedefaults
+   [https://mongoosejs.com/docs/defaults.html]specified in the model's schema if
+   a new document is created.
+ * requireFilter: bool - if true, throws an error if the filter is empty ({}).
+   Defaults to false.
+
+EXAMPLE: [./mongoose-query.txt]
+
+query.findOneAndUpdate(filter, update, options);  // returns Query
+query.findOneAndUpdate(filter, update);           // returns Query// Note that `Query#findOneAndUpdate()` with 1 arg treats the first arg as the `update`, NOT the `filter`.
+query.findOneAndUpdate(update);                   // returns Query
+query.findOneAndUpdate();                         // returns Query
+
+--------------------------------------------------------------------------------
+
+
+QUERY.PROTOTYPE.GEOMETRY() [./mongoose-query.txt]
+
+PARAMETERS:
+
+ * object«object»Must contain atypeproperty which is a String and
+   acoordinatesproperty which is an Array. See the examples.
+
+RETURNS:
+
+ * «Query»this
+
+SEE:
+
+ * $geometry [https://www.mongodb.com/docs/manual/reference/operator/geometry/]
+ * MongoDB Geospatial Indexing
+   [https://www.mongodb.com/docs/manual/core/geospatial-indexes/]
+
+Specifies a$geometrycondition
+
+EXAMPLE: [./mongoose-query.txt]
+
+const polyA = [[[ 10, 20 ], [ 10, 40 ], [ 30, 40 ], [ 30, 20 ]]]
+query.where('loc').within().geometry({ type: 'Polygon', coordinates: polyA })
+
+// orconst polyB = [[ 0, 0 ], [ 1, 1 ]]
+query.where('loc').within().geometry({ type: 'LineString', coordinates: polyB })
+
+// orconst polyC = [ 0, 0 ]
+query.where('loc').within().geometry({ type: 'Point', coordinates: polyC })
+
+// or
+query.where('loc').intersects().geometry({ type: 'Point', coordinates: polyC })
+
+The argument is assigned to the most recent path passed towhere().
+
+NOTE: [./mongoose-query.txt]
+
+geometry()mustcome after eitherintersects()orwithin().
+
+Theobjectargument must containtypeandcoordinatesproperties.
+
+ * type {String}
+ * coordinates {Array}
+
+--------------------------------------------------------------------------------
+
+
+QUERY.PROTOTYPE.GET() [./mongoose-query.txt]
+
+PARAMETERS:
+
+ * path«string|object»path or object of key/value pairs to get
+
+RETURNS:
+
+ * «Query»this
+
+For update operations, returns the value of a path in the update's$set. Useful
+for writing getters/setters that can work with both update operations andsave().
+
+EXAMPLE: [./mongoose-query.txt]
+
+const query = Model.updateOne({}, { $set: { name: 'Jean-Luc Picard' } });
+query.get('name'); // 'Jean-Luc Picard'
+
+--------------------------------------------------------------------------------
+
+
+QUERY.PROTOTYPE.GETFILTER() [./mongoose-query.txt]
+
+RETURNS:
+
+ * «object»current query filter
+
+Returns the current query filter (also known as conditions) as aPOJO
+[https://masteringjs.io/tutorials/fundamentals/pojo].
+
+EXAMPLE: [./mongoose-query.txt]
+
+const query = newQuery();
+query.find({ a: 1 }).where('b').gt(2);
+query.getFilter(); // { a: 1, b: { $gt: 2 } }
+
+--------------------------------------------------------------------------------
+
+
+QUERY.PROTOTYPE.GETOPTIONS() [./mongoose-query.txt]
+
+RETURNS:
+
+ * «object»the options
+
+Gets query options.
+
+EXAMPLE: [./mongoose-query.txt]
+
+const query = newQuery();
+query.limit(10);
+query.setOptions({ maxTimeMS: 1000 });
+query.getOptions(); // { limit: 10, maxTimeMS: 1000 }
+
+--------------------------------------------------------------------------------
+
+
+QUERY.PROTOTYPE.GETPOPULATEDPATHS() [./mongoose-query.txt]
+
+RETURNS:
+
+ * «Array»an array of strings representing populated paths
+
+Gets a list of paths to be populated by this query
+
+EXAMPLE: [./mongoose-query.txt]
+
+ bookSchema.pre('findOne', function() {
+   let keys = this.getPopulatedPaths(); // ['author']
+ });
+ ...
+ Book.findOne({}).populate('author');
+
+EXAMPLE: [./mongoose-query.txt]
+
+// Deep populateconst q = L1.find().populate({
+   path: 'level2',
+   populate: { path: 'level3' }
+ });
+ q.getPopulatedPaths(); // ['level2', 'level2.level3']
+
+--------------------------------------------------------------------------------
+
+
+QUERY.PROTOTYPE.GETQUERY() [./mongoose-query.txt]
+
+RETURNS:
+
+ * «object»current query filter
+
+Returns the current query filter. Equivalent togetFilter().
+
+You should usegetFilter()instead ofgetQuery()where possible.getQuery()will
+likely be deprecated in a future release.
+
+EXAMPLE: [./mongoose-query.txt]
+
+const query = newQuery();
+query.find({ a: 1 }).where('b').gt(2);
+query.getQuery(); // { a: 1, b: { $gt: 2 } }
+
+--------------------------------------------------------------------------------
+
+
+QUERY.PROTOTYPE.GETUPDATE() [./mongoose-query.txt]
+
+RETURNS:
+
+ * «object»current update operations
+
+Returns the current update operations as a JSON object.
+
+EXAMPLE: [./mongoose-query.txt]
+
+const query = newQuery();
+query.updateOne({}, { $set: { a: 5 } });
+query.getUpdate(); // { $set: { a: 5 } }
+
+--------------------------------------------------------------------------------
+
+
+QUERY.PROTOTYPE.GT() [./mongoose-query.txt]
+
+PARAMETERS:
+
+ * [path]«string»
+ * val«number»
+
+SEE:
+
+ * $gt [https://www.mongodb.com/docs/manual/reference/operator/gt/]
+
+Specifies a$gtquery condition.
+
+When called with one argument, the most recent path passed towhere()is used.
+
+EXAMPLE: [./mongoose-query.txt]
+
+Thing.find().where('age').gt(21);
+
+// orThing.find().gt('age', 21);
+
+--------------------------------------------------------------------------------
+
+
+QUERY.PROTOTYPE.GTE() [./mongoose-query.txt]
+
+PARAMETERS:
+
+ * [path]«string»
+ * val«number»
+
+SEE:
+
+ * $gte [https://www.mongodb.com/docs/manual/reference/operator/gte/]
+
+Specifies a$gtequery condition.
+
+When called with one argument, the most recent path passed towhere()is used.
+
+--------------------------------------------------------------------------------
+
+
+QUERY.PROTOTYPE.HINT() [./mongoose-query.txt]
+
+PARAMETERS:
+
+ * val«object»a hint object
+
+RETURNS:
+
+ * «Query»this
+
+SEE:
+
+ * $hint [https://www.mongodb.com/docs/manual/reference/operator/hint/]
+
+Sets query hints.
+
+EXAMPLE: [./mongoose-query.txt]
+
+query.hint({ indexA: 1, indexB: -1 });
+
+NOTE: [./mongoose-query.txt]
+
+Cannot be used withdistinct()
+
+--------------------------------------------------------------------------------
+
+
+QUERY.PROTOTYPE.IN() [./mongoose-query.txt]
+
+PARAMETERS:
+
+ * [path]«string»
+ * val«Array»
+
+SEE:
+
+ * $in [https://www.mongodb.com/docs/manual/reference/operator/in/]
+
+Specifies an$inquery condition.
+
+When called with one argument, the most recent path passed towhere()is used.
+
+--------------------------------------------------------------------------------
+
+
+QUERY.PROTOTYPE.INTERSECTS() [./mongoose-query.txt]
+
+PARAMETERS:
+
+ * [arg]«object»
+
+RETURNS:
+
+ * «Query»this
+
+SEE:
+
+ * $geometry [https://www.mongodb.com/docs/manual/reference/operator/geometry/]
+ * geoIntersects
+   [https://www.mongodb.com/docs/manual/reference/operator/geoIntersects/]
+
+Declares an intersects query forgeometry().
+
+EXAMPLE: [./mongoose-query.txt]
+
+query.where('path').intersects().geometry({
+  type: 'LineString',
+  coordinates: [[180.0, 11.0], [180, 9.0]]
+});
+
+query.where('path').intersects({
+  type: 'LineString',
+  coordinates: [[180.0, 11.0], [180, 9.0]]
+});
+
+NOTE: [./mongoose-query.txt]
+
+MUSTbe used afterwhere().
+
+NOTE: [./mongoose-query.txt]
+
+In Mongoose 3.7,intersectschanged from a getter to a function. If you need the
+old syntax, usethis [https://github.com/ebensing/mongoose-within].
+
+--------------------------------------------------------------------------------
+
+
+QUERY.PROTOTYPE.ISPATHSELECTEDINCLUSIVE() [./mongoose-query.txt]
+
+PARAMETERS:
+
+ * path«string»
+
+RETURNS:
+
+ * «boolean»
+
+Wrapper function to call isPathSelectedInclusive on a query.
+
+--------------------------------------------------------------------------------
+
+
+QUERY.PROTOTYPE.J() [./mongoose-query.txt]
+
+PARAMETERS:
+
+ * val«boolean»
+
+RETURNS:
+
+ * «Query»this
+
+SEE:
+
+ * mongodb
+   [https://www.mongodb.com/docs/manual/reference/write-concern/#j-option]
+
+Requests acknowledgement that this operation has been persisted to MongoDB's
+on-disk journal. This option is only valid for operations that write to the
+database:
+
+ * deleteOne()
+ * deleteMany()
+ * findOneAndDelete()
+ * findOneAndReplace()
+ * findOneAndUpdate()
+ * updateOne()
+ * updateMany()
+
+Defaults to the schema'swriteConcern.joption [./mongoose-guide.txt]
+
+EXAMPLE: [./mongoose-query.txt]
+
+await mongoose.model('Person').deleteOne({ name: 'Ned Stark' }).j(true);
+
+--------------------------------------------------------------------------------
+
+
+QUERY.PROTOTYPE.LEAN() [./mongoose-query.txt]
+
+PARAMETERS:
+
+ * bool«boolean|object»defaults to true
+
+RETURNS:
+
+ * «Query»this
+
+Sets the lean option.
+
+Documents returned from queries with theleanoption enabled are plain javascript
+objects, notMongoose Documents [./mongoose-document.txt]. They have
+nosavemethod, getters/setters, virtuals, or other Mongoose features.
+
+EXAMPLE: [./mongoose-query.txt]
+
+newQuery().lean() // truenewQuery().lean(true)
+newQuery().lean(false)
+
+const docs = awaitModel.find().lean();
+docs[0] instanceof mongoose.Document; // false
+
+Lean is great for high-performance, read-only cases
+[https://mongoosejs.com/docs/tutorials/lean.html], especially when combined
+withcursors [./mongoose-queries.txt].
+
+If you need virtuals, getters/setters, or defaults withlean(), you need to use a
+plugin. See:
+
+ * mongoose-lean-virtuals [https://plugins.mongoosejs.io/plugins/lean-virtuals]
+ * mongoose-lean-getters [https://plugins.mongoosejs.io/plugins/lean-getters]
+ * mongoose-lean-defaults [https://www.npmjs.com/package/mongoose-lean-defaults]
+
+--------------------------------------------------------------------------------
+
+
+QUERY.PROTOTYPE.LIMIT() [./mongoose-query.txt]
+
+PARAMETERS:
+
+ * val«number»
+
+Specifies the maximum number of documents the query will return.
+
+EXAMPLE: [./mongoose-query.txt]
+
+query.limit(20);
+
+NOTE: [./mongoose-query.txt]
+
+Cannot be used withdistinct()
+
+--------------------------------------------------------------------------------
+
+
+QUERY.PROTOTYPE.LT() [./mongoose-query.txt]
+
+PARAMETERS:
+
+ * [path]«string»
+ * val«number»
+
+SEE:
+
+ * $lt [https://www.mongodb.com/docs/manual/reference/operator/lt/]
+
+Specifies a$ltquery condition.
+
+When called with one argument, the most recent path passed towhere()is used.
+
+--------------------------------------------------------------------------------
+
+
+QUERY.PROTOTYPE.LTE() [./mongoose-query.txt]
+
+PARAMETERS:
+
+ * [path]«string»
+ * val«number»
+
+SEE:
+
+ * $lte [https://www.mongodb.com/docs/manual/reference/operator/lte/]
+
+Specifies a$ltequery condition.
+
+When called with one argument, the most recent path passed towhere()is used.
+
+--------------------------------------------------------------------------------
+
+
+QUERY.PROTOTYPE.MAXDISTANCE() [./mongoose-query.txt]
+
+PARAMETERS:
+
+ * [path]«string»
+ * val«number»
+
+SEE:
+
+ * $maxDistance
+   [https://www.mongodb.com/docs/manual/reference/operator/maxDistance/]
+
+Specifies amaxDistancequery condition.
+
+When called with one argument, the most recent path passed towhere()is used.
+
+--------------------------------------------------------------------------------
+
+
+QUERY.PROTOTYPE.MAXTIMEMS() [./mongoose-query.txt]
+
+PARAMETERS:
+
+ * [ms]«number»The number of milliseconds
+
+RETURNS:
+
+ * «Query»this
+
+Sets themaxTimeMS
+[https://www.mongodb.com/docs/manual/reference/method/cursor.maxTimeMS/]option.
+This will tell the MongoDB server to abort if the query or write op has been
+running for more thanmsmilliseconds.
+
+Callingquery.maxTimeMS(v)is equivalent toquery.setOptions({ maxTimeMS: v })
+
+EXAMPLE: [./mongoose-query.txt]
+
+const query = newQuery();
+// Throws an error 'operation exceeded time limit' as long as there's// >= 1 doc in the queried collectionconst res = await query.find({ $where: 'sleep(1000) || true' }).maxTimeMS(100);
+
+--------------------------------------------------------------------------------
+
+
+QUERY.PROTOTYPE.MERGE() [./mongoose-query.txt]
+
+PARAMETERS:
+
+ * source«Query|object»
+
+RETURNS:
+
+ * «Query»this
+
+Merges another Query or conditions object into this one.
+
+When a Query is passed, conditions, field selection and options are merged.
+
+--------------------------------------------------------------------------------
+
+
+QUERY.PROTOTYPE.MOD() [./mongoose-query.txt]
+
+PARAMETERS:
+
+ * [path]«string»
+ * val«Array»must be of length 2, first element isdivisor, 2nd element
+   isremainder.
+
+RETURNS:
+
+ * «Query»this
+
+SEE:
+
+ * $mod [https://www.mongodb.com/docs/manual/reference/operator/mod/]
+
+Specifies a$modcondition, filters documents for documents whosepathproperty is a
+number that is equal toremaindermodulodivisor.
+
+EXAMPLE: [./mongoose-query.txt]
+
+// All find products whose inventory is oddProduct.find().mod('inventory', [2, 1]);
+Product.find().where('inventory').mod([2, 1]);
+// This syntax is a little strange, but supported.Product.find().where('inventory').mod(2, 1);
+
+--------------------------------------------------------------------------------
+
+
+QUERY.PROTOTYPE.MODEL [./mongoose-query.txt]
+
+TYPE:
+
+ * «property»
+
+The model this query is associated with.
+
+EXAMPLE: [./mongoose-query.txt]
+
+const q = MyModel.find();
+q.model === MyModel; // true
+
+--------------------------------------------------------------------------------
+
+
+QUERY.PROTOTYPE.MONGOOSEOPTIONS() [./mongoose-query.txt]
+
+PARAMETERS:
+
+ * options«object»if specified, overwrites the current options
+
+RETURNS:
+
+ * «object»the options
+
+Getter/setter around the current mongoose-specific options for this query Below
+are the current Mongoose-specific options.
+
+ * cloneUpdate: iffalse, Mongoose will not clone updates before executing the
+   query
+ * defaults: iffalse, Mongoose will not apply defaults to the returned
+   document(s)
+ * lean: if truthy, Mongoose will nothydrate [./mongoose-model.txt]any documents
+   that are returned from this query. SeeQuery.prototype.lean()
+   [./mongoose-query.txt]for more information.
+ * nearSphere: use$nearSphereinstead ofnear(). See
+   theQuery.prototype.nearSphere()docs [./mongoose-query.txt]
+ * overwriteDiscriminatorKey: allow setting the discriminator key in the update
+ * overwriteImmutable: allow overwriting properties that are set toimmutablein
+   the schema
+ * populate: an array representing what paths will be populated. Should have one
+   entry for each call toQuery.prototype.populate() [./mongoose-query.txt]
+ * sanitizeFilter: if truthy, Mongoose will sanitize query filters before
+   executing the query
+ * sanitizeProjection: if truthy, Mongoose will sanitize projections before
+   executing the query
+ * schemaLevelProjections: iffalse, Mongoose will not apply schema-levelselect:
+   falseorselect: truefor this query
+ * setDefaultsOnInsert: iftrue, Mongoose will apply defaults to upserted
+   documents
+ * strict: controls how Mongoose handles keys that aren't in the schema for
+   updates. This option istrueby default, which means Mongoose will silently
+   strip any paths in the update that aren't in the schema. See thestrictmode
+   docs [./mongoose-guide.txt]for more information.
+ * strictQuery: controls how Mongoose handles keys that aren't in the schema for
+   the queryfilter. This option isfalseby default, which means Mongoose will
+   allowModel.find({ foo: 'bar' })even iffoois not in the schema. See
+   thestrictQuerydocs [./mongoose-guide.txt]for more information.
+ * timestamps: iffalse, Mongoose will not apply timestamps to the update
+ * translateAliases: iftrue, Mongoose will translate schema aliases in the query
+ * updatePipeline: iftrue, Mongoose will treat the update as an update pipeline
+
+Mongoose maintains a separate object for internal options because Mongoose
+sendsQuery.prototype.optionsto the MongoDB server, and the above options are not
+relevant for the MongoDB server.
+
+--------------------------------------------------------------------------------
+
+
+QUERY.PROTOTYPE.NE() [./mongoose-query.txt]
+
+PARAMETERS:
+
+ * [path]«string»
+ * val«any»
+
+SEE:
+
+ * $ne [https://www.mongodb.com/docs/manual/reference/operator/ne/]
+
+Specifies a$nequery condition.
+
+When called with one argument, the most recent path passed towhere()is used.
+
+--------------------------------------------------------------------------------
+
+
+QUERY.PROTOTYPE.NEAR() [./mongoose-query.txt]
+
+PARAMETERS:
+
+ * [path]«string»
+ * val«object»
+
+RETURNS:
+
+ * «Query»this
+
+SEE:
+
+ * $near [https://www.mongodb.com/docs/manual/reference/operator/near/]
+ * $nearSphere
+   [https://www.mongodb.com/docs/manual/reference/operator/nearSphere/]
+ * $maxDistance
+   [https://www.mongodb.com/docs/manual/reference/operator/maxDistance/]
+ * MongoDB Geospatial Indexing
+   [https://www.mongodb.com/docs/manual/core/geospatial-indexes/]
+
+Specifies a$nearor$nearSpherecondition
+
+These operators return documents sorted by distance.
+
+EXAMPLE: [./mongoose-query.txt]
+
+query.where('loc').near({ center: [10, 10] });
+query.where('loc').near({ center: [10, 10], maxDistance: 5 });
+query.where('loc').near({ center: [10, 10], maxDistance: 5, spherical: true });
+query.near('loc', { center: [10, 10], maxDistance: 5 });
+
+--------------------------------------------------------------------------------
+
+
+QUERY.PROTOTYPE.NEARSPHERE() [./mongoose-query.txt]
+
+~DEPRECATED~
+
+SEE:
+
+ * near() [./mongoose-query.txt]
+ * $near [https://www.mongodb.com/docs/manual/reference/operator/near/]
+ * $nearSphere
+   [https://www.mongodb.com/docs/manual/reference/operator/nearSphere/]
+ * $maxDistance
+   [https://www.mongodb.com/docs/manual/reference/operator/maxDistance/]
+
+DEPRECATEDSpecifies a$nearSpherecondition
+
+EXAMPLE: [./mongoose-query.txt]
+
+query.where('loc').nearSphere({ center: [10, 10], maxDistance: 5 });
+
+Deprecated.Usequery.near()instead with thesphericaloption set totrue.
+
+EXAMPLE: [./mongoose-query.txt]
+
+query.where('loc').near({ center: [10, 10], spherical: true });
+
+--------------------------------------------------------------------------------
+
+
+QUERY.PROTOTYPE.NIN() [./mongoose-query.txt]
+
+PARAMETERS:
+
+ * [path]«string»
+ * val«Array»
+
+SEE:
+
+ * $nin [https://www.mongodb.com/docs/manual/reference/operator/nin/]
+
+Specifies an$ninquery condition.
+
+When called with one argument, the most recent path passed towhere()is used.
+
+--------------------------------------------------------------------------------
+
+
+QUERY.PROTOTYPE.NOR() [./mongoose-query.txt]
+
+PARAMETERS:
+
+ * array«Array»array of conditions
+
+RETURNS:
+
+ * «Query»this
+
+SEE:
+
+ * $nor [https://www.mongodb.com/docs/manual/reference/operator/nor/]
+
+Specifies arguments for a$norcondition.
+
+EXAMPLE: [./mongoose-query.txt]
+
+query.nor([{ color: 'green' }, { status: 'ok' }]);
+
+--------------------------------------------------------------------------------
+
+
+QUERY.PROTOTYPE.OR() [./mongoose-query.txt]
+
+PARAMETERS:
+
+ * array«Array»array of conditions
+
+RETURNS:
+
+ * «Query»this
+
+SEE:
+
+ * $or [https://www.mongodb.com/docs/manual/reference/operator/or/]
+
+Specifies arguments for an$orcondition.
+
+EXAMPLE: [./mongoose-query.txt]
+
+query.or([{ color: 'red' }, { status: 'emergency' }]);
+
+--------------------------------------------------------------------------------
+
+
+QUERY.PROTOTYPE.ORFAIL() [./mongoose-query.txt]
+
+PARAMETERS:
+
+ * [err]«Function|Error»optional error to throw if no docs matchfilter. If not
+   specified,orFail()will throw aDocumentNotFoundError
+
+RETURNS:
+
+ * «Query»this
+
+Make this query throw an error if no documents match the givenfilter. This is
+handy for integrating with async/await, becauseorFail()saves you an
+extraifstatement to check if no document was found.
+
+EXAMPLE: [./mongoose-query.txt]
+
+// Throws if no doc returnedawaitModel.findOne({ foo: 'bar' }).orFail();
+
+// Throws if no document was updated. Note that `orFail()` will still// throw if the only document that matches is `{ foo: 'bar', name: 'test' }`,// because `orFail()` will throw if no document was _updated_, not// if no document was _found_.awaitModel.updateOne({ foo: 'bar' }, { name: 'test' }).orFail();
+
+// Throws "No docs found!" error if no docs match `{ foo: 'bar' }`awaitModel.find({ foo: 'bar' }).orFail(newError('No docs found!'));
+
+// Throws "Not found" error if no document was foundawaitModel.findOneAndUpdate({ foo: 'bar' }, { name: 'test' }).
+  orFail(() =>Error('Not found'));
+
+--------------------------------------------------------------------------------
+
+
+QUERY.PROTOTYPE.POLYGON() [./mongoose-query.txt]
+
+PARAMETERS:
+
+ * [path]«string|Array»
+ * [...coordinatePairs]«Array|object»
+
+RETURNS:
+
+ * «Query»this
+
+SEE:
+
+ * $polygon [https://www.mongodb.com/docs/manual/reference/operator/polygon/]
+ * MongoDB Geospatial Indexing
+   [https://www.mongodb.com/docs/manual/core/geospatial-indexes/]
+
+Specifies a$polygoncondition
+
+EXAMPLE: [./mongoose-query.txt]
+
+query.where('loc').within().polygon([10, 20], [13, 25], [7, 15]);
+query.polygon('loc', [10, 20], [13, 25], [7, 15]);
+
+--------------------------------------------------------------------------------
+
+
+QUERY.PROTOTYPE.POPULATE() [./mongoose-query.txt]
+
+PARAMETERS:
+
+ * path«object|string|Array<string>»either the path(s) to populate or an object
+   specifying all parameters
+ * [select]«object|string»Field selection for the population query
+ * [model]«Model»The model you wish to use for population. If not specified,
+   populate will look up the model by the name in the Schema'sreffield.
+ * [match]«object»Conditions for the population query
+ * [options]«object»Options for the population query (sort, etc)
+    * [options.path=null]«string»The path to populate.
+
+    * [options.populate=null]«string|PopulateOptions»Recursively populate paths
+      in the populated documents. Seedeep populate docs
+      [./mongoose-populate.txt].
+
+    * [options.retainNullValues=false]«boolean»by default, Mongoose removes null
+      and undefined values from populated arrays. Use this option to
+      makepopulate()retainnullandundefinedarray entries.
+
+    * [options.getters=false]«boolean»if true, Mongoose will call any getters
+      defined on thelocalField. By default, Mongoose gets the raw value
+      oflocalField. For example, you would need to set this option totrueif you
+      wanted toadd alowercasegetter to yourlocalField
+      [./mongoose-schematypes.txt].
+
+    * [options.clone=false]«boolean»When you
+      doBlogPost.find().populate('author'), blog posts with the same author will
+      share 1 copy of anauthordoc. Enable this option to make Mongoose clone
+      populated docs before assigning them.
+
+    * [options.match=null]«object|Function»Add an additional filter to the
+      populate query. Can be a filter object containingMongoDB query syntax
+      [https://www.mongodb.com/docs/manual/tutorial/query-documents/], or a
+      function that returns a filter object.
+
+    * [options.skipInvalidIds=false]«boolean»By default, Mongoose throws a cast
+      error iflocalFieldandforeignFieldschemas don't line up. If you enable this
+      option, Mongoose will instead filter out anylocalFieldproperties that
+      cannot be casted toforeignField's schema type.
+
+    * [options.perDocumentLimit=null]«number»For legacy
+      reasons,limitwithpopulate()may give incorrect results because it only
+      executes a single query for every document being populated. If you
+      setperDocumentLimit, Mongoose will ensure correctlimitper document by
+      executing a separate query for each document topopulate(). For
+      example,.find().populate({ path: 'test', perDocumentLimit: 2 })will
+      execute 2 additional queries if.find()returns 2 documents.
+
+    * [options.strictPopulate=true]«boolean»Set to false to allow populating
+      paths that aren't defined in the given model's schema.
+
+    * [options.transform=null]«Function»Function that Mongoose will call on
+      every populated document that allows you to transform the populated
+      document.
+
+    * [options.options=null]«object»Additional options likelimitandlean.
+
+    * [options.ordered=false]«boolean»Set totrueto execute any populate queries
+      one at a time, as opposed to in parallel. Set this option totrueif
+      populating multiple paths or paths with multiple models in transactions.
+
+RETURNS:
+
+ * «Query»this
+
+SEE:
+
+ * population [./mongoose-populate.txt]
+ * Query#select [./mongoose-query.txt]
+ * Model.populate [./mongoose-model.txt]
+
+Specifies paths which should be populated with other documents.
+
+EXAMPLE: [./mongoose-query.txt]
+
+let book = awaitBook.findOne().populate('authors');
+book.title; // 'Node.js in Action'
+book.authors[0].name; // 'TJ Holowaychuk'
+book.authors[1].name; // 'Nathan Rajlich'let books = awaitBook.find().populate({
+  path: 'authors',
+  // `match` and `sort` apply to the Author model,// not the Book model. These options do not affect// which documents are in `books`, just the order and// contents of each book document's `authors`.match: { name: newRegExp('.*h.*', 'i') },
+  sort: { name: -1 }
+});
+books[0].title; // 'Node.js in Action'// Each book's `authors` are sorted by name, descending.
+books[0].authors[0].name; // 'TJ Holowaychuk'
+books[0].authors[1].name; // 'Marc Harter'
+
+books[1].title; // 'Professional AngularJS'// Empty array, no authors' name has the letter 'h'
+books[1].authors; // []
+
+Paths are populated after the query executes and a response is received. A
+separate query is then executed for each path specified for population. After a
+response for each query has also been returned, the results are passed to the
+callback.
+
+--------------------------------------------------------------------------------
+
+
+QUERY.PROTOTYPE.POST() [./mongoose-query.txt]
+
+PARAMETERS:
+
+ * fn«Function»
+
+RETURNS:
+
+ * «Promise»
+
+Add postmiddleware [./mongoose-middleware.txt]to this query instance. Doesn't
+affect other queries.
+
+EXAMPLE: [./mongoose-query.txt]
+
+const q1 = Question.find({ answer: 42 });
+q1.post(functionmiddleware() {
+  console.log(this.getFilter());
+});
+await q1.exec(); // Prints "{ answer: 42 }"// Doesn't print anything, because `middleware()` is only// registered on `q1`.awaitQuestion.find({ answer: 42 });
+
+--------------------------------------------------------------------------------
+
+
+QUERY.PROTOTYPE.PRE() [./mongoose-query.txt]
+
+PARAMETERS:
+
+ * fn«Function»
+
+RETURNS:
+
+ * «Promise»
+
+Add premiddleware [./mongoose-middleware.txt]to this query instance. Doesn't
+affect other queries.
+
+EXAMPLE: [./mongoose-query.txt]
+
+const q1 = Question.find({ answer: 42 });
+q1.pre(functionmiddleware() {
+  console.log(this.getFilter());
+});
+await q1.exec(); // Prints "{ answer: 42 }"// Doesn't print anything, because `middleware()` is only// registered on `q1`.awaitQuestion.find({ answer: 42 });
+
+--------------------------------------------------------------------------------
+
+
+QUERY.PROTOTYPE.PROJECTION() [./mongoose-query.txt]
+
+PARAMETERS:
+
+ * arg«object|null»
+
+RETURNS:
+
+ * «object»the current projection
+
+Get/set the current projection (AKA fields). Passnullto remove the current
+projection.
+
+Unlikeprojection(), theselect()function modifies the current projection in
+place. This function overwrites the existing projection.
+
+EXAMPLE: [./mongoose-query.txt]
+
+const q = Model.find();
+q.projection(); // null
+
+q.select('a b');
+q.projection(); // { a: 1, b: 1 }
+
+q.projection({ c: 1 });
+q.projection(); // { c: 1 }
+
+q.projection(null);
+q.projection(); // null
+
+--------------------------------------------------------------------------------
+
+
+QUERY.PROTOTYPE.READ() [./mongoose-query.txt]
+
+PARAMETERS:
+
+ * mode«string»one of the listed preference options or aliases
+ * [tags]«Array»optional tags for this query
+
+RETURNS:
+
+ * «Query»this
+
+SEE:
+
+ * mongodb
+   [https://www.mongodb.com/docs/manual/applications/replication/#read-preference]
+
+Determines the MongoDB nodes from which to read.
+
+PREFERENCES: [./mongoose-query.txt]
+
+primary - (default) Readfrom primary only. Operations will produce an error if primary is unavailable. Cannot be combined with tags.
+secondary            Readfrom secondary if available, otherwise error.
+primaryPreferred     Readfrom primary if available, otherwise a secondary.
+secondaryPreferred   Readfrom a secondary if available, otherwise read from the primary.
+nearest              All operations read from among the nearest candidates, but unlike other modes, this option will include both the primary and all secondaries in the random selection.
+
+Aliases
+
+p   primary
+pp  primaryPreferred
+s   secondary
+sp  secondaryPreferred
+n   nearest
+
+EXAMPLE: [./mongoose-query.txt]
+
+newQuery().read('primary')
+newQuery().read('p')  // same as primarynewQuery().read('primaryPreferred')
+newQuery().read('pp') // same as primaryPreferrednewQuery().read('secondary')
+newQuery().read('s')  // same as secondarynewQuery().read('secondaryPreferred')
+newQuery().read('sp') // same as secondaryPreferrednewQuery().read('nearest')
+newQuery().read('n')  // same as nearest// read from secondaries with matching tagsnewQuery().read('s', [{ dc:'sf', s: 1 },{ dc:'ma', s: 2 }])
+
+Read more about how to use read preferenceshere
+[https://www.mongodb.com/docs/manual/applications/replication/#read-preference].
+
+--------------------------------------------------------------------------------
+
+
+QUERY.PROTOTYPE.READCONCERN() [./mongoose-query.txt]
+
+PARAMETERS:
+
+ * level«'local' | 'available' | 'majority' | 'snapshot' | 'linearizable' | 'l'
+   | 'a' | 'm' | 's' | 'lz'»one of the listed read concern level or their
+   aliases
+
+RETURNS:
+
+ * «Query»this
+
+SEE:
+
+ * mongodb [https://www.mongodb.com/docs/manual/reference/read-concern/]
+
+Sets the readConcern option for the query.
+
+EXAMPLE: [./mongoose-query.txt]
+
+newQuery().readConcern('local')
+newQuery().readConcern('l')  // same as localnewQuery().readConcern('available')
+newQuery().readConcern('a')  // same as availablenewQuery().readConcern('majority')
+newQuery().readConcern('m')  // same as majoritynewQuery().readConcern('linearizable')
+newQuery().readConcern('lz') // same as linearizablenewQuery().readConcern('snapshot')
+newQuery().readConcern('s')  // same as snapshot
+
+READ CONCERN LEVEL: [./mongoose-query.txt]
+
+local         The query returns from the instance with no guarantee that the data has been written to a majority of the replica set members (i.e. may be rolled back).
+available     The query returns from the instance with no guarantee that the data has been written to a majority of the replica set members (i.e. may be rolled back).
+majority      The query returns the data that has been acknowledged by a majority of the replica set members. The documents returned by the read operation are durable, even in the event of failure.
+linearizable  The query returns data that reflects all successful majority-acknowledged writes that completed prior to the start of the read operation. The query may wait for concurrently executing writes to propagate to a majority of replica set members before returning results.
+snapshot      Only available for operations within multi-document transactions. Upon transaction commit with write concern "majority", the transaction operations are guaranteed to have read from a snapshot of majority-committed data.
+
+Aliases
+
+l   local
+a   available
+m   majority
+lz  linearizable
+s   snapshot
+
+Read more about how to use read concernhere
+[https://www.mongodb.com/docs/manual/reference/read-concern/].
+
+--------------------------------------------------------------------------------
+
+
+QUERY.PROTOTYPE.REGEX() [./mongoose-query.txt]
+
+PARAMETERS:
+
+ * [path]«string»
+ * val«string|RegExp»
+
+SEE:
+
+ * $regex [https://www.mongodb.com/docs/manual/reference/operator/regex/]
+
+Specifies a$regexquery condition.
+
+When called with one argument, the most recent path passed towhere()is used.
+
+--------------------------------------------------------------------------------
+
+
+QUERY.PROTOTYPE.REPLACEONE() [./mongoose-query.txt]
+
+PARAMETERS:
+
+ * [filter]«object»
+ * [doc]«object»the update command
+ * [options]«object»
+    * [options.cloneUpdate=true]«boolean»iffalse, Mongoose will not clone the
+      update before executing the query
+
+    * [options.multipleCastError]«boolean»by default, mongoose only returns the
+      first error that occurred in casting the query. Turn on this option to
+      aggregate all the cast errors.
+
+    * [options.strict]«boolean | 'throw'»overwrites the schema'sstrict mode
+      option [./mongoose-guide.txt]
+
+    * [options.upsert=false]«boolean»if true, and no documents found, insert a
+      new document
+
+    * [options.writeConcern=null]«object»sets thewrite concern
+      [https://www.mongodb.com/docs/manual/reference/write-concern/]for replica
+      sets. Overrides theschema-level write concern [./mongoose-guide.txt]
+
+    * [options.timestamps=null]«boolean»If set tofalseandschema-level timestamps
+      [./mongoose-guide.txt]are enabled, skip timestamps for this update. Does
+      nothing if schema-level timestamps are not set.
+
+    * [options.translateAliases=null]«boolean»If set totrue, translates any
+      schema-defined aliases infilter,projection,update, anddistinct. Throws an
+      error if there are any conflicts where both alias and raw property are
+      defined on the same object.
+
+    * [options.requireFilter=false]«boolean»If true, throws an error if the
+      filter is empty ({})
+
+RETURNS:
+
+ * «Query»this
+
+SEE:
+
+ * Model.replaceOne [./mongoose-model.txt]
+ * Query docs [./mongoose-queries.txt]
+ * update
+   [https://www.mongodb.com/docs/manual/reference/method/db.collection.update/]
+ * UpdateResult
+   [https://mongodb.github.io/node-mongodb-native/7.0/interfaces/UpdateResult.html]
+ * MongoDB docs
+   [https://www.mongodb.com/docs/manual/reference/command/update/#update-command-output]
+
+Declare and/or execute this query as a replaceOne() operation. MongoDB will
+replace the existing document and will not accept anyatomic operators
+[https://www.mongodb.com/docs/manual/tutorial/model-data-for-atomic-operations/#pattern]($set,
+etc.)
+
+NotereplaceOne willnotfire update middleware.
+Usepre('replaceOne')andpost('replaceOne')instead.
+
+EXAMPLE: [./mongoose-query.txt]
+
+const res = awaitPerson.replaceOne({ _id: 24601 }, { name: 'Jean Valjean' });
+res.acknowledged; // Indicates if this write result was acknowledged. If not, then all other members of this result will be undefined.
+res.matchedCount; // Number of documents that matched the filter
+res.modifiedCount; // Number of documents that were modified
+res.upsertedCount; // Number of documents that were upserted
+res.upsertedId; // Identifier of the inserted document (if an upsert took place)
+
+This function triggers the following middleware.
+
+ * replaceOne()
+
+--------------------------------------------------------------------------------
+
+
+QUERY.PROTOTYPE.SANITIZEPROJECTION() [./mongoose-query.txt]
+
+PARAMETERS:
+
+ * value«boolean»
+
+RETURNS:
+
+ * «Query»this
+
+SEE:
+
+ * sanitizeProjection
+   [https://thecodebarbarian.com/whats-new-in-mongoose-5-13-sanitizeprojection.html]
+
+Sets this query'ssanitizeProjectionoption. If set,sanitizeProjectiondoes two
+things:
+
+ 1. Enforces that projection values are numbers, not strings.
+ 2. Prevents using+syntax to override properties that are deselected by default.
+
+WithsanitizeProjection(), you can pass potentially untrusted user data
+to.select().
+
+EXAMPLE [./mongoose-query.txt]
+
+const userSchema = newSchema({
+  name: String,
+  password: { type: String, select: false }
+});
+constUserModel = mongoose.model('User', userSchema);
+const { _id } = awaitUserModel.create({ name: 'John', password: 'secret' })
+
+// The MongoDB server has special handling for string values that start with '$'// in projections, which can lead to unexpected leaking of sensitive data.let doc = awaitUserModel.findOne().select({ name: '$password' });
+doc.name; // 'secret'
+doc.password; // undefined// With `sanitizeProjection`, Mongoose forces all projection values to be numbers
+doc = awaitUserModel.findOne().sanitizeProjection(true).select({ name: '$password' });
+doc.name; // 'John'
+doc.password; // undefined// By default, Mongoose supports projecting in `password` using `+password`
+doc = awaitUserModel.findOne().select('+password');
+doc.password; // 'secret'// With `sanitizeProjection`, Mongoose prevents projecting in `password` and other// fields that have `select: false` in the schema.
+doc = awaitUserModel.findOne().sanitizeProjection(true).select('+password');
+doc.password; // undefined
+
+--------------------------------------------------------------------------------
+
+
+QUERY.PROTOTYPE.SCHEMALEVELPROJECTIONS() [./mongoose-query.txt]
+
+PARAMETERS:
+
+ * value«boolean»
+
+RETURNS:
+
+ * «Query»this
+
+SEE:
+
+ * SchemaTypeOptions [./mongoose-schematypes.txt]
+
+Enable or disable schema level projections for this query. Enabled by default.
+Set tofalseto include fields withselect: falsein the query result by default.
+
+EXAMPLE: [./mongoose-query.txt]
+
+const userSchema = newSchema({
+  email: { type: String, required: true },
+  passwordHash: { type: String, select: false, required: true }
+});
+constUserModel = mongoose.model('User', userSchema);
+
+const doc = awaitUserModel.findOne().orFail().schemaLevelProjections(false);
+
+// Contains password hash, because `schemaLevelProjections()` overrides `select: false`
+doc.passwordHash;
+
+--------------------------------------------------------------------------------
+
+
+QUERY.PROTOTYPE.SELECT() [./mongoose-query.txt]
+
+PARAMETERS:
+
+ * arg«object|string|Array<string>»
+
+RETURNS:
+
+ * «Query»this
+
+SEE:
+
+ * SchemaType [./mongoose-schematype.txt]
+
+Specifies which document fields to include or exclude (also known as the query
+"projection")
+
+When using string syntax, prefixing a path with-will flag that path as excluded.
+When a path does not have the-prefix, it is included. Lastly, if a path is
+prefixed with+, it forces inclusion of the path, which is useful for paths
+excluded at theschema level [./mongoose-schematype.txt].
+
+A projectionmustbe either inclusive or exclusive. In other words, you must
+either list the fields to include (which excludes all others), or list the
+fields to exclude (which implies all other fields are included). The_idfield is
+the only exception because MongoDB includes it by default
+[https://www.mongodb.com/docs/manual/tutorial/project-fields-from-query-results/#suppress-id-field].
+
+EXAMPLE: [./mongoose-query.txt]
+
+// include a and b, exclude other fields
+query.select('a b');
+// Equivalent syntaxes:
+query.select(['a', 'b']);
+query.select({ a: 1, b: 1 });
+
+// exclude c and d, include other fields
+query.select('-c -d');
+
+// Use `+` to override schema-level `select: false` without making the// projection inclusive.const schema = newSchema({
+  foo: { type: String, select: false },
+  bar: String
+});
+// ...
+query.select('+foo'); // Override foo's `select: false` without excluding `bar`// or you may use object notation, useful when// you have keys already prefixed with a "-"
+query.select({ a: 1, b: 1 });
+query.select({ c: 0, d: 0 });
+
+Additional calls to select can override the previous selection:
+query.select({ a: 1, b: 1 }).select({ b: 0 }); // selection is now { a: 1 }
+query.select({ a: 0, b: 0 }).select({ b: 1 }); // selection is now { a: 0 }
+
+--------------------------------------------------------------------------------
+
+
+QUERY.PROTOTYPE.SELECTED() [./mongoose-query.txt]
+
+RETURNS:
+
+ * «boolean»
+
+Determines if field selection has been made.
+
+--------------------------------------------------------------------------------
+
+
+QUERY.PROTOTYPE.SELECTEDEXCLUSIVELY() [./mongoose-query.txt]
+
+RETURNS:
+
+ * «boolean»
+
+Determines if exclusive field selection has been made.
+
+query.selectedExclusively(); // false
+query.select('-name');
+query.selectedExclusively(); // true
+query.selectedInclusively(); // false
+
+--------------------------------------------------------------------------------
+
+
+QUERY.PROTOTYPE.SELECTEDINCLUSIVELY() [./mongoose-query.txt]
+
+RETURNS:
+
+ * «boolean»
+
+Determines if inclusive field selection has been made.
+
+query.selectedInclusively(); // false
+query.select('name');
+query.selectedInclusively(); // true
+
+--------------------------------------------------------------------------------
+
+
+QUERY.PROTOTYPE.SESSION() [./mongoose-query.txt]
+
+PARAMETERS:
+
+ * [session]«ClientSession»fromawait conn.startSession()
+
+RETURNS:
+
+ * «Query»this
+
+SEE:
+
+ * Connection.prototype.startSession() [./mongoose-connection.txt]
+ * mongoose.startSession() [./mongoose-mongoose.txt]
+
+Sets theMongoDB session
+[https://www.mongodb.com/docs/manual/reference/server-sessions/]associated with
+this query. Sessions are how you mark a query as part of atransaction
+[./mongoose-transactions.txt].
+
+Callingsession(null)removes the session from this query.
+
+EXAMPLE: [./mongoose-query.txt]
+
+const s = await mongoose.startSession();
+await mongoose.model('Person').findOne({ name: 'Axl Rose' }).session(s);
+
+--------------------------------------------------------------------------------
+
+
+QUERY.PROTOTYPE.SET() [./mongoose-query.txt]
+
+PARAMETERS:
+
+ * path«string|object»path or object of key/value pairs to set
+ * [val]«any»the value to set
+
+RETURNS:
+
+ * «Query»this
+
+Adds a$setto this query's update without changing the operation. This is useful
+for query middleware so you can add an update regardless of whether you
+useupdateOne(),updateMany(),findOneAndUpdate(), etc.
+
+EXAMPLE: [./mongoose-query.txt]
+
+// Updates `{ $set: { updatedAt: new Date() } }`newQuery().updateOne({}, {}).set('updatedAt', newDate());
+newQuery().updateMany({}, {}).set({ updatedAt: newDate() });
+
+--------------------------------------------------------------------------------
+
+
+QUERY.PROTOTYPE.SETOPTIONS() [./mongoose-query.txt]
+
+PARAMETERS:
+
+ * options«object»
+
+RETURNS:
+
+ * «Query»this
+
+Sets query options. Some options only make sense for certain operations.
+
+OPTIONS: [./mongoose-query.txt]
+
+The following options are only forfind():
+
+ * tailable [https://www.mongodb.com/docs/manual/core/tailable-cursors/]
+ * limit [https://www.mongodb.com/docs/manual/reference/method/cursor.limit/]
+ * skip [https://www.mongodb.com/docs/manual/reference/method/cursor.skip/]
+ * allowDiskUse
+   [https://www.mongodb.com/docs/manual/reference/method/cursor.allowDiskUse/]
+ * batchSize
+   [https://www.mongodb.com/docs/manual/reference/method/cursor.batchSize/]
+ * readPreference
+   [https://www.mongodb.com/docs/manual/applications/replication/#read-preference]
+ * hint [https://www.mongodb.com/docs/manual/reference/method/cursor.hint/]
+ * comment
+   [https://www.mongodb.com/docs/manual/reference/method/cursor.comment/]
+
+The following options are only for write
+operations:updateOne(),updateMany(),replaceOne(),findOneAndUpdate(),
+andfindByIdAndUpdate():
+
+ * upsert
+   [https://www.mongodb.com/docs/manual/reference/method/db.collection.update/]
+ * writeConcern
+   [https://www.mongodb.com/docs/manual/reference/method/db.collection.update/]
+ * timestamps [./mongoose-guide.txt]: Iftimestampsis set in the schema, set this
+   option tofalseto skip timestamps for that particular update. Has no effect
+   iftimestampsis not enabled in the schema options.
+ * cloneUpdate: set tofalseto skip cloning the update before executing the
+   query.
+ * overwriteDiscriminatorKey: allow setting the discriminator key in the update.
+   Will use the correct discriminator schema if the update changes the
+   discriminator key.
+ * overwriteImmutable: allow overwriting properties that are set toimmutablein
+   the schema. Defaults to false.
+
+The following options are only
+forfind(),findOne(),findById(),findOneAndUpdate(),findOneAndReplace(),findOneAndDelete(),
+andfindByIdAndUpdate():
+
+ * lean [./mongoose-query.txt]
+ * populate [./mongoose-populate.txt]
+ * projection [./mongoose-query.txt]
+ * sanitizeProjection
+ * useBigInt64
+ * defaults: iffalse, skip applying default values to the returned document(s).
+   Defaults to true.
+
+The following options are only for all
+operationsexceptupdateOne(),updateMany(),deleteOne(), anddeleteMany():
+
+ * maxTimeMS
+   [https://www.mongodb.com/docs/manual/reference/operator/meta/maxTimeMS/]
+
+The following options are
+forfind(),findOne(),findOneAndUpdate(),findOneAndDelete(),findOneAndReplace(),updateOne(),
+andreplaceOne():
+
+ * sort [https://www.mongodb.com/docs/manual/reference/method/cursor.sort/]
+
+The following options are forfindOneAndUpdate()andfindOneAndDelete()
+
+ * includeResultMetadata
+
+The following options are for all operations:
+
+ * strict [./mongoose-guide.txt]
+ * collation [https://www.mongodb.com/docs/manual/reference/collation/]
+ * session [https://www.mongodb.com/docs/manual/reference/server-sessions/]
+ * explain
+   [https://www.mongodb.com/docs/manual/reference/method/cursor.explain/]
+ * middleware [./mongoose-middleware.txt]: set tofalseto skip all user-defined
+   middleware, or{ pre: false }/{ post: false }to skip only pre or post hooks
+
+--------------------------------------------------------------------------------
+
+
+QUERY.PROTOTYPE.SETQUERY() [./mongoose-query.txt]
+
+PARAMETERS:
+
+ * new«object»query conditions
+
+RETURNS:
+
+ * «undefined,void»
+
+Sets the query conditions to the provided JSON object.
+
+EXAMPLE: [./mongoose-query.txt]
+
+const query = newQuery();
+query.find({ a: 1 })
+query.setQuery({ a: 2 });
+query.getQuery(); // { a: 2 }
+
+--------------------------------------------------------------------------------
+
+
+QUERY.PROTOTYPE.SETUPDATE() [./mongoose-query.txt]
+
+PARAMETERS:
+
+ * new«object»update operation
+ * [cloneUpdate=true]«boolean»iffalse, Mongoose will not clone the update
+
+RETURNS:
+
+ * «undefined,void»
+
+Sets the current update operation to new value.
+
+EXAMPLE: [./mongoose-query.txt]
+
+const query = newQuery();
+query.updateOne({}, { $set: { a: 5 } });
+query.setUpdate({ $set: { b: 6 } });
+query.getUpdate(); // { $set: { b: 6 } }
+
+--------------------------------------------------------------------------------
+
+
+QUERY.PROTOTYPE.SIZE() [./mongoose-query.txt]
+
+PARAMETERS:
+
+ * [path]«string»
+ * val«number»
+
+SEE:
+
+ * $size [https://www.mongodb.com/docs/manual/reference/operator/size/]
+
+Specifies a$sizequery condition.
+
+When called with one argument, the most recent path passed towhere()is used.
+
+EXAMPLE: [./mongoose-query.txt]
+
+const docs = awaitMyModel.where('tags').size(0).exec();
+assert(Array.isArray(docs));
+console.log('documents with 0 tags', docs);
+
+--------------------------------------------------------------------------------
+
+
+QUERY.PROTOTYPE.SKIP() [./mongoose-query.txt]
+
+PARAMETERS:
+
+ * val«number»
+
+SEE:
+
+ * cursor.skip
+   [https://www.mongodb.com/docs/manual/reference/method/cursor.skip/]
+
+Specifies the number of documents to skip.
+
+EXAMPLE: [./mongoose-query.txt]
+
+query.skip(100).limit(20);
+
+NOTE: [./mongoose-query.txt]
+
+Cannot be used withdistinct()
+
+--------------------------------------------------------------------------------
+
+
+QUERY.PROTOTYPE.SLICE() [./mongoose-query.txt]
+
+PARAMETERS:
+
+ * [path]«string»
+ * val«number|Array»number of elements to slice or array with number of elements
+   to skip and number of elements to slice
+
+RETURNS:
+
+ * «Query»this
+
+SEE:
+
+ * mongodb
+   [https://www.mongodb.com/docs/manual/tutorial/query-documents/#projection]
+ * $slice
+   [https://www.mongodb.com/docs/manual/reference/projection/slice/#prj._S_slice]
+
+Specifies a$sliceprojection for an array.
+
+EXAMPLE: [./mongoose-query.txt]
+
+query.slice('comments', 5); // Returns the first 5 comments
+query.slice('comments', -5); // Returns the last 5 comments
+query.slice('comments', [10, 5]); // Returns the first 5 comments after the 10-th
+query.where('comments').slice(5); // Returns the first 5 comments
+query.where('comments').slice([-10, 5]); // Returns the first 5 comments after the 10-th to last
+
+Note:If the absolute value of the number of elements to be sliced is greater
+than the number of elements in the array, all array elements will be returned.
+
+// Given `arr`: [1, 2, 3, 4, 5, 6, 7, 8, 9, 10]
+ query.slice('arr', 20); // Returns [1, 2, 3, 4, 5, 6, 7, 8, 9, 10]
+ query.slice('arr', -20); // Returns [1, 2, 3, 4, 5, 6, 7, 8, 9, 10]
+
+Note:If the number of elements to skip is positive and greater than the number
+of elements in the array, an empty array will be returned.
+
+// Given `arr`: [1, 2, 3, 4, 5, 6, 7, 8, 9, 10]
+ query.slice('arr', [20, 5]); // Returns []
+
+Note:If the number of elements to skip is negative and its absolute value is
+greater than the number of elements in the array, the starting position is the
+start of the array.
+
+// Given `arr`: [1, 2, 3, 4, 5, 6, 7, 8, 9, 10]
+ query.slice('arr', [-20, 5]); // Returns [1, 2, 3, 4, 5]
+
+--------------------------------------------------------------------------------
+
+
+QUERY.PROTOTYPE.SORT() [./mongoose-query.txt]
+
+PARAMETERS:
+
+ * arg«object|string|Array<Array<string|number>>»
+ * [options]«object»
+    * [options.override=false]«boolean»If true, replace existing sort options
+      witharg
+
+RETURNS:
+
+ * «Query»this
+
+SEE:
+
+ * cursor.sort
+   [https://www.mongodb.com/docs/manual/reference/method/cursor.sort/]
+
+Sets the sort order
+
+If an object is passed, values allowed areasc,desc,ascending,descending,1,
+and-1.
+
+If a string is passed, it must be a space delimited list of path names. The sort
+order of each path is ascending unless the path name is prefixed with-which will
+be treated as descending.
+
+EXAMPLE: [./mongoose-query.txt]
+
+// sort by "field" ascending and "test" descending
+query.sort({ field: 'asc', test: -1 });
+
+// equivalent
+query.sort('field -test');
+
+// also possible is to use a array with array key-value pairs
+query.sort([['field', 'asc']]);
+
+// run this query with no sort, ignoring the schema's `defaultSort`
+query.sort(null);
+
+NOTE: [./mongoose-query.txt]
+
+Cannot be used withdistinct()
+
+--------------------------------------------------------------------------------
+
+
+QUERY.PROTOTYPE.TAILABLE() [./mongoose-query.txt]
+
+PARAMETERS:
+
+ * bool«boolean»defaults to true
+ * [opts]«object»options to set
+    * [opts.awaitData]«boolean»false by default. Set to true to keep the cursor
+      open even if there's no data.
+
+    * [opts.maxAwaitTimeMS]«number»the maximum amount of time for the server to
+      wait on new documents to satisfy a tailable cursor query.
+      RequirestailableandawaitDatato be true
+
+SEE:
+
+ * tailable
+   [https://www.mongodb.com/docs/manual/tutorial/create-tailable-cursor/]
+
+Sets the tailable option (for use with capped collections).
+
+EXAMPLE: [./mongoose-query.txt]
+
+query.tailable(); // true
+query.tailable(true);
+query.tailable(false);
+
+// Set both `tailable` and `awaitData` options
+query.tailable({ awaitData: true });
+
+NOTE: [./mongoose-query.txt]
+
+Cannot be used withdistinct()
+
+--------------------------------------------------------------------------------
+
+
+QUERY.PROTOTYPE.THEN() [./mongoose-query.txt]
+
+PARAMETERS:
+
+ * [resolve]«Function»
+ * [reject]«Function»
+
+RETURNS:
+
+ * «Promise»
+
+Executes the query returning aPromisewhich will be resolved with either the
+doc(s) or rejected with the error.
+
+More aboutthen()in JavaScript
+[https://masteringjs.io/tutorials/fundamentals/then].
+
+--------------------------------------------------------------------------------
+
+
+QUERY.PROTOTYPE.TOCONSTRUCTOR() [./mongoose-query.txt]
+
+RETURNS:
+
+ * «Query»subclass-of-Query
+
+Converts this query to a customized, reusable query constructor with all
+arguments and options retained.
+
+EXAMPLE: [./mongoose-query.txt]
+
+// Create a query for adventure movies and read from the primary// node in the replica-set unless it is down, in which case we'll// read from a secondary node.const query = Movie.find({ tags: 'adventure' }).read('primaryPreferred');
+
+// create a custom Query constructor based off these settingsconstAdventure = query.toConstructor();
+
+// further narrow down our query results while still using the previous settingsawaitAdventure().where({ name: /^Life/ }).exec();
+
+// since Adventure is a stand-alone constructor we can also add our own// helper methods and getters without impacting global queriesAdventure.prototype.startsWith = function (prefix) {
+  this.where({ name: newRegExp('^' + prefix) })
+  returnthis;
+}
+Object.defineProperty(Adventure.prototype, 'highlyRated', {
+  get: function () {
+    this.where({ rating: { $gt: 4.5 }});
+    returnthis;
+  }
+})
+awaitAdventure().highlyRated.startsWith('Life').exec();
+
+--------------------------------------------------------------------------------
+
+
+QUERY.PROTOTYPE.TRANSFORM() [./mongoose-query.txt]
+
+PARAMETERS:
+
+ * fn«Function»function to run to transform the query result
+
+RETURNS:
+
+ * «Query»this
+
+Runs a functionfnand treats the return value offnas the new value for the query
+to resolve to.
+
+Any functions you pass totransform()will runafterany post hooks.
+
+EXAMPLE: [./mongoose-query.txt]
+
+const res = awaitMyModel.findOne().transform(res => {
+  // Sets a `loadedAt` property on the doc that tells you the time the// document was loaded.return res == null ?
+    res :
+    Object.assign(res, { loadedAt: newDate() });
+});
+
+--------------------------------------------------------------------------------
+
+
+QUERY.PROTOTYPE.UPDATEMANY() [./mongoose-query.txt]
+
+PARAMETERS:
+
+ * [filter]«object»
+ * [update]«object|Array»the update command. If array, this update will be
+   treated as an update pipeline and not casted.
+ * [options]«object»
+    * [options.cloneUpdate=true]«boolean»iffalse, Mongoose will not clone the
+      update before executing the query
+
+    * [options.multipleCastError]«boolean»by default, mongoose only returns the
+      first error that occurred in casting the query. Turn on this option to
+      aggregate all the cast errors.
+
+    * [options.strict]«boolean | 'throw'»overwrites the schema'sstrict mode
+      option [./mongoose-guide.txt]
+
+    * [options.upsert=false]«boolean»if true, and no documents found, insert a
+      new document
+
+    * [options.writeConcern=null]«object»sets thewrite concern
+      [https://www.mongodb.com/docs/manual/reference/write-concern/]for replica
+      sets. Overrides theschema-level write concern [./mongoose-guide.txt]
+
+    * [options.timestamps=null]«boolean»If set tofalseandschema-level timestamps
+      [./mongoose-guide.txt]are enabled, skip timestamps for this update. Does
+      nothing if schema-level timestamps are not set.
+
+    * [options.translateAliases=null]«boolean»If set totrue, translates any
+      schema-defined aliases infilter,projection,update, anddistinct. Throws an
+      error if there are any conflicts where both alias and raw property are
+      defined on the same object.
+
+    * [options.overwriteDiscriminatorKey=false]«boolean»Mongoose removes
+      discriminator key updates fromupdateby default,
+      setoverwriteDiscriminatorKeytotrueto allow updating the discriminator key
+
+    * [options.overwriteImmutable=false]«boolean»Mongoose removes updated
+      immutable properties fromupdateby default (excluding $setOnInsert).
+      SetoverwriteImmutabletotrueto allow updating immutable properties using
+      other update operators.
+
+    * [options.requireFilter=false]«boolean»If true, throws an error if the
+      filter is empty ({})
+
+RETURNS:
+
+ * «Query»this
+
+SEE:
+
+ * Model.updateMany [./mongoose-model.txt]
+ * Query docs [./mongoose-queries.txt]
+ * update
+   [https://www.mongodb.com/docs/manual/reference/method/db.collection.update/]
+ * UpdateResult
+   [https://mongodb.github.io/node-mongodb-native/7.0/interfaces/UpdateResult.html]
+ * MongoDB docs
+   [https://www.mongodb.com/docs/manual/reference/command/update/#update-command-output]
+
+Declare and/or execute this query as an updateMany() operation. MongoDB will
+updatealldocuments that matchfilter(as opposed to just the first one).
+
+NoteupdateMany willnotfire update middleware.
+Usepre('updateMany')andpost('updateMany')instead.
+
+EXAMPLE: [./mongoose-query.txt]
+
+const res = awaitPerson.updateMany({ name: /Stark$/ }, { isDeleted: true });
+res.n; // Number of documents matched
+res.nModified; // Number of documents modified// Other supported syntaxesawaitPerson.find({ name: /Stark$/ }).updateMany({ isDeleted: true }); // Using chaining syntaxawaitPerson.find().updateMany({ isDeleted: true }); // Set `isDeleted` on _all_ Person documents
+
+This function triggers the following middleware.
+
+ * updateMany()
+
+--------------------------------------------------------------------------------
+
+
+QUERY.PROTOTYPE.UPDATEONE() [./mongoose-query.txt]
+
+PARAMETERS:
+
+ * [filter]«object»
+ * [update]«object|Array»the update command. If array, this update will be
+   treated as an update pipeline and not casted.
+ * [options]«object»
+    * [options.cloneUpdate=true]«boolean»iffalse, Mongoose will not clone the
+      update before executing the query
+
+    * [options.multipleCastError]«boolean»by default, mongoose only returns the
+      first error that occurred in casting the query. Turn on this option to
+      aggregate all the cast errors.
+
+    * [options.strict]«boolean | 'throw'»overwrites the schema'sstrict mode
+      option [./mongoose-guide.txt]
+
+    * [options.upsert=false]«boolean»if true, and no documents found, insert a
+      new document
+
+    * [options.writeConcern=null]«object»sets thewrite concern
+      [https://www.mongodb.com/docs/manual/reference/write-concern/]for replica
+      sets. Overrides theschema-level write concern [./mongoose-guide.txt]
+
+    * [options.timestamps=null]«boolean»If set tofalseandschema-level timestamps
+      [./mongoose-guide.txt]are enabled, skip timestamps for this update. Note
+      that this allows you to overwrite timestamps. Does nothing if schema-level
+      timestamps are not set.
+
+    * [options.translateAliases=null]«boolean»If set totrue, translates any
+      schema-defined aliases infilter,projection,update, anddistinct. Throws an
+      error if there are any conflicts where both alias and raw property are
+      defined on the same object.
+
+    * [options.overwriteDiscriminatorKey=false]«boolean»Mongoose removes
+      discriminator key updates fromupdateby default,
+      setoverwriteDiscriminatorKeytotrueto allow updating the discriminator key
+
+    * [options.overwriteImmutable=false]«boolean»Mongoose removes updated
+      immutable properties fromupdateby default (excluding $setOnInsert).
+      SetoverwriteImmutabletotrueto allow updating immutable properties using
+      other update operators.
+
+    * [options.requireFilter=false]«boolean»If true, throws an error if the
+      filter is empty ({})
+
+RETURNS:
+
+ * «Query»this
+
+SEE:
+
+ * Model.updateOne [./mongoose-model.txt]
+ * Query docs [./mongoose-queries.txt]
+ * update
+   [https://www.mongodb.com/docs/manual/reference/method/db.collection.update/]
+ * UpdateResult
+   [https://mongodb.github.io/node-mongodb-native/7.0/interfaces/UpdateResult.html]
+ * MongoDB docs
+   [https://www.mongodb.com/docs/manual/reference/command/update/#update-command-output]
+
+Declare and/or execute this query as an updateOne() operation. MongoDB will
+updateonlythe first document that matchesfilter.
+
+ * UsereplaceOne()if you want to overwrite an entire document rather than
+   usingatomic operators
+   [https://www.mongodb.com/docs/manual/tutorial/model-data-for-atomic-operations/#pattern]like$set.
+
+NoteupdateOne willnotfire update middleware.
+Usepre('updateOne')andpost('updateOne')instead.
+
+EXAMPLE: [./mongoose-query.txt]
+
+const res = awaitPerson.updateOne({ name: 'Jean-Luc Picard' }, { ship: 'USS Enterprise' });
+res.acknowledged; // Indicates if this write result was acknowledged. If not, then all other members of this result will be undefined.
+res.matchedCount; // Number of documents that matched the filter
+res.modifiedCount; // Number of documents that were modified
+res.upsertedCount; // Number of documents that were upserted
+res.upsertedId; // Identifier of the inserted document (if an upsert took place)// Other supported syntaxesawaitPerson.findOne({ name: 'Jean-Luc Picard' }).updateOne({ ship: 'USS Enterprise' }); // Using chaining syntaxawaitPerson.updateOne({ ship: 'USS Enterprise' }); // Updates first doc's `ship` property
+
+This function triggers the following middleware.
+
+ * updateOne()
+
+--------------------------------------------------------------------------------
+
+
+QUERY.PROTOTYPE.W() [./mongoose-query.txt]
+
+PARAMETERS:
+
+ * val«string|number»0 for fire-and-forget, 1 for acknowledged by one server,
+   'majority' for majority of the replica set, orany of the more advanced
+   options
+   [https://www.mongodb.com/docs/manual/reference/write-concern/#w-option].
+
+RETURNS:
+
+ * «Query»this
+
+SEE:
+
+ * mongodb
+   [https://www.mongodb.com/docs/manual/reference/write-concern/#w-option]
+
+Sets the specified number ofmongodservers, or tag set ofmongodservers, that must
+acknowledge this write before this write is considered successful. This option
+is only valid for operations that write to the database:
+
+ * deleteOne()
+ * deleteMany()
+ * findOneAndDelete()
+ * findOneAndReplace()
+ * findOneAndUpdate()
+ * updateOne()
+ * updateMany()
+
+Defaults to the schema'swriteConcern.woption [./mongoose-guide.txt]
+
+EXAMPLE: [./mongoose-query.txt]
+
+// The 'majority' option means the `deleteOne()` promise won't resolve// until the `deleteOne()` has propagated to the majority of the replica setawait mongoose.model('Person').
+  deleteOne({ name: 'Ned Stark' }).
+  w('majority');
+
+--------------------------------------------------------------------------------
+
+
+QUERY.PROTOTYPE.WHERE() [./mongoose-query.txt]
+
+PARAMETERS:
+
+ * [path]«string|object»
+ * [val]«any»
+
+RETURNS:
+
+ * «Query»this
+
+Specifies apathfor use with chaining.
+
+EXAMPLE: [./mongoose-query.txt]
+
+// instead of writing:User.find({age: {$gte: 21, $lte: 65}});
+
+// we can instead write:User.where('age').gte(21).lte(65);
+
+// passing query conditions is permittedUser.find().where({ name: 'vonderful' })
+
+// chainingUser
+.where('age').gte(21).lte(65)
+.where('name', /^vonderful/i)
+.where('friends').slice(10)
+.exec()
+
+--------------------------------------------------------------------------------
+
+
+QUERY.PROTOTYPE.WITHIN() [./mongoose-query.txt]
+
+RETURNS:
+
+ * «Query»this
+
+SEE:
+
+ * $polygon [https://www.mongodb.com/docs/manual/reference/operator/polygon/]
+ * $box [https://www.mongodb.com/docs/manual/reference/operator/box/]
+ * $geometry [https://www.mongodb.com/docs/manual/reference/operator/geometry/]
+ * $center [https://www.mongodb.com/docs/manual/reference/operator/center/]
+ * $centerSphere
+   [https://www.mongodb.com/docs/manual/reference/operator/centerSphere/]
+
+Defines a$withinor$geoWithinargument for geo-spatial queries.
+
+EXAMPLE: [./mongoose-query.txt]
+
+query.where(path).within().box()
+query.where(path).within().circle()
+query.where(path).within().geometry()
+
+query.where('loc').within({ center: [50,50], radius: 10, unique: true, spherical: true });
+query.where('loc').within({ box: [[40.73, -73.9], [40.7, -73.988]] });
+query.where('loc').within({ polygon: [[],[],[],[]] });
+
+query.where('loc').within([], [], []) // polygon
+query.where('loc').within([], []) // box
+query.where('loc').within({ type: 'LineString', coordinates: [...] }); // geometry
+
+MUSTbe used afterwhere().
+
+--------------------------------------------------------------------------------
+
+
+QUERY.PROTOTYPE.WRITECONCERN() [./mongoose-query.txt]
+
+PARAMETERS:
+
+ * writeConcern«object»the write concern value to set
+
+RETURNS:
+
+ * «Query»this
+
+SEE:
+
+ * WriteConcernSettings
+   [https://mongodb.github.io/node-mongodb-native/7.0/interfaces/WriteConcernSettings.html]
+
+Sets the 3 write concern parameters for this query:
+
+ * w: Sets the specified number ofmongodservers, or tag set ofmongodservers,
+   that must acknowledge this write before this write is considered successful.
+ * j: Boolean, set totrueto request acknowledgement that this operation has been
+   persisted to MongoDB's on-disk journal.
+ * wtimeout: Ifw > 1 [./mongoose-query.txt], the maximum amount of time to wait
+   for this write to propagate through the replica set before this operation
+   fails. The default is0, which means no timeout.
+
+This option is only valid for operations that write to the database:
+
+ * deleteOne()
+ * deleteMany()
+ * findOneAndDelete()
+ * findOneAndReplace()
+ * findOneAndUpdate()
+ * updateOne()
+ * updateMany()
+
+Defaults to the schema'swriteConcernoption [./mongoose-guide.txt]
+
+EXAMPLE: [./mongoose-query.txt]
+
+// The 'majority' option means the `deleteOne()` promise won't resolve// until the `deleteOne()` has propagated to the majority of the replica setawait mongoose.model('Person').
+  deleteOne({ name: 'Ned Stark' }).
+  writeConcern({ w: 'majority' });
+
+--------------------------------------------------------------------------------
+
+
+QUERY.PROTOTYPE.WTIMEOUT() [./mongoose-query.txt]
+
+PARAMETERS:
+
+ * ms«number»number of milliseconds to wait
+
+RETURNS:
+
+ * «Query»this
+
+SEE:
+
+ * mongodb
+   [https://www.mongodb.com/docs/manual/reference/write-concern/#wtimeout]
+
+Ifw > 1 [./mongoose-query.txt], the maximum amount of time to wait for this
+write to propagate through the replica set before this operation fails. The
+default is0, which means no timeout.
+
+This option is only valid for operations that write to the database:
+
+ * deleteOne()
+ * deleteMany()
+ * findOneAndDelete()
+ * findOneAndReplace()
+ * findOneAndUpdate()
+ * updateOne()
+ * updateMany()
+
+Defaults to the schema'swriteConcern.wtimeoutoption [./mongoose-guide.txt]
+
+EXAMPLE: [./mongoose-query.txt]
+
+// The `deleteOne()` promise won't resolve until this `deleteOne()` has// propagated to at least `w = 2` members of the replica set. If it takes// longer than 1 second, this `deleteOne()` will fail.await mongoose.model('Person').
+  deleteOne({ name: 'Ned Stark' }).
+  w(2).
+  wtimeout(1000);
+
+--------------------------------------------------------------------------------
+
+
+QUERY.PROTOTYPE[SYMBOL.ASYNCITERATOR]() [./mongoose-query.txt]
+
+Returns an asyncIterator for use withfor/await/ofloops
+[https://thecodebarbarian.com/getting-started-with-async-iterators-in-node-js]This
+functiononlyworks forfind()queries. You do not need to call this function
+explicitly, the JavaScript runtime will call it for you.
+
+EXAMPLE: [./mongoose-query.txt]
+
+forawait (const doc ofModel.aggregate([{ $sort: { name: 1 } }])) {
+  console.log(doc.name);
+}
+
+--------------------------------------------------------------------------------
+
+
+QUERY.PROTOTYPE[SYMBOL.TOSTRINGTAG]() [./mongoose-query.txt]
+
+RETURNS:
+
+ * «string»
+
+Returns a string representation of this query.
+
+More abouttoString()in JavaScript
+[https://masteringjs.io/tutorials/fundamentals/tostring].
+
+EXAMPLE: [./mongoose-query.txt]
+
+const q = Model.find();
+console.log(q); // Prints "Query { find }"
+
+--------------------------------------------------------------------------------
+
+
+CANMERGE() [./mongoose-query.txt]
+
+Determine if we can merge the given value as a query filter. Override for
+mquery.canMerge() to allow null

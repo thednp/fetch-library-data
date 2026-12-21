@@ -1,0 +1,981 @@
+Was this page helpful?
+
+
+ * Get Started
+   * TS for the New Programmer [./typescript-typescript-from-scratch.txt]
+   * TypeScript for JS Programmers [./typescript-typescript-in-5-minutes.txt]
+   * TS for Java/C# Programmers [./typescript-typescript-in-5-minutes-oop.txt]
+   * TS for Functional Programmers
+     [./typescript-typescript-in-5-minutes-func.txt]
+   * TypeScript Tooling in 5 minutes
+     [./typescript-typescript-tooling-in-5-minutes.txt]
+ * Handbook
+   * The TypeScript Handbook [./typescript-intro.txt]
+   * The Basics [./typescript-basic-types.txt]
+   * Everyday Types [./typescript-everyday-types.txt]
+   * Narrowing [./typescript-narrowing.txt]
+   * More on Functions [./typescript-functions.txt]
+   * Object Types [./typescript-objects.txt]
+   * Type Manipulation
+     * Creating Types from Types [./typescript-types-from-types.txt]
+     * Generics [./typescript-generics.txt]
+     * Keyof Type Operator [./typescript-keyof-types.txt]
+     * Typeof Type Operator [./typescript-typeof-types.txt]
+     * Indexed Access Types [./typescript-indexed-access-types.txt]
+     * Conditional Types [./typescript-conditional-types.txt]
+     * Mapped Types [./typescript-mapped-types.txt]
+     * Template Literal Types [./typescript-template-literal-types.txt]
+   * Classes [./typescript-classes.txt]
+   * Modules [./typescript-modules.txt]
+ * Reference
+   * Utility Types [./typescript-utility-types.txt]
+   * Cheat Sheets [./typescript-cheatsheets.txt]
+   * Decorators [./typescript-decorators.txt]
+   * Declaration Merging [./typescript-declaration-merging.txt]
+   * Enums [./typescript-enums.txt]
+   * Iterators and Generators [./typescript-iterators-and-generators.txt]
+   * JSX [./typescript-jsx.txt]
+   * Mixins [./typescript-mixins.txt]
+   * Namespaces [./typescript-namespaces.txt]
+   * Namespaces and Modules [./typescript-namespaces-and-modules.txt]
+   * Symbols [./typescript-symbols.txt]
+   * Triple-Slash Directives [./typescript-triple-slash-directives.txt]
+   * Type Compatibility [./typescript-type-compatibility.txt]
+   * Type Inference [./typescript-type-inference.txt]
+   * Variable Declaration [./typescript-variable-declarations.txt]
+ * Modules Reference
+   * Introduction [./typescript-introduction.txt]
+   * Theory [./typescript-theory.txt]
+   * Guides
+     * Choosing Compiler Options [./typescript-choosing-compiler-options.txt]
+   * Reference [./typescript-reference.txt]
+   * Appendices
+     * ESM/CJS Interoperability [./typescript-esm-cjs-interop.txt]
+ * Tutorials
+   * ASP.NET Core [./typescript-asp-net-core.txt]
+   * Gulp [./typescript-gulp.txt]
+   * DOM Manipulation [./typescript-dom-manipulation.txt]
+   * Migrating from JavaScript [./typescript-migrating-from-javascript.txt]
+   * Using Babel with TypeScript [./typescript-babel-with-typescript.txt]
+ * What's New
+   * TypeScript 6.0
+     [https://www.typescriptlang.org/docs/handbook/release-notes/typescript-6-0.html]
+   * TypeScript 5.9
+     [https://www.typescriptlang.org/docs/handbook/release-notes/typescript-5-9.html]
+   * TypeScript 5.8
+     [https://www.typescriptlang.org/docs/handbook/release-notes/typescript-5-8.html]
+   * TypeScript 5.7
+     [https://www.typescriptlang.org/docs/handbook/release-notes/typescript-5-7.html]
+   * TypeScript 5.6
+     [https://www.typescriptlang.org/docs/handbook/release-notes/typescript-5-6.html]
+   * TypeScript 5.5
+     [https://www.typescriptlang.org/docs/handbook/release-notes/typescript-5-5.html]
+   * TypeScript 5.4
+     [https://www.typescriptlang.org/docs/handbook/release-notes/typescript-5-4.html]
+   * TypeScript 5.3
+     [https://www.typescriptlang.org/docs/handbook/release-notes/typescript-5-3.html]
+   * TypeScript 5.2
+     [https://www.typescriptlang.org/docs/handbook/release-notes/typescript-5-2.html]
+   * TypeScript 5.1
+     [https://www.typescriptlang.org/docs/handbook/release-notes/typescript-5-1.html]
+   * TypeScript 5.0
+     [https://www.typescriptlang.org/docs/handbook/release-notes/typescript-5-0.html]
+   * TypeScript 4.9
+     [https://www.typescriptlang.org/docs/handbook/release-notes/typescript-4-9.html]
+   * TypeScript 4.8
+     [https://www.typescriptlang.org/docs/handbook/release-notes/typescript-4-8.html]
+   * TypeScript 4.7
+     [https://www.typescriptlang.org/docs/handbook/release-notes/typescript-4-7.html]
+   * TypeScript 4.6
+     [https://www.typescriptlang.org/docs/handbook/release-notes/typescript-4-6.html]
+   * TypeScript 4.5
+     [https://www.typescriptlang.org/docs/handbook/release-notes/typescript-4-5.html]
+   * TypeScript 4.4
+     [https://www.typescriptlang.org/docs/handbook/release-notes/typescript-4-4.html]
+   * TypeScript 4.3
+     [https://www.typescriptlang.org/docs/handbook/release-notes/typescript-4-3.html]
+   * TypeScript 4.2
+     [https://www.typescriptlang.org/docs/handbook/release-notes/typescript-4-2.html]
+   * TypeScript 4.1
+     [https://www.typescriptlang.org/docs/handbook/release-notes/typescript-4-1.html]
+   * TypeScript 4.0
+     [https://www.typescriptlang.org/docs/handbook/release-notes/typescript-4-0.html]
+   * TypeScript 3.9
+     [https://www.typescriptlang.org/docs/handbook/release-notes/typescript-3-9.html]
+   * TypeScript 3.8
+     [https://www.typescriptlang.org/docs/handbook/release-notes/typescript-3-8.html]
+   * TypeScript 3.7
+     [https://www.typescriptlang.org/docs/handbook/release-notes/typescript-3-7.html]
+   * TypeScript 3.6
+     [https://www.typescriptlang.org/docs/handbook/release-notes/typescript-3-6.html]
+   * TypeScript 3.5
+     [https://www.typescriptlang.org/docs/handbook/release-notes/typescript-3-5.html]
+   * TypeScript 3.4
+     [https://www.typescriptlang.org/docs/handbook/release-notes/typescript-3-4.html]
+   * TypeScript 3.3
+     [https://www.typescriptlang.org/docs/handbook/release-notes/typescript-3-3.html]
+   * TypeScript 3.2
+     [https://www.typescriptlang.org/docs/handbook/release-notes/typescript-3-2.html]
+   * TypeScript 3.1
+     [https://www.typescriptlang.org/docs/handbook/release-notes/typescript-3-1.html]
+   * TypeScript 3.0
+     [https://www.typescriptlang.org/docs/handbook/release-notes/typescript-3-0.html]
+   * TypeScript 2.9
+     [https://www.typescriptlang.org/docs/handbook/release-notes/typescript-2-9.html]
+   * TypeScript 2.8
+     [https://www.typescriptlang.org/docs/handbook/release-notes/typescript-2-8.html]
+   * TypeScript 2.7
+     [https://www.typescriptlang.org/docs/handbook/release-notes/typescript-2-7.html]
+   * TypeScript 2.6
+     [https://www.typescriptlang.org/docs/handbook/release-notes/typescript-2-6.html]
+   * TypeScript 2.5
+     [https://www.typescriptlang.org/docs/handbook/release-notes/typescript-2-5.html]
+   * TypeScript 2.4
+     [https://www.typescriptlang.org/docs/handbook/release-notes/typescript-2-4.html]
+   * TypeScript 2.3
+     [https://www.typescriptlang.org/docs/handbook/release-notes/typescript-2-3.html]
+   * TypeScript 2.2
+     [https://www.typescriptlang.org/docs/handbook/release-notes/typescript-2-2.html]
+   * TypeScript 2.1
+     [https://www.typescriptlang.org/docs/handbook/release-notes/typescript-2-1.html]
+   * TypeScript 2.0
+     [https://www.typescriptlang.org/docs/handbook/release-notes/typescript-2-0.html]
+   * TypeScript 1.8
+     [https://www.typescriptlang.org/docs/handbook/release-notes/typescript-1-8.html]
+   * TypeScript 1.7
+     [https://www.typescriptlang.org/docs/handbook/release-notes/typescript-1-7.html]
+   * TypeScript 1.6
+     [https://www.typescriptlang.org/docs/handbook/release-notes/typescript-1-6.html]
+   * TypeScript 1.5
+     [https://www.typescriptlang.org/docs/handbook/release-notes/typescript-1-5.html]
+   * TypeScript 1.4
+     [https://www.typescriptlang.org/docs/handbook/release-notes/typescript-1-4.html]
+   * TypeScript 1.3
+     [https://www.typescriptlang.org/docs/handbook/release-notes/typescript-1-3.html]
+   * TypeScript 1.1
+     [https://www.typescriptlang.org/docs/handbook/release-notes/typescript-1-1.html]
+ * Declaration Files
+   * Introduction [./typescript-introduction-2.txt]
+   * Declaration Reference [./typescript-by-example.txt]
+   * Library Structures [./typescript-library-structures.txt]
+   * .d.ts Templates
+     * Modules .d.ts [./typescript-module-d-ts.txt]
+     * Module: Plugin [./typescript-module-plugin-d-ts.txt]
+     * Module: Class [./typescript-module-class-d-ts.txt]
+     * Module: Function [./typescript-module-function-d-ts.txt]
+     * Global .d.ts [./typescript-global-d-ts.txt]
+     * Global: Modifying Module [./typescript-global-modifying-module-d-ts.txt]
+   * Do's and Don'ts [./typescript-do-s-and-don-ts.txt]
+   * Deep Dive [./typescript-deep-dive.txt]
+   * Publishing [./typescript-publishing.txt]
+   * Consumption [./typescript-consumption.txt]
+ * JavaScript
+   * JS Projects Utilizing TypeScript [./typescript-intro-to-js-ts.txt]
+   * Type Checking JavaScript Files
+     [./typescript-type-checking-javascript-files.txt]
+   * JSDoc Reference [./typescript-jsdoc-supported-types.txt]
+   * Creating .d.ts Files from .js files [./typescript-dts-from-js.txt]
+ * Project Configuration
+   * What is a tsconfig.json [./typescript-tsconfig-json.txt]
+   * Compiler Options in MSBuild [./typescript-compiler-options-in-msbuild.txt]
+   * TSConfig Reference [./typescript-tsconfig.txt]
+   * tsc CLI Options [./typescript-compiler-options.txt]
+   * Project References [./typescript-project-references.txt]
+   * Integrating with Build Tools
+     [./typescript-integrating-with-build-tools.txt]
+   * Configuring Watch [./typescript-configuring-watch.txt]
+   * Nightly Builds [./typescript-nightly-builds.txt]
+
+
+MIGRATING FROM JAVASCRIPT
+
+TypeScript doesn’t exist in a vacuum. It was built with the JavaScript ecosystem
+in mind, and a lot of JavaScript exists today. Converting a JavaScript codebase
+over to TypeScript is, while somewhat tedious, usually not challenging. In this
+tutorial, we’re going to look at how you might start out. We assume you’ve read
+enough of the handbook to write new TypeScript code.
+
+If you’re looking to convert a React project, we recommend looking at theReact
+Conversion Guide
+[https://github.com/Microsoft/TypeScript-React-Conversion-Guide#typescript-react-conversion-guide]first.
+
+
+./typescript-migrating-from-javascript.txtSETTING UP YOUR DIRECTORIES
+
+If you’re writing in plain JavaScript, it’s likely that you’re running your
+JavaScript directly, where your.jsfiles are in asrc,lib, ordistdirectory, and
+then run as desired.
+
+If that’s the case, the files that you’ve written are going to be used as inputs
+to TypeScript, and you’ll run the outputs it produces. During our JS to TS
+migration, we’ll need to separate our input files to prevent TypeScript from
+overwriting them. If your output files need to reside in a specific directory,
+then that will be your output directory.
+
+You might also be running some intermediate steps on your JavaScript, such as
+bundling or using another transpiler like Babel. In this case, you might already
+have a folder structure like this set up.
+
+From this point on, we’re going to assume that your directory is set up
+something like this:
+
+
+            
+
+                
+projectRoot
+                
+├── src
+                
+│   ├── file1.js
+                
+│   └── file2.js
+                
+├── built
+                
+└── tsconfig.json
+
+          
+
+If you have atestsfolder outside of yoursrcdirectory, you might have
+onetsconfig.jsoninsrc, and one intestsas well.
+
+
+./typescript-migrating-from-javascript.txtWRITING A CONFIGURATION FILE
+
+TypeScript uses a file calledtsconfig.jsonfor managing your project’s options,
+such as which files you want to include, and what sorts of checking you want to
+perform. Let’s create a bare-bones one for our project:
+
+
+            
+json
+            
+
+                
+{
+                
+"compilerOptions": {
+                
+"outDir": "./built",
+                
+"allowJs": true,
+                
+"target": "es5"
+                
+  },
+                
+"include": ["./src/**/*"]
+                
+}
+
+          
+
+Here we’re specifying a few things to TypeScript:
+
+ 1. Read in any files it understands in thesrcdirectory (withinclude
+    [./typescript-tsconfig.txt]).
+ 2. Accept JavaScript files as inputs (withallowJs [./typescript-tsconfig.txt]).
+ 3. Emit all of the output files inbuilt(withoutDir
+    [./typescript-tsconfig.txt]).
+ 4. Translate newer JavaScript constructs down to an older version like
+    ECMAScript 5 (usingtarget [./typescript-tsconfig.txt]).
+
+At this point, if you try runningtscat the root of your project, you should see
+output files in thebuiltdirectory. The layout of files inbuiltshould look
+identical to the layout ofsrc. You should now have TypeScript working with your
+project.
+
+
+./typescript-migrating-from-javascript.txtEARLY BENEFITS
+
+Even at this point you can get some great benefits from TypeScript understanding
+your project. If you open up an editor likeVS Code
+[https://code.visualstudio.com]orVisual Studio [https://visualstudio.com],
+you’ll see that you can often get some tooling support like completion. You can
+also catch certain bugs with options like:
+
+ * noImplicitReturns [./typescript-tsconfig.txt]which prevents you from
+   forgetting to return at the end of a function.
+ * noFallthroughCasesInSwitch [./typescript-tsconfig.txt]which is helpful if you
+   never want to forget abreakstatement betweencases in aswitchblock.
+
+TypeScript will also warn about unreachable code and labels, which you can
+disable withallowUnreachableCode [./typescript-tsconfig.txt]andallowUnusedLabels
+[./typescript-tsconfig.txt]respectively.
+
+
+./typescript-migrating-from-javascript.txtINTEGRATING WITH BUILD TOOLS
+
+You might have some more build steps in your pipeline. Perhaps you concatenate
+something to each of your files. Each build tool is different, but we’ll do our
+best to cover the gist of things.
+
+
+./typescript-migrating-from-javascript.txtGULP
+
+If you’re using Gulp in some fashion, we have a tutorial onusing Gulp
+[./typescript-gulp.txt]with TypeScript, and integrating with common build tools
+like Browserify, Babelify, and Uglify. You can read more there.
+
+
+./typescript-migrating-from-javascript.txtWEBPACK
+
+Webpack integration is pretty simple. You can usets-loader, a TypeScript loader,
+combined withsource-map-loaderfor easier debugging. Simply run
+
+
+            
+shell
+            
+
+                
+npm install ts-loader source-map-loader
+
+          
+
+and merge in options from the following into yourwebpack.config.jsfile:
+
+
+            
+js
+            
+
+                
+module.exports = {
+                
+entry:"./src/index.ts",
+                
+output: {
+                
+filename:"./dist/bundle.js",
+                
+  },
+                
+
+                
+// Enable sourcemaps for debugging webpack's output.
+                
+devtool:"source-map",
+                
+
+                
+resolve: {
+                
+// Add '.ts' and '.tsx' as resolvable extensions.
+                
+extensions: ["", ".webpack.js", ".web.js", ".ts", ".tsx", ".js"],
+                
+  },
+                
+
+                
+module: {
+                
+rules: [
+                
+// All files with a '.ts' or '.tsx' extension will be handled by 'ts-loader'.
+                
+      { test: /\.tsx?$/, loader:"ts-loader" },
+                
+
+                
+// All output '.js' files will have any sourcemaps re-processed by 'source-map-loader'.
+                
+      { test: /\.js$/, loader:"source-map-loader" },
+                
+    ],
+                
+  },
+                
+
+                
+// Other options...
+                
+};
+
+          
+
+It’s important to note that ts-loader will need to run before any other loader
+that deals with.jsfiles.
+
+You can see an example of using Webpack in ourtutorial on React and Webpack
+[https://www.typescriptlang.org/docs/handbook/react-&-webpack.html].
+
+
+./typescript-migrating-from-javascript.txtMOVING TO TYPESCRIPT FILES
+
+At this point, you’re probably ready to start using TypeScript files. The first
+step is to rename one of your.jsfiles to.ts. If your file uses JSX, you’ll need
+to rename it to.tsx.
+
+Finished with that step? Great! You’ve successfully migrated a file from
+JavaScript to TypeScript!
+
+Of course, that might not feel right. If you open that file in an editor with
+TypeScript support (or if you runtsc --pretty), you might see red squiggles on
+certain lines. You should think of these the same way you’d think of red
+squiggles in an editor like Microsoft Word. TypeScript will still translate your
+code, just like Word will still let you print your documents.
+
+If that sounds too lax for you, you can tighten that behavior up. If, for
+instance, youdon’twant TypeScript to compile to JavaScript in the face of
+errors, you can use thenoEmitOnError [./typescript-tsconfig.txt]option. In that
+sense, TypeScript has a dial on its strictness, and you can turn that knob up as
+high as you want.
+
+If you plan on using the stricter settings that are available, it’s best to turn
+them on now (seeGetting Stricter Checks
+[./typescript-migrating-from-javascript.txt]below). For instance, if you never
+want TypeScript to silently inferanyfor a type without you explicitly saying so,
+you can usenoImplicitAny [./typescript-tsconfig.txt]before you start modifying
+your files. While it might feel somewhat overwhelming, the long-term gains
+become apparent much more quickly.
+
+
+./typescript-migrating-from-javascript.txtWEEDING OUT ERRORS
+
+Like we mentioned, it’s not unexpected to get error messages after conversion.
+The important thing is to actually go one by one through these and decide how to
+deal with the errors. Often these will be legitimate bugs, but sometimes you’ll
+have to explain what you’re trying to do a little better to TypeScript.
+
+./typescript-migrating-from-javascript.txtIMPORTING FROM MODULES
+
+You might start out getting a bunch of errors likeCannot find name 'require'.,
+andCannot find name 'define'.. In these cases, it’s likely that you’re using
+modules. While you can just convince TypeScript that these exist by writing out
+
+
+            
+ts
+            
+
+                
+// For Node/CommonJS
+                
+declarefunctionrequire(path: string): any;
+
+          
+
+or
+
+
+            
+ts
+            
+
+                
+// For RequireJS/AMD
+                
+declarefunctiondefine(...args: any[]): any;
+
+          
+
+it’s better to get rid of those calls and use TypeScript syntax for imports.
+
+First, you’ll need to enable some module system by setting TypeScript’smodule
+[./typescript-tsconfig.txt]option. Valid options arecommonjs,amd,system, andumd.
+
+If you had the following Node/CommonJS code:
+
+
+            
+js
+            
+
+                
+varfoo = require("foo");
+                
+
+                
+foo.doStuff();
+
+          
+
+or the following RequireJS/AMD code:
+
+
+            
+js
+            
+
+                
+define(["foo"], function (foo) {
+                
+foo.doStuff();
+                
+});
+
+          
+
+then you would write the following TypeScript code:
+
+
+            
+ts
+            
+
+                
+importfoo = require("foo");
+                
+
+                
+foo.doStuff();
+
+          
+
+./typescript-migrating-from-javascript.txtGETTING DECLARATION FILES
+
+If you started converting over to TypeScript imports, you’ll probably run into
+errors likeCannot find module 'foo'.. The issue here is that you likely don’t
+havedeclaration filesto describe your library. Luckily this is pretty easy. If
+TypeScript complains about a package likelodash, you can just write
+
+
+            
+shell
+            
+
+                
+npm install -S @types/lodash
+
+          
+
+If you’re using a module option other thancommonjs, you’ll need to set
+yourmoduleResolution [./typescript-tsconfig.txt]option tonode.
+
+After that, you’ll be able to import lodash with no issues, and get accurate
+completions.
+
+./typescript-migrating-from-javascript.txtEXPORTING FROM MODULES
+
+Typically, exporting from a module involves adding properties to a value
+likeexportsormodule.exports. TypeScript allows you to use top-level export
+statements. For instance, if you exported a function like so:
+
+
+            
+js
+            
+
+                
+module.exports.feedPets = function (pets) {
+                
+// ...
+                
+};
+
+          
+
+you could write that out as the following:
+
+
+            
+ts
+            
+
+                
+exportfunctionfeedPets(pets) {
+                
+// ...
+                
+}
+
+          
+
+Sometimes you’ll entirely overwrite the exports object. This is a common pattern
+people use to make their modules immediately callable like in this snippet:
+
+
+            
+js
+            
+
+                
+varexpress = require("express");
+                
+varapp = express();
+
+          
+
+You might have previously written that like so:
+
+
+            
+js
+            
+
+                
+functionfoo() {
+                
+// ...
+                
+}
+                
+module.exports = foo;
+
+          
+
+In TypeScript, you can model this with theexport =construct.
+
+
+            
+ts
+            
+
+                
+functionfoo() {
+                
+// ...
+                
+}
+                
+export = foo;
+
+          
+
+./typescript-migrating-from-javascript.txtTOO MANY/TOO FEW ARGUMENTS
+
+You’ll sometimes find yourself calling a function with too many/few arguments.
+Typically, this is a bug, but in some cases, you might have declared a function
+that uses theargumentsobject instead of writing out any parameters:
+
+
+            
+js
+            
+
+                
+functionmyCoolFunction() {
+                
+if (arguments.length == 2 && !Array.isArray(arguments[1])) {
+                
+varf = arguments[0];
+                
+vararr = arguments[1];
+                
+// ...
+                
+  }
+                
+// ...
+                
+}
+                
+
+                
+myCoolFunction(
+                
+function (x) {
+                
+console.log(x);
+                
+  },
+                
+  [1, 2, 3, 4]
+                
+);
+                
+myCoolFunction(
+                
+function (x) {
+                
+console.log(x);
+                
+  },
+                
+1,
+                
+2,
+                
+3,
+                
+4
+                
+);
+
+          
+
+In this case, we need to use TypeScript to tell any of our callers about the
+waysmyCoolFunctioncan be called using function overloads.
+
+
+            
+ts
+            
+
+                
+functionmyCoolFunction(f: (x: number) =>void, nums: number[]): void;
+                
+functionmyCoolFunction(f: (x: number) =>void, ...nums: number[]): void;
+                
+functionmyCoolFunction() {
+                
+if (arguments.length == 2 && !Array.isArray(arguments[1])) {
+                
+varf = arguments[0];
+                
+vararr = arguments[1];
+                
+// ...
+                
+  }
+                
+// ...
+                
+}
+
+          
+
+We added two overload signatures tomyCoolFunction. The first checks states
+thatmyCoolFunctiontakes a function (which takes anumber), and then a list
+ofnumbers. The second one says that it will take a function as well, and then
+uses a rest parameter (...nums) to state that any number of arguments after that
+need to benumbers.
+
+./typescript-migrating-from-javascript.txtSEQUENTIALLY ADDED PROPERTIES
+
+Some people find it more aesthetically pleasing to create an object and add
+properties immediately after like so:
+
+
+            
+js
+            
+
+                
+varoptions = {};
+                
+options.color = "red";
+                
+options.volume = 11;
+
+          
+
+TypeScript will say that you can’t assign tocolorandvolumebecause it first
+figured out the type ofoptionsas{}which doesn’t have any properties. If you
+instead moved the declarations into the object literal themselves, you’d get no
+errors:
+
+
+            
+ts
+            
+
+                
+letoptions = {
+                
+color:"red",
+                
+volume:11,
+                
+};
+
+          
+
+You could also define the type ofoptionsand add a type assertion on the object
+literal.
+
+
+            
+ts
+            
+
+                
+interfaceOptions {
+                
+color: string;
+                
+volume: number;
+                
+}
+                
+
+                
+letoptions = {} asOptions;
+                
+options.color = "red";
+                
+options.volume = 11;
+
+          
+
+Alternatively, you can just sayoptionshas the typeanywhich is the easiest thing
+to do, but which will benefit you the least.
+
+./typescript-migrating-from-javascript.txtANY,OBJECT, AND{}
+
+You might be tempted to useObjector{}to say that a value can have any property
+on it becauseObjectis, for most purposes, the most general type. Howeveranyis
+actually the type you want to usein those situations, since it’s the
+mostflexibletype.
+
+For instance, if you have something that’s typed asObjectyou won’t be able to
+call methods liketoLowerCase()on it. Being more general usually means you can do
+less with a type, butanyis special in that it is the most general type while
+still allowing you to do anything with it. That means you can call it, construct
+it, access properties on it, etc. Keep in mind though, whenever you useany, you
+lose out on most of the error checking and editor support that TypeScript gives
+you.
+
+If a decision ever comes down toObjectand{}, you should prefer{}. While they are
+mostly the same, technically{}is a more general type thanObjectin certain
+esoteric cases.
+
+
+./typescript-migrating-from-javascript.txtGETTING STRICTER CHECKS
+
+TypeScript comes with certain checks to give you more safety and analysis of
+your program. Once you’ve converted your codebase to TypeScript, you can start
+enabling these checks for greater safety.
+
+./typescript-migrating-from-javascript.txtNO IMPLICITANY
+
+There are certain cases where TypeScript can’t figure out what certain types
+should be. To be as lenient as possible, it will decide to use the typeanyin its
+place. While this is great for migration, usinganymeans that you’re not getting
+any type safety, and you won’t get the same tooling support you’d get elsewhere.
+You can tell TypeScript to flag these locations down and give an error with
+thenoImplicitAny [./typescript-tsconfig.txt]option.
+
+./typescript-migrating-from-javascript.txtSTRICTNULL&UNDEFINEDCHECKS
+
+By default, TypeScript assumes thatnullandundefinedare in the domain of every
+type. That means anything declared with the typenumbercould benullorundefined.
+Sincenullandundefinedare such a frequent source of bugs in JavaScript and
+TypeScript, TypeScript has thestrictNullChecks [./typescript-tsconfig.txt]option
+to spare you the stress of worrying about these issues.
+
+WhenstrictNullChecks [./typescript-tsconfig.txt]is enabled,nullandundefinedget
+their own types callednullandundefinedrespectively. Whenever anything
+ispossiblynull, you can use a union type with the original type. So for
+instance, if something could be anumberornull, you’d write the type out asnumber
+| null.
+
+If you ever have a value that TypeScript thinks is possiblynull/undefined, but
+you know better, you can use the postfix!operator to tell it otherwise.
+
+
+            
+ts
+            
+
+                
+declarevarfoo: string[] | null;
+                
+
+                
+foo.length; // error - 'foo' is possibly 'null'
+                
+
+                
+foo!.length; // okay - 'foo!' just has type 'string[]'
+
+          
+
+As a heads up, when usingstrictNullChecks [./typescript-tsconfig.txt], your
+dependencies may need to be updated to usestrictNullChecks
+[./typescript-tsconfig.txt]as well.
+
+./typescript-migrating-from-javascript.txtNO IMPLICITANYFORTHIS
+
+When you use thethiskeyword outside of classes, it has the typeanyby default.
+For instance, imagine aPointclass, and imagine a function that we wish to add as
+a method:
+
+
+            
+ts
+            
+
+                
+classPoint {
+                
+constructor(publicx, publicy) {}
+                
+getDistance(p: Point) {
+                
+letdx = p.x - this.x;
+                
+letdy = p.y - this.y;
+                
+returnMath.sqrt(dx ** 2 + dy ** 2);
+                
+  }
+                
+}
+                
+// ...
+                
+
+                
+// Reopen the interface.
+                
+interfacePoint {
+                
+distanceFromOrigin(): number;
+                
+}
+                
+Point.prototype.distanceFromOrigin = function () {
+                
+returnthis.getDistance({ x:0, y:0 });
+                
+};
+
+          
+
+This has the same problems we mentioned above - we could easily have
+misspelledgetDistanceand not gotten an error. For this reason, TypeScript has
+thenoImplicitThis [./typescript-tsconfig.txt]option. When that option is set,
+TypeScript will issue an error whenthisis used without an explicit (or inferred)
+type. The fix is to use athis-parameter to give an explicit type in the
+interface or in the function itself:
+
+
+            
+ts
+            
+
+                
+Point.prototype.distanceFromOrigin = function (this: Point) {
+                
+returnthis.getDistance({ x:0, y:0 });
+                
+};
+
+          
+
+
+ON THIS PAGE
+
+ * Setting up your Directories [./typescript-migrating-from-javascript.txt]
+ * Writing a Configuration File [./typescript-migrating-from-javascript.txt]
+ * Early Benefits [./typescript-migrating-from-javascript.txt]
+ * Integrating with Build Tools [./typescript-migrating-from-javascript.txt]
+   * Gulp [./typescript-migrating-from-javascript.txt]
+   * Webpack [./typescript-migrating-from-javascript.txt]
+ * Moving to TypeScript Files [./typescript-migrating-from-javascript.txt]
+   * Weeding out Errors [./typescript-migrating-from-javascript.txt]
+   * Getting Stricter Checks [./typescript-migrating-from-javascript.txt]
+
+
+IS THIS PAGE HELPFUL?
+
+YesNo
+
+The TypeScript docs are an open source project. Help us improve these pagesby
+sending a Pull Request
+[https://github.com/microsoft/TypeScript-Website/blob/v2/packages/documentation/copy/en/tutorials/Migrating
+from JavaScript.md]❤
+
+
+Contributors to this page:
+
+DR
+OT
+TA
+MG
+MF
+19+

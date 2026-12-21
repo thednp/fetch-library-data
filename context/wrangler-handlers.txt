@@ -1,0 +1,46 @@
+1. Home [./wrangler-index.txt]
+ 2. /Workers [./wrangler-workers.txt]
+ 3. /Runtime APIs [./wrangler-runtime-apis.txt]
+ 4. /Handlers
+
+
+HANDLERS
+
+Last updatedApr 23, 2026Copy as MarkdownView as Markdown [index.md]Agent setup
+[./wrangler-agent-setup.txt]
+OverviewHandlers in Python Workers
+
+
+Handlers are methods on Workers that can receive and process external inputs,
+and can be invoked from outside your Worker. For example, thefetch()handler
+receives an HTTP request, and can return a response:
+
+export default {	async fetch(request, env, ctx) {		return new Response('Hello World!');	},};
+
+The following handlers are available within Workers:
+
+ * Alarm Handler [./wrangler-alarms.txt]
+ * Connect handler [./wrangler-connect.txt]
+ * Email Handler [./wrangler-email-handler.txt]
+ * Fetch Handler [./wrangler-fetch-2.txt]
+ * Queue Handler [./wrangler-javascript-apis.txt]
+ * Scheduled Handler [./wrangler-scheduled.txt]
+ * Tail Handler [./wrangler-tail.txt]
+
+
+HANDLERS IN PYTHON WORKERS
+
+./wrangler-handlers.txt
+
+When youwrite Workers in Python [./wrangler-python.txt], handlers are placed in
+a class namedDefaultthat extends theWorkerEntrypointclass
+[./wrangler-rpc-2.txt](which you can import from theworkersSDK module).
+
+PreviousFetch [./wrangler-fetch.txt]NextAlarm Handler ↗︎ [./wrangler-alarms.txt]
+
+Was this helpful?
+
+YesNo
+Edit page
+[https://github.com/cloudflare/cloudflare-docs/edit/production/src/content/docs/workers/runtime-apis/handlers/index.mdx]Report
+issue [https://github.com/cloudflare/cloudflare-docs/issues/new/choose]

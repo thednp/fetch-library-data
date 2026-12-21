@@ -1,0 +1,162 @@
+CACHE MIDDLEWARE ./hono-cache.txt
+
+The Cache middleware uses the Web Standards'Cache API
+[https://developer.mozilla.org/en-US/docs/Web/API/Cache].
+
+The Cache middleware currently supports Cloudflare Workers projects using custom
+domains and Deno projects usingDeno 1.26+
+[https://github.com/denoland/deno/releases/tag/v1.26.0]. Also available with
+Deno Deploy.
+
+Cloudflare Workers respects theCache-Controlheader and return cached responses.
+For details, refer toCache on Cloudflare Docs
+[https://developers.cloudflare.com/workers/runtime-apis/cache/]. Deno does not
+respect headers, so if you need to update the cache, you will need to implement
+your own mechanism.
+
+SeeUsage [./hono-cache.txt]below for instructions on each platform.
+
+
+IMPORT ./hono-cache.txt
+
+ts
+
+import { Hono } from 'hono'import { cache } from 'hono/cache'
+
+
+USAGE ./hono-cache.txt
+
+Cloudflare WorkersDeno
+ts
+
+app.get(  '*',  cache({    cacheName: 'my-app',    cacheControl: 'max-age=3600',  }))
+
+ts
+
+// Must use `wait: true` for the Deno runtimeapp.get(  '*',  cache({    cacheName: 'my-app',    cacheControl: 'max-age=3600',    wait: true,  }))
+
+
+CACHING AUTHENTICATED RESPONSES ./hono-cache.txt
+
+The cache is shared by all clients, and it stores any cacheable response,
+including one for a signed-in user. The middleware does not look at
+theCookieheader of the request. To keep per-user responses out of the shared
+cache:
+
+ * Registercache()after your authentication middleware, so unauthenticated
+   requests never reach it.
+ * SetCache-Control: private(orno-store) on per-user responses. The middleware
+   does not store them.
+ * Or use thevaryoption, for examplevary: 'Cookie', to cache a separate response
+   per cookie value.
+
+ts
+
+app.use('/api/*', auth)app.get(  '/api/*',  cache({    cacheName: 'my-app',    cacheControl: 'max-age=60',    vary: 'Cookie',  }))
+
+
+RETURNING 304 FOR CACHED RESPONSES ./hono-cache.txt
+
+A cache hit returns the stored response as it is. A request
+withIf-None-Matchgets a200with the full body, even if the ETag matches. To
+return304 Not Modifiedinstead, registerETag Middleware [./hono-etag.txt]before
+the Cache middleware.
+
+ts
+
+import { etag } from 'hono/etag'app.use(etag())app.get(  '*',  cache({    cacheName: 'my-app',    cacheControl: 'max-age=3600',  }))
+
+
+CACHING QUERY REQUESTS ./hono-cache.txt
+
+The Cache middleware also caches responses toQUERY
+[https://www.rfc-editor.org/rfc/rfc10008.html]requests. As required by RFC
+10008, the cache key for a QUERY request incorporates a digest of the request
+content and its representation metadata, so requests with different bodies are
+cached separately.
+
+QUERY requests with a body larger thanmaxQueryBodySize(64 KiB by default) bypass
+the cache.
+
+INFO
+
+To support this, cached entries are stored under an internal key of the
+form/.hono/cache?__hono_cache_key=...instead of the request URL itself. If you
+purge cache entries directly through the Cache API — for example,
+callingcaches.delete()with the original request URL — you will need to update
+that logic. This applies to all methods, including GET.
+
+
+OPTIONS ./hono-cache.txt
+
+
+REQUIREDCACHENAME:STRING|(C: CONTEXT) => STRING|PROMISE<STRING> ./hono-cache.txt
+
+The name of the cache. Can be used to store multiple caches with different
+identifiers.
+
+
+OPTIONALWAIT:BOOLEAN ./hono-cache.txt
+
+A boolean indicating if Hono should wait for the Promise of thecache.putfunction
+to resolve before continuing with the request.Required to be true for the Deno
+environment. The default isfalse.
+
+
+OPTIONALCACHECONTROL:STRING ./hono-cache.txt
+
+A string of directives for theCache-Controlheader. See theMDN docs
+[https://developer.mozilla.org/en-US/docs/Web/HTTP/Headers/Cache-Control]for
+more information. When this option is not provided, noCache-Controlheader is
+added to requests.
+
+
+OPTIONALVARY:STRING|STRING[] ./hono-cache.txt
+
+Sets theVaryheader in the response. If the original response header already
+contains aVaryheader, the values are merged, removing any duplicates. Setting
+this to*will result in an error. For more details on the Vary header and its
+implications for caching strategies, refer to theMDN docs
+[https://developer.mozilla.org/en-US/docs/Web/HTTP/Headers/Vary].
+
+
+OPTIONALKEYGENERATOR:(C: CONTEXT) => STRING | PROMISE<STRING> ./hono-cache.txt
+
+Generates keys for every request in thecacheNamestore. This can be used to cache
+data based on request parameters or context parameters. The default isc.req.url.
+For QUERY requests, the key additionally includes a digest of the request
+content and its representation metadata.
+
+
+OPTIONALMAXQUERYBODYSIZE:NUMBER ./hono-cache.txt
+
+The maximum QUERY request body size in bytes that can be cached. QUERY requests
+with a larger body bypass the cache. The default is65536(64 KiB).
+
+
+OPTIONALCACHEABLESTATUSCODES:NUMBER[] ./hono-cache.txt
+
+An array of status codes that should be cached. The default is[200]. Use this
+option to cache responses with specific status codes.
+
+ts
+
+app.get(  '*',  cache({    cacheName: 'my-app',    cacheControl: 'max-age=3600',    cacheableStatusCodes: [200, 404, 412],  }))
+
+
+OPTIONALONCACHENOTAVAILABLE:((REASON: STRING) => VOID | PROMISE<VOID>)|FALSE
+./hono-cache.txt
+
+A callback function orfalsethat controls the behavior when the Cache API is not
+available in the global scope, or when QUERY caching cannot use Web Crypto. The
+callback is invoked with the reason. By default, the reason is logged
+withconsole.log. You can provide a custom function to customize the behavior, or
+set it tofalseto suppress the log entirely.
+
+ts
+
+// Custom loggingapp.use(  cache({    cacheName: 'my-app-v1',    onCacheNotAvailable: () => {      console.log('Custom log: Cache API is not available.')    },  }))
+
+ts
+
+// Suppress loggingapp.use(  cache({    cacheName: 'my-app-v1',    onCacheNotAvailable: false,  }))

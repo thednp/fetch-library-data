@@ -1,0 +1,56 @@
+1. Home [./wrangler-index.txt]
+ 2. /Workers [./wrangler-workers.txt]
+ 3. / …
+    Runtime APIs [./wrangler-runtime-apis.txt]
+ 4. /Node.js compatibility [./wrangler-nodejs.txt]
+ 5. /tls
+
+
+TLS
+
+Last updatedApr 23, 2026Copy as MarkdownView as Markdown [index.md]Agent setup
+[./wrangler-agent-setup.txt]
+
+
+Note
+
+For compatibility dates of2026-08-04or later, Workers enables
+bothnodejs_compatandnodejs_compat_v2by default. These flags are not used for
+these compatibility dates. Existing projects do not need to remove them when
+updating their compatibility date. For earlier dates, addnodejs_compatto
+yourWrangler configuration file [./wrangler-configuration-8.txt]to opt in. For
+instructions to turn off Node.js compatibility, refer to theNode.js
+compatibility flag [./wrangler-compatibility-flags.txt].
+
+You can usenode:tls↗︎ [https://nodejs.org/api/tls.html]to create secure
+connections to external services usingTLS↗︎
+[https://developer.mozilla.org/en-US/docs/Web/Security/Transport_Layer_Security](Transport
+Layer Security).
+
+import { connect } from "node:tls";// ... in a request handler ...const connectionOptions = { key: env.KEY, cert: env.CERT };const socket = connect(url, connectionOptions, () => {	if (socket.authorized) {		console.log("Connection authorized");	}});socket.on("data", (data) => {	console.log(data);});socket.on("end", () => {	console.log("server ends connection");});
+
+The following APIs are available:
+
+ * connect↗︎ [https://nodejs.org/api/tls.html#tlsconnectoptions-callback]
+ * TLSSocket↗︎ [https://nodejs.org/api/tls.html#class-tlstlssocket]
+ * checkServerIdentity↗︎
+   [https://nodejs.org/api/tls.html#tlscheckserveridentityhostname-cert]
+ * createSecureContext↗︎
+   [https://nodejs.org/api/tls.html#tlscreatesecurecontextoptions]
+
+All other APIs, includingtls.Server↗︎
+[https://nodejs.org/api/tls.html#class-tlsserver]andtls.createServer↗︎
+[https://nodejs.org/api/tls.html#tlscreateserveroptions-secureconnectionlistener],
+are not supported and will throw aNot implementederror when called.
+
+The fullnode:tlsAPI is documented in theNode.js documentation fornode:tls↗︎
+[https://nodejs.org/api/tls.html].
+
+Previoustimers [./wrangler-timers.txt]Nexturl [./wrangler-url.txt]
+
+Was this helpful?
+
+YesNo
+Edit page
+[https://github.com/cloudflare/cloudflare-docs/edit/production/src/content/docs/workers/runtime-apis/nodejs/tls.mdx]Report
+issue [https://github.com/cloudflare/cloudflare-docs/issues/new/choose]

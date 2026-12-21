@@ -1,0 +1,198 @@
+1. Home [./wrangler-index.txt]
+ 2. /Workers [./wrangler-workers.txt]
+ 3. /Observability [./wrangler-observability.txt]
+ 4. /Source maps and stack traces
+
+
+SOURCE MAPS AND STACK TRACES
+
+Last updatedOct 23, 2026Copy as MarkdownView as Markdown [index.md]Agent setup
+[./wrangler-agent-setup.txt]
+OverviewEnable source mapsFrameworks and custom buildsDisable source mapsStack
+tracesLimitsExampleRelated resources
+
+
+Stack traces↗︎
+[https://developer.mozilla.org/en-US/docs/Web/JavaScript/Reference/Global_Objects/Error/stack]help
+with debugging your code when your application encounters an unhandled
+exception. Stack traces show you the specific functions that were called, in
+what order, from which line and file, and with what arguments.
+
+Most JavaScript code is first bundled, often transpiled, and then minified
+before being deployed to production. This process creates smaller bundles to
+optimize performance and converts code from TypeScript to Javascript if needed.
+
+Source maps translate compiled and minified code back to the original code that
+you wrote. Source maps are combined with the stack trace returned by the
+JavaScript runtime to present you with a stack trace.
+
+
+ENABLE SOURCE MAPS
+
+./wrangler-source-maps.txt
+
+Source maps are uploaded by default from Wrangler 4.150.0. When you runwrangler
+deploy [./wrangler-general.txt],wrangler versions upload
+[./wrangler-general.txt], orwrangler preview [./wrangler-workers-3.txt],
+Wrangler generates and uploads source maps for your Worker, so stack traces show
+original file names and line numbers without any configuration.
+
+By default, Wrangler skips source maps it cannot resolve, such as
+inlinedata:source maps or asourceMappingURLthat points to a missing file, and
+continues the upload. To fail the upload instead, setupload_source_mapstotruein
+your Worker'sWrangler configuration [./wrangler-configuration-8.txt]:
+
+{	"upload_source_maps": true}
+
+upload_source_maps = true
+
+On earlier versions of Wrangler, source maps are only uploaded
+whenupload_source_mapsis set totrue.
+
+cf deploy [https://developers.cloudflare.com/cf/]also uploads source maps by
+default. It uploads every source map in the build output, andcf buildgenerates
+them for Workers built with the Cloudflare Vite plugin 1.64.0 or later, or with
+Wrangler 4.151.0 or later. To opt out,disable source maps
+[./wrangler-source-maps.txt]in your build.
+
+Note
+
+Miniflare can alsooutput source maps↗︎
+[https://miniflare.dev/developing/source-maps]for use in local development
+ortesting [./wrangler-writing-tests.txt].
+
+
+FRAMEWORKS AND CUSTOM BUILDS
+
+./wrangler-source-maps.txt
+
+When Vite or another build tool bundles your Worker, that tool must generate
+source maps. Wrangler only uploads maps that already exist in the build output.
+
+TheCloudflare Vite plugin [./wrangler-vite-plugin.txt]generates external maps
+for yourWorker environment [./wrangler-vite-environments.txt]by default from
+version 1.64.0, unless you set Vite'sbuild.sourcemapor the
+Worker'supload_source_maps. Maps are not added to the client environment, so
+they do not end up in your public assets.
+
+On earlier versions, enable external maps for your Worker environment. For a
+Worker environment namedmy_worker, use:
+
+vite.config.tsts
+
+import { defineConfig } from "vite";import { cloudflare } from "@cloudflare/vite-plugin";export default defineConfig({	plugins: [cloudflare()],	environments: {		my_worker: {			build: { sourcemap: true },		},	},});
+
+Usessrwhen your framework assigns the Worker to that environment. The plugin
+addsupload_source_maps: trueto its output configuration when map generation is
+enabled. An explicitupload_source_maps: falsedisables uploads.
+
+For other build tools, emit external map files and preserve
+theirsourceMappingURLreferences in the generated JavaScript. Keep server maps
+out of your public assets directory.
+
+
+DISABLE SOURCE MAPS
+
+./wrangler-source-maps.txt
+
+To disable uploads, setupload_source_mapstofalse:
+
+{	"upload_source_maps": false}
+
+upload_source_maps = false
+
+You can also pass--no-upload-source-mapstowrangler deployorwrangler versions
+upload.
+
+With the Cloudflare Vite plugin, you can instead setbuild.sourcemaptofalsefor
+the Worker environment.cf deployuploads every source map in the build output, so
+with acfproject, turn off source map generation in your build to opt out.
+
+
+STACK TRACES
+
+./wrangler-source-maps.txt
+
+When your Worker throws an uncaught exception, we fetch the source map and use
+it to map the stack trace of the exception back to lines of your Worker’s
+original source code.
+
+You can then view the source-mapped stack trace when streamingreal-time logs
+[./wrangler-real-time-logs.txt]or inTail Workers [./wrangler-tail-workers.txt].
+
+Workers Issues [./wrangler-issues.txt]groups production failures and displays
+captured stack traces when available.
+
+Note
+
+The source map is retrieved after your Worker invocation completes — it's an
+asynchronous process that does not impact your Worker's CPU utilization or
+performance. Source maps are not accessible inside the Worker at runtime, if
+youconsole.log()thestack property↗︎
+[https://developer.mozilla.org/en-US/docs/Web/JavaScript/Reference/Global_Objects/Error/stack]within
+a Worker, you will not get a deobfuscated stack trace.
+
+When Cloudflare attempts to remap a stack trace to the Worker's source map, it
+does so line-by-line, remapping as much as possible. If a line of the stack
+trace cannot be remapped for any reason, Cloudflare will leave that line of the
+stack trace unchanged, and continue to the next line of the stack trace.
+
+
+LIMITS
+
+./wrangler-source-maps.txt
+
+Wrangler version
+
+Minimum required Wrangler version for source maps: 3.46.0. Check your version by
+runningwrangler --version.
+
+DESCRIPTION                                       LIMIT
+Maximum source map size, gzipped                  15 MiB
+Maximum source map size, encoded (uncompressed)   60 MiB
+
+
+EXAMPLE
+
+./wrangler-source-maps.txt
+
+Consider a simple project.src/index.tsserves as the entrypoint of the
+application andsrc/calculator.tsdefines a ComplexCalculator class that supports
+basic arithmetic.
+
+ * wrangler.jsonc
+ * tsconfig.json
+ * src
+   * calculator.ts
+   * index.ts
+
+Let's see how source maps can simplify debugging an error in the
+ComplexCalculator class.
+
+Withno source maps uploaded: notice how all the Javascript has been minified to
+one file, so the stack trace is missing information on file name, shows
+incorrect line numbers, and incorrectly referencesjsinstead ofts.
+
+Withsource maps uploaded: all methods reference the correct files and line
+numbers.
+
+
+RELATED RESOURCES
+
+./wrangler-source-maps.txt
+ * Tail Workers [./wrangler-tail-workers.txt]- Learn how to attach Tail Workers
+   to transform your logs and send them to HTTP endpoints.
+ * Real-time logs [./wrangler-real-time-logs.txt]- Learn how to capture Workers
+   logs in real-time.
+ * RPC error handling [./wrangler-error-handling.txt]- Learn how exceptions are
+   handled over RPC (Remote Procedure Call).
+
+PreviousProfiling in production
+[./wrangler-profiling-in-production.txt]NextOverview [./wrangler-testing.txt]
+
+Was this helpful?
+
+YesNo
+Edit page
+[https://github.com/cloudflare/cloudflare-docs/edit/production/src/content/docs/workers/observability/source-maps.mdx]Report
+issue [https://github.com/cloudflare/cloudflare-docs/issues/new/choose]

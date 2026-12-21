@@ -1,0 +1,179 @@
+1. Home [./wrangler-index.txt]
+ 2. /Workers [./wrangler-workers.txt]
+ 3. / …
+    Testing [./wrangler-testing.txt]
+ 4. /Vitest integration [./wrangler-vitest-integration.txt]
+ 5. /Write your first test
+
+
+WRITE YOUR FIRST TEST
+
+Last updatedNov 27, 2026Copy as MarkdownView as Markdown [index.md]Agent setup
+[./wrangler-agent-setup.txt]
+OverviewPrerequisitesDefine Vitest configurationDefine typesWriting testsUnit
+testsIntegration testsRelated resources
+
+
+This guide explains how to get started with the@cloudflare/vitest-pluginpackage.
+For more complex examples of testing with@cloudflare/vitest-plugin, refer
+toRecipes [./wrangler-recipes.txt].
+
+
+PREREQUISITES
+
+./wrangler-write-your-first-test.txt
+
+First, make sure that:
+
+ * Yourcompatibility date [./wrangler-compatibility-dates.txt]is set
+   to2022-10-31or later.
+
+ * Your Worker using the ES modules format (if not, refer to themigrate to the
+   ES modules format [./wrangler-migrate-to-module-workers.txt]guide).
+
+ * Vitest and@cloudflare/vitest-pluginare installed in your project as dev
+   dependencies
+   
+   npmyarnpnpmbun
+   
+   npm i -D vitest @cloudflare/vitest-plugin
+   
+   yarn add -D vitest @cloudflare/vitest-plugin
+   
+   pnpm add -D vitest @cloudflare/vitest-plugin
+   
+   bun add -d vitest @cloudflare/vitest-plugin
+   
+   Note
+   
+   The@cloudflare/vitest-pluginpackage supports Vitest 4.1+ and Vitest 5 (^4.1.0
+   || ^5.0.0). Vitest 5 requires@cloudflare/vitest-plugin1.4.0or later.
+
+
+DEFINE VITEST CONFIGURATION
+
+./wrangler-write-your-first-test.txt
+
+In yourvitest.config.tsfile, use thecloudflareTest()plugin to configure the
+Workers Vitest integration.
+
+You can use your Worker configuration from yourWrangler config file
+[./wrangler-configuration-8.txt]by specifying it withwrangler.configPath.
+
+import { cloudflareTest } from "@cloudflare/vitest-plugin";import { defineConfig } from "vitest/config";export default defineConfig({	plugins: [		cloudflareTest({			wrangler: { configPath: "./wrangler.jsonc" },		}),	],});
+
+You can also override or define additional configuration using theminiflarekey.
+This takes precedence over values set in via your Wrangler config.
+
+For example, this configuration would add a KV namespaceTEST_NAMESPACEthat was
+only accessed and modified in tests.
+
+export default defineConfig({	plugins: [		cloudflareTest({			wrangler: { configPath: "./wrangler.jsonc" },			miniflare: {				kvNamespaces: ["TEST_NAMESPACE"],			},		}),	],});
+
+For a full list of available Miniflare options, refer to
+theMiniflareWorkersOptionsAPI documentation↗︎
+[https://github.com/cloudflare/workers-sdk/tree/main/packages/miniflare#interface-workeroptions].
+
+For a full list of available configuration options, refer toConfiguration
+[./wrangler-configuration-6.txt].
+
+
+DEFINE TYPES
+
+./wrangler-write-your-first-test.txt
+
+If you are not using Typescript, you can skip this section.
+
+First make sure you have runwrangler types [./wrangler-commands-2.txt], which
+generatestypes for the Cloudflare Workers runtime
+[./wrangler-typescript-2.txt]and anEnvtype based on your Worker's bindings.
+
+Then add atsconfig.jsonin your tests folder and
+add"@cloudflare/vitest-plugin/types"to your types array to define types
+forcloudflare:test. You should also add the output ofwrangler typesto
+theincludearray so that the types for the Cloudflare Workers runtime are
+available.
+
+Example test/tsconfig.json
+
+test/tsconfig.jsonjsonc
+
+{	"extends": "../tsconfig.json",	"compilerOptions": {		"moduleResolution": "bundler",		"types": [			"@cloudflare/vitest-plugin/types", // provides `cloudflare:test` and `cloudflare:workers` types		],	},	"include": [		"./**/*.ts",		"../src/worker-configuration.d.ts", // output of `wrangler types`	],}
+
+
+WRITING TESTS
+
+./wrangler-write-your-first-test.txt
+
+We will use this simple Worker as an example. It returns a 404 response for
+the/404path and"Hello World!"for all other paths.
+
+src/index.jsjs
+
+export default {	async fetch(request, env, ctx) {		const { pathname } = new URL(request.url);		if (pathname === "/404") {			return new Response("Not found", { status: 404 });		}		return new Response("Hello World!");	},};
+
+src/index.tsts
+
+export default {	async fetch(request, env, ctx): Promise<Response> {		const { pathname } = new URL(request.url);		if (pathname === "/404") {			return new Response("Not found", { status: 404 });		}		return new Response("Hello World!");	},} satisfies ExportedHandler<Env>;
+
+
+UNIT TESTS
+
+./wrangler-write-your-first-test.txt
+
+By importing the Worker we can write a unit test for itsfetchhandler.
+
+test/unit.spec.jsjs
+
+import { env } from "cloudflare:workers";import {	createExecutionContext,	waitOnExecutionContext,} from "cloudflare:test";import { describe, it, expect } from "vitest";// Import your worker so you can unit test itimport worker from "../src";// For now, you'll need to do something like this to get a correctly-typed// `Request` to pass to `worker.fetch()`.const IncomingRequest = Request;describe("Hello World worker", () => {	it("responds with not found and proper status for /404", async () => {		const request = new IncomingRequest("http://example.com/404");		// Create an empty context to pass to `worker.fetch()`		const ctx = createExecutionContext();		const response = await worker.fetch(request, env, ctx);		// Wait for all `Promise`s passed to `ctx.waitUntil()` to settle before running test assertions		await waitOnExecutionContext(ctx);		expect(response.status).toBe(404);		expect(await response.text()).toBe("Not found");	});});
+
+test/unit.spec.tsts
+
+import { env } from "cloudflare:workers";import {	createExecutionContext,	waitOnExecutionContext,} from "cloudflare:test";import { describe, it, expect } from "vitest";// Import your worker so you can unit test itimport worker from "../src";// For now, you'll need to do something like this to get a correctly-typed// `Request` to pass to `worker.fetch()`.const IncomingRequest = Request<unknown, IncomingRequestCfProperties>;describe("Hello World worker", () => {	it("responds with not found and proper status for /404", async () => {		const request = new IncomingRequest("http://example.com/404");		// Create an empty context to pass to `worker.fetch()`		const ctx = createExecutionContext();		const response = await worker.fetch(request, env, ctx);		// Wait for all `Promise`s passed to `ctx.waitUntil()` to settle before running test assertions		await waitOnExecutionContext(ctx);		expect(response.status).toBe(404);		expect(await response.text()).toBe("Not found");	});});
+
+
+INTEGRATION TESTS
+
+./wrangler-write-your-first-test.txt
+
+You can use theexportsobject provided bycloudflare:workersto write an
+integration test.exports.default.fetch()calls the default export handler defined
+in the main Worker.
+
+test/integration.spec.jsjs
+
+import { exports } from "cloudflare:workers";import { describe, it, expect } from "vitest";describe("Hello World worker", () => {	it("responds with not found and proper status for /404", async () => {		const response = await exports.default.fetch("http://example.com/404");		expect(response.status).toBe(404);		expect(await response.text()).toBe("Not found");	});});
+
+test/integration.spec.tsts
+
+import { exports } from "cloudflare:workers";import { describe, it, expect } from "vitest";describe("Hello World worker", () => {	it("responds with not found and proper status for /404", async () => {		const response = await exports.default.fetch("http://example.com/404");		expect(response.status).toBe(404);		expect(await response.text()).toBe("Not found");	});});
+
+When usingexports.default.fetch()for integration tests, your Worker code runs in
+the same context as the test runner. This means you can use global mocks to
+control your Worker, but also means your Worker uses the subtly different module
+resolution behavior provided by Vite. Usually this is not a problem, but to run
+your Worker in a fresh environment that is as close to production as possible,
+you can use an auxiliary Worker. Refer tothis example↗︎
+[https://github.com/cloudflare/workers-sdk/blob/main/fixtures/vitest-plugin-examples/basics-integration-auxiliary/vitest.config.ts]for
+how to set up integration tests using auxiliary Workers. However, using
+auxiliary Workers comes withlimitations [./wrangler-configuration-6.txt]that you
+should be aware of.
+
+
+RELATED RESOURCES
+
+./wrangler-write-your-first-test.txt
+ * For more complex examples of testing with@cloudflare/vitest-plugin, refer
+   toRecipes [./wrangler-recipes.txt].
+ * Configuration API reference [./wrangler-configuration-6.txt]
+ * Test APIs reference [./wrangler-test-apis.txt]
+
+PreviousOverview [./wrangler-vitest-integration.txt]NextRecipes and examples
+[./wrangler-recipes.txt]
+
+Was this helpful?
+
+YesNo
+Edit page
+[https://github.com/cloudflare/cloudflare-docs/edit/production/src/content/docs/workers/testing/vitest-integration/write-your-first-test.mdx]Report
+issue [https://github.com/cloudflare/cloudflare-docs/issues/new/choose]

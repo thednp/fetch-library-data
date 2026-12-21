@@ -1,0 +1,1087 @@
+CONNECTION
+
+https://github.com/Automattic/mongoose/edit/master/lib/connection.js
+Mongoose [./mongoose-mongoose.txt]
+Schema [./mongoose-schema.txt]
+Connection [./mongoose-connection.txt]
+ * Connection() [./mongoose-connection.txt]
+ * Connection.prototype.aggregate() [./mongoose-connection.txt]
+ * Connection.prototype.asPromise() [./mongoose-connection.txt]
+ * Connection.prototype.bulkWrite() [./mongoose-connection.txt]
+ * Connection.prototype.client [./mongoose-connection.txt]
+ * Connection.prototype.close() [./mongoose-connection.txt]
+ * Connection.prototype.collection() [./mongoose-connection.txt]
+ * Connection.prototype.collections [./mongoose-connection.txt]
+ * Connection.prototype.config [./mongoose-connection.txt]
+ * Connection.prototype.createCollection() [./mongoose-connection.txt]
+ * Connection.prototype.createCollections() [./mongoose-connection.txt]
+ * Connection.prototype.db [./mongoose-connection.txt]
+ * Connection.prototype.deleteModel() [./mongoose-connection.txt]
+ * Connection.prototype.destroy() [./mongoose-connection.txt]
+ * Connection.prototype.dropCollection() [./mongoose-connection.txt]
+ * Connection.prototype.dropDatabase() [./mongoose-connection.txt]
+ * Connection.prototype.get() [./mongoose-connection.txt]
+ * Connection.prototype.getClient() [./mongoose-connection.txt]
+ * Connection.prototype.host [./mongoose-connection.txt]
+ * Connection.prototype.id [./mongoose-connection.txt]
+ * Connection.prototype.listCollections() [./mongoose-connection.txt]
+ * Connection.prototype.listDatabases() [./mongoose-connection.txt]
+ * Connection.prototype.model() [./mongoose-connection.txt]
+ * Connection.prototype.modelNames() [./mongoose-connection.txt]
+ * Connection.prototype.models [./mongoose-connection.txt]
+ * Connection.prototype.name [./mongoose-connection.txt]
+ * Connection.prototype.on() [./mongoose-connection.txt]
+ * Connection.prototype.once() [./mongoose-connection.txt]
+ * Connection.prototype.openUri() [./mongoose-connection.txt]
+ * Connection.prototype.pass [./mongoose-connection.txt]
+ * Connection.prototype.plugin() [./mongoose-connection.txt]
+ * Connection.prototype.plugins [./mongoose-connection.txt]
+ * Connection.prototype.port [./mongoose-connection.txt]
+ * Connection.prototype.readyState [./mongoose-connection.txt]
+ * Connection.prototype.removeDb() [./mongoose-connection.txt]
+ * Connection.prototype.set() [./mongoose-connection.txt]
+ * Connection.prototype.setClient() [./mongoose-connection.txt]
+ * Connection.prototype.startSession() [./mongoose-connection.txt]
+ * Connection.prototype.syncIndexes() [./mongoose-connection.txt]
+ * Connection.prototype.transaction() [./mongoose-connection.txt]
+ * Connection.prototype.useDb() [./mongoose-connection.txt]
+ * Connection.prototype.user [./mongoose-connection.txt]
+ * Connection.prototype.watch() [./mongoose-connection.txt]
+ * Connection.prototype.withSession() [./mongoose-connection.txt]
+
+Document [./mongoose-document.txt]
+Model [./mongoose-model.txt]
+Query [./mongoose-query.txt]
+QueryCursor [querycursor.html]
+Aggregate [./mongoose-aggregate.txt]
+AggregationCursor [aggregationcursor.html]
+SchemaType [./mongoose-schematype.txt]
+VirtualType [./mongoose-virtualtype.txt]
+Error [error.html]
+SchemaArray [schemaarray.html]
+SchemaDocumentArray [schemadocumentarray.html]
+SchemaSubdocument [schemasubdocument.html]
+SchemaBoolean [schemaboolean.html]
+SchemaBuffer [schemabuffer.html]
+SchemaNumber [schemanumber.html]
+SchemaObjectId [schemaobjectid.html]
+SchemaString [schemastring.html]
+SchemaUuid [schemauuid.html]
+DocumentArray [documentarray.html]
+Subdocument [subdocument.html]
+ArraySubdocument [arraysubdocument.html]
+Buffer [buffer.html]
+Decimal128 [decimal128.html]
+Map [map.html]
+Array [array.html]
+Uuid [uuid.html]
+ * Connection() [./mongoose-connection.txt]
+ * Connection.prototype.aggregate() [./mongoose-connection.txt]
+ * Connection.prototype.asPromise() [./mongoose-connection.txt]
+ * Connection.prototype.bulkWrite() [./mongoose-connection.txt]
+ * Connection.prototype.client [./mongoose-connection.txt]
+ * Connection.prototype.close() [./mongoose-connection.txt]
+ * Connection.prototype.collection() [./mongoose-connection.txt]
+ * Connection.prototype.collections [./mongoose-connection.txt]
+ * Connection.prototype.config [./mongoose-connection.txt]
+ * Connection.prototype.createCollection() [./mongoose-connection.txt]
+ * Connection.prototype.createCollections() [./mongoose-connection.txt]
+ * Connection.prototype.db [./mongoose-connection.txt]
+ * Connection.prototype.deleteModel() [./mongoose-connection.txt]
+ * Connection.prototype.destroy() [./mongoose-connection.txt]
+ * Connection.prototype.dropCollection() [./mongoose-connection.txt]
+ * Connection.prototype.dropDatabase() [./mongoose-connection.txt]
+ * Connection.prototype.get() [./mongoose-connection.txt]
+ * Connection.prototype.getClient() [./mongoose-connection.txt]
+ * Connection.prototype.host [./mongoose-connection.txt]
+ * Connection.prototype.id [./mongoose-connection.txt]
+ * Connection.prototype.listCollections() [./mongoose-connection.txt]
+ * Connection.prototype.listDatabases() [./mongoose-connection.txt]
+ * Connection.prototype.model() [./mongoose-connection.txt]
+ * Connection.prototype.modelNames() [./mongoose-connection.txt]
+ * Connection.prototype.models [./mongoose-connection.txt]
+ * Connection.prototype.name [./mongoose-connection.txt]
+ * Connection.prototype.on() [./mongoose-connection.txt]
+ * Connection.prototype.once() [./mongoose-connection.txt]
+ * Connection.prototype.openUri() [./mongoose-connection.txt]
+ * Connection.prototype.pass [./mongoose-connection.txt]
+ * Connection.prototype.plugin() [./mongoose-connection.txt]
+ * Connection.prototype.plugins [./mongoose-connection.txt]
+ * Connection.prototype.port [./mongoose-connection.txt]
+ * Connection.prototype.readyState [./mongoose-connection.txt]
+ * Connection.prototype.removeDb() [./mongoose-connection.txt]
+ * Connection.prototype.set() [./mongoose-connection.txt]
+ * Connection.prototype.setClient() [./mongoose-connection.txt]
+ * Connection.prototype.startSession() [./mongoose-connection.txt]
+ * Connection.prototype.syncIndexes() [./mongoose-connection.txt]
+ * Connection.prototype.transaction() [./mongoose-connection.txt]
+ * Connection.prototype.useDb() [./mongoose-connection.txt]
+ * Connection.prototype.user [./mongoose-connection.txt]
+ * Connection.prototype.watch() [./mongoose-connection.txt]
+ * Connection.prototype.withSession() [./mongoose-connection.txt]
+
+--------------------------------------------------------------------------------
+
+
+CONNECTION() [./mongoose-connection.txt]
+
+PARAMETERS:
+
+ * base«Mongoose»a mongoose instance
+
+INHERITS:
+
+ * «NodeJS EventEmitter» [https://nodejs.org/api/events.html#class-eventemitter]
+
+Connection constructor
+
+For practical reasons, a Connection equals a Db.
+
+--------------------------------------------------------------------------------
+
+
+CONNECTION.PROTOTYPE.AGGREGATE() [./mongoose-connection.txt]
+
+PARAMETERS:
+
+ * pipeline«Array»
+ * [options]«object»
+    * [options.cursor=false]«boolean»If true, make the Aggregate resolve to a
+      Mongoose AggregationCursor rather than an array
+
+RETURNS:
+
+ * «Aggregate»Aggregation wrapper
+
+Runs adb-level aggregate()
+[https://www.mongodb.com/docs/manual/reference/method/db.aggregate/]on this
+connection's underlyingdb
+
+--------------------------------------------------------------------------------
+
+
+CONNECTION.PROTOTYPE.ASPROMISE() [./mongoose-connection.txt]
+
+RETURNS:
+
+ * «Promise»
+
+Returns a promise that resolves when this connection successfully connects to
+MongoDB, or rejects if this connection failed to connect.
+
+EXAMPLE: [./mongoose-connection.txt]
+
+const conn = await mongoose.createConnection('mongodb://127.0.0.1:27017/test').
+  asPromise();
+conn.readyState; // 1, means Mongoose is connected
+
+--------------------------------------------------------------------------------
+
+
+CONNECTION.PROTOTYPE.BULKWRITE() [./mongoose-connection.txt]
+
+PARAMETERS:
+
+ * ops«Array»
+ * [options]«object»
+    * [options.ordered]«boolean»If false, perform unordered operations. If true,
+      perform ordered operations.
+
+    * [options.session]«Session»The session to use for the operation.
+
+RETURNS:
+
+ * «Promise»
+
+SEE:
+
+ * MongoDB
+   [https://www.mongodb.com/docs/manual/reference/command/bulkWrite/#mongodb-dbcommand-dbcmd.bulkWrite]
+
+Requires MongoDB Server 8.0 or greater. Executes bulk write operations across
+multiple models in a single operation. You must specify themodelfor each
+operation: Mongoose will usemodelfor casting and validation, as well as
+determining which collection to apply the operation to.
+
+EXAMPLE: [./mongoose-connection.txt]
+
+constTest = mongoose.model('Test', newSchema({ name: String }));
+
+await db.bulkWrite([
+  { model: Test, name: 'insertOne', document: { name: 'test1' } }, // Can specify model as a Model class...
+  { model: 'Test', name: 'insertOne', document: { name: 'test2' } } // or as a model name
+], { ordered: false });
+
+--------------------------------------------------------------------------------
+
+
+CONNECTION.PROTOTYPE.CLIENT [./mongoose-connection.txt]
+
+TYPE:
+
+ * «property»
+
+The MongoClient instance this connection uses to talk to MongoDB. Mongoose
+automatically sets this property when the connection is opened.
+
+--------------------------------------------------------------------------------
+
+
+CONNECTION.PROTOTYPE.CLOSE() [./mongoose-connection.txt]
+
+PARAMETERS:
+
+ * [force]«boolean»optional
+
+RETURNS:
+
+ * «Promise»
+
+Closes the connection
+
+--------------------------------------------------------------------------------
+
+
+CONNECTION.PROTOTYPE.COLLECTION() [./mongoose-connection.txt]
+
+PARAMETERS:
+
+ * name«string»of the collection
+ * [options]«object»optional collection options
+
+RETURNS:
+
+ * «Collection»collection instance
+
+Retrieves a raw collection instance, creating it if not cached. This method
+returns a thin wrapper around aMongoDB Node.js driver collection
+[https://mongodb.github.io/node-mongodb-native/Next/classes/Collection.html].
+Using a Collection bypasses Mongoose middleware, validation, and casting,
+letting you useMongoDB Node.js driver
+[https://mongodb.github.io/node-mongodb-native/]functionality directly.
+
+--------------------------------------------------------------------------------
+
+
+CONNECTION.PROTOTYPE.COLLECTIONS [./mongoose-connection.txt]
+
+TYPE:
+
+ * «property»
+
+A hash of the collections associated with this connection
+
+--------------------------------------------------------------------------------
+
+
+CONNECTION.PROTOTYPE.CONFIG [./mongoose-connection.txt]
+
+TYPE:
+
+ * «property»
+
+A hash of the global options that are associated with this connection
+
+--------------------------------------------------------------------------------
+
+
+CONNECTION.PROTOTYPE.CREATECOLLECTION() [./mongoose-connection.txt]
+
+PARAMETERS:
+
+ * collection«string»The collection to create
+ * [options]«object»seeMongoDB driver docs
+   [https://mongodb.github.io/node-mongodb-native/7.0/classes/Db.html#createCollection]
+
+RETURNS:
+
+ * «Promise»
+
+Helper forcreateCollection(). Will explicitly create the given collection with
+specified options. Used to createcapped collections
+[https://www.mongodb.com/docs/manual/core/capped-collections/]andviews
+[https://www.mongodb.com/docs/manual/core/views/]from mongoose.
+
+Options are passed down without modification to theMongoDB
+driver'screateCollection()function
+[https://mongodb.github.io/node-mongodb-native/7.0/classes/Db.html#createCollection]
+
+--------------------------------------------------------------------------------
+
+
+CONNECTION.PROTOTYPE.CREATECOLLECTIONS() [./mongoose-connection.txt]
+
+PARAMETERS:
+
+ * continueOnError«boolean»When true, will continue to create collections and
+   create a new error class for the collections that errored.
+
+CallscreateCollection()on a models in a series.
+
+--------------------------------------------------------------------------------
+
+
+CONNECTION.PROTOTYPE.DB [./mongoose-connection.txt]
+
+TYPE:
+
+ * «property»
+
+The mongodb.Db instance, set when the connection is opened
+
+--------------------------------------------------------------------------------
+
+
+CONNECTION.PROTOTYPE.DELETEMODEL() [./mongoose-connection.txt]
+
+PARAMETERS:
+
+ * name«string|RegExp»if string, the name of the model to remove. If regexp,
+   removes all models whose name matches the regexp.
+
+RETURNS:
+
+ * «Connection»this
+
+Removes the model namednamefrom this connection, if it exists. You can use this
+function to clean up any models you created in your tests to prevent
+OverwriteModelErrors.
+
+EXAMPLE: [./mongoose-connection.txt]
+
+conn.model('User', newSchema({ name: String }));
+console.log(conn.model('User')); // Model object
+conn.deleteModel('User');
+console.log(conn.model('User')); // undefined// Usually useful in a Mocha `afterEach()` hookafterEach(function() {
+  conn.deleteModel(/.+/); // Delete every model
+});
+
+--------------------------------------------------------------------------------
+
+
+CONNECTION.PROTOTYPE.DESTROY() [./mongoose-connection.txt]
+
+PARAMETERS:
+
+ * [force]«boolean»
+
+Destroy the connection. Similar to.close [./mongoose-connection.txt], but also
+removes the connection from Mongoose'sconnectionslist and prevents the
+connection from ever being re-opened.
+
+--------------------------------------------------------------------------------
+
+
+CONNECTION.PROTOTYPE.DROPCOLLECTION() [./mongoose-connection.txt]
+
+PARAMETERS:
+
+ * collection«string»The collection to delete
+
+RETURNS:
+
+ * «Promise»
+
+Helper fordropCollection(). Will delete the given collection, including all
+documents and indexes.
+
+--------------------------------------------------------------------------------
+
+
+CONNECTION.PROTOTYPE.DROPDATABASE() [./mongoose-connection.txt]
+
+RETURNS:
+
+ * «Promise»
+
+Helper fordropDatabase(). Deletes the given database, including all collections,
+documents, and indexes.
+
+EXAMPLE: [./mongoose-connection.txt]
+
+const conn = mongoose.createConnection('mongodb://127.0.0.1:27017/mydb');
+// Deletes the entire 'mydb' databaseawait conn.dropDatabase();
+
+--------------------------------------------------------------------------------
+
+
+CONNECTION.PROTOTYPE.GET() [./mongoose-connection.txt]
+
+PARAMETERS:
+
+ * key«string»
+
+Gets the value of the optionkey. Equivalent toconn.options[key]
+
+EXAMPLE: [./mongoose-connection.txt]
+
+conn.get('test'); // returns the 'test' value
+
+--------------------------------------------------------------------------------
+
+
+CONNECTION.PROTOTYPE.GETCLIENT() [./mongoose-connection.txt]
+
+RETURNS:
+
+ * «MongoClient»
+
+Returns theMongoDB driverMongoClient
+[https://mongodb.github.io/node-mongodb-native/7.0/classes/MongoClient.html]instance
+that this connection uses to talk to MongoDB.
+
+EXAMPLE: [./mongoose-connection.txt]
+
+const conn = await mongoose.createConnection('mongodb://127.0.0.1:27017/test').
+  asPromise();
+
+conn.getClient(); // MongoClient { ... }
+
+--------------------------------------------------------------------------------
+
+
+CONNECTION.PROTOTYPE.HOST [./mongoose-connection.txt]
+
+TYPE:
+
+ * «property»
+
+The host name portion of the URI. If multiple hosts, such as a replica set, this
+will contain the first host name in the URI
+
+EXAMPLE: [./mongoose-connection.txt]
+
+mongoose.createConnection('mongodb://127.0.0.1:27017/mydb').host; // "127.0.0.1"
+
+--------------------------------------------------------------------------------
+
+
+CONNECTION.PROTOTYPE.ID [./mongoose-connection.txt]
+
+TYPE:
+
+ * «property»
+
+A number identifier for this connection. Used for debugging when you
+havemultiple connections [./mongoose-connections.txt].
+
+EXAMPLE: [./mongoose-connection.txt]
+
+// The default connection has `id = 0`
+mongoose.connection.id; // 0// If you create a new connection, Mongoose increments idconst conn = mongoose.createConnection();
+conn.id; // 1
+
+--------------------------------------------------------------------------------
+
+
+CONNECTION.PROTOTYPE.LISTCOLLECTIONS() [./mongoose-connection.txt]
+
+RETURNS:
+
+ * «Promise<Array<Collection>>»
+
+Helper for MongoDB Node driver'slistCollections(). Returns an array of
+collection objects.
+
+--------------------------------------------------------------------------------
+
+
+CONNECTION.PROTOTYPE.LISTDATABASES() [./mongoose-connection.txt]
+
+RETURNS:
+
+ * «Promise<Array<[object Object]>>»
+
+Helper for MongoDB Node driver'slistDatabases(). Returns an object with
+adatabasesproperty that contains an array of database objects.
+
+EXAMPLE: [./mongoose-connection.txt]
+
+const { databases } = await mongoose.connection.listDatabases();
+databases; // [{ name: 'mongoose_test', sizeOnDisk: 0, empty: false }]
+
+--------------------------------------------------------------------------------
+
+
+CONNECTION.PROTOTYPE.MODEL() [./mongoose-connection.txt]
+
+PARAMETERS:
+
+ * name«string|Function»the model name or class extending Model
+ * [schema]«Schema»a schema. necessary when defining a model
+ * [collection]«string»name of mongodb collection (optional) if not given it
+   will be induced from model name
+ * [options]«object»
+    * [options.overwriteModels=false]«boolean»If true, overwrite existing models
+      with the same name to avoidOverwriteModelError
+
+RETURNS:
+
+ * «Model»The compiled model
+
+SEE:
+
+ * Mongoose#model [./mongoose-mongoose.txt]
+
+Defines or retrieves a model.
+
+const mongoose = require('mongoose');
+const db = mongoose.createConnection(..);
+db.model('Venue', newSchema(..));
+constTicket = db.model('Ticket', newSchema(..));
+constVenue = db.model('Venue');
+
+When nocollectionargument is passed, Mongoose produces a collection name by
+passing the modelnameto theutils.toCollectionNamemethod. This method pluralizes
+the name. If you don't like this behavior, either pass a collection name or set
+your schemas collection name option.
+
+EXAMPLE: [./mongoose-connection.txt]
+
+const schema = newSchema({ name: String }, { collection: 'actor' });
+
+// or
+
+schema.set('collection', 'actor');
+
+// orconst collectionName = 'actor'const M = conn.model('Actor', schema, collectionName)
+
+--------------------------------------------------------------------------------
+
+
+CONNECTION.PROTOTYPE.MODELNAMES() [./mongoose-connection.txt]
+
+RETURNS:
+
+ * «Array<string>»
+
+Returns an array of model names created on this connection.
+
+--------------------------------------------------------------------------------
+
+
+CONNECTION.PROTOTYPE.MODELS [./mongoose-connection.txt]
+
+TYPE:
+
+ * «property»
+
+APOJO [https://masteringjs.io/tutorials/fundamentals/pojo]containing a map from
+model names to models. Contains all models that have been added to this
+connection usingConnection#model() [./mongoose-connection.txt].
+
+EXAMPLE: [./mongoose-connection.txt]
+
+const conn = mongoose.createConnection();
+constTest = conn.model('Test', mongoose.Schema({ name: String }));
+
+Object.keys(conn.models).length; // 1
+conn.models.Test === Test; // true
+
+--------------------------------------------------------------------------------
+
+
+CONNECTION.PROTOTYPE.NAME [./mongoose-connection.txt]
+
+TYPE:
+
+ * «property»
+
+The name of the database this connection points to.
+
+EXAMPLE: [./mongoose-connection.txt]
+
+mongoose.createConnection('mongodb://127.0.0.1:27017/mydb').name; // "mydb"
+
+--------------------------------------------------------------------------------
+
+
+CONNECTION.PROTOTYPE.ON() [./mongoose-connection.txt]
+
+PARAMETERS:
+
+ * event«string»The event to listen on
+ * callback«Function»
+
+SEE:
+
+ * Connection#readyState [./mongoose-connection.txt]
+
+Listen to events in the Connection
+
+--------------------------------------------------------------------------------
+
+
+CONNECTION.PROTOTYPE.ONCE() [./mongoose-connection.txt]
+
+PARAMETERS:
+
+ * event«string»The event to listen on
+ * callback«Function»
+
+SEE:
+
+ * Connection#readyState [./mongoose-connection.txt]
+
+Listen to a event once in the Connection
+
+--------------------------------------------------------------------------------
+
+
+CONNECTION.PROTOTYPE.OPENURI() [./mongoose-connection.txt]
+
+PARAMETERS:
+
+ * uri«string»The URI to connect with.
+ * [options]«object»Passed on toMongoClient.connect
+   [https://mongodb.github.io/node-mongodb-native/7.0/classes/MongoClient.html#connect]
+    * [options.bufferCommands=true]«boolean»Mongoose specific option. Set to
+      false todisable buffering [./mongoose-faq.txt]on all models associated
+      with this connection.
+
+    * [options.bufferTimeoutMS=10000]«number»Mongoose specific option.
+      IfbufferCommandsis true, Mongoose will throw an error
+      afterbufferTimeoutMSif the operation is still buffered.
+
+    * [options.dbName]«string»The name of the database we want to use. If not
+      provided, use database name from connection string.
+
+    * [options.user]«string»username for authentication, equivalent
+      tooptions.auth.username. Maintained for backwards compatibility.
+
+    * [options.pass]«string»password for authentication, equivalent
+      tooptions.auth.password. Maintained for backwards compatibility.
+
+    * [options.maxPoolSize=100]«number»The maximum number of sockets the MongoDB
+      driver will keep open for this connection. Keep in mind that MongoDB only
+      allows one operation per socket at a time, so you may want to increase
+      this if you find you have a few slow queries that are blocking faster
+      queries from proceeding. SeeSlow Trains in MongoDB and Node.js
+      [https://thecodebarbarian.com/slow-trains-in-mongodb-and-nodejs].
+
+    * [options.minPoolSize=0]«number»The minimum number of sockets the MongoDB
+      driver will keep open for this connection. Keep in mind that MongoDB only
+      allows one operation per socket at a time, so you may want to increase
+      this if you find you have a few slow queries that are blocking faster
+      queries from proceeding. SeeSlow Trains in MongoDB and Node.js
+      [https://thecodebarbarian.com/slow-trains-in-mongodb-and-nodejs].
+
+    * [options.serverSelectionTimeoutMS]«number»The MongoDB driver will try to
+      find a server to send any given operation to, and keep retrying
+      forserverSelectionTimeoutMSmilliseconds before erroring out. If not set,
+      the MongoDB driver defaults to using30000(30 seconds).
+
+    * [options.heartbeatFrequencyMS]«number»The MongoDB driver sends a heartbeat
+      everyheartbeatFrequencyMSto check on the status of the connection. A
+      heartbeat is subject toserverSelectionTimeoutMS, so the MongoDB driver
+      will retry failed heartbeats for up to 30 seconds by default. Mongoose
+      only emits a'disconnected'event after a heartbeat has failed, so you may
+      want to decrease this setting to reduce the time between when your server
+      goes down and when Mongoose emits'disconnected'. We recommend you donotset
+      this setting below 1000, too many heartbeats can lead to performance
+      degradation.
+
+    * [options.autoIndex=true]«boolean»Mongoose-specific option. Set to false to
+      disable automatic index creation for all models associated with this
+      connection.
+
+    * [options.socketTimeoutMS=0]«number»How long the MongoDB driver will wait
+      before killing a socket due to inactivityafter initial connection. A
+      socket may be inactive because of either no activity or a long-running
+      operation.socketTimeoutMSdefaults to 0, which means Node.js will not time
+      out the socket due to inactivity. This option is passed
+      toNode.jssocket#setTimeout()function
+      [https://nodejs.org/api/net.html#net_socket_settimeout_timeout_callback]after
+      the MongoDB driver successfully completes.
+
+    * [options.family=0]«number»Passed transparently toNode.js'dns.lookup()
+      [https://nodejs.org/api/dns.html#dns_dns_lookup_hostname_options_callback]function.
+      May be either0,4, or6.4means use IPv4 only,6means use IPv6 only,0means try
+      both.
+
+    * [options.autoCreate=true]«boolean»Set tofalseto disable Mongoose
+      automatically callingcreateCollection()on every model created on this
+      connection. Mongoose sets this option
+      tofalsewhenreadPreferenceissecondary,secondaryPreferred, ornearest.
+      SettingautoCreate: truewithsecondaryorsecondaryPreferredthrows an error.
+
+Opens the connection with a URI usingMongoClient.connect().
+
+--------------------------------------------------------------------------------
+
+
+CONNECTION.PROTOTYPE.PASS [./mongoose-connection.txt]
+
+TYPE:
+
+ * «property»
+
+The password specified in the URI
+
+EXAMPLE: [./mongoose-connection.txt]
+
+mongoose.createConnection('mongodb://val:psw@127.0.0.1:27017/mydb').pass; // "psw"
+
+--------------------------------------------------------------------------------
+
+
+CONNECTION.PROTOTYPE.PLUGIN() [./mongoose-connection.txt]
+
+PARAMETERS:
+
+ * fn«Function»plugin callback
+ * [opts]«object»optional options
+
+RETURNS:
+
+ * «Connection»this
+
+SEE:
+
+ * plugins [./mongoose-plugins.txt]
+
+Declares a plugin executed on all schemas you pass toconn.model()
+
+Equivalent to calling.plugin(fn)on each schema you create.
+
+EXAMPLE: [./mongoose-connection.txt]
+
+const db = mongoose.createConnection('mongodb://127.0.0.1:27017/mydb');
+db.plugin(() =>console.log('Applied'));
+db.plugins.length; // 1
+
+db.model('Test', newSchema({})); // Prints "Applied"
+
+--------------------------------------------------------------------------------
+
+
+CONNECTION.PROTOTYPE.PLUGINS [./mongoose-connection.txt]
+
+TYPE:
+
+ * «property»
+
+The plugins that will be applied to all models created on this connection.
+
+EXAMPLE: [./mongoose-connection.txt]
+
+const db = mongoose.createConnection('mongodb://127.0.0.1:27017/mydb');
+db.plugin(() =>console.log('Applied'));
+db.plugins.length; // 1
+
+db.model('Test', newSchema({})); // Prints "Applied"
+
+--------------------------------------------------------------------------------
+
+
+CONNECTION.PROTOTYPE.PORT [./mongoose-connection.txt]
+
+TYPE:
+
+ * «property»
+
+The port portion of the URI. If multiple hosts, such as a replica set, this will
+contain the port from the first host name in the URI.
+
+EXAMPLE: [./mongoose-connection.txt]
+
+mongoose.createConnection('mongodb://127.0.0.1:27017/mydb').port; // 27017
+
+--------------------------------------------------------------------------------
+
+
+CONNECTION.PROTOTYPE.READYSTATE [./mongoose-connection.txt]
+
+TYPE:
+
+ * «property»
+
+Connection ready state
+
+ * 0 = disconnected
+ * 1 = connected
+ * 2 = connecting
+ * 3 = disconnecting
+
+Each state change emits its associated event name.
+
+EXAMPLE: [./mongoose-connection.txt]
+
+conn.on('connected', callback);
+conn.on('disconnected', callback);
+
+--------------------------------------------------------------------------------
+
+
+CONNECTION.PROTOTYPE.REMOVEDB() [./mongoose-connection.txt]
+
+PARAMETERS:
+
+ * name«string»The database name
+
+RETURNS:
+
+ * «Connection»this
+
+Removes the database connection with the given name created withuseDb().
+
+Throws an error if the database connection was not found.
+
+EXAMPLE: [./mongoose-connection.txt]
+
+// Connect to `initialdb` firstconst conn = await mongoose.createConnection('mongodb://127.0.0.1:27017/initialdb').asPromise();
+
+// Creates an un-cached connection to `mydb`const db = conn.useDb('mydb');
+
+// Closes `db`, and removes `db` from `conn.relatedDbs` and `conn.otherDbs`await conn.removeDb('mydb');
+
+--------------------------------------------------------------------------------
+
+
+CONNECTION.PROTOTYPE.SET() [./mongoose-connection.txt]
+
+PARAMETERS:
+
+ * key«string»
+ * val«any»
+
+Sets the value of the optionkey. Equivalent toconn.options[key] = val
+
+Supported options include:
+
+ * maxTimeMS: SetmaxTimeMS [./mongoose-query.txt]for all queries on this
+   connection.
+ * 'debug': Iftrue, prints the operations mongoose sends to MongoDB to the
+   console. If a writable stream is passed, it will log to that stream, without
+   colorization. If a callback function is passed, it will receive the
+   collection name, the method name, then all arguments passed to the method.
+   For example, if you wanted to replicate the default logging, you could output
+   from the callbackMongoose:
+   ${collectionName}.${methodName}(${methodArgs.join(', ')}).
+
+EXAMPLE: [./mongoose-connection.txt]
+
+conn.set('test', 'foo');
+conn.get('test'); // 'foo'
+conn.options.test; // 'foo'
+
+--------------------------------------------------------------------------------
+
+
+CONNECTION.PROTOTYPE.SETCLIENT() [./mongoose-connection.txt]
+
+PARAMETERS:
+
+ * client«MongClient»The Client to set to be used.
+
+RETURNS:
+
+ * «Connection»this
+
+Set theMongoDB driverMongoClient
+[https://mongodb.github.io/node-mongodb-native/7.0/classes/MongoClient.html]instance
+that this connection uses to talk to MongoDB. This is useful if you already have
+a MongoClient instance, and want to reuse it.
+
+EXAMPLE: [./mongoose-connection.txt]
+
+const client = await mongodb.MongoClient.connect('mongodb://127.0.0.1:27017/test');
+
+const conn = mongoose.createConnection().setClient(client);
+
+conn.getClient(); // MongoClient { ... }
+conn.readyState; // 1, means 'CONNECTED'
+
+--------------------------------------------------------------------------------
+
+
+CONNECTION.PROTOTYPE.STARTSESSION() [./mongoose-connection.txt]
+
+PARAMETERS:
+
+ * [options]«object»see themongodb driver options
+   [https://mongodb.github.io/node-mongodb-native/7.0/classes/MongoClient.html#startSession]
+    * [options.causalConsistency=true]«boolean»set to false to disable causal
+      consistency
+
+RETURNS:
+
+ * «Promise<ClientSession>»promise that resolves to a MongoDB
+   driverClientSession
+
+Starts aMongoDB session
+[https://www.mongodb.com/docs/manual/reference/server-sessions/]for benefits
+like causal consistency,retryable writes
+[https://www.mongodb.com/docs/manual/core/retryable-writes/], andtransactions
+[https://thecodebarbarian.com/a-node-js-perspective-on-mongodb-4-transactions.html].
+
+EXAMPLE: [./mongoose-connection.txt]
+
+const session = await conn.startSession();
+let doc = awaitPerson.findOne({ name: 'Ned Stark' }, null, { session });
+await doc.deleteOne();
+// `doc` will always be null, even if reading from a replica set// secondary. Without causal consistency, it is possible to// get a doc back from the below query if the query reads from a// secondary that is experiencing replication lag.
+doc = awaitPerson.findOne({ name: 'Ned Stark' }, null, { session, readPreference: 'secondary' });
+
+--------------------------------------------------------------------------------
+
+
+CONNECTION.PROTOTYPE.SYNCINDEXES() [./mongoose-connection.txt]
+
+PARAMETERS:
+
+ * [options]«object»
+    * [options.continueOnError]«boolean»falseby default. If set totrue, mongoose
+      will not throw an error if one model syncing failed, and will return an
+      object where the keys are the names of the models, and the values are the
+      results/errors for each model.
+
+RETURNS:
+
+ * «Promise<object>»Returns a Promise, when the Promise resolves the value is a
+   list of the dropped indexes.
+
+Syncs all the indexes for the models registered with this connection.
+
+--------------------------------------------------------------------------------
+
+
+CONNECTION.PROTOTYPE.TRANSACTION() [./mongoose-connection.txt]
+
+PARAMETERS:
+
+ * fn«Function»Function to execute in a transaction
+ * [options]«[object Object]»Optional settings for the transaction
+
+RETURNS:
+
+ * «Promise<any>»promise that is fulfilled if Mongoose successfully committed
+   the transaction, or rejects if the transaction was aborted or if Mongoose
+   failed to commit the transaction. If fulfilled, the promise resolves to a
+   MongoDB command result.
+
+Executes the wrapped async function in a transaction. Mongoose will commit the
+transaction if the async function executes successfully and attempt to retry if
+there was a retriable error.
+
+Calls the MongoDB driver'ssession.withTransaction()
+[https://mongodb.github.io/node-mongodb-native/7.0/classes/ClientSession.html#withTransaction],
+but also handles resetting Mongoose document state as shown below.
+
+EXAMPLE: [./mongoose-connection.txt]
+
+const doc = newPerson({ name: 'Will Riker' });
+await db.transaction(asyncfunctionsetRank(session) {
+  doc.rank = 'Captain';
+  await doc.save({ session });
+  doc.isNew; // false// Throw an error to abort the transactionthrownewMongooseError('Oops!');
+},{ readPreference: 'primary' }).catch(() => {});
+
+// true, `transaction()` reset the document's state because the// transaction was aborted.
+doc.isNew;
+
+--------------------------------------------------------------------------------
+
+
+CONNECTION.PROTOTYPE.USEDB() [./mongoose-connection.txt]
+
+PARAMETERS:
+
+ * name«string»The database name
+ * [options]«object»
+    * [options.useCache=false]«boolean»If true, cache results so
+      callinguseDb()multiple times with the same name only creates 1 connection
+      object.
+
+RETURNS:
+
+ * «Connection»New Connection Object
+
+Switches to a different database using the sameconnection pool
+[./mongoose-connections.txt].
+
+Returns a new connection object, with the new db.
+
+EXAMPLE: [./mongoose-connection.txt]
+
+// Connect to `initialdb` firstconst conn = await mongoose.createConnection('mongodb://127.0.0.1:27017/initialdb').asPromise();
+
+// Creates an un-cached connection to `mydb`const db = conn.useDb('mydb');
+// Creates a cached connection to `mydb2`. All calls to `conn.useDb('mydb2', { useCache: true })` will return the same// connection instance as opposed to creating a new connection instanceconst db2 = conn.useDb('mydb2', { useCache: true });
+
+--------------------------------------------------------------------------------
+
+
+CONNECTION.PROTOTYPE.USER [./mongoose-connection.txt]
+
+TYPE:
+
+ * «property»
+
+The username specified in the URI
+
+EXAMPLE: [./mongoose-connection.txt]
+
+mongoose.createConnection('mongodb://val:psw@127.0.0.1:27017/mydb').user; // "val"
+
+--------------------------------------------------------------------------------
+
+
+CONNECTION.PROTOTYPE.WATCH() [./mongoose-connection.txt]
+
+PARAMETERS:
+
+ * [pipeline]«Array»
+ * [options]«object»passed without changes tothe MongoDB
+   driver'sDb#watch()function
+   [https://mongodb.github.io/node-mongodb-native/7.0/classes/Db.html#watch]
+
+RETURNS:
+
+ * «ChangeStream»mongoose-specific change stream wrapper, inherits from
+   EventEmitter
+
+Watches the entire underlying database for changes. Similar toModel.watch()
+[./mongoose-model.txt].
+
+This function doesnottrigger any middleware. In particular, it doesnottrigger
+aggregate middleware.
+
+The ChangeStream object is an event emitter that emits the following events:
+
+ * 'change': A change occurred, see below example
+ * 'error': An unrecoverable error occurred. In particular, change streams
+   currently error out if they lose connection to the replica set primary.
+   Followthis GitHub issue
+   [https://github.com/Automattic/mongoose/issues/6799]for updates.
+ * 'end': Emitted if the underlying stream is closed
+ * 'close': Emitted if the underlying stream is closed
+
+EXAMPLE: [./mongoose-connection.txt]
+
+constUser = conn.model('User', newSchema({ name: String }));
+
+const changeStream = conn.watch().on('change', data =>console.log(data));
+
+// Triggers a 'change' event on the change stream.awaitUser.create({ name: 'test' });
+
+--------------------------------------------------------------------------------
+
+
+CONNECTION.PROTOTYPE.WITHSESSION() [./mongoose-connection.txt]
+
+PARAMETERS:
+
+ * executor«Function»called with 1 argument: aClientSessioninstance
+
+RETURNS:
+
+ * «Promise»resolves to the return value of the executor function
+
+A convenience wrapper forconnection.client.withSession().
+
+EXAMPLE: [./mongoose-connection.txt]
+
+await conn.withSession(async session => {
+  const doc = awaitTestModel.findOne().session(session);
+});

@@ -1,0 +1,21 @@
+{
+  "name": "@vueuse/core",
+  "version": "15.1.0",
+  "pages": [
+    "vueuse-core-guide.txt",
+    "vueuse-core-best-practice.txt",
+    "vueuse-core-config.txt",
+    "vueuse-core-components.txt",
+    "vueuse-core-work-with-ai.txt",
+    "vueuse-core-contributing.txt",
+    "vueuse-core-guidelines.txt",
+    "vueuse-core-add-ons.txt",
+    "vueuse-core-ecosystem.txt",
+    "vueuse-core-export-size.txt",
+    "vueuse-core-functions.txt",
+    "vueuse-core-why-no-translations.txt",
+    "vueuse-core-team.txt",
+    "vueuse-core-index-2.txt",
+    "vueuse-core-index-7.txt"
+  ]
+}

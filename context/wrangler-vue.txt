@@ -1,0 +1,171 @@
+1. Home [./wrangler-index.txt]
+ 2. /Workers [./wrangler-workers.txt]
+ 3. / …
+    Framework guides
+ 4. /Web applications
+ 5. /Vue
+
+
+VUE
+
+Last updatedApr 23, 2026Copy as MarkdownView as Markdown [index.md]Agent setup
+[./wrangler-agent-setup.txt]
+Overview1. Set up a new project2. Develop locally with the Cloudflare Vite
+plugin3. Deploy your projectAsset RoutingUse bindings with Vue
+
+
+In this guide, you will create a newVue↗︎ [https://vuejs.org/]application and
+deploy to Cloudflare Workers (with the newWorkers Assets
+[./wrangler-static-assets.txt]).
+
+
+1. SET UP A NEW PROJECT
+
+./wrangler-vue.txt
+
+Use thecreate-cloudflare↗︎ [https://www.npmjs.com/package/create-cloudflare]CLI
+(C3) to set up a new project. C3 will create a new project directory, use code
+from the official Vue template, and provide the option to deploy instantly.
+
+To usecreate-cloudflareto create a new Vue project with Workers Assets, run the
+following command:
+
+npmyarnpnpm
+
+npm create cloudflare@latest -- my-vue-app --framework=vue
+
+yarn create cloudflare my-vue-app --framework=vue
+
+pnpm create cloudflare@latest my-vue-app --framework=vue
+
+How is this project set up?
+
+Below is a simplified file tree of the project.
+
+ * my-vue-app
+   * src/
+     * App.vue
+   * server/
+     * index.ts
+   * index.html
+   * vite.config.ts
+   * wrangler.jsonc
+
+wrangler.jsoncis yourWrangler configuration file
+[./wrangler-configuration-8.txt]. In this file:
+
+ * mainpoints toserver/index.ts. This is your Worker, which is going to act as
+   your backend API.
+ * assets.not_found_handlingis set tosingle-page-application, which means that
+   routes that are handled by your Vue SPA do not go to the Worker, and are thus
+   free.
+ * If you want to add bindings to resources on Cloudflare's developer platform,
+   you configure them here. Read more aboutbindings [./wrangler-bindings.txt].
+
+vite.config.tsis set up to use theCloudflare Vite plugin
+[./wrangler-vite-plugin.txt]. This runs your Worker in the Cloudflare Workers
+runtime, ensuring your local development environment is as close to production
+as possible.
+
+server/index.tsis your backend API, which contains a single endpoint,/api/, that
+returns a text response. Atsrc/App.vue, your Vue app calls this endpoint to get
+a message back and displays this.
+
+
+2. DEVELOP LOCALLY WITH THECLOUDFLARE VITE PLUGIN [./wrangler-vite-plugin.txt]
+
+./wrangler-vue.txt
+
+After you have created your project, run the following command in the project
+directory to start a local server. This will allow you to preview your project
+locally during development.
+
+npmyarnpnpm
+
+npm run dev
+
+yarn run dev
+
+pnpm run dev
+
+What's happening in local development?
+
+This project uses Vite for local development and build, and thus comes with all
+of Vite's features, including hot module replacement (HMR). In
+addition,vite.config.tsis set up to use theCloudflare Vite plugin
+[./wrangler-vite-plugin.txt]. This runs your application in the Cloudflare
+Workers runtime, just like in production, and enables access to local emulations
+of bindings.
+
+
+3. DEPLOY YOUR PROJECT
+
+./wrangler-vue.txt
+
+Your project can be deployed to a*.workers.devsubdomain or aCustom Domain
+[./wrangler-custom-domains.txt], from your own machine or from any CI/CD system,
+includingCloudflare's own [./wrangler-builds.txt].
+
+The following command will build and deploy your project. If you are using CI,
+ensure you update your"deploy command"
+[./wrangler-configuration-4.txt]configuration appropriately.
+
+npmyarnpnpm
+
+npm run deploy
+
+yarn run deploy
+
+pnpm run deploy
+
+--------------------------------------------------------------------------------
+
+
+ASSET ROUTING
+
+./wrangler-vue.txt
+
+If you're using Vue as a SPA, you will want to setnot_found_handling =
+"single_page_application"in your Wrangler configuration file.
+
+By default, Cloudflare first tries to match a request path against a static
+asset path, which is based on the file structure of the uploaded asset
+directory. This is either the directory specified byassets.directoryin your
+Wrangler config or, in the case of theCloudflare Vite plugin
+[./wrangler-vite-plugin.txt], the output directory of the client build. Failing
+that, we invoke a Worker if one is present. If there is no Worker, or the Worker
+then uses the asset binding, Cloudflare will fallback to the behaviour set
+bynot_found_handling [./wrangler-static-assets.txt].
+
+Refer to therouting documentation
+[https://developers.cloudflare.com/workers/static-assets/routing/]for more
+information about how routing works with static assets, and how to customize
+this behavior.
+
+
+USE BINDINGS WITH VUE
+
+./wrangler-vue.txt
+
+Your new project also contains a Worker at./server/index.ts, which you can use
+as a backend API for your Vue application. While your Vue application cannot
+directly access Workers bindings, it can interact with them through this Worker.
+You can makefetch()requests [./wrangler-fetch.txt]from your Vue application to
+the Worker, which can then handle the request and use bindings.
+
+With bindings, your application can be fully integrated with the Cloudflare
+Developer Platform, giving you access to compute, storage, AI and more.
+
+
+BINDINGS [./wrangler-bindings.txt]
+
+Access to compute, storage, AI and more.
+PreviousOpenNext adapter [./wrangler-opennext.txt]NextRedwoodSDK
+[./wrangler-redwoodsdk.txt]
+
+Was this helpful?
+
+YesNo
+Edit page
+[https://github.com/cloudflare/cloudflare-docs/edit/production/src/content/docs/workers/framework-guides/web-apps/vue.mdx]Report
+issue [https://github.com/cloudflare/cloudflare-docs/issues/new/choose]

@@ -1,0 +1,401 @@
+* 
+ * Guides
+ * Clock
+
+On this page
+
+
+CLOCK
+
+
+INTRODUCTION ./playwright-clock.txt
+
+Accurately simulating time-dependent behavior is essential for verifying the
+correctness of applications. UtilizingClock
+[https://playwright.dev/docs/api/class-clock]functionality allows developers to
+manipulate and control time within tests, enabling the precise validation of
+features such as rendering time, timeouts, scheduled tasks without the delays
+and variability of real-time execution.
+
+TheClock [https://playwright.dev/docs/api/class-clock]API provides the following
+methods to control time:
+
+ * setFixedTime: Sets the fixed time forDate.now()andnew Date().
+ * install: initializes the clock and allows you to:
+   * pauseAt: Pauses the time at a specific time.
+   * fastForward: Fast forwards the time.
+   * runFor: Runs the time for a specific duration.
+   * resume: Resumes the time.
+ * setSystemTime: Sets the current system time.
+
+The recommended approach is to usesetFixedTimeto set the time to a specific
+value. If that doesn't work for your use case, you can useinstallwhich allows
+you to pause time later on, fast forward it, tick it, etc.setSystemTimeis only
+recommended for advanced use cases.
+
+note
+
+page.clock [https://playwright.dev/docs/api/class-page#page-clock]overrides
+native global classes and functions related to time allowing them to be manually
+controlled:
+
+ * Date
+ * Temporal.Now
+ * setTimeout
+ * clearTimeout
+ * setInterval
+ * clearInterval
+ * requestAnimationFrame
+ * cancelAnimationFrame
+ * requestIdleCallback
+ * cancelIdleCallback
+ * performance
+ * Event.timeStamp
+
+
+
+warning
+
+If you callinstallat any point in your test, the callMUSToccur before any other
+clock related calls (see note above for list). Calling these methods out of
+order will result in undefined behavior. For example, you cannot
+callsetInterval, followed byinstall, thenclearInterval, asinstalloverrides the
+native definition of the clock functions.
+
+
+TEST WITH PREDEFINED TIME ./playwright-clock.txt
+
+Often you only need to fakeDate.nowwhile keeping the timers going. That way the
+time flows naturally, butDate.nowalways returns a fixed value.
+
+
+                    
+<divid="current-time"data-testid="current-time"></div>
+
+                    
+<script>
+
+                    
+constrenderTime=()=>{
+
+                    
+document.getElementById('current-time').textContent=
+
+                    
+newDate().toLocaleString();
+
+                    
+};
+
+                    
+setInterval(renderTime,1000);
+
+                    
+</script>
+
+
+
+
+                    
+await page.clock.setFixedTime(newDate('2024-02-02T10:00:00'));
+
+                    
+await page.goto('http://localhost:3333');
+
+                    
+awaitexpect(page.getByTestId('current-time')).toHaveText('2/2/2024, 10:00:00 AM');
+
+                    
+
+
+                    
+await page.clock.setFixedTime(newDate('2024-02-02T10:30:00'));
+
+                    
+// We know that the page has a timer that updates the time every second.
+
+                    
+awaitexpect(page.getByTestId('current-time')).toHaveText('2/2/2024, 10:30:00 AM');
+
+
+
+
+CONSISTENT TIME AND TIMERS ./playwright-clock.txt
+
+Sometimes your timers depend onDate.nowand are confused when theDate.nowvalue
+does not change over time. In this case, you can install the clock and fast
+forward to the time of interest when testing.
+
+
+                    
+<divid="current-time"data-testid="current-time"></div>
+
+                    
+<script>
+
+                    
+constrenderTime=()=>{
+
+                    
+document.getElementById('current-time').textContent=
+
+                    
+newDate().toLocaleString();
+
+                    
+};
+
+                    
+setInterval(renderTime,1000);
+
+                    
+</script>
+
+
+
+
+                    
+// Initialize clock with some time before the test time and let the page load
+
+                    
+// naturally. `Date.now` will progress as the timers fire.
+
+                    
+await page.clock.install({time:newDate('2024-02-02T08:00:00')});
+
+                    
+await page.goto('http://localhost:3333');
+
+                    
+
+
+                    
+// Pretend that the user closed the laptop lid and opened it again at 10am,
+
+                    
+// Pause the time once reached that point.
+
+                    
+await page.clock.pauseAt(newDate('2024-02-02T10:00:00'));
+
+                    
+
+
+                    
+// Assert the page state.
+
+                    
+awaitexpect(page.getByTestId('current-time')).toHaveText('2/2/2024, 10:00:00 AM');
+
+                    
+
+
+                    
+// Close the laptop lid again and open it at 10:30am.
+
+                    
+await page.clock.fastForward('30:00');
+
+                    
+awaitexpect(page.getByTestId('current-time')).toHaveText('2/2/2024, 10:30:00 AM');
+
+
+
+
+TEST INACTIVITY MONITORING ./playwright-clock.txt
+
+Inactivity monitoring is a common feature in web applications that logs out
+users after a period of inactivity. Testing this feature can be tricky because
+you need to wait for a long time to see the effect. With the help of the clock,
+you can speed up time and test this feature quickly.
+
+
+                    
+<divid="remaining-time"data-testid="remaining-time"></div>
+
+                    
+<script>
+
+                    
+const endTime =Date.now()+5*60_000;
+
+                    
+constrenderTime=()=>{
+
+                    
+const diffInSeconds =Math.round((endTime -Date.now())/1000);
+
+                    
+if(diffInSeconds <=0){
+
+                    
+document.getElementById('remaining-time').textContent=
+
+                    
+'You have been logged out due to inactivity.';
+
+                    
+}else{
+
+                    
+document.getElementById('remaining-time').textContent=
+
+                    
+`You will be logged out in ${diffInSeconds} seconds.`;
+
+                    
+}
+
+                    
+setTimeout(renderTime,1000);
+
+                    
+};
+
+                    
+renderTime();
+
+                    
+</script>
+
+                    
+<buttontype="button">Interaction</button>
+
+
+
+
+                    
+// Initial time does not matter for the test, so we can pick current time.
+
+                    
+await page.clock.install();
+
+                    
+await page.goto('http://localhost:3333');
+
+                    
+// Interact with the page
+
+                    
+await page.getByRole('button').click();
+
+                    
+
+
+                    
+// Fast forward time 5 minutes as if the user did not do anything.
+
+                    
+// Fast forward is like closing the laptop lid and opening it after 5 minutes.
+
+                    
+// All the timers due will fire once immediately, as in the real browser.
+
+                    
+await page.clock.fastForward('05:00');
+
+                    
+
+
+                    
+// Check that the user was logged out automatically.
+
+                    
+awaitexpect(page.getByText('You have been logged out due to inactivity.')).toBeVisible();
+
+
+
+
+TICK THROUGH TIME MANUALLY, FIRING ALL THE TIMERS CONSISTENTLY
+./playwright-clock.txt
+
+In rare cases, you may want to tick through time manually, firing all timers and
+animation frames in the process to achieve a fine-grained control over the
+passage of time.
+
+
+                    
+<divid="current-time"data-testid="current-time"></div>
+
+                    
+<script>
+
+                    
+constrenderTime=()=>{
+
+                    
+document.getElementById('current-time').textContent=
+
+                    
+newDate().toLocaleString();
+
+                    
+};
+
+                    
+setInterval(renderTime,1000);
+
+                    
+</script>
+
+
+
+
+                    
+// Initialize clock with a specific time, let the page load naturally.
+
+                    
+await page.clock.install({time:newDate('2024-02-02T08:00:00')});
+
+                    
+await page.goto('http://localhost:3333');
+
+                    
+
+
+                    
+// Pause the time flow, stop the timers, you now have manual control
+
+                    
+// over the page time.
+
+                    
+await page.clock.pauseAt(newDate('2024-02-02T10:00:00'));
+
+                    
+awaitexpect(page.getByTestId('current-time')).toHaveText('2/2/2024, 10:00:00 AM');
+
+                    
+
+
+                    
+// Tick through time manually, firing all timers in the process.
+
+                    
+// In this case, time will be updated in the screen 2 times.
+
+                    
+await page.clock.runFor(2000);
+
+                    
+awaitexpect(page.getByTestId('current-time')).toHaveText('2/2/2024, 10:00:02 AM');
+
+
+
+
+RELATED VIDEOS ./playwright-clock.txt
+
+
+Previous
+Chrome extensions
+[./playwright-chrome-extensions.txt]
+Next
+Component testing
+[./playwright-test-components.txt]
+ * Introduction [./playwright-clock.txt]
+ * Test with predefined time [./playwright-clock.txt]
+ * Consistent time and timers [./playwright-clock.txt]
+ * Test inactivity monitoring [./playwright-clock.txt]
+ * Tick through time manually, firing all the timers consistently
+   [./playwright-clock.txt]
+ * Related Videos [./playwright-clock.txt]

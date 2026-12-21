@@ -1,0 +1,1368 @@
+LINTER
+
+Biome’s linter finds bugs, risky patterns, and outdated code, and fixes many of
+them for you. It comes with880 rules across allsupported languages
+[https://biomejs.dev/introduction/language-support], and a recommended set of
+them is enabled out of the box. When no built-in rule covers a convention of
+your project, you can enforce it with aplugin
+[https://biomejs.dev/guides/plugins].
+
+
+LINT YOUR FILES
+
+Section titled “Lint your files” [./biomejs-biome-linter.txt]
+
+Run thelintcommand from the root of your project:
+
+ * npm [./biomejs-biome-linter.txt]
+ * pnpm [./biomejs-biome-linter.txt]
+ * bun [./biomejs-biome-linter.txt]
+ * deno [./biomejs-biome-linter.txt]
+ * yarn [./biomejs-biome-linter.txt]
+ * standalone [./biomejs-biome-linter.txt]
+
+
+                  
+
+                    
+npxbiomelint
+                  
+
+
+
+
+
+                  
+
+                    
+pnpmbiomelint
+                  
+
+
+
+
+
+                  
+
+                    
+bunxbiomelint
+                  
+
+
+
+
+
+                  
+
+                    
+denorun-Anpm:@biomejs/biomelint
+                  
+
+
+
+
+
+                  
+
+                    
+yarnbiomelint
+                  
+
+
+
+
+
+                  
+
+                    
+biomelint
+                  
+
+
+
+
+Biome reports each problem as adiagnostic
+[https://biomejs.dev/reference/diagnostics]that explains what is wrong, why it
+matters, and how to fix it. You can pass files and folders to lint only part of
+your project, such asbiome lint ./src. To choose files with glob patterns,
+uselinter.includes [./biomejs-biome-linter.txt]instead, because your
+shellexpands the globs you pass
+[https://biomejs.dev/configuration/configure-biome#pass-files-on-the-command-line].
+
+To format, lint, and sort imports in a single pass, usebiome check
+[https://biomejs.dev/reference/cli#biome-check]instead. See theCLI reference
+[https://biomejs.dev/reference/cli#biome-lint]for every option of
+thelintcommand.
+
+
+FIX PROBLEMS AUTOMATICALLY
+
+Section titled “Fix problems automatically” [./biomejs-biome-linter.txt]
+
+Many rules come with a fix. Biome splits fixes into two kinds, depending on how
+confident it is that the fix keeps your code working the same way.
+
+
+SAFE FIXES
+
+Section titled “Safe fixes” [./biomejs-biome-linter.txt]
+
+A safe fix never changes what your code does, so you can apply it without
+reviewing it. Apply all safe fixes with--write:
+
+ * npm [./biomejs-biome-linter.txt]
+ * pnpm [./biomejs-biome-linter.txt]
+ * bun [./biomejs-biome-linter.txt]
+ * deno [./biomejs-biome-linter.txt]
+ * yarn [./biomejs-biome-linter.txt]
+ * standalone [./biomejs-biome-linter.txt]
+
+
+                  
+
+                    
+npxbiomelint--write
+                  
+
+
+
+
+
+                  
+
+                    
+pnpmbiomelint--write
+                  
+
+
+
+
+
+                  
+
+                    
+bunxbiomelint--write
+                  
+
+
+
+
+
+                  
+
+                    
+denorun-Anpm:@biomejs/biomelint--write
+                  
+
+
+
+
+
+                  
+
+                    
+yarnbiomelint--write
+                  
+
+
+
+
+
+                  
+
+                    
+biomelint--write
+                  
+
+
+
+
+In your editor, you can apply safe fixes every time you save a file. SeeSet up
+your editor [./biomejs-biome-editors.txt].
+
+
+UNSAFE FIXES
+
+Section titled “Unsafe fixes” [./biomejs-biome-linter.txt]
+
+An unsafe fix might change what your code does, so you should review it before
+keeping it. Apply both safe and unsafe fixes with--write --unsafe:
+
+ * npm [./biomejs-biome-linter.txt]
+ * pnpm [./biomejs-biome-linter.txt]
+ * bun [./biomejs-biome-linter.txt]
+ * deno [./biomejs-biome-linter.txt]
+ * yarn [./biomejs-biome-linter.txt]
+ * standalone [./biomejs-biome-linter.txt]
+
+
+                  
+
+                    
+npxbiomelint--write--unsafe
+                  
+
+
+
+
+
+                  
+
+                    
+pnpmbiomelint--write--unsafe
+                  
+
+
+
+
+
+                  
+
+                    
+bunxbiomelint--write--unsafe
+                  
+
+
+
+
+
+                  
+
+                    
+denorun-Anpm:@biomejs/biomelint--write--unsafe
+                  
+
+
+
+
+
+                  
+
+                    
+yarnbiomelint--write--unsafe
+                  
+
+
+
+
+
+                  
+
+                    
+biomelint--write--unsafe
+                  
+
+
+
+
+Editors never apply unsafe fixes on save, but they offer them as quick fixes
+that you can apply one at a time.
+
+A fix can be marked unsafe even when it looks harmless. Usually, the fix can
+change the behavior of some programs, the rule is still being refined, or the
+fix would get in your way while you type. For example, the fix
+fornoUnusedVariables
+[https://biomejs.dev/linter/rules/no-unused-variables]renames a variable you
+might be about to use.
+
+If you think a fix should be safe,open an issue
+[https://github.com/biomejs/biome/issues/new/choose]. You can alsochange how a
+fix is applied [./biomejs-biome-linter.txt]in your project.
+
+
+RULE GROUPS
+
+Section titled “Rule groups” [./biomejs-biome-linter.txt]
+
+Rules are organized into groups that describe what kind of problem they catch:
+
+GROUP         WHAT ITS RULES CATCH
+a11y          Accessibility problems.
+complexity    Code that is more complicated than it needs to be.
+correctness   Code that is guaranteed to be wrong or useless.
+nursery       Varies: these are new rules that are still being developed.
+              SeeNursery [./biomejs-biome-linter.txt].
+performance   Code that could run faster or use fewer resources.
+security      Potential security flaws.
+style         Inconsistent or non-idiomatic code. These rules emit
+              warnings by default.
+suspicious    Code that is likely to be wrong or unintended.
+
+Rule names also tell you what they do: rules that start withnoforbid something,
+likenoDebugger [https://biomejs.dev/linter/rules/no-debugger], and rules that
+start withuserequire something, likeuseConst
+[https://biomejs.dev/linter/rules/use-const].
+
+
+NURSERY
+
+Section titled “Nursery” [./biomejs-biome-linter.txt]
+
+Thenurserygroup holds new rules that might still have bugs or performance
+issues. On stable releases, you must enable them explicitly, even if they are
+marked as recommended. Once a rule is stable, it moves to another group.
+
+Nursery rules are not covered by semantic versioning, so they can change or be
+removed in any release.
+
+
+CONFIGURE RULES
+
+Section titled “Configure rules” [./biomejs-biome-linter.txt]
+
+Every rule belongs to agroup [./biomejs-biome-linter.txt], and you configure it
+under that group in yourbiome.jsonfile. The documentation page of each rule
+shows its group, its default severity, and whether it is recommended. Browse
+them all in thelist of lint rules [./biomejs-biome-rules.txt].
+
+
+ENABLE A RULE
+
+Section titled “Enable a rule” [./biomejs-biome-linter.txt]
+
+Set a rule to"on"to enable it with its default severity. This is how you turn on
+rules that are not recommended:
+
+biome.json
+
+
+              
+
+                
+
+                
+{
+              
+              
+
+                
+
+                
+"linter": {
+              
+              
+
+                
+
+                
+"rules": {
+              
+              
+
+                
+
+                
+"style": {
+              
+              
+
+                
+
+                
+"noShoutyConstants": "on"
+              
+              
+
+                
+
+                
+}
+              
+              
+
+                
+
+                
+}
+              
+              
+
+                
+
+                
+}
+              
+              
+
+                
+
+                
+}
+              
+
+
+
+
+If you only want a handful of rules, start from an empty set withpreset
+[https://biomejs.dev/reference/configuration#linterrulespreset]and enable the
+rules you need:
+
+biome.json
+
+
+              
+
+                
+
+                
+{
+              
+              
+
+                
+
+                
+"linter": {
+              
+              
+
+                
+
+                
+"rules": {
+              
+              
+
+                
+
+                
+"preset": "none",
+              
+              
+
+                
+
+                
+"suspicious": {
+              
+              
+
+                
+
+                
+"noDebugger": "on"
+              
+              
+
+                
+
+                
+}
+              
+              
+
+                
+
+                
+}
+              
+              
+
+                
+
+                
+}
+              
+              
+
+                
+
+                
+}
+              
+
+
+
+
+
+DISABLE A RULE
+
+Section titled “Disable a rule” [./biomejs-biome-linter.txt]
+
+Set a rule to"off"to disable it:
+
+biome.json
+
+
+              
+
+                
+
+                
+{
+              
+              
+
+                
+
+                
+"linter": {
+              
+              
+
+                
+
+                
+"rules": {
+              
+              
+
+                
+
+                
+"suspicious": {
+              
+              
+
+                
+
+                
+"noDebugger": "off"
+              
+              
+
+                
+
+                
+}
+              
+              
+
+                
+
+                
+}
+              
+              
+
+                
+
+                
+}
+              
+              
+
+                
+
+                
+}
+              
+
+
+
+
+To disable every rule of a group at once, set the group itself to"off". For
+example, a backend project might not need the accessibility rules:
+
+biome.json
+
+
+              
+
+                
+
+                
+{
+              
+              
+
+                
+
+                
+"linter": {
+              
+              
+
+                
+
+                
+"rules": {
+              
+              
+
+                
+
+                
+"a11y": "off"
+              
+              
+
+                
+
+                
+}
+              
+              
+
+                
+
+                
+}
+              
+              
+
+                
+
+                
+}
+              
+
+
+
+
+
+CHANGE THE SEVERITY
+
+Section titled “Change the severity” [./biomejs-biome-linter.txt]
+
+Instead of"on", you can choose the severity of a rule’s diagnostics. The
+severity decides whether a violation fails your CI:
+
+ * "error": the CLI exits with an error code. Use it for problems that must
+   block a merge.
+ * "warn": the CLI reports the problem but still succeeds, unless you
+   pass--error-on-warnings.
+ * "info": the CLI reports the problem and always succeeds, even
+   with--error-on-warnings.
+
+biome.json
+
+
+              
+
+                
+
+                
+{
+              
+              
+
+                
+
+                
+"linter": {
+              
+              
+
+                
+
+                
+"rules": {
+              
+              
+
+                
+
+                
+"suspicious": {
+              
+              
+
+                
+
+                
+"noExplicitAny": "warn"
+              
+              
+
+                
+
+                
+}
+              
+              
+
+                
+
+                
+}
+              
+              
+
+                
+
+                
+}
+              
+              
+
+                
+
+                
+}
+              
+
+
+
+
+You can also set the severity of a whole group, such as"style": "warn".
+
+
+RULE OPTIONS
+
+Section titled “Rule options” [./biomejs-biome-linter.txt]
+
+Some rules accept options. To set them, replace the severity with an object that
+has aleveland anoptionsfield:
+
+biome.json
+
+
+              
+
+                
+
+                
+{
+              
+              
+
+                
+
+                
+"linter": {
+              
+              
+
+                
+
+                
+"rules": {
+              
+              
+
+                
+
+                
+"style": {
+              
+              
+
+                
+
+                
+"useNamingConvention": {
+              
+              
+
+                
+
+                
+"level": "error",
+              
+              
+
+                
+
+                
+"options": {
+              
+              
+
+                
+
+                
+"strictCase": false
+              
+              
+
+                
+
+                
+}
+              
+              
+
+                
+
+                
+}
+              
+              
+
+                
+
+                
+}
+              
+              
+
+                
+
+                
+}
+              
+              
+
+                
+
+                
+}
+              
+              
+
+                
+
+                
+}
+              
+
+
+
+
+The documentation page of each rule lists the options it supports.
+
+
+CONFIGURE THE CODE FIX
+
+Section titled “Configure the code fix” [./biomejs-biome-linter.txt]
+
+For rules that have a fix, you can change how it is applied with thefixfield:
+
+ * "safe": treat the fix as safe, so it applies with--writeand on save.
+ * "unsafe": treat the fix as unsafe, so it only applies with--write --unsafe.
+ * "none": do not offer a fix.
+
+biome.jsonc
+
+
+              
+
+                
+
+                
+{
+              
+              
+
+                
+
+                
+"linter": {
+              
+              
+
+                
+
+                
+"rules": {
+              
+              
+
+                
+
+                
+"correctness": {
+              
+              
+
+                
+
+                
+"noUnusedVariables": {
+              
+              
+
+                
+
+                
+"level": "error",
+              
+              
+
+                
+
+                
+"fix": "none"// only report unused variables
+              
+              
+
+                
+
+                
+}
+              
+              
+
+                
+
+                
+},
+              
+              
+
+                
+
+                
+"style": {
+              
+              
+
+                
+
+                
+"useTemplate": {
+              
+              
+
+                
+
+                
+"level": "warn",
+              
+              
+
+                
+
+                
+"fix": "safe"// fix string concatenation on save
+              
+              
+
+                
+
+                
+}
+              
+              
+
+                
+
+                
+}
+              
+              
+
+                
+
+                
+}
+              
+              
+
+                
+
+                
+}
+              
+              
+
+                
+
+                
+}
+              
+
+
+
+
+
+LINT SOME FILES DIFFERENTLY
+
+Section titled “Lint some files differently” [./biomejs-biome-linter.txt]
+
+To configure rules differently for some files, useoverrides
+[https://biomejs.dev/configuration/configure-biome#use-different-settings-for-some-files].
+For example, tests often need looser rules than the rest of your code:
+
+biome.json
+
+
+              
+
+                
+
+                
+{
+              
+              
+
+                
+
+                
+"overrides": [
+              
+              
+
+                
+
+                
+{
+              
+              
+
+                
+
+                
+"includes": ["**/*.test.ts"],
+              
+              
+
+                
+
+                
+"linter": {
+              
+              
+
+                
+
+                
+"rules": {
+              
+              
+
+                
+
+                
+"suspicious": {
+              
+              
+
+                
+
+                
+"noExplicitAny": "off"
+              
+              
+
+                
+
+                
+}
+              
+              
+
+                
+
+                
+}
+              
+              
+
+                
+
+                
+}
+              
+              
+
+                
+
+                
+}
+              
+              
+
+                
+
+                
+]
+              
+              
+
+                
+
+                
+}
+              
+
+
+
+
+
+RUN ONLY SOME RULES
+
+Section titled “Run only some rules” [./biomejs-biome-linter.txt]
+
+To focus on specific problems, pass--onlyto run nothing but the given rules,
+groups, or domains:
+
+Terminal window
+
+
+              
+
+                
+
+                
+biomelint--only=suspicious/noDebugger--only=a11y
+              
+
+
+
+
+Or pass--skipto run everything except them:
+
+Terminal window
+
+
+              
+
+                
+
+                
+biomelint--skip=style--skip=suspicious/noExplicitAny
+              
+
+
+
+
+If a rule you pass to--onlyis disabled in your configuration, Biome runs it
+anyway.
+
+
+LINT ONLY SOME FILES
+
+Section titled “Lint only some files” [./biomejs-biome-linter.txt]
+
+To skip files that you do not want linted, such as generated code, exclude them
+withlinter.includes
+[https://biomejs.dev/reference/configuration#linterincludes]:
+
+biome.json
+
+
+              
+
+                
+
+                
+{
+              
+              
+
+                
+
+                
+"linter": {
+              
+              
+
+                
+
+                
+"includes": ["**", "!**/generated/**"]
+              
+              
+
+                
+
+                
+}
+              
+              
+
+                
+
+                
+}
+              
+
+
+
+
+The formatter and the other tools still process these files. To exclude a file
+from every tool, usefiles.includes
+[https://biomejs.dev/reference/configuration#filesincludes]instead.
+
+
+DISABLE THE LINTER
+
+Section titled “Disable the linter” [./biomejs-biome-linter.txt]
+
+If you want to keep another linter for now, such as ESLint, and only use Biome
+for formatting, disable Biome’s linter withlinter.enabled
+[https://biomejs.dev/reference/configuration#linterenabled]:
+
+biome.json
+
+
+              
+
+                
+
+                
+{
+              
+              
+
+                
+
+                
+"linter": {
+              
+              
+
+                
+
+                
+"enabled": false
+              
+              
+
+                
+
+                
+}
+              
+              
+
+                
+
+                
+}
+              
+
+
+
+
+Biome then stops reporting lint diagnostics, both in the CLI and in your editor,
+while the formatter and assist actions keep working.
+
+
+ENABLE RULES FOR YOUR STACK
+
+Section titled “Enable rules for your stack” [./biomejs-biome-linter.txt]
+
+Some rules only make sense for a particular framework or tool, such as React,
+Vue, or your test runner. Biome groups these rules intodomains.
+
+Biome enables the recommended rules of a domain automatically when it finds the
+matching dependency in yourpackage.json. For example, if your project depends
+onvitest, Biome enables the recommended rules of thetestdomain
+[https://biomejs.dev/linter/domains#test].
+
+You can also configure domains yourself. Set a domain to"recommended"to enable
+its recommended rules, to"all"to enable every rule in it, or to"none"to disable
+it:
+
+biome.json
+
+
+              
+
+                
+
+                
+{
+              
+              
+
+                
+
+                
+"linter": {
+              
+              
+
+                
+
+                
+"domains": {
+              
+              
+
+                
+
+                
+"react": "all",
+              
+              
+
+                
+
+                
+"test": "none"
+              
+              
+
+                
+
+                
+}
+              
+              
+
+                
+
+                
+}
+              
+              
+
+                
+
+                
+}
+              
+
+
+
+
+TheDomains [https://biomejs.dev/linter/domains]page lists every domain, the
+dependencies that enable it, and the rules it contains.
+
+Rules in theproject [https://biomejs.dev/linter/domains#project]andtypes
+[https://biomejs.dev/linter/domains#types]domains look beyond the current file,
+for example to detect import cycles or unhandled promises. They need Biome to
+scan your whole project first, which makes linting slower. SeeTroubleshooting
+[https://biomejs.dev/guides/troubleshooting#biome-is-slow]if this affects you.
+
+
+IGNORE A RULE IN PART OF A FILE
+
+Section titled “Ignore a rule in part of a file” [./biomejs-biome-linter.txt]
+
+If a rule reports code that is correct in your case, add a suppression comment
+above it, with a reason:
+
+example.js
+
+
+              
+
+                
+
+                
+// biome-ignore lint/suspicious/noDebugger: needed to inspect the parser state
+              
+              
+
+                
+
+                
+debugger;
+              
+
+
+
+
+TheSuppressions [https://biomejs.dev/guides/suppressions]guide covers every way
+to write these comments.
+
+
+COMING FROM ESLINT
+
+Section titled “Coming from ESLint” [./biomejs-biome-linter.txt]
+
+Most Biome rules are based on ESLint rules and popular ESLint plugins. To
+convert your ESLint configuration, follow themigration guide
+[https://biomejs.dev/installation/migrate-from-other-tools#migrate-from-eslint].
+To adopt Biome step by step,suppress the existing violations
+[https://biomejs.dev/guides/suppressions#suppress-every-existing-violation]and
+fix them over time. To find the Biome equivalent of a rule, check therule
+sources [./biomejs-biome-rules.txt].
+
+Edit page
+[https://github.com/biomejs/website/edit/main/src/content/docs/en/guides/linter.mdx]
+Previous
+Formatter [https://biomejs.dev/guides/formatter]Next
+Assist [https://biomejs.dev/guides/assist]
+
+Sponsored by
+
+https://depot.devhttps://codspeed.io/docs
+
+© 2023-presentBiome developers and contributors
+[./biomejs-biome-people-and-credits.txt].

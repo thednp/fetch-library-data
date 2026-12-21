@@ -1,0 +1,9 @@
+API REFERENCE ./pinia-api.txt
+
+
+MODULES ./pinia-api.txt
+
+MODULE                               DESCRIPTION
+@pinia/nuxt [./@pinia/nuxt/]         -
+@pinia/testing [./@pinia/testing/]   -
+pinia [./pinia/]                     -

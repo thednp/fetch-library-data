@@ -1,0 +1,737 @@
+Was this page helpful?
+
+
+ * Get Started
+   * TS for the New Programmer [./typescript-typescript-from-scratch.txt]
+   * TypeScript for JS Programmers [./typescript-typescript-in-5-minutes.txt]
+   * TS for Java/C# Programmers [./typescript-typescript-in-5-minutes-oop.txt]
+   * TS for Functional Programmers
+     [./typescript-typescript-in-5-minutes-func.txt]
+   * TypeScript Tooling in 5 minutes
+     [./typescript-typescript-tooling-in-5-minutes.txt]
+ * Handbook
+   * The TypeScript Handbook [./typescript-intro.txt]
+   * The Basics [./typescript-basic-types.txt]
+   * Everyday Types [./typescript-everyday-types.txt]
+   * Narrowing [./typescript-narrowing.txt]
+   * More on Functions [./typescript-functions.txt]
+   * Object Types [./typescript-objects.txt]
+   * Type Manipulation
+     * Creating Types from Types [./typescript-types-from-types.txt]
+     * Generics [./typescript-generics.txt]
+     * Keyof Type Operator [./typescript-keyof-types.txt]
+     * Typeof Type Operator [./typescript-typeof-types.txt]
+     * Indexed Access Types [./typescript-indexed-access-types.txt]
+     * Conditional Types [./typescript-conditional-types.txt]
+     * Mapped Types [./typescript-mapped-types.txt]
+     * Template Literal Types [./typescript-template-literal-types.txt]
+   * Classes [./typescript-classes.txt]
+   * Modules [./typescript-modules.txt]
+ * Reference
+   * Utility Types [./typescript-utility-types.txt]
+   * Cheat Sheets [./typescript-cheatsheets.txt]
+   * Decorators [./typescript-decorators.txt]
+   * Declaration Merging [./typescript-declaration-merging.txt]
+   * Enums [./typescript-enums.txt]
+   * Iterators and Generators [./typescript-iterators-and-generators.txt]
+   * JSX [./typescript-jsx.txt]
+   * Mixins [./typescript-mixins.txt]
+   * Namespaces [./typescript-namespaces.txt]
+   * Namespaces and Modules [./typescript-namespaces-and-modules.txt]
+   * Symbols [./typescript-symbols.txt]
+   * Triple-Slash Directives [./typescript-triple-slash-directives.txt]
+   * Type Compatibility [./typescript-type-compatibility.txt]
+   * Type Inference [./typescript-type-inference.txt]
+   * Variable Declaration [./typescript-variable-declarations.txt]
+ * Modules Reference
+   * Introduction [./typescript-introduction.txt]
+   * Theory [./typescript-theory.txt]
+   * Guides
+     * Choosing Compiler Options [./typescript-choosing-compiler-options.txt]
+   * Reference [./typescript-reference.txt]
+   * Appendices
+     * ESM/CJS Interoperability [./typescript-esm-cjs-interop.txt]
+ * Tutorials
+   * ASP.NET Core [./typescript-asp-net-core.txt]
+   * Gulp [./typescript-gulp.txt]
+   * DOM Manipulation [./typescript-dom-manipulation.txt]
+   * Migrating from JavaScript [./typescript-migrating-from-javascript.txt]
+   * Using Babel with TypeScript [./typescript-babel-with-typescript.txt]
+ * What's New
+   * TypeScript 6.0
+     [https://www.typescriptlang.org/docs/handbook/release-notes/typescript-6-0.html]
+   * TypeScript 5.9
+     [https://www.typescriptlang.org/docs/handbook/release-notes/typescript-5-9.html]
+   * TypeScript 5.8
+     [https://www.typescriptlang.org/docs/handbook/release-notes/typescript-5-8.html]
+   * TypeScript 5.7
+     [https://www.typescriptlang.org/docs/handbook/release-notes/typescript-5-7.html]
+   * TypeScript 5.6
+     [https://www.typescriptlang.org/docs/handbook/release-notes/typescript-5-6.html]
+   * TypeScript 5.5
+     [https://www.typescriptlang.org/docs/handbook/release-notes/typescript-5-5.html]
+   * TypeScript 5.4
+     [https://www.typescriptlang.org/docs/handbook/release-notes/typescript-5-4.html]
+   * TypeScript 5.3
+     [https://www.typescriptlang.org/docs/handbook/release-notes/typescript-5-3.html]
+   * TypeScript 5.2
+     [https://www.typescriptlang.org/docs/handbook/release-notes/typescript-5-2.html]
+   * TypeScript 5.1
+     [https://www.typescriptlang.org/docs/handbook/release-notes/typescript-5-1.html]
+   * TypeScript 5.0
+     [https://www.typescriptlang.org/docs/handbook/release-notes/typescript-5-0.html]
+   * TypeScript 4.9
+     [https://www.typescriptlang.org/docs/handbook/release-notes/typescript-4-9.html]
+   * TypeScript 4.8
+     [https://www.typescriptlang.org/docs/handbook/release-notes/typescript-4-8.html]
+   * TypeScript 4.7
+     [https://www.typescriptlang.org/docs/handbook/release-notes/typescript-4-7.html]
+   * TypeScript 4.6
+     [https://www.typescriptlang.org/docs/handbook/release-notes/typescript-4-6.html]
+   * TypeScript 4.5
+     [https://www.typescriptlang.org/docs/handbook/release-notes/typescript-4-5.html]
+   * TypeScript 4.4
+     [https://www.typescriptlang.org/docs/handbook/release-notes/typescript-4-4.html]
+   * TypeScript 4.3
+     [https://www.typescriptlang.org/docs/handbook/release-notes/typescript-4-3.html]
+   * TypeScript 4.2
+     [https://www.typescriptlang.org/docs/handbook/release-notes/typescript-4-2.html]
+   * TypeScript 4.1
+     [https://www.typescriptlang.org/docs/handbook/release-notes/typescript-4-1.html]
+   * TypeScript 4.0
+     [https://www.typescriptlang.org/docs/handbook/release-notes/typescript-4-0.html]
+   * TypeScript 3.9
+     [https://www.typescriptlang.org/docs/handbook/release-notes/typescript-3-9.html]
+   * TypeScript 3.8
+     [https://www.typescriptlang.org/docs/handbook/release-notes/typescript-3-8.html]
+   * TypeScript 3.7
+     [https://www.typescriptlang.org/docs/handbook/release-notes/typescript-3-7.html]
+   * TypeScript 3.6
+     [https://www.typescriptlang.org/docs/handbook/release-notes/typescript-3-6.html]
+   * TypeScript 3.5
+     [https://www.typescriptlang.org/docs/handbook/release-notes/typescript-3-5.html]
+   * TypeScript 3.4
+     [https://www.typescriptlang.org/docs/handbook/release-notes/typescript-3-4.html]
+   * TypeScript 3.3
+     [https://www.typescriptlang.org/docs/handbook/release-notes/typescript-3-3.html]
+   * TypeScript 3.2
+     [https://www.typescriptlang.org/docs/handbook/release-notes/typescript-3-2.html]
+   * TypeScript 3.1
+     [https://www.typescriptlang.org/docs/handbook/release-notes/typescript-3-1.html]
+   * TypeScript 3.0
+     [https://www.typescriptlang.org/docs/handbook/release-notes/typescript-3-0.html]
+   * TypeScript 2.9
+     [https://www.typescriptlang.org/docs/handbook/release-notes/typescript-2-9.html]
+   * TypeScript 2.8
+     [https://www.typescriptlang.org/docs/handbook/release-notes/typescript-2-8.html]
+   * TypeScript 2.7
+     [https://www.typescriptlang.org/docs/handbook/release-notes/typescript-2-7.html]
+   * TypeScript 2.6
+     [https://www.typescriptlang.org/docs/handbook/release-notes/typescript-2-6.html]
+   * TypeScript 2.5
+     [https://www.typescriptlang.org/docs/handbook/release-notes/typescript-2-5.html]
+   * TypeScript 2.4
+     [https://www.typescriptlang.org/docs/handbook/release-notes/typescript-2-4.html]
+   * TypeScript 2.3
+     [https://www.typescriptlang.org/docs/handbook/release-notes/typescript-2-3.html]
+   * TypeScript 2.2
+     [https://www.typescriptlang.org/docs/handbook/release-notes/typescript-2-2.html]
+   * TypeScript 2.1
+     [https://www.typescriptlang.org/docs/handbook/release-notes/typescript-2-1.html]
+   * TypeScript 2.0
+     [https://www.typescriptlang.org/docs/handbook/release-notes/typescript-2-0.html]
+   * TypeScript 1.8
+     [https://www.typescriptlang.org/docs/handbook/release-notes/typescript-1-8.html]
+   * TypeScript 1.7
+     [https://www.typescriptlang.org/docs/handbook/release-notes/typescript-1-7.html]
+   * TypeScript 1.6
+     [https://www.typescriptlang.org/docs/handbook/release-notes/typescript-1-6.html]
+   * TypeScript 1.5
+     [https://www.typescriptlang.org/docs/handbook/release-notes/typescript-1-5.html]
+   * TypeScript 1.4
+     [https://www.typescriptlang.org/docs/handbook/release-notes/typescript-1-4.html]
+   * TypeScript 1.3
+     [https://www.typescriptlang.org/docs/handbook/release-notes/typescript-1-3.html]
+   * TypeScript 1.1
+     [https://www.typescriptlang.org/docs/handbook/release-notes/typescript-1-1.html]
+ * Declaration Files
+   * Introduction [./typescript-introduction-2.txt]
+   * Declaration Reference [./typescript-by-example.txt]
+   * Library Structures [./typescript-library-structures.txt]
+   * .d.ts Templates
+     * Modules .d.ts [./typescript-module-d-ts.txt]
+     * Module: Plugin [./typescript-module-plugin-d-ts.txt]
+     * Module: Class [./typescript-module-class-d-ts.txt]
+     * Module: Function [./typescript-module-function-d-ts.txt]
+     * Global .d.ts [./typescript-global-d-ts.txt]
+     * Global: Modifying Module [./typescript-global-modifying-module-d-ts.txt]
+   * Do's and Don'ts [./typescript-do-s-and-don-ts.txt]
+   * Deep Dive [./typescript-deep-dive.txt]
+   * Publishing [./typescript-publishing.txt]
+   * Consumption [./typescript-consumption.txt]
+ * JavaScript
+   * JS Projects Utilizing TypeScript [./typescript-intro-to-js-ts.txt]
+   * Type Checking JavaScript Files
+     [./typescript-type-checking-javascript-files.txt]
+   * JSDoc Reference [./typescript-jsdoc-supported-types.txt]
+   * Creating .d.ts Files from .js files [./typescript-dts-from-js.txt]
+ * Project Configuration
+   * What is a tsconfig.json [./typescript-tsconfig-json.txt]
+   * Compiler Options in MSBuild [./typescript-compiler-options-in-msbuild.txt]
+   * TSConfig Reference [./typescript-tsconfig.txt]
+   * tsc CLI Options [./typescript-compiler-options.txt]
+   * Project References [./typescript-project-references.txt]
+   * Integrating with Build Tools
+     [./typescript-integrating-with-build-tools.txt]
+   * Configuring Watch [./typescript-configuring-watch.txt]
+   * Nightly Builds [./typescript-nightly-builds.txt]
+
+
+NAMESPACES
+
+> A note about terminology:It’s important to note that in TypeScript 1.5, the
+> nomenclature has changed. “Internal modules” are now “namespaces”. “External
+> modules” are now simply “modules”, as to align withECMAScript 2015
+> [https://www.ecma-international.org/ecma-262/6.0/]’s terminology, (namely
+> thatmodule X {is equivalent to the now-preferrednamespace X {).
+
+This post outlines the various ways to organize your code using namespaces
+(previously “internal modules”) in TypeScript. As we alluded in our note about
+terminology, “internal modules” are now referred to as “namespaces”.
+Additionally, anywhere themodulekeyword was used when declaring an internal
+module, thenamespacekeyword can and should be used instead. This avoids
+confusing new users by overloading them with similarly named terms.
+
+
+./typescript-namespaces.txtFIRST STEPS
+
+Let’s start with the program we’ll be using as our example throughout this page.
+We’ve written a small set of simplistic string validators, as you might write to
+check a user’s input on a form in a webpage or check the format of an
+externally-provided data file.
+
+
+./typescript-namespaces.txtVALIDATORS IN A SINGLE FILE
+
+
+            
+ts
+            
+
+                
+interfaceStringValidator {
+                
+isAcceptable(s: string): boolean;
+                
+}
+                
+
+                
+letlettersRegexp = /^[A-Za-z]+$/;
+                
+letnumberRegexp = /^[0-9]+$/;
+                
+
+                
+classLettersOnlyValidatorimplementsStringValidator {
+                
+isAcceptable(s: string) {
+                
+returnlettersRegexp.test(s);
+                
+  }
+                
+}
+                
+
+                
+classZipCodeValidatorimplementsStringValidator {
+                
+isAcceptable(s: string) {
+                
+returns.length === 5 && numberRegexp.test(s);
+                
+  }
+                
+}
+                
+
+                
+// Some samples to try
+                
+letstrings = ["Hello", "98052", "101"];
+                
+
+                
+// Validators to use
+                
+letvalidators: { [s: string]: StringValidator } = {};
+                
+validators["ZIP code"] = newZipCodeValidator();
+                
+validators["Letters only"] = newLettersOnlyValidator();
+                
+
+                
+// Show whether each string passed each validator
+                
+for (letsofstrings) {
+                
+for (letnameinvalidators) {
+                
+letisMatch = validators[name].isAcceptable(s);
+                
+console.log(`'${s}' ${isMatch?"matches":"does not match"} '${name}'.`);
+                
+  }
+                
+}
+
+          
+
+
+./typescript-namespaces.txtNAMESPACING
+
+As we add more validators, we’re going to want to have some kind of organization
+scheme so that we can keep track of our types and not worry about name
+collisions with other objects. Instead of putting lots of different names into
+the global namespace, let’s wrap up our objects into a namespace.
+
+In this example, we’ll move all validator-related entities into a namespace
+calledValidation. Because we want the interfaces and classes here to be visible
+outside the namespace, we preface them withexport. Conversely, the
+variableslettersRegexpandnumberRegexpare implementation details, so they are
+left unexported and will not be visible to code outside the namespace. In the
+test code at the bottom of the file, we now need to qualify the names of the
+types when used outside the namespace, e.g.Validation.LettersOnlyValidator.
+
+
+./typescript-namespaces.txtNAMESPACED VALIDATORS
+
+
+            
+ts
+            
+
+                
+namespaceValidation {
+                
+exportinterfaceStringValidator {
+                
+isAcceptable(s: string): boolean;
+                
+  }
+                
+
+                
+constlettersRegexp = /^[A-Za-z]+$/;
+                
+constnumberRegexp = /^[0-9]+$/;
+                
+
+                
+exportclassLettersOnlyValidatorimplementsStringValidator {
+                
+isAcceptable(s: string) {
+                
+returnlettersRegexp.test(s);
+                
+    }
+                
+  }
+                
+
+                
+exportclassZipCodeValidatorimplementsStringValidator {
+                
+isAcceptable(s: string) {
+                
+returns.length === 5 && numberRegexp.test(s);
+                
+    }
+                
+  }
+                
+}
+                
+
+                
+// Some samples to try
+                
+letstrings = ["Hello", "98052", "101"];
+                
+
+                
+// Validators to use
+                
+letvalidators: { [s: string]: Validation.StringValidator } = {};
+                
+validators["ZIP code"] = newValidation.ZipCodeValidator();
+                
+validators["Letters only"] = newValidation.LettersOnlyValidator();
+                
+
+                
+// Show whether each string passed each validator
+                
+for (letsofstrings) {
+                
+for (letnameinvalidators) {
+                
+console.log(
+                
+`"${s}" - ${
+                
+validators[name].isAcceptable(s) ?"matches":"does not match"
+                
+}${name}`
+                
+    );
+                
+  }
+                
+}
+
+          
+
+
+./typescript-namespaces.txtSPLITTING ACROSS FILES
+
+As our application grows, we’ll want to split the code across multiple files to
+make it easier to maintain.
+
+
+./typescript-namespaces.txtMULTI-FILE NAMESPACES
+
+Here, we’ll split ourValidationnamespace across many files. Even though the
+files are separate, they can each contribute to the same namespace and can be
+consumed as if they were all defined in one place. Because there are
+dependencies between files, we’ll add reference tags to tell the compiler about
+the relationships between the files. Our test code is otherwise unchanged.
+
+
+./typescript-namespaces.txtVALIDATION.TS
+
+
+            
+ts
+            
+
+                
+namespaceValidation {
+                
+exportinterfaceStringValidator {
+                
+isAcceptable(s: string): boolean;
+                
+  }
+                
+}
+
+          
+
+
+./typescript-namespaces.txtLETTERSONLYVALIDATOR.TS
+
+
+            
+ts
+            
+
+                
+/// <referencepath="Validation.ts"/>
+                
+namespaceValidation {
+                
+constlettersRegexp = /^[A-Za-z]+$/;
+                
+exportclassLettersOnlyValidatorimplementsStringValidator {
+                
+isAcceptable(s: string) {
+                
+returnlettersRegexp.test(s);
+                
+    }
+                
+  }
+                
+}
+
+          
+
+
+./typescript-namespaces.txtZIPCODEVALIDATOR.TS
+
+
+            
+ts
+            
+
+                
+/// <referencepath="Validation.ts"/>
+                
+namespaceValidation {
+                
+constnumberRegexp = /^[0-9]+$/;
+                
+exportclassZipCodeValidatorimplementsStringValidator {
+                
+isAcceptable(s: string) {
+                
+returns.length === 5 && numberRegexp.test(s);
+                
+    }
+                
+  }
+                
+}
+
+          
+
+
+./typescript-namespaces.txtTEST.TS
+
+
+            
+ts
+            
+
+                
+/// <referencepath="Validation.ts"/>
+                
+/// <referencepath="LettersOnlyValidator.ts"/>
+                
+/// <referencepath="ZipCodeValidator.ts"/>
+                
+
+                
+// Some samples to try
+                
+letstrings = ["Hello", "98052", "101"];
+                
+
+                
+// Validators to use
+                
+letvalidators: { [s: string]: Validation.StringValidator } = {};
+                
+validators["ZIP code"] = newValidation.ZipCodeValidator();
+                
+validators["Letters only"] = newValidation.LettersOnlyValidator();
+                
+
+                
+// Show whether each string passed each validator
+                
+for (letsofstrings) {
+                
+for (letnameinvalidators) {
+                
+console.log(
+                
+`"${s}" - ${
+                
+validators[name].isAcceptable(s) ?"matches":"does not match"
+                
+}${name}`
+                
+    );
+                
+  }
+                
+}
+
+          
+
+Once there are multiple files involved, we’ll need to make sure all of the
+compiled code gets loaded. There are two ways of doing this.
+
+First, we can use concatenated output using theoutFile
+[./typescript-tsconfig.txt]option to compile all of the input files into a
+single JavaScript output file:
+
+
+            
+tsc --outFile sample.js Test.ts
+          
+
+The compiler will automatically order the output file based on the reference
+tags present in the files. You can also specify each file individually:
+
+
+            
+tsc --outFile sample.js Validation.ts LettersOnlyValidator.ts ZipCodeValidator.ts Test.ts
+          
+
+Alternatively, we can use per-file compilation (the default) to emit one
+JavaScript file for each input file. If multiple JS files get produced, we’ll
+need to use<script>tags on our webpage to load each emitted file in the
+appropriate order, for example:
+
+
+./typescript-namespaces.txtMYTESTPAGE.HTML (EXCERPT)
+
+
+            
+html
+            
+
+                
+<scriptsrc="Validation.js"type="text/javascript"/>
+                
+<scriptsrc="LettersOnlyValidator.js"type="text/javascript"/>
+                
+<scriptsrc="ZipCodeValidator.js"type="text/javascript"/>
+                
+<scriptsrc="Test.js"type="text/javascript"/>
+
+          
+
+
+./typescript-namespaces.txtALIASES
+
+Another way that you can simplify working with namespaces is to useimport q =
+x.y.zto create shorter names for commonly-used objects. Not to be confused with
+theimport x = require("name")syntax used to load modules, this syntax simply
+creates an alias for the specified symbol. You can use these sorts of imports
+(commonly referred to as aliases) for any kind of identifier, including objects
+created from module imports.
+
+
+            
+ts
+            
+
+                
+namespaceShapes {
+                
+exportnamespacePolygons {
+                
+exportclassTriangle {}
+                
+exportclassSquare {}
+                
+  }
+                
+}
+                
+
+                
+importpolygons = Shapes.Polygons;
+                
+letsq = newpolygons.Square(); // Same as 'new Shapes.Polygons.Square()'
+
+          
+
+Notice that we don’t use therequirekeyword; instead we assign directly from the
+qualified name of the symbol we’re importing. This is similar to usingvar, but
+also works on the type and namespace meanings of the imported symbol.
+Importantly, for values,importis a distinct reference from the original symbol,
+so changes to an aliasedvarwill not be reflected in the original variable.
+
+
+./typescript-namespaces.txtWORKING WITH OTHER JAVASCRIPT LIBRARIES
+
+To describe the shape of libraries not written in TypeScript, we need to declare
+the API that the library exposes. Because most JavaScript libraries expose only
+a few top-level objects, namespaces are a good way to represent them.
+
+We call declarations that don’t define an implementation “ambient”. Typically
+these are defined in.d.tsfiles. If you’re familiar with C/C++, you can think of
+these as.hfiles. Let’s look at a few examples.
+
+
+./typescript-namespaces.txtAMBIENT NAMESPACES
+
+The popular library D3 defines its functionality in a global object calledd3.
+Because this library is loaded through a<script>tag (instead of a module
+loader), its declaration uses namespaces to define its shape. For the TypeScript
+compiler to see this shape, we use an ambient namespace declaration. For
+example, we could begin writing it as follows:
+
+
+./typescript-namespaces.txtD3.D.TS (SIMPLIFIED EXCERPT)
+
+
+            
+ts
+            
+
+                
+declarenamespaceD3 {
+                
+exportinterfaceSelectors {
+                
+select: {
+                
+      (selector: string): Selection;
+                
+      (element: EventTarget): Selection;
+                
+    };
+                
+  }
+                
+
+                
+exportinterfaceEvent {
+                
+x: number;
+                
+y: number;
+                
+  }
+                
+
+                
+exportinterfaceBaseextendsSelectors {
+                
+event: Event;
+                
+  }
+                
+}
+                
+
+                
+declarevard3: D3.Base;
+
+          
+
+
+ON THIS PAGE
+
+ * First steps [./typescript-namespaces.txt]
+ * Validators in a single file [./typescript-namespaces.txt]
+ * Namespacing [./typescript-namespaces.txt]
+ * Namespaced Validators [./typescript-namespaces.txt]
+ * Splitting Across Files [./typescript-namespaces.txt]
+ * Multi-file namespaces [./typescript-namespaces.txt]
+   * Validation.ts [./typescript-namespaces.txt]
+   * LettersOnlyValidator.ts [./typescript-namespaces.txt]
+   * ZipCodeValidator.ts [./typescript-namespaces.txt]
+   * Test.ts [./typescript-namespaces.txt]
+   * MyTestPage.html (excerpt) [./typescript-namespaces.txt]
+ * Aliases [./typescript-namespaces.txt]
+ * Working with Other JavaScript Libraries [./typescript-namespaces.txt]
+ * Ambient Namespaces [./typescript-namespaces.txt]
+   * D3.d.ts (simplified excerpt) [./typescript-namespaces.txt]
+
+
+IS THIS PAGE HELPFUL?
+
+YesNo
+
+The TypeScript docs are an open source project. Help us improve these pagesby
+sending a Pull Request
+[https://github.com/microsoft/TypeScript-Website/blob/v2/packages/documentation/copy/en/reference/Namespaces.md]❤
+
+
+Contributors to this page:
+
+MH
+OT
+DR
+N
+IO
+15+

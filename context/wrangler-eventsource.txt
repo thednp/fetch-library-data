@@ -1,0 +1,96 @@
+1. Home [./wrangler-index.txt]
+ 2. /Workers [./wrangler-workers.txt]
+ 3. /Runtime APIs [./wrangler-runtime-apis.txt]
+ 4. /EventSource
+
+
+EVENTSOURCE
+
+Last updatedApr 23, 2026Copy as MarkdownView as Markdown [index.md]Agent setup
+[./wrangler-agent-setup.txt]
+OverviewBackgroundConstructorPropertiesMethodsEventsClass Methods
+
+
+
+BACKGROUND
+
+./wrangler-eventsource.txt
+
+TheEventSource↗︎
+[https://developer.mozilla.org/en-US/docs/Web/API/EventSource]interface is a
+server-sent event API that allows a server to push events to a client.
+TheEventSourceobject is used to receive server-sent events. It connects to a
+server over HTTP and receives events in a text-based format.
+
+
+CONSTRUCTOR
+
+./wrangler-eventsource.txt
+
+let eventSource = new EventSource(url, options);
+
+ * urlUSVString - The URL to which to connect.
+ * optionsEventSourceInit - An optional dictionary containing any optional
+   settings.
+
+By default, theEventSourcewill use the globalfetch()function under the covers to
+make requests. If you need to use a different fetch implementation as provided
+by a Cloudflare Workers binding, you can pass thefetcheroption:
+
+export default {  async fetch(req, env) {    let eventSource = new EventSource(url, { fetcher: env.MYFETCHER });    // ...  }};
+
+Note that thefetcheroption is a Cloudflare Workers specific extension.
+
+
+PROPERTIES
+
+./wrangler-eventsource.txt
+ * eventSource.urlUSVString read-only
+   * The URL of the event source.
+ * eventSource.readyStateUSVString read-only
+   * The state of the connection.
+ * eventSource.withCredentialsBoolean read-only
+   * A Boolean indicating whether theEventSourceobject was instantiated with
+     cross-origin (CORS) credentials set (true), or not (false).
+
+
+METHODS
+
+./wrangler-eventsource.txt
+ * eventSource.close()
+   * Closes the connection.
+ * eventSource.onopen
+   * An event handler called when a connection is opened.
+ * eventSource.onmessage
+   * An event handler called when a message is received.
+ * eventSource.onerror
+   * An event handler called when an error occurs.
+
+
+EVENTS
+
+./wrangler-eventsource.txt
+ * message
+   * Fired when a message is received.
+ * open
+   * Fired when the connection is opened.
+ * error
+   * Fired when an error occurs.
+
+
+CLASS METHODS
+
+./wrangler-eventsource.txt
+ * EventSource.from(readableStreamReadableStream) : EventSource
+   * This is a Cloudflare Workers specific extension that creates a
+     newEventSourceobject from an existingReadableStream. Such an instance does
+     not initiate a new connection but instead attaches to the provided stream.
+
+PreviousEncoding [./wrangler-encoding.txt]NextFetch [./wrangler-fetch.txt]
+
+Was this helpful?
+
+YesNo
+Edit page
+[https://github.com/cloudflare/cloudflare-docs/edit/production/src/content/docs/workers/runtime-apis/eventsource.mdx]Report
+issue [https://github.com/cloudflare/cloudflare-docs/issues/new/choose]

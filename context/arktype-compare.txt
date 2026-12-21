@@ -1,0 +1,220 @@
+1. JSON Schema [./arktype-json-schema.txt]
+
+
+COMPARE SCHEMAS
+
+Copy page
+View as Markdown/docs/json-schema/compare.md
+[https://arktype.io/docs/json-schema/compare.md]Open in Claudeask about this
+page
+[https://claude.ai/new?q=Read+https%3A%2F%2Farktype.io%2Fdocs%2Fjson-schema%2Fcompare.md%2C+I+want+to+ask+questions+about+it.]Open
+in ChatGPTask about this page
+[https://chatgpt.com/?prompt=Read+https%3A%2F%2Farktype.io%2Fdocs%2Fjson-schema%2Fcompare.md%2C+I+want+to+ask+questions+about+it.&hints=search]Open
+in Cursoradd as context
+[https://cursor.com/link/prompt?text=Read+https%3A%2F%2Farktype.io%2Fdocs%2Fjson-schema%2Fcompare.md%2C+I+want+to+ask+questions+about+it.]
+
+Check whether JSON Schemas, Zod schemas and Types accept the same values, a
+subset of each other's or none in common, and combine them.
+
+Every Type knows the set of values it accepts, andfromJsonSchema
+[https://arktype.io/docs/json-schema/from-json-schema]reads a JSON Schema or a
+Standard JSON Schema, like a Zod schema, into a Type. Together, they compare
+schemas in any of those formats with each other and with your own Types:
+
+copied
+
+import { fromJsonSchema } from "arktype"import { z } from "zod"const
+                  
+
+const V1: Type<{    id: string;    age: number;}>
+V1=fromJsonSchema(z.object({id:z.string(),age:z.number().int().min(0)}))const
+                  
+
+const V2: Type<{    id: string;    age?: number;}>
+V2=fromJsonSchema({type:"object",properties:{id:{type:"string"},age:{type:"number"}},required:["id"]})// V2 is backwards compatible: it accepts everything V1 did
+                  
+
+const V1: Type<{    id: string;    age: number;}>
+V1.extends(
+                  
+
+const V2: Type<{    id: string;    age?: number;}>
+V2)// true// but not the other way around: V2 accepts { id: "a" }
+                  
+
+const V2: Type<{    id: string;    age?: number;}>
+V2.extends(
+                  
+
+const V1: Type<{    id: string;    age: number;}>
+V1)// false
+
+Use it to check in CI that a new version of an API schema still accepts what the
+old one did, to find out whether two schemas can ever accept the same value, to
+merge schemas from different libraries into one, or to normalize any of them to
+JSON Schema.
+
+
+COMPARISONS
+
+METHOD          TRUEMEANS
+l.extends(r)    every valuelaccepts,raccepts
+l.equals(r)     landraccept exactly the same values
+l.overlaps(r)   some value is accepted by both
+
+copied
+
+import { fromJsonSchema } from "arktype"import { z } from "zod"fromJsonSchema({ type: "integer", minimum: 0 }).equals("number.integer >= 0") // truefromJsonSchema({ enum: ["a", "b"] }).extends(	fromJsonSchema({ type: "string", maxLength: 1 })) // truefromJsonSchema({ type: "string", maxLength: 2 }).overlaps(	fromJsonSchema(z.string().min(3))) // false
+
+Each method takes a definition, so pass a JSON Schema
+throughfromJsonSchemafirst:.or({ type: "number" })is an object with atypekey.
+
+
+WHATTRUEPROVES
+
+A comparison is sound for what each schema is read as:trueis a proof. A Type is
+read exactly and a JSON Schema asKeyword support
+[https://arktype.io/docs/json-schema/support]describes.
+
+falsefrom.extends()or.equals()means the relation couldn't be proven, either
+because it doesn't hold or because a schema checks something the algebra can't
+reason about. Those are the JSON Schema keywordsKeyword support
+[https://arktype.io/docs/json-schema/support]lists as opaque,
+likenot,uniqueItemsandif, and a Type'snarrow
+[./arktype-expressions.txt]predicates:
+
+copied
+
+import { fromJsonSchema } from "arktype"// true, but not provable through `not`fromJsonSchema({ type: "string" }).extends(	fromJsonSchema({ not: { type: "number" } })) // false
+
+An opaque keyword is still compared with itself, so a schema withuniqueItems:
+trueand amaxItemsextends one with onlyuniqueItems: true.
+
+
+STANDARD SCHEMAS ARE READ AS THEIR JSON SCHEMA
+
+A Standard Schema is read as the JSON Schema of its input, so what that can't
+express, like Zod's refinements, transforms andundefined, is invisible,
+andtrueproves the relation only for those JSON Schemas:
+
+copied
+
+import { fromJsonSchema } from "arktype"import { z } from "zod"constconst X: Type<string>X = fromJsonSchema(z.string().refine(s => s === "x"))// the refinement isn't in its JSON SchemafromJsonSchema(z.string()).extends(const X: Type<string>X) // true
+
+Aformatlike Zod'sz.url()writes is an annotation, as JSON Schema defaults to, so
+it accepts any string too.
+
+
+ARKTYPE OBJECTS CAN BE ARRAYS
+
+ArkType'sobjectincludes arrays, like TypeScript's. JSON Schema's"object"excludes
+them. An arktype Type is compared with its own meaning, so it accepts values a
+JSON Schema with the same properties doesn't:
+
+copied
+
+import { fromJsonSchema } from "arktype"const
+                  
+
+const User: Type<{    name: string;}>
+User=type({name:"string"})const
+                  
+
+const JsonUser: Type<{    name: string;}>
+JsonUser=fromJsonSchema({type:"object",properties:{name:{type:"string"}},required:["name"]})
+                  
+
+const JsonUser: Type<{    name: string;}>
+JsonUser.extends(
+                  
+
+const User: Type<{    name: string;}>
+User)// true// User accepts Object.assign([], { name: "" })
+                  
+
+const User: Type<{    name: string;}>
+User.extends(
+                  
+
+const JsonUser: Type<{    name: string;}>
+JsonUser)// falsefromJsonSchema(
+                  
+
+const User: Type<{    name: string;}>
+User.toJsonSchema()).extends(
+                  
+
+const JsonUser: Type<{    name: string;}>
+JsonUser)// true
+
+To compare a Type with JSON's meaning, read
+its.toJsonSchema()withfromJsonSchema.
+
+
+OPENAPI
+
+OpenAPI 3.0'snullable: trueaddsnullto thetypebeside it, as ajv reads it, and the
+schema's other keywords still apply, so{ type: "string", enum: ["x"], nullable:
+true }is"x". Without atype— besideallOf,anyOf,oneOf,$ref,enum,const, or any
+other subschema —nullable: trueunions the schema withnull. A$refinto a
+document'scomponentsresolves when the document is spread into the schema that
+refers to it, asFrom JSON Schema
+[https://arktype.io/docs/json-schema/from-json-schema#how-it-reads-json-schema]shows.
+
+
+COMBINING
+
+.and()returns a Type of the values both accept, and.or()one of the values either
+accepts, without a branch another already accepts..and()throws aParseErrorif no
+value satisfies both, so check.overlaps()first if they may not:
+
+copied
+
+import { fromJsonSchema } from "arktype"import { z } from "zod"const
+                  
+
+const User: Type<{    id: string;    age: number;}>
+User=fromJsonSchema(z.object({id:z.string(),age:z.number()}))const
+                  
+
+const Capped: Type<{    id: string;    age: number;}>
+Capped=
+                  
+
+const User: Type<{    id: string;    age: number;}>
+User.and(fromJsonSchema({type:"object",properties:{age:{maximum:120}}}))
+                  
+
+const Capped: Type<{    id: string;    age: number;}>
+Capped.expression// "{ age: number <= 120, id: string } & isNonArray"fromJsonSchema(z.string()).or(fromJsonSchema({type:"number"})).expression// "number | string"
+
+
+NORMALIZING
+
+.toJsonSchema()writes any of them back as JSON Schema, so it converts a schema
+from any format, or normalizes one JSON Schema into another:
+
+copied
+
+import { fromJsonSchema } from "arktype"fromJsonSchema({	$defs: { Name: { type: "string" } },	allOf: [{ $ref: "#/$defs/Name" }, { minLength: 2 }]}).toJsonSchema()
+
+copied
+
+{	"$schema": "https://json-schema.org/draft/2020-12/schema",	"type": "string",	"minLength": 2}
+
+It takes theusual options
+[https://arktype.io/docs/json-schema/to-json-schema]and throws the same way. A
+keyword read opaquely, likeuniqueItems, has no JSON Schema of its own once it's
+read, so handle itspredicatefallback
+[https://arktype.io/docs/json-schema/to-json-schema#fallback-codes]:
+
+copied
+
+import { fromJsonSchema } from "arktype"fromJsonSchema({ type: "array", uniqueItems: true }).toJsonSchema({	fallback: { predicate: ctx => ({ ...ctx.base, uniqueItems: true }) }})
+
+PreviousFrom JSON Schema
+[https://arktype.io/docs/json-schema/from-json-schema]NextKeyword support
+[https://arktype.io/docs/json-schema/support]
+Edit this page on GitHub
+[https://github.com/arktypeio/arktype/edit/main/ark/docs/content/docs/json-schema/compare.mdx]View
+as Markdown [https://arktype.io/docs/json-schema/compare.md]UpdatedNov 27, 2026

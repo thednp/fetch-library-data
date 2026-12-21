@@ -1,0 +1,63 @@
+1. Home [./wrangler-index.txt]
+ 2. /Workers [./wrangler-workers.txt]
+ 3. / …
+    Testing [./wrangler-testing.txt]Miniflare [./wrangler-miniflare.txt]
+ 4. /Core
+ 5. /Scheduled Events
+
+
+SCHEDULED EVENTS
+
+Last updatedSep 4, 2026Copy as MarkdownView as Markdown [index.md]Agent setup
+[./wrangler-agent-setup.txt]
+OverviewCron TriggersHTTP TriggersDispatching Events
+
+ * ScheduledEventReference [./wrangler-scheduled.txt]
+
+
+CRON TRIGGERS
+
+./wrangler-scheduled-2.txt
+
+scheduledevents are automatically dispatched according to the specified cron
+triggers:
+
+const mf = new Miniflare({	crons: ["15 * * * *", "45 * * * *"],});
+
+
+HTTP TRIGGERS
+
+./wrangler-scheduled-2.txt
+
+Because waiting for cron triggers is annoying, you can also make HTTP requests
+to/cdn-cgi/local/scheduledto triggerscheduledevents:
+
+$ curl "http://localhost:8787/cdn-cgi/local/scheduled"
+
+To simulate different values ofscheduledTimeandcronin the dispatched event, use
+thetimeandcronquery parameters:
+
+$ curl "http://localhost:8787/cdn-cgi/local/scheduled?time=1000"$ curl "http://localhost:8787/cdn-cgi/local/scheduled?cron=*+*+*+*+*"
+
+
+DISPATCHING EVENTS
+
+./wrangler-scheduled-2.txt
+
+When using the API, thegetWorkerfunction can be used to dispatchscheduledevents
+to your Worker. This can be used for testing responses. It takes
+optionalscheduledTimeandcronparameters, which default to the current time and
+the empty string respectively. It will return a promise which resolves to an
+array containing data returned by all waited promises:
+
+import { Miniflare } from "miniflare";const mf = new Miniflare({	modules: true,	script: `  export default {    async scheduled(controller, env, ctx) {      const lastScheduledController = controller;      if (controller.cron === "* * * * *") controller.noRetry();    }  }  `,});const worker = await mf.getWorker();let scheduledResult = await worker.scheduled({	cron: "* * * * *",});console.log(scheduledResult); // { outcome: 'ok', noRetry: true }scheduledResult = await worker.scheduled({	scheduledTime: new Date(1000),	cron: "30 * * * *",});console.log(scheduledResult); // { outcome: 'ok', noRetry: false }
+
+PreviousQueues [./wrangler-queues.txt]NextVariables and Secrets
+[./wrangler-variables-secrets.txt]
+
+Was this helpful?
+
+YesNo
+Edit page
+[https://github.com/cloudflare/cloudflare-docs/edit/production/src/content/docs/workers/testing/miniflare/core/scheduled.md]Report
+issue [https://github.com/cloudflare/cloudflare-docs/issues/new/choose]

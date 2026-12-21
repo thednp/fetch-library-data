@@ -1,0 +1,95 @@
+1. ArkType [./arktype-setup.txt]
+ 2. Interop
+
+
+ECOSYSTEM
+
+Copy page
+View as Markdown/docs/ecosystem.md [https://arktype.io/docs/ecosystem.md]Open in
+Claudeask about this page
+[https://claude.ai/new?q=Read+https%3A%2F%2Farktype.io%2Fdocs%2Fecosystem.md%2C+I+want+to+ask+questions+about+it.]Open
+in ChatGPTask about this page
+[https://chatgpt.com/?prompt=Read+https%3A%2F%2Farktype.io%2Fdocs%2Fecosystem.md%2C+I+want+to+ask+questions+about+it.&hints=search]Open
+in Cursoradd as context
+[https://cursor.com/link/prompt?text=Read+https%3A%2F%2Farktype.io%2Fdocs%2Fecosystem.md%2C+I+want+to+ask+questions+about+it.]
+
+Community projects built on ArkType, for environment variables, Drizzle codegen
+and binary serialization.
+
+These projects are maintained by their authors, not the ArkType team. For
+libraries that accept a Type directly, seeIntegrations
+[./arktype-integrations.txt].
+
+
+ARKENV
+
+ArkEnv [https://arkenv.js.org]validates your environment variables with an
+ArkType definition and gives you a typedenvobject, with strings
+like"3000"already parsed into the types you declared.
+
+It works likeT3 Env [https://env.t3.gg], built around ArkType definitions, and
+adds keywords for common variables likestring.hostandnumber.port.
+
+Scaffold withnpx arkenv initand import from@arkenv/core(arkenvon npm is the
+CLI).
+
+@arkenv/core1.0.0-rc.4 is written for ArkType 2. Beside ArkType 3 it loads a
+valid environment, and throws aTypeErrorin place of its report for aninvalid one
+[./arktype-upgrading.txt].
+
+copied
+
+import arkenv from "@arkenv/core"constconst env: ...env = arkenv({	HOST: "string.host",	PORT: "number.port",	NODE_ENV: "'development' | 'production' | 'test' = 'development'"})// process.env is validated and parsed when this runsconst env: ...env.HOST // stringconst env: ...env.PORT // numberconst env: ...env.NODE_ENV // "development" | "production" | "test"
+
+
+DRZL
+
+DRZL [https://use-drzl.github.io/drzl]generates code from your Drizzle ORM
+schemas: ArkType validators, typed services and routers that reuse them.
+
+copied
+
+// drzl.config.tsimport { defineConfig } from "@drzl/cli/config"export default defineConfig({	schema: "src/db/schemas/index.ts",	outDir: "src/api",	generators: [		// 1) ArkType validators		{ kind: "arktype", path: "src/validators/arktype", schemaSuffix: "Schema" },		// 2) Routers (oRPC adapter), reusing ArkType schemas		{			kind: "orpc",			template: "@drzl/template-orpc-service",			includeRelations: true,			outputHeader: { enabled: true },			validation: {				useShared: true,				library: "arktype",				importPath: "src/validators/arktype",				schemaSuffix: "Schema"			}		},		// 3) Typed services (Drizzle-aware or stub)		{			kind: "service",			path: "src/services",			dataAccess: "drizzle", // or 'stub'			dbImportPath: "src/db/connection",			schemaImportPath: "src/db/schemas"		}	]})
+
+> For more details, see theGetting Started guide
+> [https://use-drzl.github.io/drzl/guide/getting-started.html].
+
+
+SHORN
+
+shorn [https://shorn.dev]turns an ArkType type into compact binary
+serialization. Field names and type tags stay out of the payload because the
+type already provides them, so there is no schema language to learn and nothing
+to generate.
+
+ArkType 2.1.28 and newer implements bothStandard Schema
+[https://standardschema.dev/schema]andStandard JSON Schema
+[https://standardschema.dev/json-schema], so a type can be passed straight
+toencode. Validation runs on encode and again on decode.
+
+copied
+
+import { type } from "arktype"import { decode, encode } from "@chichurita/shorn"const
+                  
+
+const Person: Type<{    name: string;    age: number;    sex: "M" | "F" | "X";}>
+Person=type({name:"string",age:"number.integer>=0",sex:"'M'|'F'|'X'"})constconstbytes:...bytes=encode(
+                  
+
+const Person: Type<{    name: string;    age: number;    sex: "M" | "F" | "X";}>
+Person,{name:"Grace",age:45,sex:"F"})constbytes:...bytes.length// 8, where the same record is 35 bytes of minified JSONdecode(
+                  
+
+const Person: Type<{    name: string;    age: number;    sex: "M" | "F" | "X";}>
+Person,constbytes:...bytes)// typed and validated
+
+> ArkType objects are open by default, so shorn rejects undeclared properties
+> during encoding rather than dropping data. Use"+": "delete"to strip expected
+> extras. See theArkType guide [https://shorn.dev/validators/arktype/]for the
+> details.
+
+Previousfast-check [./arktype-fast-check.txt]NextType API
+[./arktype-type-api.txt]
+Edit this page on GitHub
+[https://github.com/arktypeio/arktype/edit/main/ark/docs/content/docs/(arktype)/ecosystem/index.mdx]View
+as Markdown [https://arktype.io/docs/ecosystem.md]UpdatedNov 13, 2026

@@ -1,0 +1,159 @@
+LIT BLOG
+
+Hear from our team on the latest with Lit and the community. Our blog covers
+major release announcements and showcases cool stuff being built with Lit.
+
+For updates, follow@buildWithLit [https://twitter.com/buildWithLit]on Twitter or
+add ourAtom feed [https://lit.dev/blog/atom.xml]to your feed reader.
+
+
+OCT 14, 2025
+
+
+LIT IS JOINING THE OPENJS FOUNDATION! [https://lit.dev/blog/2025-10-14-openjs/]
+
+Lit is officially joining the OpenJS Foundation as an Impact Project!
+
+Lit Team
+
+
+OCT 8, 2024
+
+
+BRINGING SIGNALS TO LIT LABS [https://lit.dev/blog/2024-10-08-signals/]
+
+The new Signals package integrates the TC39 Signals proposal with Lit
+
+Lit Team
+
+
+OCT 10, 2023
+
+
+LIT LAUNCH DAY: LIT 3.0, LABS GRADUATIONS, A COMPILER AND MORE!
+[https://lit.dev/blog/2023-10-10-lit-3.0/]
+
+We're launching the next major version of Lit
+
+Lit Team
+
+
+SEP 28, 2023
+
+
+LIT 3.0 PRERELEASE 2 AND MORE!
+[https://lit.dev/blog/2023-09-27-lit-3.0-prerelease-2/]
+
+Today we are publishing the second prerelease of Lit 3.0.
+
+Lit Team
+
+
+MAY 15, 2023
+
+
+ANNOUNCING LIT 3.0 PRE-RELEASES
+[https://lit.dev/blog/2023-05-15-lit-3.0-prerelease/]
+
+Get an early look at the upcoming Lit 3.0 release.
+
+Justin Fagnani
+
+
+OCT 18, 2022
+
+
+GET THE LOWDOWN ON LIT LABS [https://lit.dev/blog/2022-10-18-lit-labs-event/]
+
+Join us for a virtual event on October 24th 2022 at 10AM PDT to learn all about
+Lit Labs!
+
+Elliott Marquez
+
+
+SEP 6, 2022
+
+
+LIT ON DISCORD! [https://lit.dev/blog/2022-09-06-discord/]
+
+We've launched a brand new Lit Discord server, and here's why you should join it
+now!
+
+Al Marks
+
+
+FEB 7, 2022
+
+
+ELEVENTY + LIT [https://lit.dev/blog/2022-02-07-eleventy/]
+
+Announcing a new Lit Labs Eleventy plugin for static rendering of Lit components
+
+Al Marks
+
+
+JAN 5, 2022
+
+
+LIT 2.1 RELEASE [https://lit.dev/blog/2022-01-05-lit-2.1-release/]
+
+New directives, new decorator, new observers package, and task/SSR updates
+
+Justin Fagnani
+Arthur Evans
+
+
+SEP 22, 2021
+
+
+WATCH THE LIT 2 RELEASE LIVESTREAM
+[https://lit.dev/blog/2021-09-22-lit-2-release-livestream/]
+
+What's new in Lit 2, a big-picture view of Lit usage at Google, and a community
+panel discussion.
+
+Lit Team
+
+
+SEP 21, 2021
+
+
+ANNOUNCING LIT 2 STABLE RELEASE
+[https://lit.dev/blog/2021-09-21-announcing-lit-2/]
+
+Lit 2: smaller, better, faster, SSR-ready, and ready for production.
+
+Lit Team
+
+
+APR 21, 2021
+
+
+LIT 2.0: MEET LIT, ALL OVER AGAIN!
+[https://lit.dev/blog/2021-04-21-lit-2.0-meet-lit-all-over-again/]
+
+New name, new site, new version: smaller, better, faster, and SSR-ready.
+
+Gray Norton
+
+
+SEP 22, 2020
+
+
+LITELEMENT 3.0 & LIT-HTML 2.0: EARLY PREVIEW RELEASE
+[https://lit.dev/blog/2020-09-22-lit-element-and-lit-html-next-preview/]
+
+Preview the next major versions of LitElement and lit-html.
+
+Lit Team
+
+
+FEB 5, 2019
+
+
+LIGHTNING-FAST TEMPLATES & WEB COMPONENTS: LIT-HTML & LITELEMENT
+[https://lit.dev/blog/2019-02-05-lit-element-and-lit-html-release/]
+
+Announcing the stable releases of our next-generation web development libraries.
+
+Justin Fagnani

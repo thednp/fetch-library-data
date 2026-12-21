@@ -1,0 +1,108 @@
+MADE WITH MOTION
+
+Sites, interactions and work in progress from the Motion community.
+
+Post your work [https://motion.dev/login?redirect=%2Fmade%3Fcompose]Motion+
+members can post during the alpha.
+Recent [./motion-made.txt]Featured [https://motion.dev/made?tab=featured]
+ 1.  Stephen Diala@egdiala [https://motion.dev/@egdiala]22 Oct 2026
+     
+     
+     DYNAMIC ISLAND
+     [https://motion.dev/made/a2a12b9d-5b28-41a1-9c3f-28f1e300688d]
+     
+     I recreated Apple's Dynamic Island with React and Motion
+     
+     
+     3
+ 2.  Stephen Diala@egdiala [https://motion.dev/@egdiala]22 Oct 2026
+     
+     
+     AI CHROME EXTENSION WIDGET
+     [https://motion.dev/made/152b7205-2420-4e4d-8eb9-e72261bb3793]
+     
+     Built with React and Motion
+     
+     
+     1
+ 3.  Matt Perry@matt [https://motion.dev/@matt]22 Oct 2026
+     
+     
+     GALLERY GRID [https://motion.dev/made/f5111e9e-285b-4b8c-99a0-994f923cc49a]
+     
+     Using the new Motion+ Gallery component.
+     
+     
+     1
+ 4.  dimi@dimi [https://motion.dev/@dimi]17 Mar 2026
+     
+     
+     3D CYLINDER GALLERY
+     [https://motion.dev/made/f90c24b6-997b-46ec-9dc1-160fc88b48b8]
+     
+     
+     1View project [https://x.com/dimicx/status/2033915306456781065?s=20]
+ 5.  Buena Suerte@buenasuerte [https://motion.dev/@buenasuerte]18 Dec 2025
+     
+     
+     DIA BROWSER [https://motion.dev/made/6974372e-c11d-486e-a855-0f7f005037af]
+     
+     
+     1View project [https://diabrowser.com]
+ 6.  dimi@dimi [https://motion.dev/@dimi]16 Dec 2025
+     
+     
+     COLLINS CAROUSEL
+     [https://motion.dev/made/0e08161c-3dc3-4963-a679-5cf41d0972b0]
+     
+     
+     1
+ 7.  Stephen Diala@egdiala [https://motion.dev/@egdiala]15 Dec 2025
+     
+     
+     BUSINESS SWITCHER
+     [https://motion.dev/made/5c455c0e-6935-4abe-8b57-9bd7900ad493]
+     
+     
+     2
+ 8.  Kevin Gutowski@kev [https://motion.dev/@kev]4 Dec 2025
+     
+     
+     SCROLL ANIMATION WITH GRID
+     [https://motion.dev/made/6a3a1052-aebd-4e80-a76f-92447e94b57f]
+     
+     
+     3View project [https://codepen.io/KevinGutowski/full/QwNZYzL]
+ 9.  Kaiyu Hsu@kyh [https://motion.dev/@kyh]4 Dec 2025
+     
+     
+     RADIAL SLIDER
+     [https://motion.dev/made/d9ef9d1d-f8be-4817-8b67-ff0a60b8ac79]
+     
+     
+     View project [https://www.uicapsule.com/ui/radial-slider]
+ 10. Kaiyu Hsu@kyh [https://motion.dev/@kyh]4 Dec 2025
+     
+     
+     HEART BUTTON [https://motion.dev/made/c051c5eb-295b-418e-83ee-291b76db38aa]
+     
+     
+     View project [https://www.uicapsule.com/ui/like-button]
+ 11. dimi@dimi [https://motion.dev/@dimi]4 Dec 2025
+     
+     
+     IPHONE AIR ACCORDION
+     [https://motion.dev/made/6c1bf8f5-ba84-4005-bd55-c6ec84732bea]
+     
+     
+     View project [https://github.com/dimicx/iphone-air-accordion]
+ 12. dimi@dimi [https://motion.dev/@dimi]4 Dec 2025
+     
+     
+     LOOPING IMAGES
+     [https://motion.dev/made/d0eadcf3-a7ed-4ce4-979a-303880873fe6]
+     
+     
+     View project [https://www.dimi.me/lab/looping-images]
+
+Load more

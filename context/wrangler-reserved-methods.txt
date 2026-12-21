@@ -1,0 +1,107 @@
+1. Home [./wrangler-index.txt]
+ 2. /Workers [./wrangler-workers.txt]
+ 3. / …
+    Runtime APIs [./wrangler-runtime-apis.txt]
+ 4. /Remote-procedure call (RPC) [./wrangler-rpc.txt]
+ 5. /Reserved Methods
+
+
+RESERVED METHODS
+
+Last updatedNov 19, 2026Copy as MarkdownView as Markdown [index.md]Agent setup
+[./wrangler-agent-setup.txt]
+OverviewSpecial Methodsfetch()connect()Disallowed Method Names
+
+
+Some method names are reserved or have special semantics.
+
+
+SPECIAL METHODS
+
+./wrangler-reserved-methods.txt
+
+For backwards compatibility, when extendingWorkerEntrypointorDurableObject, the
+following method names have special semantics. Note that this doesnotapply
+toRpcTarget. OnRpcTarget, these methods work like any other RPC method.
+
+
+FETCH()
+
+./wrangler-reserved-methods.txt
+
+Thefetch()method is treated specially — it can only be used to handle an HTTP
+request — equivalent to thefetch handler [./wrangler-fetch-2.txt].
+
+You may implement afetch()method in your class that extendsWorkerEntrypoint— but
+it must accept only one parameter of typeRequest↗︎
+[https://developer.mozilla.org/en-US/docs/Web/API/Request], and must return an
+instance ofResponse↗︎
+[https://developer.mozilla.org/en-US/docs/Web/API/Response], or aPromise↗︎
+[https://developer.mozilla.org/en-US/docs/Web/JavaScript/Reference/Global_Objects/Promise]of
+one.
+
+On the client side,fetch()called on a service binding or Durable Object stub
+works like the standard globalfetch(). That is, the caller may pass one or two
+parameters tofetch(). If the caller does not simply pass a singleRequestobject,
+then a newRequestis implicitly constructed, passing the parameters to its
+constructor, and that request is what is actually sent to the server.
+
+Some properties ofRequestcontrol the behavior offetch()on the client side and
+are not actually sent to the server. For example, the propertyredirect:
+"auto"(which is the default) instructsfetch()that if the server returns a
+redirect response, it should automatically be followed, resulting in an HTTP
+request to the public internet. Again, this behavior is according to the Fetch
+API standard. In short,fetch()doesn't have RPC semantics, it has Fetch API
+semantics.
+
+
+CONNECT()
+
+./wrangler-reserved-methods.txt
+
+Theconnect()method is reserved for handling a raw socket connection. Implement
+it on aWorkerEntrypointorDurableObjectto receive aSocket
+[./wrangler-tcp-sockets.txt].
+
+On the client side, callconnect()on a service binding or Durable Object stub to
+open the socket. Refer to theconnect()handler
+[./wrangler-connect.txt]andDurableObjectStub.connect()
+[https://developers.cloudflare.com/durable-objects/api/stub/#connect]for
+details.
+
+Inbound TCP connections and Spectrum applications with Worker origins are in
+public beta. For a gRPC example, refer toBidirectional gRPC with Workers and
+Containers
+[https://developers.cloudflare.com/containers/examples/bidirectional-grpc/].
+
+
+DISALLOWED METHOD NAMES
+
+./wrangler-reserved-methods.txt
+
+The following method (or property) names may not be used as RPC methods on any
+RPC type (includingWorkerEntrypoint,DurableObject, andRpcTarget):
+
+ * dup: This is reserved for duplicating a stub. Refer to theRPC Lifecycle
+   [./wrangler-lifecycle.txt]docs to learn more aboutdup().
+ * constructor: This name has special meaning for JavaScript classes. It is not
+   intended to be called as a method, so it is not allowed over RPC.
+
+The following methods are disallowed only onWorkerEntrypointandDurableObject,
+but allowed onRpcTarget. These methods have historically had special meaning to
+Durable Objects, where they are used to handle certain system-generated events.
+
+ * alarm
+ * webSocketMessage
+ * webSocketClose
+ * webSocketError
+
+PreviousLifecycle [./wrangler-lifecycle.txt]NextVisibility and Security Model
+[./wrangler-visibility.txt]
+
+Was this helpful?
+
+YesNo
+Edit page
+[https://github.com/cloudflare/cloudflare-docs/edit/production/src/content/docs/workers/runtime-apis/rpc/reserved-methods.mdx]Report
+issue [https://github.com/cloudflare/cloudflare-docs/issues/new/choose]

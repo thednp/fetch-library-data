@@ -1,0 +1,902 @@
+1. Home [./wrangler-index.txt]
+ 2. /Workers [./wrangler-workers.txt]
+ 3. / …
+    Wrangler [./wrangler-wrangler.txt]
+ 4. /Commands [./wrangler-commands-2.txt]
+ 5. /Workflows
+
+
+WORKFLOWS
+
+Last updatedApr 23, 2026Copy as MarkdownView as Markdown [index.md]Agent setup
+[./wrangler-agent-setup.txt]
+
+
+Manage and configureWorkflows [./wrangler-workflows.txt]using Wrangler.
+
+Note
+
+Thewrangler workflowscommand requires Wrangler version3.83.0or greater. Usenpx
+wrangler@latestto always use the latest Wrangler version when invoking commands.
+
+`--local` option
+
+Allwrangler workflowscommands support the--localflag to target a Workflow
+running in a localwrangler dev [./wrangler-general.txt]session instead of
+production. Use--portto specify the port of the dev session (defaults to8787).
+
+The--localflag requires Wrangler version4.79.0or greater.
+
+For more information, refer toWorkflows local development
+[https://developers.cloudflare.com/workflows/build/local-development/].
+
+
+WORKFLOWS LIST
+
+List Workflows associated to account
+
+npmyarnpnpm
+
+npx wrangler workflows list
+
+yarn wrangler workflows list
+
+pnpm wrangler workflows list
+
+ * --localboolean
+   
+   Interact with local dev session
+
+ * --portnumberdefault: 8787
+   
+   Port of the local dev session (default: 8787)
+
+ * --jsonbooleandefault: false
+   
+   Output the raw API response as JSON
+
+ * --pagenumberdefault: 1
+   
+   Show a sepecific page from the listing, can configure page size using
+   "per-page"
+
+ * --per-pagenumber
+   
+   Configure the maximum number of workflows to show per page
+
+Global flags
+
+ * --vbooleanalias: --version
+   
+   Show version number
+
+ * --cwdstring
+   
+   Run as if Wrangler was started in the specified directory instead of the
+   current working directory
+
+ * --configstringalias: --c
+   
+   Path to Wrangler configuration file
+
+ * --envstringalias: --e
+   
+   Environment to use for operations, and for selecting .env and .dev.vars files
+
+ * --env-filestring
+   
+   Path to an .env file to load - can be specified multiple times - values from
+   earlier files are overridden by values in later files
+
+ * --install-skillsbooleandefault: false
+   
+   Install Cloudflare skills for detected AI coding agents before running the
+   command
+
+ * --profilestring
+   
+   Use a specific auth profile
+
+
+WORKFLOWS DESCRIBE
+
+Describe Workflow resource
+
+npmyarnpnpm
+
+npx wrangler workflows describe <NAME>
+
+yarn wrangler workflows describe <NAME>
+
+pnpm wrangler workflows describe <NAME>
+
+ * --localboolean
+   
+   Interact with local dev session
+
+ * --portnumberdefault: 8787
+   
+   Port of the local dev session (default: 8787)
+
+ * --jsonbooleandefault: false
+   
+   Output the raw API response as JSON
+
+ * <NAME>stringrequired
+   
+   Name of the workflow
+
+Global flags
+
+ * --vbooleanalias: --version
+   
+   Show version number
+
+ * --cwdstring
+   
+   Run as if Wrangler was started in the specified directory instead of the
+   current working directory
+
+ * --configstringalias: --c
+   
+   Path to Wrangler configuration file
+
+ * --envstringalias: --e
+   
+   Environment to use for operations, and for selecting .env and .dev.vars files
+
+ * --env-filestring
+   
+   Path to an .env file to load - can be specified multiple times - values from
+   earlier files are overridden by values in later files
+
+ * --install-skillsbooleandefault: false
+   
+   Install Cloudflare skills for detected AI coding agents before running the
+   command
+
+ * --profilestring
+   
+   Use a specific auth profile
+
+
+WORKFLOWS DELETE
+
+Delete workflow - when deleting a workflow, it will also delete it's own
+instances
+
+npmyarnpnpm
+
+npx wrangler workflows delete <NAME>
+
+yarn wrangler workflows delete <NAME>
+
+pnpm wrangler workflows delete <NAME>
+
+ * --localboolean
+   
+   Interact with local dev session
+
+ * --portnumberdefault: 8787
+   
+   Port of the local dev session (default: 8787)
+
+ * --jsonbooleandefault: false
+   
+   Output the raw API response as JSON
+
+ * <NAME>stringrequired
+   
+   Name of the workflow
+
+Global flags
+
+ * --vbooleanalias: --version
+   
+   Show version number
+
+ * --cwdstring
+   
+   Run as if Wrangler was started in the specified directory instead of the
+   current working directory
+
+ * --configstringalias: --c
+   
+   Path to Wrangler configuration file
+
+ * --envstringalias: --e
+   
+   Environment to use for operations, and for selecting .env and .dev.vars files
+
+ * --env-filestring
+   
+   Path to an .env file to load - can be specified multiple times - values from
+   earlier files are overridden by values in later files
+
+ * --install-skillsbooleandefault: false
+   
+   Install Cloudflare skills for detected AI coding agents before running the
+   command
+
+ * --profilestring
+   
+   Use a specific auth profile
+
+
+WORKFLOWS TRIGGER
+
+Trigger a workflow, creating a new instance. Can optionally take a JSON string
+to pass a parameter into the workflow instance
+
+npmyarnpnpm
+
+npx wrangler workflows trigger <NAME> [PARAMS]
+
+yarn wrangler workflows trigger <NAME> [PARAMS]
+
+pnpm wrangler workflows trigger <NAME> [PARAMS]
+
+ * --localboolean
+   
+   Interact with local dev session
+
+ * --portnumberdefault: 8787
+   
+   Port of the local dev session (default: 8787)
+
+ * --jsonbooleandefault: false
+   
+   Output the raw API response as JSON
+
+ * <NAME>stringrequired
+   
+   Name of the workflow
+
+ * [PARAMS]stringdefault:
+   
+   Params for the workflow instance, encoded as a JSON string
+
+ * --idstring
+   
+   Custom instance ID, if not provided it will default to a random UUIDv4
+
+Global flags
+
+ * --vbooleanalias: --version
+   
+   Show version number
+
+ * --cwdstring
+   
+   Run as if Wrangler was started in the specified directory instead of the
+   current working directory
+
+ * --configstringalias: --c
+   
+   Path to Wrangler configuration file
+
+ * --envstringalias: --e
+   
+   Environment to use for operations, and for selecting .env and .dev.vars files
+
+ * --env-filestring
+   
+   Path to an .env file to load - can be specified multiple times - values from
+   earlier files are overridden by values in later files
+
+ * --install-skillsbooleandefault: false
+   
+   Install Cloudflare skills for detected AI coding agents before running the
+   command
+
+ * --profilestring
+   
+   Use a specific auth profile
+
+
+WORKFLOWS INSTANCES LIST
+
+Instance related commands (list, describe, terminate, pause, resume)
+
+npmyarnpnpm
+
+npx wrangler workflows instances list <NAME>
+
+yarn wrangler workflows instances list <NAME>
+
+pnpm wrangler workflows instances list <NAME>
+
+ * --localboolean
+   
+   Interact with local dev session
+
+ * --portnumberdefault: 8787
+   
+   Port of the local dev session (default: 8787)
+
+ * --jsonbooleandefault: false
+   
+   Output the raw API response as JSON
+
+ * <NAME>stringrequired
+   
+   Name of the workflow
+
+ * --reversebooleandefault: false
+   
+   Reverse order of the instances table
+
+ * --statusstring
+   
+   Filters list by instance status (can be one of: queued, running, paused,
+   errored, terminated, complete)
+
+ * --date-startstring
+   
+   Only list instances created at or after this date (ISO 8601, e.g. 2026-01-01
+   or 2026-01-01T13:00:00Z)
+
+ * --date-endstring
+   
+   Only list instances created at or before this date (ISO 8601). A date without
+   a time covers the whole UTC day, so 2026-01-31 includes everything up to
+   2026-01-31T23:59:59.999Z
+
+ * --pagenumberdefault: 1
+   
+   Show a sepecific page from the listing, can configure page size using
+   "per-page"
+
+ * --per-pagenumber
+   
+   Configure the maximum number of instances to show per page
+
+Global flags
+
+ * --vbooleanalias: --version
+   
+   Show version number
+
+ * --cwdstring
+   
+   Run as if Wrangler was started in the specified directory instead of the
+   current working directory
+
+ * --configstringalias: --c
+   
+   Path to Wrangler configuration file
+
+ * --envstringalias: --e
+   
+   Environment to use for operations, and for selecting .env and .dev.vars files
+
+ * --env-filestring
+   
+   Path to an .env file to load - can be specified multiple times - values from
+   earlier files are overridden by values in later files
+
+ * --install-skillsbooleandefault: false
+   
+   Install Cloudflare skills for detected AI coding agents before running the
+   command
+
+ * --profilestring
+   
+   Use a specific auth profile
+
+
+WORKFLOWS INSTANCES DESCRIBE
+
+Describe a workflow instance - see its logs, retries and errors
+
+npmyarnpnpm
+
+npx wrangler workflows instances describe <NAME> [ID]
+
+yarn wrangler workflows instances describe <NAME> [ID]
+
+pnpm wrangler workflows instances describe <NAME> [ID]
+
+ * --localboolean
+   
+   Interact with local dev session
+
+ * --portnumberdefault: 8787
+   
+   Port of the local dev session (default: 8787)
+
+ * --jsonbooleandefault: false
+   
+   Output the raw API response as JSON
+
+ * <NAME>stringrequired
+   
+   Name of the workflow
+
+ * [ID]stringdefault: latest
+   
+   ID of the instance - instead of an UUID you can type 'latest' to get the
+   latest instance and describe it
+
+ * --step-outputbooleandefault: true
+   
+   Don't output the step output since it might clutter the terminal
+
+ * --truncate-output-limitnumberdefault: 5000
+   
+   Truncate step output after x characters
+
+Global flags
+
+ * --vbooleanalias: --version
+   
+   Show version number
+
+ * --cwdstring
+   
+   Run as if Wrangler was started in the specified directory instead of the
+   current working directory
+
+ * --configstringalias: --c
+   
+   Path to Wrangler configuration file
+
+ * --envstringalias: --e
+   
+   Environment to use for operations, and for selecting .env and .dev.vars files
+
+ * --env-filestring
+   
+   Path to an .env file to load - can be specified multiple times - values from
+   earlier files are overridden by values in later files
+
+ * --install-skillsbooleandefault: false
+   
+   Install Cloudflare skills for detected AI coding agents before running the
+   command
+
+ * --profilestring
+   
+   Use a specific auth profile
+
+
+WORKFLOWS INSTANCES SEND-EVENT
+
+Send an event to a workflow instance
+
+npmyarnpnpm
+
+npx wrangler workflows instances send-event <NAME> <ID> --type <TYPE>
+
+yarn wrangler workflows instances send-event <NAME> <ID> --type <TYPE>
+
+pnpm wrangler workflows instances send-event <NAME> <ID> --type <TYPE>
+
+ * --localboolean
+   
+   Interact with local dev session
+
+ * --portnumberdefault: 8787
+   
+   Port of the local dev session (default: 8787)
+
+ * --jsonbooleandefault: false
+   
+   Output the raw API response as JSON
+
+ * <NAME>stringrequired
+   
+   Name of the workflow
+
+ * <ID>stringrequired
+   
+   ID of the instance - instead of an UUID you can type 'latest' to get the
+   latest instance and send an event to it
+
+ * --typestringrequired
+   
+   Type of the workflow event
+
+ * --payloadstringdefault: {}
+   
+   JSON string for the workflow event (e.g., '{"key": "value"}')
+
+Global flags
+
+ * --vbooleanalias: --version
+   
+   Show version number
+
+ * --cwdstring
+   
+   Run as if Wrangler was started in the specified directory instead of the
+   current working directory
+
+ * --configstringalias: --c
+   
+   Path to Wrangler configuration file
+
+ * --envstringalias: --e
+   
+   Environment to use for operations, and for selecting .env and .dev.vars files
+
+ * --env-filestring
+   
+   Path to an .env file to load - can be specified multiple times - values from
+   earlier files are overridden by values in later files
+
+ * --install-skillsbooleandefault: false
+   
+   Install Cloudflare skills for detected AI coding agents before running the
+   command
+
+ * --profilestring
+   
+   Use a specific auth profile
+
+
+WORKFLOWS INSTANCES TERMINATE
+
+Terminate a workflow instance
+
+npmyarnpnpm
+
+npx wrangler workflows instances terminate <NAME> <ID>
+
+yarn wrangler workflows instances terminate <NAME> <ID>
+
+pnpm wrangler workflows instances terminate <NAME> <ID>
+
+ * --localboolean
+   
+   Interact with local dev session
+
+ * --portnumberdefault: 8787
+   
+   Port of the local dev session (default: 8787)
+
+ * --jsonbooleandefault: false
+   
+   Output the raw API response as JSON
+
+ * <NAME>stringrequired
+   
+   Name of the workflow
+
+ * <ID>stringrequired
+   
+   ID of the instance - instead of an UUID you can type 'latest' to get the
+   latest instance and describe it
+
+ * --rollbackbooleandefault: false
+   
+   Run registered rollback handlers before terminating
+
+Global flags
+
+ * --vbooleanalias: --version
+   
+   Show version number
+
+ * --cwdstring
+   
+   Run as if Wrangler was started in the specified directory instead of the
+   current working directory
+
+ * --configstringalias: --c
+   
+   Path to Wrangler configuration file
+
+ * --envstringalias: --e
+   
+   Environment to use for operations, and for selecting .env and .dev.vars files
+
+ * --env-filestring
+   
+   Path to an .env file to load - can be specified multiple times - values from
+   earlier files are overridden by values in later files
+
+ * --install-skillsbooleandefault: false
+   
+   Install Cloudflare skills for detected AI coding agents before running the
+   command
+
+ * --profilestring
+   
+   Use a specific auth profile
+
+
+WORKFLOWS INSTANCES RESTART
+
+Restart a workflow instance
+
+npmyarnpnpm
+
+npx wrangler workflows instances restart <NAME> <ID>
+
+yarn wrangler workflows instances restart <NAME> <ID>
+
+pnpm wrangler workflows instances restart <NAME> <ID>
+
+ * --localboolean
+   
+   Interact with local dev session
+
+ * --portnumberdefault: 8787
+   
+   Port of the local dev session (default: 8787)
+
+ * --jsonbooleandefault: false
+   
+   Output the raw API response as JSON
+
+ * <NAME>stringrequired
+   
+   Name of the workflow
+
+ * <ID>stringrequired
+   
+   ID of the instance - instead of an UUID you can type 'latest' to get the
+   latest instance and describe it
+
+ * --from-step-namestring
+   
+   Name of the step to restart from
+
+ * --from-step-countnumber
+   
+   1-based occurrence of the step name/type to restart from (defaults to 1)
+
+ * --from-step-typestring
+   
+   Step type to restart from, used when the same name is shared across step
+   types (defaults to do)
+
+Global flags
+
+ * --vbooleanalias: --version
+   
+   Show version number
+
+ * --cwdstring
+   
+   Run as if Wrangler was started in the specified directory instead of the
+   current working directory
+
+ * --configstringalias: --c
+   
+   Path to Wrangler configuration file
+
+ * --envstringalias: --e
+   
+   Environment to use for operations, and for selecting .env and .dev.vars files
+
+ * --env-filestring
+   
+   Path to an .env file to load - can be specified multiple times - values from
+   earlier files are overridden by values in later files
+
+ * --install-skillsbooleandefault: false
+   
+   Install Cloudflare skills for detected AI coding agents before running the
+   command
+
+ * --profilestring
+   
+   Use a specific auth profile
+
+
+WORKFLOWS INSTANCES PAUSE
+
+Pause a workflow instance
+
+npmyarnpnpm
+
+npx wrangler workflows instances pause <NAME> <ID>
+
+yarn wrangler workflows instances pause <NAME> <ID>
+
+pnpm wrangler workflows instances pause <NAME> <ID>
+
+ * --localboolean
+   
+   Interact with local dev session
+
+ * --portnumberdefault: 8787
+   
+   Port of the local dev session (default: 8787)
+
+ * --jsonbooleandefault: false
+   
+   Output the raw API response as JSON
+
+ * <NAME>stringrequired
+   
+   Name of the workflow
+
+ * <ID>stringrequired
+   
+   ID of the instance - instead of an UUID you can type 'latest' to get the
+   latest instance and pause it
+
+Global flags
+
+ * --vbooleanalias: --version
+   
+   Show version number
+
+ * --cwdstring
+   
+   Run as if Wrangler was started in the specified directory instead of the
+   current working directory
+
+ * --configstringalias: --c
+   
+   Path to Wrangler configuration file
+
+ * --envstringalias: --e
+   
+   Environment to use for operations, and for selecting .env and .dev.vars files
+
+ * --env-filestring
+   
+   Path to an .env file to load - can be specified multiple times - values from
+   earlier files are overridden by values in later files
+
+ * --install-skillsbooleandefault: false
+   
+   Install Cloudflare skills for detected AI coding agents before running the
+   command
+
+ * --profilestring
+   
+   Use a specific auth profile
+
+
+WORKFLOWS INSTANCES RESUME
+
+Resume a workflow instance
+
+npmyarnpnpm
+
+npx wrangler workflows instances resume <NAME> <ID>
+
+yarn wrangler workflows instances resume <NAME> <ID>
+
+pnpm wrangler workflows instances resume <NAME> <ID>
+
+ * --localboolean
+   
+   Interact with local dev session
+
+ * --portnumberdefault: 8787
+   
+   Port of the local dev session (default: 8787)
+
+ * --jsonbooleandefault: false
+   
+   Output the raw API response as JSON
+
+ * <NAME>stringrequired
+   
+   Name of the workflow
+
+ * <ID>stringrequired
+   
+   ID of the instance - instead of an UUID you can type 'latest' to get the
+   latest instance and resume it
+
+Global flags
+
+ * --vbooleanalias: --version
+   
+   Show version number
+
+ * --cwdstring
+   
+   Run as if Wrangler was started in the specified directory instead of the
+   current working directory
+
+ * --configstringalias: --c
+   
+   Path to Wrangler configuration file
+
+ * --envstringalias: --e
+   
+   Environment to use for operations, and for selecting .env and .dev.vars files
+
+ * --env-filestring
+   
+   Path to an .env file to load - can be specified multiple times - values from
+   earlier files are overridden by values in later files
+
+ * --install-skillsbooleandefault: false
+   
+   Install Cloudflare skills for detected AI coding agents before running the
+   command
+
+ * --profilestring
+   
+   Use a specific auth profile
+
+
+WORKFLOWS INSTANCES DELETE
+
+Delete workflow instances
+
+npmyarnpnpm
+
+npx wrangler workflows instances delete <NAME> [ID]
+
+yarn wrangler workflows instances delete <NAME> [ID]
+
+pnpm wrangler workflows instances delete <NAME> [ID]
+
+ * --localboolean
+   
+   Interact with local dev session
+
+ * --portnumberdefault: 8787
+   
+   Port of the local dev session (default: 8787)
+
+ * --jsonbooleandefault: false
+   
+   Output the raw API response as JSON
+
+ * <NAME>stringrequired
+   
+   Name of the workflow
+
+ * [ID]string
+   
+   IDs of the instances - you can type 'latest' to get the latest instance and
+   delete it
+
+ * --filenamestring
+   
+   Path to a JSON file containing an array of instance IDs
+
+Global flags
+
+ * --vbooleanalias: --version
+   
+   Show version number
+
+ * --cwdstring
+   
+   Run as if Wrangler was started in the specified directory instead of the
+   current working directory
+
+ * --configstringalias: --c
+   
+   Path to Wrangler configuration file
+
+ * --envstringalias: --e
+   
+   Environment to use for operations, and for selecting .env and .dev.vars files
+
+ * --env-filestring
+   
+   Path to an .env file to load - can be specified multiple times - values from
+   earlier files are overridden by values in later files
+
+ * --install-skillsbooleandefault: false
+   
+   Install Cloudflare skills for detected AI coding agents before running the
+   command
+
+ * --profilestring
+   
+   Use a specific auth profile
+
+PreviousWorkers for Platforms
+[./wrangler-workers-for-platforms.txt]NextAuthentication profiles
+[./wrangler-profiles.txt]
+
+Was this helpful?
+
+YesNo
+Edit page
+[https://github.com/cloudflare/cloudflare-docs/edit/production/src/content/docs/workers/wrangler/commands/workflows.mdx]Report
+issue [https://github.com/cloudflare/cloudflare-docs/issues/new/choose]

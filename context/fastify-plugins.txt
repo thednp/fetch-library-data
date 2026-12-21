@@ -1,0 +1,297 @@
+version
+latest
+(v5.12.8)v5.12.8v5.11.3v5.10.0v5.9.0v5.8.5v5.7.4v5.6.2v5.5.0v5.4.0v5.3.3v5.2.2v5.1.0v5.0.0v4.29.1v3.29.5
+Search⌘K
+
+Overview
+
+ * Introduction [./fastify-latest.txt]
+
+Guides
+
+ * Guides [./fastify-guides.txt]
+ * Getting Started [./fastify-getting-started.txt]
+ * Recommendations [./fastify-recommendations.txt]
+ * Database [./fastify-database.txt]
+ * Testing [./fastify-testing.txt]
+ * How to write a good plugin [./fastify-write-plugin.txt]
+ * Should you use Fastify in a serverless platform? [./fastify-serverless.txt]
+ * V5 Migration Guide [./fastify-migration-guide-v5.txt]
+ * V4 Migration Guide [./fastify-migration-guide-v4.txt]
+ * V3 Migration Guide [./fastify-migration-guide-v3.txt]
+ * Benchmarking [./fastify-benchmarking.txt]
+ * Detecting When Clients Abort [./fastify-detecting-when-clients-abort.txt]
+ * Fluent Schema [./fastify-fluent-schema.txt]
+ * History behind prototype poisoning [./fastify-prototype-poisoning.txt]
+ * Ecosystem [./fastify-ecosystem.txt]
+ * Contributing To Fastify [./fastify-contributing.txt]
+ * Fastify Style Guide [./fastify-style-guide.txt]
+ * Delay Accepting Requests [./fastify-delay-accepting-requests.txt]
+ * How to write your own type provider [./fastify-write-type-provider.txt]
+ * The hitchhiker's guide to plugins [./fastify-plugins-guide.txt]
+
+Reference
+
+ * Reference [./fastify-reference.txt]
+ * Content-Type Parser [./fastify-contenttypeparser.txt]
+ * Decorators [./fastify-decorators.txt]
+ * Encapsulation [./fastify-encapsulation.txt]
+ * Errors [./fastify-errors.txt]
+ * Factory [./fastify-server.txt]
+ * Hooks [./fastify-hooks.txt]
+ * HTTP/2 [./fastify-http2.txt]
+ * Lifecycle [./fastify-lifecycle.txt]
+ * Logging [./fastify-logging.txt]
+ * Long Term Support [./fastify-lts.txt]
+ * Middleware [./fastify-middleware.txt]
+ * Plugins [./fastify-plugins.txt]
+ * Reply [./fastify-reply.txt]
+ * Request [./fastify-request.txt]
+ * Routes [./fastify-routes.txt]
+ * Technical Principles [./fastify-principles.txt]
+ * Type Providers [./fastify-type-providers.txt]
+ * TypeScript [./fastify-typescript.txt]
+ * Validation and Serialization [./fastify-validation-and-serialization.txt]
+ * Warnings [./fastify-warnings.txt]
+
+Select documentation version
+latest
+(v5.12.8)v5.12.8v5.11.3v5.10.0v5.9.0v5.8.5v5.7.4v5.6.2v5.5.0v5.4.0v5.3.3v5.2.2v5.1.0v5.0.0v4.29.1v3.29.5
+Search
+Navigation
+
+Overview
+
+ * Introduction [./fastify-latest.txt]
+
+Guides
+
+ * Guides [./fastify-guides.txt]
+ * Getting Started [./fastify-getting-started.txt]
+ * Recommendations [./fastify-recommendations.txt]
+ * Database [./fastify-database.txt]
+ * Testing [./fastify-testing.txt]
+ * How to write a good plugin [./fastify-write-plugin.txt]
+ * Should you use Fastify in a serverless platform? [./fastify-serverless.txt]
+ * V5 Migration Guide [./fastify-migration-guide-v5.txt]
+ * V4 Migration Guide [./fastify-migration-guide-v4.txt]
+ * V3 Migration Guide [./fastify-migration-guide-v3.txt]
+ * Benchmarking [./fastify-benchmarking.txt]
+ * Detecting When Clients Abort [./fastify-detecting-when-clients-abort.txt]
+ * Fluent Schema [./fastify-fluent-schema.txt]
+ * History behind prototype poisoning [./fastify-prototype-poisoning.txt]
+ * Ecosystem [./fastify-ecosystem.txt]
+ * Contributing To Fastify [./fastify-contributing.txt]
+ * Fastify Style Guide [./fastify-style-guide.txt]
+ * Delay Accepting Requests [./fastify-delay-accepting-requests.txt]
+ * How to write your own type provider [./fastify-write-type-provider.txt]
+ * The hitchhiker's guide to plugins [./fastify-plugins-guide.txt]
+
+Reference
+
+ * Reference [./fastify-reference.txt]
+ * Content-Type Parser [./fastify-contenttypeparser.txt]
+ * Decorators [./fastify-decorators.txt]
+ * Encapsulation [./fastify-encapsulation.txt]
+ * Errors [./fastify-errors.txt]
+ * Factory [./fastify-server.txt]
+ * Hooks [./fastify-hooks.txt]
+ * HTTP/2 [./fastify-http2.txt]
+ * Lifecycle [./fastify-lifecycle.txt]
+ * Logging [./fastify-logging.txt]
+ * Long Term Support [./fastify-lts.txt]
+ * Middleware [./fastify-middleware.txt]
+ * Plugins [./fastify-plugins.txt]
+ * Reply [./fastify-reply.txt]
+ * Request [./fastify-request.txt]
+ * Routes [./fastify-routes.txt]
+ * Technical Principles [./fastify-principles.txt]
+ * Type Providers [./fastify-type-providers.txt]
+ * TypeScript [./fastify-typescript.txt]
+ * Validation and Serialization [./fastify-validation-and-serialization.txt]
+ * Warnings [./fastify-warnings.txt]
+
+On this page
+ * Plugins [./fastify-plugins.txt]
+ * Plugin Options [./fastify-plugins.txt]
+ * async/await [./fastify-plugins.txt]
+ * Create a plugin [./fastify-plugins.txt]
+ * Handle the scope [./fastify-plugins.txt]
+
+docs [./fastify-latest.txt]latest/Reference/Plugins
+
+
+
+PLUGINS
+
+Fastify can be extended with plugins, which can be a set of routes, a
+serverdecorator [./fastify-decorators.txt], or other functionality. Use
+theregisterAPI to add one or more plugins.
+
+By default,registercreates anew scope, meaning changes to the Fastify instance
+(viadecorate) will not affect the current context ancestors, only its
+descendants. This feature enables pluginencapsulationandinheritance, creating
+adirected acyclic graph(DAG) and avoiding cross-dependency issues.
+
+TheGetting Started [./fastify-getting-started.txt]guide includes an example of
+using this API:
+
+fastify.register(plugin, [options])
+
+
+PLUGIN OPTIONS
+
+
+
+The optionaloptionsparameter forfastify.registersupports a predefined set of
+options that Fastify itself will use, except when the plugin has been wrapped
+withfastify-plugin [https://github.com/fastify/fastify-plugin]. This options
+object will also be passed to the plugin upon invocation, regardless of whether
+or not the plugin has been wrapped. The currently supported list of Fastify
+specific options is:
+
+ * logLevel [./fastify-routes.txt]
+ * logSerializers [./fastify-routes.txt]
+ * prefix [./fastify-plugins.txt]
+
+These options will be ignored when used with fastify-plugin.
+
+To avoid collisions, a plugin should consider namespacing its options. For
+example, a pluginfoomight be registered like so:
+
+fastify.register(require('fastify-foo'), {  prefix: '/foo',  foo: {    fooOption1: 'value',    fooOption2: 'value'  }})
+
+If collisions are not a concern, the plugin may accept the options object as-is:
+
+fastify.register(require('fastify-foo'), {  prefix: '/foo',  fooOption1: 'value',  fooOption2: 'value'})
+
+Theoptionsparameter can also be aFunctionevaluated at plugin registration,
+providing access to the Fastify instance via the first argument:
+
+const fp = require('fastify-plugin')fastify.register(fp((fastify, opts, done) => {  fastify.decorate('foo_bar', { hello: 'world' })  done()}))// The opts argument of fastify-foo will be { hello: 'world' }fastify.register(require('fastify-foo'), parent => parent.foo_bar)
+
+The Fastify instance passed to the function is the latest state of theexternal
+Fastify instancethe plugin was declared on, allowing access to variables
+injected viadecorate [./fastify-decorators.txt]by preceding plugins according to
+theorder of registration. This is useful if a plugin depends on changes made to
+the Fastify instance by a preceding plugin, such as utilizing an existing
+database connection.
+
+Keep in mind that the Fastify instance passed to the function is the same as the
+one passed into the plugin, a copy of the external Fastify instance rather than
+a reference. Any usage of the instance will behave the same as it would if
+called within the plugin’s function. For example, ifdecorateis called, the
+decorated variables will be available within the plugin’s function unless it was
+wrapped withfastify-plugin [https://github.com/fastify/fastify-plugin].
+
+ROUTE PREFIXING OPTION
+
+
+
+If an option with the keyprefixand astringvalue is passed, Fastify will use it
+to prefix all the routes inside the register. For more info, checkhere
+[./fastify-routes.txt].
+
+Be aware that if routes are wrapped withfastify-plugin
+[https://github.com/fastify/fastify-plugin], this option will not work (see
+theworkaround [./fastify-routes.txt]).
+
+ERROR HANDLING
+
+
+
+Error handling is done byavvio
+[https://github.com/mcollina/avvio#error-handling].
+
+As a general rule, handle errors in the nextafterorreadyblock, otherwise they
+will be caught inside thelistencallback.
+
+fastify.register(require('my-plugin'))// `after` will be executed once// the previous declared `register` has finishedfastify.after(err => console.log(err))// `ready` will be executed once all the registers declared// have finished their executionfastify.ready(err => console.log(err))// `listen` is a special ready,// so it behaves in the same wayfastify.listen({ port: 3000 }, (err, address) => {  if (err) console.log(err)})
+
+
+ASYNC/AWAIT
+
+
+
+async/awaitis supported byafter,ready, andlisten, as well asfastifybeing a
+Thenable.
+
+await fastify.register(require('my-plugin'))await fastify.after()await fastify.ready()await fastify.listen({ port: 3000 })
+
+Usingawaitwhen registering a plugin loads the plugin and its dependencies,
+“finalizing” the encapsulation process. Any mutations to the plugin after it and
+its dependencies have been loaded will not be reflected in the parent instance.
+
+ESM SUPPORT
+
+
+
+ESM is supported fromNode.jsv13.3.0 [https://nodejs.org/api/esm.html]and above.
+
+// main.mjsimport Fastify from 'fastify'const fastify = Fastify()fastify.register(import('./plugin.mjs'))fastify.listen({ port: 3000 }, console.log)// plugin.mjsasync function plugin (fastify, opts) {  fastify.get('/', async (req, reply) => {    return { hello: 'world' }  })}export default plugin
+
+
+CREATE A PLUGIN
+
+
+
+Creating a plugin is easy. Create a function that takes three parameters:
+thefastifyinstance, anoptionsobject, and thedonecallback. Alternatively, use
+anasyncfunction and omit thedonecallback.
+
+Example:
+
+module.exports = function callbackPlugin (fastify, opts, done) {  fastify.decorate('utility', function () {})  fastify.get('/', handler)  done()}// Or using asyncmodule.exports = async function asyncPlugin (fastify, opts) {  fastify.decorate('utility', function () {})  fastify.get('/', handler)}
+
+registercan also be used inside anotherregister:
+
+module.exports = function (fastify, opts, done) {  fastify.decorate('utility', function () {})  fastify.get('/', handler)  fastify.register(require('./other-plugin'))  done()}
+
+Remember,registeralways creates a new Fastify scope. If this is not needed, read
+the following section.
+
+
+HANDLE THE SCOPE
+
+
+
+Ifregisteris used only to extend server functionality withdecorate
+[./fastify-decorators.txt], tell Fastify not to create a new scope. Otherwise,
+changes will not be accessible in the upper scope.
+
+There are two ways to avoid creating a new context:
+
+ * Use thefastify-plugin [https://github.com/fastify/fastify-plugin]module
+ * Use the'skip-override'hidden property
+
+Using thefastify-pluginmodule is recommended, as it solves this problem and
+allows passing a version range of Fastify that the plugin will support:
+
+const fp = require('fastify-plugin')module.exports = fp(function (fastify, opts, done) {  fastify.decorate('utility', function () {})  done()}, '0.x')
+
+Check thefastify-plugin [https://github.com/fastify/fastify-plugin]documentation
+to learn more about how to use this module.
+
+If not usingfastify-plugin, the'skip-override'hidden property can be used, but
+it is not recommended. Future Fastify API changes will be your responsibility to
+update, whilstfastify-pluginensures backward compatibility.
+
+function yourPlugin (fastify, opts, done) {  fastify.decorate('utility', function () {})  done()}yourPlugin[Symbol.for('skip-override')] = truemodule.exports = yourPlugin
+
+← Previous
+Middleware
+[./fastify-middleware.txt] Next →
+Reply
+[./fastify-reply.txt]
+Reading time 5 min read
+View as Markdown [https://fastify.dev/docs/latest/Reference/Plugins.md]
+Contribute Edit this page
+[https://github.com/fastify/fastify/edit/main/docs/Reference/Plugins.md]
+
+On this page
+
+ * Plugins [./fastify-plugins.txt]
+ * Plugin Options [./fastify-plugins.txt]
+ * async/await [./fastify-plugins.txt]
+ * Create a plugin [./fastify-plugins.txt]
+ * Handle the scope [./fastify-plugins.txt]

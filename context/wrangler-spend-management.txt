@@ -1,0 +1,94 @@
+1. Home [./wrangler-index.txt]
+ 2. /Workers [./wrangler-workers.txt]
+ 3. /Platform [./wrangler-platform.txt]
+ 4. /Spending limits
+
+
+SPENDING LIMITS
+
+Last updatedNov 13, 2026Copy as MarkdownView as Markdown [index.md]Agent setup
+[./wrangler-agent-setup.txt]
+OverviewWhat stops at the limitPlan for application dependenciesCosts and
+timingResume Workers
+
+
+Set a spending limit
+[https://developers.cloudflare.com/billing/manage/spend-management/]on Workers
+usage charges. The limit covers requests and CPU time across all Workers in your
+account, after included usage. It excludes the monthly subscription fee.
+
+To configure a limit, followSet a spending limit in the dashboard
+[https://developers.cloudflare.com/billing/manage/spend-management/#set-a-spending-limit-in-the-dashboard]orManage
+spending limits and alerts with the cf CLI
+[https://developers.cloudflare.com/billing/manage/spend-management/cli/].
+
+
+WHAT STOPS AT THE LIMIT
+
+./wrangler-spend-management.txt
+
+Once the limit takes effect, Cloudflare rejects new invocations of your Workers,
+including:
+
+ * Incoming HTTP requests.
+ * Cron Triggers.
+ * Queue consumer invocations.
+ * Email Worker invocations.
+ * Calls from other Workers or Durable Objects.
+
+HTTP visitors receive error1103. This error has other causes, so
+checkBilling>Spend Managementbefore contacting support. Requests rejected by the
+spending limit are not billed as Worker invocations.
+
+Static assets served without running your Worker continue to be available.
+Requests that need Worker code, such as requests routed throughrun_worker_first,
+can fail. A limit does not delete your Workers or assets.
+
+
+PLAN FOR APPLICATION DEPENDENCIES
+
+./wrangler-spend-management.txt
+
+A Workers limit applies to the whole account, rather than one application or
+environment. For example, a test Worker can reach the shared limit and interrupt
+a production Worker in the same account.
+
+Durable Objects, Workers KV, R2, and other products have separate charges. A
+Workers spending limit does not apply to those charges. A Durable Object can
+also fail when it calls a Worker whose limit has been reached.
+
+
+COSTS AND TIMING
+
+./wrangler-spend-management.txt
+
+A spending limit is not an exact maximum bill. Usage reporting and blocking take
+time, so usage can continue after the threshold is reached. The Workers Paid
+subscription fee remains payable.
+
+For a limit on the CPU time of each invocation, configureCPU time limits
+[./wrangler-limits.txt]. For an email without blocking invocations, use anemail
+alert
+[https://developers.cloudflare.com/billing/manage/spend-management/cli/#create-an-email-alert].
+
+
+RESUME WORKERS
+
+./wrangler-spend-management.txt
+
+Raise the limit above current spend, turn it off, or remove it
+[https://developers.cloudflare.com/billing/manage/spend-management/#resume-service-or-change-a-limit].
+Changes can take a few minutes to apply.
+
+The block also expires at the start of the next subscription billing period. An
+enabled limit remains in place for that new period.
+
+PreviousChoose a data or storage product
+[./wrangler-storage-options.txt]NextBetas [./wrangler-betas.txt]
+
+Was this helpful?
+
+YesNo
+Edit page
+[https://github.com/cloudflare/cloudflare-docs/edit/production/src/content/docs/workers/platform/spend-management.mdx]Report
+issue [https://github.com/cloudflare/cloudflare-docs/issues/new/choose]

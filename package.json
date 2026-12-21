@@ -1,14 +1,33 @@
 {
   "name": "fetch-library-data",
   "version": "0.0.6",
-  "type": "module",
   "author": "thednp",
+  "bin": {
+    "fetch-library-data": "./cli.mjs"
+  },
+  "source": "./src/index.ts",
+  "files": [
+    "dist",
+    "README.md",
+    "AGENTS.md",
+    "CLAUDE.md",
+    "CHANGELOG.md",
+    "llms.txt",
+    "package.json"
+  ],
+  "type": "module",
+  "main": "./dist/index.mjs",
+  "module": "./dist/index.mjs",
+  "types": "./dist/index.d.mts",
   "exports": {
     ".": {
-      "import": "./cli.mjs"
+      "types": "./dist/index.d.mts",
+      "import": "./dist/index.mjs",
+      "default": "./dist/index.mjs"
     }
   },
   "scripts": {
+    "prepare": "vp config",
     "upd": "vp update --latest && vpr fetch-all && vpr copy",
     "copy": "cp ./context/*.txt ./llm/",
     "fetch-all": "for s in $(node -e \"const p=require('./package.json');console.log(Object.keys(p.scripts).filter(k=>k.startsWith('fetch:')).join(' '))\"); do echo \"=== $s ===\" && pnpm run $s || echo \"=== $s FAILED ===\"; done",
@@ -54,17 +73,12 @@
     "fetch:react-native": "vpx ./cli.mjs react-native https://reactnative.dev/docs/getting-started 'main'",
     "fetch:wrangler": "vpx ./cli.mjs wrangler https://developers.cloudflare.com/workers/ 'main'"
   },
-  "bin": {
-    "fetch-library-data": "./cli.mjs"
-  },
   "dependencies": {
-    "@thednp/domparser": "^0.3.0",
-    "fetch-library-data": "link:",
+    "@thednp/domparser": "^0.3.2",
     "html-to-text": "^10.0.1",
-    "jsdom": "^31.0.1",
-    "vite-plus": "^1.9.0"
+    "jsdom": "^31.3.0"
   },
   "devDependencies": {
-    "typescript": "^7.0.2"
+    "vite-plus": "catalog:"
   }
 }

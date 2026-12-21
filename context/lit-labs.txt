@@ -1,0 +1,181 @@
+1.  Introduction
+      1. What is Lit? [./lit-docs.txt]
+      2. Getting Started [./lit-getting-started.txt]
+
+ 2.  Components
+      1. Overview [./lit-overview.txt]
+      2. Defining [./lit-defining.txt]
+      3. Rendering [./lit-rendering.txt]
+      4. Reactive properties [./lit-properties.txt]
+      5. Styles [./lit-styles.txt]
+      6. Lifecycle [./lit-lifecycle.txt]
+      7. Shadow DOM [./lit-shadow-dom.txt]
+      8. Events [./lit-events.txt]
+      9. Decorators [./lit-decorators.txt]
+
+ 3.  Templates
+      1. Overview [./lit-overview-2.txt]
+      2. Expressions [./lit-expressions.txt]
+      3. Conditionals [./lit-conditionals.txt]
+      4. Lists [./lit-lists.txt]
+      5. Built-in directives [./lit-directives.txt]
+      6. Custom directives [./lit-custom-directives.txt]
+
+ 4.  Composition
+      1. Overview [./lit-overview-3.txt]
+      2. Component composition [./lit-component-composition.txt]
+      3. Mixins [./lit-mixins.txt]
+      4. Controllers [./lit-controllers.txt]
+
+ 5.  Managing Data
+      1. Context [./lit-context.txt]
+      2. Async Tasks [./lit-task.txt]
+      3. Signals [./lit-signals.txt]
+
+ 6.  Tools and workflows
+      1. Overview [./lit-overview-4.txt]
+      2. Requirements [./lit-requirements.txt]
+      3. Development [./lit-development.txt]
+      4. Testing [./lit-testing.txt]
+      5. Publishing [./lit-publishing.txt]
+      6. Production [./lit-production.txt]
+      7. Starter kits [./lit-starter-kits.txt]
+      8. Adding Lit [./lit-adding-lit.txt]
+
+ 7.  Server rendering
+      1. Overview [./lit-overview-5.txt]
+      2. Server usage [./lit-server-usage.txt]
+      3. Client usage [./lit-client-usage.txt]
+      4. Authoring components [./lit-authoring.txt]
+      5. DOM emulation [./lit-dom-emulation.txt]
+
+ 8.  Frameworks
+      1. React [./lit-react.txt]
+
+ 9.  Localization
+      1. Overview [./lit-overview-6.txt]
+      2. Runtime mode [./lit-runtime-mode.txt]
+      3. Transform mode [./lit-transform-mode.txt]
+      4. CLI and config [./lit-cli-and-config.txt]
+      5. Best practices [./lit-best-practices.txt]
+
+ 10. API
+      1.  LitElement [./lit-litelement.txt]
+      2.  ReactiveElement [./lit-reactiveelement.txt]
+      3.  Templates [./lit-templates.txt]
+      4.  Styles [./lit-styles-2.txt]
+      5.  Decorators [./lit-decorators-2.txt]
+      6.  Directives [./lit-directives-2.txt]
+      7.  Custom directives [./lit-custom-directives-2.txt]
+      8.  Static HTML [./lit-static-html.txt]
+      9.  Controllers [./lit-controllers-2.txt]
+      10. Misc [./lit-misc.txt]
+
+ 11. Releases
+      1. Lit 3 upgrade guide [./lit-upgrade.txt]
+
+ 12. Related libraries
+      1. Standalone lit-html [./lit-standalone-templates.txt]
+      2. Lit Labs [./lit-labs.txt]
+
+ 13. Resources
+      1. Community [./lit-community.txt]
+
+
+
+
+LIT LABS
+
+Lit Labs is an umbrella for Lit packages under development that we are actively
+seeking feedback on. While we encourage real-world use in order to help the
+feedback process, please note:
+
+ * Lit Labs projects are published under the@lit-labsnpm scope.
+ * Breaking changes are likely to occur more frequently than in non-labs
+   packages, but they will still respect standard semantic versioning
+   guildelines and all changes will be published to the CHANGELOG files.
+ * While we strive to address all bugs in a timely fashion, bugs in non-labs
+   projects typically receive higher priority than bugs in labs projects.
+ * When a Lit Labs project is ready to graduate out of labs, we'll begin
+   publishing it under the@litscope. (For example,@lit-labs/taskgraduated
+   to@lit/task.) Once a package graduates, its first version under the@litscope
+   will match that of the latest in@lit-labs—but only the@litversion will
+   receive subsequent updates.
+ * We may decide to deprecate a Lit Labs project. In such cases, we will notify
+   the community, and a deprecation warning will be added to the npm package.
+   The deprecated package will receive bug fix support for at least 6 months. A
+   record of historical labs packages will be kept on this page.
+
+Feedback is currently being solicited on the following Labs packages:
+
+PACKAGE                                                           DESCRIPTION                                                                                         LINKS
+Near graduation
+scoped-registry-mixin                                             Mixin for Lit that integrates with the speculativeScoped                                            📄 Docs
+[https://www.npmjs.com/package/@lit-labs/scoped-registry-mixin]   CustomElementRegistry polyfill                                                                      [https://github.com/lit/lit/tree/main/packages/labs/scoped-registry-mixin#readme]
+                                                                  [https://github.com/webcomponents/polyfills/tree/master/packages/scoped-custom-element-registry].   💬 Feedback [https://github.com/lit/lit/discussions/3364]
+                                                                                                                                                                      🐞 Issues
+                                                                                                                                                                      [https://github.com/lit/lit/issues?q=is%3Aissue+is%3Aopen+in%3Atitle+%5Blabs%2Fscoped-registry-mixin%5D]
+Under development
+eleventy-plugin-lit                                               A plugin forEleventy [https://www.11ty.dev]that pre-renders                                         📄 Docs
+[https://www.npmjs.com/package/@lit-labs/eleventy-plugin-lit]     Lit components at build time, with optional hydration.                                              [https://github.com/lit/lit/tree/main/packages/labs/eleventy-plugin-lit#readme]
+                                                                                                                                                                      💬 Feedback [https://github.com/lit/lit/discussions/3356]
+                                                                                                                                                                      🐞 Issues
+                                                                                                                                                                      [https://github.com/lit/lit/issues?q=is%3Aissue+is%3Aopen+in%3Atitle+%5Blabs%2Feleventy-plugin-lit%5D]
+motion [https://www.npmjs.com/package/@lit-labs/motion]           Animation helpers for Lit templates.                                                                📄 Docs
+                                                                                                                                                                      [https://github.com/lit/lit/tree/main/packages/labs/motion#readme]
+                                                                                                                                                                      💬 Feedback [https://github.com/lit/lit/discussions/3351]
+                                                                                                                                                                      🐞 Issues
+                                                                                                                                                                      [https://github.com/lit/lit/issues?q=is%3Aissue+is%3Aopen+in%3Atitle+%5Blabs%2Fmotion%5D]
+observers                                                         A set of reactive controllers that facilitate using the                                             📄 Docs
+[https://www.npmjs.com/package/@lit-labs/observers]               platform observer objects.                                                                          [https://github.com/lit/lit/tree/main/packages/labs/observers#readme]
+                                                                                                                                                                      💬 Feedback [https://github.com/lit/lit/discussions/3355]
+                                                                                                                                                                      🐞 Issues
+                                                                                                                                                                      [https://github.com/lit/lit/issues?q=is%3Aissue+is%3Aopen+in%3Atitle+%5Blabs%2Fobservers%5D]
+signals [https://www.npmjs.com/package/@lit-labs/signals]         TC39 Signals Proposal polyfill integration for Lit.                                                 📄 Docs [./lit-signals.txt]
+                                                                                                                                                                      💬 Feedback [https://github.com/lit/lit/discussions/4779]
+                                                                                                                                                                      🐞 Issues
+                                                                                                                                                                      [https://github.com/lit/lit/issues?q=is%3Aissue+is%3Aopen+in%3Atitle+%5Blabs%2Fsignals%5D]
+ssr [https://www.npmjs.com/package/@lit-labs/ssr]                 A package for server-side rendering Lit templates and                                               📄 Docs [./lit-overview-5.txt]
+                                                                  components.                                                                                         💬 Feedback [https://github.com/lit/lit/discussions/3353]
+                                                                                                                                                                      🐞 Issues
+                                                                                                                                                                      [https://github.com/lit/lit/issues?q=is%3Aissue+is%3Aopen+in%3Atitle+%5Blabs%2Fssr%5D]
+testing [https://www.npmjs.com/package/@lit-labs/testing]         A package containing testing utilities for Lit including                                            📄 Docs
+                                                                  generating server-side rendered fixtures.                                                           [https://github.com/lit/lit/tree/main/packages/labs/testing#readme]
+                                                                                                                                                                      💬 Feedback [https://github.com/lit/lit/discussions/3359]
+                                                                                                                                                                      🐞 Issues
+                                                                                                                                                                      [https://github.com/lit/lit/issues?q=is%3Aissue+is%3Aopen+in%3Atitle+%5Blabs%2Ftesting%5D]
+virtualizer                                                       A package that provides viewport-based virtualization                                               📄 Docs
+[https://www.npmjs.com/package/@lit-labs/virtualizer]             (including virtual scrolling) for Lit.                                                              [https://github.com/lit/lit/tree/main/packages/labs/virtualizer#readme]
+                                                                                                                                                                      💬 Feedback [https://github.com/lit/lit/discussions/3362]
+                                                                                                                                                                      🐞 Issues
+                                                                                                                                                                      [https://github.com/lit/lit/issues?q=is%3Aissue+is%3Aopen+in%3Atitle+%5Blabs%2Fvirtualizer%5D]
+Prototyping
+analyzer [https://www.npmjs.com/package/@lit-labs/analyzer]       A static analyzer for Lit.                                                                          📄 Docs
+                                                                                                                                                                      [https://github.com/lit/lit/tree/main/packages/labs/analyzer#readme]
+                                                                                                                                                                      🐞 Issues
+                                                                                                                                                                      [https://github.com/lit/lit/issues?q=is%3Aissue+is%3Aopen+in%3Atitle+%5Blabs%2Fanalyzer%5D]
+cli [https://www.npmjs.com/package/@lit-labs/cli]                 A command line tool for Lit.                                                                        📄 Docs
+                                                                                                                                                                      [https://github.com/lit/lit/tree/main/packages/labs/cli#readme]
+                                                                                                                                                                      🐞 Issues
+                                                                                                                                                                      [https://github.com/lit/lit/issues?q=is%3Aissue+is%3Aopen+in%3Atitle+%5Blabs%2Fcli%5D]
+compiler [https://www.npmjs.com/package/@lit-labs/compiler]       A compiler for optimizing Lit templates.                                                            📄 Docs
+                                                                                                                                                                      [https://github.com/lit/lit/tree/main/packages/labs/compiler#readme]
+                                                                                                                                                                      💬 Feedback [https://github.com/lit/lit/discussions/4117]
+                                                                                                                                                                      🐞 Issues
+                                                                                                                                                                      [https://github.com/lit/lit/issues?q=is%3Aissue+is%3Aopen+in%3Atitle+%5Blabs%2Fcompiler%5D]
+preact-signals                                                    Preact Signals integration for Lit.                                                                 📄 Docs
+[https://www.npmjs.com/package/@lit-labs/preact-signals]                                                                                                              [https://github.com/lit/lit/tree/main/packages/labs/preact-signals#readme]
+                                                                                                                                                                      💬 Feedback [https://github.com/lit/lit/discussions/4115]
+                                                                                                                                                                      🐞 Issues
+                                                                                                                                                                      [https://github.com/lit/lit/issues?q=is%3Aissue+is%3Aopen+in%3Atitle+%5Blabs%2Fpreact-signals%5D]
+router [https://www.npmjs.com/package/@lit-labs/router]           A component-oriented router API vended as reactive                                                  📄 Docs
+                                                                  controllers.                                                                                        [https://github.com/lit/lit/tree/main/packages/labs/router#readme]
+                                                                                                                                                                      💬 Feedback [https://github.com/lit/lit/discussions/3354]
+                                                                                                                                                                      🐞 Issues
+                                                                                                                                                                      [https://github.com/lit/lit/issues?q=is%3Aissue+is%3Aopen+in%3Atitle+%5Blabs%2Frouter%5D]
+
+Edit this page
+[https://github.com/lit/lit.dev/edit/main/packages/lit-dev-content/./site/docs/v3/libraries/labs.md]
+
+PreviousUsing lit-html standalone [./lit-standalone-templates.txt]NextCommunity
+[./lit-community.txt]

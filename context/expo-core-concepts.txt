@@ -1,0 +1,103 @@
+This documentation is available as Markdown for AI agents and LLMs. See thefull
+Markdown index [https://docs.expo.dev/llms.txt]or append .md to any
+documentation URL.
+
+ 1. Home [https://docs.expo.dev/]
+ 2. More
+
+
+CORE CONCEPTS
+
+Edit page
+
+[https://github.com/expo/expo/edit/main/docs/pages/core-concepts.mdx]
+
+Copy page
+
+An overview of Expo tools, features and services.
+
+Edit page
+
+[https://github.com/expo/expo/edit/main/docs/pages/core-concepts.mdx]
+
+Copy page
+
+
+
+--------------------------------------------------------------------------------
+
+Expo is anopen-source framework [https://github.com/expo/expo/]for apps that run
+natively on Android, iOS, and the web. Expo brings together the best of mobile
+and the web and enables many important features for building and scaling an app.
+
+Theexponpm package enables a suite of incredible features for React Native apps.
+Theexpopackage can be installed in nearlyany React Native project.
+
+
+TOOLS AND FEATURES./expo-core-concepts.txt
+
+Expo SDK
+
+Comprehensive suite of well-tested React Native modules that run on Android,
+iOS, and web.
+
+[https://docs.expo.dev/versions/latest/]
+Develop an app with Expo
+
+An overview of the development process of building an Expo app to help build a
+mental model of the core development loop.
+
+[https://docs.expo.dev/workflow/overview/]
+Expo Modules API
+
+Write highly performant native code with modern Swift and Kotlin API.
+
+[https://docs.expo.dev/modules/overview/]
+Prebuild
+
+Separate React from Native to develop from any computer, upgrade easily, white
+label apps, and maintain larger projects.
+
+[https://docs.expo.dev/workflow/continuous-native-generation/]
+Expo CLI
+
+Manage dependencies, compile native apps, develop for the web, and connect to
+any device with a powerful dev server.
+
+[https://docs.expo.dev/more/expo-cli/]
+Expo Go
+
+A playground for students and learners to try React Native on a simulator or
+device.
+
+[./expo-set-up-your-environment.txt]
+
+> All features are free, optional, and can be used independently of each other.
+> Unused features add no additional bloat to your app.
+
+FEATURE                                                        WITHEXPO   WITHOUTEXPO(EXISTING REACT NATIVE)
+Develop complex appsentirelyin JavaScript.                                
+Write JSI native modules with Swift and Kotlin.                           
+Develop apps without Xcode or Android Studio.                             
+Create and share example apps in the browser withSnack                    
+[https://snack.expo.dev/].
+Major upgrades without native changes.                                    
+First-class TypeScript support.                                           
+Install natively compatible libraries from the command line.              
+Develop performant websites with the same codebase.                       
+Tunnel [https://docs.expo.dev/more/expo-cli/#tunneling]your               
+dev server to any device.
+
+
+SERVICES./expo-core-concepts.txt
+
+The team behind Expo also providesExpo Services, deeply integrated cloud
+services for building, submitting, and updating your React Native app. Expo
+Services can be used withany React Native app, regardless of whether it
+usesexpoor not.
+
+Expo Services
+
+The easiest way to build, deploy, and update native apps.
+
+[https://docs.expo.dev/eas/]

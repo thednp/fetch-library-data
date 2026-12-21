@@ -1,5 +1,7 @@
-context
-TMP
 node_modules
+.nyc_output
 experiments
-pnpm-lock.yaml
+TMP
+coverage
+.vitest/
+test/__screenshots__

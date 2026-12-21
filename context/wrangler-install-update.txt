@@ -1,0 +1,120 @@
+1. Home [./wrangler-index.txt]
+ 2. /Workers [./wrangler-workers.txt]
+ 3. / …
+    Wrangler [./wrangler-wrangler.txt]MigrationsMigrate from Wrangler v1 to v2
+ 4. /Wrangler v1 (legacy) [./wrangler-wrangler-legacy.txt]
+ 5. /Install / Update
+
+
+INSTALL / UPDATE
+
+Last updatedApr 23, 2026Copy as MarkdownView as Markdown [index.md]Agent setup
+[./wrangler-agent-setup.txt]
+OverviewInstallInstall with npmInstall with cargoManual installUpdateUpdate with
+npmUpdate with cargo
+
+
+Caution
+
+This page is for Wrangler v1, which has been deprecated.Learn how to update to
+the latest version of Wrangler
+[https://developers.cloudflare.com/workers/wrangler/migration/v1-to-v2/].
+
+
+INSTALL
+
+./wrangler-install-update.txt
+
+
+INSTALL WITHNPM
+
+./wrangler-install-update.txt
+
+npm i @cloudflare/wrangler -g
+
+EACCESS error
+
+You may have already installed npm. It is possible that anEACCESerror may be
+thrown while installing Wrangler. This is related to how many systems install
+the npm binary. It is recommended that you reinstall npm using a Node version
+manager likenvm↗︎
+[https://github.com/nvm-sh/nvm#installing-and-updating]orVolta↗︎
+[https://volta.sh/].
+
+
+INSTALL WITHCARGO
+
+./wrangler-install-update.txt
+
+Assuming you have Rust’s package manager,Cargo↗︎
+[https://github.com/rust-lang/cargo], installed, run:
+
+cargo install wrangler
+
+Otherwise, to install Cargo, you must first install rustup. On Linux and macOS
+systems,rustupcan be installed as follows:
+
+curl https://sh.rustup.rs -sSf | sh
+
+Additional installation methods are availableon the Rust site↗︎
+[https://forge.rust-lang.org/other-installation-methods.html].
+
+Windows users will need to install Perl as a dependency
+foropenssl-sys—Strawberry Perl↗︎ [https://www.perl.org/get.html]is recommended.
+
+After Cargo is installed, you may now install Wrangler:
+
+cargo install wrangler
+
+Customize OpenSSL
+
+By default, a copy of OpenSSL is included to make things easier during
+installation, but this can make the binary size larger. If you want to use your
+system's OpenSSL installation, provide the feature flagsys-opensslwhen running
+install:
+
+cargo install wrangler --features sys-openssl
+
+
+MANUAL INSTALL
+
+./wrangler-install-update.txt
+
+ 1. Download the binary tarball for your platform from thereleases page↗︎
+    [https://github.com/cloudflare/wrangler-legacy/releases]. You do not need
+    thewranglerjs-*.tar.gzdownload – Wrangler will install that for you.
+
+ 2. Unpack the tarball and place the Wrangler binary somewhere on yourPATH,
+    preferably/usr/local/binfor Linux/macOS orProgram Filesfor Windows.
+
+
+UPDATE
+
+./wrangler-install-update.txt
+
+To updateWrangler↗︎ [https://github.com/cloudflare/wrangler-legacy], run one of
+the following:
+
+
+UPDATE WITHNPM
+
+./wrangler-install-update.txt
+
+npm update -g @cloudflare/wrangler
+
+
+UPDATE WITHCARGO
+
+./wrangler-install-update.txt
+
+cargo install wrangler --force
+
+PreviousOverview [./wrangler-wrangler-legacy.txt]NextAuthentication
+[./wrangler-authentication.txt]
+
+Was this helpful?
+
+YesNo
+Edit page
+[https://github.com/cloudflare/cloudflare-docs/edit/production/src/content/docs/workers/wrangler/migration/v1-to-v2/wrangler-legacy/install-update.mdx]Report
+issue [https://github.com/cloudflare/cloudflare-docs/issues/new/choose]

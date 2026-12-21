@@ -1,0 +1,63 @@
+ALPINE.BIND
+
+Alpine.bind(...)provides a way to re-usex-bind [./alpinejs-bind.txt]objects
+within your application.
+
+Here's a simple example. Rather than binding attributes manually with Alpine:
+
+
+      
+<buttontype="button" @click="doSomething()" :disabled="shouldDisable"></button>
+
+
+You can bundle these attributes up into a reusable object and usex-bindto bind
+to that:
+
+
+      
+<buttonx-bind="SomeButton"></button>
+      
+ 
+      
+<script>
+      
+    document.addEventListener('alpine:init', () => {
+      
+        Alpine.bind('SomeButton', () => ({
+      
+            type: 'button',
+      
+ 
+      
+'@click'() {
+      
+this.doSomething()
+      
+            },
+      
+ 
+      
+':disabled'() {
+      
+returnthis.shouldDisable
+      
+            },
+      
+        }))
+      
+    })
+      
+</script>
+
+
+Ecosystem sponsor
+
+Postmark delivers your app's transactional and broadcast email fast, with
+industry-leading deliverability and the tools developers need to see exactly
+what happened to every message.
+
+postmarkapp.com → [https://postmarkapp.com]
+← Alpine.store() [./alpinejs-alpine-store.txt]
+Mask → [./alpinejs-mask.txt]
+
+Code highlighting provided byTorchlight [https://torchlight.dev]

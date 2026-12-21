@@ -1,0 +1,235 @@
+1. Home [./wrangler-index.txt]
+ 2. /Workers [./wrangler-workers.txt]
+ 3. / …
+    Framework guides
+ 4. /Web applications
+ 5. /EmDash
+
+
+EMDASH
+
+Last updatedNov 5, 2026Copy as MarkdownView as Markdown [index.md]Agent setup
+[./wrangler-agent-setup.txt]
+OverviewCreate an EmDash siteCloudflare products EmDash usesPreview and
+deploySandboxed pluginsBuild with AI toolsNext steps
+
+
+EmDash↗︎ [https://emdashcms.com/]is an open-source, full-stack content
+management system (CMS) forAstro [./wrangler-astro.txt]. An EmDash site runs on
+Workers, stores content inD1 [./wrangler-d1.txt], and stores media inR2
+[https://developers.cloudflare.com/r2/]. It includes an admin panel, a plugin
+system, and a Model Context Protocol (MCP) server for editing content from AI
+tools.
+
+The source code is available onGitHub↗︎ [https://github.com/emdash-cms/emdash].
+
+You need Node.js 22.23.4 or later and a Cloudflare account.
+
+
+CREATE AN EMDASH SITE
+
+./wrangler-emdash.txt
+
+ 1. Create a project withcreate-emdash↗︎
+    [https://www.npmjs.com/package/create-emdash]:
+    
+    npmyarnpnpm
+    
+    npm create emdash@latest -- my-emdash-site
+    
+    yarn create emdash my-emdash-site
+    
+    pnpm create emdash@latest my-emdash-site
+
+ 2. When prompted, choose the following options:
+    
+    * Where will you deploy?Cloudflare Workers
+    * Which template?Starter, Blog, Marketing, or Portfolio
+    * Install dependencies?Yes
+    * Enable sandboxed plugins?No. You can turn them on later. For more
+      information, refer toSandboxed plugins [./wrangler-emdash.txt].
+    
+    The scaffolder writes a generatedEMDASH_ENCRYPTION_KEYto a.envfile. Do not
+    commit this file.
+
+ 3. Go to the project directory:
+    
+    cd my-emdash-site
+
+To create a project without prompts, pass the template and platform as flags:
+
+npmyarnpnpm
+
+npm create emdash@latest -- my-emdash-site --template cloudflare:starter --yes
+
+yarn create emdash my-emdash-site --template cloudflare:starter --yes
+
+pnpm create emdash@latest my-emdash-site --template cloudflare:starter --yes
+
+
+CLOUDFLARE PRODUCTS EMDASH USES
+
+./wrangler-emdash.txt
+
+An EmDash site uses the following Cloudflare products:
+
+PRODUCT                                                BINDING   PURPOSE                                                CONFIGURED IN
+D1 [./wrangler-d1.txt]                                 DB        Stores content, users, and settings                    wrangler.jsonc
+R2 [https://developers.cloudflare.com/r2/]             MEDIA     Stores uploaded media                                  wrangler.jsonc
+Cron Triggers [./wrangler-cron-triggers.txt]           —         Runs scheduled publishing, plugin tasks, and backups   wrangler.jsonc
+Workers KV [https://developers.cloudflare.com/kv/]     SESSION   Stores Astro sessions                                  Added by@astrojs/cloudflareat build
+Images [./wrangler-binding-2.txt]                      IMAGES    Resizes and optimizes media                            Added by@astrojs/cloudflareat build
+Workers Static Assets [./wrangler-static-assets.txt]   ASSETS    Serves the built front end and admin panel files       Added by@astrojs/cloudflareat build
+Dynamic Workers                                        LOADER    Runs sandboxed plugins in isolation (optional)         wrangler.jsonc
+[https://developers.cloudflare.com/dynamic-workers/]
+
+The template configures the D1, R2, and Cron Trigger bindings inwrangler.jsonc:
+
+{  "$schema": "./node_modules/wrangler/config-schema.json",  "name": "my-emdash-site",  "main": "./src/worker.ts",  // Set this to today's date  "compatibility_date": "2026-12-09",  "d1_databases": [    {      "binding": "DB",      "database_name": "my-emdash-site"    }  ],  "r2_buckets": [    {      "binding": "MEDIA",      "bucket_name": "my-emdash-media"    }  ],  "triggers": {    "crons": [      "* * * * *"    ]  }}
+
+name = "my-emdash-site"main = "./src/worker.ts"# Set this to today's datecompatibility_date = "2026-12-09"[[d1_databases]]binding = "DB"database_name = "my-emdash-site"[[r2_buckets]]binding = "MEDIA"bucket_name = "my-emdash-media"[triggers]crons = ["* * * * *"]
+
+The template pins an earlier compatibility date and sets thenodejs_compatflag.
+Keep the flag unless you update the compatibility date to2026-08-04or later,
+which turns on Node.js compatibility by default.
+
+EmDash connects to these bindings by name inastro.config.mjs. The binding names
+in both files must match:
+
+astro.config.mjsjs
+
+import cloudflare from "@astrojs/cloudflare";import react from "@astrojs/react";import { d1, r2 } from "@emdash-cms/cloudflare";import { defineConfig } from "astro/config";import emdash from "emdash/astro";export default defineConfig({	output: "server",	adapter: cloudflare(),	integrations: [		react(),		emdash({			database: d1({ binding: "DB", session: "auto", coalesce: true }),			storage: r2({ binding: "MEDIA" }),		}),	],});
+
+The Worker entry point insrc/worker.tsexports ascheduledhandler. The Cron
+Trigger calls this handler to publish scheduled content. Keep both the Cron
+Trigger and the handler, or scheduled entries do not go live.
+
+
+PREVIEW AND DEPLOY
+
+./wrangler-emdash.txt
+
+ 1. Build the site:
+    
+    npmyarnpnpm
+    
+    npm run build
+    
+    yarn run build
+    
+    pnpm run build
+
+ 2. Preview the site:
+    
+    npmyarnpnpm
+    
+    npx wrangler dev
+    
+    yarn wrangler dev
+    
+    pnpm wrangler dev
+    
+    Open the local URL that Wrangler prints. To start the setup wizard, go
+    to/_emdash/admin/.
+
+ 3. Deploy the site:
+    
+    npmyarnpnpm
+    
+    npm run deploy
+    
+    yarn run deploy
+    
+    pnpm run deploy
+    
+    On the first deploy, Wrangler creates the D1 database, R2 bucket, and KV
+    namespace that the site uses.
+
+ 4. Open theworkers.devURL that Wrangler prints, then go to/_emdash/admin/to
+    complete setup.
+
+Caution
+
+The first person to finish the setup wizard becomes the administrator. Complete
+setup right after you deploy.
+
+Passkeys only work on the hostname where you create them. To use a custom
+domain, run setup on that domain, or setEMDASH_SITE_URLto it before setup.
+
+To use encrypted plugin settings in production, upload the encryption key
+from.envas asecret [./wrangler-secrets.txt]:
+
+npmyarnpnpm
+
+npx wrangler secret put EMDASH_ENCRYPTION_KEY
+
+yarn wrangler secret put EMDASH_ENCRYPTION_KEY
+
+pnpm wrangler secret put EMDASH_ENCRYPTION_KEY
+
+
+SANDBOXED PLUGINS
+
+./wrangler-emdash.txt
+
+EmDash can run plugins in isolated sandboxes withDynamic Workers
+[https://developers.cloudflare.com/dynamic-workers/]. Sandboxed plugins cannot
+access environment variables or the file system.
+
+Note
+
+Dynamic Workers are only available on theWorkers Paid plan
+[./wrangler-pricing.txt].
+
+To turn on sandboxed plugins:
+
+ 1. Inwrangler.jsonc, uncomment theworker_loadersbinding:
+    
+    {  "$schema": "./node_modules/wrangler/config-schema.json",  "worker_loaders": [    {      "binding": "LOADER"    }  ]}
+    
+    [[worker_loaders]]binding = "LOADER"
+
+ 2. Inastro.config.mjs, importsandboxand pass it to EmDash assandboxRunner:
+    
+    astro.config.mjsjs
+    
+    import { d1, r2, sandbox } from "@emdash-cms/cloudflare";emdash({	database: d1({ binding: "DB", session: "auto", coalesce: true }),	storage: r2({ binding: "MEDIA" }),	sandboxRunner: sandbox(),});
+
+ 3. Build and deploy the site again.
+
+
+BUILD WITH AI TOOLS
+
+./wrangler-emdash.txt
+
+Each EmDash template for Cloudflare includes anAGENTS.mdfile, agent skills, and
+an MCP configuration for theEmDash documentation↗︎
+[https://docs.emdashcms.com/docs-mcp/]. AI coding tools that read these files
+can work with EmDash without extra setup.
+
+Each deployed site also includes anMCP server↗︎
+[https://docs.emdashcms.com/reference/mcp-server/]. Connect an MCP client to
+draft, edit, and schedule content.
+
+
+NEXT STEPS
+
+./wrangler-emdash.txt
+ * Deploy to Cloudflare↗︎ [https://docs.emdashcms.com/deployment/cloudflare/]in
+   the EmDash documentation covers caching, custom domains, email, Cloudflare
+   Access, and preview deployments.
+ * Migrate from WordPress↗︎
+   [https://docs.emdashcms.com/migration/from-wordpress/]imports posts, pages,
+   and media from a WordPress export.
+ * Astro on Workers [./wrangler-astro.txt]covers the Astro adapter, bindings,
+   and sessions.
+
+PreviousAstro [./wrangler-astro.txt]NextReact Router (formerly Remix)
+[./wrangler-react-router.txt]
+
+Was this helpful?
+
+YesNo
+Edit page
+[https://github.com/cloudflare/cloudflare-docs/edit/production/src/content/docs/workers/framework-guides/web-apps/emdash.mdx]Report
+issue [https://github.com/cloudflare/cloudflare-docs/issues/new/choose]

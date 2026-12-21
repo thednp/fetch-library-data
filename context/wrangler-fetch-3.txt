@@ -1,0 +1,68 @@
+1. Home [./wrangler-index.txt]
+ 2. /Workers [./wrangler-workers.txt]
+ 3. / …
+    Testing [./wrangler-testing.txt]Miniflare [./wrangler-miniflare.txt]
+ 4. /Core
+ 5. /Fetch Events
+
+
+FETCH EVENTS
+
+Last updatedApr 23, 2026Copy as MarkdownView as Markdown [index.md]Agent setup
+[./wrangler-agent-setup.txt]
+OverviewHTTP RequestsDispatching EventsUpstream
+
+ * FetchEventReference [./wrangler-fetch-2.txt]
+
+
+HTTP REQUESTS
+
+./wrangler-fetch-3.txt
+
+Whenever an HTTP request is made, aRequestobject is dispatched to your worker,
+then the generatedResponseis returned. TheRequestobject will include acfobject
+[./wrangler-request.txt]. Miniflare will log the method, path, status, and the
+time it took to respond.
+
+If the Worker throws an error whilst generating a response, an error page
+containing the stack trace is returned instead.
+
+
+DISPATCHING EVENTS
+
+./wrangler-fetch-3.txt
+
+When using the API, thedispatchFetchfunction can be used to dispatchfetchevents
+to your Worker. This can be used for testing responses.dispatchFetchhas the same
+API as the regularfetchmethod: it either takes aRequestobject, or a URL and
+optionalRequestInitobject:
+
+import { Miniflare, Request } from "miniflare";const mf = new Miniflare({	modules: true,	script: `  export default {    async fetch(request, env, ctx) {      const body = JSON.stringify({        url: event.request.url,        header: event.request.headers.get("X-Message"),      });      return new Response(body, {        headers: { "Content-Type": "application/json" },      });    })  }  `,});let res = await mf.dispatchFetch("http://localhost:8787/");console.log(await res.json()); // { url: "http://localhost:8787/", header: null }res = await mf.dispatchFetch("http://localhost:8787/1", {	headers: { "X-Message": "1" },});console.log(await res.json()); // { url: "http://localhost:8787/1", header: "1" }res = await mf.dispatchFetch(	new Request("http://localhost:8787/2", {		headers: { "X-Message": "2" },	}),);console.log(await res.json()); // { url: "http://localhost:8787/2", header: "2" }
+
+When dispatching events, you are responsible for addingCF-*headers
+[https://developers.cloudflare.com/fundamentals/reference/http-headers/]and
+thecfobject [./wrangler-request.txt]. This lets you control their values for
+testing:
+
+const res = await mf.dispatchFetch("http://localhost:8787", {	headers: {		"CF-IPCountry": "GB",	},	cf: {		country: "GB",	},});
+
+
+UPSTREAM
+
+./wrangler-fetch-3.txt
+
+Miniflare will call eachfetchlistener until a response is returned. If no
+response is returned, or an exception is thrown andpassThroughOnException()has
+been called, the response will be fetched from the specified upstream instead:
+
+import { Miniflare } from "miniflare";const mf = new Miniflare({	script: `  addEventListener("fetch", (event) => {    event.passThroughOnException();    throw new Error();  });  `,	upstream: "https://miniflare.dev",});// If you don't use the same upstream URL when dispatching, Miniflare will// rewrite it to match the upstreamconst res = await mf.dispatchFetch("https://miniflare.dev/core/fetch");console.log(await res.text()); // Source code of this page
+
+PreviousCompatibility Dates [./wrangler-compatibility.txt]NextModules
+[./wrangler-modules.txt]
+
+Was this helpful?
+
+YesNo
+Edit page
+[https://github.com/cloudflare/cloudflare-docs/edit/production/src/content/docs/workers/testing/miniflare/core/fetch.mdx]Report
+issue [https://github.com/cloudflare/cloudflare-docs/issues/new/choose]

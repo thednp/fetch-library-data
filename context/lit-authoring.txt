@@ -1,0 +1,369 @@
+1.  Introduction
+      1. What is Lit? [./lit-docs.txt]
+      2. Getting Started [./lit-getting-started.txt]
+
+ 2.  Components
+      1. Overview [./lit-overview.txt]
+      2. Defining [./lit-defining.txt]
+      3. Rendering [./lit-rendering.txt]
+      4. Reactive properties [./lit-properties.txt]
+      5. Styles [./lit-styles.txt]
+      6. Lifecycle [./lit-lifecycle.txt]
+      7. Shadow DOM [./lit-shadow-dom.txt]
+      8. Events [./lit-events.txt]
+      9. Decorators [./lit-decorators.txt]
+
+ 3.  Templates
+      1. Overview [./lit-overview-2.txt]
+      2. Expressions [./lit-expressions.txt]
+      3. Conditionals [./lit-conditionals.txt]
+      4. Lists [./lit-lists.txt]
+      5. Built-in directives [./lit-directives.txt]
+      6. Custom directives [./lit-custom-directives.txt]
+
+ 4.  Composition
+      1. Overview [./lit-overview-3.txt]
+      2. Component composition [./lit-component-composition.txt]
+      3. Mixins [./lit-mixins.txt]
+      4. Controllers [./lit-controllers.txt]
+
+ 5.  Managing Data
+      1. Context [./lit-context.txt]
+      2. Async Tasks [./lit-task.txt]
+      3. Signals [./lit-signals.txt]
+
+ 6.  Tools and workflows
+      1. Overview [./lit-overview-4.txt]
+      2. Requirements [./lit-requirements.txt]
+      3. Development [./lit-development.txt]
+      4. Testing [./lit-testing.txt]
+      5. Publishing [./lit-publishing.txt]
+      6. Production [./lit-production.txt]
+      7. Starter kits [./lit-starter-kits.txt]
+      8. Adding Lit [./lit-adding-lit.txt]
+
+ 7.  Server rendering
+      1. Overview [./lit-overview-5.txt]
+      2. Server usage [./lit-server-usage.txt]
+      3. Client usage [./lit-client-usage.txt]
+      4. Authoring components [./lit-authoring.txt]
+      5. DOM emulation [./lit-dom-emulation.txt]
+
+ 8.  Frameworks
+      1. React [./lit-react.txt]
+
+ 9.  Localization
+      1. Overview [./lit-overview-6.txt]
+      2. Runtime mode [./lit-runtime-mode.txt]
+      3. Transform mode [./lit-transform-mode.txt]
+      4. CLI and config [./lit-cli-and-config.txt]
+      5. Best practices [./lit-best-practices.txt]
+
+ 10. API
+      1.  LitElement [./lit-litelement.txt]
+      2.  ReactiveElement [./lit-reactiveelement.txt]
+      3.  Templates [./lit-templates.txt]
+      4.  Styles [./lit-styles-2.txt]
+      5.  Decorators [./lit-decorators-2.txt]
+      6.  Directives [./lit-directives-2.txt]
+      7.  Custom directives [./lit-custom-directives-2.txt]
+      8.  Static HTML [./lit-static-html.txt]
+      9.  Controllers [./lit-controllers-2.txt]
+      10. Misc [./lit-misc.txt]
+
+ 11. Releases
+      1. Lit 3 upgrade guide [./lit-upgrade.txt]
+
+ 12. Related libraries
+      1. Standalone lit-html [./lit-standalone-templates.txt]
+      2. Lit Labs [./lit-labs.txt]
+
+ 13. Resources
+      1. Community [./lit-community.txt]
+
+
+CONTENTS: AUTHORING COMPONENTS FOR LIT SSR [./lit-authoring.txt]
+
+ 1. Browser-only code [./lit-authoring.txt]
+    1. Conditional exports [./lit-authoring.txt]
+    2. Bundlers [./lit-authoring.txt]
+ 2. Lifecycle [./lit-authoring.txt]
+    1. Standard custom element and LitElement [./lit-authoring.txt]
+    2. ReactiveController [./lit-authoring.txt]
+    3. Directive [./lit-authoring.txt]
+ 3. Asynchronicity [./lit-authoring.txt]
+ 4. Testing [./lit-authoring.txt]
+
+
+AUTHORING COMPONENTS FOR LIT SSR
+
+
+CONTENTS
+
+ 1. Browser-only code [./lit-authoring.txt]
+    1. Conditional exports [./lit-authoring.txt]
+    2. Bundlers [./lit-authoring.txt]
+ 2. Lifecycle [./lit-authoring.txt]
+    1. Standard custom element and LitElement [./lit-authoring.txt]
+    2. ReactiveController [./lit-authoring.txt]
+    3. Directive [./lit-authoring.txt]
+ 3. Asynchronicity [./lit-authoring.txt]
+ 4. Testing [./lit-authoring.txt]
+
+
+This package is part of the Lit Labs family of experimental packages. See theLit
+Labs [./lit-labs.txt]page for guidance on using Labs software in production.
+
+Lit's approach to rendering web components in a server environment places some
+restrictions on component code to achieve efficient server rendering. When
+authoring components, keep in mind these considerations to ensure they are
+compatible with Lit SSR.
+
+Note: The restrictions listed on this page are subject to change as we make
+improvements to Lit SSR. If you would like to see a certain use case supported,
+pleasefile an issue [https://github.com/lit/lit/issues/new/choose]or start
+adiscussion [https://github.com/lit/lit/discussions]thread.
+
+
+BROWSER-ONLY CODE
+
+Permalink to “Browser-only code” [./lit-authoring.txt]
+
+Most browser DOM APIs are not available in the Node environment. Lit SSR
+utilizes a DOM shim that's the bare minimum required for rendering Lit templates
+and components. For a full list of what APIs are available, see theDOM Emulation
+[./lit-dom-emulation.txt]page.
+
+When authoring components, perform imperative DOM operations from lifecycle
+methods that are calledonly on the client, and not on the server. For example,
+useupdated()if you need to measure the updated DOM. This callback is only run on
+the browser, so it is safe to access the DOM.
+
+See thelifecycle [./lit-authoring.txt]section below for a list of which specific
+methods are called on the server and which are browser-only.
+
+Some modules that define Lit components may also have side effects that use
+browser APIs—for example to detect certain browser features—such that the module
+breaks when imported in a non-browser environment. In this case, you can move
+the side effect code into a browser-only lifecycle callback, or conditionalize
+so that it only runs on the browser.
+
+For simple cases, adding conditionals or optional chaining to certain DOM
+accesses may be sufficient to guard against unavailable DOM APIs. For example:
+
+
+        
+          
+consthasConstructableStylesheets=typeofglobalThis.CSSStyleSheet?.prototype.replaceSync==='function';
+        
+
+
+Thelitpackage also provides anisServerenvironment checker that can be used to
+write conditional blocks of code targeting different environments:
+
+
+        
+          
+import{isServer}from'lit';
+          
+
+
+          
+if(isServer){
+          
+// only runs in server environments like Node
+          
+}else{
+          
+// runs in the browser
+          
+}
+        
+
+
+
+CONDITIONAL EXPORTS
+
+Permalink to “Conditional exports” [./lit-authoring.txt]
+
+For more complex uses cases, consider utilizingconditional exports
+[https://nodejs.org/api/packages.html#conditional-exports]that specifically
+match for"node"environments so you could have different code depending on
+whether the module is being imported for use in Node or in the browser. Users
+would get the appropriate version of the package depending on whether it was
+imported from Node or the browser. Export conditions are also supported by
+popular bundling tools likerollup
+[https://github.com/rollup/plugins/tree/master/packages/node-resolve#exportconditions]andwebpack
+[https://webpack.js.org/configuration/resolve/#resolveconditionnames]so users
+can bring in the appropriate code for your bundle.
+
+An example configuration might look like below:
+
+
+        
+          
+// package.json
+          
+{
+          
+"name":"my-awesome-lit-components",
+          
+"exports":{
+          
+"./button.js":{
+          
+"node":"./button-node.js",
+          
+"default":"./button.js"
+          
+}
+          
+}
+          
+}
+        
+
+
+The Node entrypoint file can be made manually, or you might use a bundler to
+generate those.
+
+
+BUNDLERS
+
+Permalink to “Bundlers” [./lit-authoring.txt]
+
+
+Avoid bundling Lit inline into published components if possible.
+
+Because Lit packages use conditional exports to provide different modules to
+Node and browser environments, we strongly discourage bundlinglitinto your
+packages being published to NPM. If you do, your bundle will only
+includelitmodules meant for the environment you bundled, and won't automatically
+switch based on environment.
+
+If you are using a bundler like ESBuild or Rollup to transform your code, you
+can mark packages asexternalso they will not be bundled into your component.
+ESBuild has apackages [https://esbuild.github.io/api/#packages]option to
+externalize all dependencies, or you can mark onlylitand related packages in
+theexternal [https://esbuild.github.io/api/#external]option. Similarly, Rollup
+also has an equivalent"external"
+[https://rollupjs.org/configuration-options/#external]configuration option.
+
+If you must bundle Lit library code into your component (e.g. for distribution
+via a CDN), we recommended creating two entrypoints: one for the browser, and
+one for Node. Bundlers will have options to either select a target platform like
+browser or Node, or allow you to explicitly specify the export condition used
+for resolving modules.
+
+For example, ESBuild has theplatform
+[https://esbuild.github.io/api/#platform]option, and in Rollup you can
+provide"node"to@rollup/plugin-node-resolve'sexportConditions
+[https://github.com/rollup/plugins/tree/master/packages/node-resolve#exportconditions]option.
+
+These entrypoints for browser and Node targets must then be specified in your
+component library'spackage.jsonfile. SeeConditional exports
+[./lit-authoring.txt]for more details.
+
+
+LIFECYCLE
+
+Permalink to “Lifecycle” [./lit-authoring.txt]
+
+Only certain lifecycle callbacks are run during server-side rendering. These
+callback generate the initial styling and markup for the component. Additional
+lifecycle methods are called client-side during hydration and during runtime
+after the components are hydrated.
+
+The tables below lists the standard custom element and Lit lifecycle methods and
+whether they are called during SSR. All of the lifecycle is available on the
+browser after element registration and hydration.
+
+
+
+Methods called on the server should not contain references to browser/DOM APIs
+that have not been shimmed. Methods that are not called server-side may contain
+those references without causing breakages.
+
+
+
+Whether a method is called on the server is subject to change while Lit SSR is
+part of Lit Labs.
+
+
+STANDARD CUSTOM ELEMENT AND LITELEMENT
+
+Permalink to “Standard custom element and LitElement” [./lit-authoring.txt]
+
+METHOD                       CALLED ON SERVER   NOTES
+constructor()                Yes ⚠️             
+connectedCallback()          No                 
+disconnectedCallback()       No                 
+attributeChangedCallback()   No                 
+adoptedCallback()            No                 
+hasChanged()                 Yes ⚠️             Called when property is set
+shouldUpdate()               No                 
+willUpdate()                 Yes ⚠️             Called beforerender()
+update()                     No                 
+render()                     Yes ⚠️             
+firstUpdate()                No                 
+updated()                    No                 
+
+
+REACTIVECONTROLLER
+
+Permalink to “ReactiveController” [./lit-authoring.txt]
+
+METHOD               CALLED ON SERVER   NOTES
+constructor()        Yes ⚠️             
+hostConnected()      No                 
+hostDisconnected()   No                 
+hostUpdate()         No                 
+hostUpdated()        No                 
+
+
+DIRECTIVE
+
+Permalink to “Directive” [./lit-authoring.txt]
+
+METHOD           CALLED ON SERVER   NOTES
+constructor()    Yes ⚠️             
+update()         No                 
+render()         Yes ⚠️             
+disconnected()   No                 Async directives only
+reconnected()    No                 Async directives only
+
+
+ASYNCHRONICITY
+
+Permalink to “Asynchronicity” [./lit-authoring.txt]
+
+There currently isn't a mechanism to wait for asynchronous results before
+continuing to render (such as results from async directives or controllers),
+though we are considering options to allow this in the future. The current
+workaround for this is to do any asynchronous work before rendering the top
+level template on the server and providing the data to the template as some
+attribute or property.
+
+For example:
+
+ * Async directives such asasyncAppend()orasyncReplace()will not produce any
+   renderable results server-side.
+ * until()directive will only ever result in the highest-priority non-promise
+   placeholder value.
+
+
+TESTING
+
+Permalink to “Testing” [./lit-authoring.txt]
+
+The@lit-labs/testingpackage contains utility functions that utilize aWeb Test
+Runner [https://modern-web.dev/docs/test-runner/overview/]plugin to create test
+fixtures that are rendered server-side using@lit-labs/ssr. It can help test
+whether your components are server-side renderable. See more in thereadme
+[https://github.com/lit/lit/tree/main/packages/labs/testing#readme].
+
+Edit this page
+[https://github.com/lit/lit.dev/edit/main/packages/lit-dev-content/./site/docs/v3/ssr/authoring.md]
+
+PreviousLit SSR client usage [./lit-client-usage.txt]NextLit SSR DOM emulation
+[./lit-dom-emulation.txt]

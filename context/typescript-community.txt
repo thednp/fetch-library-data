@@ -1,0 +1,145 @@
+CONNECT WITH US
+
+
+ONLINE
+
+Tell us what’s working well, what you want to see added or improved, and find
+out about new updates.
+
+Stack Overflow
+
+[https://stackoverflow.com/questions/tagged/typescript]Engage with your peers
+and ask questions about TypeScript using the tag 'typescript'
+
+Chat
+
+[https://discord.gg/typescript]Chat with other TypeScript users in the
+TypeScript Community Chat.
+
+GitHub
+
+[https://github.com/microsoft/TypeScript/issues/new/choose]Found a bug, or want
+to give us constructive feedback?Tell us on GitHub
+[https://github.com/microsoft/TypeScript/issues/new/choose]
+
+Twitter
+
+[https://twitter.com/typescript]Stay up to date. Follow us on Twitter@typescript
+[https://twitter.com/typescript]!
+
+Blog
+
+[https://devblogs.microsoft.com/typescript/]Learn about the latest TypeScript
+developments via ourblog [https://devblogs.microsoft.com/typescript/]!
+
+Definitely Typed
+
+[https://github.com/definitelytyped/definitelytyped/#definitelytyped]TypeScript
+definition files.Browse the thousands of
+[https://github.com/definitelytyped/definitelytyped/#definitelytyped]available
+for common libraries and frameworks.
+
+
+CONNECT IN PERSON
+
+ConferencesUpcoming EventsMeetups
+
+
+CONFERENCES
+
+https://tsconf.eu
+
+TSCONF:EU
+
+[https://tsconf.eu]
+LinzAustria
+March 31st, 2020
+
+
+CONFERENCES
+
+Hello
+
+
+MEETUPS
+
+Boston TypeScript Club
+
+🇺🇸
+Website [https://bostonts.club]
+
+Hamburg TypeScript
+
+🇩🇪
+Website [https://www.meetup.com/Hamburg-TypeScript-Meetup-Group]
+
+Krakow TypeScript User Group
+
+🇵🇱
+Website [https://www.meetup.com/typescript-krakow]
+
+Melbourne TypeScript
+
+🇦🇺
+Website [https://www.meetup.com/Melbourne-TypeScript-Meetup]
+
+Milano TS
+
+🇮🇹
+Website [https://www.meetup.com/MilanoTS/]Twitter
+[https://twitter.com/Milano_TS]
+
+Seattle TypeScript
+
+🇺🇸
+Website [https://www.meetup.com/seattle-ts]
+
+Sevilla TypeScript
+
+🇪🇸
+Website [https://www.meetup.com/Sevilla-TypeScript]Twitter
+[https://twitter.com/SVQTypeScript]
+
+San Francisco TypeScript Meetup
+
+🇺🇸
+Website [https://www.meetup.com/San-Francisco-TypeScript-Meetup]
+
+Sydney TypeScript
+
+🇦🇺
+Website [https://www.meetup.com/Sydney-TypeScript]Twitter
+[https://twitter.com/SydTypeScript]
+
+TypeScript NYC
+
+🇺🇸
+Website [https://www.meetup.com/NYC-Typescript]
+
+TypeScript Brazil Meetup
+
+🇧🇷
+Website [https://www.meetup.com/typescriptbr]Twitter
+[https://twitter.com/tsbrmeetup]
+
+TypeScript JP
+
+🇯🇵
+Website [https://typescript-jp.dev]Twitter [https://twitter.com/typescriptjp]
+
+Paris TypeScript
+
+🇫🇷
+Website [https://www.meetup.com/Paris-Typescript]Twitter
+[https://twitter.com/ParisTypeScript]
+
+Phoenix TypeScript
+
+🇺🇸
+Website [https://www.meetup.com/Phoenix-TypeScript]
+
+Wroclaw TypeScript
+
+🇵🇱
+Website [https://typescript.community/]Twitter
+[https://twitter.com/WrocTypeScript]

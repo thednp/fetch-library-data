@@ -1,0 +1,280 @@
+1. Home [./wrangler-index.txt]
+ 2. /Workers [./wrangler-workers.txt]
+ 3. /Versions & deployments [./wrangler-versions-and-deployments.txt]
+ 4. /Version overrides
+
+
+VERSION OVERRIDES
+
+Last updatedNov 12, 2026Copy as MarkdownView as Markdown [index.md]Agent setup
+[./wrangler-agent-setup.txt]
+OverviewHow to set version overridesVersions in the deploymentVerify that
+version overrides were appliedUse version overrides for asset requestsSmoke test
+exampleService bindingsRelated resources
+
+
+You can use version overrides to send a request to a specific version of your
+Worker in the current deployment, even those set to serve 0% of traffic.
+
+
+HOW TO SET VERSION OVERRIDES
+
+./wrangler-version-overrides.txt
+
+To specify a version override in your request, set
+theCloudflare-Workers-Version-Overridesheader on the request to your
+Worker.Cloudflare-Workers-Version-Overridesis aDictionary Structured Header↗︎
+[https://www.rfc-editor.org/rfc/rfc8941#name-dictionaries]that can contain
+multiple key-value pairs. Eachkeyindicates the name of the Worker the override
+should be applied to. Thevalueindicates the version ID that should be used and
+must be aString↗︎ [https://www.rfc-editor.org/rfc/rfc8941#name-strings]. For
+example:
+
+curl -s https://example.com -H 'Cloudflare-Workers-Version-Overrides: my-worker-name="dc8dcd28-271b-4367-9840-6c244f84cb40"'
+
+Version must be in current deployment
+
+A version override will only be applied if the specified version is in the
+current deployment. The versions in the current deployment can be found using
+thewrangler deployments list [./wrangler-general.txt]command or on theWorkers &
+Pagespage of the Cloudflare dashboard > select your Worker >Deployments>Active
+Deployment↗︎
+[https://dash.cloudflare.com/?to=/:account/workers/services/view/:worker/production/deployments].
+
+Workers currently only supports servingtwodifferent versions in one deployment.
+Follow the instructions forgradual deployments
+[./wrangler-gradual-deployments.txt]to ensure the requested version is in the
+current deployment. You can set the new version to 0% traffic to avoid normal
+traffic being routed to it.
+
+
+VERSIONS IN THE DEPLOYMENT
+
+./wrangler-version-overrides.txt
+
+A version must be in a deployment before an override can select it. Its traffic
+percentage can be 0%:
+
+DEPLOYMENT AT THE LOCATION HANDLING THE REQUEST   TRAFFIC BY DEFAULT   WITH A VERSION OVERRIDE
+Only A; B has been uploaded                       A                    An override for B is ignored because B is outside the
+                                                                       deployment. The request uses A.
+A at 100%, B at 0%                                A                    An override can select B and its assets.
+A at 0%, B at 100%                                B                    An override can still select A.
+Only B                                            B                    An override for A is ignored, even if A remains in version
+                                                                       history. The request uses B.
+
+You can also turn on aVersion URL [./wrangler-version-urls.txt]to access an
+uploaded version. This does not require adding it to the production deployment.
+
+Deployment changes take time to reach every location on the network. A location
+ignores an override if its deployment does not yet include the requested
+version. It uses the configured traffic percentages instead. Refer toVersion
+skew and static assets [./wrangler-version-skew.txt]before using overrides for
+related requests.
+
+
+VERIFY THAT VERSION OVERRIDES WERE APPLIED
+
+./wrangler-version-overrides.txt
+
+There are a number of reasons why a request's version override may not be
+applied. For example:
+
+ * The deployment at the location handling the request may not include the
+   version. This can happen while a deployment change spreads across the
+   network.
+ * The header value may not be a validDictionary↗︎
+   [https://www.rfc-editor.org/rfc/rfc8941#name-dictionaries].
+
+In the case that a request's version override is not applied, the request will
+be routed according to the percentages set in the gradual deployment
+configuration.
+
+UseObservability [./wrangler-observability.txt], includingLogpush
+[./wrangler-logpush.txt], to check which Worker version handled a request.
+Alternatively, use theversion metadata binding
+[./wrangler-version-metadata.txt]to return the version ID in the response. Check
+the version as well as the status code. An ignored override can still return a
+successful response.
+
+
+USE VERSION OVERRIDES FOR ASSET REQUESTS
+
+./wrangler-version-overrides.txt
+
+To keep HTML and asset requests on the same version, include the HTML's Worker
+version ID in each asset URL. ARequest Header Transform Rule
+[https://developers.cloudflare.com/rules/transform/request-header-modification/]can
+turn that ID into a version override.
+
+For example, version A contains/assets/a.jsand version B contains/assets/b.js.
+Both versions belong to the deployment. B's HTML can request B's asset even when
+the location handling the asset request still has B at 0%:
+
+sequenceDiagram
+    participant Browser
+    participant HTML as Location serving HTML
+    participant Assets as Location serving the asset
+    Browser->>HTML: GET /
+    HTML-->>Browser: B's HTML, with B's ID in the script URL
+    Browser->>Assets: GET /assets/b.js?__worker_version=B
+    Note over Assets: Deployment: A at 100%, B at 0%
+    Note over Assets: Transform Rule sets override for B
+    Assets-->>Browser: b.js from B
+
+
+In this diagram,Brepresents the full Worker version ID.
+
+This approach requires a proxied hostname on your Cloudflare zone. The Transform
+Rule does not run onworkers.dev.
+
+ 1. Include the version ID in asset URLs.
+    
+    Configure theversion metadata binding
+    [./wrangler-version-metadata.txt]andassets binding [./wrangler-binding.txt].
+    This example runs the Worker for/to generate HTML:
+    
+    {  "version_metadata": {    "binding": "CF_VERSION_METADATA"  },  "assets": {    "directory": "./public",    "binding": "ASSETS",    "run_worker_first": ["/"]  }}
+    
+    [version_metadata]binding = "CF_VERSION_METADATA"[assets]directory = "./public"binding = "ASSETS"run_worker_first = [ "/" ]
+    
+    In version B, placeb.jsinpublic/assets/. Read the serving version's ID when
+    generating its script URL:
+    
+    export default {	async fetch(request, env) {		if (new URL(request.url).pathname === "/") {			const version = encodeURIComponent(env.CF_VERSION_METADATA.id);			return new Response(				`<!doctype html><html lang="en"><meta charset="utf-8"><title>Version B</title><script src="/assets/b.js?__worker_version=${version}"></script></html>`,				{ headers: { "content-type": "text/html; charset=utf-8" } },			);		}		return env.ASSETS.fetch(request);	},};
+    
+    interface Env {  CF_VERSION_METADATA: WorkerVersionMetadata;  ASSETS: Fetcher;}export default {  async fetch(request, env): Promise<Response> {    if (new URL(request.url).pathname === "/") {      const version = encodeURIComponent(env.CF_VERSION_METADATA.id);      return new Response(        `<!doctype html><html lang="en"><meta charset="utf-8"><title>Version B</title><script src="/assets/b.js?__worker_version=${version}"></script></html>`,        { headers: { "content-type": "text/html; charset=utf-8" } },      );    }    return env.ASSETS.fetch(request);  },} satisfies ExportedHandler<Env>;
+    
+    Version A uses the same pattern with/assets/a.js. Each version reads its own
+    ID, so older HTML keeps requesting that version's assets.
+
+ 2. Set the override before Cloudflare selects the Worker version.
+    
+    The query parameter alone does not select a version.Create a Request Header
+    Transform Rule
+    [https://developers.cloudflare.com/rules/transform/request-header-modification/create-dashboard/]with
+    this filter expression. Replace the hostname and two version IDs with your
+    values:
+    
+    (http.host eq "example.com"  and starts_with(http.request.uri.path, "/assets/")  and http.request.uri.args["__worker_version"][0] in {    "db7cd8d3-4425-4fe7-8c81-01bf963b6067"    "dc8dcd28-271b-4367-9840-6c244f84cb40"  })
+    
+    SelectSet dynamicfor theCloudflare-Workers-Version-Overridesheader. Use this
+    value expression, replacingmy-workerwith your Worker name:
+    
+    concat("my-worker=\"", http.request.uri.args["__worker_version"][0], "\"")
+    
+    For a request with B's version ID, the rule produces:
+    
+    Cloudflare-Workers-Version-Overrides: my-worker="dc8dcd28-271b-4367-9840-6c244f84cb40"
+    
+    The override selects B and its assets before asset routing runs. Setting the
+    header inside the selected Worker's handler does not change which version
+    handles that request.
+
+ 3. Keep both versions in the deployment.
+    
+    Use agradual deployment [./wrangler-gradual-deployments.txt]to add B at 0%
+    before sending normal traffic to it. Then promote B while keeping A at 0%:
+    
+    flowchart LR
+        Stage["A at 100%, B at 0%"] --> Wait["Allow deployment to propagate"]
+        Wait --> Promote["A at 0%, B at 100%"]
+        Promote --> Old["Older HTML requests A's assets"]
+        Promote --> New["New HTML requests B's assets"]
+    
+    
+    Deployment changes take up to a few seconds to propagate. If the receiving
+    location still has a deployment containing only A, an override for B is
+    ignored. A fixed wait or a check at one location does not prove that every
+    location includes B.
+
+Apply the version ID to every related asset URL, including imported JavaScript
+chunks, stylesheets, and URLs within CSS. A script's query string does not carry
+over to files it imports.
+
+Keep the Transform Rule's allowed version IDs in sync with your deployment. When
+you later replace A with C, pages loaded from A can no longer select their
+version.
+
+
+SMOKE TEST EXAMPLE
+
+./wrangler-version-overrides.txt
+
+You may want to test a new version in production before gradually deploying it
+to an increasing proportion of external traffic. This is commonly referred to as
+a "smoke test".
+
+In this example, your deployment is initially configured to route all traffic to
+a single version:
+
+VERSION ID                             PERCENTAGE
+db7cd8d3-4425-4fe7-8c81-01bf963b6067   100%
+
+Create a new deployment usingwrangler versions deploy
+[./wrangler-general.txt]and specify 0% for the new version whilst keeping the
+previous version at 100%.
+
+VERSION ID                             PERCENTAGE
+dc8dcd28-271b-4367-9840-6c244f84cb40   0%
+db7cd8d3-4425-4fe7-8c81-01bf963b6067   100%
+
+Now test the new version with a version override before gradually progressing
+the new version to 100%:
+
+curl -s https://example.com -H 'Cloudflare-Workers-Version-Overrides: my-worker-name="dc8dcd28-271b-4367-9840-6c244f84cb40"'
+
+
+SERVICE BINDINGS
+
+./wrangler-version-overrides.txt
+
+You can set theCloudflare-Workers-Version-Overridesheader when making a
+subrequest from one Worker to another using aservice binding
+[./wrangler-service-bindings.txt]. This lets you test a specific version of a
+downstream Worker from an upstream Worker.
+
+If you forward the original request object, the override header carries through
+automatically:
+
+// The override header from the inbound request is forwarded to the downstream Worker.export default {	async fetch(request, env) {		return env.MY_SERVICE.fetch(request);	},};
+
+// The override header from the inbound request is forwarded to the downstream Worker.export default {	async fetch(request: Request, env: Env): Promise<Response> {		return env.MY_SERVICE.fetch(request);	},};
+
+Alternatively, you can set an override header explicitly:
+
+// Replace the version ID with the target version from `wrangler versions list`.export default {	async fetch(request, env) {		const response = await env.MY_SERVICE.fetch("https://example.com/", {			headers: {				"Cloudflare-Workers-Version-Overrides":					'my-downstream-worker="dc8dcd28-271b-4367-9840-6c244f84cb40"',			},		});		return response;	},};
+
+// Replace the version ID with the target version from `wrangler versions list`.export default {	async fetch(request: Request, env: Env): Promise<Response> {		const response = await env.MY_SERVICE.fetch("https://example.com/", {			headers: {				"Cloudflare-Workers-Version-Overrides":					'my-downstream-worker="dc8dcd28-271b-4367-9840-6c244f84cb40"',			},		});		return response;	},};
+
+Note
+
+Version overrides only apply tofetch()-based service binding calls. There is
+currently no way to specify version overrides when calling a service binding via
+RPC (env.MY_SERVICE.someMethod()), because RPC calls do not support attaching
+headers.
+
+
+RELATED RESOURCES
+
+./wrangler-version-overrides.txt
+ * Version affinity [./wrangler-version-affinity.txt]- Keep requests with the
+   same key on one version while the deployment configuration stays the same.
+ * Version skew and static assets [./wrangler-version-skew.txt]- Understand
+   deployment propagation and asset availability across releases.
+ * Gradual deployments [./wrangler-gradual-deployments.txt]- Learn how
+   percentage-based traffic splitting works.
+ * Service bindings [./wrangler-service-bindings.txt]- How Workers communicate
+   with each other.
+ * Version metadata binding [./wrangler-version-metadata.txt]- Access version ID
+   and tag from within your Worker.
+
+PreviousWith Durable Objects [./wrangler-with-durable-objects.txt]NextRollbacks
+[./wrangler-rollbacks.txt]
+
+Was this helpful?
+
+YesNo
+Edit page
+[https://github.com/cloudflare/cloudflare-docs/edit/production/src/content/docs/workers/versions-and-deployments/version-overrides.mdx]Report
+issue [https://github.com/cloudflare/cloudflare-docs/issues/new/choose]

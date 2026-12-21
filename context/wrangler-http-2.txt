@@ -1,0 +1,349 @@
+1. Home [./wrangler-index.txt]
+ 2. /Workers [./wrangler-workers.txt]
+ 3. / …
+    Runtime APIs [./wrangler-runtime-apis.txt]
+ 4. /Node.js compatibility [./wrangler-nodejs.txt]
+ 5. /http
+
+
+HTTP
+
+Last updatedApr 23, 2026Copy as MarkdownView as Markdown [index.md]Agent setup
+[./wrangler-agent-setup.txt]
+OverviewCompatibility flagsClient-side methodsServer-side
+methodsgetrequestOutgoingMessageIncomingMessageAgentcreateServerNode.js
+integrationhttpServerHandlerhandleAsNodeRequestServerServerResponseOther
+differences between Node.js and Workers implementation of node:http
+
+
+Note
+
+For compatibility dates of2026-08-04or later, Workers enables
+bothnodejs_compatandnodejs_compat_v2by default. These flags are not used for
+these compatibility dates. Existing projects do not need to remove them when
+updating their compatibility date. For earlier dates, addnodejs_compatto
+yourWrangler configuration file [./wrangler-configuration-8.txt]to opt in. For
+instructions to turn off Node.js compatibility, refer to theNode.js
+compatibility flag [./wrangler-compatibility-flags.txt].
+
+
+COMPATIBILITY FLAGS
+
+./wrangler-http-2.txt
+
+
+CLIENT-SIDE METHODS
+
+./wrangler-http-2.txt
+
+To use the HTTP client-side methods (http.get,http.request, etc.), you must
+enable theenable_nodejs_http_modules
+[./wrangler-compatibility-flags.txt]compatibility flag in addition to
+thenodejs_compat [./wrangler-nodejs.txt]flag.
+
+This flag is automatically enabled for Workers using acompatibility date
+[./wrangler-compatibility-dates.txt]of2025-08-15or later whennodejs_compatis
+enabled. For Workers using an earlier compatibility date, you can manually
+enable it by adding the flag to your Wrangler configuration file:
+
+{	"compatibility_flags": [		"nodejs_compat",		"enable_nodejs_http_modules"	]}
+
+compatibility_flags = [ "nodejs_compat", "enable_nodejs_http_modules" ]
+
+
+SERVER-SIDE METHODS
+
+./wrangler-http-2.txt
+
+To use the HTTP server-side methods
+(http.createServer,http.Server,http.ServerResponse), you must enable
+theenable_nodejs_http_server_modulescompatibility flag in addition to
+thenodejs_compat [./wrangler-nodejs.txt]flag.
+
+This flag is automatically enabled for Workers using acompatibility date
+[./wrangler-compatibility-dates.txt]of2025-09-01or later whennodejs_compatis
+enabled. For Workers using an earlier compatibility date, you can manually
+enable it by adding the flag to your Wrangler configuration file:
+
+{	"compatibility_flags": [		"nodejs_compat",		"enable_nodejs_http_server_modules"	]}
+
+compatibility_flags = [ "nodejs_compat", "enable_nodejs_http_server_modules" ]
+
+To use both client-side and server-side methods, enable both flags:
+
+{	"compatibility_flags": [		"nodejs_compat",		"enable_nodejs_http_modules",		"enable_nodejs_http_server_modules"	]}
+
+compatibility_flags = [  "nodejs_compat",  "enable_nodejs_http_modules",  "enable_nodejs_http_server_modules"]
+
+
+GET
+
+./wrangler-http-2.txt
+
+An implementation of the Node.jshttp.get↗︎
+[https://nodejs.org/docs/latest/api/http.html#httpgetoptions-callback]method.
+
+Thegetmethod performs a GET request to the specified URL and invokes the
+callback with the response. It's a convenience method that simplifies making
+HTTP GET requests without manually configuring request options.
+
+Becausegetis a wrapper aroundfetch(...), it may be used only within an exported
+fetch or similar handler. Outside of such a handler, attempts to usegetwill
+throw an error.
+
+import { get } from "node:http";export default {	async fetch() {		const { promise, resolve, reject } = Promise.withResolvers();		get("http://example.org", (res) => {			let data = "";			res.setEncoding("utf8");			res.on("data", (chunk) => {				data += chunk;			});			res.on("end", () => {				resolve(new Response(data));			});			res.on("error", reject);		}).on("error", reject);		return promise;	},};
+
+The implementation ofgetin Workers is a wrapper around the globalfetchAPI↗︎
+[./wrangler-fetch.txt]and is therefore subject to the samelimits↗︎
+[./wrangler-limits.txt].
+
+As shown in the example above, it is necessary to arrange for requests to be
+correctly awaited in thefetchhandler using a promise or the fetch may be
+canceled prematurely when the handler returns.
+
+
+REQUEST
+
+./wrangler-http-2.txt
+
+An implementation of the Node.js`http.request'↗︎
+[https://nodejs.org/docs/latest/api/http.html#httprequesturl-options-callback]method.
+
+Therequestmethod creates an HTTP request with customizable options like method,
+headers, and body. It provides full control over the request configuration and
+returns a Node.jsstream.Writable↗︎ [./wrangler-streams.txt]for sending request
+data.
+
+Becauserequestis a wrapper aroundfetch(...), it may be used only within an
+exported fetch or similar handler. Outside of such a handler, attempts to
+userequestwill throw an error.
+
+import { get } from "node:http";export default {	async fetch() {		const { promise, resolve, reject } = Promise.withResolvers();		get(			{				method: "GET",				protocol: "http:",				hostname: "example.org",				path: "/",			},			(res) => {				let data = "";				res.setEncoding("utf8");				res.on("data", (chunk) => {					data += chunk;				});				res.on("end", () => {					resolve(new Response(data));				});				res.on("error", reject);			},		)			.on("error", reject)			.end();		return promise;	},};
+
+The following options passed to therequest(andget) method are not supported due
+to the differences required by Cloudflare Workers implementation ofnode:httpas a
+wrapper around the globalfetchAPI:
+
+ * maxHeaderSize
+ * insecureHTTPParser
+ * createConnection
+ * lookup
+ * socketPath
+
+
+OUTGOINGMESSAGE
+
+./wrangler-http-2.txt
+
+TheOutgoingMessage↗︎
+[https://nodejs.org/docs/latest/api/http.html#class-httpoutgoingmessage]class
+represents an HTTP response that is sent to the client. It provides methods for
+writing response headers and body, as well as for ending the
+response.OutgoingMessageextends from the Node.jsstream.Writablestream class↗︎
+[./wrangler-streams.txt].
+
+TheOutgoingMessageclass is a base class for outgoing HTTP messages (both
+requests and responses). It provides methods for writing headers and body data,
+as well as for ending the message.OutgoingMessageextends from theWritablestream
+class↗︎ [https://nodejs.org/docs/latest/api/stream.html#class-streamwritable].
+
+BothClientRequestandServerResponseboth extend from and inherit
+fromOutgoingMessage.
+
+
+INCOMINGMESSAGE
+
+./wrangler-http-2.txt
+
+TheIncomingMessageclass represents an HTTP request that is received from the
+client. It provides methods for reading request headers and body, as well as for
+ending the request.IncomingMessageextends from theReadablestream class.
+
+TheIncomingMessageclass represents an HTTP message (request or response). It
+provides methods for reading headers and body data.IncomingMessageextends from
+theReadablestream class.
+
+import { get, IncomingMessage } from "node:http";import { ok, strictEqual } from "node:assert";export default {	async fetch() {		// ...		get("http://example.org", (res) => {			ok(res instanceof IncomingMessage);		});		// ...	},};
+
+The Workers implementation includes acloudflareproperty
+onIncomingMessageobjects:
+
+import { createServer } from "node:http";import { httpServerHandler } from "cloudflare:node";const server = createServer((req, res) => {	console.log(req.cloudflare.cf.country);	console.log(req.cloudflare.cf.ray);	res.write("Hello, World!");	res.end();});server.listen(8080);export default httpServerHandler({ port: 8080 });
+
+Thecloudflare.cfproperty containsCloudflare-specific request properties
+[./wrangler-request.txt].
+
+The following differences exist between the Workers implementation and Node.js:
+
+ * Trailer headers are not supported
+ * Thesocketattributedoes not extend fromnet.Socketand only contains the
+   following
+   properties:encrypted,remoteFamily,remoteAddress,remotePort,localAddress,localPort,
+   anddestroy()method.
+ * The followingsocketattributes behave differently than their Node.js
+   counterparts:
+   * remoteAddresswill return127.0.0.1when ran locally
+   * remotePortwill return a random port number between 2^15 and 2^16
+   * localAddresswill return the value of request'shostheader if exists.
+     Otherwise, it will return127.0.0.1
+   * localPortwill return the port number assigned to the server instance
+   * req.socket.destroy()falls through toreq.destroy()
+
+
+AGENT
+
+./wrangler-http-2.txt
+
+A partial implementation of the Node.js`http.Agent'↗︎
+[https://nodejs.org/docs/latest/api/http.html#class-httpagent]class.
+
+AnAgentmanages HTTP connection reuse by maintaining request queues per
+host/port. In the workers environment, however, such low-level management of the
+network connection, ports, etc, is not relevant because it is handled by the
+Cloudflare infrastructure instead. Accordingly, the implementation ofAgentin
+Workers is a stub implementation that does not support connection pooling or
+keep-alive.
+
+import { Agent } from "node:http";import { strictEqual } from "node:assert";const agent = new Agent();strictEqual(agent.protocol, "http:");
+
+
+CREATESERVER
+
+./wrangler-http-2.txt
+
+An implementation of the Node.jshttp.createServer↗︎
+[https://nodejs.org/docs/latest/api/http.html#httpcreateserveroptions-requestlistener]method.
+
+ThecreateServermethod creates an HTTP server instance that can handle incoming
+requests.
+
+import { createServer } from "node:http";import { httpServerHandler } from "cloudflare:node";const server = createServer((req, res) => {	res.writeHead(200, { "Content-Type": "text/plain" });	res.end("Hello from Node.js HTTP server!");});server.listen(8080);export default httpServerHandler({ port: 8080 });
+
+
+NODE.JS INTEGRATION
+
+./wrangler-http-2.txt
+
+
+HTTPSERVERHANDLER
+
+./wrangler-http-2.txt
+
+ThehttpServerHandlerfunction integrates Node.js HTTP servers with the Cloudflare
+Workers request model. It supports two API patterns:
+
+import http from "node:http";import { httpServerHandler } from "cloudflare:node";const server = http.createServer((req, res) => {	res.end("hello world");});// Pass server directly (simplified) - automatically calls listen() if neededexport default httpServerHandler(server);// Or use port-based routing for multiple serversserver.listen(8080);export default httpServerHandler({ port: 8080 });
+
+The handler automatically routes incoming Worker requests to your Node.js
+server. When using port-based routing, the port number acts as a routing key to
+determine which server handles requests, allowing multiple servers to coexist in
+the same Worker.
+
+
+HANDLEASNODEREQUEST
+
+./wrangler-http-2.txt
+
+For more direct control over request routing, you can use
+thehandleAsNodeRequestfunction fromcloudflare:node. This function directly
+routes a Worker request to a Node.js server running on a specific port:
+
+import { createServer } from "node:http";import { handleAsNodeRequest } from "cloudflare:node";const server = createServer((req, res) => {	res.writeHead(200, { "Content-Type": "text/plain" });	res.end("Hello from Node.js HTTP server!");});server.listen(8080);export default {	fetch(request) {		return handleAsNodeRequest(8080, request);	},};
+
+This approach gives you full control over the fetch handler while still
+leveraging Node.js HTTP servers for request processing.
+
+Note
+
+Failing to callclose()on an HTTP server may result in the server persisting
+until the worker is destroyed. In most cases, this is not an issue since servers
+typically live for the lifetime of the worker. However, if you need to create
+multiple servers during a worker's lifetime or want explicit lifecycle control
+(such as in test scenarios), callclose()when you're done with the server, or
+useexplicit resource management↗︎
+[https://v8.dev/features/explicit-resource-management].
+
+
+SERVER
+
+./wrangler-http-2.txt
+
+An implementation of the Node.jshttp.Server↗︎
+[https://nodejs.org/docs/latest/api/http.html#class-httpserver]class.
+
+TheServerclass represents an HTTP server and provides methods for handling
+incoming requests. It extends the Node.jsEventEmitterclass and can be used to
+create custom server implementations.
+
+When usinghttpServerHandler, the port number specified inserver.listen()acts as
+a routing key rather than an actual network port. The handler uses this port to
+determine which HTTP server instance should handle incoming requests, allowing
+multiple servers to coexist within the same Worker by using different port
+numbers for identification. Using a port value of0(ornullorundefined) will
+result in a random port number being assigned.
+
+import { Server } from "node:http";import { httpServerHandler } from "cloudflare:node";const server = new Server((req, res) => {	res.writeHead(200, { "Content-Type": "application/json" });	res.end(JSON.stringify({ message: "Hello from HTTP Server!" }));});server.listen(8080);export default httpServerHandler({ port: 8080 });
+
+The following differences exist between the Workers implementation and Node.js:
+
+ * Connection management methods such
+   ascloseAllConnections()andcloseIdleConnections()are not implemented
+ * Onlylisten()variants with a port number or no parameters are
+   supported:listen(),listen(0, callback),listen(callback), etc. For reference,
+   see theNode.js documentation↗︎
+   [https://nodejs.org/docs/latest/api/net.html#serverlisten].
+ * The following server options are not
+   supported:maxHeaderSize,insecureHTTPParser,keepAliveTimeout,connectionsCheckingInterval
+
+
+SERVERRESPONSE
+
+./wrangler-http-2.txt
+
+An implementation of the Node.jshttp.ServerResponse↗︎
+[https://nodejs.org/docs/latest/api/http.html#class-httpserverresponse]class.
+
+TheServerResponseclass represents the server-side response object that is passed
+to request handlers. It provides methods for writing response headers and body
+data, and extends the Node.jsWritablestream class.
+
+import { createServer, ServerResponse } from "node:http";import { httpServerHandler } from "cloudflare:node";import { ok } from "node:assert";const server = createServer((req, res) => {	ok(res instanceof ServerResponse);	// Set multiple headers at once	res.writeHead(200, {		"Content-Type": "application/json",		"X-Custom-Header": "Workers-HTTP",	});	// Stream response data	res.write('{"data": [');	res.write('{"id": 1, "name": "Item 1"},');	res.write('{"id": 2, "name": "Item 2"}');	res.write("]}");	// End the response	res.end();});export default httpServerHandler(server);
+
+The following methods and features are not supported in the Workers
+implementation:
+
+ * assignSocket()anddetachSocket()methods are not available
+ * Trailer headers are not supported
+ * writeContinue()andwriteEarlyHints()methods are not available
+ * 1xx responses in general are not supported
+
+
+OTHER DIFFERENCES BETWEEN NODE.JS AND WORKERS IMPLEMENTATION OFNODE:HTTP
+
+./wrangler-http-2.txt
+
+Because the Workers implementation ofnode:httpis a wrapper around the
+globalfetchAPI, there are some differences in behavior and limitations compared
+to a standard Node.js environment:
+
+ * Connectionheaders are not used. Workers will manage connections
+   automatically.
+ * Content-Lengthheaders will be handled the same way as in thefetchAPI. If a
+   body is provided, the header will be set automatically and manually set
+   values will be ignored.
+ * Expect: 100-continueheaders are not supported.
+ * Trailing headers are not supported.
+ * The'continue'event is not supported.
+ * The'information'event is not supported.
+ * The'socket'event is not supported.
+ * The'upgrade'event is not supported.
+ * Gaining direct access to the underlyingsocketis not supported.
+
+Previousfs [./wrangler-fs.txt]Nexthttps [./wrangler-https.txt]
+
+Was this helpful?
+
+YesNo
+Edit page
+[https://github.com/cloudflare/cloudflare-docs/edit/production/src/content/docs/workers/runtime-apis/nodejs/http.mdx]Report
+issue [https://github.com/cloudflare/cloudflare-docs/issues/new/choose]

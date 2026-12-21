@@ -1,0 +1,587 @@
+1. ArkType [./arktype-setup.txt]
+ 2. Definitions
+
+
+SCOPES
+
+Copy page
+View as Markdown/docs/scopes.md [https://arktype.io/docs/scopes.md]Open in
+Claudeask about this page
+[https://claude.ai/new?q=Read+https%3A%2F%2Farktype.io%2Fdocs%2Fscopes.md%2C+I+want+to+ask+questions+about+it.]Open
+in ChatGPTask about this page
+[https://chatgpt.com/?prompt=Read+https%3A%2F%2Farktype.io%2Fdocs%2Fscopes.md%2C+I+want+to+ask+questions+about+it.&hints=search]Open
+in Cursoradd as context
+[https://cursor.com/link/prompt?text=Read+https%3A%2F%2Farktype.io%2Fdocs%2Fscopes.md%2C+I+want+to+ask+questions+about+it.]
+
+Define aliases that reference each other, then use them in definitions or export
+them as a module of Types.
+
+A scope is a set of named definitions, called aliases, that can reference each
+other the same way they reference keywords likestring. Thetypefunction you
+import fromarktypeis a method of ArkType's default scope.
+
+
+DEFINING A SCOPE
+
+Passscopean object mapping alias names to definitions:
+
+copied
+
+import { scope } from "arktype"const
+                  
+
+const $: Scope<{    Id: string;    User: {        id: string;        friends: string[];    };    UsersById: {        [x: string]: {            id: string;            friends: string[];        };    };}>
+$=scope({Id:"string",User:{id:"Id",friends:"Id[]"},UsersById:{"[Id]":"User"}})
+
+Name aliases, generic parameters and brands with identifiers, likeId, or#Idfor a
+private alias. Any other name is unspecified, and a minor release may reject it:
+today it's accepted and can shadow syntax, so intype.module({ "a|b": "'x'", a:
+"1", b: "2", u: "a|b" }),uis"x".
+
+Aliases are autocompleted and validated like built-in keywords. Write
+definitions inside a scope directly: wrapping one intype(...)fails,
+becausetypeonly knows built-in keywords (seethunks [./arktype-scopes.txt]).
+
+$.typeparses a definition that can reference the scope's aliases. Types created
+this way keep their scope, so chained methods can reference the aliases too:
+
+copied
+
+const
+                  
+
+const Group: Type<{    name: string;    members: {        id: string;        friends: string[];    }[];}, {    Id: string;    User: {        id: string;        friends: string[];    };    UsersById: {        [x: string]: {            id: string;            friends: string[];        };    };}>
+Group=
+                  
+
+const $: Scope<{    Id: string;    User: {        id: string;        friends: string[];    };    UsersById: {        [x: string]: {            id: string;            friends: string[];        };    };}>
+$.type({name:"string",members:"User[]"})const
+                  
+
+const OwnedGroup: Type<{    name: string;    members: {        id: string;        friends: string[];    }[];    ownerId: string;}, {    Id: string;    User: {        id: string;        friends: string[];    };    UsersById: {        [x: string]: {            id: string;            friends: string[];        };    };}>
+OwnedGroup=
+                  
+
+const Group: Type<{    name: string;    members: {        id: string;        friends: string[];    }[];}, {    Id: string;    User: {        id: string;        friends: string[];    };    UsersById: {        [x: string]: {            id: string;            friends: string[];        };    };}>
+Group.and({ownerId:"Id"})
+
+$.match,$.declare,$.genericand$.fnwork like their counterparts ontype, but also
+resolve the scope's aliases.
+
+
+MODULES
+
+.export()turns a scope into aModule, an object mapping each alias to itsType:
+
+copied
+
+const
+                  
+
+const types: Module<{    Id: string;    User: {        id: string;        friends: string[];    };    UsersById: {        [x: string]: {            id: string;            friends: string[];        };    };}>
+types=
+                  
+
+const $: Scope<{    Id: string;    User: {        id: string;        friends: string[];    };    UsersById: {        [x: string]: {            id: string;            friends: string[];        };    };}>
+$.export()// ArkErrors: friends[1] must be a string
+                  
+
+const types: Module<{    Id: string;    User: {        id: string;        friends: string[];    };    UsersById: {        [x: string]: {            id: string;            friends: string[];        };    };}>
+types.User({id:"99",friends:["7",8,"9"]})
+
+To get a singleType, use$.resolve("User").
+
+type.moduledefines a scope and exports it in one call:
+
+copied
+
+const
+                  
+
+const types: Module<{    Id: string;    User: {        id: string;        friends: string[];    };}>
+types=type.module({Id:"string",User:{id:"Id",friends:"Id[]"}})
+
+AModulecan be spread into another scope to include all of its aliases. Pass
+names to.export()to include only those:
+
+copied
+
+const
+                  
+
+const numbers: Scope<{    Three: 3;    Sixty: 60;    No: "no";}>
+numbers=scope({Three:"3",Sixty:"60",No:"'no'"})const
+                  
+
+const superScope: Scope<{    Saiyan: {        powerLevel: number;    };    Three: 3;    Sixty: 60;    Id: string;    User: {        id: string;        friends: string[];    };    UsersById: {        [x: string]: {            id: string;            friends: string[];        };    };}>
+superScope=scope({...
+                  
+
+const $: Scope<{    Id: string;    User: {        id: string;        friends: string[];    };    UsersById: {        [x: string]: {            id: string;            friends: string[];        };    };}>
+$.export(),...
+                  
+
+const numbers: Scope<{    Three: 3;    Sixty: 60;    No: "no";}>
+numbers.export("Three","Sixty"),Saiyan:{powerLevel:"number>9000"}})
+
+To infer every exported alias's output or input type at once — recursing into
+nested submodules and skipping generic aliases —
+useModule.infer/Module.infer.InorScope.infer/Scope.infer.In:
+
+copied
+
+import { scope, type Module, type Scope } from "arktype"const
+                  
+
+const $: Scope<{    id: string;    user: {        id: string;        age: Default<number, 0>;    };}>
+$=scope({id:"string",user:{id:"id",age:"number=0"}})const
+                  
+
+const types: Module<{    id: string;    user: {        id: string;        age: Default<number, 0>;    };}>
+types=
+                  
+
+const $: Scope<{    id: string;    user: {        id: string;        age: Default<number, 0>;    };}>
+$.export()// { id: string; user: { id: string; age: number } }type
+                  
+
+type Outputs = {    id: string;    user: {        id: string;        age: number;    };}
+Outputs=Module.
+
+                  
+
+type Module<$ extends {} = {}>.infer<m extends RootModule> = { [k in Exclude<keyof m, ` ${string}`> as isGenericExport<m[k]> extends true ? never : k]: [m[k]] extends [" anyOrNever"] ? m[k] : [m[k]] extends [{    " arkKind": "module";}] ? inferModule<m[k], "out"> : [m[k]] extends [{    infer: unknown;    inferIn: unknown;    " arkInferred": unknown;}] ? m[k]["infer"] : distill<m[k], "out">; }namespace Module<$ extends {} = {}>.infer
+
+                
+
+
+                  
+
+map each exportedTypein aModuleto its inferred output type, recursing into nested submodules
+                
+                
+
+@exampleconst mod = type.module({ User: { name: "string", age: "number = 0" } })
+// { User: { name: string; age: number } }
+type ModTypes = Module.infer
+infer<typeof
+                  
+
+const types: Module<{    id: string;    user: {        id: string;        age: Default<number, 0>;    };}>
+types>// { id: string; user: { id: string; age?: number } }type
+                  
+
+type Inputs = {    id: string;    user: {        id: string;        age?: number;    };}
+Inputs=Scope.infer.
+
+                  
+
+type Scope<$ = {}>.infer<s extends { [" arkKind"]: "scope"; t: unknown; }>.In<s extends { [" arkKind"]: "scope"; t: unknown; }> = { [k in Exclude<keyof s["t"] & string, ` ${string}` | `#${string}`> as isGenericExport<s["t"][k]> extends true ? never : k]: [s["t"][k]] extends [" anyOrNever"] ? s["t"][k] : [s["t"][k]] extends [{    " arkKind": "module";}] ? inferScopeExports<s["t"][k], "in"> : distill<s["t"][k], "in">; }
+
+                
+
+
+                  
+
+map each exported alias in aScopeto its inferred input type, recursing into nested submodules
+                
+                
+
+@exampleconst $ = scope({ id: "string", user: { id: "id", age: "number = 0" } })
+// { id: string; user: { id: string; age?: number } }
+type Inputs = Scope.infer.In<typeof $>
+In<typeof
+                  
+
+const $: Scope<{    id: string;    user: {        id: string;        age: Default<number, 0>;    };}>
+$>
+
+
+CYCLIC TYPES
+
+Aliases can reference themselves and each other:
+
+copied
+
+const
+                  
+
+const types: Module<{    Package: {        name: string;        dependencies?: ...[];        contributors?: {            email: string;            packages?: ...[];        }[];    };    Contributor: {        email: string;        packages?: ...[];    };}>
+types=scope({Package:{name:"string","dependencies?":"Package[]","contributors?":"Contributor[]"},Contributor:{email:"string.email","packages?":"Package[]"}}).export()
+
+Cyclic types are inferred to any depth, and they validate cyclic data:
+
+copied
+
+type
+                  
+
+type Package = {    name: string;    dependencies?: ...[];    contributors?: {        email: string;        packages?: ...[];    }[];}
+Package=typeof
+                  
+
+const types: Module<{    Package: {        name: string;        dependencies?: ...[];        contributors?: {            email: string;            packages?: ...[];        }[];    };    Contributor: {        email: string;        packages?: ...[];    };}>
+types.Package.inferconst
+                  
+
+const arktype: {    name: string;    dependencies?: ...[];    contributors?: {        email: string;        packages?: ...[];    }[];}
+arktype:
+                  
+
+type Package = {    name: string;    dependencies?: ...[];    contributors?: {        email: string;        packages?: ...[];    }[];}
+Package={name:"arktype",contributors:[{email:"david@sharktypeio"}]}// arktype now depends on itself
+                  
+
+const arktype: {    name: string;    dependencies?: ...[];    contributors?: {        email: string;        packages?: ...[];    }[];}
+arktype.dependencies=[
+                  
+
+const arktype: {    name: string;    dependencies?: ...[];    contributors?: {        email: string;        packages?: ...[];    }[];}
+arktype]// ArkErrors: contributors[0].email must be an email address
+                  
+
+const types: Module<{    Package: {        name: string;        dependencies?: ...[];        contributors?: {            email: string;            packages?: ...[];        }[];    };    Contributor: {        email: string;        packages?: ...[];    };}>
+types.Package(
+                  
+
+const arktype: {    name: string;    dependencies?: ...[];    contributors?: {        email: string;        packages?: ...[];    }[];}
+arktype)
+
+A cycle must pass through an object, array or morph. An alias that resolves to
+itself without one, likeainscope({ a: "a | string" }), is a type error and
+throws aParseError.
+
+For a single recursiveType, you don't need a scope: use thethis
+[./arktype-expressions.txt]keyword. Define cyclic scopes and recursive Types
+once at module scope so they aren't recreated on each call.
+
+warningCyclic types may display as any
+
+TypeScript shows an anonymous cycle as..., or asanyifnoErrorTruncationis
+enabled. Either way, the type itself is accurate: you get completions, and
+accessing a property that doesn't exist is an error.
+
+A declaration file is the exception. TypeScript can't write an inferred cycle in
+the.d.tsit emits for a module that exports a cyclic Type, as for a published
+package or a project reference: it writesanywhere the type recurs, which is what
+code importing it gets, or, depending on its version, fails
+withTS5088(microsoft/TypeScript#64656
+[https://github.com/microsoft/TypeScript/issues/64656]).
+
+To ship a cyclic Type's types, write the declarations withark declare
+[https://arktype.io/docs/precompile/advanced#cyclic-types]instead oftsc. It
+declares each cycle under its alias,PackageandContributorhere, and leaves how
+your Types validate unchanged:
+
+copied
+
+npx arktype declare
+
+Without it, name the type yourself anddeclare [./arktype-declare.txt]the Type
+with it:
+
+copied
+
+export interface Category {	name: string	subcategories: Category[]}export constconst Category: Type<Category>Category = type.declare<Category>().type({	name: "string",	subcategories: "this[]"})
+
+For a scope's alias, annotate the export:export const Post: Type<Post> =
+type(types.Post).
+
+
+VISIBILITY
+
+Aliases prefixed with#are private. They can be referenced in the scope, but are
+not exported:
+
+copied
+
+const
+                  
+
+const shapes: Scope<{    "#BaseShape": {        perimeter: number;        area: number;    };    Ellipse: {        perimeter: number;        area: number;        radii: [number, number];    };    Rectangle: {        perimeter: number;        area: number;        width: number;        height: number;    };}>
+shapes=scope({"#BaseShape":{perimeter:"number",area:"number"},// reference private aliases without the "#"Ellipse:{"...":"BaseShape",radii: ["number","number"]},Rectangle:{"...":"BaseShape",width:"number",height:"number"}})// shapes.type can still reference private aliasesconst
+                  
+
+const PartialShape: Type<{    perimeter?: number;    area?: number;}, {    "#BaseShape": {        perimeter: number;        area: number;    };    Ellipse: {        perimeter: number;        area: number;        radii: [number, number];    };    Rectangle: {        perimeter: number;        area: number;        width: number;        height: number;    };}>
+PartialShape=
+                  
+
+const shapes: Scope<{    "#BaseShape": {        perimeter: number;        area: number;    };    Ellipse: {        perimeter: number;        area: number;        radii: [number, number];    };    Rectangle: {        perimeter: number;        area: number;        width: number;        height: number;    };}>
+shapes.type("Partial<BaseShape>")const
+                  
+
+const shapeModule: Module<{    Ellipse: {        perimeter: number;        area: number;        radii: [number, number];    };    Rectangle: {        perimeter: number;        area: number;        width: number;        height: number;    };}>
+shapeModule=
+                  
+
+const shapes: Scope<{    "#BaseShape": {        perimeter: number;        area: number;    };    Ellipse: {        perimeter: number;        area: number;        radii: [number, number];    };    Rectangle: {        perimeter: number;        area: number;        width: number;        height: number;    };}>
+shapes.export()Object.keys(
+                  
+
+const shapeModule: Module<{    Ellipse: {        perimeter: number;        area: number;        radii: [number, number];    };    Rectangle: {        perimeter: number;        area: number;        width: number;        height: number;    };}>
+shapeModule)// ["Ellipse", "Rectangle"]
+
+
+IMPORT()
+
+.import()is like.export(), but makes every alias private. Spread it into a scope
+to use another scope's aliases without re-exporting them:
+
+copied
+
+const
+                  
+
+const utilities: Scope<{    WithId: GenericAst<[["o", object]], {        readonly "...": "o";        readonly id: "string";    }, {} & {        WithId: GenericAst<[["o", object]], {            readonly "...": "o";            readonly id: "string";        }, "$", "$">;    }, {} & {        WithId: GenericAst<[["o", object]], {            readonly "...": "o";            readonly id: "string";        }, "$", "$">;    }>;}>
+utilities=scope({"WithId<oextendsobject>":{"...":"o",id:"string"}})const
+                  
+
+const userModule: Module<{    Payload: {        name: string;        age: number;    };    Db: {        name: string;        age: number;        id: string;    };}>
+userModule=type.module({...
+                  
+
+const utilities: Scope<{    WithId: GenericAst<[["o", object]], {        readonly "...": "o";        readonly id: "string";    }, {} & {        WithId: GenericAst<[["o", object]], {            readonly "...": "o";            readonly id: "string";        }, "$", "$">;    }, {} & {        WithId: GenericAst<[["o", object]], {            readonly "...": "o";            readonly id: "string";        }, "$", "$">;    }>;}>
+utilities.import(),Payload:{name:"string",age:"number"},Db:"WithId<Payload>"})Object.keys(
+                  
+
+const userModule: Module<{    Payload: {        name: string;        age: number;    };    Db: {        name: string;        age: number;        id: string;    };}>
+userModule)// ["Payload", "Db"]
+
+
+SUBMODULES
+
+Keywords likestring.emailare grouped into submodules. To group your own aliases,
+assign aModuleto an alias and reference its members with a.:
+
+copied
+
+const
+                  
+
+const ids: Module<{    User: string;    Order: number;}>
+ids=type.module({User:"string",Order:"number"})const
+                  
+
+const $: Scope<{    Id: Submodule<{        User: string;        Order: number;    }>;    Customer: {        id: string;        orderIds: number[];    };}>
+$=scope({Id:
+                  
+
+const ids: Module<{    User: string;    Order: number;}>
+ids,Customer:{id:"Id.User",orderIds:"Id.Order[]"}})
+
+Submodules are parsed bottom-up: the root scope can reference a submodule's
+aliases, but a submodule can't reference the root scope's aliases.
+
+
+NESTED
+
+Submodules can be nested to any depth:
+
+copied
+
+const
+                  
+
+const store: Scope<{    Store: Submodule<{        Id: Submodule<{            User: string;            Order: number;        }>;        Customer: {            id: string;            orderIds: number[];        };    }>;}>
+store=scope({Store:
+                  
+
+const $: Scope<{    Id: Submodule<{        User: string;        Order: number;    }>;    Customer: {        id: string;        orderIds: number[];    };}>
+$.export()})const
+                  
+
+const OrderIds: Type<number[], {    Store: Submodule<{        Id: Submodule<{            User: string;            Order: number;        }>;        Customer: {            id: string;            orderIds: number[];        };    }>;}>
+OrderIds=
+                  
+
+const store: Scope<{    Store: Submodule<{        Id: Submodule<{            User: string;            Order: number;        }>;        Customer: {            id: string;            orderIds: number[];        };    }>;}>
+store.type("Store.Id.Order[]")
+
+
+ROOTED
+
+A submodule can't be referenced as aTypeitself unless it has an alias namedroot,
+the waystringis both a keyword and the prefix ofstring.email:
+
+copied
+
+const
+                  
+
+const userModule: Module<{    root: {        name: string;    };    Admin: {        name: string;        isAdmin: true;    };    Saiyan: {        name: string;        powerLevel: number;    };}>
+userModule=type.module({root:{name:"string"},// subaliases can reference root like any other aliasAdmin:{"...":"root",isAdmin:"true"},Saiyan:{"...":"root",powerLevel:"number>9000"}})const
+                  
+
+const types: Module<{    User: Submodule<{        root: {            name: string;        };        Admin: {            name: string;            isAdmin: true;        };        Saiyan: {            name: string;            powerLevel: number;        };    }>;    Group: {        name: string;    }[];    ElevatedUser: {        name: string;        isAdmin: true;    } | {        name: string;        powerLevel: number;    };}>
+types=type.module({User:
+                  
+
+const userModule: Module<{    root: {        name: string;    };    Admin: {        name: string;        isAdmin: true;    };    Saiyan: {        name: string;        powerLevel: number;    };}>
+userModule,// User refers to the root aliasGroup:"User[]",// or prefixes its subaliasesElevatedUser:"User.Admin|User.Saiyan"})
+
+
+THUNKS
+
+A common mistake is wrapping a scoped definition intype:
+
+copied
+
+
+const
+                  
+
+const $: Scope<{    Id: string;    User: {        name: string;        id: never;    };}>
+$=scope({Id:"string",User:type({name:"string",id:"Id"
+        
+
+TypeScript: 'Id' is unresolvable​
+})})
+
+
+Idexists in the scope, buttypeonly knows built-in keywords. Here the wrapper is
+redundant, so remove it:
+
+copied
+
+const
+                  
+
+const $: Scope<{    Id: string;    User: {        name: string;        id: string;    };}>
+$=scope({Id:"string",User:{name:"string",id:"Id"}})
+
+To use fluent methods like.pipeor.atLeastLengthon a scoped definition, define it
+as a thunk: a function that calls thetypemethod of the scope you're defining.
+
+copied
+
+const
+                  
+
+const $: Scope<{    Id: string;    Ids: string[];}>
+$=scope({Id:"string",Ids:()=>
+                  
+
+const $: Scope<{    Id: string;    Ids: string[];}>
+$.type("Id").array().atLeastLength(1,"Add an ID")})const
+                  
+
+const types: Module<{    Id: string;    Ids: string[];}>
+types=
+                  
+
+const $: Scope<{    Id: string;    Ids: string[];}>
+$.export()// ArkErrors: Add an ID
+                  
+
+const types: Module<{    Id: string;    Ids: string[];}>
+types.Ids([])
+
+A thunk can't pass a callback that receives the data, like.narrow's, to a Type
+that references the alias the thunk defines. TypeScript would read the
+callback's parameter from that alias, which is still being inferred from the
+thunk, and reports the thunk as implicitlyany. Write the narrow as a tuple
+expression instead:
+
+copied
+
+const
+                  
+
+const $: Scope<{    File: {        name: string;    };    Directory: {        name: string;        children: ({            name: string;        } | ...)[];    };}>
+$=scope({File:{name:"string"},Directory:{name:"string",children: ["(File|Directory)[]",":",(children,ctx)=>newSet(children.map(c=>c.name)).size===children.length||ctx.mustBe("uniquely named")]}})
+
+
+AMBIENT
+
+Every scope resolves ArkType's built-in keywords as an ambient fallback. To
+restrict a scope's vocabulary or build a DSL without global keywords,
+passambientin the scope's config.
+
+Pass{ ambient: {} }to start from a clean slate — literals, operators, structures
+and local aliases still work, while built-in keywords become unresolvable:
+
+copied
+
+
+const
+                  
+
+const $: Scope<{    Status: "draft" | "published";    Entry: {        status: "draft" | "published";        tags: ("draft" | "published")[];    };    readonly " ambient": {};}>
+$=scope({Status:"'draft'|'published'",Entry:{status:"Status",tags:"Status[]"}},{ambient:{}})const
+                  
+
+const Bad: Type<never, {    Status: "draft" | "published";    Entry: {        status: "draft" | "published";        tags: ("draft" | "published")[];    };    readonly " ambient": {};}>
+Bad=
+                  
+
+const $: Scope<{    Status: "draft" | "published";    Entry: {        status: "draft" | "published";        tags: ("draft" | "published")[];    };    readonly " ambient": {};}>
+$.type("string")
+        
+
+TypeScript: 'string' is unresolvable​
+
+
+To allow a subset of built-in keywords or your own fallback vocabulary, pass
+aModule(such asark.export(...)or another scope's.export()), or a plain record
+ofTypes,Generics andModules:
+
+copied
+
+import { ark, generic, scope, type } from "arktype"constconst Id: Type<string>Id = type("string.uuid")constconst List: Generic<[["t", unknown]], "t[]", {}>List = generic("t")("t[]")const
+                  
+
+const $: Scope<{    id: string;    User: {        id: string;        email: string;        tags: string[];    };    readonly " ambient": {        string: Submodule<string$ & {            " arkInferred": string;        }>;        Id: string;        List: GenericAst<[["t", unknown]], "t[]", {}, {}>;    };}>
+$=scope({// local aliases can shadow ambient entriesid:"Id",User:{id:"id",email:"string.email",tags:"List<string>"}},{ambient:{...ark.export("string"),Id,List}})const
+                  
+
+const types: BoundModule<{    id: string;    User: {        id: string;        email: string;        tags: string[];    };}, {    id: string;    User: {        id: string;        email: string;        tags: string[];    };    readonly " ambient": {        string: Submodule<string$ & {            " arkInferred": string;        }>;        Id: string;        List: GenericAst<[["t", unknown]], "t[]", {}, {}>;    };}>
+types=
+                  
+
+const $: Scope<{    id: string;    User: {        id: string;        email: string;        tags: string[];    };    readonly " ambient": {        string: Submodule<string$ & {            " arkInferred": string;        }>;        Id: string;        List: GenericAst<[["t", unknown]], "t[]", {}, {}>;    };}>
+$.export()// ambient entries are private to the scope, not re-exportedObject.keys(
+                  
+
+const types: BoundModule<{    id: string;    User: {        id: string;        email: string;        tags: string[];    };}, {    id: string;    User: {        id: string;        email: string;        tags: string[];    };    readonly " ambient": {        string: Submodule<string$ & {            " arkInferred": string;        }>;        Id: string;        List: GenericAst<[["t", unknown]], "t[]", {}, {}>;    };}>
+types)// ["id", "User"]
+
+ * Works with bothscope(def, { ambient })andtype.module(def, { ambient }).
+ * Ambient entries are not re-exported by.export()and can be shadowed by local
+   aliases (including#privatealiases).
+ * Types created or exported from a scope keep its ambient on chained methods
+   like.and(...)and.or(...). Spreading an isolated.export()into a default scope
+   leaves the outer scope's ambient unchanged.
+ * A scope with customambientomits ArkType's default keyword attachments
+   ($.type.string,$.type.number, etc.) and exposes its ambient entries
+   on$.type.keywords.
+ * To restrict ArkType's default keywords across a whole program at the type
+   level without passingambientto each scope, seeDefault scope
+   [./arktype-configuration.txt].
+
+
+CONFIGURATION
+
+scopetakes a config as its second argument. It applies to everyTypeparsed in the
+scope:
+
+copied
+
+const
+                  
+
+const $: Scope<{    Even: number;}>
+$=scope({Even:"number%2"},{divisor:{message:"Enteranevennumber"}})// ArkErrors: Enter an even number
+                  
+
+const $: Scope<{    Even: number;}>
+$.export().Even(3)
+
+It accepts the same options asglobal configuration
+[./arktype-configuration.txt], except these, which can only be configured
+globally:onUndeclaredKey,numberAllowsNaN,numberAllowsInfinity,dateAllowsInvalid,keywordsandlocale.ambient
+[./arktype-scopes.txt]is scope-only.
+
+PreviousCodecs [./arktype-codecs.txt]NextGenerics [./arktype-generics.txt]
+Edit this page on GitHub
+[https://github.com/arktypeio/arktype/edit/main/ark/docs/content/docs/(arktype)/scopes/index.mdx]View
+as Markdown [https://arktype.io/docs/scopes.md]UpdatedDec 3, 2026

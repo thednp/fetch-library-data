@@ -1,0 +1,232 @@
+ComposerIntroduction
+Copy
+
+
+PRISMA COMPOSER
+
+A TypeScript framework for defining applications composed of multiple services
+and resources, and deploying them to Prisma Compute and Prisma Postgres.
+
+With Prisma Composer, you describe your whole application in TypeScript: each
+service, plus whatever it depends on, such as other services,Prisma Postgres
+[./prisma-postgres.txt]databases, scheduled jobs, object storage, and secrets.
+One deploy command then provisions the services onPrisma Compute
+[./prisma-compute.txt], the databases on Prisma Postgres, and the authenticated
+connections between them.
+
+The Prisma CLI'sdeploycommand, the GitHub deploy action, and the Deploy Button
+all deploy a Composer module. You do not need Composer to deploy to Prisma
+Compute through theREST API [./prisma-rest-api.txt], though: it creates a
+deployment for a service and returns an upload URL for your built artifact, and
+tools such asAlchemy [https://www.prisma.io/docs/compute/alchemy]deploy that
+way. SeeDeployments [https://www.prisma.io/docs/compute/deployments]for every
+path.
+
+Composer ships inside thePrisma CLI [https://www.prisma.io/docs/cli/deploy]as
+the root-leveldevanddeploycommands: run them withnpx prisma devandnpx prisma
+deploy.
+
+
+WHAT A COMPOSER APPLICATION IS [./prisma-composer.txt]
+
+A Composer application is a tree of services and resources. Each service
+declares the resources it needs, such as a database. Services call each other
+through typed contracts. Step through how the pieces relate:
+
+
+A Prisma App: services, contracts, and resourcesStep1of3
+
+An application is one or more services. Each service is a process that Composer
+builds a declaration for: what it is called, how it is built, and what it
+depends on.
+1. Services2. Contracts connect services3. Resources attach to services
+
+
+A MINIMAL EXAMPLE [./prisma-composer.txt]
+
+You declare a service as data instead of writing deployment scripts. The
+declaration below says thestorefrontservice calls thecatalogservice's API and is
+built as a Next.js app:
+
+
+src/storefront/service.ts
+
+
+import nextjs from '@prisma/composer/nextjs';import { rpc } from '@prisma/composer/service-rpc';import { compute } from '@prisma/composer-prisma-cloud';import { catalogContract } from '../catalog/contract.ts';export default compute({  name: 'storefront',  deps: { catalog: rpc(catalogContract) },  build: nextjs({ module: import.meta.url, appDir: '..' }),});
+
+At runtime, the service receives a typed client for each declared dependency
+fromservice.load(). The contract determines which methods that client exposes
+and their TypeScript types, and calling one is an ordinary async function call:
+
+
+src/storefront/data.ts
+
+
+import service from './service.ts';const { catalog } = service.load();const { products } = await catalog.listProducts({});
+
+The root module, built withappRoot(), is the app itself. It ties the application
+together, wiring each declared dependency to the service or resource that
+provides it:
+
+
+module.ts
+
+
+import { appRoot } from '@prisma/composer';import catalogModule from './src/catalog/module.ts';import ordersModule from './src/orders/module.ts';import storefrontService from './src/storefront/service.ts';export default appRoot('store', ({ provision }) => {  const catalog = provision(catalogModule);  const orders = provision(ordersModule, { deps: { catalog: catalog.rpc } });  provision(storefrontService, { deps: { catalog: catalog.rpc, orders: orders.rpc } });});
+
+TypeScript checks the wiring: a dependency bound to a producer with a different
+contract, a missing RPC handler, or a config value of the wrong shape is a
+compile error, not a failed deploy.
+
+
+FROM DECLARATION TO DEPLOYMENT [./prisma-composer.txt]
+
+npx prisma deployloads the root module, compares it with the deploy state stored
+for that environment, and creates or updates the services on Prisma Compute and
+the databases on Prisma Postgres. Re-running a deploy applies only the
+difference:
+
+
+From declarations to running servicesStep1of3
+
+Each service is declared as data: its name, its dependencies, and how it is
+built. The root module provisions the services and wires each dependency to the
+service or resource that provides it.
+1. Declare2. Deploy3. Run
+
+
+CORE CONCEPTS [./prisma-composer.txt]
+
+ * App: the complete deployable application, defined by the root module.
+   Deployed as one Prismaproject [./prisma-compute.txt].
+ * Service: a running application component, declared withcompute(). Deployed as
+   one Prisma Compute service.
+ * Resource: something a service depends on that is not a service: a Prisma
+   Postgres database, a bucket, or a secret.
+ * Contract: the typed interface through which services communicate, written
+   asStandard Schema [https://standardschema.dev]definitions.
+ * Module: a reusable unit that provisions services and resources behind a typed
+   boundary, such as a service packaged with its own database.
+
+Core concepts [https://www.prisma.io/docs/composer/core-concepts]explains each
+one, andApps and Modules
+[https://www.prisma.io/docs/composer/apps-and-modules]shows how they fit
+together.
+
+
+DESIGN PRINCIPLES [./prisma-composer.txt]
+
+Two choices shape the rest of the framework. First, application code does not
+readprocess.envor hardcode URLs. Dependencies arrive typed
+throughservice.load(), so production, a staging environment, and a test all run
+the same code with different injected values. Second, Composer does not bundle
+or transform your code. You build with your own bundler, and the deploy
+assembles what you built.
+
+
+GET STARTED [./prisma-composer.txt]
+
+
+GETTING STARTED
+
+Build and run a two-service application locally, then deploy it.
+
+[https://www.prisma.io/docs/composer/getting-started]
+
+
+
+PORT AN EXISTING APP
+
+Keep your server code and add the declarations around it.
+
+[https://www.prisma.io/docs/composer/porting-an-app]
+
+
+USE COMPOSER WITH AN AI CODING AGENT [./prisma-composer.txt]
+
+Composer's declaration-based API works well with coding agents because mistakes
+fail the TypeScript compile instead of a deploy. The Composer skill ships inside
+the@prisma/composerpackage, so it always matches the version you installed.
+Before your agent writes Composer code, install it:
+
+
+npm
+
+pnpm
+
+yarn
+
+bun
+
+npx prisma skills sync
+
+
+
+
+
+Theprisma-composer-core-conceptsskill documents the full authoring API, the CLI
+commands, and the first-party Modules for scheduled jobs, object storage, and
+event streams. It is one of severalPrisma agent skills
+[https://www.prisma.io/docs/ai/tools/skills]. Review the generated declarations
+like any other TypeScript:npx tsc --noEmitchecks the wiring before you deploy.
+
+
+PAGES IN THIS SECTION [./prisma-composer.txt]
+
+Start here:
+
+ * Getting started [https://www.prisma.io/docs/composer/getting-started]: build
+   a two-service app from an empty directory and run it locally.
+ * Core concepts [https://www.prisma.io/docs/composer/core-concepts]: services,
+   resources, Modules, contracts, environments, and how a deploy works.
+ * Porting an existing app [https://www.prisma.io/docs/composer/porting-an-app]:
+   keep your server code and declare the app around it.
+
+How an app is put together:
+
+ * Apps and Modules [https://www.prisma.io/docs/composer/apps-and-modules]:
+   howprovision()wires services and resources into an app, and how to package
+   them as a reusable Module.
+ * Services and contracts
+   [https://www.prisma.io/docs/composer/services-and-contracts]: define a
+   service's API as a typed contract and call it from other services.
+ * Service input [https://www.prisma.io/docs/composer/service-input]: a
+   service's configuration and secrets, declared as one schema.
+ * Databases [https://www.prisma.io/docs/composer/databases]: give a service a
+   Postgres database, with a complete HTTP API example and how migrations are
+   applied.
+ * Object storage [https://www.prisma.io/docs/composer/object-storage]: give a
+   service a plain S3-compatible bucket and use it with any S3 client.
+ * Building blocks [https://www.prisma.io/docs/composer/building-blocks]:
+   ready-made Modules for scheduled jobs, an S3-compatible blob store that runs
+   as its own service on its own Postgres database, with credentials minted for
+   you, and event streams.
+
+Running and shipping it:
+
+ * Local development [https://www.prisma.io/docs/composer/local-development]:
+   run the whole app on your machine withprisma dev.
+ * Testing [https://www.prisma.io/docs/composer/testing]: unit tests
+   withmockServiceand integration tests withbootstrapService.
+ * Deploying [https://www.prisma.io/docs/composer/deploying]: deploy to
+   production or another environment, run deploys in CI, and tear environments
+   down.
+
+Reference:
+
+ * API reference [https://www.prisma.io/docs/composer/api-reference]: every
+   option ofcompute(),rawPostgres(),postgres(), anddataContract().
+ * Limitations [https://www.prisma.io/docs/composer/limitations]: what Composer
+   does not do yet.
+
+Thedeploy [https://www.prisma.io/docs/cli/deploy]anddev
+[https://www.prisma.io/docs/cli/dev]pages of the CLI reference list every flag
+of the two commands.
+
+Core conceptsThe ideas every Composer declaration and command builds on:
+services, resources, Modules, ports, contracts, environments, and the deploy
+model. [https://www.prisma.io/docs/composer/core-concepts]
+Edit this page on GitHub
+[https://github.com/prisma/docs/edit/main/apps/docs/content/docs/composer/index.mdx]
+
+Updated

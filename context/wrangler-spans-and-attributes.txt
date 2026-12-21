@@ -1,0 +1,820 @@
+1. Home [./wrangler-index.txt]
+ 2. /Workers [./wrangler-workers.txt]
+ 3. / …
+    Observability [./wrangler-observability.txt]
+ 4. /Traces [./wrangler-traces.txt]
+ 5. /Spans and attributes
+
+
+SPANS AND ATTRIBUTES
+
+Last updatedOct 16, 2026Copy as MarkdownView as Markdown [index.md]Agent setup
+[./wrangler-agent-setup.txt]
+OverviewCurrently supported spans and attributesAttributes available on all
+spansAttributes available on all root spansWarning attributesRuntime
+APIHandlersRPCD1Browser RunWorkers KVR2Durable Object APIDurable Object Storage
+SQL APIDurable Object Storage KV APIDurable Object Storage Alarms
+APIImagesimages_outputimages_infoEmailQueuesRate limiting
+
+
+Cloudflare Workers provides automatic tracing instrumentationout of the box- no
+code changes or SDK are required.
+
+
+CURRENTLY SUPPORTED SPANS AND ATTRIBUTES
+
+./wrangler-spans-and-attributes.txt
+
+
+ATTRIBUTES AVAILABLE ON ALL SPANS
+
+./wrangler-spans-and-attributes.txt
+ * cloud.provider- Always set tocloudflare
+ * cloud.platform- Always set tocloudflare.workers
+ * faas.name- The name of your Worker
+ * faas.invocation_id- A unique identifier for this specific Worker invocation
+ * faas.version- The deployed version tag of your Worker
+ * faas.invoked_region- The region where the Worker was invoked
+ * service.name- The name of your Worker
+ * cloudflare.colo- The three-letter IATA airport code of the Cloudflare data
+   center that processed the request (e.g.,SFO,LHR)
+ * cloudflare.script_name- The name of your Worker
+ * cloudflare.script_tags- Tags associated with your Worker deployment
+ * cloudflare.script_version.id- The version identifier of your deployed Worker
+ * cloudflare.durable_object.id- The Durable Object instance ID, set on root and
+   child spans for Durable Object invocations
+ * cloudflare.invocation.sequence.number- A counter added to every emitted span
+   and log that can be used to distinguish which was emitted first when the
+   timestamps are the same
+ * telemetry.sdk.language- The programming language used, set tojavascript
+ * telemetry.sdk.name- The telemetry SDK name, set tocloudflare
+
+--------------------------------------------------------------------------------
+
+
+ATTRIBUTES AVAILABLE ON ALL ROOT SPANS
+
+./wrangler-spans-and-attributes.txt
+ * faas.trigger- The trigger that your Worker was invoked by
+   (e.g.,http,cron,queue,email)
+ * cloudflare.ray_id- Aunique identifier
+   [https://developers.cloudflare.com/fundamentals/reference/cloudflare-ray-id/]for
+   every request that goes through Cloudflare
+ * cloudflare.handler_type- The type of handler that processed the request
+   (e.g.,fetch,scheduled,queue,email,alarm)
+ * cloudflare.entrypoint- The entrypoint that was invoked in your Worker (e.g.
+   the name of your Durable Object)
+ * cloudflare.execution_model- The execution model of the Worker
+   (e.g.,stateless,statefulfor Durable Objects)
+ * cloudflare.outcome- The outcome of the Worker invocation
+   (e.g.,ok,exception,exceededCpu,exceededMemory)
+ * cloudflare.cpu_time_ms- The CPU time used by the Worker invocation, in
+   milliseconds
+ * cloudflare.wall_time_ms- The wall time used by the Worker invocation, in
+   milliseconds
+
+--------------------------------------------------------------------------------
+
+
+WARNING ATTRIBUTES
+
+./wrangler-spans-and-attributes.txt
+
+Workers tracing may attach warning attributes to a span when a non-fatal error
+condition is encountered while recording telemetry for that span. These are
+diagnostic indicators about the span's telemetry state (for example, a span that
+was never closed). When present, both attributes are set together.
+
+ * cloudflare.warning.type- A closed-set identifier indicating the type of
+   warning condition encountered. SeeWarning types
+   [./wrangler-spans-and-attributes.txt]for the set of defined values.
+ * cloudflare.warning.message- A free-form, human-readable explanation of the
+   warning condition.
+
+WARNING TYPES
+
+./wrangler-spans-and-attributes.txt
+
+The following values are defined forcloudflare.warning.type:
+
+ * span_not_ended- The span was still open when its parent invocation span
+   closed. Workers tracing force-closes the span and attaches this warning.
+
+--------------------------------------------------------------------------------
+
+
+RUNTIME API [./wrangler-runtime-apis.txt]
+
+./wrangler-spans-and-attributes.txt
+
+FETCH [./wrangler-fetch-2.txt]
+
+./wrangler-spans-and-attributes.txt
+ * network.protocol.name
+ * network.protocol.version
+ * url.full
+ * url.scheme
+ * url.path
+ * url.query
+ * server.port
+ * server.address
+ * user_agent.original
+ * http.request.method
+ * http.request.header.content-type
+ * http.request.header.content-length
+ * http.request.header.accept
+ * http.request.header.accept-encoding
+ * http.request.body.size
+ * http.response.status_code
+ * http.response.body.size
+
+CACHE_PUT [./wrangler-cache.txt]
+
+./wrangler-spans-and-attributes.txt
+ * cache.request.url
+ * cache.request.method
+ * cache.request.payload.status_code
+ * cache.request.payload.header.cache_control
+ * cache.request.payload.header.cache_tag
+ * cache.request.payload.header.etag
+ * cache.request.payload.header.expires
+ * cache.request.payload.header.last_modified
+ * cache.request.payload.size
+ * cache.response.success
+
+CACHE_MATCH [./wrangler-cache.txt]
+
+./wrangler-spans-and-attributes.txt
+ * cache.request.ignore_method
+ * cache.request.url
+ * cache.request.method
+ * cache.request.header.range
+ * cache.request.header.if_modified_since
+ * cache.request.header.if_none_match
+ * cache.response.status_code
+ * cache.response.body.size
+ * cache.response.cache_status
+ * cache.response.success
+
+CACHE_DELETE [./wrangler-cache.txt]
+
+./wrangler-spans-and-attributes.txt
+ * cache.request.ignore_method
+ * cache.request.url
+ * cache.request.method
+ * cache.response.status_code
+ * cache.response.success
+
+--------------------------------------------------------------------------------
+
+
+HANDLERS [./wrangler-handlers.txt]
+
+./wrangler-spans-and-attributes.txt
+
+FETCH HANDLER [./wrangler-fetch-2.txt]
+
+./wrangler-spans-and-attributes.txt
+ * cloudflare.verified_bot_category
+ * cloudflare.asn
+ * cloudflare.response.time_to_first_byte_ms
+ * geo.timezone
+ * geo.continent.code
+ * geo.country.code
+ * geo.locality.name
+ * geo.locality.region
+ * user_agent.original
+ * user_agent.os.name
+ * user_agent.os.version
+ * user_agent.browser.name
+ * user_agent.browser.major_version
+ * user_agent.browser.version
+ * user_agent.engine.name
+ * user_agent.engine.version
+ * user_agent.device.type
+ * user_agent.device.vendor
+ * user_agent.device.model
+ * http.request.method
+ * http.request.header.accept
+ * http.request.header.accept-encoding
+ * http.request.header.accept-language
+ * url.full
+ * url.path
+ * network.protocol.name
+
+SCHEDULED HANDLER [./wrangler-scheduled.txt]
+
+./wrangler-spans-and-attributes.txt
+ * faas.cron
+ * cloudflare.scheduled_time
+
+QUEUEHANDLER
+[https://developers.cloudflare.com/workers/runtime-apis/handlers/queue/]
+
+./wrangler-spans-and-attributes.txt
+ * cloudflare.queue.name
+ * cloudflare.queue.batch_size
+
+RPC HANDLER [./wrangler-rpc.txt]
+
+./wrangler-spans-and-attributes.txt
+ * jsrpc.method
+
+EMAIL HANDLER [./wrangler-email-handler.txt]
+
+./wrangler-spans-and-attributes.txt
+ * cloudflare.email.from
+ * cloudflare.email.to
+ * cloudflare.email.size
+
+TAIL HANDLER [./wrangler-tail.txt]
+
+./wrangler-spans-and-attributes.txt
+ * cloudflare.trace.count
+
+ALARM HANDLER [./wrangler-alarms.txt]
+
+./wrangler-spans-and-attributes.txt
+ * cloudflare.scheduled_time
+
+--------------------------------------------------------------------------------
+
+
+RPC [./wrangler-rpc.txt]
+
+./wrangler-spans-and-attributes.txt
+
+Workers tracing emits these spans for RPC calls between Workers and from Workers
+to Durable Objects.
+
+RPC SESSION
+
+./wrangler-spans-and-attributes.txt
+
+A caller-side span that covers the lifetime of an RPC session. Calls that reuse
+the session appear under this span.
+
+This span has no additional RPC-specific attributes.
+
+RPC INVOCATION
+
+./wrangler-spans-and-attributes.txt
+
+A callee-side span that covers an RPC invocation in the target Worker or Durable
+Object.
+
+RPC CALL
+
+./wrangler-spans-and-attributes.txt
+
+A caller-side or callee-side span for an individual method call or property
+access.
+
+Caller-side and callee-side spans use the execution color of the Worker or
+Durable Object where they run. The color change marks the execution boundary.
+
+ * jsrpc.method- The method name or property path
+ * jsrpc.operation- The operation type:callorgetProperty
+ * jsrpc.target_kind- The type of RPC target
+ * jsrpc.caller_span_id- On callee-side spans, the corresponding
+   caller-sidejsRpcCallspan ID
+
+--------------------------------------------------------------------------------
+
+
+D1 [./wrangler-d1.txt]
+
+./wrangler-spans-and-attributes.txt
+
+ATTRIBUTES AVAILABLE ON ALL D1 SPANS
+
+./wrangler-spans-and-attributes.txt
+ * db.system.name
+ * db.operation.name
+ * db.query.text
+ * cloudflare.binding.type
+ * cloudflare.d1.response.size_after
+ * cloudflare.d1.response.rows_read
+ * cloudflare.d1.response.rows_written
+ * cloudflare.d1.response.last_row_id
+ * cloudflare.d1.response.changed_db
+ * cloudflare.d1.response.changes
+ * cloudflare.d1.response.served_by_region
+ * cloudflare.d1.response.served_by_primary
+ * cloudflare.d1.response.sql_duration_ms
+ * cloudflare.d1.response.total_attempts
+
+D1_BATCH [https://developers.cloudflare.com/d1/worker-api/d1-database/#batch]
+
+./wrangler-spans-and-attributes.txt
+ * db.operation.batch.size
+ * cloudflare.d1.query.bookmark
+ * cloudflare.d1.response.bookmark
+
+D1_EXEC [https://developers.cloudflare.com/d1/worker-api/d1-database/#exec]
+
+./wrangler-spans-and-attributes.txt
+
+D1_FIRST
+[https://developers.cloudflare.com/d1/worker-api/prepared-statements/#first]
+
+./wrangler-spans-and-attributes.txt
+ * cloudflare.d1.query.bookmark
+ * cloudflare.d1.response.bookmark
+
+D1_RUN
+[https://developers.cloudflare.com/d1/worker-api/prepared-statements/#run]
+
+./wrangler-spans-and-attributes.txt
+ * cloudflare.d1.query.bookmark
+ * cloudflare.d1.response.bookmark
+
+D1_ALL
+[https://developers.cloudflare.com/d1/worker-api/prepared-statements/#run]
+
+./wrangler-spans-and-attributes.txt
+ * cloudflare.d1.query.bookmark
+ * cloudflare.d1.response.bookmark
+
+D1_RAW
+[https://developers.cloudflare.com/d1/worker-api/prepared-statements/#raw]
+
+./wrangler-spans-and-attributes.txt
+ * cloudflare.d1.query.bookmark
+ * cloudflare.d1.response.bookmark
+
+--------------------------------------------------------------------------------
+
+
+BROWSER RUN [./wrangler-browser-run.txt]
+
+./wrangler-spans-and-attributes.txt
+
+BROWSER_RENDERING_FETCH
+
+./wrangler-spans-and-attributes.txt
+
+--------------------------------------------------------------------------------
+
+
+WORKERS KV [https://developers.cloudflare.com/kv/]
+
+./wrangler-spans-and-attributes.txt
+
+ATTRIBUTES AVAILABLE ON ALL KV SPANS
+
+./wrangler-spans-and-attributes.txt
+ * db.system.name
+ * db.operation.name
+ * cloudflare.binding.name
+ * cloudflare.binding.type
+
+KV_GET
+[https://developers.cloudflare.com/kv/api/read-key-value-pairs/#get-method]
+
+./wrangler-spans-and-attributes.txt
+ * cloudflare.kv.query.keys
+ * cloudflare.kv.query.keys.count
+ * cloudflare.kv.query.type
+ * cloudflare.kv.query.cache_ttl
+ * cloudflare.kv.response.size
+ * cloudflare.kv.response.returned_rows
+ * cloudflare.kv.response.metadata
+ * cloudflare.kv.response.cache_status
+
+KV_GETWITHMETADATA
+[https://developers.cloudflare.com/kv/api/read-key-value-pairs/#getwithmetadata-method]
+
+./wrangler-spans-and-attributes.txt
+ * cloudflare.kv.query.keys
+ * cloudflare.kv.query.keys.count
+ * cloudflare.kv.query.type
+ * cloudflare.kv.query.cache_ttl
+ * cloudflare.kv.response.size
+ * cloudflare.kv.response.returned_rows
+ * cloudflare.kv.response.metadata
+ * cloudflare.kv.response.cache_status
+
+KV_PUT
+[https://developers.cloudflare.com/kv/api/write-key-value-pairs/#put-method]
+
+./wrangler-spans-and-attributes.txt
+ * cloudflare.kv.query.keys
+ * cloudflare.kv.query.keys.count
+ * cloudflare.kv.query.value_type
+ * cloudflare.kv.query.expiration
+ * cloudflare.kv.query.expiration_ttl
+ * cloudflare.kv.query.metadata
+ * cloudflare.kv.query.payload.size
+
+KV_DELETE
+[https://developers.cloudflare.com/kv/api/delete-key-value-pairs/#delete-method]
+
+./wrangler-spans-and-attributes.txt
+ * cloudflare.kv.query.keys
+ * cloudflare.kv.query.keys.colunt
+
+KV_LIST [https://developers.cloudflare.com/kv/api/list-keys/#list-method]
+
+./wrangler-spans-and-attributes.txt
+ * cloudflare.kv.query.prefix
+ * cloudflare.kv.query.limit
+ * cloudflare.kv.query.cursor
+ * cloudflare.kv.response.size
+ * cloudflare.kv.response.returned_rows
+ * cloudflare.kv.response.list_complete
+ * cloudflare.kv.response.cursor
+ * cloudflare.kv.response.cache_status
+ * cloudflare.kv.response.expiration
+
+--------------------------------------------------------------------------------
+
+
+R2 [https://developers.cloudflare.com/r2/]
+
+./wrangler-spans-and-attributes.txt
+
+ATTRIBUTES AVAILABLE ON ALL R2 SPANS
+
+./wrangler-spans-and-attributes.txt
+ * cloudflare.binding.type
+ * cloudflare.binding.name
+ * cloudflare.r2.bucket
+ * cloudflare.r2.operation
+ * cloudflare.r2.response.success
+ * cloudflare.r2.error.message
+ * cloudflare.r2.error.code
+
+R2_HEAD [./wrangler-workers-api-reference.txt]
+
+./wrangler-spans-and-attributes.txt
+ * cloudflare.r2.request.key
+ * cloudflare.r2.response.etag
+ * cloudflare.r2.response.size
+ * cloudflare.r2.response.uploaded
+ * cloudflare.r2.response.checksum.value
+ * cloudflare.r2.response.checksum.type
+ * cloudflare.r2.response.storage_class
+ * cloudflare.r2.response.ssec_key
+ * cloudflare.r2.response.content_type
+ * cloudflare.r2.response.content_encoding
+ * cloudflare.r2.response.content_disposition
+ * cloudflare.r2.response.content_language
+ * cloudflare.r2.response.cache_control
+ * cloudflare.r2.response.cache_expiry
+ * cloudflare.r2.response.custom_metadata
+
+R2_GET [./wrangler-workers-api-reference.txt]
+
+./wrangler-spans-and-attributes.txt
+ * cloudflare.r2.request.key
+ * cloudflare.r2.request.range.offset
+ * cloudflare.r2.request.range.length
+ * cloudflare.r2.request.range.suffix
+ * cloudflare.r2.request.range
+ * cloudflare.r2.request.ssec_key
+ * cloudflare.r2.request.only_if.etag_matches
+ * cloudflare.r2.request.only_if.etag_does_not_match
+ * cloudflare.r2.request.only_if.uploaded_before
+ * cloudflare.r2.request.only_if.uploaded_after
+ * cloudflare.r2.response.etag
+ * cloudflare.r2.response.size
+ * cloudflare.r2.response.uploaded
+ * cloudflare.r2.response.checksum.value
+ * cloudflare.r2.response.checksum.type
+ * cloudflare.r2.response.storage_class
+ * cloudflare.r2.response.ssec_key
+ * cloudflare.r2.response.content_type
+ * cloudflare.r2.response.content_encoding
+ * cloudflare.r2.response.content_disposition
+ * cloudflare.r2.response.content_language
+ * cloudflare.r2.response.cache_control
+ * cloudflare.r2.response.cache_expiry
+ * cloudflare.r2.response.custom_metadata
+
+R2_PUT [./wrangler-workers-api-reference.txt]
+
+./wrangler-spans-and-attributes.txt
+ * cloudflare.r2.request.key
+ * cloudflare.r2.request.size
+ * cloudflare.r2.request.checksum.type
+ * cloudflare.r2.request.checksum.value
+ * cloudflare.r2.request.custom_metadata
+ * cloudflare.r2.request.http_metadata.content_type
+ * cloudflare.r2.request.http_metadata.content_encoding
+ * cloudflare.r2.request.http_metadata.content_disposition
+ * cloudflare.r2.request.http_metadata.content_language
+ * cloudflare.r2.request.http_metadata.cache_control
+ * cloudflare.r2.request.http_metadata.cache_expiry
+ * cloudflare.r2.request.storage_class
+ * cloudflare.r2.request.ssec_key
+ * cloudflare.r2.request.only_if.etag_matches
+ * cloudflare.r2.request.only_if.etag_does_not_match
+ * cloudflare.r2.request.only_if.uploaded_before
+ * cloudflare.r2.request.only_if.uploaded_after
+ * cloudflare.r2.response.etag
+ * cloudflare.r2.response.size
+ * cloudflare.r2.response.uploaded
+ * cloudflare.r2.response.checksum.value
+ * cloudflare.r2.response.checksum.type
+ * cloudflare.r2.response.storage_class
+ * cloudflare.r2.response.ssec_key
+ * cloudflare.r2.response.content_type
+ * cloudflare.r2.response.content_encoding
+ * cloudflare.r2.response.content_disposition
+ * cloudflare.r2.response.content_language
+ * cloudflare.r2.response.cache_control
+ * cloudflare.r2.response.cache_expiry
+ * cloudflare.r2.response.custom_metadata
+
+R2_LIST [./wrangler-workers-api-reference.txt]
+
+./wrangler-spans-and-attributes.txt
+ * cloudflare.r2.request.limit
+ * cloudflare.r2.request.prefix
+ * cloudflare.r2.request.cursor
+ * cloudflare.r2.request.delimiter
+ * cloudflare.r2.request.start_after
+ * cloudflare.r2.request.include.http_metadata
+ * cloudflare.r2.request.include.custom_metadata
+ * cloudflare.r2.response.returned_objects
+ * cloudflare.r2.response.delimited_prefixes
+ * cloudflare.r2.response.truncated
+ * cloudflare.r2.response.cursor
+
+R2_DELETE [./wrangler-workers-api-reference.txt]
+
+./wrangler-spans-and-attributes.txt
+ * cloudflare.r2.request.keys
+
+R2_CREATEMULTIPARTUPLOAD [./wrangler-workers-api-reference.txt]
+
+./wrangler-spans-and-attributes.txt
+ * cloudflare.r2.request.key
+ * cloudflare.r2.request.custom_metadata
+ * cloudflare.r2.request.http_metadata.content_type
+ * cloudflare.r2.request.http_metadata.content_encoding
+ * cloudflare.r2.request.http_metadata.content_disposition
+ * cloudflare.r2.request.http_metadata.content_language
+ * cloudflare.r2.request.http_metadata.cache_control
+ * cloudflare.r2.request.http_metadata.cache_expiry
+ * cloudflare.r2.request.storage_class
+ * cloudflare.r2.request.ssec_key
+ * cloudflare.r2.response.upload_id
+
+R2_UPLOADPART
+[https://developers.cloudflare.com/r2/api/workers/workers-multipart-usage/]
+
+./wrangler-spans-and-attributes.txt
+ * cloudflare.r2.request.key
+ * cloudflare.r2.request.upload_id
+ * cloudflare.r2.request.part_number
+ * cloudflare.r2.request.ssec_key
+ * cloudflare.r2.request.size
+ * cloudflare.r2.response.etag
+
+R2_ABORTMULTIPARTUPLOAD
+[https://developers.cloudflare.com/r2/api/workers/workers-multipart-usage/]
+
+./wrangler-spans-and-attributes.txt
+ * cloudflare.r2.request.key
+ * cloudflare.r2.request.upload_id
+
+R2_COMPLETEMULTIPARTUPLOAD
+[https://developers.cloudflare.com/r2/api/workers/workers-multipart-usage/]
+
+./wrangler-spans-and-attributes.txt
+ * cloudflare.r2.request.key
+ * cloudflare.r2.request.upload_id
+ * cloudflare.r2.request.uploaded_parts
+ * cloudflare.r2.response.etag
+ * cloudflare.r2.response.size
+ * cloudflare.r2.response.uploaded
+ * cloudflare.r2.response.checksum.value
+ * cloudflare.r2.response.checksum.type
+ * cloudflare.r2.response.storage_class
+ * cloudflare.r2.response.ssec_key
+ * cloudflare.r2.response.content_type
+ * cloudflare.r2.response.content_encoding
+ * cloudflare.r2.response.content_disposition
+ * cloudflare.r2.response.content_language
+ * cloudflare.r2.response.cache_control
+ * cloudflare.r2.response.cache_expiry
+ * cloudflare.r2.response.custom_metadata
+
+--------------------------------------------------------------------------------
+
+
+DURABLE OBJECT API [https://developers.cloudflare.com/durable-objects/]
+
+./wrangler-spans-and-attributes.txt
+
+DURABLE_OBJECT_SUBREQUEST
+
+./wrangler-spans-and-attributes.txt
+
+--------------------------------------------------------------------------------
+
+
+DURABLE OBJECT STORAGE SQL API
+[https://developers.cloudflare.com/durable-objects/api/sqlite-storage-api]
+
+./wrangler-spans-and-attributes.txt
+
+The SQL API allow you to modify the SQLite database embedded within a Durable
+Object.
+
+DURABLE_OBJECT_STORAGE_EXEC
+[https://developers.cloudflare.com/durable-objects/api/sqlite-storage-api/#exec]
+
+./wrangler-spans-and-attributes.txt
+ * db.system.name
+ * db.operation.name
+ * db.query.text
+ * cloudflare.durable_object.query.bindings
+ * cloudflare.durable_object.response.rows_read
+ * cloudflare.durable_object.response.rows_written
+
+DURABLE_OBJECT_STORAGE_GETDATABASESIZE
+[https://developers.cloudflare.com/durable-objects/api/sqlite-storage-api/#databasesize]
+
+./wrangler-spans-and-attributes.txt
+ * db.operation.name
+ * cloudflare.durable_object.response.db_size
+
+DURABLE_OBJECT_STORAGE_KV_GET
+[https://developers.cloudflare.com/durable-objects/api/sqlite-storage-api/#get]
+
+./wrangler-spans-and-attributes.txt
+ * cloudflare.durable_object.kv.query.keys
+ * cloudflare.durable_object.kv.query.keys.count
+
+DURABLE_OBJECT_STORAGE_KV_PUT
+[https://developers.cloudflare.com/durable-objects/api/sqlite-storage-api/#put]
+
+./wrangler-spans-and-attributes.txt
+ * cloudflare.durable_object.kv.query.keys
+ * cloudflare.durable_object.kv.query.keys.count
+
+DURABLE_OBJECT_STORAGE_KV_DELETE
+[https://developers.cloudflare.com/durable-objects/api/sqlite-storage-api/#delete]
+
+./wrangler-spans-and-attributes.txt
+ * cloudflare.durable_object.kv.query.keys
+ * cloudflare.durable_object.kv.query.keys.count
+ * cloudflare.durable_object.kv.response.deleted_count
+
+DURABLE_OBJECT_STORAGE_KV_LIST
+[https://developers.cloudflare.com/durable-objects/api/sqlite-storage-api/#list]
+
+./wrangler-spans-and-attributes.txt
+ * cloudflare.durable_object.kv.query.start
+ * cloudflare.durable_object.kv.query.startAfter
+ * cloudflare.durable_object.kv.query.end
+ * cloudflare.durable_object.kv.query.prefix
+ * cloudflare.durable_object.kv.query.reverse
+ * cloudflare.durable_object.kv.query.limit
+
+--------------------------------------------------------------------------------
+
+
+DURABLE OBJECT STORAGE KV API
+[https://developers.cloudflare.com/durable-objects/api/legacy-kv-storage-api]
+
+./wrangler-spans-and-attributes.txt
+
+The legacy KV-backed API allows you to modify embedded storage within a Durable
+Object.
+
+DURABLE_OBJECT_STORAGE_GET
+[https://developers.cloudflare.com/durable-objects/api/legacy-kv-storage-api/#do-kv-async-get]
+
+./wrangler-spans-and-attributes.txt
+
+DURABLE_OBJECT_STORAGE_PUT
+[https://developers.cloudflare.com/durable-objects/api/legacy-kv-storage-api/#do-kv-async-put]
+
+./wrangler-spans-and-attributes.txt
+
+DURABLE_OBJECT_STORAGE_DELETE
+[https://developers.cloudflare.com/durable-objects/api/legacy-kv-storage-api/#do-kv-async-delete]
+
+./wrangler-spans-and-attributes.txt
+
+DURABLE_OBJECT_STORAGE_LIST
+[https://developers.cloudflare.com/durable-objects/api/legacy-kv-storage-api/#do-kv-async-list]
+
+./wrangler-spans-and-attributes.txt
+
+DURABLE_OBJECT_STORAGE_DELETEALL
+[https://developers.cloudflare.com/durable-objects/api/legacy-kv-storage-api/#deleteall]
+
+./wrangler-spans-and-attributes.txt
+
+--------------------------------------------------------------------------------
+
+
+DURABLE OBJECT STORAGE ALARMS API [./wrangler-alarms.txt]
+
+./wrangler-spans-and-attributes.txt
+
+DURABLE_OBJECT_ALARMS_GETALARM [./wrangler-alarms.txt]
+
+./wrangler-spans-and-attributes.txt
+
+DURABLE_OBJECT_ALARMS_SETALARM [./wrangler-alarms.txt]
+
+./wrangler-spans-and-attributes.txt
+
+DURABLE_OBJECT_ALARMS_DELETEALARM [./wrangler-alarms.txt]
+
+./wrangler-spans-and-attributes.txt
+
+--------------------------------------------------------------------------------
+
+
+IMAGES [./wrangler-binding-2.txt]
+
+./wrangler-spans-and-attributes.txt
+
+
+IMAGES_OUTPUT [./wrangler-binding-2.txt]
+
+./wrangler-spans-and-attributes.txt
+ * cloudflare.binding.type
+ * cloudflare.images.options.format
+ * cloudflare.images.options.quality
+ * cloudflare.images.options.background
+ * cloudflare.images.options.anim
+ * cloudflare.images.options.transforms
+ * cloudflare.images.error.code
+
+
+IMAGES_INFO [./wrangler-binding-2.txt]
+
+./wrangler-spans-and-attributes.txt
+ * cloudflare.binding.type
+ * cloudflare.images.options.encoding
+ * cloudflare.images.result.format
+ * cloudflare.images.result.file_size
+ * cloudflare.images.result.width
+ * cloudflare.images.result.height
+ * cloudflare.images.error.code
+
+--------------------------------------------------------------------------------
+
+
+EMAIL [https://developers.cloudflare.com/email-service/]
+
+./wrangler-spans-and-attributes.txt
+
+REPLY_EMAIL [./wrangler-email-handler.txt]
+
+./wrangler-spans-and-attributes.txt
+
+FORWARD_EMAIL [./wrangler-email-handler.txt]
+
+./wrangler-spans-and-attributes.txt
+
+SEND_EMAIL
+[https://developers.cloudflare.com/email-service/api/send-emails/workers-api/]
+
+./wrangler-spans-and-attributes.txt
+
+--------------------------------------------------------------------------------
+
+
+QUEUES [https://developers.cloudflare.com/queues/]
+
+./wrangler-spans-and-attributes.txt
+
+QUEUE_SEND [./wrangler-javascript-apis.txt]
+
+./wrangler-spans-and-attributes.txt
+
+QUEUE_SENDBATCH [./wrangler-javascript-apis.txt]
+
+./wrangler-spans-and-attributes.txt
+
+--------------------------------------------------------------------------------
+
+
+RATE LIMITING [./wrangler-rate-limit.txt]
+
+./wrangler-spans-and-attributes.txt
+
+RATELIMIT_RUN [./wrangler-rate-limit.txt]
+
+./wrangler-spans-and-attributes.txt
+
+--------------------------------------------------------------------------------
+
+PreviousCustom spans [./wrangler-custom-spans.txt]NextKnown limitations
+[./wrangler-known-limitations.txt]
+
+Was this helpful?
+
+YesNo
+Edit page
+[https://github.com/cloudflare/cloudflare-docs/edit/production/src/content/docs/workers/observability/traces/spans-and-attributes.mdx]Report
+issue [https://github.com/cloudflare/cloudflare-docs/issues/new/choose]

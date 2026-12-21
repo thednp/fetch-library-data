@@ -1,0 +1,1484 @@
+Was this page helpful?
+
+
+ * Get Started
+   * TS for the New Programmer [./typescript-typescript-from-scratch.txt]
+   * TypeScript for JS Programmers [./typescript-typescript-in-5-minutes.txt]
+   * TS for Java/C# Programmers [./typescript-typescript-in-5-minutes-oop.txt]
+   * TS for Functional Programmers
+     [./typescript-typescript-in-5-minutes-func.txt]
+   * TypeScript Tooling in 5 minutes
+     [./typescript-typescript-tooling-in-5-minutes.txt]
+ * Handbook
+   * The TypeScript Handbook [./typescript-intro.txt]
+   * The Basics [./typescript-basic-types.txt]
+   * Everyday Types [./typescript-everyday-types.txt]
+   * Narrowing [./typescript-narrowing.txt]
+   * More on Functions [./typescript-functions.txt]
+   * Object Types [./typescript-objects.txt]
+   * Type Manipulation
+     * Creating Types from Types [./typescript-types-from-types.txt]
+     * Generics [./typescript-generics.txt]
+     * Keyof Type Operator [./typescript-keyof-types.txt]
+     * Typeof Type Operator [./typescript-typeof-types.txt]
+     * Indexed Access Types [./typescript-indexed-access-types.txt]
+     * Conditional Types [./typescript-conditional-types.txt]
+     * Mapped Types [./typescript-mapped-types.txt]
+     * Template Literal Types [./typescript-template-literal-types.txt]
+   * Classes [./typescript-classes.txt]
+   * Modules [./typescript-modules.txt]
+ * Reference
+   * Utility Types [./typescript-utility-types.txt]
+   * Cheat Sheets [./typescript-cheatsheets.txt]
+   * Decorators [./typescript-decorators.txt]
+   * Declaration Merging [./typescript-declaration-merging.txt]
+   * Enums [./typescript-enums.txt]
+   * Iterators and Generators [./typescript-iterators-and-generators.txt]
+   * JSX [./typescript-jsx.txt]
+   * Mixins [./typescript-mixins.txt]
+   * Namespaces [./typescript-namespaces.txt]
+   * Namespaces and Modules [./typescript-namespaces-and-modules.txt]
+   * Symbols [./typescript-symbols.txt]
+   * Triple-Slash Directives [./typescript-triple-slash-directives.txt]
+   * Type Compatibility [./typescript-type-compatibility.txt]
+   * Type Inference [./typescript-type-inference.txt]
+   * Variable Declaration [./typescript-variable-declarations.txt]
+ * Modules Reference
+   * Introduction [./typescript-introduction.txt]
+   * Theory [./typescript-theory.txt]
+   * Guides
+     * Choosing Compiler Options [./typescript-choosing-compiler-options.txt]
+   * Reference [./typescript-reference.txt]
+   * Appendices
+     * ESM/CJS Interoperability [./typescript-esm-cjs-interop.txt]
+ * Tutorials
+   * ASP.NET Core [./typescript-asp-net-core.txt]
+   * Gulp [./typescript-gulp.txt]
+   * DOM Manipulation [./typescript-dom-manipulation.txt]
+   * Migrating from JavaScript [./typescript-migrating-from-javascript.txt]
+   * Using Babel with TypeScript [./typescript-babel-with-typescript.txt]
+ * What's New
+   * TypeScript 6.0
+     [https://www.typescriptlang.org/docs/handbook/release-notes/typescript-6-0.html]
+   * TypeScript 5.9
+     [https://www.typescriptlang.org/docs/handbook/release-notes/typescript-5-9.html]
+   * TypeScript 5.8
+     [https://www.typescriptlang.org/docs/handbook/release-notes/typescript-5-8.html]
+   * TypeScript 5.7
+     [https://www.typescriptlang.org/docs/handbook/release-notes/typescript-5-7.html]
+   * TypeScript 5.6
+     [https://www.typescriptlang.org/docs/handbook/release-notes/typescript-5-6.html]
+   * TypeScript 5.5
+     [https://www.typescriptlang.org/docs/handbook/release-notes/typescript-5-5.html]
+   * TypeScript 5.4
+     [https://www.typescriptlang.org/docs/handbook/release-notes/typescript-5-4.html]
+   * TypeScript 5.3
+     [https://www.typescriptlang.org/docs/handbook/release-notes/typescript-5-3.html]
+   * TypeScript 5.2
+     [https://www.typescriptlang.org/docs/handbook/release-notes/typescript-5-2.html]
+   * TypeScript 5.1
+     [https://www.typescriptlang.org/docs/handbook/release-notes/typescript-5-1.html]
+   * TypeScript 5.0
+     [https://www.typescriptlang.org/docs/handbook/release-notes/typescript-5-0.html]
+   * TypeScript 4.9
+     [https://www.typescriptlang.org/docs/handbook/release-notes/typescript-4-9.html]
+   * TypeScript 4.8
+     [https://www.typescriptlang.org/docs/handbook/release-notes/typescript-4-8.html]
+   * TypeScript 4.7
+     [https://www.typescriptlang.org/docs/handbook/release-notes/typescript-4-7.html]
+   * TypeScript 4.6
+     [https://www.typescriptlang.org/docs/handbook/release-notes/typescript-4-6.html]
+   * TypeScript 4.5
+     [https://www.typescriptlang.org/docs/handbook/release-notes/typescript-4-5.html]
+   * TypeScript 4.4
+     [https://www.typescriptlang.org/docs/handbook/release-notes/typescript-4-4.html]
+   * TypeScript 4.3
+     [https://www.typescriptlang.org/docs/handbook/release-notes/typescript-4-3.html]
+   * TypeScript 4.2
+     [https://www.typescriptlang.org/docs/handbook/release-notes/typescript-4-2.html]
+   * TypeScript 4.1
+     [https://www.typescriptlang.org/docs/handbook/release-notes/typescript-4-1.html]
+   * TypeScript 4.0
+     [https://www.typescriptlang.org/docs/handbook/release-notes/typescript-4-0.html]
+   * TypeScript 3.9
+     [https://www.typescriptlang.org/docs/handbook/release-notes/typescript-3-9.html]
+   * TypeScript 3.8
+     [https://www.typescriptlang.org/docs/handbook/release-notes/typescript-3-8.html]
+   * TypeScript 3.7
+     [https://www.typescriptlang.org/docs/handbook/release-notes/typescript-3-7.html]
+   * TypeScript 3.6
+     [https://www.typescriptlang.org/docs/handbook/release-notes/typescript-3-6.html]
+   * TypeScript 3.5
+     [https://www.typescriptlang.org/docs/handbook/release-notes/typescript-3-5.html]
+   * TypeScript 3.4
+     [https://www.typescriptlang.org/docs/handbook/release-notes/typescript-3-4.html]
+   * TypeScript 3.3
+     [https://www.typescriptlang.org/docs/handbook/release-notes/typescript-3-3.html]
+   * TypeScript 3.2
+     [https://www.typescriptlang.org/docs/handbook/release-notes/typescript-3-2.html]
+   * TypeScript 3.1
+     [https://www.typescriptlang.org/docs/handbook/release-notes/typescript-3-1.html]
+   * TypeScript 3.0
+     [https://www.typescriptlang.org/docs/handbook/release-notes/typescript-3-0.html]
+   * TypeScript 2.9
+     [https://www.typescriptlang.org/docs/handbook/release-notes/typescript-2-9.html]
+   * TypeScript 2.8
+     [https://www.typescriptlang.org/docs/handbook/release-notes/typescript-2-8.html]
+   * TypeScript 2.7
+     [https://www.typescriptlang.org/docs/handbook/release-notes/typescript-2-7.html]
+   * TypeScript 2.6
+     [https://www.typescriptlang.org/docs/handbook/release-notes/typescript-2-6.html]
+   * TypeScript 2.5
+     [https://www.typescriptlang.org/docs/handbook/release-notes/typescript-2-5.html]
+   * TypeScript 2.4
+     [https://www.typescriptlang.org/docs/handbook/release-notes/typescript-2-4.html]
+   * TypeScript 2.3
+     [https://www.typescriptlang.org/docs/handbook/release-notes/typescript-2-3.html]
+   * TypeScript 2.2
+     [https://www.typescriptlang.org/docs/handbook/release-notes/typescript-2-2.html]
+   * TypeScript 2.1
+     [https://www.typescriptlang.org/docs/handbook/release-notes/typescript-2-1.html]
+   * TypeScript 2.0
+     [https://www.typescriptlang.org/docs/handbook/release-notes/typescript-2-0.html]
+   * TypeScript 1.8
+     [https://www.typescriptlang.org/docs/handbook/release-notes/typescript-1-8.html]
+   * TypeScript 1.7
+     [https://www.typescriptlang.org/docs/handbook/release-notes/typescript-1-7.html]
+   * TypeScript 1.6
+     [https://www.typescriptlang.org/docs/handbook/release-notes/typescript-1-6.html]
+   * TypeScript 1.5
+     [https://www.typescriptlang.org/docs/handbook/release-notes/typescript-1-5.html]
+   * TypeScript 1.4
+     [https://www.typescriptlang.org/docs/handbook/release-notes/typescript-1-4.html]
+   * TypeScript 1.3
+     [https://www.typescriptlang.org/docs/handbook/release-notes/typescript-1-3.html]
+   * TypeScript 1.1
+     [https://www.typescriptlang.org/docs/handbook/release-notes/typescript-1-1.html]
+ * Declaration Files
+   * Introduction [./typescript-introduction-2.txt]
+   * Declaration Reference [./typescript-by-example.txt]
+   * Library Structures [./typescript-library-structures.txt]
+   * .d.ts Templates
+     * Modules .d.ts [./typescript-module-d-ts.txt]
+     * Module: Plugin [./typescript-module-plugin-d-ts.txt]
+     * Module: Class [./typescript-module-class-d-ts.txt]
+     * Module: Function [./typescript-module-function-d-ts.txt]
+     * Global .d.ts [./typescript-global-d-ts.txt]
+     * Global: Modifying Module [./typescript-global-modifying-module-d-ts.txt]
+   * Do's and Don'ts [./typescript-do-s-and-don-ts.txt]
+   * Deep Dive [./typescript-deep-dive.txt]
+   * Publishing [./typescript-publishing.txt]
+   * Consumption [./typescript-consumption.txt]
+ * JavaScript
+   * JS Projects Utilizing TypeScript [./typescript-intro-to-js-ts.txt]
+   * Type Checking JavaScript Files
+     [./typescript-type-checking-javascript-files.txt]
+   * JSDoc Reference [./typescript-jsdoc-supported-types.txt]
+   * Creating .d.ts Files from .js files [./typescript-dts-from-js.txt]
+ * Project Configuration
+   * What is a tsconfig.json [./typescript-tsconfig-json.txt]
+   * Compiler Options in MSBuild [./typescript-compiler-options-in-msbuild.txt]
+   * TSConfig Reference [./typescript-tsconfig.txt]
+   * tsc CLI Options [./typescript-compiler-options.txt]
+   * Project References [./typescript-project-references.txt]
+   * Integrating with Build Tools
+     [./typescript-integrating-with-build-tools.txt]
+   * Configuring Watch [./typescript-configuring-watch.txt]
+   * Nightly Builds [./typescript-nightly-builds.txt]
+
+
+UTILITY TYPES
+
+TypeScript provides several utility types to facilitate common type
+transformations. These utilities are available globally.
+
+
+./typescript-utility-types.txtAWAITED<TYPE>
+
+> Released:4.5
+> [https://www.typescriptlang.org/docs/handbook/release-notes/typescript-4-5.html#the-awaited-type-and-promise-improvements]
+
+This type is meant to model operations likeawaitinasyncfunctions, or
+the.then()method onPromises - specifically, the way that they recursively
+unwrapPromises.
+
+
+./typescript-utility-types.txtEXAMPLE
+
+
+            
+ts
+            
+
+                
+typeA = Awaited<Promise<string>>;
+                
+
+                    
+
+
+type A = string
+
+
+                
+ 
+                
+typeB = Awaited<Promise<Promise<number>>>;
+                
+
+                    
+
+
+type B = number
+
+
+                
+ 
+                
+typeC = Awaited<boolean | Promise<number>>;
+                
+
+                    
+
+
+type C = number | boolean
+
+
+Try./typescript-play.txt
+          
+
+
+./typescript-utility-types.txtPARTIAL<TYPE>
+
+> Released:
+> 2.1
+> [https://www.typescriptlang.org/docs/handbook/release-notes/typescript-2-1.html#partial-readonly-record-and-pick]
+
+Constructs a type with all properties ofTypeset to optional. This utility will
+return a type that represents all subsets of a given type.
+
+
+./typescript-utility-types.txtEXAMPLE
+
+
+            
+ts
+            
+
+                
+interfaceTodo {
+                
+title: string;
+                
+description: string;
+                
+}
+                
+ 
+                
+functionupdateTodo(todo: Todo, fieldsToUpdate: Partial<Todo>) {
+                
+return { ...todo, ...fieldsToUpdate };
+                
+}
+                
+ 
+                
+consttodo1 = {
+                
+title:"organize desk",
+                
+description:"clear clutter",
+                
+};
+                
+ 
+                
+consttodo2 = updateTodo(todo1, {
+                
+description:"throw out trash",
+                
+});
+Try./typescript-play.txt
+          
+
+
+./typescript-utility-types.txtREQUIRED<TYPE>
+
+> Released:
+> 2.8
+> [https://www.typescriptlang.org/docs/handbook/release-notes/typescript-2-8.html#improved-control-over-mapped-type-modifiers]
+
+Constructs a type consisting of all properties ofTypeset to required. The
+opposite ofPartial [./typescript-utility-types.txt].
+
+
+./typescript-utility-types.txtEXAMPLE
+
+
+            
+ts
+            
+
+                
+interfaceProps {
+                
+a?: number;
+                
+b?: string;
+                
+}
+                
+ 
+                
+constobj: Props = { a:5 };
+                
+ 
+                
+constobj2: Required<Props> = { a:5 };
+Property 'b' is missing in type '{ a: number; }' but required in type 'Required<Props>'.2741Property 'b' is missing in type '{ a: number; }' but required in type 'Required<Props>'.
+Try./typescript-play.txt
+          
+
+
+./typescript-utility-types.txtREADONLY<TYPE>
+
+> Released:
+> 2.1
+> [https://www.typescriptlang.org/docs/handbook/release-notes/typescript-2-1.html#partial-readonly-record-and-pick]
+
+Constructs a type with all properties ofTypeset toreadonly, meaning the
+properties of the constructed type cannot be reassigned.
+
+
+./typescript-utility-types.txtEXAMPLE
+
+
+            
+ts
+            
+
+                
+interfaceTodo {
+                
+title: string;
+                
+}
+                
+ 
+                
+consttodo: Readonly<Todo> = {
+                
+title:"Delete inactive users",
+                
+};
+                
+ 
+                
+todo.title = "Hello";
+Cannot assign to 'title' because it is a read-only property.2540Cannot assign to 'title' because it is a read-only property.
+Try./typescript-play.txt
+          
+
+This utility is useful for representing assignment expressions that will fail at
+runtime (i.e. when attempting to reassign properties of afrozen object
+[https://developer.mozilla.org/docs/Web/JavaScript/Reference/Global_Objects/Object/freeze]).
+
+
+./typescript-utility-types.txtOBJECT.FREEZE
+
+
+            
+ts
+            
+
+                
+functionfreeze<Type>(obj: Type): Readonly<Type>;
+
+          
+
+
+./typescript-utility-types.txtRECORD<KEYS, TYPE>
+
+> Released:
+> 2.1
+> [https://www.typescriptlang.org/docs/handbook/release-notes/typescript-2-1.html#partial-readonly-record-and-pick]
+
+Constructs an object type whose property keys areKeysand whose property values
+areType. This utility can be used to map the properties of a type to another
+type.
+
+
+./typescript-utility-types.txtEXAMPLE
+
+
+            
+ts
+            
+
+                
+typeCatName = "miffy" | "boris" | "mordred";
+                
+ 
+                
+interfaceCatInfo {
+                
+age: number;
+                
+breed: string;
+                
+}
+                
+ 
+                
+constcats: Record<CatName, CatInfo> = {
+                
+miffy: { age:10, breed:"Persian" },
+                
+boris: { age:5, breed:"Maine Coon" },
+                
+mordred: { age:16, breed:"British Shorthair" },
+                
+};
+                
+ 
+                
+cats.boris;
+                
+
+                    
+
+
+const cats: Record<CatName, CatInfo>
+
+
+Try./typescript-play.txt
+          
+
+
+./typescript-utility-types.txtPICK<TYPE, KEYS>
+
+> Released:
+> 2.1
+> [https://www.typescriptlang.org/docs/handbook/release-notes/typescript-2-1.html#partial-readonly-record-and-pick]
+
+Constructs a type by picking the set of propertiesKeys(string literal or union
+of string literals) fromType.
+
+
+./typescript-utility-types.txtEXAMPLE
+
+
+            
+ts
+            
+
+                
+interfaceTodo {
+                
+title: string;
+                
+description: string;
+                
+completed: boolean;
+                
+}
+                
+ 
+                
+typeTodoPreview = Pick<Todo, "title" | "completed">;
+                
+ 
+                
+consttodo: TodoPreview = {
+                
+title:"Clean room",
+                
+completed:false,
+                
+};
+                
+ 
+                
+todo;
+                
+
+                    
+
+
+const todo: TodoPreview
+
+
+Try./typescript-play.txt
+          
+
+
+./typescript-utility-types.txtOMIT<TYPE, KEYS>
+
+> Released:
+> 3.5
+> [https://www.typescriptlang.org/docs/handbook/release-notes/typescript-3-5.html#the-omit-helper-type]
+
+Constructs a type by picking all properties fromTypeand then removingKeys(string
+literal or union of string literals). The opposite ofPick
+[./typescript-utility-types.txt].
+
+
+./typescript-utility-types.txtEXAMPLE
+
+
+            
+ts
+            
+
+                
+interfaceTodo {
+                
+title: string;
+                
+description: string;
+                
+completed: boolean;
+                
+createdAt: number;
+                
+}
+                
+ 
+                
+typeTodoPreview = Omit<Todo, "description">;
+                
+ 
+                
+consttodo: TodoPreview = {
+                
+title:"Clean room",
+                
+completed:false,
+                
+createdAt:1615544252770,
+                
+};
+                
+ 
+                
+todo;
+                
+
+                    
+
+
+const todo: TodoPreview
+
+
+                
+ 
+                
+typeTodoInfo = Omit<Todo, "completed" | "createdAt">;
+                
+ 
+                
+consttodoInfo: TodoInfo = {
+                
+title:"Pick up kids",
+                
+description:"Kindergarten closes at 5pm",
+                
+};
+                
+ 
+                
+todoInfo;
+                
+
+                    
+
+
+const todoInfo: TodoInfo
+
+
+Try./typescript-play.txt
+          
+
+
+./typescript-utility-types.txtEXCLUDE<UNIONTYPE, EXCLUDEDMEMBERS>
+
+> Released:
+> 2.8
+> [https://www.typescriptlang.org/docs/handbook/release-notes/typescript-2-8.html#predefined-conditional-types]
+
+Constructs a type by excluding fromUnionTypeall union members that are
+assignable toExcludedMembers.
+
+
+./typescript-utility-types.txtEXAMPLE
+
+
+            
+ts
+            
+
+                
+typeT0 = Exclude<"a" | "b" | "c", "a">;
+                
+
+                    
+
+
+type T0 = "b" | "c"
+
+
+                
+typeT1 = Exclude<"a" | "b" | "c", "a" | "b">;
+                
+
+                    
+
+
+type T1 = "c"
+
+
+                
+typeT2 = Exclude<string | number | (() =>void), Function>;
+                
+
+                    
+
+
+type T2 = string | number
+
+
+                
+ 
+                
+typeShape =
+                
+  | { kind: "circle"; radius: number }
+                
+  | { kind: "square"; x: number }
+                
+  | { kind: "triangle"; x: number; y: number };
+                
+ 
+                
+typeT3 = Exclude<Shape, { kind: "circle" }>
+                
+
+                    
+
+
+type T3 = {
+    kind: "square";
+    x: number;
+} | {
+    kind: "triangle";
+    x: number;
+    y: number;
+}
+
+
+Try./typescript-play.txt
+          
+
+
+./typescript-utility-types.txtEXTRACT<TYPE, UNION>
+
+> Released:
+> 2.8
+> [https://www.typescriptlang.org/docs/handbook/release-notes/typescript-2-8.html#predefined-conditional-types]
+
+Constructs a type by extracting fromTypeall union members that are assignable
+toUnion.
+
+
+./typescript-utility-types.txtEXAMPLE
+
+
+            
+ts
+            
+
+                
+typeT0 = Extract<"a" | "b" | "c", "a" | "f">;
+                
+
+                    
+
+
+type T0 = "a"
+
+
+                
+typeT1 = Extract<string | number | (() =>void), Function>;
+                
+
+                    
+
+
+type T1 = () => void
+
+
+                
+ 
+                
+typeShape =
+                
+  | { kind: "circle"; radius: number }
+                
+  | { kind: "square"; x: number }
+                
+  | { kind: "triangle"; x: number; y: number };
+                
+ 
+                
+typeT2 = Extract<Shape, { kind: "circle" }>
+                
+
+                    
+
+
+type T2 = {
+    kind: "circle";
+    radius: number;
+}
+
+
+Try./typescript-play.txt
+          
+
+
+./typescript-utility-types.txtNONNULLABLE<TYPE>
+
+> Released:
+> 2.8
+> [https://www.typescriptlang.org/docs/handbook/release-notes/typescript-2-8.html#predefined-conditional-types]
+
+Constructs a type by excludingnullandundefinedfromType.
+
+
+./typescript-utility-types.txtEXAMPLE
+
+
+            
+ts
+            
+
+                
+typeT0 = NonNullable<string | number | undefined>;
+                
+
+                    
+
+
+type T0 = string | number
+
+
+                
+typeT1 = NonNullable<string[] | null | undefined>;
+                
+
+                    
+
+
+type T1 = string[]
+
+
+Try./typescript-play.txt
+          
+
+
+./typescript-utility-types.txtPARAMETERS<TYPE>
+
+> Released:
+> 3.1 [https://github.com/microsoft/TypeScript/pull/26243]
+
+Constructs a tuple type from the types used in the parameters of a function
+typeType.
+
+For overloaded functions, this will be the parameters of thelastsignature;
+seeInferring Within Conditional Types [./typescript-conditional-types.txt].
+
+
+./typescript-utility-types.txtEXAMPLE
+
+
+            
+ts
+            
+
+                
+declarefunctionf1(arg: { a: number; b: string }): void;
+                
+ 
+                
+typeT0 = Parameters<() =>string>;
+                
+
+                    
+
+
+type T0 = []
+
+
+                
+typeT1 = Parameters<(s: string) =>void>;
+                
+
+                    
+
+
+type T1 = [s: string]
+
+
+                
+typeT2 = Parameters<<T>(arg: T) =>T>;
+                
+
+                    
+
+
+type T2 = [arg: unknown]
+
+
+                
+typeT3 = Parameters<typeoff1>;
+                
+
+                    
+
+
+type T3 = [arg: {
+    a: number;
+    b: string;
+}]
+
+
+                
+typeT4 = Parameters<any>;
+                
+
+                    
+
+
+type T4 = unknown[]
+
+
+                
+typeT5 = Parameters<never>;
+                
+
+                    
+
+
+type T5 = never
+
+
+                
+typeT6 = Parameters<string>;
+Type 'string' does not satisfy the constraint '(...args: any) => any'.2344Type 'string' does not satisfy the constraint '(...args: any) => any'.
+                
+
+                    
+
+
+type T6 = never
+
+
+                
+typeT7 = Parameters<Function>;
+Type 'Function' does not satisfy the constraint '(...args: any) => any'.
+  Type 'Function' provides no match for the signature '(...args: any): any'.2344Type 'Function' does not satisfy the constraint '(...args: any) => any'.
+  Type 'Function' provides no match for the signature '(...args: any): any'.
+                
+
+                    
+
+
+type T7 = never
+
+
+Try./typescript-play.txt
+          
+
+
+./typescript-utility-types.txtCONSTRUCTORPARAMETERS<TYPE>
+
+> Released:
+> 3.1 [https://github.com/microsoft/TypeScript/pull/26243]
+
+Constructs a tuple or array type from the types of a constructor function type.
+It produces a tuple type with all the parameter types (or the typeneverifTypeis
+not a function).
+
+
+./typescript-utility-types.txtEXAMPLE
+
+
+            
+ts
+            
+
+                
+typeT0 = ConstructorParameters<ErrorConstructor>;
+                
+
+                    
+
+
+type T0 = [message?: string]
+
+
+                
+typeT1 = ConstructorParameters<FunctionConstructor>;
+                
+
+                    
+
+
+type T1 = string[]
+
+
+                
+typeT2 = ConstructorParameters<RegExpConstructor>;
+                
+
+                    
+
+
+type T2 = [pattern: string | RegExp, flags?: string]
+
+
+                
+classC {
+                
+constructor(a: number, b: string) {}
+                
+}
+                
+typeT3 = ConstructorParameters<typeofC>;
+                
+
+                    
+
+
+type T3 = [a: number, b: string]
+
+
+                
+typeT4 = ConstructorParameters<any>;
+                
+
+                    
+
+
+type T4 = unknown[]
+
+
+                
+ 
+                
+typeT5 = ConstructorParameters<Function>;
+Type 'Function' does not satisfy the constraint 'abstract new (...args: any) => any'.
+  Type 'Function' provides no match for the signature 'new (...args: any): any'.2344Type 'Function' does not satisfy the constraint 'abstract new (...args: any) => any'.
+  Type 'Function' provides no match for the signature 'new (...args: any): any'.
+                
+
+                    
+
+
+type T5 = never
+
+
+Try./typescript-play.txt
+          
+
+
+./typescript-utility-types.txtRETURNTYPE<TYPE>
+
+> Released:
+> 2.8
+> [https://www.typescriptlang.org/docs/handbook/release-notes/typescript-2-8.html#predefined-conditional-types]
+
+Constructs a type consisting of the return type of functionType.
+
+For overloaded functions, this will be the return type of thelastsignature;
+seeInferring Within Conditional Types [./typescript-conditional-types.txt].
+
+
+./typescript-utility-types.txtEXAMPLE
+
+
+            
+ts
+            
+
+                
+declarefunctionf1(): { a: number; b: string };
+                
+ 
+                
+typeT0 = ReturnType<() =>string>;
+                
+
+                    
+
+
+type T0 = string
+
+
+                
+typeT1 = ReturnType<(s: string) =>void>;
+                
+
+                    
+
+
+type T1 = void
+
+
+                
+typeT2 = ReturnType<<T>() =>T>;
+                
+
+                    
+
+
+type T2 = unknown
+
+
+                
+typeT3 = ReturnType<<TextendsU, Uextendsnumber[]>() =>T>;
+                
+
+                    
+
+
+type T3 = number[]
+
+
+                
+typeT4 = ReturnType<typeoff1>;
+                
+
+                    
+
+
+type T4 = {
+    a: number;
+    b: string;
+}
+
+
+                
+typeT5 = ReturnType<any>;
+                
+
+                    
+
+
+type T5 = any
+
+
+                
+typeT6 = ReturnType<never>;
+                
+
+                    
+
+
+type T6 = never
+
+
+                
+typeT7 = ReturnType<string>;
+Type 'string' does not satisfy the constraint '(...args: any) => any'.2344Type 'string' does not satisfy the constraint '(...args: any) => any'.
+                
+
+                    
+
+
+type T7 = any
+
+
+                
+typeT8 = ReturnType<Function>;
+Type 'Function' does not satisfy the constraint '(...args: any) => any'.
+  Type 'Function' provides no match for the signature '(...args: any): any'.2344Type 'Function' does not satisfy the constraint '(...args: any) => any'.
+  Type 'Function' provides no match for the signature '(...args: any): any'.
+                
+
+                    
+
+
+type T8 = any
+
+
+Try./typescript-play.txt
+          
+
+
+./typescript-utility-types.txtINSTANCETYPE<TYPE>
+
+> Released:
+> 2.8
+> [https://www.typescriptlang.org/docs/handbook/release-notes/typescript-2-8.html#predefined-conditional-types]
+
+Constructs a type consisting of the instance type of a constructor function
+inType.
+
+
+./typescript-utility-types.txtEXAMPLE
+
+
+            
+ts
+            
+
+                
+classC {
+                
+x = 0;
+                
+y = 0;
+                
+}
+                
+ 
+                
+typeT0 = InstanceType<typeofC>;
+                
+
+                    
+
+
+type T0 = C
+
+
+                
+typeT1 = InstanceType<any>;
+                
+
+                    
+
+
+type T1 = any
+
+
+                
+typeT2 = InstanceType<never>;
+                
+
+                    
+
+
+type T2 = never
+
+
+                
+typeT3 = InstanceType<string>;
+Type 'string' does not satisfy the constraint 'abstract new (...args: any) => any'.2344Type 'string' does not satisfy the constraint 'abstract new (...args: any) => any'.
+                
+
+                    
+
+
+type T3 = any
+
+
+                
+typeT4 = InstanceType<Function>;
+Type 'Function' does not satisfy the constraint 'abstract new (...args: any) => any'.
+  Type 'Function' provides no match for the signature 'new (...args: any): any'.2344Type 'Function' does not satisfy the constraint 'abstract new (...args: any) => any'.
+  Type 'Function' provides no match for the signature 'new (...args: any): any'.
+                
+
+                    
+
+
+type T4 = any
+
+
+Try./typescript-play.txt
+          
+
+
+./typescript-utility-types.txtNOINFER<TYPE>
+
+> Released:
+> 5.4
+> [https://www.typescriptlang.org/docs/handbook/release-notes/typescript-5-4.html#the-noinfer-utility-type]
+
+Blocks inferences to the contained type. Other than blocking
+inferences,NoInfer<Type>is identical toType.
+
+
+./typescript-utility-types.txtEXAMPLE
+
+
+            
+ts
+            
+
+                
+functioncreateStreetLight<Cextendsstring>(
+                
+colors: C[],
+                
+defaultColor?: NoInfer<C>,
+                
+) {
+                
+// ...
+                
+}
+                
+
+                
+createStreetLight(["red", "yellow", "green"], "red");  // OK
+                
+createStreetLight(["red", "yellow", "green"], "blue");  // Error
+
+          
+
+
+./typescript-utility-types.txtTHISPARAMETERTYPE<TYPE>
+
+> Released:
+> 3.3 [https://github.com/microsoft/TypeScript/pull/28920]
+
+Extracts the type of thethis
+[https://www.typescriptlang.org/docs/handbook/functions.html#this-parameters]parameter
+for a function type, orunknown
+[https://www.typescriptlang.org/docs/handbook/release-notes/typescript-3-0.html#new-unknown-top-type]if
+the function type has nothisparameter.
+
+
+./typescript-utility-types.txtEXAMPLE
+
+
+            
+ts
+            
+
+                
+functiontoHex(this: Number) {
+                
+returnthis.toString(16);
+                
+}
+                
+ 
+                
+functionnumberToString(n: ThisParameterType<typeoftoHex>) {
+                
+returntoHex.apply(n);
+                
+}
+Try./typescript-play.txt
+          
+
+
+./typescript-utility-types.txtOMITTHISPARAMETER<TYPE>
+
+> Released:
+> 3.3 [https://github.com/microsoft/TypeScript/pull/28920]
+
+Removes thethis
+[https://www.typescriptlang.org/docs/handbook/functions.html#this-parameters]parameter
+fromType. IfTypehas no explicitly declaredthisparameter, the result is
+simplyType. Otherwise, a new function type with nothisparameter is created
+fromType. Generics are erased and only the last overload signature is propagated
+into the new function type.
+
+
+./typescript-utility-types.txtEXAMPLE
+
+
+            
+ts
+            
+
+                
+functiontoHex(this: Number) {
+                
+returnthis.toString(16);
+                
+}
+                
+ 
+                
+constfiveToHex: OmitThisParameter<typeoftoHex> = toHex.bind(5);
+                
+ 
+                
+console.log(fiveToHex());
+Try./typescript-play.txt
+          
+
+
+./typescript-utility-types.txtTHISTYPE<TYPE>
+
+> Released:
+> 2.3 [https://github.com/microsoft/TypeScript/pull/14141]
+
+This utility does not return a transformed type. Instead, it serves as a marker
+for a contextualthis
+[https://www.typescriptlang.org/docs/handbook/functions.html#this]type. Note
+that thenoImplicitThis [./typescript-tsconfig.txt]flag must be enabled to use
+this utility.
+
+
+./typescript-utility-types.txtEXAMPLE
+
+
+            
+ts
+            
+
+                
+typeObjectDescriptor<D, M> = {
+                
+data?: D;
+                
+methods?: M & ThisType<D & M>; // Type of 'this' in methods is D & M
+                
+};
+                
+ 
+                
+functionmakeObject<D, M>(desc: ObjectDescriptor<D, M>): D & M {
+                
+letdata: object = desc.data || {};
+                
+letmethods: object = desc.methods || {};
+                
+return { ...data, ...methods } asD & M;
+                
+}
+                
+ 
+                
+letobj = makeObject({
+                
+data: { x:0, y:0 },
+                
+methods: {
+                
+moveBy(dx: number, dy: number) {
+                
+this.x += dx; // Strongly typed this
+                
+this.y += dy; // Strongly typed this
+                
+    },
+                
+  },
+                
+});
+                
+ 
+                
+obj.x = 10;
+                
+obj.y = 20;
+                
+obj.moveBy(5, 5);
+Try./typescript-play.txt
+          
+
+In the example above, themethodsobject in the argument tomakeObjecthas a
+contextual type that includesThisType<D & M>and therefore the type ofthis
+[https://www.typescriptlang.org/docs/handbook/functions.html#this]in methods
+within themethodsobject is{ x: number, y: number } & { moveBy(dx: number, dy:
+number): void }. Notice how the type of themethodsproperty simultaneously is an
+inference target and a source for thethistype in methods.
+
+TheThisType<T>marker interface is simply an empty interface declared inlib.d.ts.
+Beyond being recognized in the contextual type of an object literal, the
+interface acts like any empty interface.
+
+
+./typescript-utility-types.txtINTRINSIC STRING MANIPULATION TYPES
+
+
+./typescript-utility-types.txtUPPERCASE<STRINGTYPE>
+
+
+./typescript-utility-types.txtLOWERCASE<STRINGTYPE>
+
+
+./typescript-utility-types.txtCAPITALIZE<STRINGTYPE>
+
+
+./typescript-utility-types.txtUNCAPITALIZE<STRINGTYPE>
+
+To help with string manipulation around template string literals, TypeScript
+includes a set of types which can be used in string manipulation within the type
+system. You can find those in theTemplate Literal Types
+[./typescript-template-literal-types.txt]documentation.
+
+
+ON THIS PAGE
+
+ * Awaited<Type> [./typescript-utility-types.txt]
+   * Example [./typescript-utility-types.txt]
+ * Partial<Type> [./typescript-utility-types.txt]
+   * Example [./typescript-utility-types.txt]
+ * Required<Type> [./typescript-utility-types.txt]
+   * Example [./typescript-utility-types.txt]
+ * Readonly<Type> [./typescript-utility-types.txt]
+   * Example [./typescript-utility-types.txt]
+   * Object.freeze [./typescript-utility-types.txt]
+ * Record<Keys, Type> [./typescript-utility-types.txt]
+   * Example [./typescript-utility-types.txt]
+ * Pick<Type, Keys> [./typescript-utility-types.txt]
+   * Example [./typescript-utility-types.txt]
+ * Omit<Type, Keys> [./typescript-utility-types.txt]
+   * Example [./typescript-utility-types.txt]
+ * Exclude<UnionType, ExcludedMembers> [./typescript-utility-types.txt]
+   * Example [./typescript-utility-types.txt]
+ * Extract<Type, Union> [./typescript-utility-types.txt]
+   * Example [./typescript-utility-types.txt]
+ * NonNullable<Type> [./typescript-utility-types.txt]
+   * Example [./typescript-utility-types.txt]
+ * Parameters<Type> [./typescript-utility-types.txt]
+   * Example [./typescript-utility-types.txt]
+ * ConstructorParameters<Type> [./typescript-utility-types.txt]
+   * Example [./typescript-utility-types.txt]
+ * ReturnType<Type> [./typescript-utility-types.txt]
+   * Example [./typescript-utility-types.txt]
+ * InstanceType<Type> [./typescript-utility-types.txt]
+   * Example [./typescript-utility-types.txt]
+ * NoInfer<Type> [./typescript-utility-types.txt]
+   * Example [./typescript-utility-types.txt]
+ * ThisParameterType<Type> [./typescript-utility-types.txt]
+   * Example [./typescript-utility-types.txt]
+ * OmitThisParameter<Type> [./typescript-utility-types.txt]
+   * Example [./typescript-utility-types.txt]
+ * ThisType<Type> [./typescript-utility-types.txt]
+   * Example [./typescript-utility-types.txt]
+ * Intrinsic String Manipulation Types [./typescript-utility-types.txt]
+   * Uppercase<StringType> [./typescript-utility-types.txt]
+   * Lowercase<StringType> [./typescript-utility-types.txt]
+   * Capitalize<StringType> [./typescript-utility-types.txt]
+   * Uncapitalize<StringType> [./typescript-utility-types.txt]
+
+
+IS THIS PAGE HELPFUL?
+
+YesNo
+
+The TypeScript docs are an open source project. Help us improve these pagesby
+sending a Pull Request
+[https://github.com/microsoft/TypeScript-Website/blob/v2/packages/documentation/copy/en/reference/Utility
+Types.md]❤
+
+
+Contributors to this page:
+
+C
+OT
+JB
+HX
+J
+31+

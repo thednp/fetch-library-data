@@ -1,0 +1,40 @@
+1. Home [./wrangler-index.txt]
+ 2. /Workers [./wrangler-workers.txt]
+ 3. / …
+    Runtime APIs [./wrangler-runtime-apis.txt]
+ 4. /Node.js compatibility [./wrangler-nodejs.txt]
+ 5. /path
+
+
+PATH
+
+Last updatedApr 23, 2026Copy as MarkdownView as Markdown [index.md]Agent setup
+[./wrangler-agent-setup.txt]
+
+
+Note
+
+For compatibility dates of2026-08-04or later, Workers enables
+bothnodejs_compatandnodejs_compat_v2by default. These flags are not used for
+these compatibility dates. Existing projects do not need to remove them when
+updating their compatibility date. For earlier dates, addnodejs_compatto
+yourWrangler configuration file [./wrangler-configuration-8.txt]to opt in. For
+instructions to turn off Node.js compatibility, refer to theNode.js
+compatibility flag [./wrangler-compatibility-flags.txt].
+
+Thenode:path↗︎ [https://nodejs.org/api/path.html]module provides utilities for
+working with file and directory paths. Thenode:pathmodule can be accessed using:
+
+import path from "node:path";path.join("/foo", "bar", "baz/asdf", "quux", "..");// Returns: '/foo/bar/baz/asdf'
+
+Refer to theNode.js documentation forpath↗︎
+[https://nodejs.org/api/path.html]for more information.
+
+Previousnet [./wrangler-net.txt]Nextprocess [./wrangler-process.txt]
+
+Was this helpful?
+
+YesNo
+Edit page
+[https://github.com/cloudflare/cloudflare-docs/edit/production/src/content/docs/workers/runtime-apis/nodejs/path.mdx]Report
+issue [https://github.com/cloudflare/cloudflare-docs/issues/new/choose]

@@ -1,0 +1,242 @@
+1. Home [./wrangler-index.txt]
+ 2. /Workers [./wrangler-workers.txt]
+ 3. / …
+    CI/CD [./wrangler-ci-cd.txt]Builds [./wrangler-builds.txt]
+ 4. /Git integration [./wrangler-git-integration.txt]
+ 5. /GitHub integration
+
+
+GITHUB INTEGRATION
+
+Last updatedNov 10, 2026Copy as MarkdownView as Markdown [index.md]Agent setup
+[./wrangler-agent-setup.txt]
+OverviewFeaturesPull request commentCheck runManage accessInstall and authorize
+the appRepository accessOrganizational accessRemove accessReinstall the
+Cloudflare GitHub App
+
+
+Cloudflare supports connecting your GitHub repository to your Cloudflare Worker,
+and will automatically deploy your code every time you push a change.
+
+
+FEATURES
+
+./wrangler-github-integration.txt
+
+Beyond automatic builds and deployments, the Cloudflare GitHub integration lets
+you monitor builds directly in GitHub, keeping you informed without leaving your
+workflow.
+
+
+PULL REQUEST COMMENT
+
+./wrangler-github-integration.txt
+
+If a commit is on a pull request, Cloudflare will automatically post a comment
+on the pull request with the status of the build.
+
+APreview URL [./wrangler-previews.txt]will be provided for builds which
+performwrangler preview. This is useful when reviewing your pull request, as it
+lets you test the code changes in an isolated copy of your Worker.
+
+Subsequent pushes to the same branch update the same Preview URL. Each
+deployment also gets an immutable Deployment URL for testing one exact
+deployment.
+
+The comment lists URLs for every host enabled for Previews on your Worker. This
+can be acustom domain,workers.dev, or both [./wrangler-custom-domains-2.txt]. A
+custom domain alone is enough.
+
+If the comment showsNo Preview URLfor a successful build, refer
+toTroubleshooting [./wrangler-troubleshoot.txt].
+
+Comment history reveals any builds completed earlier while the PR was open.
+
+
+CHECK RUN
+
+./wrangler-github-integration.txt
+
+If you have one or multiple Workers connected to a repository (i.e. amonorepo
+[./wrangler-advanced-setups.txt]), you can check on the status of each build
+within GitHub viaGitHub check runs↗︎
+[https://docs.github.com/en/pull-requests/collaborating-with-pull-requests/collaborating-on-repositories-with-code-quality-features/about-status-checks#checks].
+
+You can see the checks by selecting on the status icon next to a commit within
+your GitHub repository. In the example below, you can select the green check
+mark to see the results of the check run.
+
+Check runs will appear like the following in your repository. You can
+selectDetailsto view the build (Build ID) and project (Script) associated with
+each check.
+
+Note that when usingbuild watch paths [./wrangler-build-watch-paths.txt], only
+projects that trigger a build will generate a check run.
+
+
+MANAGE ACCESS
+
+./wrangler-github-integration.txt
+
+You can deploy projects to Cloudflare Workers from your company or side project
+on GitHub using theCloudflare Workers & Pages GitHub App↗︎
+[https://github.com/apps/cloudflare-workers-and-pages].
+
+
+INSTALL AND AUTHORIZE THE APP
+
+./wrangler-github-integration.txt
+
+To connect a repository, the Cloudflare Workers & Pages app must be installed on
+the GitHub account or organization that owns it, and you must authorize the app
+with your own GitHub user. These are separate steps, and they appear on separate
+tabs in your GitHub settings.
+
+                             INSTALL THE APP                                                                                                                                    AUTHORIZE THE APP
+What it does                 Gives Cloudflare access to repositories on a GitHub account                                                                                        Tells Cloudflare who you are on GitHub, so you only see the
+                             or organization.                                                                                                                                   accounts and repositories you can access.
+Who does it                  An owner of the GitHub account or organization, or a member                                                                                        Each person who connects a repository from Cloudflare, once.
+                             with theGitHub App manager role↗︎
+                             [https://docs.github.com/en/organizations/managing-peoples-access-to-your-organization-with-roles/roles-in-an-organization#github-app-managers].
+Choose repositories          Yes. SelectAll repositoriesorOnly select repositories.                                                                                             No.
+Where to find it on GitHub   Installed GitHub Apps↗︎                                                                                                                            Authorized GitHub Apps↗︎
+                             [https://github.com/settings/installations]. For an                                                                                                [https://github.com/settings/apps/authorizations]
+                             organization, selectSwitch settings contextfirst.
+How to undo it               SelectConfigure, thenUninstall.                                                                                                                    SelectRevoke.
+
+Cloudflare asks you to authorize the app when needed. To install the app on
+another GitHub account or organization, selectAdd GitHub accountwhen you connect
+a repository.
+
+For more information, refer toAbout using GitHub Apps↗︎
+[https://docs.github.com/en/apps/using-github-apps/about-using-github-apps]in
+the GitHub documentation.
+
+
+REPOSITORY ACCESS
+
+./wrangler-github-integration.txt
+
+When you connect a GitHub repository, you only see the GitHub accounts and
+repositories you can access on GitHub.
+
+The first time you connect a repository, Cloudflare sends you to GitHub to
+authorize the Cloudflare Workers & Pages app. You need to do this once, even if
+someone else on your Cloudflare account already connected GitHub. If the app is
+not installed on any GitHub account you can access, you also install it on your
+own GitHub account or an organization.
+
+The account list shows your own GitHub account and organizations where you can
+access at least one repository, if the app is installed on them. GitHub accounts
+that belong to other users are not listed, even if they have given you access to
+one of their repositories.
+
+Authorizing the app is separate frominstalling it
+[./wrangler-github-integration.txt]. If your own GitHub account or an
+organization is missing from the list, selectAdd GitHub accountand install the
+app on it.
+
+Existing repository connections keep building.
+
+To switch GitHub users, revoke the app on theAuthorized GitHub Apps page↗︎
+[https://github.com/settings/apps/authorizations]and connect again.
+
+
+ORGANIZATIONAL ACCESS
+
+./wrangler-github-integration.txt
+
+When authorizing Cloudflare Workers to access a GitHub account, you can specify
+access to your individual account or an organization that you belong to on
+GitHub.
+
+To add Cloudflare Workers installation to an organization, your user account
+must be an owner or have the appropriate role within the organization (i.e. the
+GitHub Apps Manager role). More information on these roles can be seen
+onGitHub's documentation↗︎
+[https://docs.github.com/en/organizations/managing-peoples-access-to-your-organization-with-roles/roles-in-an-organization#github-app-managers].
+
+GitHub security consideration
+
+A GitHub account should only point to one Cloudflare account. If you are setting
+up Cloudflare with GitHub for your organization, Cloudflare recommends that you
+limit the scope of the application to only the repositories you intend to build
+with Workers. To modify these permissions, go to theApplications page↗︎
+[https://github.com/settings/installations]on GitHub and selectSwitch settings
+contextto access your GitHub organization settings. Then, selectCloudflare
+Workers & Pages> ForRepository access, selectOnly select repositories> select
+your repositories.
+
+
+REMOVE ACCESS
+
+./wrangler-github-integration.txt
+
+You can remove Cloudflare Workers' access to your GitHub repository or account
+by going to theApplications page↗︎ [https://github.com/settings/installations]on
+GitHub (if you are in an organization, select Switch settings context to access
+your GitHub organization settings). The GitHub App is named Cloudflare Workers
+and Pages, and it is shared between Workers and Pages projects.
+
+REMOVE CLOUDFLARE ACCESS TO A GITHUB REPOSITORY
+
+./wrangler-github-integration.txt
+
+To remove access to an individual GitHub repository, you can navigate
+toRepository access. Select theOnly select repositoriesoption, and configure
+which repositories you would like Cloudflare to have access to.
+
+REMOVE CLOUDFLARE ACCESS TO THE ENTIRE GITHUB ACCOUNT
+
+./wrangler-github-integration.txt
+
+To remove Cloudflare Workers and Pages access to your entire Git account, you
+can navigate toUninstall "Cloudflare Workers and Pages", then selectUninstall.
+Removing access to the Cloudflare Workers and Pages app will revoke Cloudflare's
+access toall repositoriesfrom that GitHub account. If you want to only disable
+automatic builds and deployments, follow theDisable Build
+[./wrangler-builds.txt]instructions.
+
+Note that removing access to GitHub will disable new builds for Workers and
+Pages projects that were connected to those repositories, though your previous
+deployments will continue to be hosted by Cloudflare Workers.
+
+
+REINSTALL THE CLOUDFLARE GITHUB APP
+
+./wrangler-github-integration.txt
+
+When encountering Git integration related issues, one potential troubleshooting
+step is attempting to uninstall and reinstall the GitHub or GitLab application
+associated with the Cloudflare Pages installation. The process for each Git
+provider is provided below.
+
+ 1. Go to the installation settings page on GitHub:
+    * Navigate toSettings > Buildsfor the Workers or Pages project and
+      selectManageunder Git Repository.
+    * Alternatively, visit these links to find the Cloudflare Workers and Pages
+      installation and selectConfigure:
+
+Individual     https://github.com/settings/installations
+Organization   https://github.com/organizations/<YOUR_ORGANIZATION_NAME>/settings/installations
+
+ 1. In the Cloudflare Workers and Pages GitHub App settings page, navigate
+    toUninstall "Cloudflare Workers and Pages"and selectUninstall.
+ 2. Go back to theWorkers & Pagesoverview↗︎ [https://dash.cloudflare.com]page.
+    SelectCreate application>Pages>Connect to Git.
+ 3. Select the+ Add accountbutton, select the GitHub account you want to add,
+    and then selectInstall & Authorize.
+ 4. You should be redirected to the create project page with your GitHub account
+    or organization in the account list.
+ 5. Attempt to make a new deployment with your project which was previously
+    broken.
+
+PreviousArtifacts integration [./wrangler-artifacts-integration.txt]NextGitLab
+integration [./wrangler-gitlab-integration.txt]
+
+Was this helpful?
+
+YesNo
+Edit page
+[https://github.com/cloudflare/cloudflare-docs/edit/production/src/content/docs/workers/ci-cd/builds/git-integration/github-integration.mdx]Report
+issue [https://github.com/cloudflare/cloudflare-docs/issues/new/choose]

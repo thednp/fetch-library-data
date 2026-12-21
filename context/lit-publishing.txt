@@ -1,0 +1,456 @@
+1.  Introduction
+      1. What is Lit? [./lit-docs.txt]
+      2. Getting Started [./lit-getting-started.txt]
+
+ 2.  Components
+      1. Overview [./lit-overview.txt]
+      2. Defining [./lit-defining.txt]
+      3. Rendering [./lit-rendering.txt]
+      4. Reactive properties [./lit-properties.txt]
+      5. Styles [./lit-styles.txt]
+      6. Lifecycle [./lit-lifecycle.txt]
+      7. Shadow DOM [./lit-shadow-dom.txt]
+      8. Events [./lit-events.txt]
+      9. Decorators [./lit-decorators.txt]
+
+ 3.  Templates
+      1. Overview [./lit-overview-2.txt]
+      2. Expressions [./lit-expressions.txt]
+      3. Conditionals [./lit-conditionals.txt]
+      4. Lists [./lit-lists.txt]
+      5. Built-in directives [./lit-directives.txt]
+      6. Custom directives [./lit-custom-directives.txt]
+
+ 4.  Composition
+      1. Overview [./lit-overview-3.txt]
+      2. Component composition [./lit-component-composition.txt]
+      3. Mixins [./lit-mixins.txt]
+      4. Controllers [./lit-controllers.txt]
+
+ 5.  Managing Data
+      1. Context [./lit-context.txt]
+      2. Async Tasks [./lit-task.txt]
+      3. Signals [./lit-signals.txt]
+
+ 6.  Tools and workflows
+      1. Overview [./lit-overview-4.txt]
+      2. Requirements [./lit-requirements.txt]
+      3. Development [./lit-development.txt]
+      4. Testing [./lit-testing.txt]
+      5. Publishing [./lit-publishing.txt]
+      6. Production [./lit-production.txt]
+      7. Starter kits [./lit-starter-kits.txt]
+      8. Adding Lit [./lit-adding-lit.txt]
+
+ 7.  Server rendering
+      1. Overview [./lit-overview-5.txt]
+      2. Server usage [./lit-server-usage.txt]
+      3. Client usage [./lit-client-usage.txt]
+      4. Authoring components [./lit-authoring.txt]
+      5. DOM emulation [./lit-dom-emulation.txt]
+
+ 8.  Frameworks
+      1. React [./lit-react.txt]
+
+ 9.  Localization
+      1. Overview [./lit-overview-6.txt]
+      2. Runtime mode [./lit-runtime-mode.txt]
+      3. Transform mode [./lit-transform-mode.txt]
+      4. CLI and config [./lit-cli-and-config.txt]
+      5. Best practices [./lit-best-practices.txt]
+
+ 10. API
+      1.  LitElement [./lit-litelement.txt]
+      2.  ReactiveElement [./lit-reactiveelement.txt]
+      3.  Templates [./lit-templates.txt]
+      4.  Styles [./lit-styles-2.txt]
+      5.  Decorators [./lit-decorators-2.txt]
+      6.  Directives [./lit-directives-2.txt]
+      7.  Custom directives [./lit-custom-directives-2.txt]
+      8.  Static HTML [./lit-static-html.txt]
+      9.  Controllers [./lit-controllers-2.txt]
+      10. Misc [./lit-misc.txt]
+
+ 11. Releases
+      1. Lit 3 upgrade guide [./lit-upgrade.txt]
+
+ 12. Related libraries
+      1. Standalone lit-html [./lit-standalone-templates.txt]
+      2. Lit Labs [./lit-labs.txt]
+
+ 13. Resources
+      1. Community [./lit-community.txt]
+
+
+CONTENTS: PUBLISHING [./lit-publishing.txt]
+
+ 1. Publishing to npm [./lit-publishing.txt]
+ 2. Publishing modern JavaScript [./lit-publishing.txt]
+    1. Compiling with TypeScript [./lit-publishing.txt]
+    2. Compiling with Babel [./lit-publishing.txt]
+ 3. Publishing best practices [./lit-publishing.txt]
+    1. Don't import polyfills into modules [./lit-publishing.txt]
+    2. Don't bundle, minify, or optimize modules [./lit-publishing.txt]
+    3. Include file extensions in import specifiers [./lit-publishing.txt]
+    4. Publish TypeScript typings [./lit-publishing.txt]
+    5. Self-define elements [./lit-publishing.txt]
+    6. Export element classes [./lit-publishing.txt]
+ 4. For more reading [./lit-publishing.txt]
+
+
+PUBLISHING
+
+
+CONTENTS
+
+ 1. Publishing to npm [./lit-publishing.txt]
+ 2. Publishing modern JavaScript [./lit-publishing.txt]
+    1. Compiling with TypeScript [./lit-publishing.txt]
+    2. Compiling with Babel [./lit-publishing.txt]
+ 3. Publishing best practices [./lit-publishing.txt]
+    1. Don't import polyfills into modules [./lit-publishing.txt]
+    2. Don't bundle, minify, or optimize modules [./lit-publishing.txt]
+    3. Include file extensions in import specifiers [./lit-publishing.txt]
+    4. Publish TypeScript typings [./lit-publishing.txt]
+    5. Self-define elements [./lit-publishing.txt]
+    6. Export element classes [./lit-publishing.txt]
+ 4. For more reading [./lit-publishing.txt]
+
+This page provides guidelines for publishing a Lit component tonpm
+[https://www.npmjs.com/], the package manager used by the vast majority of
+JavaScript libraries and developers. SeeStarter Kits [./lit-starter-kits.txt]for
+reusable component templates set up for publishing to npm.
+
+
+PUBLISHING TO NPM
+
+Permalink to “Publishing to npm” [./lit-publishing.txt]
+
+To publish your component to npm,see the instructions on contributing npm
+packages
+[https://docs.npmjs.com/packages-and-modules/contributing-packages-to-the-registry].
+
+Your package.json configuration should have thetype,main, andmodulefields:
+
+package.json
+
+
+        
+          
+{
+          
+"type":"module",
+          
+"main":"my-element.js",
+          
+"module":"my-element.js"
+          
+}
+        
+
+
+You should also create a README describing how to consume your component.
+
+
+PUBLISHING MODERN JAVASCRIPT
+
+Permalink to “Publishing modern JavaScript” [./lit-publishing.txt]
+
+We recommend publishing JavaScript modules in standardES2021
+[https://compat-table.github.io/compat-table/es2016plus/]syntax, as this is
+supported on all evergreen browsers and results in the fastest and smallest
+JavaScript. Users of your package can always use a compiler to support older
+browsers, but they can't transform legacy JavaScript to modern syntax if you
+pre-compile your code before publishing.
+
+However, it is important that if you are using newly proposed or non-standard
+JavaScript features such as TypeScript, decorators, and class fields,
+youshouldcompile those features to standard ES2021 supported natively in
+browsers before publishing to npm.
+
+
+COMPILING WITH TYPESCRIPT
+
+Permalink to “Compiling with TypeScript” [./lit-publishing.txt]
+
+The following JSON sample is a partialtsconfig.jsonthat uses recommended options
+for targeting ES2021, enables compilation of decorators, and outputs.d.tstypes
+for users:
+
+tsconfig.json
+
+
+        
+          
+"compilerOptions":{
+          
+"target":"es2021",
+          
+"module":"es2015",
+          
+"moduleResolution":"node",
+          
+"lib":["es2021","dom"],
+          
+"declaration":true,
+          
+"declarationMap":true,
+          
+"experimentalDecorators":true,
+          
+"useDefineForClassFields":false
+          
+}
+        
+
+
+Note, settinguseDefineForClassFieldstofalseshould only be required when
+thetargetis set toes2022or greater includingesnext, but it's recommended to
+explicitly ensure this setting isfalse.
+
+When compiling from TypeScript, you should include declaration files (generated
+based ondeclaration: trueabove) for your component's types in thetypesfield
+ofpackage.json, and ensure the.d.tsand.d.ts.mapfiles are published as well:
+
+package.json
+
+
+        
+          
+{
+          
+...
+          
+"types":"my-element.d.ts"
+          
+}
+        
+
+
+See thetsconfig.json documentation
+[https://www.typescriptlang.org/docs/handbook/tsconfig-json.html]for more
+information.
+
+
+COMPILING WITH BABEL
+
+Permalink to “Compiling with Babel” [./lit-publishing.txt]
+
+To compile a Lit component that uses proposed JavaScript features not yet
+included in ES2021, use Babel.
+
+Install Babel and the Babel plugins you need. For example:
+
+
+        
+          
+npm install --save-dev \
+          
+  @babel/core \
+          
+  @babel/cli \
+          
+  @babel/preset-env \
+          
+  @babel/plugin-proposal-decorators
+        
+
+
+Configure Babel. For example:
+
+babel.config.json
+
+
+        
+          
+{
+          
+"presets":[
+          
+["@babel/preset-env",{"targets":"defaults"}]
+          
+],
+          
+"plugins":[
+          
+["@babel/plugin-proposal-decorators",{"version":"2023-05"}]
+          
+]
+          
+}
+        
+
+
+You can adjust the"targets"option to target browsers you wish to support.
+See@babel/preset-env [https://babeljs.io/docs/babel-preset-env]for available
+options.
+
+You can run Babel via a bundler plugin such as@rollup/plugin-babel
+[https://www.npmjs.com/package/@rollup/plugin-babel], or from the command line.
+See theBabel documentation [https://babeljs.io/docs/en/]for more information.
+
+
+PUBLISHING BEST PRACTICES
+
+Permalink to “Publishing best practices” [./lit-publishing.txt]
+
+The following are other good practices to follow when publishing reusable Web
+Components.
+
+
+DON'T IMPORT POLYFILLS INTO MODULES
+
+Permalink to “Don't import polyfills into modules” [./lit-publishing.txt]
+
+Polyfills are an application concern, so the application should depend directly
+on them, not individual packages. The exact polyfills needed often depends on
+the browsers the application needs to support, and that choice is best left to
+the application developer using your component. Your component's
+documentationshouldclearly identify any APIs it uses that may require polyfills.
+
+Packages may need to depend on polyfills for tests and demos, so if they're
+needed, they should only go indevDependencies.
+
+
+DON'T BUNDLE, MINIFY, OR OPTIMIZE MODULES
+
+Permalink to “Don't bundle, minify, or optimize modules” [./lit-publishing.txt]
+
+Bundling and other optimizations are application concerns. Bundling a reusable
+component before publishing to npm can also introduce multiple versions of Lit
+(and other packages) into a user's application since npm can't deduplicate the
+packages. This causes bloat and may cause bugs.
+
+Optimizing modules before publication may also prevent application-level
+optimizations.
+
+Bundling and other optimizations can be valuable when serving a module from a
+CDN, but since users may need to use multiple packages that depend on Lit,
+serving from a CDN can result in users loading more code than necessary. For
+these reasons we recommend performance-sensitive applications always build from
+npm where packages can be deduplicated, rather than loading bundled packages off
+of a CDN.
+
+If you want to support usage from a CDN, we recommend making a clear separation
+between the CDN modules and the modules intended for production use. For
+example, placing them in a separate folder, or only adding them as part of a
+GitHub release and not adding them to the published npm module.
+
+
+INCLUDE FILE EXTENSIONS IN IMPORT SPECIFIERS
+
+Permalink to “Include file extensions in import specifiers”
+[./lit-publishing.txt]
+
+Node module resolution doesn't require file extensions because it does a search
+of the file system looking for one of several file extensions if one isn't
+given. When you importsome-package/foo, Node will importsome-package/foo.jsif it
+exists. Likewise, build tools that resolve package specifiers to URLs can also
+do this file system search at build time.
+
+However, theimport maps [https://github.com/WICG/import-maps]specification that
+isstarting to ship [https://chromestatus.com/feature/5315286962012160]in
+browsers will allow the browser to load modules with bare package specifiers
+from sourceuntransformed, by providing a mapping of import specifiers to URLs in
+an import map manifest (that will likely be tool generated based on your e.g.
+npm installation).
+
+Import maps will allow mapping imports to URLs, but they only have two type of
+mappings: exact and prefix. That means it is easy to aliasallmodules under a
+given package by mapping the package name to a single URL prefix. However, if
+you write imports without file extensions, it means thateach filein your package
+would need an entry in the import map. This could greatly bloat the import map.
+
+Thus, to prepare your source now to be optimally compatible with import maps, we
+recommend authoring with file extensions on imports.
+
+
+PUBLISH TYPESCRIPT TYPINGS
+
+Permalink to “Publish TypeScript typings” [./lit-publishing.txt]
+
+To make your element easy to use from TypeScript, we recommend that you:
+
+ * Add anHTMLElementTagNameMapentry for all elements authored in TypeScript.
+   
+   
+               
+                 
+   @customElement('my-element')
+                 
+   exportclassMyElementextendsLitElement{/* ... */}
+                 
+   
+   
+                 
+   declareglobal{
+                 
+   interfaceHTMLElementTagNameMap{
+                 
+   "my-element":MyElement;
+                 
+   }
+                 
+   }
+               
+   
+
+ * Publish your.d.tstypings in your npm package.
+
+For more information aboutHTMLElementTagNameMap, seeProviding good TypeScript
+typings [./lit-defining.txt].
+
+
+SELF-DEFINE ELEMENTS
+
+Permalink to “Self-define elements” [./lit-publishing.txt]
+
+The module that declares the web component class should always include a call
+tocustomElements.define()(or the@customElementdecorator) to define the element.
+
+Currently, web components are always defined in a global registry. Each custom
+element definition needs to use a unique tag nameanda unique JavaScript class.
+Attempting to register the same tag name twice, or the same class twice will
+fail with an error. Simply exporting a class and expecting the user to
+calldefine()is brittle. If two different components both depend on a shared
+third component, and both try to define it, one will fail. This isn't a problem
+if an element is always defined in the same module where its class is declared.
+
+One downside of this approach is that if two different elements use the same tag
+name, they can't both be imported to the same project.
+
+Work is progressing on addingScoped Custom Element Registries
+[https://github.com/WICG/webcomponents/blob/gh-pages/proposals/Scoped-Custom-Element-Registries.md]to
+the platform. Scoped registries allow a custom element's tag name to be chosen
+by the user of the component for a given shadow root scope. Once browsers start
+shipping this feature, it will become practical to publish two modules for each
+component: one that exports the custom element class with no side effects, and
+one that registers it globally with a tag name.
+
+Until then, we recommend continuing to register elements in the global registry.
+
+
+EXPORT ELEMENT CLASSES
+
+Permalink to “Export element classes” [./lit-publishing.txt]
+
+In order to support subclassing, export your element class from the module that
+defines it. This allows subclassing for extension purposes, as well as for
+registering inScoped Custom Element Registries
+[https://github.com/WICG/webcomponents/blob/gh-pages/proposals/Scoped-Custom-Element-Registries.md]in
+the future.
+
+
+FOR MORE READING
+
+Permalink to “For more reading” [./lit-publishing.txt]
+
+For a more general guide for creating high-quality reusable web components, see
+theGold Standard Checklist for Web Components
+[https://github.com/webcomponents/gold-standard/wiki].
+
+Edit this page
+[https://github.com/lit/lit.dev/edit/main/packages/lit-dev-content/./site/docs/v3/tools/publishing.md]
+
+PreviousTesting [./lit-testing.txt]NextBuilding for production
+[./lit-production.txt]

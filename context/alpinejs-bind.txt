@@ -1,0 +1,314 @@
+X-BIND
+
+x-bindallows you to set HTML attributes on elements based on the result of
+JavaScript expressions.
+
+For example, here's a component where we will usex-bindto set the placeholder
+value of an input.
+
+
+      
+<divx-data="{ placeholderText: 'Type here...' }">
+      
+    <inputtype="text"x-bind:placeholder="placeholderText">
+      
+</div>
+
+
+
+SHORTHAND SYNTAX [./alpinejs-bind.txt]
+
+Ifx-bind:is too verbose for your liking, you can use the shorthand::. For
+example, here is the same input element as above, but refactored to use the
+shorthand syntax.
+
+
+      
+<inputtype="text" :placeholder="placeholderText">
+
+
+> Despite not being included in the above snippet,x-bindcannot be used if no
+> parent element hasx-datadefined.→ Read more aboutx-data [./alpinejs-data.txt]
+
+
+BINDING CLASSES [./alpinejs-bind.txt]
+
+x-bindis most often useful for setting specific classes on an element based on
+your Alpine state.
+
+Here's a simple example of a simple dropdown toggle, but instead of usingx-show,
+we'll use a "hidden" class to toggle an element.
+
+
+      
+<divx-data="{ open: false }">
+      
+    <buttonx-on:click="open =! open">Toggle Dropdown</button>
+      
+ 
+      
+    <div :class="open ?'':'hidden'">
+      
+        Dropdown Contents...
+      
+    </div>
+      
+</div>
+
+
+Now, whenopenisfalse, the "hidden" class will be added to the dropdown.
+
+
+SHORTHAND CONDITIONALS [./alpinejs-bind.txt]
+
+In cases like these, if you prefer a less verbose syntax you can use
+JavaScript's short-circuit evaluation instead of standard conditionals:
+
+
+      
+<div :class="show ?'':'hidden'">
+      
+<!-- Is equivalent to: -->
+      
+<div :class="show ||'hidden'">
+
+
+The inverse is also available to you. Suppose instead ofopen, we use a variable
+with the opposite value:closed.
+
+
+      
+<div :class="closed ?'hidden':''">
+      
+<!-- Is equivalent to: -->
+      
+<div :class="closed &&'hidden'">
+
+
+
+CLASS OBJECT SYNTAX [./alpinejs-bind.txt]
+
+Alpine offers an additional syntax for toggling classes if you prefer. By
+passing a JavaScript object where the classes are the keys and booleans are the
+values, Alpine will know which classes to apply and which to remove. For
+example:
+
+
+      
+<div :class="{ 'hidden': ! show }">
+
+
+This technique offers a unique advantage to other methods. When using
+object-syntax, Alpine will NOT preserve original classes applied to an
+element'sclassattribute.
+
+For example, if you wanted to apply the "hidden" class to an element before
+Alpine loads, AND use Alpine to toggle its existence you can only achieve that
+behavior using object-syntax:
+
+
+      
+<divclass="hidden" :class="{ 'hidden': ! show }">
+
+
+In case that confused you, let's dig deeper into how Alpine
+handlesx-bind:classdifferently than other attributes.
+
+
+SPECIAL BEHAVIOR [./alpinejs-bind.txt]
+
+x-bind:classbehaves differently than other attributes under the hood.
+
+Consider the following case.
+
+
+      
+<divclass="opacity-50" :class="hide &&'hidden'">
+
+
+If "class" were any other attribute, the:classbinding would overwrite any
+existing class attribute, causingopacity-50to be overwritten by
+eitherhiddenor''.
+
+However, Alpine treatsclassbindings differently. It's smart enough to preserve
+existing classes on an element.
+
+For example, ifhideis true, the above example will result in the following DOM
+element:
+
+
+      
+<divclass="opacity-50 hidden">
+
+
+Ifhideis false, the DOM element will look like:
+
+
+      
+<divclass="opacity-50">
+
+
+This behavior should be invisible and intuitive to most users, but it is worth
+mentioning explicitly for the inquiring developer or any special cases that
+might crop up.
+
+
+BINDING STYLES [./alpinejs-bind.txt]
+
+Similar to the special syntax for binding classes with JavaScript objects,
+Alpine also offers an object-based syntax for bindingstyleattributes.
+
+Just like the class objects, this syntax is entirely optional. Only use it if it
+affords you some advantage.
+
+
+      
+<div :style="{ color: 'red', display: 'flex' }">
+      
+ 
+      
+<!-- Will render: -->
+      
+<divstyle="color: red; display: flex;" ...>
+
+
+Conditional inline styling is possible using expressions just like with
+x-bind:class. Short circuit operators can be used here as well by using a styles
+object as the second operand.
+
+
+      
+<divx-bind:style="true&& { color: 'red' }">
+      
+ 
+      
+<!-- Will render: -->
+      
+<divstyle="color: red;">
+
+
+One advantage of this approach is being able to mix it in with existing styles
+on an element:
+
+
+      
+<divstyle="padding: 1rem;" :style="{ color: 'red', display: 'flex' }">
+      
+ 
+      
+<!-- Will render: -->
+      
+<divstyle="padding: 1rem; color: red; display: flex;" ...>
+
+
+And like most expressions in Alpine, you can always use the result of a
+JavaScript expression as the reference:
+
+
+      
+<divx-data="{ styles: { color: 'red', display: 'flex' }}">
+      
+    <div :style="styles">
+      
+</div>
+      
+ 
+      
+<!-- Will render: -->
+      
+<div ...>
+      
+    <divstyle="color: red; display: flex;" ...>
+      
+</div>
+
+
+
+BINDING ALPINE DIRECTIVES DIRECTLY [./alpinejs-bind.txt]
+
+x-bindallows you to bind an object of different directives and attributes to an
+element.
+
+The object keys can be anything you would normally write as an attribute name in
+Alpine. This includes Alpine directives and modifiers, but also plain HTML
+attributes. The object values are either plain strings, or in the case of
+dynamic Alpine directives, callbacks to be evaluated by Alpine.
+
+
+      
+<divx-data="dropdown">
+      
+    <buttonx-bind="trigger">Open Dropdown</button>
+      
+ 
+      
+    <spanx-bind="dialogue">Dropdown Contents</span>
+      
+</div>
+      
+ 
+      
+<script>
+      
+    document.addEventListener('alpine:init', () => {
+      
+        Alpine.data('dropdown', () => ({
+      
+            open: false,
+      
+ 
+      
+            trigger: {
+      
+                ['x-ref']: 'trigger',
+      
+                ['@click']() {
+      
+this.open =true
+      
+                },
+      
+            },
+      
+ 
+      
+            dialogue: {
+      
+                ['x-show']() {
+      
+returnthis.open
+      
+                },
+      
+                ['@click.outside']() {
+      
+this.open =false
+      
+                },
+      
+            },
+      
+        }))
+      
+    })
+      
+</script>
+
+
+There are a couple of caveats to this usage ofx-bind:
+
+> When the directive being "bound" or "applied" isx-for, you should return a
+> normal expression string from the callback. For example:['x-for']() { return
+> 'item in items' }
+
+Ecosystem sponsor
+
+Postmark delivers your app's transactional and broadcast email fast, with
+industry-leading deliverability and the tools developers need to see exactly
+what happened to every message.
+
+postmarkapp.com → [https://postmarkapp.com]
+← x-show [./alpinejs-show.txt]
+x-on → [./alpinejs-on.txt]
+
+Code highlighting provided byTorchlight [https://torchlight.dev]

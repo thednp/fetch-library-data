@@ -1,0 +1,32 @@
+INTEGRATE ESLINT
+
+
+TABLE OF CONTENTS
+
+ 1. Integrate with the Node.js API Tutorial [./eslint-integrate.txt]
+ 2. Node.js API Reference [./eslint-integrate.txt]
+
+This guide is intended for those who wish to integrate the functionality of
+ESLint into other applications by using the ESLint API.
+
+In order to integrate ESLint, it’s recommended that:
+
+ * You know JavaScript since ESLint is written in JavaScript.
+ * You have some familiarity with Node.js since ESLint runs on it.
+
+If that sounds like you, then continue reading to get started.
+
+
+INTEGRATE WITH THE NODE.JS API TUTORIAL [integration-tutorial]
+
+This tutorial walks you through the process of creating a basic integration with
+ESLint using the Node.js API.
+
+
+NODE.JS API REFERENCE [nodejs-api]
+
+If you’re interested in writing a tool that uses ESLint, then you can use the
+Node.js API to get programmatic access to functionality.
+
+Edit this page
+[https://github.com/eslint/eslint/edit/main/docs/./src/integrate/index.md]

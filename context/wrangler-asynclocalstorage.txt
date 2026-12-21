@@ -1,0 +1,203 @@
+1. Home [./wrangler-index.txt]
+ 2. /Workers [./wrangler-workers.txt]
+ 3. / …
+    Runtime APIs [./wrangler-runtime-apis.txt]
+ 4. /Node.js compatibility [./wrangler-nodejs.txt]
+ 5. /AsyncLocalStorage
+
+
+ASYNCLOCALSTORAGE
+
+Last updatedApr 23, 2026Copy as MarkdownView as Markdown [index.md]Agent setup
+[./wrangler-agent-setup.txt]
+OverviewBackgroundConstructorMethodsStatic MethodsExamplesFetch ListenerMultiple
+storesUnhandled RejectionsAsyncLocalStorage.bind() and
+AsyncLocalStorage.snapshot()AsyncResourceConstructorMethodsCaveats
+
+
+
+BACKGROUND
+
+./wrangler-asynclocalstorage.txt
+
+Note
+
+For compatibility dates of2026-08-04or later, Workers enables
+bothnodejs_compatandnodejs_compat_v2by default. These flags are not used for
+these compatibility dates. Existing projects do not need to remove them when
+updating their compatibility date. For earlier dates, addnodejs_compatto
+yourWrangler configuration file [./wrangler-configuration-8.txt]to opt in. For
+instructions to turn off Node.js compatibility, refer to theNode.js
+compatibility flag [./wrangler-compatibility-flags.txt].
+
+Cloudflare Workers provides an implementation of a subset of the
+Node.jsAsyncLocalStorage↗︎
+[https://nodejs.org/dist/latest-v18.x/docs/api/async_context.html#class-asynclocalstorage]API
+for creating in-memory stores that remain coherent through asynchronous
+operations.
+
+
+CONSTRUCTOR
+
+./wrangler-asynclocalstorage.txt
+
+import { AsyncLocalStorage } from "node:async_hooks";const asyncLocalStorage = new AsyncLocalStorage();
+
+ * new AsyncLocalStorage(): AsyncLocalStorage
+   * Returns a newAsyncLocalStorageinstance.
+
+
+METHODS
+
+./wrangler-asynclocalstorage.txt
+
+ * getStore(): any
+   
+   * Returns the current store. If called outside of an asynchronous context
+     initialized by callingasyncLocalStorage.run(), it returnsundefined.
+
+ * run(storeany, callbackfunction, ...argsarguments): any
+   
+   * Runs a function synchronously within a context and returns its return
+     value. The store is not accessible outside of the callback function. The
+     store is accessible to any asynchronous operations created within the
+     callback. The optionalargsare passed to the callback function. If the
+     callback function throws an error, the error is thrown byrun()also.
+
+ * exit(callbackfunction, ...argsarguments): any
+   
+   * Runs a function synchronously outside of a context and returns its return
+     value. This method is equivalent to callingrun()with thestorevalue set
+     toundefined.
+
+
+STATIC METHODS
+
+./wrangler-asynclocalstorage.txt
+
+ * AsyncLocalStorage.bind(fn): function
+   
+   * Captures the asynchronous context that is current whenbind()is called and
+     returns a function that enters that context before calling the passed in
+     function.
+
+ * AsyncLocalStorage.snapshot(): function
+   
+   * Captures the asynchronous context that is current whensnapshot()is called
+     and returns a function that enters that context before calling a given
+     function.
+
+
+EXAMPLES
+
+./wrangler-asynclocalstorage.txt
+
+
+FETCH LISTENER
+
+./wrangler-asynclocalstorage.txt
+
+import { AsyncLocalStorage } from 'node:async_hooks';const asyncLocalStorage = new AsyncLocalStorage();let idSeq = 0;export default {  async fetch(req) {    return asyncLocalStorage.run(idSeq++, () => {      // Simulate some async activity...      await scheduler.wait(1000);      return new Response(asyncLocalStorage.getStore());    });  }};
+
+
+MULTIPLE STORES
+
+./wrangler-asynclocalstorage.txt
+
+The API supports multipleAsyncLocalStorageinstances to be used concurrently.
+
+import { AsyncLocalStorage } from 'node:async_hooks';const als1 = new AsyncLocalStorage();const als2 = new AsyncLocalStorage();export default {  async fetch(req) {    return als1.run(123, () => {      return als2.run(321, () => {        // Simulate some async activity...        await scheduler.wait(1000);        return new Response(`${als1.getStore()}-${als2.getStore()}`);      });    });  }};
+
+
+UNHANDLED REJECTIONS
+
+./wrangler-asynclocalstorage.txt
+
+When aPromiserejects and the rejection is unhandled, the async context
+propagates to the'unhandledrejection'event handler:
+
+import { AsyncLocalStorage } from "node:async_hooks";const asyncLocalStorage = new AsyncLocalStorage();let idSeq = 0;addEventListener("unhandledrejection", (event) => {	console.log(asyncLocalStorage.getStore(), "unhandled rejection!");});export default {	async fetch(req) {		return asyncLocalStorage.run(idSeq++, () => {			// Cause an unhandled rejection!			throw new Error("boom");		});	},};
+
+
+ASYNCLOCALSTORAGE.BIND()ANDASYNCLOCALSTORAGE.SNAPSHOT()
+
+./wrangler-asynclocalstorage.txt
+
+import { AsyncLocalStorage } from "node:async_hooks";const als = new AsyncLocalStorage();function foo() {	console.log(als.getStore());}function bar() {	console.log(als.getStore());}const oneFoo = als.run(123, () => AsyncLocalStorage.bind(foo));oneFoo(); // prints 123const snapshot = als.run("abc", () => AsyncLocalStorage.snapshot());snapshot(foo); // prints 'abc'snapshot(bar); // prints 'abc'
+
+import { AsyncLocalStorage } from "node:async_hooks";const als = new AsyncLocalStorage();class MyResource {	#runInAsyncScope = AsyncLocalStorage.snapshot();	doSomething() {		this.#runInAsyncScope(() => {			return als.getStore();		});	}}const myResource = als.run(123, () => new MyResource());console.log(myResource.doSomething()); // prints 123
+
+
+ASYNCRESOURCE
+
+./wrangler-asynclocalstorage.txt
+
+TheAsyncResource↗︎
+[https://nodejs.org/dist/latest-v18.x/docs/api/async_context.html#class-asyncresource]class
+is a component of Node.js' async context tracking API that allows users to
+create their own async contexts. Objects that extend fromAsyncResourceare
+capable of propagating the async context in much the same way as promises.
+
+Note thatAsyncLocalStorage.snapshot()andAsyncLocalStorage.bind()provide a better
+approach.AsyncResourceis provided solely for backwards compatibility with
+Node.js.
+
+
+CONSTRUCTOR
+
+./wrangler-asynclocalstorage.txt
+
+import { AsyncResource, AsyncLocalStorage } from "node:async_hooks";const als = new AsyncLocalStorage();class MyResource extends AsyncResource {	constructor() {		// The type string is required by Node.js but unused in Workers.		super("MyResource");	}	doSomething() {		this.runInAsyncScope(() => {			return als.getStore();		});	}}const myResource = als.run(123, () => new MyResource());console.log(myResource.doSomething()); // prints 123
+
+ * new AsyncResource(typestring, optionsAsyncResourceOptions): AsyncResource
+   
+   * Returns a newAsyncResource. Importantly, while the constructor arguments
+     are required in Node.js' implementation ofAsyncResource, they are not used
+     in Workers.
+ * AsyncResource.bind(fnfunction, typestring, thisArgany)
+   * Binds the given function to the current async context.
+
+
+METHODS
+
+./wrangler-asynclocalstorage.txt
+ * asyncResource.bind(fnfunction, thisArgany)
+   * Binds the given function to the async context associated with
+     thisAsyncResource.
+ * asyncResource.runInAsyncScope(fnfunction, thisArgany, ...argsarguments)
+   * Call the provided function with the given arguments in the async context
+     associated with thisAsyncResource.
+
+
+CAVEATS
+
+./wrangler-asynclocalstorage.txt
+
+ * TheAsyncLocalStorageimplementation provided by Workers intentionally omits
+   support for theasyncLocalStorage.enterWith()↗︎
+   [https://nodejs.org/dist/latest-v18.x/docs/api/async_context.html#asynclocalstorageenterwithstore]andasyncLocalStorage.disable()↗︎
+   [https://nodejs.org/dist/latest-v18.x/docs/api/async_context.html#asynclocalstoragedisable]methods.
+
+ * Workers does not implement the fullasync_hooks↗︎
+   [https://nodejs.org/dist/latest-v18.x/docs/api/async_hooks.html]API upon
+   which Node.js' implementation ofAsyncLocalStorageis built.
+
+ * Workers does not implement the ability to create anAsyncResourcewith an
+   explicitly identified trigger context as allowed by Node.js. This means that
+   a newAsyncResourcewill always be bound to the async context in which it was
+   created.
+
+ * Thenables (non-Promise objects that expose athen()method) are not fully
+   supported when usingAsyncLocalStorage. When working with thenables, instead
+   useAsyncLocalStorage.snapshot()↗︎
+   [https://nodejs.org/api/async_context.html#static-method-asynclocalstoragesnapshot]to
+   capture a snapshot of the current context.
+
+Previousassert [./wrangler-assert.txt]NextBuffer [./wrangler-buffer.txt]
+
+Was this helpful?
+
+YesNo
+Edit page
+[https://github.com/cloudflare/cloudflare-docs/edit/production/src/content/docs/workers/runtime-apis/nodejs/asynclocalstorage.mdx]Report
+issue [https://github.com/cloudflare/cloudflare-docs/issues/new/choose]

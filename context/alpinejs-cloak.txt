@@ -1,0 +1,73 @@
+X-CLOAK
+
+Sometimes, when you're using AlpineJS for a part of your template, there is a
+"blip" where you might see your uninitialized template after the page loads, but
+before Alpine loads.
+
+x-cloakaddresses this scenario by hiding the element it's attached to until
+Alpine is fully loaded on the page.
+
+Forx-cloakto work however, you must add the following CSS to the page.
+
+
+      
+[x-cloak] { display: none!important; }
+
+
+The following example will hide the<span>tag until itsx-showis specifically set
+to true, preventing any "blip" of the hidden element onto screen as Alpine
+loads.
+
+
+      
+<spanx-cloakx-show="false">This will not 'blip' onto screen at any point</span>
+
+
+x-cloakdoesn't just work on elements hidden byx-showorx-if: it also ensures that
+elements containing data are hidden until the data is correctly set. The
+following example will hide the<span>tag until Alpine has set its text content
+to themessageproperty.
+
+
+      
+<spanx-cloakx-text="message"></span>
+
+
+When Alpine loads on the page, it removes allx-cloakproperty from the element,
+which also removes thedisplay: none;applied by CSS, therefore showing the
+element.
+
+
+ALTERNATIVE TO GLOBAL SYNTAX
+
+If you'd like to achieve this same behavior, but avoid having to include a
+global style, you can use the following cool, but admittedly odd trick:
+
+
+      
+<templatex-if="true">
+      
+    <spanx-text="message"></span>
+      
+</template>
+
+
+This will achieve the same goal asx-cloakby just leveraging the wayx-ifworks.
+
+Because<template>elements are "hidden" in browsers by default, you won't see
+the<span>until Alpine has had a chance to render thex-if="true"and show it.
+
+Again, this solution is not for everyone, but it's worth mentioning for special
+cases.
+
+Ecosystem sponsor
+
+Postmark delivers your app's transactional and broadcast email fast, with
+industry-leading deliverability and the tools developers need to see exactly
+what happened to every message.
+
+postmarkapp.com → [https://postmarkapp.com]
+← x-ref [./alpinejs-ref.txt]
+x-teleport → [./alpinejs-teleport.txt]
+
+Code highlighting provided byTorchlight [https://torchlight.dev]

@@ -1,0 +1,228 @@
+SVG
+
+
+
+CREATE SVG MAGIC. MORPH, DRAW, DRAG AND SO MUCH MORE WITH GSAP SVG PLUGINS
+
+
+
+
+SAVETIME
+
+
+HEAVYLIFTING
+
+
+
+
+Morph SVG with one line of code, even if the number of points are wildly
+different
+
+
+UNLEASH YOUR SVGENIUS
+
+Animate any object along a pathEdit the path in the browserReveal (or hide) the
+stroke of an SVG elementEasily morph SVG pathsCombine SVG PluginsDig deep for
+granular control
+Animate any object along a pathEdit the path in the browserReveal (or hide) the
+stroke of an SVG elementEasily morph SVG pathsCombine SVG PluginsDig deep for
+granular control
+Demo [https://codepen.io/GreenSock/pen/yLGqXzZ]Docs [./gsap-draggable.txt]
+
+
+DRAGGABLE + INERTIA
+
+
+ANIMATION THAT ISN'T A DRAG
+
+Make any SVG element draggable, spinnable or flickable with Draggable + Inertia
+
+ * 
+ * 
+ * 
+ * 
+
+
+PLUGINS FOR CREATING SLICK SVG ANIMATIONS
+
+ * MORPHSVG
+   
+   
+   
+   
+   
+   
+   CREATE MORPHING MAGIC WITH MORPHSVG PLUGIN.
+   
+   MorphSVG [./gsap-morphsvgplugin.txt]
+
+ * DRAWSVG
+   
+   
+   
+   
+   
+   
+   PROGRESSIVELY REVEAL (OR HIDE) THE STROKE OF AN SVG.
+   
+   DrawSVG [./gsap-drawsvgplugin.txt]
+
+ * MOTIONPATH
+   
+   
+   
+   
+   
+   
+   FORGE YOUR OWN (MOTION) PATH WITH THIS POWERFUL PLUGIN.
+   
+   MotionPath [./gsap-motionpathplugin.txt]
+
+ * MOTIONPATHHELPER
+   
+   
+   
+   
+   
+   
+   INTERACTIVELY EDIT A MOTION PATH DIRECTLY IN THE BROWSER.
+   
+   MotionPathHelper [./gsap-motionpathhelper.txt]
+
+ * DRAGGABLE+INERTIA
+   
+   
+   
+   
+   
+   
+   DRAG, SPIN, AND TOSS OBJECTS WHILE ADDING MOMENTUM WITH EASE.
+   
+   Draggable+Inertia [./gsap-inertiaplugin.txt]
+
+ * 
+   GetGSAP [https://gsap.com/docs/v3/Installation]
+
+ * Every time a new GSAP plugin is introduced, I'm close to bursting from
+   excitement. The simplicity of the API makes applying these tools in projects
+   such a dream.
+   
+   Ryan Mulligan
+
+ * GSAP is the best thing that happened to SVG animations since SVG animations.
+   
+   Sara Soueidan / Inclusive design engineer
+
+ * There is no doubt that GSAP is currently the best available tool for creating
+   astonishing interactive websites and animation effects.
+   
+   Petr Tichy / Front-end Dev - ihatetomatoes.net
+
+ * The depth of GSAP blows me away like all the time. It seems like I stumble on
+   something new and amazing every time I peek at the docs.
+   
+   Adam Kuhn / Front-End Developer
+
+ * Go to testimonial 0
+ * Go to testimonial 1
+ * Go to testimonial 2
+ * Go to testimonial 3
+
+
+
+FEATURED COMMUNITY DEMOS
+
+
+
+
+ * PLAY HARD
+   
+   [https://codepen.io/chrisgannon/pen/KONLar]
+   
+   CHRIS GANNON
+   
+   
+
+
+ * ADD TO CART
+   
+   [https://codepen.io/aaroniker/pen/pogGgbx]
+   
+   ARON IKER
+   
+   
+
+
+ * FLAIR CONFETTI
+   
+   [https://codepen.io/GreenSock/pen/MYYvaLy/4846cdb0275a53c53c4dd6e6bd54d8f8?editors=0010]
+   
+   GSAP
+   
+   
+
+
+ * LOOP
+   
+   [https://codepen.io/cassie-codes/pen/mdddaRG?editors=1000]
+   
+   CASSIE EVANS
+   
+   
+
+
+ * MORPH CONFETTI
+   
+   [https://codepen.io/osmosupply/pen/yyyzMee]
+   
+   OSMO
+   
+   
+
+
+ * PAPER CUT
+   
+   [https://codepen.io/aaroniker/pen/RwwZGmj?editors=1000]
+   
+   AARON IKER
+   
+   
+
+
+ * TEMPERATURE SLIDER
+   
+   [https://codepen.io/chrisgannon/pen/vjNNew]
+   
+   CHRIS GANNON
+   
+   
+
+
+ * WEBFLOW X GSAP
+   
+   [https://codepen.io/GreenSock/pen/XJJgeZv/277f42c580830117a5a7c8d2606e15bb]
+   
+   GSAP
+   
+   
+
+Demos on Codepen [https://codepen.io/collection/NqewVd]
+
+
+SHOWCASE
+
+GSAP Showreel 2025 [https://www.youtube.com/watch?v=rOs-TFUeuSg]
+
+Autopilot/ OFF+BRAND. [https://launch.joinautopilot.com/]
+
+
+
+
+
+
+
+
+
+ScrollTrigger, Draggable, SplitText, Inertia, CustomEase
+
+Explore All Showcases [https://gsap.com/showcases]

@@ -1,0 +1,51 @@
+1. Home [./wrangler-index.txt]
+ 2. /Workers [./wrangler-workers.txt]
+ 3. / …
+    Runtime APIs [./wrangler-runtime-apis.txt]
+ 4. /Bindings (env) [./wrangler-bindings.txt]
+ 5. /Version metadata
+
+
+VERSION METADATA
+
+Last updatedJul 3, 2026Copy as MarkdownView as Markdown [index.md]Agent setup
+[./wrangler-agent-setup.txt]
+OverviewInterface
+
+
+The version metadata binding can be used to access metadata associated with
+aversion [./wrangler-versions-and-deployments.txt]from inside the Workers
+runtime.
+
+Worker version ID, version tag and timestamp of when the version was created are
+available through the version metadata binding. They can be used in events sent
+toWorkers Analytics Engine [./wrangler-analytics-engine.txt]or to any
+third-party analytics/metrics service in order to aggregate by Worker version.
+
+To use the version metadata binding, update your Worker's Wrangler file:
+
+{	"version_metadata": {		"binding": "CF_VERSION_METADATA"	}}
+
+[version_metadata]binding = "CF_VERSION_METADATA"
+
+
+INTERFACE
+
+./wrangler-version-metadata.txt
+
+An example of how to access the version ID and version tag from within a Worker
+to send events toWorkers Analytics Engine [./wrangler-analytics-engine.txt]:
+
+export default {  async fetch(request, env, ctx) {    const { id: versionId, tag: versionTag, timestamp: versionTimestamp } = env.CF_VERSION_METADATA;    env.WAE.writeDataPoint({      indexes: [versionId],      blobs: [versionTag, versionTimestamp],      //...    });    //...  },};
+
+interface Environment {  CF_VERSION_METADATA: WorkerVersionMetadata;  WAE: AnalyticsEngineDataset;}export default {  async fetch(request, env, ctx) {    const { id: versionId, tag: versionTag } = env.CF_VERSION_METADATA;    env.WAE.writeDataPoint({      indexes: [versionId],      blobs: [versionTag],      //...    });    //...  },} satisfies ExportedHandler<Env>;
+
+PreviousVectorize ↗︎ [./wrangler-client-api.txt]NextWorkflows ↗︎
+[./wrangler-workflows.txt]
+
+Was this helpful?
+
+YesNo
+Edit page
+[https://github.com/cloudflare/cloudflare-docs/edit/production/src/content/docs/workers/runtime-apis/bindings/version-metadata.mdx]Report
+issue [https://github.com/cloudflare/cloudflare-docs/issues/new/choose]

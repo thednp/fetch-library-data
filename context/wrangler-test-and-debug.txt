@@ -1,0 +1,223 @@
+1. Home [./wrangler-index.txt]
+ 2. /Workers [./wrangler-workers.txt]
+ 3. /Previews [./wrangler-previews.txt]
+ 4. /Test and debug
+
+
+TEST AND DEBUG
+
+Last updatedNov 23, 2026Copy as MarkdownView as Markdown [index.md]Agent setup
+[./wrangler-agent-setup.txt]
+OverviewLogs and tracesTail WorkersMetricsProfile a PreviewUse dashboardUse
+Cloudflare CLIUse APIBrowser evidenceExporting dataCurrent limitations
+
+
+Previews support the sameWorkers Observability
+[./wrangler-observability.txt]features as production —logs
+[./wrangler-workers-logs.txt],traces [./wrangler-traces.txt],metrics
+[./wrangler-metrics-and-analytics.txt],profiles
+[./wrangler-profiling-in-production.txt], andTail Workers
+[./wrangler-tail-workers.txt]— configured independently so your Preview
+telemetry stays separate.
+
+
+LOGS AND TRACES
+
+./wrangler-test-and-debug.txt
+
+Enable logs and traces for Previews in yourpreviewsblock. These settings are
+independent from production, so you can run full sampling on a Preview without
+affecting production telemetry.
+
+{  "observability": {    "enabled": true,    "logs": { "enabled": true, "invocation_logs": true }  },  "previews": {    "observability": {      "enabled": true,      "logs": {        "enabled": true,        "invocation_logs": true,        "persist": true      },      "traces": {        "enabled": true,        "head_sampling_rate": 1,        "persist": true      }    }  }}
+
+[observability]enabled = true  [observability.logs]  enabled = true  invocation_logs = true[previews.observability]enabled = true  [previews.observability.logs]  enabled = true  invocation_logs = true  persist = true  [previews.observability.traces]  enabled = true  head_sampling_rate = 1  persist = true
+
+Once enabled, Preview logs and traces appear in the Cloudflare dashboard under
+the individual Preview'sObservabilitytab. You can also configure these settings
+per Preview in the dashboard underSettings > Observability.
+
+
+TAIL WORKERS
+
+./wrangler-test-and-debug.txt
+
+Tail Workers [./wrangler-tail-workers.txt]receive execution metadata from your
+Worker — request URLs, response status codes, console logs, and errors. You can
+configure a Tail Worker destination for production, for Previews, or both.
+
+{  "tail_consumers": [    { "service": "my-tail-sink" }  ],  "previews": {    "tail_consumers": [      { "service": "my-tail-sink" }    ]  }}
+
+[[tail_consumers]]service = "my-tail-sink"[[previews.tail_consumers]]service = "my-tail-sink"
+
+When you deploy a Preview withnpx wrangler preview --json, the output confirms
+whether Tail Worker destinations are attached. You can also configure Tail
+Worker destinations per Preview in the dashboard underSettings > Observability >
+Tail Worker.
+
+Tail Workers vs. `wrangler tail`
+
+ATail Workeris a configured destination that receives execution events.wrangler
+tail [./wrangler-workers-3.txt]is a CLI command for live-tailing.wrangler
+taildoes not currently support Previews — use a Tail Worker destination
+orLogpush [./wrangler-logpush.txt]instead.
+
+
+METRICS
+
+./wrangler-test-and-debug.txt
+
+Preview invocation metrics are available through theGraphQL Analytics API
+[https://developers.cloudflare.com/analytics/graphql-api/]. Query
+theworkersInvocationsAdaptivedataset withisPreview: 1to filter for Preview
+traffic.
+
+query PreviewMetrics($accountTag: String!, $since: Time!) {	viewer {		accounts(filter: { accountTag: $accountTag }) {			workersInvocationsAdaptive(				limit: 100				filter: { datetime_geq: $since, isPreview: 1 }			) {				dimensions {					datetime					scriptName					previewSlug					status				}				sum {					requests					errors				}			}		}	}}
+
+Useful fields includescriptName(Worker name),previewSlug(Preview name),
+andstatus.
+
+Per-Preview metrics are also visible in the dashboard under the
+Preview'sMetricstab.
+
+You can also query Preview observability data using theCloudflare API MCP server
+[https://developers.cloudflare.com/agents/model-context-protocol/cloudflare/servers-for-cloudflare/#cloudflare-api-mcp-server].
+
+
+PROFILE A PREVIEW
+
+./wrangler-test-and-debug.txt
+
+Capture CPU and heap profiles from a Preview to find expensive functions and
+allocating code before your change reaches production. You can profile a
+Preview's Worker or aDurable Object
+[https://developers.cloudflare.com/durable-objects/]instance running on the
+Preview.
+
+Profiling a Preview works the same way asprofiling in production
+[./wrangler-profiling-in-production.txt]. Before you capture a profile:
+
+ * Enable source maps [./wrangler-profiling-in-production.txt]so the flamegraph
+   shows readable function names.
+ * Send traffic to the Preview URL before and during the capture. Capturing a
+   profile does not invoke your code for you.
+
+
+USE DASHBOARD
+
+./wrangler-test-and-debug.txt
+
+ 1. In the Cloudflare dashboard, go toWorkers & Pagesand select your Worker:
+    
+    Go toWorkers & Pages ↗
+    [https://dash.cloudflare.com/?to=/:account/workers-and-pages]
+
+ 2. SelectPreviews, then select your Preview.
+
+ 3. SelectObservability. In the view dropdown, selectFlamegraph.
+
+ 4. InProfile type, selectCPUorHeap.
+
+ 5. InDuration (ms), enter a capture duration from 1000 to 50000 milliseconds.
+    The default is 10000 milliseconds.
+
+ 6. InDeployment, select the Preview deployment to profile.
+
+ 7. SelectCapture profile.
+
+When capture completes, the dashboard displays the profile as a flamegraph.
+Switch toTableto sort functions by self or total value, which is CPU time for
+CPU profiles and allocated memory for Heap profiles. SelectDownload profileto
+download the raw pprof profile.
+
+To profile a Durable Object instance on the Preview, go toDurable Objects,
+select the Preview's namespace, selectObservability, and switch the view
+toFlamegraph. Enter the 64-character object ID inInstance IDbefore you capture.
+
+
+USE CLOUDFLARE CLI
+
+./wrangler-test-and-debug.txt
+
+Installcfand sign in [https://developers.cloudflare.com/cf/get-started/], then
+capture a CPU profile for 5 seconds from a Preview deployment. Passlatestor a
+specific deployment ID:
+
+cf previews deployments profile "$DEPLOYMENT_ID" \  --worker my-worker \  --preview my-preview \  --duration-ms 5000 \  --profile-type cpu > preview-cpu.pprof
+
+To profile a Durable Object instance on the Preview, also
+pass--namespace-idand--actor-id.
+
+
+USE API
+
+./wrangler-test-and-debug.txt
+
+Send aPOSTrequest to the Preview deployment'sprofileendpoint. Use an API token
+with the same permissions as theproduction profiling API
+[./wrangler-profiling-in-production.txt]:Workers Scripts Reador theContent
+Read-OnlyWorkers role [./wrangler-workers-4.txt].
+
+Set$DEPLOYMENT_IDtolatestto profile the newest deployment of the Preview. To
+profile a specific deployment, copy its ID from the Preview'sDeploymentstab.
+
+The request body accepts the same fields as the production profiling
+API:duration_ms,profile_type, and, for a Durable Object,namespace_idandactor_id.
+
+curl --fail --silent --show-error --request POST \  "https://api.cloudflare.com/client/v4/accounts/$ACCOUNT_ID/workers/workers/$WORKER_ID/previews/$PREVIEW_ID/deployments/$DEPLOYMENT_ID/profile" \  --header "Authorization: Bearer $CLOUDFLARE_API_TOKEN" \  --header "Content-Type: application/json" \  --data '{    "duration_ms": 10000,    "profile_type": "cpu"  }' \  --output preview-cpu.pprof.gz
+
+To read the results, refer toInspect the results
+[./wrangler-profiling-in-production.txt]. For pprof tools, rate limits, and
+error messages, refer toDownload the capture
+[./wrangler-profiling-in-production.txt]andLimits
+[./wrangler-profiling-in-production.txt].
+
+
+BROWSER EVIDENCE
+
+./wrangler-test-and-debug.txt
+
+Preview observability shows what happened inside the Worker.Browser Run
+[./wrangler-browser-run.txt]can add the browser-side view of the same change —
+open the Preview URL, exercise a flow, and capture a screenshot or PDF.
+
+Include a debug ID in the URL or request headers so the browser traffic can be
+correlated with the Preview's logs and traces in Workers Observability.
+
+# Deploy the Previewnpx wrangler preview --name my-feature# Capture a screenshot of the Preview URLcurl "https://YOUR_BROWSER_RUN_WORKER.workers.dev/screenshot?url=https://my-feature-my-worker.subdomain.workers.dev&debugId=review-123"
+
+Browser Run is not required — you can also use curl, Playwright, integration
+tests, or any other tool to send traffic to the Preview URL. Browser Run is
+useful when you want the review artifact to include what a browser actually
+rendered.
+
+For GitHub Actions examples that create a Preview URL, probe it, capture a
+screenshot, or post it back to a pull request, refer toExamples
+[./wrangler-examples.txt].
+
+
+EXPORTING DATA
+
+./wrangler-test-and-debug.txt
+
+You can export Preview telemetry to your existing observability stack
+usingOpenTelemetry-compliant exports
+[https://developers.cloudflare.com/observability/export/opentelemetry/]orWorkers
+Logpush [./wrangler-logpush.txt]. Configure these in thepreviewsblock to keep
+Preview exports separate from production.
+
+
+CURRENT LIMITATIONS
+
+./wrangler-test-and-debug.txt
+ * wrangler taildoes not support targeting Previews.
+
+PreviousCustom domains [./wrangler-custom-domains-2.txt]NextCompare workflows
+[./wrangler-compare-workflows.txt]
+
+Was this helpful?
+
+YesNo
+Edit page
+[https://github.com/cloudflare/cloudflare-docs/edit/production/src/content/docs/workers/previews/test-and-debug.mdx]Report
+issue [https://github.com/cloudflare/cloudflare-docs/issues/new/choose]

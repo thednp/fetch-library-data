@@ -1,0 +1,55 @@
+1. Home [./wrangler-index.txt]
+ 2. /Workers [./wrangler-workers.txt]
+ 3. /Runtime APIs
+
+
+RUNTIME APIS
+
+Last updatedNov 28, 2026Copy as MarkdownView as Markdown [index.md]Agent setup
+[./wrangler-agent-setup.txt]
+
+
+TheWorkers runtime↗︎
+[https://blog.cloudflare.com/workerd-open-source-workers-runtime/]is designed to
+beJavaScript standards compliant↗︎
+[https://ecma-international.org/publications-and-standards/standards/ecma-262/]and
+web-interoperable. Wherever possible, it uses web platform APIs, so that code
+can be reused across client and server, as well as acrossWinterCG↗︎
+[https://wintercg.org/]JavaScript runtimes.
+
+Workers runtime features [./wrangler-runtime-apis.txt]arecompatible with a
+subset of Node.js APIs [./wrangler-nodejs.txt]and the ability to set
+acompatibility date or compatibility flag [./wrangler-compatibility-dates.txt].
+
+ * Bindings (env) [./wrangler-bindings.txt]
+ * Cache [./wrangler-cache.txt]
+ * Console [./wrangler-console.txt]
+ * Context (ctx) [./wrangler-context.txt]
+ * Encoding [./wrangler-encoding.txt]
+ * EventSource [./wrangler-eventsource.txt]
+ * Fetch [./wrangler-fetch.txt]
+ * Handlers [./wrangler-handlers.txt]
+ * Headers [./wrangler-headers-2.txt]
+ * HTMLRewriter [./wrangler-html-rewriter.txt]
+ * MessageChannel [./wrangler-messagechannel.txt]
+ * Node.js compatibility [./wrangler-nodejs.txt]
+ * Performance and timers [./wrangler-performance.txt]
+ * Remote-procedure call (RPC) [./wrangler-rpc.txt]
+ * Request [./wrangler-request.txt]
+ * Response [./wrangler-response.txt]
+ * Scheduler [./wrangler-scheduler.txt]
+ * Streams [./wrangler-streams-2.txt]
+ * TCP sockets [./wrangler-tcp-sockets.txt]
+ * Web Crypto [./wrangler-web-crypto.txt]
+ * Web standards [./wrangler-web-standards.txt]
+ * WebAssembly (Wasm) [./wrangler-webassembly.txt]
+ * WebSockets [./wrangler-websockets.txt]
+
+PreviousXata [./wrangler-xata.txt]NextOverview [./wrangler-rpc.txt]
+
+Was this helpful?
+
+YesNo
+Edit page
+[https://github.com/cloudflare/cloudflare-docs/edit/production/src/content/docs/workers/runtime-apis/index.mdx]Report
+issue [https://github.com/cloudflare/cloudflare-docs/issues/new/choose]

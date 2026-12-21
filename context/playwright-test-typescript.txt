@@ -1,0 +1,369 @@
+* 
+ * Playwright Test
+ * TypeScript
+
+On this page
+
+
+TYPESCRIPT
+
+
+INTRODUCTION ./playwright-test-typescript.txt
+
+Playwright supports TypeScript out of the box. You just write tests in
+TypeScript, and Playwright will read them, transform to JavaScript and run.
+
+Note that Playwright does not check the types and will run tests even if there
+are non-critical TypeScript compilation errors. We recommend you run TypeScript
+compiler alongside Playwright. For example on GitHub actions:
+
+
+                    
+jobs:
+
+                    
+test:
+
+                    
+runs-on: ubuntu-latest
+
+                    
+steps:
+
+                    
+...
+
+                    
+-name: Run type checks
+
+                    
+run: npx tsc -p tsconfig.json --noEmit
+
+                    
+-name: Run Playwright tests
+
+                    
+run: npx playwright test
+
+
+
+For local development, you can runtscinwatch
+[https://www.typescriptlang.org/docs/handbook/configuring-watch.html]mode like
+this:
+
+
+                    
+npx tsc -p tsconfig.json --noEmit-w
+
+
+
+
+TSCONFIG.JSON ./playwright-test-typescript.txt
+
+Playwright will pick uptsconfig.jsonfor each source file it loads. Note that
+Playwrightonly supportsthe following tsconfig
+options:allowJs,baseUrl,paths,jsx,jsxFactory,jsxFragmentFactory,jsxImportSource,useDefineForClassFields,referencesandextends.
+Thetargetoption is only used to determineuseDefineForClassFields.
+
+We recommend setting up a separatetsconfig.jsonin the tests directory so that
+you can change some preferences specifically for the tests. Here is an example
+directory structure.
+
+
+                    
+src/
+
+                    
+    source.ts
+
+                    
+
+
+                    
+tests/
+
+                    
+    tsconfig.json  # test-specific tsconfig
+
+                    
+    example.spec.ts
+
+                    
+
+
+                    
+tsconfig.json  # generic tsconfig for all typescript sources
+
+                    
+
+
+                    
+playwright.config.ts
+
+
+
+
+TSCONFIG PATH MAPPING ./playwright-test-typescript.txt
+
+Playwright supportspath mapping
+[https://www.typescriptlang.org/docs/handbook/module-resolution.html#path-mapping]declared
+in thetsconfig.json.
+
+Here is an exampletsconfig.jsonthat works with Playwright:
+
+tsconfig.json
+
+
+                    
+{
+
+                    
+"compilerOptions":{
+
+                    
+"paths":{
+
+                    
+"@myhelper/*":["packages/myhelper/*"]// This mapping is relative to the tsconfig.
+
+                    
+}
+
+                    
+}
+
+                    
+}
+
+
+
+You can now import using the mapped paths:
+
+example.spec.ts
+
+
+                    
+import{ test, expect }from'@playwright/test';
+
+                    
+import{ username, password }from'@myhelper/credentials';
+
+                    
+
+
+                    
+test('example',async({ page })=>{
+
+                    
+await page.getByLabel('User Name').fill(username);
+
+                    
+await page.getByLabel('Password').fill(password);
+
+                    
+});
+
+
+
+
+TSCONFIG JSX OPTIONS ./playwright-test-typescript.txt
+
+Playwright compiles JSX in.tsxand.jsxfiles according to
+thejsx,jsxFactory,jsxFragmentFactoryandjsxImportSourceoptions in
+thetsconfig.json. Whenjsxis not specified, or is set topreserveorreact-native,
+Playwright uses the automatic runtime fromreact/jsx-runtime.
+
+tsconfig.json
+
+
+                    
+{
+
+                    
+"compilerOptions":{
+
+                    
+"jsx":"react-jsx",
+
+                    
+"jsxImportSource":"preact"
+
+                    
+}
+
+                    
+}
+
+
+
+
+TSCONFIG CLASS FIELDS ./playwright-test-typescript.txt
+
+Playwright compiles TypeScript class fields according to
+theuseDefineForClassFieldsoption in thetsconfig.json. Just liketsc, when it is
+not specified, it is enabled forES2022and later targets, and whentargetis not
+specified.
+
+WithuseDefineForClassFieldsenabled, class fields follow the JavaScript
+semantics, so field initializers run before the constructor body and can not
+access constructor parameter properties. Disable it to keep the legacy
+TypeScript semantics.
+
+tsconfig.json
+
+
+                    
+{
+
+                    
+"compilerOptions":{
+
+                    
+"useDefineForClassFields":false
+
+                    
+}
+
+                    
+}
+
+
+
+
+TSCONFIG RESOLUTION ./playwright-test-typescript.txt
+
+By default, Playwright will look up a closest tsconfig for each imported file by
+going up the directory structure and looking fortsconfig.jsonorjsconfig.json.
+This way, you can create atests/tsconfig.jsonfile that will be used only for
+your tests and Playwright will pick it up automatically.
+
+
+                    
+# Playwright will choose tsconfig automatically
+
+                    
+npx playwright test
+
+
+
+Alternatively, you can specify a single tsconfig file to use in the command
+line, and Playwright will use it for all imported files, not only test files.
+
+
+                    
+# Pass a specific tsconfig
+
+                    
+npx playwright test--tsconfig=tsconfig.test.json
+
+
+
+You can specify a single tsconfig file in the config file, that will be used for
+loading test files, reporters, etc. However, it will not be used while loading
+the playwright config itself or any files imported from it.
+
+playwright.config.ts
+
+
+                    
+import{ defineConfig }from'@playwright/test';
+
+                    
+
+
+                    
+exportdefaultdefineConfig({
+
+                    
+tsconfig:'./tsconfig.test.json',
+
+                    
+});
+
+
+
+
+MANUALLY COMPILE TESTS WITH TYPESCRIPT ./playwright-test-typescript.txt
+
+Sometimes, Playwright Test will not be able to transform your TypeScript code
+correctly, for example when you are using experimental or very recent features
+of TypeScript, usually configured intsconfig.json.
+
+In this case, you can perform your own TypeScript compilation before sending the
+tests to Playwright.
+
+First add atsconfig.jsonfile inside the tests directory:
+
+
+                    
+{
+
+                    
+"compilerOptions":{
+
+                    
+"target":"ESNext",
+
+                    
+"module":"commonjs",
+
+                    
+"moduleResolution":"Node",
+
+                    
+"sourceMap":true,
+
+                    
+"outDir":"../tests-out",
+
+                    
+}
+
+                    
+}
+
+
+
+Inpackage.json, add two scripts:
+
+
+                    
+{
+
+                    
+"scripts":{
+
+                    
+"pretest":"tsc --incremental -p tests/tsconfig.json",
+
+                    
+"test":"playwright test -c tests-out"
+
+                    
+}
+
+                    
+}
+
+
+
+Thepretestscript runs typescript on the tests.testwill run the tests that have
+been generated to thetests-outdirectory. The-cargument configures the test
+runner to look for tests inside thetests-outdirectory.
+
+Thennpm run testwill build the tests and run them.
+
+Previous
+Timeouts
+[./playwright-test-timeouts.txt]
+Next
+UI Mode
+[./playwright-test-ui-mode.txt]
+ * Introduction [./playwright-test-typescript.txt]
+ * tsconfig.json [./playwright-test-typescript.txt]
+   * tsconfig path mapping [./playwright-test-typescript.txt]
+   * tsconfig JSX options [./playwright-test-typescript.txt]
+   * tsconfig class fields [./playwright-test-typescript.txt]
+   * tsconfig resolution [./playwright-test-typescript.txt]
+
+Manually compile tests with TypeScript [./playwright-test-typescript.txt]

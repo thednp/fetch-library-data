@@ -1,0 +1,40 @@
+expo
+
+version: 58.1.2
+
+last updated: 2026-12-09T19:20:07.079Z
+
+--------------------------------------------------------------------------------
+
+## Pages
+
+- [Create a project](./expo-create-a-project.txt) — https://docs.expo.dev/get-started/create-a-project
+- [Set up your environment](./expo-set-up-your-environment.txt) — https://docs.expo.dev/get-started/set-up-your-environment
+- [Start developing](./expo-start-developing.txt) — https://docs.expo.dev/get-started/start-developing
+- [Next steps](./expo-next-steps.txt) — https://docs.expo.dev/get-started/next-steps
+- [AI agents and Expo overview](./expo-agents.txt) — https://docs.expo.dev/agents
+- [Expo Skills for AI agents](./expo-skills.txt) — https://docs.expo.dev/skills
+- [Using Model Context Protocol (MCP) with Expo](./expo-mcp.txt) — https://docs.expo.dev/mcp
+- [Documentation for AI agents and LLMs](./expo-llms.txt) — https://docs.expo.dev/llms
+- [Introduction to agentic workflows](./expo-introduction.txt) — https://docs.expo.dev/agentic-workflows/introduction
+- [Set up a project for agentic workflows](./expo-setup.txt) — https://docs.expo.dev/agentic-workflows/setup
+- [Test pull requests with an AI agent](./expo-agentic-ci.txt) — https://docs.expo.dev/agentic-workflows/agentic-ci
+- [Build a feature from an issue with an AI agent](./expo-issue-to-pr.txt) — https://docs.expo.dev/agentic-workflows/issue-to-pr
+- [Triage a bug report with an AI agent](./expo-bug-triage.txt) — https://docs.expo.dev/agentic-workflows/bug-triage
+- [Test your app with a swarm of AI agents](./expo-qa-swarm.txt) — https://docs.expo.dev/agentic-workflows/qa-swarm
+- [Tools for development](./expo-tools.txt) — https://docs.expo.dev/develop/tools
+- [Navigation in Expo and React Native apps](./expo-app-navigation.txt) — https://docs.expo.dev/develop/app-navigation
+- [Databases in Expo and React Native apps](./expo-database.txt) — https://docs.expo.dev/develop/database
+- [Authentication in Expo and React Native apps](./expo-authentication.txt) — https://docs.expo.dev/develop/authentication
+- [Unit testing with Jest](./expo-unit-testing.txt) — https://docs.expo.dev/develop/unit-testing
+- [Overview of distributing apps for review](./expo-overview.txt) — https://docs.expo.dev/review/overview
+- [Share previews with your team](./expo-share-previews-with-your-team.txt) — https://docs.expo.dev/review/share-previews-with-your-team
+- [How to launch an update using Expo Orbit](./expo-with-orbit.txt) — https://docs.expo.dev/review/with-orbit
+- [Build your project for app stores](./expo-build-project.txt) — https://docs.expo.dev/deploy/build-project
+- [Submit to app stores](./expo-submit-to-app-stores.txt) — https://docs.expo.dev/deploy/submit-to-app-stores
+- [App stores metadata](./expo-app-stores-metadata.txt) — https://docs.expo.dev/deploy/app-stores-metadata
+- [Send over-the-air updates](./expo-send-over-the-air-updates.txt) — https://docs.expo.dev/deploy/send-over-the-air-updates
+- [Publish your web app](./expo-web.txt) — https://docs.expo.dev/deploy/web
+- [Monitoring services](./expo-services.txt) — https://docs.expo.dev/monitoring/services
+- [Core concepts](./expo-core-concepts.txt) — https://docs.expo.dev/core-concepts
+- [FAQ](./expo-faq.txt) — https://docs.expo.dev/faq

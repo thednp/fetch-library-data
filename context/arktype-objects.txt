@@ -1,0 +1,880 @@
+1. ArkType [./arktype-setup.txt]
+ 2. Definitions
+
+
+OBJECTS
+
+Copy page
+View as Markdown/docs/objects.md [https://arktype.io/docs/objects.md]Open in
+Claudeask about this page
+[https://claude.ai/new?q=Read+https%3A%2F%2Farktype.io%2Fdocs%2Fobjects.md%2C+I+want+to+ask+questions+about+it.]Open
+in ChatGPTask about this page
+[https://chatgpt.com/?prompt=Read+https%3A%2F%2Farktype.io%2Fdocs%2Fobjects.md%2C+I+want+to+ask+questions+about+it.&hints=search]Open
+in Cursoradd as context
+[https://cursor.com/link/prompt?text=Read+https%3A%2F%2Farktype.io%2Fdocs%2Fobjects.md%2C+I+want+to+ask+questions+about+it.]
+
+Define objects, arrays, tuples, dates and class instances, and derive new object
+types from existing ones.
+
+
+PROPERTIES
+
+An object definition can combine required, optional and defaultable keys with
+index signatures.
+
+
+REQUIRED
+
+stringfluent
+copied
+
+
+
+
+
+
+OPTIONAL
+
+stringfluenttuple
+copied
+
+
+
+
+
+
+
+infoKey or value syntax?
+
+Prefer the key syntax,"key?". It mirrors TypeScript and reads as what it is: a
+constraint on whether the key is present, not on its value.
+
+Put?on the value when the key is a symbol, when you want go-to-definition and
+JSDoc on an unquoted key, or when you'd rather not quote keys.
+
+warningAn optional key doesn't allow undefined
+
+ArkType checks optional keys the way TypeScript does
+withexactOptionalPropertyTypes
+[https://www.typescriptlang.org/tsconfig#exactOptionalPropertyTypes]: a missing
+key is valid, but a key set toundefinedmust allowundefined.
+
+copied
+
+const
+                      
+
+const MyObj: Type<{    key?: number;}>
+MyObj=type({"key?":"number"})// {}MyObj({})// ArkErrors: key must be a numberMyObj({key:undefined})
+
+To allow it, addundefinedto the value:"key?": "number | undefined". You can also
+setexactOptionalPropertyTypes [./arktype-configuration.txt]tofalseglobally.
+
+
+DEFAULTABLE
+
+A defaultable key is optional in the input. When it is missing, the output has
+its default.
+
+stringfluenttuple
+copied
+
+
+
+
+
+
+
+= [],= {}and unit-literal arrays like= ['localhost']or= [1, 2]give each output
+its own new array or object, so mutating one never changes another:
+
+copied
+
+const
+                  
+
+const MyObj: Type<{    values: Default<string[], []>;    hosts: Default<string[], ["localhost"]>;    meta: Default<object, {}>;}>
+MyObj=type({values:"string[]=[]",hosts:"string[]=['localhost']",meta:"object={}"})
+
+For any other object or array, default to a function that returns it,
+e.g.type.Date.default(() => new Date()).
+
+warningOptional and default only work in objects and tuples
+
+number.optional()andnumber.default(0)don't return aType. They return the tuple
+definitions[Type<number>, "?"]and[Type<number>, "=", 0], which are only valid as
+a property or a tuple element.type("string?")throws aParseError.
+
+For aTypethat acceptsundefined, use a union liketype("string | undefined"). To
+replaceundefinedwith a value, add a morph:
+
+copied
+
+constconst FallbackString: Type<(In: string | undefined) => Out<string>>FallbackString = type("string | undefined").pipe(v => v ?? "")
+
+
+INDEX
+
+An index signature constrains every key that matches it:
+
+copied
+
+const
+                  
+
+const Scores: Type<{    [x: string]: number;}>
+Scores=type({"[string]":"number"})
+
+The key can be any string or symbol type, likesymbol,string | symbol, a keyword
+likestring.uuidor a regex literal:
+
+copied
+
+const
+                  
+
+const DataAttributes: Type<{    [x: `data-${string}`]: string;}>
+DataAttributes=type({"[/^data-/]":"string"})// ArkErrors: ["data-id"] must be a stringDataAttributes({"data-id":1})
+
+A union of literal keys becomes those named keys, so"['a' | 'b']": "number"is{
+a: number, b: number }.
+
+Recordis available as ageneric keyword [./arktype-generics.txt],
+e.g.type("Record<string, number>")ortype.Record("string", "number").
+
+
+UNDECLARED
+
+By default, ArkType allows keys you didn't declare, like TypeScript does. That
+lets you validate an object you already have without copying it, and skipping
+the check for extra keys is faster.
+
+To reject or delete undeclared keys, set"+"in the object, orconfigure
+[./arktype-configuration.txt]a different default for every object:
+
+stringfluent
+copied
+
+
+
+
+
+"ignore"only matters if you configured a different default.
+
+A rejected key is an error with the codeundeclared:
+
+copied
+
+const
+                  
+
+const MyClosedObject: Type<{    onlyAllowedKey: string;}>
+MyClosedObject=type({"+":"reject",onlyAllowedKey:"string"})// ArkErrors: extraKey must be removedMyClosedObject({onlyAllowedKey:"ok",extraKey:1})
+
+Both act on string keys:"reject"checks only an object's string keys,
+and"delete"builds a new object holding only its declared keys. So an undeclared
+symbol key passes"reject"and is dropped by"delete", and reject types that differ
+only by a symbol key overlap, so a union of them with a morph is indeterminate.
+
+"delete"'s output lists the declared keys in the order the definition declares
+them, as Zod does, then any keys matching an index signature in the input's
+order.
+
+Deleting keys makes an object amorph [./arktype-expressions.txt]. In a union,
+data more than one branch accepts keeps each key any of them declares, the keys
+of one branch and then those only another declares:
+
+copied
+
+const
+                  
+
+const Contents: Type<{    uri: string;    text?: string;} | {    uri: string;    blob?: string;}>
+Contents=type({"+":"delete",uri:"string","text?":"string"}).or({"+":"delete",uri:"string","blob?":"string"})// { uri: "u", blob: "b", text: "t" }Contents({uri:"u",text:"t",blob:"b",extra:1})
+
+A union still throws aParseErrorwhere such an object also has a default or
+another morph at a key, or holds a recursive type, and a second branch accepts
+the same data.Unions of objects [./arktype-migrating.txt]shows how to write that
+union.
+
+.onDeepUndeclaredKey()applies the same behavior to every nested object:
+
+copied
+
+const
+                  
+
+const MyDeeplyStrippedObject: Type<{    preserved: string;    nested: {        preserved: string;    };}>
+MyDeeplyStrippedObject=type({preserved:"string",nested:{preserved:"string"}}).onDeepUndeclaredKey("delete")// { preserved: "a", nested: { preserved: "b" } }MyDeeplyStrippedObject({preserved:"a",extra:1,nested:{preserved:"b",extra:2}})
+
+infoPrefer in-object syntax where possible
+
+.onUndeclaredKey()and.configure()rebuild the whole type they're called on, so
+creating a type with them is slower than writing"+"in the object. Validation is
+equally fast either way. Methods like.or()and.pipe()reference the original type
+rather than rebuilding it, so they have no such cost.
+
+
+MERGE
+
+Merging adds properties to an object or replaces existing ones, like
+JavaScript'sspread syntax
+[https://developer.mozilla.org/en-US/docs/Web/JavaScript/Reference/Operators/Spread_syntax].
+Write it as a"..."key in the object,.merge()or theMergegeneric:
+
+stringfluentgeneric
+copied
+
+
+
+
+
+
+
+A key in both objects takes its value from the merged object. Anintersection
+[./arktype-expressions.txt]would instead intersect the two values, andfalse &
+truewould throw aParseError. When the keys don't overlap, the two give the same
+type, but merging is less work to compute, both when the type is created and in
+your editor, so prefer it for combining properties.
+
+warningA spread doesn't carry a narrow
+
+Like the otherstructural transformations
+[./arktype-objects.txt],mergeand"..."build a new object from the properties, so
+a narrow on the object itself is dropped, along with its metadata. This is the
+case that most often catches people out: a check across two fields written on a
+base object, then spread into a larger one.@ark/aotwarns when a structural
+operation drops a root.narrow(); add// @ark-allow-drop-narrowon the line before
+or as a trailing comment on the same line if dropping it is intended.
+
+copied
+
+const
+                      
+
+const Dates: Type<{    issued: string;    due: string;}>
+Dates=type({issued:"string.date.iso",due:"string.date.iso"}).narrow((dates,ctx)=>dates.due>=dates.issued||ctx.reject({expected:"on or after issued",relativePath:["due"]}))// the properties are spread, the narrow is notconst
+                      
+
+const Invoice: Type<{    issued: string;    due: string;    total: number;}>
+Invoice=type({"...":
+                      
+
+const Dates: Type<{    issued: string;    due: string;}>
+Dates,total:"number"})// passes, though due is before issuedInvoice({issued:"2026-02-01",due:"2026-01-01",total:100})
+
+Spread the properties, then narrow the result:
+
+copied
+
+const
+                      
+
+const Dates: Type<{    issued: string;    due: string;}>
+Dates=type({issued:"string.date.iso",due:"string.date.iso"})const
+                      
+
+const Invoice: Type<{    issued: string;    due: string;    total: number;}>
+Invoice=type({"...":
+                      
+
+const Dates: Type<{    issued: string;    due: string;}>
+Dates,total:"number"}).narrow((invoice,ctx)=>invoice.due>=invoice.issued||ctx.reject({expected:"on or after issued",relativePath:["due"]}))// ArkErrors: due must be on or after issuedInvoice({issued:"2026-02-01",due:"2026-01-01",total:100})
+
+N-ARY
+
+type.mergemerges any number of objects, each overriding the ones before it:
+
+copied
+
+// Type<{ b: number; a?: 1 }>const
+                  
+
+const Merged: Type<{    b: number;    a?: 1;}>
+Merged=type.merge({a:"string"}, {b:"number"}, {"a?":"1"})
+
+
+ESCAPES
+
+Escape a key's?, the[of a key in brackets, or a key that is exactly+,...or@,
+with a backslash to use it literally:
+
+copied
+
+// Type<{ "isAdmin?": boolean; "+": string; "[id]"?: string }>const
+                  
+
+const Escaped: Type<{    "isAdmin?": boolean;    "+": string;    "[id]"?: string;}>
+Escaped=type({"isAdmin\\?":"boolean","\\+":"string","\\[id]?":"string"})// ArkErrors: ["isAdmin?"] must be boolean (was missing)Escaped({"+":"x"})
+
+An index signature can't be optional, so a key like"[id]?"throws
+aParseErrorunless its[is escaped.
+
+
+KEYOF
+
+Like in TypeScript,keyofextracts an object's keys as a union:
+
+stringfluenttupleargs
+copied
+
+
+
+
+
+
+
+
+
+Also like in TypeScript, a[string]index signature absorbs the named keys,
+sokeyofisstring:
+
+copied
+
+const
+                  
+
+const RecordWithSpecialKeys: Type<{    [x: string]: unknown;    verySpecialKey: number;}>
+RecordWithSpecialKeys=type({"[string]":"unknown",verySpecialKey:"number"})// true
+                  
+
+const RecordWithSpecialKeys: Type<{    [x: string]: unknown;    verySpecialKey: number;}>
+RecordWithSpecialKeys.keyof().equals("string")
+
+An object's keys are its props and index signatures. An array's indices and a
+builtin's methods, like aDate's, are neither, sokeyofof one is an error unless
+it's intersected with props.
+
+warningArkType's keyof never includes number
+
+TypeScript'skeyofcan includenumber, but JavaScript has no numeric keys:{ 4: true
+}and{ "4": true }are the same object, andObject.keysreturns["4"]for both.
+ArkType'skeyofonly returnsstringandsymbolkeys, the two kinds of key an object
+can have.
+
+Why ArkType diverges from TypeScript here
+
+In a set-based type system, two types that describe the same values need the
+same representation. TypeScript keeps separate numeric and string
+representations of the same key, which leads to results like this:
+
+copied
+
+type
+                        
+
+type Thing1 = {    [x: string]: unknown;}
+Thing1={[x:string]:unknown}// Thing2 describes the same values as Thing1type
+                        
+
+type Thing2 = {    [x: string]: unknown;}
+Thing2=
+typeRecord<Kextendskeyofany,T>={[PinK]:T;}
+                      
+
+
+                        
+
+Construct a type with a set of properties K of type T
+                      
+Record<string,unknown>typeKey1=keyof
+                        
+
+type Thing1 = {    [x: string]: unknown;}
+Thing1typeKey1=string|numbertypeKey2=keyof
+                        
+
+type Thing2 = {    [x: string]: unknown;}
+Thing2typeKey2=string
+
+
+GET
+
+Like an indexed access type in TypeScript (User["name"]),getextracts the type of
+the value at a key:
+
+copied
+
+const
+                  
+
+const Manatee: Type<{    isFriendly: true;    snorf: {        uses: string[];    };}>
+Manatee=type({isFriendly:"true",snorf:{uses:"string[]"}})// Type<true>constconstIsFriendly:Type<true>IsFriendly=
+                  
+
+const Manatee: Type<{    isFriendly: true;    snorf: {        uses: string[];    };}>
+Manatee.get("isFriendly")// pass more keys to access nested properties// Type<string[]>constconstSnorfUses:Type<string[]>SnorfUses=
+                  
+
+const Manatee: Type<{    isFriendly: true;    snorf: {        uses: string[];    };}>
+Manatee.get("snorf","uses")
+
+The key can also be a union, a literal or an index signature, and the object can
+be a union with optional keys. Thegettests
+[https://github.com/arktypeio/arktype/blob/main/ark/type/__tests__/get.test.ts]cover
+each case.
+
+warningExtracting part of a type can be an antipattern
+
+Before usingget,pickoromiton a type you defined, consider defining that part as
+its own type and referencing it. Composing small types is usually clearer and
+faster than extracting parts of a large one.
+
+
+STRUCTURAL TRANSFORMATIONS
+
+merge,pick,omit,required,partialandmapeach return anew object built from the
+propertiesof theTypethey're called on, rather than referencing thatType.
+
+warningOnly properties are carried over
+
+Anything attached to the object itself is dropped: most importantly a rootnarrow
+[./arktype-expressions.txt]orfilter [./arktype-expressions.txt], but
+alsometadata [./arktype-configuration.txt]like.describe(...). Constraints on the
+properties are kept.@ark/aotwarns
+when"...",.merge(),.pick(),.omit(),.partial(),.required(),.map()or their generic
+equivalents drop a root.narrow()(suppress with// @ark-allow-drop-narrowif
+intended).
+
+copied
+
+const
+                      
+
+const Signup: Type<{    password: string;    confirmPassword: string;}>
+Signup=type({password:"string",confirmPassword:"string"}).narrow((signup,ctx)=>signup.password===signup.confirmPassword||ctx.reject({message:"Passwords must match",relativePath:["confirmPassword"]}))// the narrow is not a property, so SignupDraft doesn't have itconst
+                      
+
+const SignupDraft: Type<{    password?: string;    confirmPassword?: string;}>
+SignupDraft=
+                      
+
+const Signup: Type<{    password: string;    confirmPassword: string;}>
+Signup.partial()// { password: "a", confirmPassword: "b" }SignupDraft({password:"a",confirmPassword:"b"})
+
+Reapply what you still need to the result:
+
+copied
+
+const
+                      
+
+const SignupDraft: Type<{    password?: string;    confirmPassword?: string;}>
+SignupDraft=type({password:"string",confirmPassword:"string"}).partial().narrow((draft,ctx)=>draft.password===draft.confirmPassword||ctx.reject({message:"Passwords must match",relativePath:["confirmPassword"]}))
+
+A rootmorph [./arktype-expressions.txt]can't be reduced to properties, so
+transforming a type liketype({ name: "string" }).pipe(user => user)throws
+aParseErrorinstead of dropping it:partial operand must be an object (was (In: {
+name: string }) => Out<...>). An object thatdeletes undeclared keys
+[./arktype-objects.txt]is a morph too, so once it has a narrow, these methods
+throw. Call them first, then add the narrow, as above.
+
+
+PICK / OMIT
+
+Keep or remove specific properties:
+
+copied
+
+const
+                  
+
+const User: Type<{    name: string;    email: string;    age?: number;}>
+User=type({name:"string",email:"string.email","age?":"number"})// Type<{ name: string; email: string }>const
+                  
+
+const NameAndEmail: Type<{    name: string;    email: string;}>
+NameAndEmail=
+                  
+
+const User: Type<{    name: string;    email: string;    age?: number;}>
+User.pick("name","email")// Type<{ name: string; age?: number }>const
+                  
+
+const WithoutEmail: Type<{    name: string;    age?: number;}>
+WithoutEmail=
+                  
+
+const User: Type<{    name: string;    email: string;    age?: number;}>
+User.omit("email")
+
+In a definition, use thePickandOmitgenerics [./arktype-generics.txt]. Their keys
+are definitions, so quote each one:
+
+copied
+
+const
+                  
+
+const types: Module<{    User: {        name: string;        email: string;        age?: number;    };    NameAndEmail: {        name: string;        email: string;    };    WithoutEmail: omit<{        name: string;        email: string;        age?: number;    }, "email">;}>
+types=type.module({User:{name:"string",email:"string.email","age?":"number"},NameAndEmail:"Pick<User,'name'|'email'>",WithoutEmail:"Omit<User,'email'>"})
+
+
+REQUIRED / PARTIAL
+
+Make every named property — or only the keys you pass — required or optional:
+
+copied
+
+const
+                  
+
+const User: Type<{    name: string;    email?: string;    age?: number;}>
+User=type({name:"string","email?":"string.email","age?":"number"})// Type<{ name: string; email: string; age: number }>const
+                  
+
+const RequiredUser: Type<{    name: string;    email: string;    age: number;}>
+RequiredUser=
+                  
+
+const User: Type<{    name: string;    email?: string;    age?: number;}>
+User.required()// Type<{ name: string; email: string; age?: number }>const
+                  
+
+const WithEmail: Type<{    name: string;    age?: number;    email: string;}>
+WithEmail=
+                  
+
+const User: Type<{    name: string;    email?: string;    age?: number;}>
+User.required("email")// Type<{ name?: string; email?: string; age?: number }>const
+                  
+
+const PartialUser: Type<{    name?: string;    email?: string;    age?: number;}>
+PartialUser=
+                  
+
+const User: Type<{    name: string;    email?: string;    age?: number;}>
+User.partial()// Type<{ name?: string; email?: string; age?: number }>const
+                  
+
+const OptionalName: Type<{    email?: string;    age?: number;    name?: string;}>
+OptionalName=
+                  
+
+const User: Type<{    name: string;    email?: string;    age?: number;}>
+User.partial("name")
+
+partialmakes keys optional, which isn't the same as allowingundefined:
+underexactOptionalPropertyTypes [./arktype-configuration.txt], the default, a
+key may be missing but not set toundefined. To match a type whose keys are
+present but may beundefined, like a form's state{ name: string | undefined },
+add| undefinedto each value instead.
+
+requiredalso removes defaults, so a defaulted key becomes a plain required key:
+
+copied
+
+// Type<{ locale: string }>const
+                  
+
+const Settings: Type<{    locale: string;}>
+Settings=type({locale:"string='en'"}).required()// ArkErrors: locale must be a string (was missing)Settings({})
+
+In a definition, use theRequiredandPartialgenerics [./arktype-generics.txt],
+e.g."Partial<User>"in a scope.
+
+infoArrays and tuples mirror TypeScript's Required and Partial
+
+Like the mapped types they're named for,requiredandpartialapply to an array's or
+tuple's elements:
+
+copied
+
+// Type<[string?, number?]>constconst PartialPair: Type<[string?, number?]>PartialPair = type(["string", "number"]).partial()// Type<[string, number]>constconst RequiredPair: Type<[string, number]>RequiredPair = type(["string", "number?"]).required()
+
+They only change whether an element must be present, never the values it allows.
+TypeScript also addsundefinedto variadic elements and index signature values,
+since it has no way to mark them optional. ArkType doesn't,
+sotype("string[]").partial()is stillstring[].
+
+A postfix element can't follow an optional one, in ArkType or in TypeScript,
+sopartialthrows aParseErroron a tuple like[string, ...number[], boolean].
+
+
+READONLY
+
+Mark every property asreadonly. This only affects the inferred type; the output
+isn't frozen.
+
+copied
+
+// Type<{ readonly id: number; readonly name: string }>const
+                  
+
+const Frozen: Type<{    readonly id: number;    readonly name: string;}>
+Frozen=type({id:"number",name:"string"}).readonly()
+
+
+MAP
+
+maptransforms each property of an object. The function receives a prop with
+itskey,value(aType) andkind("required"or"optional"), and returns a{ key, value
+}object, optionally withkind:
+
+copied
+
+const
+                  
+
+const Name: Type<{    first: string;    last: string;}>
+Name=type({first:"string",last:"string"})// Type<{ first: string | null; last: string | null }>const
+                  
+
+const NullableName: Type<{    first: string | null;    last: string | null;}>
+NullableName=
+                  
+
+const Name: Type<{    first: string;    last: string;}>
+Name.map(prop=>({key:prop.key,value:prop.value.or("null")}))
+
+Return[]to remove a property, or several props to add more than one:
+
+copied
+
+const
+                  
+
+const User: Type<{    name: string;    age?: number;}>
+User=type({name:"string","age?":"number"})// Type<{ name: string }>const
+                  
+
+const NameOnly: Type<{    name: string;}>
+NameOnly=
+                  
+
+const User: Type<{    name: string;    age?: number;}>
+User.map(prop=>(prop.key==="age"?[]:prop))
+
+
+PROPS
+
+propslists an object's properties, with required keys first, then optional keys,
+each sorted by name:
+
+copied
+
+const
+                  
+
+const User: Type<{    name: string;    role: Default<"admin" | "user", "user">;    age?: number;}>
+User=type({name:"string","age?":"number",role:"'admin'|'user'='user'"})for(constconstprop:BaseTypeProp<"required","name",string,{}>|DefaultedTypeProp<"role","admin"|"user","user",{}>|BaseTypeProp<"optional","age",number>propof
+                  
+
+const User: Type<{    name: string;    role: Default<"admin" | "user", "user">;    age?: number;}>
+User.props){console.log(constprop:BaseTypeProp<"required","name",string,{}>|DefaultedTypeProp<"role","admin"|"user","user",{}>|BaseTypeProp<"optional","age",number>prop.kind)// "required", "optional", "optional"console.log(constprop:BaseTypeProp<"required","name",string,{}>|DefaultedTypeProp<"role","admin"|"user","user",{}>|BaseTypeProp<"optional","age",number>prop.key)// "name", "age", "role"console.log(constprop:BaseTypeProp<"required","name",string,{}>|DefaultedTypeProp<"role","admin"|"user","user",{}>|BaseTypeProp<"optional","age",number>prop.value.expression)// "string", "number", '"admin" | "user"'if("default"inconstprop:BaseTypeProp<"required","name",string,{}>|DefaultedTypeProp<"role","admin"|"user","user",{}>|BaseTypeProp<"optional","age",number>prop)console.log(constprop:DefaultedTypeProp<"role","admin"|"user","user">prop.default)// "user"}
+
+
+ARRAYS
+
+stringfluenttupleargs
+copied
+
+
+
+
+
+
+
+
+
+
+LENGTHS
+
+Constrain an array's length with>,>=,<,<=,==or!=:
+
+stringfluent
+copied
+
+
+
+
+
+A range sets both bounds at once, each inclusive or exclusive:
+
+stringfluent
+copied
+
+
+
+
+
+
+TUPLES
+
+Like objects, tuples are structures whose values are nested definitions. Like
+TypeScript, ArkType supports prefix, defaultable, optional, variadic and postfix
+elements, with the same rules for combining them.
+
+
+PREFIX
+
+stringfluent
+copied
+
+
+
+
+
+
+DEFAULTABLE
+
+A defaultable element is optional in the input. When it is missing, the output
+has its default.
+
+Defaultable elements follow the prefix elements and come before any optional
+elements. Like optional elements, they can't be combined with postfix elements.
+
+stringfluenttuple
+copied
+
+
+
+
+
+
+
+
+OPTIONAL
+
+An optional element may be absent from the input and has no default.
+
+Optional elements follow the prefix and defaultable elements, and come before a
+variadic element or the end of the tuple. Like in TypeScript, they can't be
+combined with postfix elements.
+
+stringfluenttuple
+copied
+
+
+
+
+
+
+
+
+VARIADIC
+
+Like in TypeScript, a variadic element allows zero or more consecutive values of
+a type. A tuple can have at most one. Write it as"..."followed by an array:
+
+stringfluent
+copied
+
+
+
+
+
+
+POSTFIX
+
+Postfix elements are required elements after a variadic element. They can't be
+combined with optional or defaultable elements.
+
+stringfluent
+copied
+
+
+
+
+
+
+DATES
+
+Dateallows a validDateinstance. An invalid date, likenew Date("x"), is rejected:
+
+copied
+
+// ArkErrors: must be a Datetype.Date(new Date("x"))
+
+To accept invalid dates everywhere, configuredateAllowsInvalid
+[./arktype-configuration.txt].
+
+
+LITERALS
+
+A date literal,d'...'ord"...", is aDatewith an exact value. They're mostly
+useful asrange [./arktype-objects.txt]bounds.
+
+copied
+
+const
+                  
+
+const Literals: Type<{    singleQuoted: Date;    doubleQuoted: Date;}>
+Literals=type({singleQuoted:"d'1970-01-01'",doubleQuoted:'d"1970-01-01"'})
+
+A literal, like a string passed as a date limit, must be the same instant on
+every machine, so it can be an ISO date like2025-01-01(which is UTC), an ISO
+date-time withZor an offset like2025-01-01T12:00+01:00, or a number of epoch
+milliseconds. Any other literal, liked'notadate'ord'2025-01-01T12:00', is
+aParseError.
+
+
+RANGES
+
+Constrain aDatewith>,>=,<,<=,==or!=. A bound is either adate literal
+[./arktype-objects.txt]or a number of milliseconds since the Unix epoch.
+
+stringfluent
+copied
+
+
+
+
+
+The fluent methods arelaterThan,atOrAfter,earlierThanandatOrBefore.
+
+A range sets both bounds at once, each inclusive or exclusive:
+
+stringfluent
+copied
+
+
+
+
+
+Descriptions and error messages write dates in UTC. A date at UTC midnight is
+written as its calendar date:
+
+copied
+
+// "a Date and January 1, 2023 or later"type("Date >= d'2023-01-01'").description// "a Date and January 1, 2023, 2:30 PM UTC or later"type("Date >= d'2023-01-01T14:30Z'").description
+
+
+INSTANCEOF
+
+Most built-in classes likeArray,DateandMaparekeywords [./arktype-keywords.txt].
+Useinstanceoffor your own classes:
+
+fluenttupleargs
+copied
+
+
+
+
+
+
+
+infoArray is the only constructor that works across realms
+
+Constructors are compared by identity, so a value created in another realm, like
+an<iframe>or anode:vmcontext, is not an instance of the constructor in
+yours.Arrayis checked withArray.isArray, so it also matches arrays from another
+realm.
+
+
+KEYWORDS
+
+Thekeywords [./arktype-keywords.txt]page lists every built-in class keyword,
+along with the subtypes ofArray [./arktype-keywords.txt]andFormData
+[./arktype-keywords.txt].
+
+Keywords for web platform classes,
+likeBlob,File,URL,FormData,Headers,RequestandResponse, throw when used in a
+runtime that doesn't define that class, e.g.'Blob' is unresolvable.
+
+PreviousPrimitives [./arktype-primitives.txt]NextKeywords
+[./arktype-keywords.txt]
+Edit this page on GitHub
+[https://github.com/arktypeio/arktype/edit/main/ark/docs/content/docs/(arktype)/objects/index.mdx]View
+as Markdown [https://arktype.io/docs/objects.md]UpdatedNov 30, 2026

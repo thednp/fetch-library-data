@@ -1,0 +1,112 @@
+SERVICE WORKER ./hono-service-worker.txt
+
+Service Worker
+[https://developer.mozilla.org/en-US/docs/Web/API/Service_Worker_API]is a script
+that runs in the background of the browser to handle tasks like caching and push
+notifications. Using a Service Worker adapter, you can run applications made
+with Hono asFetchEvent
+[https://developer.mozilla.org/en-US/docs/Web/API/FetchEvent]handler within the
+browser.
+
+This page shows an example of creating a project usingVite
+[https://vitejs.dev/].
+
+
+1. SETUP ./hono-service-worker.txt
+
+First, create and move to your project directory:
+
+sh
+
+mkdir my-appcd my-app
+
+Create the necessary files for the project. Make apackage.jsonfile with the
+following:
+
+json
+
+{  "name": "my-app",  "private": true,  "scripts": {    "dev": "vite dev"  },  "type": "module"}
+
+Similarly, create atsconfig.jsonfile with the following:
+
+json
+
+{  "compilerOptions": {    "target": "ES2020",    "module": "ESNext",    "lib": ["ES2020", "DOM", "WebWorker"],    "moduleResolution": "bundler"  },  "include": ["./"],  "exclude": ["node_modules"]}
+
+Next, install the necessary modules.
+
+npmyarnpnpmbun
+sh
+
+npm i hono @hono/service-workernpm i -D vite
+
+sh
+
+yarn add hono @hono/service-workeryarn add -D vite
+
+sh
+
+pnpm add hono @hono/service-workerpnpm add -D vite
+
+sh
+
+bun add hono @hono/service-workerbun add -D vite
+
+
+2. HELLO WORLD ./hono-service-worker.txt
+
+Editindex.html:
+
+html
+
+<!doctype html><html>  <body>    <a href="/sw">Hello World by Service Worker</a>    <script type="module" src="/main.ts"></script>  </body></html>
+
+main.tsis a script to register the Service Worker:
+
+ts
+
+function register() {  navigator.serviceWorker    .register('/sw.ts', { scope: '/sw', type: 'module' })    .then(      function (_registration) {        console.log('Register Service Worker: Success')      },      function (_error) {        console.log('Register Service Worker: Error')      }    )}function start() {  navigator.serviceWorker    .getRegistrations()    .then(function (registrations) {      for (const registration of registrations) {        console.log('Unregister Service Worker')        registration.unregister()      }      register()    })}start()
+
+Insw.ts, create an application using Hono and register it to thefetchevent with
+the Service Worker adapter’shandlefunction. This allows the Hono application to
+intercept access to/sw.
+
+ts
+
+// To support types// https://github.com/microsoft/TypeScript/issues/14877declare const self: ServiceWorkerGlobalScopeimport { Hono } from 'hono'import { handle } from '@hono/service-worker'const app = new Hono().basePath('/sw')app.get('/', (c) => c.text('Hello World'))self.addEventListener('fetch', handle(app))
+
+
+USINGFIRE() ./hono-service-worker.txt
+
+Thefire()function automatically callsaddEventListener('fetch', handle(app))for
+you, making the code more concise.
+
+ts
+
+import { Hono } from 'hono'import { fire } from '@hono/service-worker'const app = new Hono().basePath('/sw')app.get('/', (c) => c.text('Hello World'))fire(app)
+
+
+3. RUN ./hono-service-worker.txt
+
+Start the development server.
+
+npmyarnpnpmbun
+sh
+
+npm run dev
+
+sh
+
+yarn dev
+
+sh
+
+pnpm run dev
+
+sh
+
+bun run dev
+
+By default, the development server will run on port5173.
+Accesshttp://localhost:5173/in your browser to complete the Service Worker
+registration. Then, access/swto see the response from the Hono application.

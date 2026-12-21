@@ -1,0 +1,229 @@
+version
+latest
+(v5.12.8)v5.12.8v5.11.3v5.10.0v5.9.0v5.8.5v5.7.4v5.6.2v5.5.0v5.4.0v5.3.3v5.2.2v5.1.0v5.0.0v4.29.1v3.29.5
+Search⌘K
+
+Overview
+
+ * Introduction [./fastify-latest.txt]
+
+Guides
+
+ * Guides [./fastify-guides.txt]
+ * Getting Started [./fastify-getting-started.txt]
+ * Recommendations [./fastify-recommendations.txt]
+ * Database [./fastify-database.txt]
+ * Testing [./fastify-testing.txt]
+ * How to write a good plugin [./fastify-write-plugin.txt]
+ * Should you use Fastify in a serverless platform? [./fastify-serverless.txt]
+ * V5 Migration Guide [./fastify-migration-guide-v5.txt]
+ * V4 Migration Guide [./fastify-migration-guide-v4.txt]
+ * V3 Migration Guide [./fastify-migration-guide-v3.txt]
+ * Benchmarking [./fastify-benchmarking.txt]
+ * Detecting When Clients Abort [./fastify-detecting-when-clients-abort.txt]
+ * Fluent Schema [./fastify-fluent-schema.txt]
+ * History behind prototype poisoning [./fastify-prototype-poisoning.txt]
+ * Ecosystem [./fastify-ecosystem.txt]
+ * Contributing To Fastify [./fastify-contributing.txt]
+ * Fastify Style Guide [./fastify-style-guide.txt]
+ * Delay Accepting Requests [./fastify-delay-accepting-requests.txt]
+ * How to write your own type provider [./fastify-write-type-provider.txt]
+ * The hitchhiker's guide to plugins [./fastify-plugins-guide.txt]
+
+Reference
+
+ * Reference [./fastify-reference.txt]
+ * Content-Type Parser [./fastify-contenttypeparser.txt]
+ * Decorators [./fastify-decorators.txt]
+ * Encapsulation [./fastify-encapsulation.txt]
+ * Errors [./fastify-errors.txt]
+ * Factory [./fastify-server.txt]
+ * Hooks [./fastify-hooks.txt]
+ * HTTP/2 [./fastify-http2.txt]
+ * Lifecycle [./fastify-lifecycle.txt]
+ * Logging [./fastify-logging.txt]
+ * Long Term Support [./fastify-lts.txt]
+ * Middleware [./fastify-middleware.txt]
+ * Plugins [./fastify-plugins.txt]
+ * Reply [./fastify-reply.txt]
+ * Request [./fastify-request.txt]
+ * Routes [./fastify-routes.txt]
+ * Technical Principles [./fastify-principles.txt]
+ * Type Providers [./fastify-type-providers.txt]
+ * TypeScript [./fastify-typescript.txt]
+ * Validation and Serialization [./fastify-validation-and-serialization.txt]
+ * Warnings [./fastify-warnings.txt]
+
+Select documentation version
+latest
+(v5.12.8)v5.12.8v5.11.3v5.10.0v5.9.0v5.8.5v5.7.4v5.6.2v5.5.0v5.4.0v5.3.3v5.2.2v5.1.0v5.0.0v4.29.1v3.29.5
+Search
+Navigation
+
+Overview
+
+ * Introduction [./fastify-latest.txt]
+
+Guides
+
+ * Guides [./fastify-guides.txt]
+ * Getting Started [./fastify-getting-started.txt]
+ * Recommendations [./fastify-recommendations.txt]
+ * Database [./fastify-database.txt]
+ * Testing [./fastify-testing.txt]
+ * How to write a good plugin [./fastify-write-plugin.txt]
+ * Should you use Fastify in a serverless platform? [./fastify-serverless.txt]
+ * V5 Migration Guide [./fastify-migration-guide-v5.txt]
+ * V4 Migration Guide [./fastify-migration-guide-v4.txt]
+ * V3 Migration Guide [./fastify-migration-guide-v3.txt]
+ * Benchmarking [./fastify-benchmarking.txt]
+ * Detecting When Clients Abort [./fastify-detecting-when-clients-abort.txt]
+ * Fluent Schema [./fastify-fluent-schema.txt]
+ * History behind prototype poisoning [./fastify-prototype-poisoning.txt]
+ * Ecosystem [./fastify-ecosystem.txt]
+ * Contributing To Fastify [./fastify-contributing.txt]
+ * Fastify Style Guide [./fastify-style-guide.txt]
+ * Delay Accepting Requests [./fastify-delay-accepting-requests.txt]
+ * How to write your own type provider [./fastify-write-type-provider.txt]
+ * The hitchhiker's guide to plugins [./fastify-plugins-guide.txt]
+
+Reference
+
+ * Reference [./fastify-reference.txt]
+ * Content-Type Parser [./fastify-contenttypeparser.txt]
+ * Decorators [./fastify-decorators.txt]
+ * Encapsulation [./fastify-encapsulation.txt]
+ * Errors [./fastify-errors.txt]
+ * Factory [./fastify-server.txt]
+ * Hooks [./fastify-hooks.txt]
+ * HTTP/2 [./fastify-http2.txt]
+ * Lifecycle [./fastify-lifecycle.txt]
+ * Logging [./fastify-logging.txt]
+ * Long Term Support [./fastify-lts.txt]
+ * Middleware [./fastify-middleware.txt]
+ * Plugins [./fastify-plugins.txt]
+ * Reply [./fastify-reply.txt]
+ * Request [./fastify-request.txt]
+ * Routes [./fastify-routes.txt]
+ * Technical Principles [./fastify-principles.txt]
+ * Type Providers [./fastify-type-providers.txt]
+ * TypeScript [./fastify-typescript.txt]
+ * Validation and Serialization [./fastify-validation-and-serialization.txt]
+ * Warnings [./fastify-warnings.txt]
+
+On this page
+ * Long Term Support [./fastify-lts.txt]
+ * Security Releases and Semver [./fastify-lts.txt]
+ * Security Support Beyond LTS [./fastify-lts.txt]
+ * Schedule [./fastify-lts.txt]
+ * CI Tested Operating Systems [./fastify-lts.txt]
+
+docs [./fastify-latest.txt]latest/Reference/LTS
+
+
+
+LONG TERM SUPPORT
+
+
+
+Fastify’s Long Term Support (LTS) is provided according to the schedule laid out
+in this document:
+
+ 1. Major releases, “X” release ofsemantic versioning [https://semver.org/]X.Y.Z
+    release versions, are supported for a minimum period of six months from
+    their release date. The release date of any specific version can be found
+    athttps://github.com/fastify/fastify/releases
+    [https://github.com/fastify/fastify/releases].
+ 2. Major releases will receive security updates for an additional six months
+    from the release of the next major release. After this period, Fastify
+    maintainers will still review and release security fixes as long as they are
+    provided by the community and they do not violate other constraints, e.g.,
+    minimum supported Node.js version.
+ 3. Major releases will be tested and verified against all Node.js release lines
+    that are supported by theNode.js LTS policy
+    [https://github.com/nodejs/Release]within the LTS period of that given
+    Fastify release line. This implies that only the latest Node.js release of a
+    given line is supported.
+ 4. In addition to Node.js runtime, major releases of Fastify will also be
+    tested and verified against alternative runtimes that are compatible with
+    Node.js. The maintenance teams of these alternative runtimes are responsible
+    for ensuring and guaranteeing these tests work properly.
+    1. N|Solid [https://docs.nodesource.com/docs/product_suite/]tests and
+       verifies each Fastify major release against current N|Solid LTS versions.
+       NodeSource ensures Fastify compatibility with N|Solid, aligning with the
+       support scope of N|Solid LTS versions at the time of the Fastify release.
+       This guarantees N|Solid users can confidently use Fastify.
+
+A “month” is defined as 30 consecutive days.
+
+
+> SECURITY RELEASES AND SEMVER
+> 
+> As a consequence of providing long-term support for major releases, there are
+> occasions when breaking changes must be released as aminorversion release.
+> Such changes willalwaysbe documented in therelease notes
+> [https://github.com/fastify/fastify/releases].
+> 
+> To avoid automatically receiving breaking security updates, it is possible to
+> use the tilde (~) range qualifier. For example, to get patches for the 3.15
+> release, and avoid automatically updating to the 3.16 release, specify the
+> dependency as"fastify": "~3.15.x". This will leave your application
+> vulnerable. Use this approach with caution.
+
+
+SECURITY SUPPORT BEYOND LTS
+
+Fastify’s partner, HeroDevs, provides commercial security support through the
+OpenJS Ecosystem Sustainability Program for versions of Fastify that are EOL.
+For more information, see theNever Ending Support
+[https://www.herodevs.com/support/fastify-nes?utm_source=fastify&utm_medium=link&utm_campaign=eol_support_fastify]service
+offered.
+
+
+SCHEDULE
+
+
+
+VERSION   RELEASE DATE   END OF LTS DATE   NODE.JS              NSOLID(NODE)
+1.0.0     2018-03-06     2019-09-01        6, 8, 9, 10, 11      
+2.0.0     2019-02-25     2021-01-31        6, 8, 10, 12, 14     
+3.0.0     2020-07-07     2023-06-30        10, 12, 14, 16, 18   v5(18)
+4.0.0     2022-06-08     2025-06-30        14, 16, 18, 20, 22   v5(18), v5(20)
+5.0.0     2024-09-17     TBD               20, 22               v5(20)
+
+
+CI TESTED OPERATING SYSTEMS
+
+
+
+Fastify uses GitHub Actions for CI testing, please refer toGitHub’s
+documentation regarding workflow runners
+[https://docs.github.com/en/actions/reference/runners/github-hosted-runners#supported-runners-and-hardware-resources]for
+further details on what the latest virtual environment is in relation to the
+YAML workflow labels below:
+
+OS        YAML WORKFLOW LABEL   PACKAGE MANAGER   NODE.JS   NSOLID(NODE)
+Linux     ubuntu-latest         npm               20        v5(20)
+Linux     ubuntu-latest         yarn,pnpm         20        v5(20)
+Windows   windows-latest        npm               20        v5(20)
+MacOS     macos-latest          npm               20        v5(20)
+
+When usingyarn [https://yarnpkg.com/], the--ignore-enginesflag may be required.
+
+← Previous
+Logging
+[./fastify-logging.txt] Next →
+Middleware
+[./fastify-middleware.txt]
+Reading time 3 min read
+View as Markdown [https://fastify.dev/docs/latest/Reference/LTS.md]
+Contribute Edit this page
+[https://github.com/fastify/fastify/edit/main/docs/Reference/LTS.md]
+
+On this page
+
+ * Long Term Support [./fastify-lts.txt]
+ * Security Releases and Semver [./fastify-lts.txt]
+ * Security Support Beyond LTS [./fastify-lts.txt]
+ * Schedule [./fastify-lts.txt]
+ * CI Tested Operating Systems [./fastify-lts.txt]

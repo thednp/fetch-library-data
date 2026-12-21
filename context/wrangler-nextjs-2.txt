@@ -1,0 +1,210 @@
+1. Home [./wrangler-index.txt]
+ 2. /Workers [./wrangler-workers.txt]
+ 3. / …
+    Static Assets [./wrangler-static-assets.txt]Migration Guides
+ 4. /Migrate from Vercel to Cloudflare Workers
+    [./wrangler-vercel-to-workers.txt]
+ 5. /Next.js
+
+
+MIGRATE NEXT.JS FROM VERCEL TO CLOUDFLARE WORKERS WITH VINEXT
+
+Last updatedNov 11, 2026Copy as MarkdownView as Markdown [index.md]Agent setup
+[./wrangler-agent-setup.txt]
+OverviewBefore you beginMigrate with a coding agentMigrate manuallyMap Next.js
+features on vinextTroubleshootingRelated resources
+
+
+This guide moves a Next.js application from Vercel to Cloudflare Workers
+withvinext↗︎ [https://github.com/cloudflare/vinext]. vinext reimplements the
+Next.js API on Vite and deploys to Workers.
+
+Yourapp/,pages/,next.config.*, andpublic/directories stay the same.next
+devandnext buildkeep working after the migration.
+
+
+BEFORE YOU BEGIN
+
+./wrangler-nextjs-2.txt
+ * vinext aims to support Next.js 14 and later. Partial Prerendering support is
+   in progress. To check your application's compatibility with vinext, runnpx
+   vinext check.
+ * vinext usescloudflare.config.tsinstead of a Wrangler configuration file, and
+   deploys with thecfCLI. The Worker name is theworker.namevalue in that file.
+ * Runvinext initdirectly instead ofwrangler setup.Automatic project
+   configuration [./wrangler-automatic-configuration.txt]with Wrangler
+   configures OpenNext, not vinext.
+ * Review the steps inBefore you begin [./wrangler-vercel-to-workers.txt]that
+   apply to every framework.
+
+
+MIGRATE WITH A CODING AGENT
+
+./wrangler-nextjs-2.txt
+
+Copy this prompt into your coding agent. The agent stops before it deploys.
+
+Migrate this Next.js app from Vercel to Cloudflare Workers using vinext (https://github.com/cloudflare/vinext).1. Check the installed "next" version in package.json and the lockfile. Do not use `npx wrangler setup`, because it configures OpenNext.2. Run `npx vinext check` and summarize the report. Stop and ask me if there are critical incompatibilities.3. Choose the init flags. `vinext init` fails without a terminal unless you pass all of them:   - --name <repository name>. Without it, the Worker uses the package.json "name".   - Caching: if the app has no ISR (export const revalidate, fetch next.revalidate), no revalidatePath or revalidateTag, and no "use cache", use --cdn-cache=none --data-cache=none. Otherwise, use --cdn-cache=response-store --response-store-mode=self-contained --data-cache=none. Workers Response Store caches both responses and data, so do not add --data-cache=kv.   - Images: use --image-optimization=cloudflare-images only if next/image renders raster (PNG, JPEG, WebP, AVIF) or remote images. Otherwise, use --image-optimization=none.   Then run: npx vinext init --platform=cloudflare --name <name> --cdn-cache=<value> --data-cache=<value> --image-optimization=<value>   Read every file that init creates or changes. Add ".cloudflare/types" to tsconfig.json "include". Add ".cloudflare/**", ".vinext/**", and "dist/**" to the ESLint ignores. If init added "nodejs_compat" to compatibilityFlags, remove it. A compatibility date of 2026-08-04 or later already enables it. Do not register @vitejs/plugin-rsc manually. Do not add a wrangler.jsonc file.4. Do not modify app/ or pages/ beyond the replacements in step 5. Do not rewrite next/* imports. Do not delete next.config.*.5. Replace Vercel features:   - Move vercel.json redirects, rewrites, and headers into next.config redirects(), rewrites(), and headers(). List any crons and ask me how to handle them.   - Replace @vercel/kv with Workers KV, @vercel/blob with R2, @vercel/postgres with Hyperdrive or D1 (ask me), and @vercel/edge-config with KV. Declare bindings in cloudflare.config.ts and read them with `import { env } from "cloudflare:workers"`. Run `npx cf workers types` after you change bindings.   - Remove @vercel/analytics and @vercel/speed-insights, or ask me about Cloudflare Web Analytics.   - Replace native modules such as sharp, @resvg/resvg-js, and @napi-rs/canvas.6. Verify:   - Run `<pm> run dev:vinext -- --port <free port>` and check the main routes.   - Run `<pm> run build:vinext`, then `<pm> run start:vinext -- --port <free port>`, and check the routes again. This runs the built Worker locally.   - Confirm that lint, type checking, and `next dev` still work.Rules: work on a new git branch; use the repository's package manager; never print secret values; do not deploy, log in, or change DNS.When you finish, list the files you changed, the Vercel features that were replaced or are unsupported, and the secrets I must set. Give me the deploy commands: `npx cf auth login`, then `npx @vinext/cloudflare deploy --dry-run`, then `npx @vinext/cloudflare deploy`. Remind me that NEXT_PUBLIC_* values must exist at build time.
+
+vinext also provides amigrate-to-vinextagent skill. To install it, runnpx skills
+add cloudflare/vinext.
+
+
+MIGRATE MANUALLY
+
+./wrangler-nextjs-2.txt
+
+ 1. Check that your application is compatible with vinext:
+    
+    npmyarnpnpm
+    
+    npx vinext check
+    
+    yarn dlx vinext check
+    
+    pnpx vinext check
+
+ 2. Initialize vinext with the cache and image options your application needs.
+    All three options are required when you runvinext initwithout an interactive
+    terminal.
+    
+    npmyarnpnpm
+    
+    npx vinext init --platform=cloudflare --name <YOUR_WORKER_NAME> --cdn-cache=none --data-cache=none --image-optimization=none
+    
+    yarn dlx vinext init --platform=cloudflare --name <YOUR_WORKER_NAME> --cdn-cache=none --data-cache=none --image-optimization=none
+    
+    pnpx vinext init --platform=cloudflare --name <YOUR_WORKER_NAME> --cdn-cache=none --data-cache=none --image-optimization=none
+    
+    Change the options if your application needs them:
+    
+    YOUR APPLICATION USES                             OPTION
+    ISR,revalidatePath,revalidateTag, or"use cache"   --cdn-cache=response-store
+                                                      --response-store-mode=self-contained
+    next/imagewith raster or remote images            --image-optimization=cloudflare-images
+    
+    Workers Response Store caches both rendered responses and data, so
+    keep--data-cache=nonewhen you use it. In self-contained mode, your
+    application Worker owns the R2 bucket and Durable Object that the cache
+    uses. To run the cache in a separate Worker,
+    use--response-store-mode=service-bindinginstead, and deploy the cache Worker
+    with thedeploy:response-storescript before you deploy your application. For
+    more information, refer toCaching in vinext↗︎
+    [https://vinext.dev/docs/guides/caching].
+    
+    vinext initadds dependencies,vite.config.ts,cloudflare.config.ts, and
+    thedev:vinext,build:vinext,start:vinext, anddeploy:vinextscripts. It can
+    also upgradereactandreact-dom.
+    
+    You do not neednodejs_compatincompatibilityFlags. Ifvinext initadds it, you
+    can remove it. A compatibility date of2026-08-04or later enables Node.js
+    compatibility by default.
+
+ 3. Add.cloudflare/typesto theincludearray intsconfig.json.
+    Add.cloudflare/**,.vinext/**, anddist/**to your ESLint ignores.
+
+ 4. Replace Vercel-specific packages. Declare bindings incloudflare.config.ts,
+    and read them in Server Components, Route Handlers, and Server Actions:
+    
+    import { env } from "cloudflare:workers";
+
+ 5. Start the vinext development server:
+    
+    npmyarnpnpm
+    
+    npm run dev:vinext
+    
+    yarn run dev:vinext
+    
+    pnpm run dev:vinext
+
+ 6. Build your application and run the built Worker locally:
+    
+    npmyarnpnpm
+    
+    npm run build:vinext
+    
+    yarn run build:vinext
+    
+    pnpm run build:vinext
+    
+    npmyarnpnpm
+    
+    npm run start:vinext
+    
+    yarn run start:vinext
+    
+    pnpm run start:vinext
+
+ 7. Log in with the Cloudflare CLI and deploy your application:
+    
+    npmyarnpnpm
+    
+    npx cf auth login
+    
+    yarn dlx cf auth login
+    
+    pnpx cf auth login
+    
+    npmyarnpnpm
+    
+    npx @vinext/cloudflare deploy
+    
+    yarn dlx @vinext/cloudflare deploy
+    
+    pnpx @vinext/cloudflare deploy
+
+
+MAP NEXT.JS FEATURES ON VINEXT
+
+./wrangler-nextjs-2.txt
+
+These Vercel and Next.js features behave differently on vinext:
+
+FEATURE                                    BEHAVIOR ON VINEXT
+ISR,revalidatePath, andrevalidateTag       Supported. Choose a persistent cache when you runvinext
+                                           init. The default cache is in memory.
+next/font/google                           Supported. Fonts are downloaded at build time and served
+                                           from your Worker.
+next/image                                 Without an optimizer,next/imagerenders the original file
+                                           URL, and/_next/imagereturns400.
+runtimeandpreferredRegionroute options     Ignored. Every route runs on Workers.
+vercel.json                                Not read. Move its rules intonext.config.
+@vercel/kv,@vercel/blob,@vercel/postgres   Not supported. UseWorkers KV
+                                           [https://developers.cloudflare.com/kv/],R2
+                                           [https://developers.cloudflare.com/r2/], andHyperdrive
+                                           [./wrangler-hyperdrive.txt]orD1 [./wrangler-d1.txt].
+
+
+TROUBLESHOOTING
+
+./wrangler-nextjs-2.txt
+ * vinext initexits withvinext init needs Cloudflare cache and image
+   choices.Coding agents run without an interactive terminal.
+   Pass--cdn-cache,--data-cache, and--image-optimization.
+ * The Worker uses the wrong name.Pass--nametovinext init, or
+   editworker.nameincloudflare.config.ts. The--nameoption of@vinext/cloudflare
+   deploydoes not apply tocloudflare.config.tsprojects.
+ * ESLint reports thousands of problems after the first build.ESLint lints
+   the.cloudflare/build output. Add the build directories to your ESLint
+   ignores.
+ * Deploy prompts for an account.Set theCLOUDFLARE_ACCOUNT_IDenvironment
+   variable, or addaccountIdtocloudflare.config.ts.
+
+
+RELATED RESOURCES
+
+./wrangler-nextjs-2.txt
+ * Next.js framework guide [./wrangler-nextjs.txt]
+ * vinext compatibility↗︎ [https://vinext.dev/compatibility]
+ * Caching in vinext↗︎ [https://vinext.dev/docs/guides/caching]
+ * Migrate from Vercel to Workers [./wrangler-vercel-to-workers.txt]
+
+PreviousAstro [./wrangler-astro-2.txt]NextNuxt [./wrangler-nuxt-2.txt]
+
+Was this helpful?
+
+YesNo
+Edit page
+[https://github.com/cloudflare/cloudflare-docs/edit/production/src/content/docs/workers/static-assets/migration-guides/vercel-to-workers/nextjs.mdx]Report
+issue [https://github.com/cloudflare/cloudflare-docs/issues/new/choose]

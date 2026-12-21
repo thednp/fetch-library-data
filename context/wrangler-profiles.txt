@@ -1,0 +1,227 @@
+1. Home [./wrangler-index.txt]
+ 2. /Workers [./wrangler-workers.txt]
+ 3. /Wrangler [./wrangler-wrangler.txt]
+ 4. /Authentication profiles
+
+
+AUTHENTICATION PROFILES
+
+Last updatedAug 12, 2026Copy as MarkdownView as Markdown [index.md]Agent setup
+[./wrangler-agent-setup.txt]
+OverviewWhen to use profilesHow profiles workResolution orderAccount
+selectionCreate a profileActivate a profile in a directoryWork across multiple
+client accountsSeparate staging and production accountsSwitch profiles for a
+single commandList profilesRemove a binding or a profileProfiles and environment
+variables
+
+
+Wrangler authenticates as one user at a time. A profile is a named OAuth login
+that you scope to a chosen set of accounts and can bind to a directory.
+
+Use profiles to switch between accounts for different projects without
+re-runningwrangler login [./wrangler-general.txt]. Profiles live underwrangler
+auth [./wrangler-general.txt].
+
+Note
+
+Authentication profiles are in beta. The commands and their behavior may change.
+
+
+WHEN TO USE PROFILES
+
+./wrangler-profiles.txt
+
+Use profiles when you work across more than one Cloudflare account on the same
+machine:
+
+ * Agency and client work— keep a separate login for each client account and
+   bind it to that client's project directory. Commands run in each directory
+   use the matching profile automatically.
+ * Account-separated environments— keep staging and production in different
+   accounts, then bind a profile to each. Pair a profile with anaccount_idin
+   yourWrangler configuration file [./wrangler-configuration-8.txt]so a command
+   cannot reach the wrong account.
+
+
+HOW PROFILES WORK
+
+./wrangler-profiles.txt
+
+A profile combines two things:
+
+ * A login, created through OAuth. During the OAuth flow you choose which
+   accounts the profile may reach. One profile can hold access to several
+   accounts that your user holds.
+ * A directory binding. When you activate a profile in a directory, that
+   directory and its subdirectories use the profile.
+
+
+RESOLUTION ORDER
+
+./wrangler-profiles.txt
+
+For each command, Wrangler selects a profile in this order, highest priority
+first:
+
+ 1. TheCLOUDFLARE_API_TOKEN
+    [./wrangler-system-environment-variables.txt]environment variable. When set,
+    it overrides all profiles.
+ 2. The--profile [./wrangler-profiles.txt]flag, which applies to a single
+    command run.
+ 3. The nearest activated ancestor directory. Wrangler resolves from the
+    directory containing the configuration file when you pass--config, otherwise
+    from the working directory.
+ 4. The default profile, managed bywrangler loginandwrangler logout.
+
+
+ACCOUNT SELECTION
+
+./wrangler-profiles.txt
+
+Within the resolved profile, Wrangler selects the target account in this order:
+
+ 1. Theaccount_idin yourWrangler configuration file
+    [./wrangler-configuration-8.txt], or theCLOUDFLARE_ACCOUNT_ID
+    [./wrangler-system-environment-variables.txt]environment variable.
+ 2. Otherwise, the account selected for the profile during login.
+
+If a command targets an account that the active profile cannot reach, Wrangler
+fails with an error that names the account and profile. Wrangler does not fall
+back to another account.
+
+
+CREATE A PROFILE
+
+./wrangler-profiles.txt
+
+Runwrangler auth create [./wrangler-general.txt]with a name. Wrangler starts the
+OAuth flow, where you choose which accounts the profile may reach.
+
+wrangler auth create work
+
+Run the command again with the same name to re-authenticate an existing profile,
+for example after its token expires.
+
+
+ACTIVATE A PROFILE IN A DIRECTORY
+
+./wrangler-profiles.txt
+
+Runwrangler auth activate [./wrangler-general.txt]to bind a profile to a
+directory. The binding applies to that directory and its subdirectories. The
+directory defaults to the current working directory.
+
+wrangler auth activate work ~/projects/work
+
+A subdirectory can override the profile bound above it by activating a different
+profile.
+
+
+WORK ACROSS MULTIPLE CLIENT ACCOUNTS
+
+./wrangler-profiles.txt
+
+This example sets up one profile per client for agency work.
+
+ 1. Create a profile for the first client. During the OAuth flow, choose the
+    accounts this profile may reach.
+    
+    wrangler auth create client-a
+
+ 2. Bind the profile to the client's project directory.
+    
+    wrangler auth activate client-a ~/clients/client-a
+
+ 3. Repeat for the second client.
+    
+    wrangler auth create client-bwrangler auth activate client-b ~/clients/client-b
+
+Commands run in~/clients/client-anow use theclient-aprofile, and commands
+in~/clients/client-buse theclient-bprofile. You do not need to log in again to
+switch between them.
+
+
+SEPARATE STAGING AND PRODUCTION ACCOUNTS
+
+./wrangler-profiles.txt
+
+When staging and production live in different accounts, bind a profile to each
+environment's directory and pin the account in each project's configuration.
+Theaccount_idacts as a failsafe, so a command cannot deploy to the wrong account
+even if the profile can reach both.
+
+ 1. Create and activate a profile for each environment.
+    
+    wrangler auth create stagingwrangler auth activate staging ~/projects/stagingwrangler auth create productionwrangler auth activate production ~/projects/production
+
+ 2. Set the matchingaccount_idin each project'sWrangler configuration file
+    [./wrangler-configuration-8.txt].
+    
+    {  "$schema": "./node_modules/wrangler/config-schema.json",  "name": "my-worker",  "account_id": "<PRODUCTION_ACCOUNT_ID>"}
+    
+    name = "my-worker"account_id = "<PRODUCTION_ACCOUNT_ID>"
+
+
+SWITCH PROFILES FOR A SINGLE COMMAND
+
+./wrangler-profiles.txt
+
+Use the--profileflag to run one command with a specific profile, without
+changing any directory binding.
+
+wrangler deploy --profile staging
+
+The--profileflag is not supported by theauth,login,logout, andwhoamicommands.
+
+
+LIST PROFILES
+
+./wrangler-profiles.txt
+
+Runwrangler auth list [./wrangler-general.txt]to see every profile and the
+directories bound to it.
+
+wrangler auth list
+
+
+REMOVE A BINDING OR A PROFILE
+
+./wrangler-profiles.txt
+
+To stop a directory from using a profile, runwrangler auth deactivate
+[./wrangler-general.txt]in that directory. The directory returns to the profile
+bound above it, or to the default profile.
+
+wrangler auth deactivate ~/projects/staging
+
+To remove a profile and all of its directory bindings, runwrangler auth delete
+[./wrangler-general.txt].
+
+wrangler auth delete staging
+
+
+PROFILES AND ENVIRONMENT VARIABLES
+
+./wrangler-profiles.txt
+
+Profiles are a local-machine convenience. They do not apply in CI, containers,
+or other automated environments, which authenticate per environment
+withCLOUDFLARE_API_TOKEN [./wrangler-system-environment-variables.txt]. For more
+information, refer toRunning Wrangler in CI/CD [./wrangler-ci-cd.txt].
+
+Two rules apply when environment variables are present:
+
+ * WhenCLOUDFLARE_API_TOKENis set, Wrangler uses it instead of any profile. You
+   cannot create, activate, deactivate, or delete profiles while it is set.
+ * CLOUDFLARE_ACCOUNT_IDand anaccount_idin your Wrangler configuration file are
+   always respected, including within an active profile.
+
+PreviousWorkflows [./wrangler-workflows-2.txt]NextBundling
+[./wrangler-bundling.txt]
+
+Was this helpful?
+
+YesNo
+Edit page
+[https://github.com/cloudflare/cloudflare-docs/edit/production/src/content/docs/workers/wrangler/profiles.mdx]Report
+issue [https://github.com/cloudflare/cloudflare-docs/issues/new/choose]

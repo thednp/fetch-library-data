@@ -1,0 +1,1203 @@
+Was this page helpful?
+
+
+ * Get Started
+   * TS for the New Programmer [./typescript-typescript-from-scratch.txt]
+   * TypeScript for JS Programmers [./typescript-typescript-in-5-minutes.txt]
+   * TS for Java/C# Programmers [./typescript-typescript-in-5-minutes-oop.txt]
+   * TS for Functional Programmers
+     [./typescript-typescript-in-5-minutes-func.txt]
+   * TypeScript Tooling in 5 minutes
+     [./typescript-typescript-tooling-in-5-minutes.txt]
+ * Handbook
+   * The TypeScript Handbook [./typescript-intro.txt]
+   * The Basics [./typescript-basic-types.txt]
+   * Everyday Types [./typescript-everyday-types.txt]
+   * Narrowing [./typescript-narrowing.txt]
+   * More on Functions [./typescript-functions.txt]
+   * Object Types [./typescript-objects.txt]
+   * Type Manipulation
+     * Creating Types from Types [./typescript-types-from-types.txt]
+     * Generics [./typescript-generics.txt]
+     * Keyof Type Operator [./typescript-keyof-types.txt]
+     * Typeof Type Operator [./typescript-typeof-types.txt]
+     * Indexed Access Types [./typescript-indexed-access-types.txt]
+     * Conditional Types [./typescript-conditional-types.txt]
+     * Mapped Types [./typescript-mapped-types.txt]
+     * Template Literal Types [./typescript-template-literal-types.txt]
+   * Classes [./typescript-classes.txt]
+   * Modules [./typescript-modules.txt]
+ * Reference
+   * Utility Types [./typescript-utility-types.txt]
+   * Cheat Sheets [./typescript-cheatsheets.txt]
+   * Decorators [./typescript-decorators.txt]
+   * Declaration Merging [./typescript-declaration-merging.txt]
+   * Enums [./typescript-enums.txt]
+   * Iterators and Generators [./typescript-iterators-and-generators.txt]
+   * JSX [./typescript-jsx.txt]
+   * Mixins [./typescript-mixins.txt]
+   * Namespaces [./typescript-namespaces.txt]
+   * Namespaces and Modules [./typescript-namespaces-and-modules.txt]
+   * Symbols [./typescript-symbols.txt]
+   * Triple-Slash Directives [./typescript-triple-slash-directives.txt]
+   * Type Compatibility [./typescript-type-compatibility.txt]
+   * Type Inference [./typescript-type-inference.txt]
+   * Variable Declaration [./typescript-variable-declarations.txt]
+ * Modules Reference
+   * Introduction [./typescript-introduction.txt]
+   * Theory [./typescript-theory.txt]
+   * Guides
+     * Choosing Compiler Options [./typescript-choosing-compiler-options.txt]
+   * Reference [./typescript-reference.txt]
+   * Appendices
+     * ESM/CJS Interoperability [./typescript-esm-cjs-interop.txt]
+ * Tutorials
+   * ASP.NET Core [./typescript-asp-net-core.txt]
+   * Gulp [./typescript-gulp.txt]
+   * DOM Manipulation [./typescript-dom-manipulation.txt]
+   * Migrating from JavaScript [./typescript-migrating-from-javascript.txt]
+   * Using Babel with TypeScript [./typescript-babel-with-typescript.txt]
+ * What's New
+   * TypeScript 6.0
+     [https://www.typescriptlang.org/docs/handbook/release-notes/typescript-6-0.html]
+   * TypeScript 5.9
+     [https://www.typescriptlang.org/docs/handbook/release-notes/typescript-5-9.html]
+   * TypeScript 5.8
+     [https://www.typescriptlang.org/docs/handbook/release-notes/typescript-5-8.html]
+   * TypeScript 5.7
+     [https://www.typescriptlang.org/docs/handbook/release-notes/typescript-5-7.html]
+   * TypeScript 5.6
+     [https://www.typescriptlang.org/docs/handbook/release-notes/typescript-5-6.html]
+   * TypeScript 5.5
+     [https://www.typescriptlang.org/docs/handbook/release-notes/typescript-5-5.html]
+   * TypeScript 5.4
+     [https://www.typescriptlang.org/docs/handbook/release-notes/typescript-5-4.html]
+   * TypeScript 5.3
+     [https://www.typescriptlang.org/docs/handbook/release-notes/typescript-5-3.html]
+   * TypeScript 5.2
+     [https://www.typescriptlang.org/docs/handbook/release-notes/typescript-5-2.html]
+   * TypeScript 5.1
+     [https://www.typescriptlang.org/docs/handbook/release-notes/typescript-5-1.html]
+   * TypeScript 5.0
+     [https://www.typescriptlang.org/docs/handbook/release-notes/typescript-5-0.html]
+   * TypeScript 4.9
+     [https://www.typescriptlang.org/docs/handbook/release-notes/typescript-4-9.html]
+   * TypeScript 4.8
+     [https://www.typescriptlang.org/docs/handbook/release-notes/typescript-4-8.html]
+   * TypeScript 4.7
+     [https://www.typescriptlang.org/docs/handbook/release-notes/typescript-4-7.html]
+   * TypeScript 4.6
+     [https://www.typescriptlang.org/docs/handbook/release-notes/typescript-4-6.html]
+   * TypeScript 4.5
+     [https://www.typescriptlang.org/docs/handbook/release-notes/typescript-4-5.html]
+   * TypeScript 4.4
+     [https://www.typescriptlang.org/docs/handbook/release-notes/typescript-4-4.html]
+   * TypeScript 4.3
+     [https://www.typescriptlang.org/docs/handbook/release-notes/typescript-4-3.html]
+   * TypeScript 4.2
+     [https://www.typescriptlang.org/docs/handbook/release-notes/typescript-4-2.html]
+   * TypeScript 4.1
+     [https://www.typescriptlang.org/docs/handbook/release-notes/typescript-4-1.html]
+   * TypeScript 4.0
+     [https://www.typescriptlang.org/docs/handbook/release-notes/typescript-4-0.html]
+   * TypeScript 3.9
+     [https://www.typescriptlang.org/docs/handbook/release-notes/typescript-3-9.html]
+   * TypeScript 3.8
+     [https://www.typescriptlang.org/docs/handbook/release-notes/typescript-3-8.html]
+   * TypeScript 3.7
+     [https://www.typescriptlang.org/docs/handbook/release-notes/typescript-3-7.html]
+   * TypeScript 3.6
+     [https://www.typescriptlang.org/docs/handbook/release-notes/typescript-3-6.html]
+   * TypeScript 3.5
+     [https://www.typescriptlang.org/docs/handbook/release-notes/typescript-3-5.html]
+   * TypeScript 3.4
+     [https://www.typescriptlang.org/docs/handbook/release-notes/typescript-3-4.html]
+   * TypeScript 3.3
+     [https://www.typescriptlang.org/docs/handbook/release-notes/typescript-3-3.html]
+   * TypeScript 3.2
+     [https://www.typescriptlang.org/docs/handbook/release-notes/typescript-3-2.html]
+   * TypeScript 3.1
+     [https://www.typescriptlang.org/docs/handbook/release-notes/typescript-3-1.html]
+   * TypeScript 3.0
+     [https://www.typescriptlang.org/docs/handbook/release-notes/typescript-3-0.html]
+   * TypeScript 2.9
+     [https://www.typescriptlang.org/docs/handbook/release-notes/typescript-2-9.html]
+   * TypeScript 2.8
+     [https://www.typescriptlang.org/docs/handbook/release-notes/typescript-2-8.html]
+   * TypeScript 2.7
+     [https://www.typescriptlang.org/docs/handbook/release-notes/typescript-2-7.html]
+   * TypeScript 2.6
+     [https://www.typescriptlang.org/docs/handbook/release-notes/typescript-2-6.html]
+   * TypeScript 2.5
+     [https://www.typescriptlang.org/docs/handbook/release-notes/typescript-2-5.html]
+   * TypeScript 2.4
+     [https://www.typescriptlang.org/docs/handbook/release-notes/typescript-2-4.html]
+   * TypeScript 2.3
+     [https://www.typescriptlang.org/docs/handbook/release-notes/typescript-2-3.html]
+   * TypeScript 2.2
+     [https://www.typescriptlang.org/docs/handbook/release-notes/typescript-2-2.html]
+   * TypeScript 2.1
+     [https://www.typescriptlang.org/docs/handbook/release-notes/typescript-2-1.html]
+   * TypeScript 2.0
+     [https://www.typescriptlang.org/docs/handbook/release-notes/typescript-2-0.html]
+   * TypeScript 1.8
+     [https://www.typescriptlang.org/docs/handbook/release-notes/typescript-1-8.html]
+   * TypeScript 1.7
+     [https://www.typescriptlang.org/docs/handbook/release-notes/typescript-1-7.html]
+   * TypeScript 1.6
+     [https://www.typescriptlang.org/docs/handbook/release-notes/typescript-1-6.html]
+   * TypeScript 1.5
+     [https://www.typescriptlang.org/docs/handbook/release-notes/typescript-1-5.html]
+   * TypeScript 1.4
+     [https://www.typescriptlang.org/docs/handbook/release-notes/typescript-1-4.html]
+   * TypeScript 1.3
+     [https://www.typescriptlang.org/docs/handbook/release-notes/typescript-1-3.html]
+   * TypeScript 1.1
+     [https://www.typescriptlang.org/docs/handbook/release-notes/typescript-1-1.html]
+ * Declaration Files
+   * Introduction [./typescript-introduction-2.txt]
+   * Declaration Reference [./typescript-by-example.txt]
+   * Library Structures [./typescript-library-structures.txt]
+   * .d.ts Templates
+     * Modules .d.ts [./typescript-module-d-ts.txt]
+     * Module: Plugin [./typescript-module-plugin-d-ts.txt]
+     * Module: Class [./typescript-module-class-d-ts.txt]
+     * Module: Function [./typescript-module-function-d-ts.txt]
+     * Global .d.ts [./typescript-global-d-ts.txt]
+     * Global: Modifying Module [./typescript-global-modifying-module-d-ts.txt]
+   * Do's and Don'ts [./typescript-do-s-and-don-ts.txt]
+   * Deep Dive [./typescript-deep-dive.txt]
+   * Publishing [./typescript-publishing.txt]
+   * Consumption [./typescript-consumption.txt]
+ * JavaScript
+   * JS Projects Utilizing TypeScript [./typescript-intro-to-js-ts.txt]
+   * Type Checking JavaScript Files
+     [./typescript-type-checking-javascript-files.txt]
+   * JSDoc Reference [./typescript-jsdoc-supported-types.txt]
+   * Creating .d.ts Files from .js files [./typescript-dts-from-js.txt]
+ * Project Configuration
+   * What is a tsconfig.json [./typescript-tsconfig-json.txt]
+   * Compiler Options in MSBuild [./typescript-compiler-options-in-msbuild.txt]
+   * TSConfig Reference [./typescript-tsconfig.txt]
+   * tsc CLI Options [./typescript-compiler-options.txt]
+   * Project References [./typescript-project-references.txt]
+   * Integrating with Build Tools
+     [./typescript-integrating-with-build-tools.txt]
+   * Configuring Watch [./typescript-configuring-watch.txt]
+   * Nightly Builds [./typescript-nightly-builds.txt]
+
+
+JSX
+
+JSX [https://facebook.github.io/jsx/]is an embeddable XML-like syntax. It is
+meant to be transformed into valid JavaScript, though the semantics of that
+transformation are implementation-specific. JSX rose to popularity with theReact
+[https://reactjs.org/]framework, but has since seen other implementations as
+well. TypeScript supports embedding, type checking, and compiling JSX directly
+to JavaScript.
+
+
+./typescript-jsx.txtBASIC USAGE
+
+In order to use JSX you must do two things.
+
+ 1. Name your files with a.tsxextension
+ 2. Enable thejsx [./typescript-tsconfig.txt]option
+
+TypeScript ships with several JSX modes:preserve,react(classic
+runtime),react-jsx(automatic runtime),react-jsxdev(automatic development
+runtime), andreact-native. Thepreservemode will keep the JSX as part of the
+output to be further consumed by another transform step (e.g.Babel
+[https://babeljs.io/]). Additionally the output will have a.jsxfile extension.
+Thereactmode will emitReact.createElement, does not need to go through a JSX
+transformation before use, and the output will have a.jsfile extension.
+Thereact-nativemode is the equivalent ofpreservein that it keeps all JSX, but
+the output will instead have a.jsfile extension.
+
+MODE           INPUT     OUTPUT                                            OUTPUT FILE EXTENSION
+preserve       <div />   <div />                                           .jsx
+react          <div />   React.createElement("div")                        .js
+react-native   <div />   <div />                                           .js
+react-jsx      <div />   _jsx("div", {}, void 0);                          .js
+react-jsxdev   <div />   _jsxDEV("div", {}, void 0, false, {...}, this);   .js
+
+You can specify this mode using either thejsx [./typescript-tsconfig.txt]command
+line flag or the corresponding optionjsxin your tsconfig.json
+[./typescript-tsconfig.txt]file.
+
+> *Note: You can specify the JSX factory function to use when targeting react
+> JSX emit withjsxFactory [./typescript-tsconfig.txt]option (defaults
+> toReact.createElement)
+
+
+./typescript-jsx.txtTHEASOPERATOR
+
+Recall how to write a type assertion:
+
+
+            
+ts
+            
+
+                
+constfoo = <Foo>bar;
+
+          
+
+This asserts the variablebarto have the typeFoo. Since TypeScript also uses
+angle brackets for type assertions, combining it with JSX’s syntax would
+introduce certain parsing difficulties. As a result, TypeScript disallows angle
+bracket type assertions in.tsxfiles.
+
+Since the above syntax cannot be used in.tsxfiles, an alternate type assertion
+operator should be used:as. The example can easily be rewritten with
+theasoperator.
+
+
+            
+ts
+            
+
+                
+constfoo = barasFoo;
+
+          
+
+Theasoperator is available in both.tsand.tsxfiles, and is identical in behavior
+to the angle-bracket type assertion style.
+
+
+./typescript-jsx.txtTYPE CHECKING
+
+In order to understand type checking with JSX, you must first understand the
+difference between intrinsic elements and value-based elements. Given a JSX
+expression<expr />,exprmay either refer to something intrinsic to the
+environment (e.g. adivorspanin a DOM environment) or to a custom component that
+you’ve created. This is important for two reasons:
+
+ 1. For React, intrinsic elements are emitted as strings
+    (React.createElement("div")), whereas a component you’ve created is not
+    (React.createElement(MyComponent)).
+ 2. The types of the attributes being passed in the JSX element should be looked
+    up differently. Intrinsic element attributes should be
+    knownintrinsicallywhereas components will likely want to specify their own
+    set of attributes.
+
+TypeScript uses thesame convention that React does
+[http://facebook.github.io/react/docs/jsx-in-depth.html#html-tags-vs.-react-components]for
+distinguishing between these. An intrinsic element always begins with a
+lowercase letter, and a value-based element always begins with an uppercase
+letter.
+
+
+./typescript-jsx.txtTHEJSXNAMESPACE
+
+JSX in TypeScript is typed by theJSXnamespace. TheJSXnamespace may be defined in
+various places, depending on thejsxcompiler option.
+
+Thejsxoptionspreserve,react, andreact-nativeuse the type definitions for classic
+runtime. This means a variable needs to be in scope that’s determined by
+thejsxFactorycompiler option. TheJSXnamespace should be specified on the
+top-most identifier of the JSX factory. For example, React uses the default
+factoryReact.createElement. This means itsJSXnamespace should be defined
+asReact.JSX.
+
+
+            
+ts
+            
+
+                
+exportfunctioncreateElement(): any;
+                
+
+                
+exportnamespaceJSX {
+                
+// …
+                
+}
+
+          
+
+And the user should always import React asReact.
+
+
+            
+ts
+            
+
+                
+import*asReactfrom'react';
+
+          
+
+Preact uses the JSX factoryh. That means its types should be defined as
+theh.JSX.
+
+
+            
+ts
+            
+
+                
+exportfunctionh(props: any): any;
+                
+
+                
+exportnamespaceh.JSX {
+                
+// …
+                
+}
+
+          
+
+The user should use a named import to importh.
+
+
+            
+ts
+            
+
+                
+import { h } from'preact';
+
+          
+
+For thejsxoptionsreact-jsxandreact-jsxdev, theJSXnamespace should be exported
+from the matching entry points. Forreact-jsxthis
+is${jsxImportSource}/jsx-runtime. Forreact-jsxdev, this
+is${jsxImportSource}/jsx-dev-runtime. Since these don’t use a file extension,
+you must use theexports [https://nodejs.org/api/packages.html#exports]field
+inpackage.jsonmap in order to support ESM users.
+
+
+            
+json
+            
+
+                
+{
+                
+"exports": {
+                
+"./jsx-runtime": "./jsx-runtime.js",
+                
+"./jsx-dev-runtime": "./jsx-dev-runtime.js",
+                
+  }
+                
+}
+
+          
+
+Then injsx-runtime.d.tsandjsx-dev-runtime.d.ts:
+
+
+            
+ts
+            
+
+                
+exportnamespaceJSX {
+                
+// …
+                
+}
+
+          
+
+Note that while exporting theJSXnamespace is sufficient for type checking, the
+production runtime needs thejsx,jsxs, andFragmentexports at runtime, and the
+development runtime needsjsxDEVandFragment. Ideally you add types for those too.
+
+If theJSXnamespace isn’t available in the appropriate location, both the classic
+and the automatic runtime fall back to the globalJSXnamespace.
+
+
+./typescript-jsx.txtINTRINSIC ELEMENTS
+
+Intrinsic elements are looked up on the special interfaceJSX.IntrinsicElements.
+By default, if this interface is not specified, then anything goes and intrinsic
+elements will not be type checked. However, if this interfaceispresent, then the
+name of the intrinsic element is looked up as a property on
+theJSX.IntrinsicElementsinterface. For example:
+
+
+            
+tsx
+            
+
+                
+declarenamespaceJSX {
+                
+interfaceIntrinsicElements {
+                
+foo: any;
+                
+  }
+                
+}
+                
+
+                
+<foo/>; // ok
+                
+<bar/>; // error
+
+          
+
+In the above example,<foo />will work fine but<bar />will result in an error
+since it has not been specified onJSX.IntrinsicElements.
+
+> Note: You can also specify a catch-all string indexer
+> onJSX.IntrinsicElementsas follows:
+
+
+            
+ts
+            
+
+                
+declarenamespaceJSX {
+                
+interfaceIntrinsicElements {
+                
+    [elemName: string]: any;
+                
+  }
+                
+}
+
+          
+
+
+./typescript-jsx.txtVALUE-BASED ELEMENTS
+
+Value-based elements are simply looked up by identifiers that are in scope.
+
+
+            
+tsx
+            
+
+                
+importMyComponentfrom"./myComponent";
+                
+
+                
+<MyComponent/>; // ok
+                
+<SomeOtherComponent/>; // error
+
+          
+
+There are two ways to define a value-based element:
+
+ 1. Function Component (FC)
+ 2. Class Component
+
+Because these two types of value-based elements are indistinguishable from each
+other in a JSX expression, first TS tries to resolve the expression as a
+Function Component using overload resolution. If the process succeeds, then TS
+finishes resolving the expression to its declaration. If the value fails to
+resolve as a Function Component, TS will then try to resolve it as a class
+component. If that fails, TS will report an error.
+
+./typescript-jsx.txtFUNCTION COMPONENT
+
+As the name suggests, the component is defined as a JavaScript function where
+its first argument is apropsobject. TS enforces that its return type must be
+assignable toJSX.Element.
+
+
+            
+tsx
+            
+
+                
+interfaceFooProp {
+                
+name: string;
+                
+X: number;
+                
+Y: number;
+                
+}
+                
+
+                
+declarefunctionAnotherComponent(prop: { name: string });
+                
+functionComponentFoo(prop: FooProp) {
+                
+return<AnotherComponentname={prop.name}/>;
+                
+}
+                
+
+                
+constButton = (prop: { value: string }, context: { color: string }) => (
+                
+<button/>
+                
+);
+
+          
+
+Because a Function Component is simply a JavaScript function, function overloads
+may be used here as well:
+
+
+            
+ts
+            
+
+                
+interfaceClickableProps {
+                
+children: JSX.Element[] | JSX.Element;
+                
+}
+                
+ 
+                
+interfaceHomePropsextendsClickableProps {
+                
+home: JSX.Element;
+                
+}
+                
+ 
+                
+interfaceSidePropsextendsClickableProps {
+                
+side: JSX.Element | string;
+                
+}
+                
+ 
+                
+functionMainButton(prop: HomeProps): JSX.Element;
+                
+functionMainButton(prop: SideProps): JSX.Element;
+                
+functionMainButton(prop: ClickableProps): JSX.Element {
+                
+// ...
+                
+}
+Try./typescript-play.txt
+          
+
+> Note: Function Components were formerly known as Stateless Function Components
+> (SFC). As Function Components can no longer be considered stateless in recent
+> versions of react, the typeSFCand its aliasStatelessComponentwere deprecated.
+
+./typescript-jsx.txtCLASS COMPONENT
+
+It is possible to define the type of a class component. However, to do so it is
+best to understand two new terms: theelement class typeand theelement instance
+type.
+
+Given<Expr />, theelement class typeis the type ofExpr. So in the example above,
+ifMyComponentwas an ES6 class the class type would be that class’s constructor
+and statics. IfMyComponentwas a factory function, the class type would be that
+function.
+
+Once the class type is established, the instance type is determined by the union
+of the return types of the class type’s construct or call signatures (whichever
+is present). So again, in the case of an ES6 class, the instance type would be
+the type of an instance of that class, and in the case of a factory function, it
+would be the type of the value returned from the function.
+
+
+            
+ts
+            
+
+                
+classMyComponent {
+                
+render() {}
+                
+}
+                
+
+                
+// use a construct signature
+                
+constmyComponent = newMyComponent();
+                
+
+                
+// element class type => MyComponent
+                
+// element instance type => { render: () => void }
+                
+
+                
+functionMyFactoryFunction() {
+                
+return {
+                
+render: () => {},
+                
+  };
+                
+}
+                
+
+                
+// use a call signature
+                
+constmyComponent = MyFactoryFunction();
+                
+
+                
+// element class type => MyFactoryFunction
+                
+// element instance type => { render: () => void }
+
+          
+
+The element instance type is interesting because it must be assignable
+toJSX.ElementClassor it will result in an error. By defaultJSX.ElementClassis{},
+but it can be augmented to limit the use of JSX to only those types that conform
+to the proper interface.
+
+
+            
+tsx
+            
+
+                
+declarenamespaceJSX {
+                
+interfaceElementClass {
+                
+render: any;
+                
+  }
+                
+}
+                
+
+                
+classMyComponent {
+                
+render() {}
+                
+}
+                
+functionMyFactoryFunction() {
+                
+return { render: () => {} };
+                
+}
+                
+
+                
+<MyComponent/>; // ok
+                
+<MyFactoryFunction/>; // ok
+                
+
+                
+classNotAValidComponent {}
+                
+functionNotAValidFactoryFunction() {
+                
+return {};
+                
+}
+                
+
+                
+<NotAValidComponent/>; // error
+                
+<NotAValidFactoryFunction/>; // error
+
+          
+
+
+./typescript-jsx.txtATTRIBUTE TYPE CHECKING
+
+The first step to type checking attributes is to determine theelement attributes
+type. This is slightly different between intrinsic and value-based elements.
+
+For intrinsic elements, it is the type of the property onJSX.IntrinsicElements
+
+
+            
+tsx
+            
+
+                
+declarenamespaceJSX {
+                
+interfaceIntrinsicElements {
+                
+foo: { bar?: boolean };
+                
+  }
+                
+}
+                
+
+                
+// element attributes type for 'foo' is '{bar?: boolean}'
+                
+<foobar/>;
+
+          
+
+For value-based elements, it is a bit more complex. It is determined by the type
+of a property on theelement instance typethat was previously determined. Which
+property to use is determined byJSX.ElementAttributesProperty. It should be
+declared with a single property. The name of that property is then used. As of
+TypeScript 2.8, ifJSX.ElementAttributesPropertyis not provided, the type of
+first parameter of the class element’s constructor or Function Component’s call
+will be used instead.
+
+
+            
+tsx
+            
+
+                
+declarenamespaceJSX {
+                
+interfaceElementAttributesProperty {
+                
+props; // specify the property name to use
+                
+  }
+                
+}
+                
+
+                
+classMyComponent {
+                
+// specify the property on the element instance type
+                
+props: {
+                
+foo?: string;
+                
+  };
+                
+}
+                
+
+                
+// element attributes type for 'MyComponent' is '{foo?: string}'
+                
+<MyComponentfoo="bar"/>;
+
+          
+
+The element attribute type is used to type check the attributes in the JSX.
+Optional and required properties are supported.
+
+
+            
+tsx
+            
+
+                
+declarenamespaceJSX {
+                
+interfaceIntrinsicElements {
+                
+foo: { requiredProp: string; optionalProp?: number };
+                
+  }
+                
+}
+                
+
+                
+<foorequiredProp="bar"/>; // ok
+                
+<foorequiredProp="bar"optionalProp={0}/>; // ok
+                
+<foo/>; // error, requiredProp is missing
+                
+<foorequiredProp={0}/>; // error, requiredProp should be a string
+                
+<foorequiredProp="bar"unknownProp/>; // error, unknownProp does not exist
+                
+<foorequiredProp="bar"some-unknown-prop/>; // ok, because 'some-unknown-prop' is not a valid identifier
+
+          
+
+> Note: If an attribute name is not a valid JS identifier (like
+> adata-*attribute), it is not considered to be an error if it is not found in
+> the element attributes type.
+
+Additionally, theJSX.IntrinsicAttributesinterface can be used to specify extra
+properties used by the JSX framework which are not generally used by the
+components’ props or arguments - for instancekeyin React. Specializing further,
+the genericJSX.IntrinsicClassAttributes<T>type may also be used to specify the
+same kind of extra attributes just for class components (and not Function
+Components). In this type, the generic parameter corresponds to the class
+instance type. In React, this is used to allow therefattribute of typeRef<T>.
+Generally speaking, all of the properties on these interfaces should be
+optional, unless you intend that users of your JSX framework need to provide
+some attribute on every tag.
+
+The spread operator also works:
+
+
+            
+tsx
+            
+
+                
+constprops = { requiredProp:"bar" };
+                
+<foo{...props}/>; // ok
+                
+
+                
+constbadProps = {};
+                
+<foo{...badProps}/>; // error
+
+          
+
+
+./typescript-jsx.txtCHILDREN TYPE CHECKING
+
+In TypeScript 2.3, TS introduced type checking ofchildren.childrenis a special
+property in anelement attributes typewhere childJSXExpressions are taken to be
+inserted into the attributes. Similar to how TS
+usesJSX.ElementAttributesPropertyto determine the name ofprops, TS
+usesJSX.ElementChildrenAttributeto determine the name ofchildrenwithin those
+props.JSX.ElementChildrenAttributeshould be declared with a single property.
+
+
+            
+ts
+            
+
+                
+declarenamespaceJSX {
+                
+interfaceElementChildrenAttribute {
+                
+children: {}; // specify children name to use
+                
+  }
+                
+}
+
+          
+
+
+            
+tsx
+            
+
+                
+<div>
+                
+<h1>Hello</h1>
+                
+</div>;
+                
+
+                
+<div>
+                
+<h1>Hello</h1>
+                
+  World
+                
+</div>;
+                
+
+                
+constCustomComp = (props) =><div>{props.children}</div>
+                
+<CustomComp>
+                
+<div>Hello World</div>
+                
+{"This is just a JS expression..."+1000}
+                
+</CustomComp>
+
+          
+
+You can specify the type ofchildrenlike any other attribute. This will override
+the default type from, e.g. theReact typings
+[https://github.com/DefinitelyTyped/DefinitelyTyped/tree/master/types/react]if
+you use them.
+
+
+            
+tsx
+            
+
+                
+interfacePropsType {
+                
+children: JSX.Element
+                
+name: string
+                
+}
+                
+
+                
+classComponentextendsReact.Component<PropsType, {}> {
+                
+render() {
+                
+return (
+                
+<h2>
+                
+{this.props.children}
+                
+</h2>
+                
+    )
+                
+  }
+                
+}
+                
+
+                
+// OK
+                
+<Componentname="foo">
+                
+<h1>Hello World</h1>
+                
+</Component>
+                
+
+                
+// Error: children is of type JSX.Element not array of JSX.Element
+                
+<Componentname="bar">
+                
+<h1>Hello World</h1>
+                
+<h2>Hello World</h2>
+                
+</Component>
+                
+
+                
+// Error: children is of type JSX.Element not array of JSX.Element or string.
+                
+<Componentname="baz">
+                
+<h1>Hello</h1>
+                
+  World
+                
+</Component>
+
+          
+
+
+./typescript-jsx.txtTHE JSX RESULT TYPE
+
+By default the result of a JSX expression is typed asany. You can customize the
+type by specifying theJSX.Elementinterface. However, it is not possible to
+retrieve type information about the element, attributes or children of the JSX
+from this interface. It is a black box.
+
+
+./typescript-jsx.txtTHE JSX FUNCTION RETURN TYPE
+
+By default, function components must returnJSX.Element | null. However, this
+doesn’t always represent runtime behaviour. As of TypeScript 5.1, you can
+specifyJSX.ElementTypeto override what is a valid JSX component type. Note that
+this doesn’t define what props are valid. The type of props is always defined by
+the first argument of the component that’s passed. The default looks something
+like this:
+
+
+            
+ts
+            
+
+                
+namespaceJSX {
+                
+exporttypeElementType =
+                
+// All the valid lowercase tags
+                
+        | keyofIntrinsicElements
+                
+// Function components
+                
+        | (props: any) =>Element
+                
+// Class components
+                
+        | new (props: any) =>ElementClass;
+                
+exportinterfaceIntrinsicAttributesextends/*...*/ {}
+                
+exporttypeElement = /*...*/;
+                
+exporttypeElementClass = /*...*/;
+                
+}
+
+          
+
+
+./typescript-jsx.txtEMBEDDING EXPRESSIONS
+
+JSX allows you to embed expressions between tags by surrounding the expressions
+with curly braces ({ }).
+
+
+            
+tsx
+            
+
+                
+consta = (
+                
+<div>
+                
+{["foo", "bar"].map((i) => (
+                
+<span>{i/2}</span>
+                
+    ))}
+                
+</div>
+                
+);
+
+          
+
+The above code will result in an error since you cannot divide a string by a
+number. The output, when using thepreserveoption, looks like:
+
+
+            
+tsx
+            
+
+                
+consta = (
+                
+<div>
+                
+{["foo", "bar"].map(function (i) {
+                
+return<span>{i/2}</span>;
+                
+    })}
+                
+</div>
+                
+);
+
+          
+
+
+./typescript-jsx.txtREACT INTEGRATION
+
+To use JSX with React you should use theReact typings
+[https://github.com/DefinitelyTyped/DefinitelyTyped/tree/master/types/react].
+These typings define theJSXnamespace appropriately for use with React.
+
+
+            
+tsx
+            
+
+                
+/// <referencepath="react.d.ts"/>
+                
+
+                
+interfaceProps {
+                
+foo: string;
+                
+}
+                
+
+                
+classMyComponentextendsReact.Component<Props, {}> {
+                
+render() {
+                
+return<span>{this.props.foo}</span>;
+                
+  }
+                
+}
+                
+
+                
+<MyComponentfoo="bar"/>; // ok
+                
+<MyComponentfoo={0}/>; // error
+
+          
+
+
+./typescript-jsx.txtCONFIGURING JSX
+
+There are multiple compiler flags which can be used to customize your JSX, which
+work as both a compiler flag and via inline per-file pragmas. To learn more see
+their tsconfig reference pages:
+
+ * jsxFactory [./typescript-tsconfig.txt]
+ * jsxFragmentFactory [./typescript-tsconfig.txt]
+ * jsxImportSource [./typescript-tsconfig.txt]
+
+
+ON THIS PAGE
+
+ * Basic usage [./typescript-jsx.txt]
+ * The as operator [./typescript-jsx.txt]
+ * Type Checking [./typescript-jsx.txt]
+   * The JSX namespace [./typescript-jsx.txt]
+   * Intrinsic elements [./typescript-jsx.txt]
+   * Value-based elements [./typescript-jsx.txt]
+   * Attribute type checking [./typescript-jsx.txt]
+   * Children Type Checking [./typescript-jsx.txt]
+ * The JSX result type [./typescript-jsx.txt]
+ * The JSX function return type [./typescript-jsx.txt]
+ * Embedding Expressions [./typescript-jsx.txt]
+ * React integration [./typescript-jsx.txt]
+   * Configuring JSX [./typescript-jsx.txt]
+
+
+IS THIS PAGE HELPFUL?
+
+YesNo
+
+The TypeScript docs are an open source project. Help us improve these pagesby
+sending a Pull Request
+[https://github.com/microsoft/TypeScript-Website/blob/v2/packages/documentation/copy/en/reference/JSX.md]❤
+
+
+Contributors to this page:
+
+MH
+OT
+RC
+DZ
+KT
+35+

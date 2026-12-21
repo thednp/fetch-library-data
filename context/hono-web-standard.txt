@@ -1,0 +1,43 @@
+WEB STANDARDS ./hono-web-standard.txt
+
+Hono uses onlyWeb Standardslike Fetch. They were originally used in
+thefetchfunction and consist of basic objects that handle HTTP requests and
+responses. In addition toRequestsandResponses, there
+areURL,URLSearchParam,Headersand others.
+
+Cloudflare Workers, Deno, and Bun also are built upon Web Standards. For
+example, a server that returns "Hello World" could be written as below. This
+could run on Cloudflare Workers and Bun.
+
+ts
+
+export default {  async
+            
+fetch
+() {    return new
+            
+Response
+('Hello World')  },}
+
+Hono uses only Web Standards, which means that Hono can run on any runtime that
+supports them. In addition, we have a Node.js adapter. Hono runs on these
+runtimes:
+
+ * Cloudflare Workers (workerd)
+ * Deno
+ * Bun
+ * Fastly Compute
+ * AWS Lambda
+ * Node.js
+ * Vercel (edge-light)
+ * WebAssembly (w/WebAssembly System Interface (WASI)
+   [https://github.com/WebAssembly/wasi]viawasi:http
+   [https://github.com/WebAssembly/wasi-http])
+
+It also works on Netlify and other platforms. The same code runs on all
+platforms.
+
+Cloudflare Workers, Deno, Shopify, and others launchedWinterCG
+[https://wintercg.org]to discuss the possibility of using the Web Standards to
+enable "web-interoperability". Hono will follow their steps and go forthe
+Standard of the Web Standards.

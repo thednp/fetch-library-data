@@ -1,0 +1,193 @@
+1.  Introduction
+      1. What is Lit? [./lit-docs.txt]
+      2. Getting Started [./lit-getting-started.txt]
+
+ 2.  Components
+      1. Overview [./lit-overview.txt]
+      2. Defining [./lit-defining.txt]
+      3. Rendering [./lit-rendering.txt]
+      4. Reactive properties [./lit-properties.txt]
+      5. Styles [./lit-styles.txt]
+      6. Lifecycle [./lit-lifecycle.txt]
+      7. Shadow DOM [./lit-shadow-dom.txt]
+      8. Events [./lit-events.txt]
+      9. Decorators [./lit-decorators.txt]
+
+ 3.  Templates
+      1. Overview [./lit-overview-2.txt]
+      2. Expressions [./lit-expressions.txt]
+      3. Conditionals [./lit-conditionals.txt]
+      4. Lists [./lit-lists.txt]
+      5. Built-in directives [./lit-directives.txt]
+      6. Custom directives [./lit-custom-directives.txt]
+
+ 4.  Composition
+      1. Overview [./lit-overview-3.txt]
+      2. Component composition [./lit-component-composition.txt]
+      3. Mixins [./lit-mixins.txt]
+      4. Controllers [./lit-controllers.txt]
+
+ 5.  Managing Data
+      1. Context [./lit-context.txt]
+      2. Async Tasks [./lit-task.txt]
+      3. Signals [./lit-signals.txt]
+
+ 6.  Tools and workflows
+      1. Overview [./lit-overview-4.txt]
+      2. Requirements [./lit-requirements.txt]
+      3. Development [./lit-development.txt]
+      4. Testing [./lit-testing.txt]
+      5. Publishing [./lit-publishing.txt]
+      6. Production [./lit-production.txt]
+      7. Starter kits [./lit-starter-kits.txt]
+      8. Adding Lit [./lit-adding-lit.txt]
+
+ 7.  Server rendering
+      1. Overview [./lit-overview-5.txt]
+      2. Server usage [./lit-server-usage.txt]
+      3. Client usage [./lit-client-usage.txt]
+      4. Authoring components [./lit-authoring.txt]
+      5. DOM emulation [./lit-dom-emulation.txt]
+
+ 8.  Frameworks
+      1. React [./lit-react.txt]
+
+ 9.  Localization
+      1. Overview [./lit-overview-6.txt]
+      2. Runtime mode [./lit-runtime-mode.txt]
+      3. Transform mode [./lit-transform-mode.txt]
+      4. CLI and config [./lit-cli-and-config.txt]
+      5. Best practices [./lit-best-practices.txt]
+
+ 10. API
+      1.  LitElement [./lit-litelement.txt]
+      2.  ReactiveElement [./lit-reactiveelement.txt]
+      3.  Templates [./lit-templates.txt]
+      4.  Styles [./lit-styles-2.txt]
+      5.  Decorators [./lit-decorators-2.txt]
+      6.  Directives [./lit-directives-2.txt]
+      7.  Custom directives [./lit-custom-directives-2.txt]
+      8.  Static HTML [./lit-static-html.txt]
+      9.  Controllers [./lit-controllers-2.txt]
+      10. Misc [./lit-misc.txt]
+
+ 11. Releases
+      1. Lit 3 upgrade guide [./lit-upgrade.txt]
+
+ 12. Related libraries
+      1. Standalone lit-html [./lit-standalone-templates.txt]
+      2. Lit Labs [./lit-labs.txt]
+
+ 13. Resources
+      1. Community [./lit-community.txt]
+
+
+CONTENTS: REQUIREMENTS [./lit-requirements.txt]
+
+ 1. Requirements for modern browsers [./lit-requirements.txt]
+    1. Modern browser breakdown [./lit-requirements.txt]
+ 2. Note on legacy browsers [./lit-requirements.txt]
+
+
+REQUIREMENTS
+
+
+CONTENTS
+
+ 1. Requirements for modern browsers [./lit-requirements.txt]
+    1. Modern browser breakdown [./lit-requirements.txt]
+ 2. Note on legacy browsers [./lit-requirements.txt]
+
+The most important things to know about Lit in order to work with various
+browsers and tools are that:
+
+ * Lit is published as ES2021.
+ * Lit uses "bare module specifiers" to import modules.
+ * Lit uses modern web APIs such as<template>, custom elements, shadow DOM,
+   andParentNode.
+
+These features are supported by the latest versions of major browsers (including
+Chrome, Edge, Safari, and Firefox) and most popular tools (such as Rollup,
+Webpack, Babel, and Terser)—with the exception of bare module specifier support
+in browsers.
+
+When developing an app using Lit, either your target browsers need to support
+those features natively, or your tools will need to handle them. While there are
+a large number of browsers with various support for modern web features, for
+simplicity we recommend grouping browsers into one of two categories:
+
+ * Modern browserssupport ES2021 and web components. Tools must resolve bare
+   module specifiers.
+ * Legacy browserssupport ES5 and don't support web components or newer DOM
+   APIs. Tools must compile JavaScript and load polyfills.
+
+This page gives a general overview for how to meet these requirements in your
+development and productions environments.
+
+SeeDevelopment [./lit-development.txt],Testing [./lit-testing.txt], andBuilding
+for Production [./lit-production.txt]for recommendations on tools and
+configurations that meet these requirements.
+
+
+REQUIREMENTS FOR MODERN BROWSERS
+
+Permalink to “Requirements for modern browsers” [./lit-requirements.txt]
+
+The only transformation required to use Lit on modern browsers is to convert
+bare module specifiers to browser-compatible URLs.
+
+Lit uses bare module specifiers to import modules between its sub-packages, like
+this:
+
+
+        
+          
+import{html}from'lit-html';
+        
+
+
+Modern browsers currently only support loading modules from URLs or relative
+paths, not bare names that refer to an npm package, so the build system needs to
+handle them. This should be done either by transforming the specifier to one
+that works for ES modules in the browser, or by producing a different type of
+module as output.
+
+Webpack automatically handles bare module specifiers; for Rollup, you'll need a
+plugin (@rollup/plugin-node-resolve
+[https://github.com/rollup/plugins/tree/master/packages/node-resolve]).
+
+Why bare module specifiers?Bare module specifiers let you import modules without
+knowing exactly where the package manager has installed them. A standards
+proposal calledImport maps [https://github.com/WICG/import-maps]isstarting to
+ship [https://chromestatus.com/feature/5315286962012160], which will let
+browsers support bare module specifiers. In the meantime, bare import specifiers
+can easily be transformed as a build step. There are also some polyfills and
+module loaders that support import maps.
+
+
+MODERN BROWSER BREAKDOWN
+
+Permalink to “Modern browser breakdown” [./lit-requirements.txt]
+
+All modern browsers update automatically and users are highly likely to have a
+recent version. Lit and related libraries are tested on the current versions of
+Chromium, Safari, and Firefox as well as two major versions prior for Chromium
+and Safari, and the Extended Support Release (ESR) for Firefox. Older versions
+may still work but will be at best efforts without guarantee.
+
+
+NOTE ON LEGACY BROWSERS
+
+Permalink to “Note on legacy browsers” [./lit-requirements.txt]
+
+Lit 3 is not tested on legacy browsers, specifically Internet Explorer 11 and
+Classic Edge are not supported due to non-standard DOM behavior. If you must
+support legacy browsers, consider using Lit 2 with additional compilation and/or
+polyfills as described inBuilding for legacy browsers
+[https://lit.dev/docs/v2/tools/requirements#building-for-legacy-browsers].
+
+Edit this page
+[https://github.com/lit/lit.dev/edit/main/packages/lit-dev-content/./site/docs/v3/tools/requirements.md]
+
+PreviousTools and workflows overview [./lit-overview-4.txt]NextDevelopment
+[./lit-development.txt]

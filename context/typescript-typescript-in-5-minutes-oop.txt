@@ -1,0 +1,541 @@
+Was this page helpful?
+
+
+ * Get Started
+   * TS for the New Programmer [./typescript-typescript-from-scratch.txt]
+   * TypeScript for JS Programmers [./typescript-typescript-in-5-minutes.txt]
+   * TS for Java/C# Programmers [./typescript-typescript-in-5-minutes-oop.txt]
+   * TS for Functional Programmers
+     [./typescript-typescript-in-5-minutes-func.txt]
+   * TypeScript Tooling in 5 minutes
+     [./typescript-typescript-tooling-in-5-minutes.txt]
+ * Handbook
+   * The TypeScript Handbook [./typescript-intro.txt]
+   * The Basics [./typescript-basic-types.txt]
+   * Everyday Types [./typescript-everyday-types.txt]
+   * Narrowing [./typescript-narrowing.txt]
+   * More on Functions [./typescript-functions.txt]
+   * Object Types [./typescript-objects.txt]
+   * Type Manipulation
+     * Creating Types from Types [./typescript-types-from-types.txt]
+     * Generics [./typescript-generics.txt]
+     * Keyof Type Operator [./typescript-keyof-types.txt]
+     * Typeof Type Operator [./typescript-typeof-types.txt]
+     * Indexed Access Types [./typescript-indexed-access-types.txt]
+     * Conditional Types [./typescript-conditional-types.txt]
+     * Mapped Types [./typescript-mapped-types.txt]
+     * Template Literal Types [./typescript-template-literal-types.txt]
+   * Classes [./typescript-classes.txt]
+   * Modules [./typescript-modules.txt]
+ * Reference
+   * Utility Types [./typescript-utility-types.txt]
+   * Cheat Sheets [./typescript-cheatsheets.txt]
+   * Decorators [./typescript-decorators.txt]
+   * Declaration Merging [./typescript-declaration-merging.txt]
+   * Enums [./typescript-enums.txt]
+   * Iterators and Generators [./typescript-iterators-and-generators.txt]
+   * JSX [./typescript-jsx.txt]
+   * Mixins [./typescript-mixins.txt]
+   * Namespaces [./typescript-namespaces.txt]
+   * Namespaces and Modules [./typescript-namespaces-and-modules.txt]
+   * Symbols [./typescript-symbols.txt]
+   * Triple-Slash Directives [./typescript-triple-slash-directives.txt]
+   * Type Compatibility [./typescript-type-compatibility.txt]
+   * Type Inference [./typescript-type-inference.txt]
+   * Variable Declaration [./typescript-variable-declarations.txt]
+ * Modules Reference
+   * Introduction [./typescript-introduction.txt]
+   * Theory [./typescript-theory.txt]
+   * Guides
+     * Choosing Compiler Options [./typescript-choosing-compiler-options.txt]
+   * Reference [./typescript-reference.txt]
+   * Appendices
+     * ESM/CJS Interoperability [./typescript-esm-cjs-interop.txt]
+ * Tutorials
+   * ASP.NET Core [./typescript-asp-net-core.txt]
+   * Gulp [./typescript-gulp.txt]
+   * DOM Manipulation [./typescript-dom-manipulation.txt]
+   * Migrating from JavaScript [./typescript-migrating-from-javascript.txt]
+   * Using Babel with TypeScript [./typescript-babel-with-typescript.txt]
+ * What's New
+   * TypeScript 6.0
+     [https://www.typescriptlang.org/docs/handbook/release-notes/typescript-6-0.html]
+   * TypeScript 5.9
+     [https://www.typescriptlang.org/docs/handbook/release-notes/typescript-5-9.html]
+   * TypeScript 5.8
+     [https://www.typescriptlang.org/docs/handbook/release-notes/typescript-5-8.html]
+   * TypeScript 5.7
+     [https://www.typescriptlang.org/docs/handbook/release-notes/typescript-5-7.html]
+   * TypeScript 5.6
+     [https://www.typescriptlang.org/docs/handbook/release-notes/typescript-5-6.html]
+   * TypeScript 5.5
+     [https://www.typescriptlang.org/docs/handbook/release-notes/typescript-5-5.html]
+   * TypeScript 5.4
+     [https://www.typescriptlang.org/docs/handbook/release-notes/typescript-5-4.html]
+   * TypeScript 5.3
+     [https://www.typescriptlang.org/docs/handbook/release-notes/typescript-5-3.html]
+   * TypeScript 5.2
+     [https://www.typescriptlang.org/docs/handbook/release-notes/typescript-5-2.html]
+   * TypeScript 5.1
+     [https://www.typescriptlang.org/docs/handbook/release-notes/typescript-5-1.html]
+   * TypeScript 5.0
+     [https://www.typescriptlang.org/docs/handbook/release-notes/typescript-5-0.html]
+   * TypeScript 4.9
+     [https://www.typescriptlang.org/docs/handbook/release-notes/typescript-4-9.html]
+   * TypeScript 4.8
+     [https://www.typescriptlang.org/docs/handbook/release-notes/typescript-4-8.html]
+   * TypeScript 4.7
+     [https://www.typescriptlang.org/docs/handbook/release-notes/typescript-4-7.html]
+   * TypeScript 4.6
+     [https://www.typescriptlang.org/docs/handbook/release-notes/typescript-4-6.html]
+   * TypeScript 4.5
+     [https://www.typescriptlang.org/docs/handbook/release-notes/typescript-4-5.html]
+   * TypeScript 4.4
+     [https://www.typescriptlang.org/docs/handbook/release-notes/typescript-4-4.html]
+   * TypeScript 4.3
+     [https://www.typescriptlang.org/docs/handbook/release-notes/typescript-4-3.html]
+   * TypeScript 4.2
+     [https://www.typescriptlang.org/docs/handbook/release-notes/typescript-4-2.html]
+   * TypeScript 4.1
+     [https://www.typescriptlang.org/docs/handbook/release-notes/typescript-4-1.html]
+   * TypeScript 4.0
+     [https://www.typescriptlang.org/docs/handbook/release-notes/typescript-4-0.html]
+   * TypeScript 3.9
+     [https://www.typescriptlang.org/docs/handbook/release-notes/typescript-3-9.html]
+   * TypeScript 3.8
+     [https://www.typescriptlang.org/docs/handbook/release-notes/typescript-3-8.html]
+   * TypeScript 3.7
+     [https://www.typescriptlang.org/docs/handbook/release-notes/typescript-3-7.html]
+   * TypeScript 3.6
+     [https://www.typescriptlang.org/docs/handbook/release-notes/typescript-3-6.html]
+   * TypeScript 3.5
+     [https://www.typescriptlang.org/docs/handbook/release-notes/typescript-3-5.html]
+   * TypeScript 3.4
+     [https://www.typescriptlang.org/docs/handbook/release-notes/typescript-3-4.html]
+   * TypeScript 3.3
+     [https://www.typescriptlang.org/docs/handbook/release-notes/typescript-3-3.html]
+   * TypeScript 3.2
+     [https://www.typescriptlang.org/docs/handbook/release-notes/typescript-3-2.html]
+   * TypeScript 3.1
+     [https://www.typescriptlang.org/docs/handbook/release-notes/typescript-3-1.html]
+   * TypeScript 3.0
+     [https://www.typescriptlang.org/docs/handbook/release-notes/typescript-3-0.html]
+   * TypeScript 2.9
+     [https://www.typescriptlang.org/docs/handbook/release-notes/typescript-2-9.html]
+   * TypeScript 2.8
+     [https://www.typescriptlang.org/docs/handbook/release-notes/typescript-2-8.html]
+   * TypeScript 2.7
+     [https://www.typescriptlang.org/docs/handbook/release-notes/typescript-2-7.html]
+   * TypeScript 2.6
+     [https://www.typescriptlang.org/docs/handbook/release-notes/typescript-2-6.html]
+   * TypeScript 2.5
+     [https://www.typescriptlang.org/docs/handbook/release-notes/typescript-2-5.html]
+   * TypeScript 2.4
+     [https://www.typescriptlang.org/docs/handbook/release-notes/typescript-2-4.html]
+   * TypeScript 2.3
+     [https://www.typescriptlang.org/docs/handbook/release-notes/typescript-2-3.html]
+   * TypeScript 2.2
+     [https://www.typescriptlang.org/docs/handbook/release-notes/typescript-2-2.html]
+   * TypeScript 2.1
+     [https://www.typescriptlang.org/docs/handbook/release-notes/typescript-2-1.html]
+   * TypeScript 2.0
+     [https://www.typescriptlang.org/docs/handbook/release-notes/typescript-2-0.html]
+   * TypeScript 1.8
+     [https://www.typescriptlang.org/docs/handbook/release-notes/typescript-1-8.html]
+   * TypeScript 1.7
+     [https://www.typescriptlang.org/docs/handbook/release-notes/typescript-1-7.html]
+   * TypeScript 1.6
+     [https://www.typescriptlang.org/docs/handbook/release-notes/typescript-1-6.html]
+   * TypeScript 1.5
+     [https://www.typescriptlang.org/docs/handbook/release-notes/typescript-1-5.html]
+   * TypeScript 1.4
+     [https://www.typescriptlang.org/docs/handbook/release-notes/typescript-1-4.html]
+   * TypeScript 1.3
+     [https://www.typescriptlang.org/docs/handbook/release-notes/typescript-1-3.html]
+   * TypeScript 1.1
+     [https://www.typescriptlang.org/docs/handbook/release-notes/typescript-1-1.html]
+ * Declaration Files
+   * Introduction [./typescript-introduction-2.txt]
+   * Declaration Reference [./typescript-by-example.txt]
+   * Library Structures [./typescript-library-structures.txt]
+   * .d.ts Templates
+     * Modules .d.ts [./typescript-module-d-ts.txt]
+     * Module: Plugin [./typescript-module-plugin-d-ts.txt]
+     * Module: Class [./typescript-module-class-d-ts.txt]
+     * Module: Function [./typescript-module-function-d-ts.txt]
+     * Global .d.ts [./typescript-global-d-ts.txt]
+     * Global: Modifying Module [./typescript-global-modifying-module-d-ts.txt]
+   * Do's and Don'ts [./typescript-do-s-and-don-ts.txt]
+   * Deep Dive [./typescript-deep-dive.txt]
+   * Publishing [./typescript-publishing.txt]
+   * Consumption [./typescript-consumption.txt]
+ * JavaScript
+   * JS Projects Utilizing TypeScript [./typescript-intro-to-js-ts.txt]
+   * Type Checking JavaScript Files
+     [./typescript-type-checking-javascript-files.txt]
+   * JSDoc Reference [./typescript-jsdoc-supported-types.txt]
+   * Creating .d.ts Files from .js files [./typescript-dts-from-js.txt]
+ * Project Configuration
+   * What is a tsconfig.json [./typescript-tsconfig-json.txt]
+   * Compiler Options in MSBuild [./typescript-compiler-options-in-msbuild.txt]
+   * TSConfig Reference [./typescript-tsconfig.txt]
+   * tsc CLI Options [./typescript-compiler-options.txt]
+   * Project References [./typescript-project-references.txt]
+   * Integrating with Build Tools
+     [./typescript-integrating-with-build-tools.txt]
+   * Configuring Watch [./typescript-configuring-watch.txt]
+   * Nightly Builds [./typescript-nightly-builds.txt]
+
+
+TYPESCRIPT FOR JAVA/C# PROGRAMMERS
+
+TypeScript is a popular choice for programmers accustomed to other languages
+with static typing, such as C# and Java.
+
+TypeScript’s type system offers many of the same benefits, such as better code
+completion, earlier detection of errors, and clearer communication between parts
+of your program. While TypeScript provides many familiar features for these
+developers, it’s worth stepping back to see how JavaScript (and therefore
+TypeScript) differ from traditional OOP languages. Understanding these
+differences will help you write better JavaScript code, and avoid common
+pitfalls that programmers who go straight from C#/Java to TypeScript may fall
+into.
+
+
+./typescript-typescript-in-5-minutes-oop.txtCO-LEARNING JAVASCRIPT
+
+If you’re familiar with JavaScript already but are primarily a Java or C#
+programmer, this introductory page can help explain some of the common
+misconceptions and pitfalls you might be susceptible to. Some of the ways that
+TypeScript models types are quite different from Java or C#, and it’s important
+to keep these in mind when learning TypeScript.
+
+If you’re a Java or C# programmer that is new to JavaScript in general, we
+recommend learning a little bit of JavaScriptwithouttypes first to understand
+JavaScript’s runtime behaviors. Because TypeScript doesn’t change how your
+coderuns, you’ll still have to learn how JavaScript works in order to write code
+that actually does something!
+
+It’s important to remember that TypeScript uses the sameruntimeas JavaScript, so
+any resources about how to accomplish specific runtime behavior (converting a
+string to a number, displaying an alert, writing a file to disk, etc.) will
+always apply equally well to TypeScript programs. Don’t limit yourself to
+TypeScript-specific resources!
+
+
+./typescript-typescript-in-5-minutes-oop.txtRETHINKING THE CLASS
+
+C# and Java are what we might callmandatory OOPlanguages. In these languages,
+theclassis the basic unit of code organization, and also the basic container of
+all dataandbehavior at runtime. Forcing all functionality and data to be held in
+classes can be a good domain model for some problems, but not every
+domainneedsto be represented this way.
+
+
+./typescript-typescript-in-5-minutes-oop.txtFREE FUNCTIONS AND DATA
+
+In JavaScript, functions can live anywhere, and data can be passed around freely
+without being inside a pre-definedclassorstruct. This flexibility is extremely
+powerful. “Free” functions (those not associated with a class) working over data
+without an implied OOP hierarchy tend to be the preferred model for writing
+programs in JavaScript.
+
+
+./typescript-typescript-in-5-minutes-oop.txtSTATIC CLASSES
+
+Additionally, certain constructs from C# and Java such as singletons and static
+classes are unnecessary in TypeScript.
+
+
+./typescript-typescript-in-5-minutes-oop.txtOOP IN TYPESCRIPT
+
+That said, you can still use classes if you like! Some problems are well-suited
+to being solved by a traditional OOP hierarchy, and TypeScript’s support for
+JavaScript classes will make these models even more powerful. TypeScript
+supports many common patterns such as implementing interfaces, inheritance, and
+static methods.
+
+We’ll cover classes later in this guide.
+
+
+./typescript-typescript-in-5-minutes-oop.txtRETHINKING TYPES
+
+TypeScript’s understanding of atypeis actually quite different from C# or
+Java’s. Let’s explore some differences.
+
+
+./typescript-typescript-in-5-minutes-oop.txtNOMINAL REIFIED TYPE SYSTEMS
+
+In C# or Java, any given value or object has one exact type - eithernull, a
+primitive, or a known class type. We can call methods
+likevalue.GetType()orvalue.getClass()to query the exact type at runtime. The
+definition of this type will reside in a class somewhere with some name, and we
+can’t use two classes with similar shapes in lieu of each other unless there’s
+an explicit inheritance relationship or commonly-implemented interface.
+
+These aspects describe areified, nominaltype system. The types we wrote in the
+code are present at runtime, and the types are related via their declarations,
+not their structures.
+
+
+./typescript-typescript-in-5-minutes-oop.txtTYPES AS SETS
+
+In C# or Java, it’s meaningful to think of a one-to-one correspondence between
+runtime types and their compile-time declarations.
+
+In TypeScript, it’s better to think of a type as aset of valuesthat share
+something in common. Because types are just sets, a particular value can belong
+tomanysets at the same time.
+
+Once you start thinking of types as sets, certain operations become very
+natural. For example, in C#, it’s awkward to pass around a value that
+iseitherastringorint, because there isn’t a single type that represents this
+sort of value.
+
+In TypeScript, this becomes very natural once you realize that every type is
+just a set. How do you describe a value that either belongs in thestringset or
+thenumberset? It simply belongs to theunionof those sets:string | number.
+
+TypeScript provides a number of mechanisms to work with types in a set-theoretic
+way, and you’ll find them more intuitive if you think of types as sets.
+
+
+./typescript-typescript-in-5-minutes-oop.txtERASED STRUCTURAL TYPES
+
+In TypeScript, objects arenotof a single exact type. For example, if we
+construct an object that satisfies an interface, we can use that object where
+that interface is expected even though there was no declarative relationship
+between the two.
+
+
+            
+ts
+            
+
+                
+interfacePointlike {
+                
+x: number;
+                
+y: number;
+                
+}
+                
+interfaceNamed {
+                
+name: string;
+                
+}
+                
+ 
+                
+functionlogPoint(point: Pointlike) {
+                
+console.log("x = " + point.x + ", y = " + point.y);
+                
+}
+                
+ 
+                
+functionlogName(x: Named) {
+                
+console.log("Hello, " + x.name);
+                
+}
+                
+ 
+                
+constobj = {
+                
+x:0,
+                
+y:0,
+                
+name:"Origin",
+                
+};
+                
+ 
+                
+logPoint(obj);
+                
+logName(obj);
+Try./typescript-play.txt
+          
+
+TypeScript’s type system isstructural, not nominal: We can useobjas
+aPointlikebecause it hasxandyproperties that are both numbers. The relationships
+between types are determined by the properties they contain, not whether they
+were declared with some particular relationship.
+
+TypeScript’s type system is alsonot reified: There’s nothing at runtime that
+will tell us thatobjisPointlike. In fact, thePointliketype is not presentin any
+format runtime.
+
+Going back to the idea oftypes as sets, we can think ofobjas being a member of
+both thePointlikeset of values and theNamedset of values.
+
+
+./typescript-typescript-in-5-minutes-oop.txtCONSEQUENCES OF STRUCTURAL TYPING
+
+OOP programmers are often surprised by two particular aspects of structural
+typing.
+
+./typescript-typescript-in-5-minutes-oop.txtEMPTY TYPES
+
+The first is that theempty typeseems to defy expectation:
+
+
+            
+ts
+            
+
+                
+classEmpty {}
+                
+ 
+                
+functionfn(arg: Empty) {
+                
+// do something?
+                
+}
+                
+ 
+                
+// No error, but this isn't an 'Empty' ?
+                
+fn({ k:10 });
+Try./typescript-play.txt
+          
+
+TypeScript determines if the call tofnhere is valid by seeing if the provided
+argument is a validEmpty. It does so by examining thestructureof{ k: 10
+}andclass Empty { }. We can see that{ k: 10 }hasallof the properties
+thatEmptydoes, becauseEmptyhas no properties. Therefore, this is a valid call!
+
+This may seem surprising, but it’s ultimately a very similar relationship to one
+enforced in nominal OOP languages. A subclass cannotremovea property of its base
+class, because doing so would destroy the natural subtype relationship between
+the derived class and its base. Structural type systems simply identify this
+relationship implicitly by describing subtypes in terms of having properties of
+compatible types.
+
+./typescript-typescript-in-5-minutes-oop.txtIDENTICAL TYPES
+
+Another frequent source of surprise comes with identical types:
+
+
+            
+ts
+            
+
+                
+classCar {
+                
+drive() {
+                
+// hit the gas
+                
+  }
+                
+}
+                
+classGolfer {
+                
+drive() {
+                
+// hit the ball far
+                
+  }
+                
+}
+                
+
+                
+// No error?
+                
+letw: Car = newGolfer();
+
+          
+
+Again, this isn’t an error because thestructuresof these classes are the same.
+While this may seem like a potential source of confusion, in practice, identical
+classes that shouldn’t be related are not common.
+
+We’ll learn more about how classes relate to each other in the Classes chapter.
+
+
+./typescript-typescript-in-5-minutes-oop.txtREFLECTION
+
+OOP programmers are accustomed to being able to query the type of any value,
+even a generic one:
+
+
+            
+csharp
+            
+
+                
+// C#
+                
+staticvoidLogType<T>() {
+                
+Console.WriteLine(typeof(T).Name);
+                
+}
+
+          
+
+Because TypeScript’s type system is fully erased, information about e.g. the
+instantiation of a generic type parameter is not available at runtime.
+
+JavaScript does have some limited primitives liketypeofandinstanceof, but
+remember that these operators are still working on the values as they exist in
+the type-erased output code. For example,typeof (new Car())will be"object",
+notCaror"Car".
+
+
+./typescript-typescript-in-5-minutes-oop.txtNEXT STEPS
+
+This was a brief overview of the syntax and tools used in everyday TypeScript.
+From here, you can:
+
+ * Read the full Handbookfrom start to finish [./typescript-intro.txt]
+ * Explore thePlayground examples [./typescript-play.txt]
+
+
+ON THIS PAGE
+
+ * Co-learning JavaScript [./typescript-typescript-in-5-minutes-oop.txt]
+ * Rethinking the Class [./typescript-typescript-in-5-minutes-oop.txt]
+   * Free Functions and Data [./typescript-typescript-in-5-minutes-oop.txt]
+   * Static Classes [./typescript-typescript-in-5-minutes-oop.txt]
+ * OOP in TypeScript [./typescript-typescript-in-5-minutes-oop.txt]
+ * Rethinking Types [./typescript-typescript-in-5-minutes-oop.txt]
+   * Nominal Reified Type Systems [./typescript-typescript-in-5-minutes-oop.txt]
+   * Types as Sets [./typescript-typescript-in-5-minutes-oop.txt]
+   * Erased Structural Types [./typescript-typescript-in-5-minutes-oop.txt]
+   * Consequences of Structural Typing
+     [./typescript-typescript-in-5-minutes-oop.txt]
+   * Reflection [./typescript-typescript-in-5-minutes-oop.txt]
+ * Next Steps [./typescript-typescript-in-5-minutes-oop.txt]
+
+
+IS THIS PAGE HELPFUL?
+
+YesNo
+
+The TypeScript docs are an open source project. Help us improve these pagesby
+sending a Pull Request
+[https://github.com/microsoft/TypeScript-Website/blob/v2/packages/documentation/copy/en/get-started/TS
+for OOPers.md]❤
+
+
+Contributors to this page:
+
+OT
+TZ
+SP
+L
+GD

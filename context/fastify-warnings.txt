@@ -1,0 +1,234 @@
+version
+latest
+(v5.12.8)v5.12.8v5.11.3v5.10.0v5.9.0v5.8.5v5.7.4v5.6.2v5.5.0v5.4.0v5.3.3v5.2.2v5.1.0v5.0.0v4.29.1v3.29.5
+Search⌘K
+
+Overview
+
+ * Introduction [./fastify-latest.txt]
+
+Guides
+
+ * Guides [./fastify-guides.txt]
+ * Getting Started [./fastify-getting-started.txt]
+ * Recommendations [./fastify-recommendations.txt]
+ * Database [./fastify-database.txt]
+ * Testing [./fastify-testing.txt]
+ * How to write a good plugin [./fastify-write-plugin.txt]
+ * Should you use Fastify in a serverless platform? [./fastify-serverless.txt]
+ * V5 Migration Guide [./fastify-migration-guide-v5.txt]
+ * V4 Migration Guide [./fastify-migration-guide-v4.txt]
+ * V3 Migration Guide [./fastify-migration-guide-v3.txt]
+ * Benchmarking [./fastify-benchmarking.txt]
+ * Detecting When Clients Abort [./fastify-detecting-when-clients-abort.txt]
+ * Fluent Schema [./fastify-fluent-schema.txt]
+ * History behind prototype poisoning [./fastify-prototype-poisoning.txt]
+ * Ecosystem [./fastify-ecosystem.txt]
+ * Contributing To Fastify [./fastify-contributing.txt]
+ * Fastify Style Guide [./fastify-style-guide.txt]
+ * Delay Accepting Requests [./fastify-delay-accepting-requests.txt]
+ * How to write your own type provider [./fastify-write-type-provider.txt]
+ * The hitchhiker's guide to plugins [./fastify-plugins-guide.txt]
+
+Reference
+
+ * Reference [./fastify-reference.txt]
+ * Content-Type Parser [./fastify-contenttypeparser.txt]
+ * Decorators [./fastify-decorators.txt]
+ * Encapsulation [./fastify-encapsulation.txt]
+ * Errors [./fastify-errors.txt]
+ * Factory [./fastify-server.txt]
+ * Hooks [./fastify-hooks.txt]
+ * HTTP/2 [./fastify-http2.txt]
+ * Lifecycle [./fastify-lifecycle.txt]
+ * Logging [./fastify-logging.txt]
+ * Long Term Support [./fastify-lts.txt]
+ * Middleware [./fastify-middleware.txt]
+ * Plugins [./fastify-plugins.txt]
+ * Reply [./fastify-reply.txt]
+ * Request [./fastify-request.txt]
+ * Routes [./fastify-routes.txt]
+ * Technical Principles [./fastify-principles.txt]
+ * Type Providers [./fastify-type-providers.txt]
+ * TypeScript [./fastify-typescript.txt]
+ * Validation and Serialization [./fastify-validation-and-serialization.txt]
+ * Warnings [./fastify-warnings.txt]
+
+Select documentation version
+latest
+(v5.12.8)v5.12.8v5.11.3v5.10.0v5.9.0v5.8.5v5.7.4v5.6.2v5.5.0v5.4.0v5.3.3v5.2.2v5.1.0v5.0.0v4.29.1v3.29.5
+Search
+Navigation
+
+Overview
+
+ * Introduction [./fastify-latest.txt]
+
+Guides
+
+ * Guides [./fastify-guides.txt]
+ * Getting Started [./fastify-getting-started.txt]
+ * Recommendations [./fastify-recommendations.txt]
+ * Database [./fastify-database.txt]
+ * Testing [./fastify-testing.txt]
+ * How to write a good plugin [./fastify-write-plugin.txt]
+ * Should you use Fastify in a serverless platform? [./fastify-serverless.txt]
+ * V5 Migration Guide [./fastify-migration-guide-v5.txt]
+ * V4 Migration Guide [./fastify-migration-guide-v4.txt]
+ * V3 Migration Guide [./fastify-migration-guide-v3.txt]
+ * Benchmarking [./fastify-benchmarking.txt]
+ * Detecting When Clients Abort [./fastify-detecting-when-clients-abort.txt]
+ * Fluent Schema [./fastify-fluent-schema.txt]
+ * History behind prototype poisoning [./fastify-prototype-poisoning.txt]
+ * Ecosystem [./fastify-ecosystem.txt]
+ * Contributing To Fastify [./fastify-contributing.txt]
+ * Fastify Style Guide [./fastify-style-guide.txt]
+ * Delay Accepting Requests [./fastify-delay-accepting-requests.txt]
+ * How to write your own type provider [./fastify-write-type-provider.txt]
+ * The hitchhiker's guide to plugins [./fastify-plugins-guide.txt]
+
+Reference
+
+ * Reference [./fastify-reference.txt]
+ * Content-Type Parser [./fastify-contenttypeparser.txt]
+ * Decorators [./fastify-decorators.txt]
+ * Encapsulation [./fastify-encapsulation.txt]
+ * Errors [./fastify-errors.txt]
+ * Factory [./fastify-server.txt]
+ * Hooks [./fastify-hooks.txt]
+ * HTTP/2 [./fastify-http2.txt]
+ * Lifecycle [./fastify-lifecycle.txt]
+ * Logging [./fastify-logging.txt]
+ * Long Term Support [./fastify-lts.txt]
+ * Middleware [./fastify-middleware.txt]
+ * Plugins [./fastify-plugins.txt]
+ * Reply [./fastify-reply.txt]
+ * Request [./fastify-request.txt]
+ * Routes [./fastify-routes.txt]
+ * Technical Principles [./fastify-principles.txt]
+ * Type Providers [./fastify-type-providers.txt]
+ * TypeScript [./fastify-typescript.txt]
+ * Validation and Serialization [./fastify-validation-and-serialization.txt]
+ * Warnings [./fastify-warnings.txt]
+
+On this page
+ * Warnings [./fastify-warnings.txt]
+ * Warnings In Fastify [./fastify-warnings.txt]
+ * Fastify Warning Codes [./fastify-warnings.txt]
+ * Fastify Security Codes [./fastify-warnings.txt]
+ * Fastify Deprecation Codes [./fastify-warnings.txt]
+
+docs [./fastify-latest.txt]latest/Reference/Warnings
+
+
+Table of contents
+
+ * Warnings [./fastify-warnings.txt]
+   * Warnings In Fastify [./fastify-warnings.txt]
+   * Fastify Warning Codes [./fastify-warnings.txt]
+     * FSTWRN001 [./fastify-warnings.txt]
+     * FSTWRN003 [./fastify-warnings.txt]
+     * FSTWRN004 [./fastify-warnings.txt]
+   * Fastify Security Codes [./fastify-warnings.txt]
+     * FSTSEC001 [./fastify-warnings.txt]
+     * FSTSEC002 [./fastify-warnings.txt]
+     * FSTSEC003 [./fastify-warnings.txt]
+   * Fastify Deprecation Codes [./fastify-warnings.txt]
+     * FSTDEP022 [./fastify-warnings.txt]
+     * FSTDEP023 [./fastify-warnings.txt]
+     * FSTDEP024 [./fastify-warnings.txt]
+     * FSTDEP025 [./fastify-warnings.txt]
+
+
+WARNINGS
+
+
+WARNINGS IN FASTIFY
+
+Fastify uses the Node.jswarning event
+[https://nodejs.org/api/process.html#event-warning]API to notify users of
+deprecated features and coding mistakes. Fastify’s warnings are recognizable by
+theFSTWRNandFSTDEPprefixes. When encountering such a warning, it is highly
+recommended to determine the cause using the--trace-warnings
+[https://nodejs.org/api/cli.html#trace-warnings]and--trace-deprecation
+[https://nodejs.org/api/cli.html#trace-deprecation]flags. These produce stack
+traces pointing to where the issue occurs in the application’s code. Issues
+opened about warnings without this information will be closed.
+
+Warnings can also be disabled, though it is not recommended. If necessary, use
+one of the following methods:
+
+ * Set theNODE_NO_WARNINGSenvironment variable to1
+ * Pass the--no-warningsflag to the node process
+ * Setno-warningsin theNODE_OPTIONSenvironment variable
+ * Pass--disable-warning=FSTWRN004to disable a specific warning
+
+For more information on disabling warnings, seeNode’s documentation
+[https://nodejs.org/api/cli.html].
+
+Disabling warnings is not recommended and may cause unexpected behavior.
+
+
+FASTIFY WARNING CODES
+
+CODE        DESCRIPTION                                                   HOW TO SOLVE                                             DISCUSSION
+FSTWRN001   The specified schema for a route is missing. This may         Check the schema for the route.                          #4647 [https://github.com/fastify/fastify/pull/4647]
+            indicate the schema is not well specified.
+FSTWRN003   The%splugin mixes async and callback styles, which may lead   Do not mix async and callback style.                     #6011 [https://github.com/fastify/fastify/pull/6011]
+            to unhandled rejections.
+FSTWRN004   AnerrorHandleris being overridden in the same scope, which    Avoid callingsetErrorHandlermore than once in the same   #6104 [https://github.com/fastify/fastify/pull/6104]
+            can lead to subtle bugs.                                      scope. For more information, seeServer documentation
+                                                                          [./fastify-server.txt].
+
+
+FASTIFY SECURITY CODES
+
+CODE        DESCRIPTION                                                    HOW TO SOLVE                                                  DISCUSSION
+FSTSEC001   ARegExpContent-Type is used that may be vulnerable to a CORS   Start theRegExpwith^or include;?so the essence MIME type is   #4450 [https://github.com/fastify/fastify/pull/4450]
+            bypass, because it does not anchor the essence MIME type.      detected correctly.
+FSTSEC002   A headers schema references an external$ref(a schema           Inline the header schema instead of referencing it with an    -
+            registered withaddSchema) that is not reached by header case   external$ref.
+            normalization. Header names in the referenced schema keep
+            their original case and do not match the lowercased request
+            headers, so case-insensitive assertions such
+            asrequiredanddependenciesmay not apply.
+FSTSEC003   A headers schema uses a$refinsidepropertyNamesthat is not      Inline thepropertyNamesconstraint instead of referencing it   -
+            reached by header case normalization. Header names held in     with a$ref.
+            the referenced schema keep their original case and do not
+            match the lowercased request headers, so a case-insensitive
+            deny-list or allow-list on header names may not apply.
+
+
+FASTIFY DEPRECATION CODES
+
+Deprecation codes are supported by the Node.js CLI options:
+
+ * —no-deprecation [https://nodejs.org/api/cli.html#no-deprecation]
+ * —throw-deprecation [https://nodejs.org/api/cli.html#throw-deprecation]
+ * —trace-deprecation [https://nodejs.org/api/cli.html#trace-deprecation]
+
+CODE        DESCRIPTION                                                 HOW TO SOLVE                                                   DISCUSSION
+FSTDEP022   You are trying to access the deprecated router options on   Useoptions.routerOptions.                                      #5985 [https://github.com/fastify/fastify/pull/5985]
+            top option properties.
+FSTDEP023   disableRequestLoggingtop-level option is deprecated.        Pass aLogControllerinstance via thelogControlleroption         
+                                                                        withdisableRequestLoggingin its constructor instead.
+FSTDEP024   requestIdLogLabeltop-level option is deprecated.            Pass aLogControllerinstance via thelogControlleroption         
+                                                                        withrequestIdLogLabelin its constructor instead.
+FSTDEP025   CallingaddHttpMethodfor an existing HTTP method without{    Pass{ overrideExisting: true }to make the override explicit.   #6879 [https://github.com/fastify/fastify/pull/6879]
+            overrideExisting: true }is deprecated.
+
+← Previous
+Validation and Serialization
+[./fastify-validation-and-serialization.txt]
+Reading time 3 min read
+View as Markdown [https://fastify.dev/docs/latest/Reference/Warnings.md]
+Contribute Edit this page
+[https://github.com/fastify/fastify/edit/main/docs/Reference/Warnings.md]
+
+On this page
+
+ * Warnings [./fastify-warnings.txt]
+ * Warnings In Fastify [./fastify-warnings.txt]
+ * Fastify Warning Codes [./fastify-warnings.txt]
+ * Fastify Security Codes [./fastify-warnings.txt]
+ * Fastify Deprecation Codes [./fastify-warnings.txt]

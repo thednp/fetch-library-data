@@ -1,0 +1,107 @@
+1. Home [./wrangler-index.txt]
+ 2. /Workers [./wrangler-workers.txt]
+ 3. / …
+    Configuration [./wrangler-configuration.txt]
+ 4. /Workers Sites [./wrangler-sites.txt]
+ 5. /Start from scratch
+
+
+START FROM SCRATCH
+
+Last updatedApr 23, 2026Copy as MarkdownView as Markdown [index.md]Agent setup
+[./wrangler-agent-setup.txt]
+OverviewGetting startedProject layoutCustomize the wrangler.jsonc file:
+
+
+Use Workers Static Assets Instead
+
+You should useWorkers Static Assets [./wrangler-static-assets.txt]to host
+full-stack applications instead of Workers Sites. It has been deprecated in
+Wrangler v4, and theCloudflare Vite plugin [./wrangler-vite-plugin.txt]does not
+support Workers Sites. Do not use Workers Sites for new projects.
+
+This guide shows how to quickly start a new Workers Sites project from scratch.
+
+
+GETTING STARTED
+
+./wrangler-start-from-scratch.txt
+
+ 1. Ensure you have the latest version ofgit↗︎
+    [https://git-scm.com/downloads]andNode.js↗︎
+    [https://nodejs.org/en/download/]installed.
+
+ 2. In your terminal, clone theworker-sites-templatestarter repository. The
+    following example creates a project calledmy-site:
+    
+    git clone --depth=1 --branch=wrangler2 https://github.com/cloudflare/worker-sites-template my-site
+
+ 3. Runnpm installto install all dependencies.
+
+ 4. You can preview your site by running thewrangler dev
+    [./wrangler-general.txt]command:
+    
+    wrangler dev
+
+ 5. Deploy your site to Cloudflare:
+    
+    npx wrangler deploy
+
+
+PROJECT LAYOUT
+
+./wrangler-start-from-scratch.txt
+
+The template project contains the following files and directories:
+
+ * public: The static assets for your project. By default it contains
+   anindex.htmland afavicon.ico.
+ * src: The Worker configured for serving your assets. You do not need to edit
+   this but if you want to see how it works or add more functionality to your
+   Worker, you can editsrc/index.ts.
+ * wrangler.jsonc: The file containing project configuration. Thebucketproperty
+   tells Wrangler where to find the static assets (e.g.site = { bucket =
+   "./public" }).
+ * package.json/package-lock.json: define the required Node.js dependencies.
+
+
+CUSTOMIZE THEWRANGLER.JSONCFILE:
+
+./wrangler-start-from-scratch.txt
+
+ * Change thenameproperty to the name of your project:
+   
+   {  "$schema": "./node_modules/wrangler/config-schema.json",  "name": "my-site"}
+   
+   "$schema" = "./node_modules/wrangler/config-schema.json"name = "my-site"
+
+ * Consider updatingcompatibility_dateto today's date to get access to the most
+   recent Workers features:
+   
+   {  "compatibility_date": "yyyy-mm-dd"}
+   
+   compatibility_date = "yyyy-mm-dd"
+
+ * Deploy your site to acustom domain [./wrangler-custom-domains.txt]that you
+   own and have already attached as a Cloudflare zone:
+   
+   {  "route": "https://example.com/*"}
+   
+   route = "https://example.com/*"
+   
+   Note
+   
+   Refer to the documentation onRoutes [./wrangler-routes.txt]to configure
+   arouteproperly.
+
+Learn more aboutconfiguring your project [./wrangler-configuration-8.txt].
+
+PreviousStart from existing [./wrangler-start-from-existing.txt]NextStart from
+Worker [./wrangler-start-from-worker.txt]
+
+Was this helpful?
+
+YesNo
+Edit page
+[https://github.com/cloudflare/cloudflare-docs/edit/production/src/content/docs/workers/configuration/sites/start-from-scratch.mdx]Report
+issue [https://github.com/cloudflare/cloudflare-docs/issues/new/choose]

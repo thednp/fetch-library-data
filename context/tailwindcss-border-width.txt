@@ -1,0 +1,575 @@
+https://tailwindcss.com/v4.3
+⌘KCtrl KDocs [https://tailwindcss.com/docs]Play
+[https://play.tailwindcss.com/]Blog [https://tailwindcss.com/blog]Showcase
+[https://tailwindcss.com/showcase]Partners
+[https://tailwindcss.com/partners]Plus
+[https://tailwindcss.com/plus?ref=top]https://github.com/tailwindlabs/tailwindcss
+
+ 1. Borders
+ 2. border-width
+
+
+GETTING STARTED
+
+ * Installation [./tailwindcss-installation.txt]
+ * Editor setup [./tailwindcss-editor-setup.txt]
+ * Compatibility [./tailwindcss-compatibility.txt]
+ * Upgrade guide [./tailwindcss-upgrade-guide.txt]
+
+
+CORE CONCEPTS
+
+ * Styling with utility classes [./tailwindcss-styling-with-utility-classes.txt]
+ * Hover, focus, and other states
+   [./tailwindcss-hover-focus-and-other-states.txt]
+ * Responsive design [./tailwindcss-responsive-design.txt]
+ * Dark mode [./tailwindcss-dark-mode.txt]
+ * Theme variables [./tailwindcss-theme.txt]
+ * Colors [./tailwindcss-colors.txt]
+ * Adding custom styles [./tailwindcss-adding-custom-styles.txt]
+ * Detecting classes in source files
+   [./tailwindcss-detecting-classes-in-source-files.txt]
+ * Functions and directives [./tailwindcss-functions-and-directives.txt]
+
+
+BASE STYLES
+
+ * Preflight [./tailwindcss-preflight.txt]
+
+
+LAYOUT
+
+ * aspect-ratio [./tailwindcss-aspect-ratio.txt]
+ * columns [./tailwindcss-columns.txt]
+ * break-after [./tailwindcss-break-after.txt]
+ * break-before [./tailwindcss-break-before.txt]
+ * break-inside [./tailwindcss-break-inside.txt]
+ * box-decoration-break [./tailwindcss-box-decoration-break.txt]
+ * box-sizing [./tailwindcss-box-sizing.txt]
+ * display [./tailwindcss-display.txt]
+ * float [./tailwindcss-float.txt]
+ * clear [./tailwindcss-clear.txt]
+ * isolation [./tailwindcss-isolation.txt]
+ * object-fit [./tailwindcss-object-fit.txt]
+ * object-position [./tailwindcss-object-position.txt]
+ * overflow [./tailwindcss-overflow.txt]
+ * overscroll-behavior [./tailwindcss-overscroll-behavior.txt]
+ * position [./tailwindcss-position.txt]
+ * top / right / bottom / left [./tailwindcss-top-right-bottom-left.txt]
+ * visibility [./tailwindcss-visibility.txt]
+ * z-index [./tailwindcss-z-index.txt]
+
+
+FLEXBOX & GRID
+
+ * flex-basis [./tailwindcss-flex-basis.txt]
+ * flex-direction [./tailwindcss-flex-direction.txt]
+ * flex-wrap [./tailwindcss-flex-wrap.txt]
+ * flex [./tailwindcss-flex.txt]
+ * flex-grow [./tailwindcss-flex-grow.txt]
+ * flex-shrink [./tailwindcss-flex-shrink.txt]
+ * order [./tailwindcss-order.txt]
+ * grid-template-columns [./tailwindcss-grid-template-columns.txt]
+ * grid-column [./tailwindcss-grid-column.txt]
+ * grid-template-rows [./tailwindcss-grid-template-rows.txt]
+ * grid-row [./tailwindcss-grid-row.txt]
+ * grid-auto-flow [./tailwindcss-grid-auto-flow.txt]
+ * grid-auto-columns [./tailwindcss-grid-auto-columns.txt]
+ * grid-auto-rows [./tailwindcss-grid-auto-rows.txt]
+ * gap [./tailwindcss-gap.txt]
+ * justify-content [./tailwindcss-justify-content.txt]
+ * justify-items [./tailwindcss-justify-items.txt]
+ * justify-self [./tailwindcss-justify-self.txt]
+ * align-content [./tailwindcss-align-content.txt]
+ * align-items [./tailwindcss-align-items.txt]
+ * align-self [./tailwindcss-align-self.txt]
+ * place-content [./tailwindcss-place-content.txt]
+ * place-items [./tailwindcss-place-items.txt]
+ * place-self [./tailwindcss-place-self.txt]
+
+
+SPACING
+
+ * padding [./tailwindcss-padding.txt]
+ * margin [./tailwindcss-margin.txt]
+
+
+SIZING
+
+ * width [./tailwindcss-width.txt]
+ * min-width [./tailwindcss-min-width.txt]
+ * max-width [./tailwindcss-max-width.txt]
+ * height [./tailwindcss-height.txt]
+ * min-height [./tailwindcss-min-height.txt]
+ * max-height [./tailwindcss-max-height.txt]
+ * inline-size [./tailwindcss-inline-size.txt]
+ * min-inline-size [./tailwindcss-min-inline-size.txt]
+ * max-inline-size [./tailwindcss-max-inline-size.txt]
+ * block-size [./tailwindcss-block-size.txt]
+ * min-block-size [./tailwindcss-min-block-size.txt]
+ * max-block-size [./tailwindcss-max-block-size.txt]
+
+
+TYPOGRAPHY
+
+ * font-family [./tailwindcss-font-family.txt]
+ * font-size [./tailwindcss-font-size.txt]
+ * font-smoothing [./tailwindcss-font-smoothing.txt]
+ * font-style [./tailwindcss-font-style.txt]
+ * font-weight [./tailwindcss-font-weight.txt]
+ * font-stretch [./tailwindcss-font-stretch.txt]
+ * font-variant-numeric [./tailwindcss-font-variant-numeric.txt]
+ * font-feature-settings [./tailwindcss-font-feature-settings.txt]
+ * letter-spacing [./tailwindcss-letter-spacing.txt]
+ * line-clamp [./tailwindcss-line-clamp.txt]
+ * line-height [./tailwindcss-line-height.txt]
+ * list-style-image [./tailwindcss-list-style-image.txt]
+ * list-style-position [./tailwindcss-list-style-position.txt]
+ * list-style-type [./tailwindcss-list-style-type.txt]
+ * text-align [./tailwindcss-text-align.txt]
+ * color [./tailwindcss-color.txt]
+ * text-decoration-line [./tailwindcss-text-decoration-line.txt]
+ * text-decoration-color [./tailwindcss-text-decoration-color.txt]
+ * text-decoration-style [./tailwindcss-text-decoration-style.txt]
+ * text-decoration-thickness [./tailwindcss-text-decoration-thickness.txt]
+ * text-underline-offset [./tailwindcss-text-underline-offset.txt]
+ * text-transform [./tailwindcss-text-transform.txt]
+ * text-overflow [./tailwindcss-text-overflow.txt]
+ * text-wrap [./tailwindcss-text-wrap.txt]
+ * text-indent [./tailwindcss-text-indent.txt]
+ * tab-size [./tailwindcss-tab-size.txt]
+ * vertical-align [./tailwindcss-vertical-align.txt]
+ * white-space [./tailwindcss-white-space.txt]
+ * word-break [./tailwindcss-word-break.txt]
+ * overflow-wrap [./tailwindcss-overflow-wrap.txt]
+ * hyphens [./tailwindcss-hyphens.txt]
+ * content [./tailwindcss-content.txt]
+
+
+BACKGROUNDS
+
+ * background-attachment [./tailwindcss-background-attachment.txt]
+ * background-clip [./tailwindcss-background-clip.txt]
+ * background-color [./tailwindcss-background-color.txt]
+ * background-image [./tailwindcss-background-image.txt]
+ * background-origin [./tailwindcss-background-origin.txt]
+ * background-position [./tailwindcss-background-position.txt]
+ * background-repeat [./tailwindcss-background-repeat.txt]
+ * background-size [./tailwindcss-background-size.txt]
+
+
+BORDERS
+
+ * border-radius [./tailwindcss-border-radius.txt]
+ * border-width [./tailwindcss-border-width.txt]
+ * border-color [./tailwindcss-border-color.txt]
+ * border-style [./tailwindcss-border-style.txt]
+ * outline-width [./tailwindcss-outline-width.txt]
+ * outline-color [./tailwindcss-outline-color.txt]
+ * outline-style [./tailwindcss-outline-style.txt]
+ * outline-offset [./tailwindcss-outline-offset.txt]
+
+
+EFFECTS
+
+ * box-shadow [./tailwindcss-box-shadow.txt]
+ * text-shadow [./tailwindcss-text-shadow.txt]
+ * opacity [./tailwindcss-opacity.txt]
+ * mix-blend-mode [./tailwindcss-mix-blend-mode.txt]
+ * background-blend-mode [./tailwindcss-background-blend-mode.txt]
+ * mask-clip [./tailwindcss-mask-clip.txt]
+ * mask-composite [./tailwindcss-mask-composite.txt]
+ * mask-image [./tailwindcss-mask-image.txt]
+ * mask-mode [./tailwindcss-mask-mode.txt]
+ * mask-origin [./tailwindcss-mask-origin.txt]
+ * mask-position [./tailwindcss-mask-position.txt]
+ * mask-repeat [./tailwindcss-mask-repeat.txt]
+ * mask-size [./tailwindcss-mask-size.txt]
+ * mask-type [./tailwindcss-mask-type.txt]
+
+
+FILTERS
+
+ * filter [./tailwindcss-filter.txt]
+   * blur [./tailwindcss-filter-blur.txt]
+   * brightness [./tailwindcss-filter-brightness.txt]
+   * contrast [./tailwindcss-filter-contrast.txt]
+   * drop-shadow [./tailwindcss-filter-drop-shadow.txt]
+   * grayscale [./tailwindcss-filter-grayscale.txt]
+   * hue-rotate [./tailwindcss-filter-hue-rotate.txt]
+   * invert [./tailwindcss-filter-invert.txt]
+   * saturate [./tailwindcss-filter-saturate.txt]
+   * sepia [./tailwindcss-filter-sepia.txt]
+ * backdrop-filter [./tailwindcss-backdrop-filter.txt]
+   * blur [./tailwindcss-backdrop-filter-blur.txt]
+   * brightness [./tailwindcss-backdrop-filter-brightness.txt]
+   * contrast [./tailwindcss-backdrop-filter-contrast.txt]
+   * grayscale [./tailwindcss-backdrop-filter-grayscale.txt]
+   * hue-rotate [./tailwindcss-backdrop-filter-hue-rotate.txt]
+   * invert [./tailwindcss-backdrop-filter-invert.txt]
+   * opacity [./tailwindcss-backdrop-filter-opacity.txt]
+   * saturate [./tailwindcss-backdrop-filter-saturate.txt]
+   * sepia [./tailwindcss-backdrop-filter-sepia.txt]
+
+
+TABLES
+
+ * border-collapse [./tailwindcss-border-collapse.txt]
+ * border-spacing [./tailwindcss-border-spacing.txt]
+ * table-layout [./tailwindcss-table-layout.txt]
+ * caption-side [./tailwindcss-caption-side.txt]
+
+
+TRANSITIONS & ANIMATION
+
+ * transition-property [./tailwindcss-transition-property.txt]
+ * transition-behavior [./tailwindcss-transition-behavior.txt]
+ * transition-duration [./tailwindcss-transition-duration.txt]
+ * transition-timing-function [./tailwindcss-transition-timing-function.txt]
+ * transition-delay [./tailwindcss-transition-delay.txt]
+ * animation [./tailwindcss-animation.txt]
+
+
+TRANSFORMS
+
+ * backface-visibility [./tailwindcss-backface-visibility.txt]
+ * perspective [./tailwindcss-perspective.txt]
+ * perspective-origin [./tailwindcss-perspective-origin.txt]
+ * rotate [./tailwindcss-rotate.txt]
+ * scale [./tailwindcss-scale.txt]
+ * skew [./tailwindcss-skew.txt]
+ * transform [./tailwindcss-transform.txt]
+ * transform-origin [./tailwindcss-transform-origin.txt]
+ * transform-style [./tailwindcss-transform-style.txt]
+ * translate [./tailwindcss-translate.txt]
+ * zoom [./tailwindcss-zoom.txt]
+
+
+INTERACTIVITY
+
+ * accent-color [./tailwindcss-accent-color.txt]
+ * appearance [./tailwindcss-appearance.txt]
+ * caret-color [./tailwindcss-caret-color.txt]
+ * color-scheme [./tailwindcss-color-scheme.txt]
+ * cursor [./tailwindcss-cursor.txt]
+ * field-sizing [./tailwindcss-field-sizing.txt]
+ * pointer-events [./tailwindcss-pointer-events.txt]
+ * resize [./tailwindcss-resize.txt]
+ * scroll-behavior [./tailwindcss-scroll-behavior.txt]
+ * scrollbar-color [./tailwindcss-scrollbar-color.txt]
+ * scrollbar-width [./tailwindcss-scrollbar-width.txt]
+ * scrollbar-gutter [./tailwindcss-scrollbar-gutter.txt]
+ * scroll-margin [./tailwindcss-scroll-margin.txt]
+ * scroll-padding [./tailwindcss-scroll-padding.txt]
+ * scroll-snap-align [./tailwindcss-scroll-snap-align.txt]
+ * scroll-snap-stop [./tailwindcss-scroll-snap-stop.txt]
+ * scroll-snap-type [./tailwindcss-scroll-snap-type.txt]
+ * touch-action [./tailwindcss-touch-action.txt]
+ * user-select [./tailwindcss-user-select.txt]
+ * will-change [./tailwindcss-will-change.txt]
+
+
+SVG
+
+ * fill [./tailwindcss-fill.txt]
+ * stroke [./tailwindcss-stroke.txt]
+ * stroke-width [./tailwindcss-stroke-width.txt]
+
+
+ACCESSIBILITY
+
+ * forced-color-adjust [./tailwindcss-forced-color-adjust.txt]
+
+
+
+Borders
+
+
+BORDER-WIDTH
+
+Utilities for controlling the width of an element's borders.
+
+CLASS                                  STYLES
+border                                 border-width: 1px;
+border-<number>                        border-width:<number>px;
+border-(length:<custom-property>)      border-width: var(<custom-property>);
+border-[<value>]                       border-width:<value>;
+border-x                               border-inline-width: 1px;
+border-x-<number>                      border-inline-width:<number>px;
+border-x-(length:<custom-property>)    border-inline-width: var(<custom-property>);
+border-x-[<value>]                     border-inline-width:<value>;
+border-y                               border-block-width: 1px;
+border-y-<number>                      border-block-width:<number>px;
+border-y-(length:<custom-property>)    border-block-width: var(<custom-property>);
+border-y-[<value>]                     border-block-width:<value>;
+border-s                               border-inline-start-width: 1px;
+border-s-<number>                      border-inline-start-width:<number>px;
+border-s-(length:<custom-property>)    border-inline-start-width: var(<custom-property>);
+border-s-[<value>]                     border-inline-start-width:<value>;
+border-e                               border-inline-end-width: 1px;
+border-e-<number>                      border-inline-end-width:<number>px;
+border-e-(length:<custom-property>)    border-inline-end-width: var(<custom-property>);
+border-e-[<value>]                     border-inline-end-width:<value>;
+border-bs                              border-block-start-width: 1px;
+border-bs-<number>                     border-block-start-width:<number>px;
+border-bs-(length:<custom-property>)   border-block-start-width: var(<custom-property>);
+border-bs-[<value>]                    border-block-start-width:<value>;
+border-be                              border-block-end-width: 1px;
+border-be-<number>                     border-block-end-width:<number>px;
+border-be-(length:<custom-property>)   border-block-end-width: var(<custom-property>);
+border-be-[<value>]                    border-block-end-width:<value>;
+border-t                               border-top-width: 1px;
+border-t-<number>                      border-top-width:<number>px;
+border-t-(length:<custom-property>)    border-top-width: var(<custom-property>);
+border-t-[<value>]                     border-top-width:<value>;
+border-r                               border-right-width: 1px;
+border-r-<number>                      border-right-width:<number>px;
+border-r-(length:<custom-property>)    border-right-width: var(<custom-property>);
+border-r-[<value>]                     border-right-width:<value>;
+border-b                               border-bottom-width: 1px;
+border-b-<number>                      border-bottom-width:<number>px;
+border-b-(length:<custom-property>)    border-bottom-width: var(<custom-property>);
+border-b-[<value>]                     border-bottom-width:<value>;
+border-l                               border-left-width: 1px;
+border-l-<number>                      border-left-width:<number>px;
+border-l-(length:<custom-property>)    border-left-width: var(<custom-property>);
+border-l-[<value>]                     border-left-width:<value>;
+divide-x                               & > :not(:last-child) { border-inline-start-width: 0px;
+                                       border-inline-end-width: 1px; }
+divide-x-<number>                      & > :not(:last-child) { border-inline-start-width: 0px;
+                                       border-inline-end-width:<number>px; }
+divide-x-(length:<custom-property>)    & > :not(:last-child) { border-inline-start-width: 0px;
+                                       border-inline-end-width: var(<custom-property>); }
+divide-x-[<value>]                     & > :not(:last-child) { border-inline-start-width: 0px;
+                                       border-inline-end-width:<value>; }
+divide-y                               & > :not(:last-child) { border-top-width: 0px;
+                                       border-bottom-width: 1px; }
+divide-y-<number>                      & > :not(:last-child) { border-top-width: 0px;
+                                       border-bottom-width:<number>px; }
+divide-y-(length:<custom-property>)    & > :not(:last-child) { border-top-width: 0px;
+                                       border-bottom-width: var(<custom-property>); }
+divide-y-[<value>]                     & > :not(:last-child) { border-top-width: 0px;
+                                       border-bottom-width:<value>; }
+divide-x-reverse                       --tw-divide-x-reverse: 1;
+divide-y-reverse                       --tw-divide-y-reverse: 1;
+
+Show more
+
+
+EXAMPLES [./tailwindcss-border-width.txt]
+
+
+BASIC EXAMPLE [./tailwindcss-border-width.txt]
+
+Useborderorborder-<number>utilities likeborder-2andborder-4to set the border
+width for all sides of an element:
+
+border
+
+
+
+border-2
+
+
+
+border-4
+
+
+
+border-8
+
+
+
+<div class="border border-indigo-600 ..."></div><div class="border-2 border-indigo-600 ..."></div><div class="border-4 border-indigo-600 ..."></div><div class="border-8 border-indigo-600 ..."></div>
+
+
+INDIVIDUAL SIDES [./tailwindcss-border-width.txt]
+
+Use utilities likeborder-randborder-t-4to set the border width for one side of
+an element:
+
+border-t-4
+
+
+
+border-r-4
+
+
+
+border-b-4
+
+
+
+border-l-4
+
+
+
+<div class="border-t-4 border-indigo-500 ..."></div><div class="border-r-4 border-indigo-500 ..."></div><div class="border-b-4 border-indigo-500 ..."></div><div class="border-l-4 border-indigo-500 ..."></div>
+
+
+HORIZONTAL AND VERTICAL SIDES [./tailwindcss-border-width.txt]
+
+Use utilities likeborder-xandborder-y-4to set the border width on two sides of
+an element at the same time:
+
+border-x-4
+
+
+
+border-y-4
+
+
+
+<div class="border-x-4 border-indigo-500 ..."></div><div class="border-y-4 border-indigo-500 ..."></div>
+
+
+USING LOGICAL PROPERTIES [./tailwindcss-border-width.txt]
+
+Use utilities likeborder-sandborder-e-4to set
+theborder-inline-start-widthandborder-inline-end-widthlogical properties
+[https://developer.mozilla.org/en-US/docs/Web/CSS/CSS_Logical_Properties/Basic_concepts],
+which map to either the left or right border based on the text direction:
+
+Left-to-right
+
+
+
+Right-to-left
+
+
+
+<divdir="ltr">  <div class="border-s-4 ..."></div></div><divdir="rtl">  <div class="border-s-4 ..."></div></div>
+
+Use theborder-bs-<number>andborder-be-<number>utilities to set
+theborder-block-start-widthandborder-block-end-widthlogical properties, which
+map to either the top or bottom border based on the writing mode:
+
+<div class="border-bs-4 ..."></div>
+
+
+BETWEEN CHILDREN [./tailwindcss-border-width.txt]
+
+Use utilities likedivide-xanddivide-y-4to add borders between child elements:
+
+01
+02
+03
+
+<div class="grid grid-cols-3 divide-x-4">  <div>01</div>  <div>02</div>  <div>03</div></div>
+
+REVERSING CHILDREN ORDER [./tailwindcss-border-width.txt]
+
+If your elements are in reverse order (using
+sayflex-row-reverseorflex-col-reverse), use
+thedivide-x-reverseordivide-y-reverseutilities to ensure the border is added to
+the correct side of each element:
+
+01
+02
+03
+
+<div class="flex flex-col-reversedivide-y-4divide-y-reverse divide-gray-200">  <div>01</div>  <div>02</div>  <div>03</div></div>
+
+
+USING A CUSTOM VALUE [./tailwindcss-border-width.txt]
+
+Use theborder-[<value>]syntaxto set theborder widthbased on a completely custom
+value:
+
+<div class="border-[2vw] ...">  <!-- ... --></div>
+
+For CSS variables, you can also use theborder-(length:<custom-property>)syntax:
+
+<div class="border-(length:--my-border-width) ...">  <!-- ... --></div>
+
+This is just a shorthand forborder-[length:var(<custom-property>)]that adds
+thevar()function for you automatically.
+
+
+RESPONSIVE DESIGN [./tailwindcss-border-width.txt]
+
+Prefixaborder-widthutilitywith a breakpoint variant likemd:to only apply the
+utility atmediumscreen sizes and above:
+
+<div class="border-2 md:border-t-4 ...">  <!-- ... --></div>
+
+Learn more about using variants in thevariants documentation
+[./tailwindcss-hover-focus-and-other-states.txt].
+
+border-radius [./tailwindcss-border-radius.txt]border-color
+[./tailwindcss-border-color.txt]
+
+
+ON THIS PAGE
+
+ * Quick reference [./tailwindcss-border-width.txt]
+ * Examples [./tailwindcss-border-width.txt]
+   * Basic example [./tailwindcss-border-width.txt]
+   * Individual sides [./tailwindcss-border-width.txt]
+   * Horizontal and vertical sides [./tailwindcss-border-width.txt]
+   * Using logical properties [./tailwindcss-border-width.txt]
+   * Between children [./tailwindcss-border-width.txt]
+   * Using a custom value [./tailwindcss-border-width.txt]
+   * Responsive design [./tailwindcss-border-width.txt]
+
+
+
+From the creators of Tailwind CSS
+
+Make your ideas look awesome, without relying on a designer.
+
+> “This is the survival kit I wish I had when I started building apps.”
+> 
+> Derrick Reimer, SavvyCal
+
+[https://www.refactoringui.com/?ref=sidebar]
+
+
+
+
+TAILWIND CSS
+
+ * Documentation [https://tailwindcss.com/docs]
+ * Playground [https://play.tailwindcss.com/]
+ * Blog [https://tailwindcss.com/blog]
+ * Showcase [https://tailwindcss.com/showcase]
+
+
+RESOURCES
+
+ * Refactoring UI [https://www.refactoringui.com]
+ * Headless UI [https://headlessui.com]
+ * Heroicons [https://heroicons.com]
+ * Hero Patterns [https://heropatterns.com]
+
+
+COMMUNITY
+
+ * GitHub [https://github.com/tailwindlabs/tailwindcss]
+ * X [https://x.com/tailwindcss]
+
+
+TAILWIND CSS
+
+ * Documentation [https://tailwindcss.com/docs]
+ * Playground [https://play.tailwindcss.com/]
+ * Blog [https://tailwindcss.com/blog]
+ * Showcase [https://tailwindcss.com/showcase]
+
+
+RESOURCES
+
+ * Refactoring UI [https://www.refactoringui.com]
+ * Headless UI [https://headlessui.com]
+ * Heroicons [https://heroicons.com]
+ * Hero Patterns [https://heropatterns.com]
+
+
+COMMUNITY
+
+ * GitHub [https://github.com/tailwindlabs/tailwindcss]
+ * X [https://x.com/tailwindcss]
+
+
+Copyright ©2026Tailwind Labs Inc.·Trademark Policy
+[https://tailwindcss.com/brand]

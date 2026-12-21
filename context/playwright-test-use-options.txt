@@ -1,0 +1,967 @@
+* 
+ * Playwright Test
+ * Configuration (use)
+
+On this page
+
+
+CONFIGURATION (USE)
+
+
+INTRODUCTION ./playwright-test-use-options.txt
+
+In addition to configuring the test runner you can also configureEmulation
+[./playwright-test-use-options.txt],Network
+[./playwright-test-use-options.txt]andRecording
+[./playwright-test-use-options.txt]for theBrowser
+[https://playwright.dev/docs/api/class-browser]orBrowserContext
+[https://playwright.dev/docs/api/class-browsercontext]. These options are passed
+to theuse: {}object in the Playwright config.
+
+
+BASIC OPTIONS ./playwright-test-use-options.txt
+
+Set the base URL and storage state for all tests:
+
+playwright.config.ts
+
+
+                    
+import{ defineConfig }from'@playwright/test';
+
+                    
+
+
+                    
+exportdefaultdefineConfig({
+
+                    
+use:{
+
+                    
+// Base URL to use in actions like `await page.goto('/')`.
+
+                    
+baseURL:'http://localhost:3000',
+
+                    
+
+
+                    
+// Populates context with given storage state.
+
+                    
+storageState:'state.json',
+
+                    
+},
+
+                    
+});
+
+
+
+OPTION   DESCRIPTION TESTOPTIONS.BASEURL
+         [https://playwright.dev/docs/api/class-testoptions#test-options-base-url]
+         BASE URL USED FOR ALL PAGES IN THE CONTEXT. ALLOWS
+         NAVIGATING BY USING JUST THE PATH, FOR
+         EXAMPLEPAGE.GOTO('/SETTINGS'). TESTOPTIONS.STORAGESTATE
+         [https://playwright.dev/docs/api/class-testoptions#test-options-storage-state]
+         POPULATES CONTEXT WITH GIVEN STORAGE STATE. USEFUL FOR EASY
+         AUTHENTICATION,LEARN MORE [./playwright-auth.txt].
+
+
+EMULATION OPTIONS ./playwright-test-use-options.txt
+
+With Playwright you can emulate a real device such as a mobile phone or tablet.
+See ourguide on projects [./playwright-test-projects.txt]for more info on
+emulating devices. You can also emulate
+the"geolocation","locale"and"timezone"for all tests or for a specific test as
+well as set the"permissions"to show notifications or change the"colorScheme".
+See ourEmulation [./playwright-emulation.txt]guide to learn more.
+
+playwright.config.ts
+
+
+                    
+import{ defineConfig }from'@playwright/test';
+
+                    
+
+
+                    
+exportdefaultdefineConfig({
+
+                    
+use:{
+
+                    
+// Emulates `'prefers-colors-scheme'` media feature.
+
+                    
+colorScheme:'dark',
+
+                    
+
+
+                    
+// Context geolocation.
+
+                    
+geolocation:{longitude:12.492507,latitude:41.889938},
+
+                    
+
+
+                    
+// Emulates the user locale.
+
+                    
+locale:'en-GB',
+
+                    
+
+
+                    
+// Grants specified permissions to the browser context.
+
+                    
+permissions:['geolocation'],
+
+                    
+
+
+                    
+// Emulates the user timezone.
+
+                    
+timezoneId:'Europe/Paris',
+
+                    
+
+
+                    
+// Viewport used for all pages in the context.
+
+                    
+viewport:{width:1280,height:720},
+
+                    
+},
+
+                    
+});
+
+
+
+OPTION   DESCRIPTION TESTOPTIONS.COLORSCHEME
+         [https://playwright.dev/docs/api/class-testoptions#test-options-color-scheme]
+         EMULATES
+         [./playwright-emulation.txt]'PREFERS-COLORS-SCHEME'MEDIA
+         FEATURE, SUPPORTED VALUES ARE'LIGHT'AND'DARK'
+         TESTOPTIONS.CONTRAST
+         [https://playwright.dev/docs/api/class-testoptions#test-options-contrast]
+         EMULATES [./playwright-emulation.txt]'PREFERS-CONTRAST'MEDIA
+         FEATURE, SUPPORTED VALUES ARE'NO-PREFERENCE'AND'MORE'
+         TESTOPTIONS.FORCEDCOLORS
+         [https://playwright.dev/docs/api/class-testoptions#test-options-forced-colors]
+         EMULATES [./playwright-emulation.txt]'FORCED-COLORS'MEDIA
+         FEATURE, SUPPORTED VALUES ARE'ACTIVE'AND'NONE'
+         TESTOPTIONS.GEOLOCATION
+         [https://playwright.dev/docs/api/class-testoptions#test-options-geolocation]
+         CONTEXTGEOLOCATION [./playwright-emulation.txt].
+         TESTOPTIONS.LOCALE
+         [https://playwright.dev/docs/api/class-testoptions#test-options-locale]
+         EMULATES [./playwright-emulation.txt]THE USER LOCALE, FOR
+         EXAMPLEEN-GB,DE-DE, ETC. TESTOPTIONS.PERMISSIONS
+         [https://playwright.dev/docs/api/class-testoptions#test-options-permissions]
+         A LIST OFPERMISSIONS [./playwright-emulation.txt]TO GRANT TO
+         ALL PAGES IN THE CONTEXT. TESTOPTIONS.REDUCEDMOTION
+         [https://playwright.dev/docs/api/class-testoptions#test-options-reduced-motion]
+         EMULATES
+         [./playwright-emulation.txt]'PREFERS-REDUCED-MOTION'MEDIA
+         FEATURE, SUPPORTED VALUES ARE'REDUCE'AND'NO-PREFERENCE'
+         TESTOPTIONS.TIMEZONEID
+         [https://playwright.dev/docs/api/class-testoptions#test-options-timezone-id]
+         CHANGES THETIMEZONE [./playwright-emulation.txt]OF THE
+         CONTEXT. TESTOPTIONS.VIEWPORT
+         [https://playwright.dev/docs/api/class-testoptions#test-options-viewport]
+         VIEWPORT [./playwright-emulation.txt]USED FOR ALL PAGES IN
+         THE CONTEXT.
+
+
+NETWORK OPTIONS ./playwright-test-use-options.txt
+
+Available options to configure networking:
+
+playwright.config.ts
+
+
+                    
+import{ defineConfig }from'@playwright/test';
+
+                    
+
+
+                    
+exportdefaultdefineConfig({
+
+                    
+use:{
+
+                    
+// Whether to automatically download all the attachments.
+
+                    
+acceptDownloads:false,
+
+                    
+
+
+                    
+// An object containing additional HTTP headers to be sent with every request.
+
+                    
+extraHTTPHeaders:{
+
+                    
+'X-My-Header':'value',
+
+                    
+},
+
+                    
+
+
+                    
+// Credentials for HTTP authentication.
+
+                    
+httpCredentials:{
+
+                    
+username:'user',
+
+                    
+password:'pass',
+
+                    
+},
+
+                    
+
+
+                    
+// Whether to ignore HTTPS errors during navigation.
+
+                    
+ignoreHTTPSErrors:true,
+
+                    
+
+
+                    
+// Whether to emulate network being offline.
+
+                    
+offline:true,
+
+                    
+
+
+                    
+// Proxy settings used for all pages in the test.
+
+                    
+proxy:{
+
+                    
+server:'http://myproxy.com:3128',
+
+                    
+bypass:'localhost',
+
+                    
+},
+
+                    
+},
+
+                    
+});
+
+
+
+OPTION   DESCRIPTION TESTOPTIONS.ACCEPTDOWNLOADS
+         [https://playwright.dev/docs/api/class-testoptions#test-options-accept-downloads]
+         WHETHER TO AUTOMATICALLY DOWNLOAD ALL THE ATTACHMENTS,
+         DEFAULTS TOTRUE.LEARN MORE [./playwright-downloads.txt]ABOUT
+         WORKING WITH DOWNLOADS. TESTOPTIONS.CLIENTCERTIFICATES
+         [https://playwright.dev/docs/api/class-testoptions#test-options-client-certificates]
+         TLS CLIENT AUTHENTICATION ALLOWS THE SERVER TO REQUEST A
+         CLIENT CERTIFICATE AND VERIFY IT.
+         TESTOPTIONS.EXTRAHTTPHEADERS
+         [https://playwright.dev/docs/api/class-testoptions#test-options-extra-http-headers]
+         AN OBJECT CONTAINING ADDITIONAL HTTP HEADERS TO BE SENT WITH
+         EVERY REQUEST. ALL HEADER VALUES MUST BE STRINGS.
+         TESTOPTIONS.HTTPCREDENTIALS
+         [https://playwright.dev/docs/api/class-testoptions#test-options-http-credentials]
+         CREDENTIALS FORHTTP AUTHENTICATION
+         [./playwright-network.txt]. TESTOPTIONS.IGNOREHTTPSERRORS
+         [https://playwright.dev/docs/api/class-testoptions#test-options-ignore-https-errors]
+         WHETHER TO IGNORE HTTPS ERRORS DURING NAVIGATION.
+         TESTOPTIONS.OFFLINE
+         [https://playwright.dev/docs/api/class-testoptions#test-options-offline]
+         WHETHER TO EMULATE NETWORK BEING OFFLINE. TESTOPTIONS.PROXY
+         [https://playwright.dev/docs/api/class-testoptions#test-options-proxy]
+         PROXY SETTINGS [./playwright-network.txt]USED FOR ALL PAGES
+         IN THE TEST. TESTOPTIONS.SERVICEWORKERS
+         [https://playwright.dev/docs/api/class-testoptions#test-options-service-workers]
+         WHETHER TO ALLOW SITES TO REGISTER SERVICE WORKERS, DEFAULTS
+         TO'ALLOW'.LEARN MORE [./playwright-network.txt]ABOUT SERVICE
+         WORKERS AND NETWORK MOCKING.
+
+note
+
+You don't have to configure anything to mock network requests. Just define a
+customRoute [https://playwright.dev/docs/api/class-route]that mocks the network
+for a browser context. See ournetwork mocking guide [./playwright-network.txt]to
+learn more.
+
+
+RECORDING OPTIONS ./playwright-test-use-options.txt
+
+With Playwright you can capture screenshots, record videos as well as traces of
+your test. By default these are turned off but you can enable them by setting
+thescreenshot,videoandtraceoptions in yourplaywright.config.jsfile.
+
+Trace files, screenshots and videos will appear in the test output directory,
+typicallytest-results.
+
+playwright.config.ts
+
+
+                    
+import{ defineConfig }from'@playwright/test';
+
+                    
+
+
+                    
+exportdefaultdefineConfig({
+
+                    
+use:{
+
+                    
+// Capture screenshot after each test failure.
+
+                    
+screenshot:'only-on-failure',
+
+                    
+
+
+                    
+// Record trace only when retrying a test for the first time.
+
+                    
+trace:'on-first-retry',
+
+                    
+
+
+                    
+// Record video only when retrying a test for the first time.
+
+                    
+video:'on-first-retry'
+
+                    
+},
+
+                    
+});
+
+
+
+OPTION   DESCRIPTION TESTOPTIONS.SCREENSHOT
+         [https://playwright.dev/docs/api/class-testoptions#test-options-screenshot]
+         CAPTURESCREENSHOTS [./playwright-screenshots.txt]OF YOUR
+         TEST. OPTIONS INCLUDE'OFF','ON'AND'ONLY-ON-FAILURE'
+         TESTOPTIONS.TRACE
+         [https://playwright.dev/docs/api/class-testoptions#test-options-trace]
+         PLAYWRIGHT CAN PRODUCE TEST TRACES WHILE RUNNING THE TESTS.
+         LATER ON, YOU CAN VIEW THE TRACE AND GET DETAILED
+         INFORMATION ABOUT PLAYWRIGHT EXECUTION BY OPENINGTRACE
+         VIEWER [./playwright-trace-viewer.txt]. OPTIONS
+         INCLUDE:'OFF','ON','RETAIN-ON-FAILURE'AND'ON-FIRST-RETRY'
+         TESTOPTIONS.VIDEO
+         [https://playwright.dev/docs/api/class-testoptions#test-options-video]
+         PLAYWRIGHT CAN RECORDVIDEOS [./playwright-videos.txt]FOR
+         YOUR TESTS. OPTIONS
+         INCLUDE:'OFF','ON','RETAIN-ON-FAILURE'AND'ON-FIRST-RETRY'
+
+TRACE MODES ./playwright-test-use-options.txt
+
+Thetraceoption supports several modes that differ inwhich runs are
+recordedandwhich recordings are keptafter the test finishes. The initial run of
+a test is the "first run"; subsequent runs caused byretries
+[./playwright-test-retries.txt]are "retries".
+
+MODE   RECORDS A TRACE ON   KEEPS THE TRACE WHEN 'OFF' NEVER — 'ON' EVERY RUN ALWAYS
+                            'RETAIN-ON-FAILURE' EVERY RUN THAT RUN FAILED
+                            'RETAIN-ON-FIRST-FAILURE' FIRST RUN ONLY THE FIRST RUN
+                            FAILED 'RETAIN-ON-FAILURE-AND-RETRIES' EVERY RUN THAT RUN
+                            FAILED, OR IT IS A RETRY 'ON-FIRST-RETRY' FIRST RETRY ONLY
+                            ALWAYS 'ON-ALL-RETRIES' EVERY RETRY ALWAYS
+
+The following table shows which traces are kept in a few common scenarios,
+assumingretries: 2is configured:
+
+MODE   PASSES ON FIRST RUN   FAILS, THEN PASSES ON RETRY   FAILS ON EVERY RUN 'OFF' — — — 'ON' FIRST RUN FIRST RUN +
+                                                           RETRY ALL THREE RUNS 'RETAIN-ON-FAILURE' — FIRST RUN ALL
+                                                           THREE RUNS 'RETAIN-ON-FIRST-FAILURE' — FIRST RUN FIRST RUN
+                                                           'RETAIN-ON-FAILURE-AND-RETRIES' — FIRST RUN + RETRY ALL
+                                                           THREE RUNS 'ON-FIRST-RETRY' — FIRST RETRY FIRST RETRY
+                                                           'ON-ALL-RETRIES' — FIRST RETRY BOTH RETRIES
+
+VIDEO MODES ./playwright-test-use-options.txt
+
+Thevideooption supports the same set of modes astrace, and they record and keep
+recordings using the same rules.
+
+MODE   RECORDS A VIDEO ON   KEEPS THE VIDEO WHEN 'OFF' NEVER — 'ON' EVERY RUN ALWAYS
+                            'RETAIN-ON-FAILURE' EVERY RUN THAT RUN FAILED
+                            'RETAIN-ON-FIRST-FAILURE' FIRST RUN ONLY THE FIRST RUN
+                            FAILED 'RETAIN-ON-FAILURE-AND-RETRIES' EVERY RUN THAT RUN
+                            FAILED, OR IT IS A RETRY 'ON-FIRST-RETRY' FIRST RETRY ONLY
+                            ALWAYS 'ON-ALL-RETRIES' EVERY RETRY ALWAYS
+
+The following table shows which videos are kept in a few common scenarios,
+assumingretries: 2is configured:
+
+MODE   PASSES ON FIRST RUN   FAILS, THEN PASSES ON RETRY   FAILS ON EVERY RUN 'OFF' — — — 'ON' FIRST RUN FIRST RUN +
+                                                           RETRY ALL THREE RUNS 'RETAIN-ON-FAILURE' — FIRST RUN ALL
+                                                           THREE RUNS 'RETAIN-ON-FIRST-FAILURE' — FIRST RUN FIRST RUN
+                                                           'RETAIN-ON-FAILURE-AND-RETRIES' — FIRST RUN + RETRY ALL
+                                                           THREE RUNS 'ON-FIRST-RETRY' — FIRST RETRY FIRST RETRY
+                                                           'ON-ALL-RETRIES' — FIRST RETRY BOTH RETRIES
+
+
+OTHER OPTIONS ./playwright-test-use-options.txt
+
+playwright.config.ts
+
+
+                    
+import{ defineConfig }from'@playwright/test';
+
+                    
+
+
+                    
+exportdefaultdefineConfig({
+
+                    
+use:{
+
+                    
+// Maximum time each action such as `click()` can take. Defaults to 0 (no limit).
+
+                    
+actionTimeout:0,
+
+                    
+
+
+                    
+// Name of the browser that runs tests. For example `chromium`, `firefox`, `webkit`.
+
+                    
+browserName:'chromium',
+
+                    
+
+
+                    
+// Toggles bypassing Content-Security-Policy.
+
+                    
+bypassCSP:true,
+
+                    
+
+
+                    
+// Channel to use, for example "chrome", "chrome-beta", "msedge", "msedge-beta".
+
+                    
+channel:'chrome',
+
+                    
+
+
+                    
+// Run browser in headless mode.
+
+                    
+headless:false,
+
+                    
+
+
+                    
+// Change the default data-testid attribute.
+
+                    
+testIdAttribute:'pw-test-id',
+
+                    
+},
+
+                    
+});
+
+
+
+OPTION   DESCRIPTION TESTOPTIONS.ACTIONTIMEOUT
+         [https://playwright.dev/docs/api/class-testoptions#test-options-action-timeout]
+         TIMEOUT FOR EACH PLAYWRIGHT ACTION IN MILLISECONDS. DEFAULTS
+         TO0(NO TIMEOUT). LEARN MORE ABOUTTIMEOUTS
+         [./playwright-test-timeouts.txt]AND HOW TO SET THEM FOR A
+         SINGLE TEST. TESTOPTIONS.BROWSERNAME
+         [https://playwright.dev/docs/api/class-testoptions#test-options-browser-name]
+         NAME OF THE BROWSER THAT RUNS TESTS. DEFAULTS TO 'CHROMIUM'.
+         OPTIONS INCLUDECHROMIUM,FIREFOX, ORWEBKIT.
+         TESTOPTIONS.BYPASSCSP
+         [https://playwright.dev/docs/api/class-testoptions#test-options-bypass-csp]
+         TOGGLES BYPASSING CONTENT-SECURITY-POLICY. USEFUL WHEN CSP
+         INCLUDES THE PRODUCTION ORIGIN. DEFAULTS TOFALSE.
+         TESTOPTIONS.CHANNEL
+         [https://playwright.dev/docs/api/class-testoptions#test-options-channel]
+         BROWSER CHANNEL TO USE.LEARN MORE
+         [./playwright-browsers.txt]ABOUT DIFFERENT BROWSERS AND
+         CHANNELS. TESTOPTIONS.HEADLESS
+         [https://playwright.dev/docs/api/class-testoptions#test-options-headless]
+         WHETHER TO RUN THE BROWSER IN HEADLESS MODE MEANING NO
+         BROWSER IS SHOWN WHEN RUNNING TESTS. DEFAULTS TOTRUE.
+         TESTOPTIONS.NAVIGATIONTIMEOUT
+         [https://playwright.dev/docs/api/class-testoptions#test-options-navigation-timeout]
+         TIMEOUT FOR EACH NAVIGATION ACTION IN MILLISECONDS. DEFAULTS
+         TO0(NO TIMEOUT). LEARN MORE ABOUTTIMEOUTS
+         [./playwright-test-timeouts.txt].
+         TESTOPTIONS.TESTIDATTRIBUTE
+         [https://playwright.dev/docs/api/class-testoptions#test-options-test-id-attribute]
+         CHANGES THE DEFAULTDATA-TESTIDATTRIBUTE
+         [./playwright-locators.txt]USED BY PLAYWRIGHT LOCATORS.
+
+
+MORE BROWSER AND CONTEXT OPTIONS ./playwright-test-use-options.txt
+
+Any options accepted bybrowserType.launch()
+[https://playwright.dev/docs/api/class-browsertype#browser-type-launch],browser.newContext()
+[https://playwright.dev/docs/api/class-browser#browser-new-context]orbrowserType.connect()
+[https://playwright.dev/docs/api/class-browsertype#browser-type-connect]can be
+put intolaunchOptions,contextOptionsorconnectOptionsrespectively in
+theusesection.
+
+playwright.config.ts
+
+
+                    
+import{ defineConfig }from'@playwright/test';
+
+                    
+
+
+                    
+exportdefaultdefineConfig({
+
+                    
+use:{
+
+                    
+launchOptions:{
+
+                    
+slowMo:50,
+
+                    
+},
+
+                    
+},
+
+                    
+});
+
+
+
+However, most common ones likeheadlessorviewportare available directly in
+theusesection - seebasic options [./playwright-test-use-options.txt],emulation
+[./playwright-test-use-options.txt]ornetwork
+[./playwright-test-use-options.txt].
+
+
+EXPLICIT CONTEXT CREATION AND OPTION INHERITANCE
+./playwright-test-use-options.txt
+
+While a test or hook runs, every browser context created through the Playwright
+instance used by the test runner inherits context options from theusesection.
+This includes contexts created with the built-inbrowserfixture, a separately
+launched browser,browserType.launchPersistentContext()
+[https://playwright.dev/docs/api/class-browsertype#browser-type-launch-persistent-context],
+or a directplaywright-coreimport that resolves to the same instance. Explicit
+context options take precedence:
+
+playwright.config.ts
+
+
+                    
+import{ defineConfig }from'@playwright/test';
+
+                    
+
+
+                    
+exportdefaultdefineConfig({
+
+                    
+use:{
+
+                    
+userAgent:'some custom ua',
+
+                    
+viewport:{width:100,height:100},
+
+                    
+},
+
+                    
+});
+
+
+
+An example test illustrating the initial context options are set:
+
+
+                    
+test('should inherit use options on context when using built-in browser fixture',async({
+
+                    
+  browser,
+
+                    
+})=>{
+
+                    
+const context =await browser.newContext();
+
+                    
+const page =await context.newPage();
+
+                    
+expect(await page.evaluate(()=>navigator.userAgent)).toBe('some custom ua');
+
+                    
+expect(await page.evaluate(()=>window.innerWidth)).toBe(100);
+
+                    
+await context.close();
+
+                    
+});
+
+
+
+
+CONFIGURATION SCOPES ./playwright-test-use-options.txt
+
+You can configure Playwright globally, per project, or per test. For example,
+you can set the locale to be used globally by addinglocaleto theuseoption of the
+Playwright config, and then override it for a specific project using
+theprojectoption in the config. You can also override it for a specific test by
+addingtest.use({})in the test file and passing in the options.
+
+playwright.config.ts
+
+
+                    
+import{ defineConfig }from'@playwright/test';
+
+                    
+
+
+                    
+exportdefaultdefineConfig({
+
+                    
+use:{
+
+                    
+locale:'en-GB'
+
+                    
+},
+
+                    
+});
+
+
+
+You can override options for a specific project using theprojectoption in the
+Playwright config.
+
+
+                    
+import{ defineConfig, devices }from'@playwright/test';
+
+                    
+
+
+                    
+exportdefaultdefineConfig({
+
+                    
+projects:[
+
+                    
+{
+
+                    
+name:'chromium',
+
+                    
+use:{
+
+                    
+...devices['Desktop Chrome'],
+
+                    
+locale:'de-DE',
+
+                    
+},
+
+                    
+},
+
+                    
+],
+
+                    
+});
+
+
+
+You can override options for a specific test file by using thetest.use()method
+and passing in the options. For example to run tests with the French locale for
+a specific test:
+
+
+                    
+import{ test, expect }from'@playwright/test';
+
+                    
+
+
+                    
+test.use({locale:'fr-FR'});
+
+                    
+
+
+                    
+test('example',async({ page })=>{
+
+                    
+// ...
+
+                    
+});
+
+
+
+The same works inside a describe block. For example to run tests in a describe
+block with the French locale:
+
+
+                    
+import{ test, expect }from'@playwright/test';
+
+                    
+
+
+                    
+test.describe('french language block',()=>{
+
+                    
+
+
+                    
+  test.use({locale:'fr-FR'});
+
+                    
+
+
+                    
+test('example',async({ page })=>{
+
+                    
+// ...
+
+                    
+});
+
+                    
+});
+
+
+
+
+RESET AN OPTION ./playwright-test-use-options.txt
+
+You can reset an option to the value defined in the config file. Consider the
+following config that sets abaseURL:
+
+playwright.config.ts
+
+
+                    
+import{ defineConfig }from'@playwright/test';
+
+                    
+
+
+                    
+exportdefaultdefineConfig({
+
+                    
+use:{
+
+                    
+baseURL:'https://playwright.dev',
+
+                    
+},
+
+                    
+});
+
+
+
+You can now configurebaseURLfor a file, and also opt-out for a single test.
+
+intro.spec.ts
+
+
+                    
+import{ test }from'@playwright/test';
+
+                    
+
+
+                    
+// Configure baseURL for this file.
+
+                    
+test.use({baseURL:'https://playwright.dev/docs/intro'});
+
+                    
+
+
+                    
+test('check intro contents',async({ page })=>{
+
+                    
+// This test will use "https://playwright.dev/docs/intro" base url as defined above.
+
+                    
+});
+
+                    
+
+
+                    
+test.describe(()=>{
+
+                    
+// Reset the value to a config-defined one.
+
+                    
+  test.use({baseURL:undefined});
+
+                    
+
+
+                    
+test('can navigate to intro from the home page',async({ page })=>{
+
+                    
+// This test will use "https://playwright.dev" base url as defined in the config.
+
+                    
+});
+
+                    
+});
+
+
+
+If you would like to completely reset the value toundefined, use a long-form
+fixture notation.
+
+intro.spec.ts
+
+
+                    
+import{ test }from'@playwright/test';
+
+                    
+
+
+                    
+// Completely unset baseURL for this file.
+
+                    
+test.use({
+
+                    
+baseURL:[async({}, use)=>use(undefined),{scope:'test'}],
+
+                    
+});
+
+                    
+
+
+                    
+test('no base url',async({ page })=>{
+
+                    
+// This test will not have a base url.
+
+                    
+});
+
+
+
+Previous
+Configuration
+[./playwright-test-configuration.txt]
+Next
+Emulation
+[./playwright-emulation.txt]
+ * Introduction [./playwright-test-use-options.txt]
+   * Basic Options [./playwright-test-use-options.txt]
+   * Emulation Options [./playwright-test-use-options.txt]
+   * Network Options [./playwright-test-use-options.txt]
+   * Recording Options [./playwright-test-use-options.txt]
+   * Other Options [./playwright-test-use-options.txt]
+   * More browser and context options [./playwright-test-use-options.txt]
+   * Explicit Context Creation and Option Inheritance
+     [./playwright-test-use-options.txt]
+   * Configuration Scopes [./playwright-test-use-options.txt]
+   * Reset an option [./playwright-test-use-options.txt]

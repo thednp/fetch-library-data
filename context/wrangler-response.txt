@@ -1,0 +1,263 @@
+1. Home [./wrangler-index.txt]
+ 2. /Workers [./wrangler-workers.txt]
+ 3. /Runtime APIs [./wrangler-runtime-apis.txt]
+ 4. /Response
+
+
+RESPONSE
+
+Last updatedNov 18, 2026Copy as MarkdownView as Markdown [index.md]Agent setup
+[./wrangler-agent-setup.txt]
+OverviewConstructorParametersPropertiesMethodsInstance methodsAdditional
+instance methodsSet the Content-Length headerDifferencesThe cf propertyThe
+webSocket propertyThe encodeBody optionThe headers propertyRelated resources
+
+
+TheResponseinterface represents an HTTP response and is part of the Fetch API.
+
+--------------------------------------------------------------------------------
+
+
+CONSTRUCTOR
+
+./wrangler-response.txt
+
+let response = new Response(body, init);
+
+
+PARAMETERS
+
+./wrangler-response.txt
+
+ * bodyoptional
+   
+   * An object that defines the body text for the response. Can benullor any one
+     of the following types:
+     
+     * BufferSource
+     * FormData
+     * ReadableStream
+     * URLSearchParams
+     * USVString
+
+ * initoptional
+   
+   * Anoptionsobject that contains custom settings to apply to the response.
+
+Valid options for theoptionsobject include:
+
+ * cfany | null
+   * An object that contains Cloudflare-specific information. This object is not
+     part of the Fetch API standard and is only available in Cloudflare Workers.
+     This field is only used by consumers of the Response for informational
+     purposes and does not have any impact on Workers behavior.
+ * encodeBodystring
+   * Workers have to compress data according to thecontent-encodingheader when
+     transmitting, to serve data that is already compressed, this property has
+     to be set to"manual", otherwise the default is"automatic".
+ * headersHeaders | ByteString
+   * Any headers to add to your response that are contained within aHeaders
+     [./wrangler-request.txt]object or object literal ofByteString↗︎
+     [https://developer.mozilla.org/en-US/docs/Web/JavaScript/Reference/Global_Objects/String]key-value
+     pairs.
+ * statusint
+   * The status code for the response, such as200.
+ * statusTextstring
+   * The status message associated with the status code, such as,OK.
+ * webSocketWebSocket | null
+   * This is present in successful WebSocket handshake responses. For example,
+     if a client sends a WebSocket upgrade request to an origin and a Worker
+     intercepts the request and then forwards it to the origin and the origin
+     replies with a successful WebSocket upgrade response, the Worker
+     seesresponse.webSocket. This establishes a WebSocket connection proxied
+     through a Worker. Note that you cannot intercept data flowing over a
+     WebSocket connection.
+
+
+PROPERTIES
+
+./wrangler-response.txt
+ * response.bodyReadable Stream
+   * A getter to get the body contents.
+ * response.bodyUsedboolean
+   * A boolean indicating if the body was used in the response.
+ * response.headersHeaders
+   * The headers for the response.
+ * response.okboolean
+   * A boolean indicating if the response was successful (status in the
+     range200-299).
+ * response.redirectedboolean
+   * A boolean indicating if the response is the result of a redirect. If so,
+     its URL list has more than one entry.
+ * response.statusint
+   * The status code of the response (for example,200to indicate success).
+ * response.statusTextstring
+   * The status message corresponding to the status code (for example,OKfor200).
+ * response.urlstring
+   * The URL of the response. The value is the final URL obtained after any
+     redirects.
+ * response.webSocketWebSocket?
+   * This is present in successful WebSocket handshake responses. For example,
+     if a client sends a WebSocket upgrade request to an origin and a Worker
+     intercepts the request and then forwards it to the origin and the origin
+     replies with a successful WebSocket upgrade response, the Worker
+     seesresponse.webSocket. This establishes a WebSocket connection proxied
+     through a Worker. Note that you cannot intercept data flowing over a
+     WebSocket connection.
+
+
+METHODS
+
+./wrangler-response.txt
+
+
+INSTANCE METHODS
+
+./wrangler-response.txt
+
+ * clone(): Response
+   
+   * Creates a clone of aResponse [./wrangler-response.txt]object.
+
+ * json(): Response
+   
+   * Creates a new response with a JSON-serialized payload.
+
+ * redirect(): Response
+   
+   * Creates a new response with a different URL.
+
+
+ADDITIONAL INSTANCE METHODS
+
+./wrangler-response.txt
+
+Responseimplements theBody↗︎
+[https://developer.mozilla.org/en-US/docs/Web/API/Fetch_API/Using_Fetch#body]mixin
+of theFetch API↗︎ [https://developer.mozilla.org/en-US/docs/Web/API/Fetch_API],
+and thereforeResponseinstances additionally have the following methods
+available:
+
+ * arrayBuffer(): Promise<ArrayBuffer>
+   
+   * Takes aResponse [./wrangler-response.txt]stream, reads it to completion,
+     and returns a promise that resolves with anArrayBuffer↗︎
+     [https://developer.mozilla.org/en-US/docs/Web/JavaScript/Reference/Global_Objects/ArrayBuffer].
+
+ * formData(): Promise<FormData>
+   
+   * Takes aResponse [./wrangler-response.txt]stream, reads it to completion,
+     and returns a promise that resolves with aFormData↗︎
+     [https://developer.mozilla.org/en-US/docs/Web/API/FormData]object.
+
+ * json(): Promise<JSON>
+   
+   * Takes aResponse [./wrangler-response.txt]stream, reads it to completion,
+     and returns a promise that resolves with the result of parsing the body
+     text asJSON↗︎ [https://developer.mozilla.org/en-US/docs/Web/].
+
+ * text(): Promise<USVString>
+   
+   * Takes aResponse [./wrangler-response.txt]stream, reads it to completion,
+     and returns a promise that resolves with aUSVString↗︎
+     [https://developer.mozilla.org/en-US/docs/Web/JavaScript/Reference/Global_Objects/String](text).
+
+
+SET THECONTENT-LENGTHHEADER
+
+./wrangler-response.txt
+
+TheContent-Lengthheader will be automatically set by the runtime based on
+whatever the data source for theResponseis. Any value manually set by user code
+in theHeaderswill be ignored. To have aContent-Lengthheader with a specific
+value specified, thebodyof theResponsemust be either aFixedLengthStreamor a
+fixed-length value just as a string orTypedArray.
+
+AFixedLengthStreamis an identityTransformStreamthat permits only a fixed number
+of bytes to be written to it.
+
+  const { writable, readable } = new FixedLengthStream(11);  const enc = new TextEncoder();  const writer = writable.getWriter();  writer.write(enc.encode("hello world"));  writer.end();  return new Response(readable);
+
+Using any other type ofReadableStreamas the body of a response will result in
+chunked encoding being used.
+
+--------------------------------------------------------------------------------
+
+
+DIFFERENCES
+
+./wrangler-response.txt
+
+The Workers implementation of theResponseinterface includes several extensions
+to the web standardResponseAPI. These differences are intentional and provide
+additional functionality specific to the Workers runtime.
+
+TypeScript users
+
+Workers type definitions (from@cloudflare/workers-typesor generated viawrangler
+types [./wrangler-workers-3.txt]) define aResponsetype that includes
+Workers-specific properties likecfandwebSocket. This type is not directly
+compatible with the standardResponsetype fromlib.dom.d.ts. If you are working
+with code that uses both Workers types and standard web types, you may need to
+use type assertions.
+
+
+THECFPROPERTY
+
+./wrangler-response.txt
+
+Workers adds an optionalcfproperty to theResponseobject. This property can be
+set in theResponseInitoptions and is used for informational purposes by
+consumers of the Response. It does not affect Workers behavior.
+
+
+THEWEBSOCKETPROPERTY
+
+./wrangler-response.txt
+
+Workers adds awebSocketproperty to theResponseobject to support WebSocket
+connections. This property is present in successful WebSocket handshake
+responses. Refer toWebSockets [./wrangler-websockets.txt]for more information.
+
+
+THEENCODEBODYOPTION
+
+./wrangler-response.txt
+
+Workers adds anencodeBodyoption inResponseInitthat controls how the response
+body is compressed. Set this to"manual"when serving pre-compressed data to
+prevent automatic compression.
+
+
+THEHEADERSPROPERTY
+
+./wrangler-response.txt
+
+Theheadersproperty returns a Workers-specificHeaders
+[./wrangler-headers-2.txt]object that includes additional methods
+likegetAll()forSet-Cookieheaders. Refer to theHeaders documentation
+[./wrangler-headers-2.txt]for details on how the WorkersHeadersimplementation
+differs from the web standard.
+
+--------------------------------------------------------------------------------
+
+
+RELATED RESOURCES
+
+./wrangler-response.txt
+ * Examples: Modify response
+   [https://developers.cloudflare.com/workers/examples/modify-response/]
+ * Examples: Conditional response
+   [https://developers.cloudflare.com/workers/examples/conditional-response/]
+ * Reference:Request [./wrangler-request.txt]
+ * Write your Worker code inES modules syntax
+   [./wrangler-migrate-to-module-workers.txt]for an optimized experience.
+
+PreviousRequest [./wrangler-request.txt]NextScheduler [./wrangler-scheduler.txt]
+
+Was this helpful?
+
+YesNo
+Edit page
+[https://github.com/cloudflare/cloudflare-docs/edit/production/src/content/docs/workers/runtime-apis/response.mdx]Report
+issue [https://github.com/cloudflare/cloudflare-docs/issues/new/choose]

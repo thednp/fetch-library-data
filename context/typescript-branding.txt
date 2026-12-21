@@ -1,0 +1,49 @@
+BRANDING
+
+
+LOGOS AND DESIGN ASSETS FOR TYPESCRIPT
+
+Click to download the asset pack
+
+[https://www.typescriptlang.org/branding/typescript-design-assets.zip]
+
+
+RECOMMENDATIONS
+
+Please use the blue TypeScript mark above as the primary logo for TypeScript.
+
+This is the right logo for blog posts, news articles, giveaway stickers and
+general marketing for yourself.
+
+The “TS” in the logo is white, not transparent by default.
+
+There is a capital “S” in TypeScript, just like in JavaScript.
+
+
+ALTERNATIVES
+
+https://www.typescriptlang.org/branding/typescript-design-assets.zip
+
+Single color variant which has the “TS” cut out, useful for when you need a
+single color design.
+
+https://www.typescriptlang.org/branding/typescript-design-assets.zip
+
+Full lettermark version of the TypeScript logo.
+
+
+PALETTE
+
+https://www.typescriptlang.org/branding/typescript-design-assets.zip
+https://www.typescriptlang.org/branding/typescript-design-assets.zip
+
+
+PLEASE DON'T
+
+Use the TypeScript logos for your application/product.
+
+Modify the shape of the logos when used.
+
+Integrate the TypeScript logo into your application's logo.
+
+Name a product which implies TypeScript's endorsement of the product.

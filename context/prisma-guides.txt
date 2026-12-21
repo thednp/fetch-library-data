@@ -1,0 +1,179 @@
+Guides
+Copy
+
+
+OVERVIEW
+
+Practical, step-by-step guides for Prisma ORM, Prisma Postgres, and Prisma
+Compute, each one run end to end before it ships.
+
+On Prisma ORM 7? Itsguides [https://www.prisma.io/docs/guides/v7]are still here:
+switch with the version toggle in the sidebar.
+
+
+START HERE [./prisma-guides.txt]
+
+Most readers begin with one of these.
+
+Build a Next.js appFrom scaffold to your data on screen.
+[https://www.prisma.io/docs/guides/frameworks/nextjs]Deploy an existing appShip
+a Node.js server on Prisma 8 to Compute.
+[https://www.prisma.io/docs/guides/compute/deploy-existing-app]Upgrade to Prisma
+8Pick the path from Prisma ORM 6 or 7.
+[https://www.prisma.io/docs/guides/upgrade-prisma-orm]
+
+
+BUILD AN APP [./prisma-guides.txt]
+
+A working app with Prisma ORM in your framework or runtime, from setup to your
+first query.
+
+Next.js [https://www.prisma.io/docs/guides/frameworks/nextjs]Remix 3
+[https://www.prisma.io/docs/guides/frameworks/remix]Astro
+[https://www.prisma.io/docs/guides/frameworks/astro]Nuxt
+[https://www.prisma.io/docs/guides/frameworks/nuxt]Nitro
+[https://www.prisma.io/docs/guides/frameworks/nitro]SvelteKit
+[https://www.prisma.io/docs/guides/frameworks/sveltekit]SolidStart
+[https://www.prisma.io/docs/guides/frameworks/solid-start]Vike
+[https://www.prisma.io/docs/guides/frameworks/vike]React Router
+[https://www.prisma.io/docs/guides/frameworks/react-router-7]TanStack Start
+[https://www.prisma.io/docs/guides/frameworks/tanstack-start]NestJS
+[https://www.prisma.io/docs/guides/frameworks/nestjs]Express
+[https://www.prisma.io/docs/guides/frameworks/express]Hono
+[https://www.prisma.io/docs/guides/frameworks/hono]Elysia
+[https://www.prisma.io/docs/guides/frameworks/elysia]Bun
+[https://www.prisma.io/docs/guides/runtimes/bun]Deno
+[https://www.prisma.io/docs/guides/runtimes/deno]
+
+
+MONOREPOS [./prisma-guides.txt]
+
+Share one Prisma ORM database package across the apps in a workspace.
+
+TurborepoOne database package for every app.
+[https://www.prisma.io/docs/guides/deployment/turborepo]pnpm workspacesA shared
+database package.
+[https://www.prisma.io/docs/guides/deployment/pnpm-workspaces]Bun workspacesA
+shared database package, seeded with Bun.
+[https://www.prisma.io/docs/guides/deployment/bun-workspaces]
+
+
+DEPLOY [./prisma-guides.txt]
+
+Ship your app to a host, a container, or Prisma Compute.
+
+VercelDeploy a Next.js app.
+[https://www.prisma.io/docs/guides/deployment/vercel]DockerRun the app and its
+database in containers.
+[https://www.prisma.io/docs/guides/deployment/docker]Cloudflare WorkersQuery
+PostgreSQL from a Worker.
+[https://www.prisma.io/docs/guides/deployment/cloudflare-workers]SevallaDeploy
+an Express app with Sevalla PostgreSQL.
+[https://www.prisma.io/docs/guides/deployment/sevalla]Deploy an existing appShip
+a Node.js server on Prisma 8 from GitHub.
+[https://www.prisma.io/docs/guides/compute/deploy-existing-app]Marketing site
+with AstroA static site on Prisma Compute.
+[https://www.prisma.io/docs/guides/compute/astro-marketing-site]
+
+
+WORK WITH YOUR DATA [./prisma-guides.txt]
+
+Change your schema safely, use more than one database, or move over from another
+ORM.
+
+Expand-and-contract migrationsReplace a column without downtime.
+[https://www.prisma.io/docs/guides/database/data-migration]Schema changes as a
+teamMerge migrations from several developers.
+[https://www.prisma.io/docs/guides/database/schema-changes]Multiple databasesOne
+app, two PostgreSQL databases.
+[https://www.prisma.io/docs/guides/database/multiple-databases]From
+DrizzleReplace Drizzle queries route by route.
+[https://www.prisma.io/docs/guides/switch-to-prisma-orm/from-drizzle]From
+Sequelize or TypeORMMove a SQL ORM app over.
+[https://www.prisma.io/docs/guides/switch-to-prisma-orm/from-sql-orms]From
+MongooseSame MongoDB database, no data moved.
+[https://www.prisma.io/docs/guides/switch-to-prisma-orm/from-mongoose]
+
+
+PRISMA POSTGRES [./prisma-guides.txt]
+
+Move your database over, and use Prisma Postgres from the tools you already
+have.
+
+Migrate from SupabaseMove your data and reconnect your app.
+[https://www.prisma.io/docs/guides/switch-to-prisma-postgres/from-supabase]Migrate
+from NeonMove a Neon database and reconnect your app.
+[https://www.prisma.io/docs/guides/switch-to-prisma-postgres/from-neon]Migrate
+from another PostgreSQLImport an existing database.
+[https://www.prisma.io/docs/prisma-postgres/import-from-existing-database-postgresql]Vercel
+MarketplaceCreate databases from your Vercel project.
+[https://www.prisma.io/docs/guides/postgres/vercel]Vercel app deploymentDeploy
+apps with a database for each, by API.
+[https://www.prisma.io/docs/guides/integrations/vercel-deployment]n8nCreate and
+query a database from a workflow.
+[https://www.prisma.io/docs/guides/postgres/n8n]Codeless SyncCopy billing data
+from Stripe and others into tables.
+[https://www.prisma.io/docs/guides/integrations/codeless-sync]VS CodeManage
+databases from your editor.
+[https://www.prisma.io/docs/guides/postgres/vscode]Firebase StudioUse Prisma
+Postgres in the online editor.
+[https://www.prisma.io/docs/guides/postgres/idx]Viewing dataBrowse and edit data
+in Prisma Studio or another GUI.
+[https://www.prisma.io/docs/guides/postgres/viewing-data]
+
+
+ADD TO YOUR APP [./prisma-guides.txt]
+
+Sign-in, an AI chat, and a database for every pull request.
+
+Clerk with Next.jsSign-in, with users synced to Prisma Postgres.
+[https://www.prisma.io/docs/guides/authentication/clerk/nextjs]GitHub ActionsA
+database for every pull request.
+[https://www.prisma.io/docs/guides/integrations/github-actions]AI SDKA chat app
+that stores its messages.
+[https://www.prisma.io/docs/guides/integrations/ai-sdk]
+
+
+UPGRADE [./prisma-guides.txt]
+
+Move a Prisma ORM 6 or 7 app to Prisma 8.
+
+Upgrade to Prisma 8Choose the path for your app.
+[https://www.prisma.io/docs/guides/upgrade-prisma-orm]Prisma ORM 6 or 7 to 8
+(PostgreSQL)In one pass, keeping your schema and data.
+[https://www.prisma.io/docs/guides/upgrade-prisma-orm/postgresql]Prisma ORM 7 to
+8, route by route (PostgreSQL)Both versions side by side, one route at a time.
+[https://www.prisma.io/docs/guides/upgrade-prisma-orm/postgresql-incremental]Prisma
+ORM 6 to 8 (MongoDB)Move a MongoDB project to Prisma 8.
+[https://www.prisma.io/docs/guides/upgrade-prisma-orm/mongodb]
+
+
+STILL ON PRISMA ORM 7 [./prisma-guides.txt]
+
+These guides work today, on Prisma ORM 7. Each says so at the top.
+
+ * Auth.js, Better Auth, and Clerk with Astro: in the sidebar, until they're
+   ported.
+ * Most integrations, Fly.io, and Netlify: in the sidebar, until they're ported.
+ * Cloudflare D1 and Accelerate: only in thePrisma ORM 7 guides
+   [https://www.prisma.io/docs/guides/v7].
+
+
+NEXT STEPS [./prisma-guides.txt]
+
+ * Create a new app with PostgreSQL
+   [https://www.prisma.io/docs/prisma-orm/quickstart/postgresql]if you don't
+   have a Prisma ORM project yet.
+ * Learn the fundamentals
+   [https://www.prisma.io/docs/orm/fundamentals/reading-data]: reading, writing,
+   relations, transactions, and advanced queries.
+ * Read the Prisma ORM overview [./prisma-orm.txt]for the concepts behind
+   contracts, typed queries, and migrations.
+
+Next.jsSet up Prisma ORM in a Next.js app with create-prisma, from scaffold to
+rendered data, and deploy it to Prisma Compute.
+[https://www.prisma.io/docs/guides/frameworks/nextjs]
+Edit this page on GitHub
+[https://github.com/prisma/docs/edit/main/apps/docs/content/docs/guides/index.mdx]
+
+Updated

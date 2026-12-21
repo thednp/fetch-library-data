@@ -1,0 +1,866 @@
+1. Home [./wrangler-index.txt]
+ 2. /Workers [./wrangler-workers.txt]
+ 3. / …
+    Wrangler [./wrangler-wrangler.txt]
+ 4. /Commands [./wrangler-commands-2.txt]
+ 5. /General commands
+
+
+GENERAL COMMANDS
+
+Last updatedSep 2, 2026Copy as MarkdownView as Markdown [index.md]Agent setup
+[./wrangler-agent-setup.txt]
+OverviewloginUse wrangler login on a remote machineUse wrangler login in a
+containerUse wrangler login without a local callback serverStoring OAuth
+credentials in the OS keychainlogoutauthauth
+tokentelemetrydisableenablestatuscompleteSetupUsage
+
+
+General Wrangler commands for authentication, telemetry, and shell completions.
+
+
+DOCS
+
+Open the Cloudflare developer documentation in your default browser.
+
+npmyarnpnpm
+
+npx wrangler docs [SEARCH]
+
+yarn wrangler docs [SEARCH]
+
+pnpm wrangler docs [SEARCH]
+
+ * [SEARCH]string
+   
+   Enter search terms (e.g. the wrangler command) you want to know more about
+
+ * --yesbooleanalias: --y
+   
+   Takes you to the docs, even if search fails
+
+Global flags
+
+ * --vbooleanalias: --version
+   
+   Show version number
+
+ * --cwdstring
+   
+   Run as if Wrangler was started in the specified directory instead of the
+   current working directory
+
+ * --configstringalias: --c
+   
+   Path to Wrangler configuration file
+
+ * --envstringalias: --e
+   
+   Environment to use for operations, and for selecting .env and .dev.vars files
+
+ * --env-filestring
+   
+   Path to an .env file to load - can be specified multiple times - values from
+   earlier files are overridden by values in later files
+
+ * --install-skillsbooleandefault: false
+   
+   Install Cloudflare skills for detected AI coding agents before running the
+   command
+
+ * --profilestring
+   
+   Use a specific auth profile
+
+
+LOGIN
+
+./wrangler-general.txt
+
+Authorize Wrangler with your Cloudflare account using OAuth. Wrangler will
+attempt to automatically open your web browser to login with your Cloudflare
+account.
+
+If you prefer to use API tokens for authentication, such as in headless or
+continuous integration environments, refer toRunning Wrangler in CI/CD
+[./wrangler-ci-cd.txt].
+
+wrangler login [OPTIONS]
+
+ * --scopes-liststringoptional
+   * List all the available OAuth scopes with descriptions.
+ * --scopesstringoptional
+   * Allows to choose your set of OAuth scopes. The set of scopes must be
+     entered in a whitespace-separated list, for example,npx wrangler login
+     --scopes account:read user:read.
+ * --browserbooleanoptional
+   * Defaults totrue. Automatically opens the OAuth link in your default
+     browser. Use--browser=falseto print the link instead of opening it.
+ * --callback-hoststringoptional
+   * Defaults tolocalhost. Sets the IP or hostname where Wrangler should listen
+     for the OAuth callback. Cannot be combined with--device.
+ * --callback-portnumberoptional
+   * Defaults to8976. Sets the port where Wrangler should listen for the OAuth
+     callback. Cannot be combined with--device.
+ * --use-keyringbooleanoptional
+   * Stores the OAuth credentials in your operating system keychain instead of
+     the default plaintext TOML file. Refer toStoring OAuth credentials in the
+     OS keychain [./wrangler-general.txt]for details. Use--no-use-keyringto opt
+     back out. The choice is persisted across Wrangler invocations.
+ * --devicebooleanoptional
+   * Defaults tofalse. Uses the OAuth 2.0 Device Authorization Grant (RFC 8628↗︎
+     [https://www.rfc-editor.org/rfc/rfc8628]) instead of the
+     defaultlocalhostcallback flow. Refer toUsewrangler loginwithout a local
+     callback server [./wrangler-general.txt].
+
+Note
+
+wrangler loginuses all the available scopes by default if no flags are provided.
+
+The following global flags work on every command:
+
+ * --helpboolean
+   * Show help.
+ * --configstring(not supported by Pages)
+   * Path to yourWrangler configuration file [./wrangler-configuration-8.txt].
+ * --cwdstring
+   * Run as if Wrangler was started in the specified directory instead of the
+     current working directory.
+
+If Wrangler fails to open a browser, you can copy and paste the URL generated
+bywrangler loginin your terminal into a browser and log in.
+
+
+USEWRANGLER LOGINON A REMOTE MACHINE
+
+./wrangler-general.txt
+
+If you are using Wrangler from a remote machine, but run the login flow from
+your local browser, you will receive the following error message after logging
+in:This site can't be reached.
+
+To finish the login flow, runwrangler loginand go through the login flow in the
+browser:
+
+npx wrangler login
+
+ ⛅️ wrangler 2.1.6-------------------Attempting to login via OAuth...Opening a link in your default browser: https://dash.cloudflare.com/oauth2/auth?xyz...
+
+The browser login flow will redirect you to alocalhostURL on your machine.
+
+Leave the login flow active. Open a second terminal session. In that second
+terminal session, usecurlor an equivalent request library on the remote machine
+to fetch thislocalhostURL. Copy and paste thelocalhostURL that was generated
+during thewrangler loginflow and run:
+
+curl <LOCALHOST_URL>
+
+To avoid this second terminal session entirely, usewrangler login --device
+[./wrangler-general.txt], which does not rely on alocalhostcallback URL.
+
+
+USEWRANGLER LOGININ A CONTAINER
+
+./wrangler-general.txt
+
+The Cloudflare OAuth provider will always redirect to a callback server
+atlocalhost:8976. If you are running Wrangler inside a container, this server
+might not be accessible from your host machine's browser - even after
+authorizing the connection, your login command will hang.
+
+You must configure your container to map port8976on your host machine to the
+Wrangler OAuth callback server's port (8976by default).
+
+For example, if you are running Wrangler in a Docker container:
+
+docker run -p 8976:8976 <your-image>
+
+And when you runnpx wrangler logininside your container, set the callback host
+to listen on all network interfaces:
+
+npx wrangler login --callback-host=0.0.0.0
+
+Now when the browser redirects tolocalhost:8976, the request will be forwarded
+to Wrangler running inside the container on0.0.0.0:8976.
+
+If you need to use a different port inside the container, use--callback-portas
+well and adjust your port mapping accordingly, for example:
+
+# When starting your containerdocker run -p 8976:9000 <your-image># Inside the containernpx wrangler login --callback-host=0.0.0.0 --callback-port=9000
+
+If you would rather not map ports at all, usewrangler login --device
+[./wrangler-general.txt], which does not start a callback server.
+
+
+USEWRANGLER LOGINWITHOUT A LOCAL CALLBACK SERVER
+
+./wrangler-general.txt
+
+The defaultwrangler loginflow needs your browser to be able to reach a temporary
+local server onlocalhost:8976. In some environments — remote SSH sessions,
+containers without forwarded ports, GitHub Codespaces, or otherwise restricted
+networks — that callback URL is unreachable from the browser, and setting up the
+workarounds for remote machines and containers may be difficult.
+
+For those cases, pass--deviceto use theOAuth 2.0 Device Authorization Grant↗︎
+[https://www.rfc-editor.org/rfc/rfc8628]instead. This flow does not start a
+local callback server. Instead, Wrangler prints a verification URL and a short
+user code to the terminal, opens the verification URL in your default browser,
+and polls Cloudflare for an access token while you approve the request.
+
+npx wrangler login --device
+
+ ⛅️ wrangler 4.119.0────────────────────Attempting to login via OAuth Device Authorization Grant...To authorize Wrangler, please visit:  https://dash.cloudflare.com/oauth2/deviceand enter the code:  jPqK6QvsYou have 5 minutes to approve this request.Opening a link in your default browser: https://dash.cloudflare.com/oauth2/device?user_code=jPqK6QvsSuccessfully logged in.
+
+The URL Wrangler opens in your browser has the user code already filled in, so
+you only need to confirm the code and approve the request. Wrangler always
+prints the plain verification URL and the user code as well, so you can approve
+on a phone or another machine, or enter the code by hand if the browser cannot
+open.
+
+Wrangler stops polling after 5 minutes, or sooner if Cloudflare sets a shorter
+expiry on the user code. If the code expires before you approve it, runwrangler
+login --deviceagain to get a new one.
+
+Pass--browser=falseto stop Wrangler from opening the browser for you and copy
+the verification URL yourself:
+
+npx wrangler login --device --browser=false
+
+--callback-hostand--callback-portconfigure the temporary local callback server,
+which this flow does not use. Wrangler rejects the combination with an error
+rather than ignoring the flags:
+
+npx wrangler login --device --callback-host=0.0.0.0
+
+✘ [ERROR] `--callback-host` and `--callback-port` cannot be used with `--device`; the device authorization flow does not use a local callback server.
+
+
+STORING OAUTH CREDENTIALS IN THE OS KEYCHAIN
+
+./wrangler-general.txt
+
+By default, Wrangler stores the OAuth access token and refresh token returned
+bywrangler loginin a plaintext TOML file under the global Wrangler config
+directory (typically~/.config/.wrangler/config/default.toml).
+Pass--use-keyringto opt in to a more secure storage path that uses your
+operating system keychain:
+
+npx wrangler login --use-keyring
+
+When--use-keyringis enabled, Wrangler writes the credentials into
+anAES-256-GCM↗︎ [https://en.wikipedia.org/wiki/Galois/Counter_Mode]-encrypted
+file (default.enc, alongside the legacydefault.tomllocation) and stores the
+32-byte encryption key in your OS keychain:
+
+ * macOSuses the built-inKeychain↗︎
+   [https://support.apple.com/guide/keychain-access/welcome/mac]via/usr/bin/security.
+ * Linuxuseslibsecret↗︎ [https://wiki.gnome.org/Projects/Libsecret]via
+   thesecret-toolCLI from thelibsecret-toolspackage. Wrangler will print a
+   per-distro install hint ifsecret-toolis not available.
+ * WindowsusesCredential Manager↗︎
+   [https://support.microsoft.com/en-us/windows/accessing-credential-manager-1b5c916a-6a16-889f-8581-fc16e8165ac0]via@napi-rs/keyring↗︎
+   [https://www.npmjs.com/package/@napi-rs/keyring], which Wrangler installs
+   lazily the first time you opt in (≈1.9 MB one-time download). In
+   non-interactive environments such as CI, install the binding ahead of time
+   withnpm install -g @napi-rs/keyring@<version>or stay on the default plaintext
+   path.
+
+If a plaintext credentials file exists when you first opt in, Wrangler reads it,
+encrypts the contents into the new.encfile, and deletes the plaintext file.
+
+The choice is persisted across Wrangler invocations. To verify where credentials
+are currently stored, runwrangler whoami:
+
+npx wrangler whoami
+
+👋 You are logged in with an OAuth Token, associated with the email user@example.com.🔐 Credentials are stored in: Encrypted file (~/.config/.wrangler/config/default.enc) with key in macOS Keychain (service=wrangler, account=default)
+
+OPTING OUT
+
+./wrangler-general.txt
+
+To opt back out, pass--no-use-keyring:
+
+npx wrangler login --no-use-keyring
+
+Opt-outdeletesthe encrypted file and the keychain entry. Wrangler intentionally
+does not decrypt the existing credentials onto disk — writing plaintext during
+opt-out would defeat the at-rest protection you just chose to disable. The
+subsequent login flow writes fresh credentials into the plaintext TOML file.
+
+PER-PROCESS OVERRIDE
+
+./wrangler-general.txt
+
+The environment variableCLOUDFLARE_AUTH_USE_KEYRINGoverrides the persistent
+preference for a single invocation:
+
+# Force the keychain backend for this command onlyCLOUDFLARE_AUTH_USE_KEYRING=true npx wrangler deploy# Force the plaintext file backend for this command onlyCLOUDFLARE_AUTH_USE_KEYRING=false npx wrangler deploy
+
+When the environment variable is set totrueand the keychain backend is
+unavailable (for example,secret-toolis missing on Linux), Wrangler exits with an
+error rather than silently falling back to the plaintext file. With only the
+persistent preference set, Wrangler falls back to the plaintext file and prints
+a one-time warning so a broken keychain never locks you out.
+
+COMPATIBILITY
+
+./wrangler-general.txt
+
+The--use-keyringopt-in does not change how API tokens are
+resolved:CLOUDFLARE_API_TOKENandCLOUDFLARE_API_KEY/CLOUDFLARE_EMAILcontinue to
+take priority over any stored OAuth credentials, and theRunning Wrangler in
+CI/CD [./wrangler-ci-cd.txt]guidance still applies for non-interactive
+environments.
+
+--------------------------------------------------------------------------------
+
+
+LOGOUT
+
+./wrangler-general.txt
+
+Remove Wrangler's authorization for accessing your account. This command will
+invalidate your current OAuth token and delete the stored credentials.
+Whenkeychain storage [./wrangler-general.txt]is active, both the encrypted
+credentials file and the keychain entry are removed.
+
+wrangler logout
+
+The following global flags work on every command:
+
+ * --helpboolean
+   * Show help.
+ * --configstring(not supported by Pages)
+   * Path to yourWrangler configuration file [./wrangler-configuration-8.txt].
+ * --cwdstring
+   * Run as if Wrangler was started in the specified directory instead of the
+     current working directory.
+
+If you are usingCLOUDFLARE_API_TOKENinstead of OAuth, and you can logout by
+deleting your API token in the Cloudflare dashboard:
+
+ 1. In the Cloudflare dashboard, go to theAccount API tokenspage.
+    
+    Go toAccount API tokens ↗
+    [https://dash.cloudflare.com/?to=/:account/api-tokens]
+
+ 2. Select the three-dot menu on your Wrangler token.
+
+ 3. SelectDelete.
+
+--------------------------------------------------------------------------------
+
+
+AUTH
+
+./wrangler-general.txt
+
+Manage authentication, including namedauthentication profiles
+[./wrangler-profiles.txt]for working across multiple accounts.
+
+
+AUTH TOKEN
+
+./wrangler-general.txt
+
+Retrieve your current authentication token or credentials for use with other
+tools and scripts.
+
+wrangler auth token [OPTIONS]
+
+ * --jsonbooleanoptional
+   * Return output as JSON with token type information. This also enables
+     retrieving API key/email credentials.
+
+The command returns whichever authentication method is currently configured, in
+the following order of precedence:
+
+ * API token fromCLOUDFLARE_API_TOKENenvironment variable
+ * API key/email fromCLOUDFLARE_API_KEYandCLOUDFLARE_EMAILenvironment variables
+   (requires--jsonflag, since this method uses two values instead of a single
+   token)
+ * OAuth token fromwrangler login(automatically refreshed if expired)
+
+When using--json, the output includes the token type:
+
+// API token{ "type": "api_token", "token": "..." }// OAuth token{ "type": "oauth", "token": "..." }// API key/email (only available with --json){ "type": "api_key", "key": "...", "email": "..." }
+
+An error is returned if no authentication method is available, or if API
+key/email is configured without--json.
+
+The following global flags work on every command:
+
+ * --helpboolean
+   * Show help.
+ * --configstring(not supported by Pages)
+   * Path to yourWrangler configuration file [./wrangler-configuration-8.txt].
+ * --cwdstring
+   * Run as if Wrangler was started in the specified directory instead of the
+     current working directory.
+
+
+AUTH CREATE
+
+
+Experimental
+
+Create or re-authenticate a named auth profile
+
+npmyarnpnpm
+
+npx wrangler auth create <NAME>
+
+yarn wrangler auth create <NAME>
+
+pnpm wrangler auth create <NAME>
+
+ * <NAME>stringrequired
+   
+   Name for the auth profile
+
+ * --browserbooleandefault: true
+   
+   Automatically open the OAuth link in a browser
+
+ * --scopesstring
+   
+   Pick the set of applicable OAuth scopes when logging in
+
+ * --callback-hoststringdefault: localhost
+   
+   Use the ip or host address for the temporary login callback server.
+
+ * --callback-portnumberdefault: 8976
+   
+   Use the port for the temporary login callback server.
+
+Global flags
+
+ * --vbooleanalias: --version
+   
+   Show version number
+
+ * --cwdstring
+   
+   Run as if Wrangler was started in the specified directory instead of the
+   current working directory
+
+ * --configstringalias: --c
+   
+   Path to Wrangler configuration file
+
+ * --envstringalias: --e
+   
+   Environment to use for operations, and for selecting .env and .dev.vars files
+
+ * --env-filestring
+   
+   Path to an .env file to load - can be specified multiple times - values from
+   earlier files are overridden by values in later files
+
+ * --install-skillsbooleandefault: false
+   
+   Install Cloudflare skills for detected AI coding agents before running the
+   command
+
+ * --profilestring
+   
+   Use a specific auth profile
+
+
+AUTH ACTIVATE
+
+
+Experimental
+
+Bind a named auth profile to a directory
+
+npmyarnpnpm
+
+npx wrangler auth activate <NAME> [DIR]
+
+yarn wrangler auth activate <NAME> [DIR]
+
+pnpm wrangler auth activate <NAME> [DIR]
+
+ * <NAME>stringrequired
+   
+   Name of the auth profile to activate
+
+ * [DIR]string
+   
+   Directory to bind the profile to (defaults to current directory)
+
+Global flags
+
+ * --vbooleanalias: --version
+   
+   Show version number
+
+ * --cwdstring
+   
+   Run as if Wrangler was started in the specified directory instead of the
+   current working directory
+
+ * --configstringalias: --c
+   
+   Path to Wrangler configuration file
+
+ * --envstringalias: --e
+   
+   Environment to use for operations, and for selecting .env and .dev.vars files
+
+ * --env-filestring
+   
+   Path to an .env file to load - can be specified multiple times - values from
+   earlier files are overridden by values in later files
+
+ * --install-skillsbooleandefault: false
+   
+   Install Cloudflare skills for detected AI coding agents before running the
+   command
+
+ * --profilestring
+   
+   Use a specific auth profile
+
+
+AUTH DEACTIVATE
+
+
+Experimental
+
+Remove the auth profile binding from a directory
+
+npmyarnpnpm
+
+npx wrangler auth deactivate [DIR]
+
+yarn wrangler auth deactivate [DIR]
+
+pnpm wrangler auth deactivate [DIR]
+
+ * [DIR]string
+   
+   Directory to unbind (defaults to current directory). Must be the exact
+   directory the profile was bound to.
+
+Global flags
+
+ * --vbooleanalias: --version
+   
+   Show version number
+
+ * --cwdstring
+   
+   Run as if Wrangler was started in the specified directory instead of the
+   current working directory
+
+ * --configstringalias: --c
+   
+   Path to Wrangler configuration file
+
+ * --envstringalias: --e
+   
+   Environment to use for operations, and for selecting .env and .dev.vars files
+
+ * --env-filestring
+   
+   Path to an .env file to load - can be specified multiple times - values from
+   earlier files are overridden by values in later files
+
+ * --install-skillsbooleandefault: false
+   
+   Install Cloudflare skills for detected AI coding agents before running the
+   command
+
+ * --profilestring
+   
+   Use a specific auth profile
+
+
+AUTH LIST
+
+
+Experimental
+
+List all auth profiles
+
+npmyarnpnpm
+
+npx wrangler auth list
+
+yarn wrangler auth list
+
+pnpm wrangler auth list
+
+Global flags
+
+ * --vbooleanalias: --version
+   
+   Show version number
+
+ * --cwdstring
+   
+   Run as if Wrangler was started in the specified directory instead of the
+   current working directory
+
+ * --configstringalias: --c
+   
+   Path to Wrangler configuration file
+
+ * --envstringalias: --e
+   
+   Environment to use for operations, and for selecting .env and .dev.vars files
+
+ * --env-filestring
+   
+   Path to an .env file to load - can be specified multiple times - values from
+   earlier files are overridden by values in later files
+
+ * --install-skillsbooleandefault: false
+   
+   Install Cloudflare skills for detected AI coding agents before running the
+   command
+
+ * --profilestring
+   
+   Use a specific auth profile
+
+
+AUTH DELETE
+
+
+Experimental
+
+Delete a named auth profile
+
+npmyarnpnpm
+
+npx wrangler auth delete <NAME>
+
+yarn wrangler auth delete <NAME>
+
+pnpm wrangler auth delete <NAME>
+
+ * <NAME>stringrequired
+   
+   Name of the auth profile to delete
+
+Global flags
+
+ * --vbooleanalias: --version
+   
+   Show version number
+
+ * --cwdstring
+   
+   Run as if Wrangler was started in the specified directory instead of the
+   current working directory
+
+ * --configstringalias: --c
+   
+   Path to Wrangler configuration file
+
+ * --envstringalias: --e
+   
+   Environment to use for operations, and for selecting .env and .dev.vars files
+
+ * --env-filestring
+   
+   Path to an .env file to load - can be specified multiple times - values from
+   earlier files are overridden by values in later files
+
+ * --install-skillsbooleandefault: false
+   
+   Install Cloudflare skills for detected AI coding agents before running the
+   command
+
+ * --profilestring
+   
+   Use a specific auth profile
+
+--------------------------------------------------------------------------------
+
+
+WHOAMI
+
+🕵️ Retrieve your user information
+
+npmyarnpnpm
+
+npx wrangler whoami
+
+yarn wrangler whoami
+
+pnpm wrangler whoami
+
+ * --accountstring
+   
+   Show membership information for the given account (id or name).
+
+ * --jsonbooleandefault: false
+   
+   Return user information as JSON. Exits with a non-zero status if not
+   authenticated.
+
+Global flags
+
+ * --vbooleanalias: --version
+   
+   Show version number
+
+ * --cwdstring
+   
+   Run as if Wrangler was started in the specified directory instead of the
+   current working directory
+
+ * --configstringalias: --c
+   
+   Path to Wrangler configuration file
+
+ * --envstringalias: --e
+   
+   Environment to use for operations, and for selecting .env and .dev.vars files
+
+ * --env-filestring
+   
+   Path to an .env file to load - can be specified multiple times - values from
+   earlier files are overridden by values in later files
+
+ * --install-skillsbooleandefault: false
+   
+   Install Cloudflare skills for detected AI coding agents before running the
+   command
+
+ * --profilestring
+   
+   Use a specific auth profile
+
+--------------------------------------------------------------------------------
+
+
+TELEMETRY
+
+./wrangler-general.txt
+
+Cloudflare collects anonymous usage data to improve Wrangler. You can learn more
+about this in ourdata policy↗︎
+[https://github.com/cloudflare/workers-sdk/tree/main/packages/wrangler/telemetry.md].
+
+You can manage sharing of usage data at any time using these commands.
+
+
+DISABLE
+
+./wrangler-general.txt
+
+Disable telemetry collection for Wrangler.
+
+wrangler telemetry disable
+
+
+ENABLE
+
+./wrangler-general.txt
+
+Enable telemetry collection for Wrangler.
+
+wrangler telemetry enable
+
+
+STATUS
+
+./wrangler-general.txt
+
+Check whether telemetry collection is currently enabled. The return result is
+specific to the directory where you have run the command.
+
+This will resolve the global status set bywrangler telemetry disable / enable,
+the environment variableWRANGLER_SEND_METRICS
+[./wrangler-system-environment-variables.txt], and thesend_metrics
+[./wrangler-configuration-8.txt]key in theWrangler configuration file
+[./wrangler-configuration-8.txt].
+
+wrangler telemetry status
+
+The following global flags work on every command:
+
+ * --helpboolean
+   * Show help.
+ * --configstring(not supported by Pages)
+   * Path to yourWrangler configuration file [./wrangler-configuration-8.txt].
+ * --cwdstring
+   * Run as if Wrangler was started in the specified directory instead of the
+     current working directory.
+
+--------------------------------------------------------------------------------
+
+
+COMPLETE
+
+./wrangler-general.txt
+
+Generate shell completion scripts for Wrangler commands. Shell completions allow
+you to autocomplete commands, subcommands, and flags by pressing Tab as you
+type.
+
+wrangler complete <SHELL>
+
+ * SHELLstringrequired
+   * The shell to generate completions for. Supported
+     values:bash,zsh,fish,powershell.
+
+
+SETUP
+
+./wrangler-general.txt
+
+Generate and add the completion script to your shell configuration file:
+
+wrangler complete bash >> ~/.bashrc
+
+Then restart your terminal or runsource ~/.bashrc.
+
+wrangler complete zsh >> ~/.zshrc
+
+Then restart your terminal or runsource ~/.zshrc.
+
+wrangler complete fish >> ~/.config/fish/config.fish
+
+Then restart your terminal or runsource ~/.config/fish/config.fish.
+
+wrangler complete powershell >> $PROFILE
+
+Then restart PowerShell or run. $PROFILE.
+
+
+USAGE
+
+./wrangler-general.txt
+
+After setup, press Tab to autocomplete commands, subcommands, and flags:
+
+wrangler d<TAB>          # completes to 'deploy', 'dev', 'd1', etc.wrangler kv <TAB>        # shows subcommands: namespace, key, bulk
+
+The following global flags work on every command:
+
+ * --helpboolean
+   * Show help.
+ * --configstring(not supported by Pages)
+   * Path to yourWrangler configuration file [./wrangler-configuration-8.txt].
+ * --cwdstring
+   * Run as if Wrangler was started in the specified directory instead of the
+     current working directory.
+
+PreviousWorkers [./wrangler-workers-3.txt]NextArtifacts
+[./wrangler-artifacts.txt]
+
+Was this helpful?
+
+YesNo
+Edit page
+[https://github.com/cloudflare/cloudflare-docs/edit/production/src/content/docs/workers/wrangler/commands/general.mdx]Report
+issue [https://github.com/cloudflare/cloudflare-docs/issues/new/choose]

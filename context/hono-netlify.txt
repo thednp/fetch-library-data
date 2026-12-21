@@ -1,0 +1,75 @@
+NETLIFY ./hono-netlify.txt
+
+Netlify provides static site hosting and serverless backend services.Edge
+Functions [https://docs.netlify.com/edge-functions/overview/]enables us to make
+the web pages dynamic.
+
+Edge Functions support writing in Deno and TypeScript, and deployment is made
+easy through theNetlify CLI [https://docs.netlify.com/cli/get-started/]. With
+Hono, you can create the application for Netlify Edge Functions.
+
+
+1. SETUP ./hono-netlify.txt
+
+A starter for Netlify is available. Start your project with "create-hono"
+command. Selectnetlifytemplate for this example.
+
+npmyarnpnpmbundeno
+sh
+
+npm create hono@latest my-app
+
+sh
+
+yarn create hono my-app
+
+sh
+
+pnpm create hono my-app
+
+sh
+
+bun create hono@latest my-app
+
+sh
+
+deno init --npm hono my-app
+
+Move intomy-app.
+
+
+2. HELLO WORLD ./hono-netlify.txt
+
+Editnetlify/edge-functions/index.ts:
+
+ts
+
+import { Hono } from 'jsr:@hono/hono'import { handle } from 'jsr:@hono/netlify'const app = new Hono()app.get('/', (c) => {  return c.text('Hello Hono!')})export default handle(app)
+
+
+3. RUN ./hono-netlify.txt
+
+Run the development server with Netlify CLI. Then, accesshttp://localhost:8888in
+your Web browser.
+
+sh
+
+netlify dev
+
+
+4. DEPLOY ./hono-netlify.txt
+
+You can deploy with anetlify deploycommand.
+
+sh
+
+netlify deploy --prod
+
+
+CONTEXT ./hono-netlify.txt
+
+You can access the Netlify'sContextthroughc.env:
+
+ts
+
+import { Hono } from 'jsr:@hono/hono'import { handle } from 'jsr:@hono/netlify'// Import the type definitionimport type { Context } from 'https://edge.netlify.com/'export type Env = {  Bindings: {    context: Context  }}const app = new Hono<Env>()app.get('/country', (c) =>  c.json({    'You are in': c.env.context.geo.country?.name,  }))export default handle(app)

@@ -1,0 +1,1802 @@
+Was this page helpful?
+
+
+ * Get Started
+   * TS for the New Programmer [./typescript-typescript-from-scratch.txt]
+   * TypeScript for JS Programmers [./typescript-typescript-in-5-minutes.txt]
+   * TS for Java/C# Programmers [./typescript-typescript-in-5-minutes-oop.txt]
+   * TS for Functional Programmers
+     [./typescript-typescript-in-5-minutes-func.txt]
+   * TypeScript Tooling in 5 minutes
+     [./typescript-typescript-tooling-in-5-minutes.txt]
+ * Handbook
+   * The TypeScript Handbook [./typescript-intro.txt]
+   * The Basics [./typescript-basic-types.txt]
+   * Everyday Types [./typescript-everyday-types.txt]
+   * Narrowing [./typescript-narrowing.txt]
+   * More on Functions [./typescript-functions.txt]
+   * Object Types [./typescript-objects.txt]
+   * Type Manipulation
+     * Creating Types from Types [./typescript-types-from-types.txt]
+     * Generics [./typescript-generics.txt]
+     * Keyof Type Operator [./typescript-keyof-types.txt]
+     * Typeof Type Operator [./typescript-typeof-types.txt]
+     * Indexed Access Types [./typescript-indexed-access-types.txt]
+     * Conditional Types [./typescript-conditional-types.txt]
+     * Mapped Types [./typescript-mapped-types.txt]
+     * Template Literal Types [./typescript-template-literal-types.txt]
+   * Classes [./typescript-classes.txt]
+   * Modules [./typescript-modules.txt]
+ * Reference
+   * Utility Types [./typescript-utility-types.txt]
+   * Cheat Sheets [./typescript-cheatsheets.txt]
+   * Decorators [./typescript-decorators.txt]
+   * Declaration Merging [./typescript-declaration-merging.txt]
+   * Enums [./typescript-enums.txt]
+   * Iterators and Generators [./typescript-iterators-and-generators.txt]
+   * JSX [./typescript-jsx.txt]
+   * Mixins [./typescript-mixins.txt]
+   * Namespaces [./typescript-namespaces.txt]
+   * Namespaces and Modules [./typescript-namespaces-and-modules.txt]
+   * Symbols [./typescript-symbols.txt]
+   * Triple-Slash Directives [./typescript-triple-slash-directives.txt]
+   * Type Compatibility [./typescript-type-compatibility.txt]
+   * Type Inference [./typescript-type-inference.txt]
+   * Variable Declaration [./typescript-variable-declarations.txt]
+ * Modules Reference
+   * Introduction [./typescript-introduction.txt]
+   * Theory [./typescript-theory.txt]
+   * Guides
+     * Choosing Compiler Options [./typescript-choosing-compiler-options.txt]
+   * Reference [./typescript-reference.txt]
+   * Appendices
+     * ESM/CJS Interoperability [./typescript-esm-cjs-interop.txt]
+ * Tutorials
+   * ASP.NET Core [./typescript-asp-net-core.txt]
+   * Gulp [./typescript-gulp.txt]
+   * DOM Manipulation [./typescript-dom-manipulation.txt]
+   * Migrating from JavaScript [./typescript-migrating-from-javascript.txt]
+   * Using Babel with TypeScript [./typescript-babel-with-typescript.txt]
+ * What's New
+   * TypeScript 6.0
+     [https://www.typescriptlang.org/docs/handbook/release-notes/typescript-6-0.html]
+   * TypeScript 5.9
+     [https://www.typescriptlang.org/docs/handbook/release-notes/typescript-5-9.html]
+   * TypeScript 5.8
+     [https://www.typescriptlang.org/docs/handbook/release-notes/typescript-5-8.html]
+   * TypeScript 5.7
+     [https://www.typescriptlang.org/docs/handbook/release-notes/typescript-5-7.html]
+   * TypeScript 5.6
+     [https://www.typescriptlang.org/docs/handbook/release-notes/typescript-5-6.html]
+   * TypeScript 5.5
+     [https://www.typescriptlang.org/docs/handbook/release-notes/typescript-5-5.html]
+   * TypeScript 5.4
+     [https://www.typescriptlang.org/docs/handbook/release-notes/typescript-5-4.html]
+   * TypeScript 5.3
+     [https://www.typescriptlang.org/docs/handbook/release-notes/typescript-5-3.html]
+   * TypeScript 5.2
+     [https://www.typescriptlang.org/docs/handbook/release-notes/typescript-5-2.html]
+   * TypeScript 5.1
+     [https://www.typescriptlang.org/docs/handbook/release-notes/typescript-5-1.html]
+   * TypeScript 5.0
+     [https://www.typescriptlang.org/docs/handbook/release-notes/typescript-5-0.html]
+   * TypeScript 4.9
+     [https://www.typescriptlang.org/docs/handbook/release-notes/typescript-4-9.html]
+   * TypeScript 4.8
+     [https://www.typescriptlang.org/docs/handbook/release-notes/typescript-4-8.html]
+   * TypeScript 4.7
+     [https://www.typescriptlang.org/docs/handbook/release-notes/typescript-4-7.html]
+   * TypeScript 4.6
+     [https://www.typescriptlang.org/docs/handbook/release-notes/typescript-4-6.html]
+   * TypeScript 4.5
+     [https://www.typescriptlang.org/docs/handbook/release-notes/typescript-4-5.html]
+   * TypeScript 4.4
+     [https://www.typescriptlang.org/docs/handbook/release-notes/typescript-4-4.html]
+   * TypeScript 4.3
+     [https://www.typescriptlang.org/docs/handbook/release-notes/typescript-4-3.html]
+   * TypeScript 4.2
+     [https://www.typescriptlang.org/docs/handbook/release-notes/typescript-4-2.html]
+   * TypeScript 4.1
+     [https://www.typescriptlang.org/docs/handbook/release-notes/typescript-4-1.html]
+   * TypeScript 4.0
+     [https://www.typescriptlang.org/docs/handbook/release-notes/typescript-4-0.html]
+   * TypeScript 3.9
+     [https://www.typescriptlang.org/docs/handbook/release-notes/typescript-3-9.html]
+   * TypeScript 3.8
+     [https://www.typescriptlang.org/docs/handbook/release-notes/typescript-3-8.html]
+   * TypeScript 3.7
+     [https://www.typescriptlang.org/docs/handbook/release-notes/typescript-3-7.html]
+   * TypeScript 3.6
+     [https://www.typescriptlang.org/docs/handbook/release-notes/typescript-3-6.html]
+   * TypeScript 3.5
+     [https://www.typescriptlang.org/docs/handbook/release-notes/typescript-3-5.html]
+   * TypeScript 3.4
+     [https://www.typescriptlang.org/docs/handbook/release-notes/typescript-3-4.html]
+   * TypeScript 3.3
+     [https://www.typescriptlang.org/docs/handbook/release-notes/typescript-3-3.html]
+   * TypeScript 3.2
+     [https://www.typescriptlang.org/docs/handbook/release-notes/typescript-3-2.html]
+   * TypeScript 3.1
+     [https://www.typescriptlang.org/docs/handbook/release-notes/typescript-3-1.html]
+   * TypeScript 3.0
+     [https://www.typescriptlang.org/docs/handbook/release-notes/typescript-3-0.html]
+   * TypeScript 2.9
+     [https://www.typescriptlang.org/docs/handbook/release-notes/typescript-2-9.html]
+   * TypeScript 2.8
+     [https://www.typescriptlang.org/docs/handbook/release-notes/typescript-2-8.html]
+   * TypeScript 2.7
+     [https://www.typescriptlang.org/docs/handbook/release-notes/typescript-2-7.html]
+   * TypeScript 2.6
+     [https://www.typescriptlang.org/docs/handbook/release-notes/typescript-2-6.html]
+   * TypeScript 2.5
+     [https://www.typescriptlang.org/docs/handbook/release-notes/typescript-2-5.html]
+   * TypeScript 2.4
+     [https://www.typescriptlang.org/docs/handbook/release-notes/typescript-2-4.html]
+   * TypeScript 2.3
+     [https://www.typescriptlang.org/docs/handbook/release-notes/typescript-2-3.html]
+   * TypeScript 2.2
+     [https://www.typescriptlang.org/docs/handbook/release-notes/typescript-2-2.html]
+   * TypeScript 2.1
+     [https://www.typescriptlang.org/docs/handbook/release-notes/typescript-2-1.html]
+   * TypeScript 2.0
+     [https://www.typescriptlang.org/docs/handbook/release-notes/typescript-2-0.html]
+   * TypeScript 1.8
+     [https://www.typescriptlang.org/docs/handbook/release-notes/typescript-1-8.html]
+   * TypeScript 1.7
+     [https://www.typescriptlang.org/docs/handbook/release-notes/typescript-1-7.html]
+   * TypeScript 1.6
+     [https://www.typescriptlang.org/docs/handbook/release-notes/typescript-1-6.html]
+   * TypeScript 1.5
+     [https://www.typescriptlang.org/docs/handbook/release-notes/typescript-1-5.html]
+   * TypeScript 1.4
+     [https://www.typescriptlang.org/docs/handbook/release-notes/typescript-1-4.html]
+   * TypeScript 1.3
+     [https://www.typescriptlang.org/docs/handbook/release-notes/typescript-1-3.html]
+   * TypeScript 1.1
+     [https://www.typescriptlang.org/docs/handbook/release-notes/typescript-1-1.html]
+ * Declaration Files
+   * Introduction [./typescript-introduction-2.txt]
+   * Declaration Reference [./typescript-by-example.txt]
+   * Library Structures [./typescript-library-structures.txt]
+   * .d.ts Templates
+     * Modules .d.ts [./typescript-module-d-ts.txt]
+     * Module: Plugin [./typescript-module-plugin-d-ts.txt]
+     * Module: Class [./typescript-module-class-d-ts.txt]
+     * Module: Function [./typescript-module-function-d-ts.txt]
+     * Global .d.ts [./typescript-global-d-ts.txt]
+     * Global: Modifying Module [./typescript-global-modifying-module-d-ts.txt]
+   * Do's and Don'ts [./typescript-do-s-and-don-ts.txt]
+   * Deep Dive [./typescript-deep-dive.txt]
+   * Publishing [./typescript-publishing.txt]
+   * Consumption [./typescript-consumption.txt]
+ * JavaScript
+   * JS Projects Utilizing TypeScript [./typescript-intro-to-js-ts.txt]
+   * Type Checking JavaScript Files
+     [./typescript-type-checking-javascript-files.txt]
+   * JSDoc Reference [./typescript-jsdoc-supported-types.txt]
+   * Creating .d.ts Files from .js files [./typescript-dts-from-js.txt]
+ * Project Configuration
+   * What is a tsconfig.json [./typescript-tsconfig-json.txt]
+   * Compiler Options in MSBuild [./typescript-compiler-options-in-msbuild.txt]
+   * TSConfig Reference [./typescript-tsconfig.txt]
+   * tsc CLI Options [./typescript-compiler-options.txt]
+   * Project References [./typescript-project-references.txt]
+   * Integrating with Build Tools
+     [./typescript-integrating-with-build-tools.txt]
+   * Configuring Watch [./typescript-configuring-watch.txt]
+   * Nightly Builds [./typescript-nightly-builds.txt]
+
+
+MORE ON FUNCTIONS
+
+Functions are the basic building block of any application, whether they’re local
+functions, imported from another module, or methods on a class. They’re also
+values, and just like other values, TypeScript has many ways to describe how
+functions can be called. Let’s learn about how to write types that describe
+functions.
+
+
+./typescript-functions.txtFUNCTION TYPE EXPRESSIONS
+
+The simplest way to describe a function is with afunction type expression. These
+types are syntactically similar to arrow functions:
+
+
+            
+ts
+            
+
+                
+functiongreeter(fn: (a: string) =>void) {
+                
+fn("Hello, World");
+                
+}
+                
+ 
+                
+functionprintToConsole(s: string) {
+                
+console.log(s);
+                
+}
+                
+ 
+                
+greeter(printToConsole);
+Try./typescript-play.txt
+          
+
+The syntax(a: string) => voidmeans “a function with one parameter, nameda, of
+typestring, that doesn’t have a return value”. Just like with function
+declarations, if a parameter type isn’t specified, it’s implicitlyany.
+
+> Note that the parameter name isrequired. The function type(string) =>
+> voidmeans “a function with a parameter namedstringof typeany“!
+
+Of course, we can use a type alias to name a function type:
+
+
+            
+ts
+            
+
+                
+typeGreetFunction = (a: string) =>void;
+                
+functiongreeter(fn: GreetFunction) {
+                
+// ...
+                
+}
+Try./typescript-play.txt
+          
+
+
+./typescript-functions.txtCALL SIGNATURES
+
+In JavaScript, functions can have properties in addition to being callable.
+However, the function type expression syntax doesn’t allow for declaring
+properties. If we want to describe something callable with properties, we can
+write acall signaturein an object type:
+
+
+            
+ts
+            
+
+                
+typeDescribableFunction = {
+                
+description: string;
+                
+  (someArg: number): boolean;
+                
+};
+                
+functiondoSomething(fn: DescribableFunction) {
+                
+console.log(fn.description + " returned " + fn(6));
+                
+}
+                
+ 
+                
+functionmyFunc(someArg: number) {
+                
+returnsomeArg > 3;
+                
+}
+                
+myFunc.description = "default description";
+                
+ 
+                
+doSomething(myFunc);
+Try./typescript-play.txt
+          
+
+Note that the syntax is slightly different compared to a function type
+expression - use:between the parameter list and the return type rather than=>.
+
+
+./typescript-functions.txtCONSTRUCT SIGNATURES
+
+JavaScript functions can also be invoked with thenewoperator. TypeScript refers
+to these asconstructorsbecause they usually create a new object. You can write
+aconstruct signatureby adding thenewkeyword in front of a call signature:
+
+
+            
+ts
+            
+
+                
+typeSomeConstructor = {
+                
+new (s: string): SomeObject;
+                
+};
+                
+functionfn(ctor: SomeConstructor) {
+                
+returnnewctor("hello");
+                
+}
+Try./typescript-play.txt
+          
+
+Some objects, like JavaScript’sDateobject, can be called with or withoutnew. You
+can combine call and construct signatures in the same type arbitrarily:
+
+
+            
+ts
+            
+
+                
+interfaceCallOrConstruct {
+                
+  (n?: number): string;
+                
+new (s: string): Date;
+                
+}
+                
+ 
+                
+functionfn(ctor: CallOrConstruct) {
+                
+// Passing an argument of type `number` to `ctor` matches it against
+                
+// the first definition in the `CallOrConstruct` interface.
+                
+console.log(ctor(10));
+                
+
+                    
+
+
+(parameter) ctor: CallOrConstruct
+(n?: number) => string
+
+
+                
+ 
+                
+// Similarly, passing an argument of type `string` to `ctor` matches it
+                
+// against the second definition in the `CallOrConstruct` interface.
+                
+console.log(newctor("10"));
+                
+
+                    
+
+
+(parameter) ctor: CallOrConstruct
+new (s: string) => Date
+
+
+                
+}
+                
+ 
+                
+fn(Date);
+Try./typescript-play.txt
+          
+
+
+./typescript-functions.txtGENERIC FUNCTIONS
+
+It’s common to write a function where the types of the input relate to the type
+of the output, or where the types of two inputs are related in some way. Let’s
+consider for a moment a function that returns the first element of an array:
+
+
+            
+ts
+            
+
+                
+functionfirstElement(arr: any[]) {
+                
+returnarr[0];
+                
+}
+Try./typescript-play.txt
+          
+
+This function does its job, but unfortunately has the return typeany. It’d be
+better if the function returned the type of the array element.
+
+In TypeScript,genericsare used when we want to describe a correspondence between
+two values. We do this by declaring atype parameterin the function signature:
+
+
+            
+ts
+            
+
+                
+functionfirstElement<Type>(arr: Type[]): Type | undefined {
+                
+returnarr[0];
+                
+}
+Try./typescript-play.txt
+          
+
+By adding a type parameterTypeto this function and using it in two places, we’ve
+created a link between the input of the function (the array) and the output (the
+return value). Now when we call it, a more specific type comes out:
+
+
+            
+ts
+            
+
+                
+// s is of type 'string'
+                
+consts = firstElement(["a", "b", "c"]);
+                
+// n is of type 'number'
+                
+constn = firstElement([1, 2, 3]);
+                
+// u is of type undefined
+                
+constu = firstElement([]);
+Try./typescript-play.txt
+          
+
+
+./typescript-functions.txtINFERENCE
+
+Note that we didn’t have to specifyTypein this sample. The type wasinferred-
+chosen automatically - by TypeScript.
+
+We can use multiple type parameters as well. For example, a standalone version
+ofmapwould look like this:
+
+
+            
+ts
+            
+
+                
+functionmap<Input, Output>(arr: Input[], func: (arg: Input) =>Output): Output[] {
+                
+returnarr.map(func);
+                
+}
+                
+ 
+                
+// Parameter 'n' is of type 'string'
+                
+// 'parsed' is of type 'number[]'
+                
+constparsed = map(["1", "2", "3"], (n) =>parseInt(n));
+Try./typescript-play.txt
+          
+
+Note that in this example, TypeScript could infer both the type of theInputtype
+parameter (from the givenstringarray), as well as theOutputtype parameter based
+on the return value of the function expression (number).
+
+
+./typescript-functions.txtCONSTRAINTS
+
+We’ve written some generic functions that can work onanykind of value. Sometimes
+we want to relate two values, but can only operate on a certain subset of
+values. In this case, we can use aconstraintto limit the kinds of types that a
+type parameter can accept.
+
+Let’s write a function that returns the longer of two values. To do this, we
+need alengthproperty that’s a number. Weconstrainthe type parameter to that type
+by writing anextendsclause:
+
+
+            
+ts
+            
+
+                
+functionlongest<Typeextends { length: number }>(a: Type, b: Type) {
+                
+if (a.length >= b.length) {
+                
+returna;
+                
+  } else {
+                
+returnb;
+                
+  }
+                
+}
+                
+ 
+                
+// longerArray is of type 'number[]'
+                
+constlongerArray = longest([1, 2], [1, 2, 3]);
+                
+// longerString is of type 'alice' | 'bob'
+                
+constlongerString = longest("alice", "bob");
+                
+// Error! Numbers don't have a 'length' property
+                
+constnotOK = longest(10, 100);
+Argument of type 'number' is not assignable to parameter of type '{ length: number; }'.2345Argument of type 'number' is not assignable to parameter of type '{ length: number; }'.
+Try./typescript-play.txt
+          
+
+There are a few interesting things to note in this example. We allowed
+TypeScript toinferthe return type oflongest. Return type inference also works on
+generic functions.
+
+Because we constrainedTypeto{ length: number }, we were allowed to access
+the.lengthproperty of theaandbparameters. Without the type constraint, we
+wouldn’t be able to access those properties because the values might have been
+some other type without a length property.
+
+The types oflongerArrayandlongerStringwere inferred based on the arguments.
+Remember, generics are all about relating two or more values with the same type!
+
+Finally, just as we’d like, the call tolongest(10, 100)is rejected because
+thenumbertype doesn’t have a.lengthproperty.
+
+
+./typescript-functions.txtWORKING WITH CONSTRAINED VALUES
+
+Here’s a common error when working with generic constraints:
+
+
+            
+ts
+            
+
+                
+functionminimumLength<Typeextends { length: number }>(
+                
+obj: Type,
+                
+minimum: number
+                
+): Type {
+                
+if (obj.length >= minimum) {
+                
+returnobj;
+                
+  } else {
+                
+return { length:minimum };
+Type '{ length: number; }' is not assignable to type 'Type'.
+  '{ length: number; }' is assignable to the constraint of type 'Type', but 'Type' could be instantiated with a different subtype of constraint '{ length: number; }'.2322Type '{ length: number; }' is not assignable to type 'Type'.
+  '{ length: number; }' is assignable to the constraint of type 'Type', but 'Type' could be instantiated with a different subtype of constraint '{ length: number; }'.
+                
+  }
+                
+}
+Try./typescript-play.txt
+          
+
+It might look like this function is OK -Typeis constrained to{ length: number },
+and the function either returnsTypeor a value matching that constraint. The
+problem is that the function promises to return thesamekind of object as was
+passed in, not justsomeobject matching the constraint. If this code were legal,
+you could write code that definitely wouldn’t work:
+
+
+            
+ts
+            
+
+                
+// 'arr' gets value { length: 6 }
+                
+constarr = minimumLength([1, 2, 3], 6);
+                
+// and crashes here because arrays have
+                
+// a 'slice' method, but not the returned object!
+                
+console.log(arr.slice(0));
+Try./typescript-play.txt
+          
+
+
+./typescript-functions.txtSPECIFYING TYPE ARGUMENTS
+
+TypeScript can usually infer the intended type arguments in a generic call, but
+not always. For example, let’s say you wrote a function to combine two arrays:
+
+
+            
+ts
+            
+
+                
+functioncombine<Type>(arr1: Type[], arr2: Type[]): Type[] {
+                
+returnarr1.concat(arr2);
+                
+}
+Try./typescript-play.txt
+          
+
+Normally it would be an error to call this function with mismatched arrays:
+
+
+            
+ts
+            
+
+                
+constarr = combine([1, 2, 3], ["hello"]);
+Type 'string' is not assignable to type 'number'.2322Type 'string' is not assignable to type 'number'.
+Try./typescript-play.txt
+          
+
+If you intended to do this, however, you could manually specifyType:
+
+
+            
+ts
+            
+
+                
+constarr = combine<string | number>([1, 2, 3], ["hello"]);
+Try./typescript-play.txt
+          
+
+
+./typescript-functions.txtGUIDELINES FOR WRITING GOOD GENERIC FUNCTIONS
+
+Writing generic functions is fun, and it can be easy to get carried away with
+type parameters. Having too many type parameters or using constraints where they
+aren’t needed can make inference less successful, frustrating callers of your
+function.
+
+./typescript-functions.txtPUSH TYPE PARAMETERS DOWN
+
+Here are two ways of writing a function that appear similar:
+
+
+            
+ts
+            
+
+                
+functionfirstElement1<Type>(arr: Type[]) {
+                
+returnarr[0];
+                
+}
+                
+ 
+                
+functionfirstElement2<Typeextendsany[]>(arr: Type) {
+                
+returnarr[0];
+                
+}
+                
+ 
+                
+// a: number (good)
+                
+consta = firstElement1([1, 2, 3]);
+                
+// b: any (bad)
+                
+constb = firstElement2([1, 2, 3]);
+Try./typescript-play.txt
+          
+
+These might seem identical at first glance, butfirstElement1is a much better way
+to write this function. Its inferred return type isType, butfirstElement2’s
+inferred return type isanybecause TypeScript has to resolve thearr[0]expression
+using the constraint type, rather than “waiting” to resolve the element during a
+call.
+
+> Rule: When possible, use the type parameter itself rather than constraining it
+
+./typescript-functions.txtUSE FEWER TYPE PARAMETERS
+
+Here’s another pair of similar functions:
+
+
+            
+ts
+            
+
+                
+functionfilter1<Type>(arr: Type[], func: (arg: Type) =>boolean): Type[] {
+                
+returnarr.filter(func);
+                
+}
+                
+ 
+                
+functionfilter2<Type, Funcextends (arg: Type) =>boolean>(
+                
+arr: Type[],
+                
+func: Func
+                
+): Type[] {
+                
+returnarr.filter(func);
+                
+}
+Try./typescript-play.txt
+          
+
+We’ve created a type parameterFuncthatdoesn’t relate two values. That’s always a
+red flag, because it means callers wanting to specify type arguments have to
+manually specify an extra type argument for no reason.Funcdoesn’t do anything
+but make the function harder to read and reason about!
+
+> Rule: Always use as few type parameters as possible
+
+./typescript-functions.txtTYPE PARAMETERS SHOULD APPEAR TWICE
+
+Sometimes we forget that a function might not need to be generic:
+
+
+            
+ts
+            
+
+                
+functiongreet<Strextendsstring>(s: Str) {
+                
+console.log("Hello, " + s);
+                
+}
+                
+ 
+                
+greet("world");
+Try./typescript-play.txt
+          
+
+We could just as easily have written a simpler version:
+
+
+            
+ts
+            
+
+                
+functiongreet(s: string) {
+                
+console.log("Hello, " + s);
+                
+}
+Try./typescript-play.txt
+          
+
+Remember, type parameters are forrelating the types of multiple values. If a
+type parameter is only used once in the function signature, it’s not relating
+anything. This includes the inferred return type; for example, ifStrwas part of
+the inferred return type ofgreet, it would be relating the argument and return
+types, so would be usedtwicedespite appearing only once in the written code.
+
+> Rule: If a type parameter only appears in one location, strongly reconsider if
+> you actually need it
+
+
+./typescript-functions.txtOPTIONAL PARAMETERS
+
+Functions in JavaScript often take a variable number of arguments. For example,
+thetoFixedmethod ofnumbertakes an optional digit count:
+
+
+            
+ts
+            
+
+                
+functionf(n: number) {
+                
+console.log(n.toFixed()); // 0 arguments
+                
+console.log(n.toFixed(3)); // 1 argument
+                
+}
+Try./typescript-play.txt
+          
+
+We can model this in TypeScript by marking the parameter asoptionalwith?:
+
+
+            
+ts
+            
+
+                
+functionf(x?: number) {
+                
+// ...
+                
+}
+                
+f(); // OK
+                
+f(10); // OK
+Try./typescript-play.txt
+          
+
+Although the parameter is specified as typenumber, thexparameter will actually
+have the typenumber | undefinedbecause unspecified parameters in JavaScript get
+the valueundefined.
+
+You can also provide a parameterdefault:
+
+
+            
+ts
+            
+
+                
+functionf(x = 10) {
+                
+// ...
+                
+}
+Try./typescript-play.txt
+          
+
+Now in the body off,xwill have typenumberbecause anyundefinedargument will be
+replaced with10. Note that when a parameter is optional, callers can always
+passundefined, as this simply simulates a “missing” argument:
+
+
+            
+ts
+            
+
+                
+// All OK
+                
+f();
+                
+f(10);
+                
+f(undefined);
+Try./typescript-play.txt
+          
+
+
+./typescript-functions.txtOPTIONAL PARAMETERS IN CALLBACKS
+
+Once you’ve learned about optional parameters and function type expressions,
+it’s very easy to make the following mistakes when writing functions that invoke
+callbacks:
+
+
+            
+ts
+            
+
+                
+functionmyForEach(arr: any[], callback: (arg: any, index?: number) =>void) {
+                
+for (leti = 0; i < arr.length; i++) {
+                
+callback(arr[i], i);
+                
+  }
+                
+}
+Try./typescript-play.txt
+          
+
+What people usually intend when writingindex?as an optional parameter is that
+they want both of these calls to be legal:
+
+
+            
+ts
+            
+
+                
+myForEach([1, 2, 3], (a) =>console.log(a));
+                
+myForEach([1, 2, 3], (a, i) =>console.log(a, i));
+Try./typescript-play.txt
+          
+
+What thisactuallymeans is thatcallbackmight get invoked with one argument. In
+other words, the function definition says that the implementation might look
+like this:
+
+
+            
+ts
+            
+
+                
+functionmyForEach(arr: any[], callback: (arg: any, index?: number) =>void) {
+                
+for (leti = 0; i < arr.length; i++) {
+                
+// I don't feel like providing the index today
+                
+callback(arr[i]);
+                
+  }
+                
+}
+Try./typescript-play.txt
+          
+
+In turn, TypeScript will enforce this meaning and issue errors that aren’t
+really possible:
+
+
+            
+ts
+            
+
+                
+myForEach([1, 2, 3], (a, i) => {
+                
+console.log(i.toFixed());
+'i' is possibly 'undefined'.18048'i' is possibly 'undefined'.
+                
+});
+Try./typescript-play.txt
+          
+
+In JavaScript, if you call a function with more arguments than there are
+parameters, the extra arguments are simply ignored. TypeScript behaves the same
+way. Functions with fewer parameters (of the same types) can always take the
+place of functions with more parameters.
+
+> Rule: When writing a function type for a callback,neverwrite an optional
+> parameter unless you intend tocallthe function without passing that argument
+
+
+./typescript-functions.txtFUNCTION OVERLOADS
+
+Some JavaScript functions can be called in a variety of argument counts and
+types. For example, you might write a function to produce aDatethat takes either
+a timestamp (one argument) or a month/day/year specification (three arguments).
+
+In TypeScript, we can specify a function that can be called in different ways by
+writingoverload signatures. To do this, write some number of function signatures
+(usually two or more), followed by the body of the function:
+
+
+            
+ts
+            
+
+                
+functionmakeDate(timestamp: number): Date;
+                
+functionmakeDate(m: number, d: number, y: number): Date;
+                
+functionmakeDate(mOrTimestamp: number, d?: number, y?: number): Date {
+                
+if (d !== undefined && y !== undefined) {
+                
+returnnewDate(y, mOrTimestamp, d);
+                
+  } else {
+                
+returnnewDate(mOrTimestamp);
+                
+  }
+                
+}
+                
+constd1 = makeDate(12345678);
+                
+constd2 = makeDate(5, 5, 5);
+                
+constd3 = makeDate(1, 3);
+No overload expects 2 arguments, but overloads do exist that expect either 1 or 3 arguments.2575No overload expects 2 arguments, but overloads do exist that expect either 1 or 3 arguments.
+Try./typescript-play.txt
+          
+
+In this example, we wrote two overloads: one accepting one argument, and another
+accepting three arguments. These first two signatures are called theoverload
+signatures.
+
+Then, we wrote a function implementation with a compatible signature. Functions
+have animplementationsignature, but this signature can’t be called directly.
+Even though we wrote a function with two optional parameters after the required
+one, it can’t be called with two parameters!
+
+
+./typescript-functions.txtOVERLOAD SIGNATURES AND THE IMPLEMENTATION SIGNATURE
+
+This is a common source of confusion. Often people will write code like this and
+not understand why there is an error:
+
+
+            
+ts
+            
+
+                
+functionfn(x: string): void;
+                
+functionfn() {
+                
+// ...
+                
+}
+                
+// Expected to be able to call with zero arguments
+                
+fn();
+Expected 1 arguments, but got 0.2554Expected 1 arguments, but got 0.
+Try./typescript-play.txt
+          
+
+Again, the signature used to write the function body can’t be “seen” from the
+outside.
+
+> The signature of theimplementationis not visible from the outside. When
+> writing an overloaded function, you should always havetwoor more signatures
+> above the implementation of the function.
+
+The implementation signature must also becompatiblewith the overload signatures.
+For example, these functions have errors because the implementation signature
+doesn’t match the overloads in a correct way:
+
+
+            
+ts
+            
+
+                
+functionfn(x: boolean): void;
+                
+// Argument type isn't right
+                
+functionfn(x: string): void;
+This overload signature is not compatible with its implementation signature.2394This overload signature is not compatible with its implementation signature.
+                
+functionfn(x: boolean) {}
+Try./typescript-play.txt
+          
+
+
+            
+ts
+            
+
+                
+functionfn(x: string): string;
+                
+// Return type isn't right
+                
+functionfn(x: number): boolean;
+This overload signature is not compatible with its implementation signature.2394This overload signature is not compatible with its implementation signature.
+                
+functionfn(x: string | number) {
+                
+return"oops";
+                
+}
+Try./typescript-play.txt
+          
+
+
+./typescript-functions.txtWRITING GOOD OVERLOADS
+
+Like generics, there are a few guidelines you should follow when using function
+overloads. Following these principles will make your function easier to call,
+easier to understand, and easier to implement.
+
+Let’s consider a function that returns the length of a string or an array:
+
+
+            
+ts
+            
+
+                
+functionlen(s: string): number;
+                
+functionlen(arr: any[]): number;
+                
+functionlen(x: any) {
+                
+returnx.length;
+                
+}
+Try./typescript-play.txt
+          
+
+This function is fine; we can invoke it with strings or arrays. However, we
+can’t invoke it with a value that might be a stringoran array, because
+TypeScript can only resolve a function call to a single overload:
+
+
+            
+ts
+            
+
+                
+len(""); // OK
+                
+len([0]); // OK
+                
+len(Math.random() > 0.5 ? "hello" : [0]);
+No overload matches this call.
+  Overload 1 of 2, '(s: string): number', gave the following error.
+    Argument of type 'number[] | "hello"' is not assignable to parameter of type 'string'.
+      Type 'number[]' is not assignable to type 'string'.
+  Overload 2 of 2, '(arr: any[]): number', gave the following error.
+    Argument of type 'number[] | "hello"' is not assignable to parameter of type 'any[]'.
+      Type 'string' is not assignable to type 'any[]'.2769No overload matches this call.
+  Overload 1 of 2, '(s: string): number', gave the following error.
+    Argument of type 'number[] | "hello"' is not assignable to parameter of type 'string'.
+      Type 'number[]' is not assignable to type 'string'.
+  Overload 2 of 2, '(arr: any[]): number', gave the following error.
+    Argument of type 'number[] | "hello"' is not assignable to parameter of type 'any[]'.
+      Type 'string' is not assignable to type 'any[]'.
+Try./typescript-play.txt
+          
+
+Because both overloads have the same argument count and same return type, we can
+instead write a non-overloaded version of the function:
+
+
+            
+ts
+            
+
+                
+functionlen(x: any[] | string) {
+                
+returnx.length;
+                
+}
+Try./typescript-play.txt
+          
+
+This is much better! Callers can invoke this with either sort of value, and as
+an added bonus, we don’t have to figure out a correct implementation signature.
+
+> Always prefer parameters with union types instead of overloads when possible
+
+
+./typescript-functions.txtDECLARINGTHISIN A FUNCTION
+
+TypeScript will infer what thethisshould be in a function via code flow
+analysis, for example in the following:
+
+
+            
+ts
+            
+
+                
+constuser = {
+                
+id:123,
+                
+ 
+                
+admin:false,
+                
+becomeAdmin:function () {
+                
+this.admin = true;
+                
+  },
+                
+};
+Try./typescript-play.txt
+          
+
+TypeScript understands that the functionuser.becomeAdminhas a
+correspondingthiswhich is the outer objectuser.this,heh, can be enough for a lot
+of cases, but there are a lot of cases where you need more control over what
+objectthisrepresents. The JavaScript specification states that you cannot have a
+parameter calledthis, and so TypeScript uses that syntax space to let you
+declare the type forthisin the function body.
+
+
+            
+ts
+            
+
+                
+interfaceDB {
+                
+filterUsers(filter: (this: User) =>boolean): User[];
+                
+}
+                
+ 
+                
+constdb = getDB();
+                
+constadmins = db.filterUsers(function (this: User) {
+                
+returnthis.admin;
+                
+});
+Try./typescript-play.txt
+          
+
+This pattern is common with callback-style APIs, where another object typically
+controls when your function is called. Note that you need to usefunctionand not
+arrow functions to get this behavior:
+
+
+            
+ts
+            
+
+                
+interfaceDB {
+                
+filterUsers(filter: (this: User) =>boolean): User[];
+                
+}
+                
+ 
+                
+constdb = getDB();
+                
+constadmins = db.filterUsers(() =>this.admin);
+The containing arrow function captures the global value of 'this'.Element implicitly has an 'any' type because type 'typeof globalThis' has no index signature.7041
+7017The containing arrow function captures the global value of 'this'.Element implicitly has an 'any' type because type 'typeof globalThis' has no index signature.
+Try./typescript-play.txt
+          
+
+
+./typescript-functions.txtOTHER TYPES TO KNOW ABOUT
+
+There are some additional types you’ll want to recognize that appear often when
+working with function types. Like all types, you can use them everywhere, but
+these are especially relevant in the context of functions.
+
+
+./typescript-functions.txtVOID
+
+voidrepresents the return value of functions which don’t return a value. It’s
+the inferred type any time a function doesn’t have anyreturnstatements, or
+doesn’t return any explicit value from those return statements:
+
+
+            
+ts
+            
+
+                
+// The inferred return type is void
+                
+functionnoop() {
+                
+return;
+                
+}
+Try./typescript-play.txt
+          
+
+In JavaScript, a function that doesn’t return any value will implicitly return
+the valueundefined. However,voidandundefinedare not the same thing in
+TypeScript. There are further details at the end of this chapter.
+
+> voidis not the same asundefined.
+
+
+./typescript-functions.txtOBJECT
+
+The special typeobjectrefers to any value that isn’t a primitive
+(string,number,bigint,boolean,symbol,null, orundefined). This is different from
+theempty object type{ }, and also different from the global typeObject. It’s
+very likely you will never useObject.
+
+> objectis notObject.Alwaysuseobject!
+
+Note that in JavaScript, function values are objects: They have properties,
+haveObject.prototypein their prototype chain, areinstanceof Object, you can
+callObject.keyson them, and so on. For this reason, function types are
+considered to beobjects in TypeScript.
+
+
+./typescript-functions.txtUNKNOWN
+
+Theunknowntype representsanyvalue. This is similar to theanytype, but is safer
+because it’s not legal to do anything with anunknownvalue:
+
+
+            
+ts
+            
+
+                
+functionf1(a: any) {
+                
+a.b(); // OK
+                
+}
+                
+functionf2(a: unknown) {
+                
+a.b();
+'a' is of type 'unknown'.18046'a' is of type 'unknown'.
+                
+}
+Try./typescript-play.txt
+          
+
+This is useful when describing function types because you can describe functions
+that accept any value without havinganyvalues in your function body.
+
+Conversely, you can describe a function that returns a value of unknown type:
+
+
+            
+ts
+            
+
+                
+functionsafeParse(s: string): unknown {
+                
+returnJSON.parse(s);
+                
+}
+                
+ 
+                
+// Need to be careful with 'obj'!
+                
+constobj = safeParse(someRandomString);
+Try./typescript-play.txt
+          
+
+
+./typescript-functions.txtNEVER
+
+Some functionsneverreturn a value:
+
+
+            
+ts
+            
+
+                
+functionfail(msg: string): never {
+                
+thrownewError(msg);
+                
+}
+Try./typescript-play.txt
+          
+
+Thenevertype represents values which areneverobserved. In a return type, this
+means that the function throws an exception or terminates execution of the
+program.
+
+neveralso appears when TypeScript determines there’s nothing left in a union.
+
+
+            
+ts
+            
+
+                
+functionfn(x: string | number) {
+                
+if (typeofx === "string") {
+                
+// do something
+                
+  } elseif (typeofx === "number") {
+                
+// do something else
+                
+  } else {
+                
+x; // has type 'never'!
+                
+  }
+                
+}
+Try./typescript-play.txt
+          
+
+
+./typescript-functions.txtFUNCTION
+
+The global typeFunctiondescribes properties likebind,call,apply, and others
+present on all function values in JavaScript. It also has the special property
+that values of typeFunctioncan always be called; these calls returnany:
+
+
+            
+ts
+            
+
+                
+functiondoSomething(f: Function) {
+                
+returnf(1, 2, 3);
+                
+}
+Try./typescript-play.txt
+          
+
+This is anuntyped function calland is generally best avoided because of the
+unsafeanyreturn type.
+
+If you need to accept an arbitrary function but don’t intend to call it, the
+type() => voidis generally safer.
+
+
+./typescript-functions.txtREST PARAMETERS AND ARGUMENTS
+
+> Background Reading:
+> Rest Parameters
+> [https://developer.mozilla.org/en-US/docs/Web/JavaScript/Reference/Functions/rest_parameters]
+> Spread Syntax
+> [https://developer.mozilla.org/en-US/docs/Web/JavaScript/Reference/Operators/Spread_syntax]
+
+
+./typescript-functions.txtREST PARAMETERS
+
+In addition to using optional parameters or overloads to make functions that can
+accept a variety of fixed argument counts, we can also define functions that
+take anunboundednumber of arguments usingrest parameters.
+
+A rest parameter appears after all other parameters, and uses the...syntax:
+
+
+            
+ts
+            
+
+                
+functionmultiply(n: number, ...m: number[]) {
+                
+returnm.map((x) =>n * x);
+                
+}
+                
+// 'a' gets value [10, 20, 30, 40]
+                
+consta = multiply(10, 1, 2, 3, 4);
+Try./typescript-play.txt
+          
+
+In TypeScript, the type annotation on these parameters is implicitlyany[]instead
+ofany, and any type annotation given must be of the formArray<T>orT[], or a
+tuple type (which we’ll learn about later).
+
+
+./typescript-functions.txtREST ARGUMENTS
+
+Conversely, we canprovidea variable number of arguments from an iterable object
+(for example, an array) using the spread syntax. For example, thepushmethod of
+arrays takes any number of arguments:
+
+
+            
+ts
+            
+
+                
+constarr1 = [1, 2, 3];
+                
+constarr2 = [4, 5, 6];
+                
+arr1.push(...arr2);
+Try./typescript-play.txt
+          
+
+Note that in general, TypeScript does not assume that arrays are immutable. This
+can lead to some surprising behavior:
+
+
+            
+ts
+            
+
+                
+// Inferred type is number[] -- "an array with zero or more numbers",
+                
+// not specifically two numbers
+                
+constargs = [8, 5];
+                
+constangle = Math.atan2(...args);
+A spread argument must either have a tuple type or be passed to a rest parameter.2556A spread argument must either have a tuple type or be passed to a rest parameter.
+Try./typescript-play.txt
+          
+
+The best fix for this situation depends a bit on your code, but in general
+aconstcontext is the most straightforward solution:
+
+
+            
+ts
+            
+
+                
+// Inferred as 2-length tuple
+                
+constargs = [8, 5] asconst;
+                
+// OK
+                
+constangle = Math.atan2(...args);
+Try./typescript-play.txt
+          
+
+Using rest arguments may require turning ondownlevelIteration
+[./typescript-tsconfig.txt]when targeting older runtimes.
+
+
+./typescript-functions.txtPARAMETER DESTRUCTURING
+
+> Background Reading:
+> Destructuring Assignment
+> [https://developer.mozilla.org/en-US/docs/Web/JavaScript/Reference/Operators/Destructuring_assignment]
+
+You can use parameter destructuring to conveniently unpack objects provided as
+an argument into one or more local variables in the function body. In
+JavaScript, it looks like this:
+
+
+            
+js
+            
+
+                
+functionsum({ a, b, c }) {
+                
+console.log(a + b + c);
+                
+}
+                
+sum({ a:10, b:3, c:9 });
+
+          
+
+The type annotation for the object goes after the destructuring syntax:
+
+
+            
+ts
+            
+
+                
+functionsum({ a, b, c }: { a: number; b: number; c: number }) {
+                
+console.log(a + b + c);
+                
+}
+Try./typescript-play.txt
+          
+
+This can look a bit verbose, but you can use a named type here as well:
+
+
+            
+ts
+            
+
+                
+// Same as prior example
+                
+typeABC = { a: number; b: number; c: number };
+                
+functionsum({ a, b, c }: ABC) {
+                
+console.log(a + b + c);
+                
+}
+Try./typescript-play.txt
+          
+
+
+./typescript-functions.txtASSIGNABILITY OF FUNCTIONS
+
+
+./typescript-functions.txtRETURN TYPEVOID
+
+Thevoidreturn type for functions can produce some unusual, but expected
+behavior.
+
+Contextual typing with a return type ofvoiddoesnotforce functions tonotreturn
+something. Another way to say this is a contextual function type with
+avoidreturn type (type voidFunc = () => void), when implemented, can
+returnanyother value, but it will be ignored.
+
+Thus, the following implementations of the type() => voidare valid:
+
+
+            
+ts
+            
+
+                
+typevoidFunc = () =>void;
+                
+ 
+                
+constf1: voidFunc = () => {
+                
+returntrue;
+                
+};
+                
+ 
+                
+constf2: voidFunc = () =>true;
+                
+ 
+                
+constf3: voidFunc = function () {
+                
+returntrue;
+                
+};
+Try./typescript-play.txt
+          
+
+And when the return value of one of these functions is assigned to another
+variable, it will retain the type ofvoid:
+
+
+            
+ts
+            
+
+                
+constv1 = f1();
+                
+ 
+                
+constv2 = f2();
+                
+ 
+                
+constv3 = f3();
+Try./typescript-play.txt
+          
+
+This behavior exists so that the following code is valid even
+thoughArray.prototype.pushreturns a number and theArray.prototype.forEachmethod
+expects a function with a return type ofvoid.
+
+
+            
+ts
+            
+
+                
+constsrc = [1, 2, 3];
+                
+constdst = [0];
+                
+ 
+                
+src.forEach((el) =>dst.push(el));
+Try./typescript-play.txt
+          
+
+There is one other special case to be aware of, when a literal function
+definition has avoidreturn type, that function mustnotreturn anything.
+
+
+            
+ts
+            
+
+                
+functionf2(): void {
+                
+// @ts-expect-error
+                
+returntrue;
+                
+}
+                
+ 
+                
+constf3 = function (): void {
+                
+// @ts-expect-error
+                
+returntrue;
+                
+};
+Try./typescript-play.txt
+          
+
+For more onvoidplease refer to these other documentation entries:
+
+ * FAQ - “Why are functions returning non-void assignable to function returning
+   void?”
+   [https://github.com/Microsoft/TypeScript/wiki/FAQ#why-are-functions-returning-non-void-assignable-to-function-returning-void]
+
+
+ON THIS PAGE
+
+ * Function Type Expressions [./typescript-functions.txt]
+ * Call Signatures [./typescript-functions.txt]
+ * Construct Signatures [./typescript-functions.txt]
+ * Generic Functions [./typescript-functions.txt]
+   * Inference [./typescript-functions.txt]
+   * Constraints [./typescript-functions.txt]
+   * Working with Constrained Values [./typescript-functions.txt]
+   * Specifying Type Arguments [./typescript-functions.txt]
+   * Guidelines for Writing Good Generic Functions [./typescript-functions.txt]
+ * Optional Parameters [./typescript-functions.txt]
+   * Optional Parameters in Callbacks [./typescript-functions.txt]
+ * Function Overloads [./typescript-functions.txt]
+   * Overload Signatures and the Implementation Signature
+     [./typescript-functions.txt]
+   * Writing Good Overloads [./typescript-functions.txt]
+ * Declaring this in a Function [./typescript-functions.txt]
+ * Other Types to Know About [./typescript-functions.txt]
+   * void [./typescript-functions.txt]
+   * object [./typescript-functions.txt]
+   * unknown [./typescript-functions.txt]
+   * never [./typescript-functions.txt]
+   * Function [./typescript-functions.txt]
+ * Rest Parameters and Arguments [./typescript-functions.txt]
+   * Rest Parameters [./typescript-functions.txt]
+   * Rest Arguments [./typescript-functions.txt]
+ * Parameter Destructuring [./typescript-functions.txt]
+ * Assignability of Functions [./typescript-functions.txt]
+   * Return type void [./typescript-functions.txt]
+
+
+IS THIS PAGE HELPFUL?
+
+YesNo
+Previous
+
+
+NARROWING
+
+Understand how TypeScript uses JavaScript knowledge to reduce the amount of type
+syntax in your projects.
+
+[./typescript-narrowing.txt]
+
+Next
+
+
+OBJECT TYPES
+
+How TypeScript describes the shapes of JavaScript objects.
+
+[./typescript-objects.txt]
+
+The TypeScript docs are an open source project. Help us improve these pagesby
+sending a Pull Request
+[https://github.com/microsoft/TypeScript-Website/blob/v2/packages/documentation/copy/en/handbook-v2/More
+on Functions.md]❤
+
+
+Contributors to this page:
+
+RC
+OT
+HA
+JW
+SB
+38+

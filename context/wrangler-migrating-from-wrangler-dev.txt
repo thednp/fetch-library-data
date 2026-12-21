@@ -1,0 +1,122 @@
+1. Home [./wrangler-index.txt]
+ 2. /Workers [./wrangler-workers.txt]
+ 3. / …
+    Vite plugin [./wrangler-vite-plugin.txt]
+ 4. /Reference
+ 5. /Migrating from wrangler dev
+
+
+MIGRATING FROM WRANGLER DEV
+
+Last updatedOct 12, 2026Copy as MarkdownView as Markdown [index.md]Agent setup
+[./wrangler-agent-setup.txt]
+OverviewInput and output Worker config filesCloudflare EnvironmentsRedundant
+fields in the Wrangler config fileNot applicableNot supportedReplaced by Vite
+equivalentsInferred
+
+
+In most cases, migrating fromwrangler dev [./wrangler-general.txt]is
+straightforward and you can follow the instructions inGet started
+[./wrangler-get-started-5.txt]. There are a few key differences to highlight:
+
+
+INPUT AND OUTPUT WORKER CONFIG FILES
+
+./wrangler-migrating-from-wrangler-dev.txt
+
+With the Cloudflare Vite plugin, yourWorker config file
+[./wrangler-configuration-8.txt](for example,wrangler.jsonc) is the input
+configuration and a separate output configuration is created as part of the
+build. This output file is a snapshot of your configuration at the time of the
+build and is modified to reference your build artifacts. It is the configuration
+that is used for preview and deployment. Once you have runvite build,
+runningwrangler deployorvite previewwill automatically locate this output
+configuration file.
+
+
+CLOUDFLARE ENVIRONMENTS
+
+./wrangler-migrating-from-wrangler-dev.txt
+
+With the Cloudflare Vite plugin,Cloudflare Environments
+[./wrangler-cloudflare-environments.txt]are applied at dev and build time.
+Runningwrangler deploy --env some-envis therefore not applicable and the
+environment to deploy should instead be set by runningCLOUDFLARE_ENV=some-env
+vite build.
+
+
+REDUNDANT FIELDS IN THE WRANGLER CONFIG FILE
+
+./wrangler-migrating-from-wrangler-dev.txt
+
+There are various options in theWorker config file
+[./wrangler-configuration-8.txt]that are ignored when using Vite, as they are
+either no longer applicable or are replaced by Vite equivalents. If these
+options are provided, then warnings will be printed to the console with
+suggestions for how to proceed.
+
+
+NOT APPLICABLE
+
+./wrangler-migrating-from-wrangler-dev.txt
+
+The following build-related options are handled by Vite and are not applicable
+when using the Cloudflare Vite plugin:
+
+ * tsconfig
+ * rules
+ * build
+ * no_bundle
+ * find_additional_modules
+ * base_dir
+ * preserve_file_names
+
+
+NOT SUPPORTED
+
+./wrangler-migrating-from-wrangler-dev.txt
+ * site— UseWorkers Assets [./wrangler-static-assets.txt]instead.
+
+
+REPLACED BY VITE EQUIVALENTS
+
+./wrangler-migrating-from-wrangler-dev.txt
+
+The following options have Vite equivalents that should be used instead:
+
+WRANGLER OPTION                                     VITE EQUIVALENT
+define                                              define↗︎
+                                                    [https://vite.dev/config/shared-options.html#define]
+alias                                               resolve.alias↗︎
+                                                    [https://vite.dev/config/shared-options.html#resolve-alias]
+minify                                              build.minify↗︎
+                                                    [https://vite.dev/config/build-options.html#build-minify]
+Local dev settings (ip,port,local_protocol, etc.)   Server options↗︎
+                                                    [https://vite.dev/config/server-options.html]
+
+SeeVite Environments [./wrangler-vite-environments.txt]for more information
+about configuring your Worker environments in Vite.
+
+
+INFERRED
+
+./wrangler-migrating-from-wrangler-dev.txt
+
+Ifbuild.sourcemap↗︎ [https://vite.dev/config/build-options#build-sourcemap]is
+enabled for a given Worker environment in the Vite config,"upload_source_maps":
+trueis automatically added to the output Wrangler configuration file. Enable map
+generation for every JavaScript or TypeScript Worker environment. This makes
+captured exception stacks point to your original source code.
+Settingupload_source_mapsalone does not generate maps in a Vite build. To
+override this setting, you can set the value ofupload_source_mapsexplicitly in
+the input Worker config.
+
+PreviousDebugging [./wrangler-debugging-3.txt]NextSecrets
+[./wrangler-secrets-2.txt]
+
+Was this helpful?
+
+YesNo
+Edit page
+[https://github.com/cloudflare/cloudflare-docs/edit/production/src/content/docs/workers/vite-plugin/reference/migrating-from-wrangler-dev.mdx]Report
+issue [https://github.com/cloudflare/cloudflare-docs/issues/new/choose]

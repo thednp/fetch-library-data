@@ -1,0 +1,557 @@
+Docs [./motion-docs.txt]JavaScript [./motion-quick-start.txt]
+
+
+GSAP VS MOTION: WHICH SHOULD YOU USE?
+
+Compare Motion (formerly Framer Motion) and GSAP across licensing, features,
+timelines, bundle size and hardware acceleration.
+
+Copy page
+On this page
+ * At a glance [./motion-gsap-vs-motion.txt]
+ * Licensing [./motion-gsap-vs-motion.txt]
+ * Features [./motion-gsap-vs-motion.txt]
+ * React & Vue APIs [./motion-gsap-vs-motion.txt]
+ * Timeline sequencing [./motion-gsap-vs-motion.txt]
+ * Full feature comparison table [./motion-gsap-vs-motion.txt]
+ * Bundle size [./motion-gsap-vs-motion.txt]
+ * Hardware acceleration [./motion-gsap-vs-motion.txt]
+ * Start-up time [./motion-gsap-vs-motion.txt]
+ * Adoption [./motion-gsap-vs-motion.txt]
+ * Conclusion [./motion-gsap-vs-motion.txt]
+ * When to use Motion? [./motion-gsap-vs-motion.txt]
+ * When to use GSAP? [./motion-gsap-vs-motion.txt]
+
+On this pageAt a glance
+ * At a glance [./motion-gsap-vs-motion.txt]
+ * Licensing [./motion-gsap-vs-motion.txt]
+ * Features [./motion-gsap-vs-motion.txt]
+ * React & Vue APIs [./motion-gsap-vs-motion.txt]
+ * Timeline sequencing [./motion-gsap-vs-motion.txt]
+ * Full feature comparison table [./motion-gsap-vs-motion.txt]
+ * Bundle size [./motion-gsap-vs-motion.txt]
+ * Hardware acceleration [./motion-gsap-vs-motion.txt]
+ * Start-up time [./motion-gsap-vs-motion.txt]
+ * Adoption [./motion-gsap-vs-motion.txt]
+ * Conclusion [./motion-gsap-vs-motion.txt]
+ * When to use Motion? [./motion-gsap-vs-motion.txt]
+ * When to use GSAP? [./motion-gsap-vs-motion.txt]
+
+Motion(formerly Framer Motion) andGSAP(formerly GreenSock) are two popular
+JavaScript animation libraries.
+
+Both can create stunning animations, beyond anything achievable with CSS alone.
+But they have fundamental differences.
+
+This guide compares Motion and GSAP onlicensing,features,timelines,bundle
+size,hardware accelerationandadoption(complete with full comparison tables), to
+help you decide which is right for your project.
+
+
+AT A GLANCE [./motion-gsap-vs-motion.txt]
+
+                        GSAP                              MOTION
+Funding                 Free                              Independent
+                        Closed source, owned by Webflow   MIT open source
+Minimum bundle size     27.29 kB                          3.12 kB
+Hardware acceleration   Not included                      Included
+Accelerated scroll      Not included                      Included
+Timeline sequencing     Included                          Included
+Mutable timelines       Included                          Included
+Accelerated timelines   Not included                      Included
+Springs                 Not included                      Included
+React and Vue APIs      Not included                      Included
+FLIP animations         Included                          Included
+Layout animations       Not included                      Included
+npm monthly downloads   24 million                        204 million
+
+
+LICENSING [./motion-gsap-vs-motion.txt]
+
+Motion isfully independentandMIT open source. It's financially supported by a
+mix of incredible industry-leading sponsors likeFramer
+[https://framer.com],Cursor [https://cursor.com],Linear
+[https://linear.app],Clerk [https://clerk.com],Figma
+[https://figma.com]andSanity [https://www.sanity.io/], as well as sales
+fromMotion+ [./motion-plus.txt].
+
+GSAP, by contrast, isclosed sourceandowned and funded by Webflow. While it can
+be used for free in many projects,its license
+[https://gsap.com/community/standard-license/]contains a critical restriction:
+You're prohibited from using GSAP in any tool that competes with Webflow.
+Furthermore, its license states thatWebflow can terminate it at its discretion.
+
+With Motion, you have aguarantee of freedom. That MIT license is irrevocable.
+You will never be forced to remove and replace your animation library because of
+a business decision made by another company. This provides the stability and
+peace of mind that professional development teams require.
+
+Motion's independence and self-sufficiency also means we work with a broad base
+of users and companies, creating a library that works for the whole web, rather
+than the interests of a single company.
+
+
+FEATURES [./motion-gsap-vs-motion.txt]
+
+Both libraries are fully featured, and there is plenty of overlap. Each also has
+unique strengths.
+
+
+REACT & VUE APIS [./motion-gsap-vs-motion.txt]
+
+Motion provides a first-class, declarative API that is a natural extension
+ofReact [./motion-react.txt]andVue [./motion-vue.txt]. Animations are defined
+directly in your components via props, keeping your code clean, readable and
+easy to maintain.
+
+<motion.div animate={{ x: 100 }} />
+
+Copy code
+
+GSAP, by contrast, uses an imperative model. While it has auseGSAPhook to help
+integrate into React's lifecycles, it still requires using refs. Mixing its
+imperative API into React's declarative components leads to more verbose and
+error-prone code.
+
+const container = useRef()useGSAP(() => {  gsap.to(".box", { x: 100 })}, { scope: container })return (  <div ref={container}>    <div className="box"></div>  </div>);
+
+Copy code
+
+Motion also features anindustry-leadinglayout animation
+[https://motion.dev/docs/layout-animations]engine, which goes far beyond the
+FLIP animations in GSAP. It works in React, Vue and plain JavaScript,
+withanimateLayout() [https://motion.dev/docs/layout-animations].
+
+
+TIMELINE SEQUENCING [./motion-gsap-vs-motion.txt]
+
+GSAP is famous for its powerful timeline function, which uses an imperative,
+chain-based API to build complex animation sequences. It's mature, and an
+industry standard for good reason.
+
+const tl = gsap.timeline()tl.to("h1", { opacity: 1 })tl.to("p", { y: 0 }, "-=0.5")
+
+Copy code
+
+Contrary to popular belief, Motion also provides a modern, declarative
+alternative. Instead of chain-based commands,animate()accepts a simple array,
+making it easy to read, modify and dynamically generatetimeline sequences
+[https://motion.dev/docs/timeline-sequences].
+
+animate([  ["h1", { opacity: 1 }],  ["p", { y: 0 }, { at: "-0.5" }]])
+
+Copy code
+
+This timeline can animate anything theanimate()function can, mixing HTML
+elements, SVG elements,motion values [https://motion.dev/docs/motion-value], and
+even 3D objects from libraries like Three.js - all within the same sequence.
+Each segment can usesprings [https://motion.dev/docs/spring], and eligible
+values are hardware accelerated.
+
+GSAP's timeline has long had one big advantage: it'smutable. Once playback has
+begun, you can add, move and remove its children.
+
+Motion does this too.animate()returns a timeline. You can add segments, labels,
+callbacks, pauses and other timelines, then move or remove them at any point,
+including while the timeline plays.
+
+const tl = animate([  ["h1", { opacity: 1 }],  ["p", { y: 0 }, { at: "-0.5" }]])tl.add("outro").add(["h1", { scale: 0.9 }])tl.call((direction) => console.log(direction), "outro") // 1 or -1tl.addPause("outro")tl.playTo("outro")
+
+Copy code
+
+TIMELINE APIS COMPARED [./motion-gsap-vs-motion.txt]
+
+GSAP                                      MOTION
+BUILDING
+FROM AND TO VALUES                        Included       Included
+MULTIPLE KEYFRAMES                        Included       Included
+SPRINGS IN A TIMELINE                     Not included   Included
+NESTED TIMELINES                          Included       Included
+PLAY A NESTED TIMELINE ON ITS OWN         Included       Not included
+EDITING
+ADD TO AN EXISTING TIMELINE               Included       Included
+MOVE A SEGMENT                            Included       Included
+REMOVE A SEGMENT                          Included       Included
+CLEAR                                     Included       Included
+SEQUENCING
+ABSOLUTE AND RELATIVE POSITIONS           Included       Included
+START OF PREVIOUS SEGMENT                 Included       Included
+LABELS                                    Included       Included
+LABEL WITH OFFSET                         Included       Included
+PERCENTAGE OFFSETS                        Included       Not included
+STAGGER                                   Included       Included
+LABELS
+ADD AND REMOVE                            Included       Included
+TIME OF A LABEL                           Included       Included
+NEXT, PREVIOUS AND CURRENT LABEL          Included       Not included
+CALLBACKS
+SEQUENCED CALLBACKS                       Included       Included
+DIRECTIONALLY-AWARE SEQUENCED CALLBACKS   Not included   Included
+PER-ANIMATIONONSTART,ONCOMPLETE           Included       Not included
+TIMELINEONCOMPLETE                        Included       Included
+ONUPDATE,ONREPEAT,ONREVERSECOMPLETE       Included       Included
+PLAYBACK
+PLAY, PAUSE, STOP                         Included       Included
+SEEK TO A TIME OR LABEL                   Included       Included
+PLAY TO A TIME OR LABEL                   Included       Included
+REVERSE                                   Included       Included
+PROGRESS                                  Included       Included
+SPEED                                     Included       Included
+REPEAT AND YOYO                           Included       Included
+CURRENT REPEAT                            Included       Not included
+PROMISE                                   Included       Included
+SCROLL SCRUBBING                          Included       Included
+PERFORMANCE
+HARDWARE ACCELERATED                      Not included   Included
+
+See full comparison
+
+GSAP still has some timeline features that Motion doesn't, like label
+navigation, percentage offsets, per-animation callbacks, querying the current
+repeat, and playing a nested timeline on its own. Where Motion is ahead:
+springs, hardware acceleration, and callbacks that know the playback direction.
+
+
+FULL FEATURE COMPARISON TABLE [./motion-gsap-vs-motion.txt]
+
+A tick means supported and a cross means not supported. A dash means partial
+support. A note after a mark gives a size, or says the feature is in Motion+.
+
+GSAP                                                                                                           ANIMATEMINI           ANIMATE
+GENERAL
+MIT LICENSE                                                                                                    Not included          Included                                            Included
+ACCELERATED ANIMATIONS                                                                                         Not included          Included                                            Included
+REACT API [./motion-react.txt]                                                                                 Not included          Not included                                        Included
+VUE API [./motion-vue.txt]                                                                                     Not included          Not included                                        Included
+THREE.JS API                                                                                                   Included              Not included                                        Included
+VGPU API                                                                                                       Not included          Not included                                        Included
+VALUES
+INDIVIDUAL TRANSFORMS                                                                                          Included              Not included                                        Included
+COMPLEX TRANSFORM STRINGS                                                                                      Included              Included                                            Included
+NAMED COLORS                                                                                                   Partly included       Included                                            Not included
+[https://codesandbox.io/s/named-color-animations-comparison-motion-concept-c-vs-greensock-vs-anime-js-vbkey]
+COLOR TYPE CONVERSION                                                                                          Included              Included                                            Included
+[https://codesandbox.io/s/animation-between-color-types-motion-concept-c-vs-greensock-vs-anime-js-gvip9]
+WIDE-GAMUT COLOURS (OKLCH, OKLAB)                                                                              Not included          Included                                            Included
+TO/FROM CSS VARIABLES                                                                                          Included              Included                                            Included
+[https://codesandbox.io/s/animating-to-from-css-variables-motion-concept-c-vs-greensock-vs-anime-js-yxz1z]
+TO/FROM CSS FUNCTIONS                                                                                          Partly included       Included                                            Not included
+ANIMATE CSS VARIABLES                                                                                          Included              Included                                            Included
+SIMPLE KEYFRAME SYNTAX                                                                                         Included              Included                                            Included
+WILDCARD KEYFRAMES                                                                                             Not included          Included                                            Included
+RELATIVE VALUES                                                                                                Included              Not included                                        Not included
+OUTPUT
+ELEMENT STYLES                                                                                                 Included              Included                                            Included
+ELEMENT ATTRIBUTES                                                                                             Included              Not included                                        Included
+CUSTOM ANIMATIONS                                                                                              Included              Not included                                        Included
+OPTIONS
+DURATION                                                                                                       Included              Included                                            Included
+DIRECTION                                                                                                      Included              Included                                            Included
+REPEAT                                                                                                         Included              Included                                            Included
+DELAY                                                                                                          Included              Included                                            Included
+END DELAY                                                                                                      Included              Not included                                        Not included
+REPEAT DELAY                                                                                                   Included              Not included                                        Included
+STAGGER
+STAGGER [https://motion.dev/docs/stagger]                                                                      Included              Included                                            Included
+MIN DELAY                                                                                                      Included              Included                                            Included
+EASE                                                                                                           Included              Included                                            Included
+STAGGER ORIGIN                                                                                                 Included              Included                                            Included
+EDGES                                                                                                          Included              Included                                            Included
+RANDOM                                                                                                         Included              Included                                            Included
+GRID                                                                                                           Included              Included                                            Included
+TIMELINE
+TIMELINE SEQUENCES                                                                                             Included              Not included                                        Included
+[https://motion.dev/docs/timeline-sequences]
+MUTABLE TIMELINES                                                                                              Included              Not included                                        Included
+ACCELERATED TIMELINES                                                                                          Not included          Not included                                        Included
+CONTROLS
+PLAY                                                                                                           Included              Included                                            Included
+PAUSE                                                                                                          Included              Included                                            Included
+FINISH                                                                                                         Included              Included                                            Included
+REVERSE                                                                                                        Included              Not included                                        Included
+STOP                                                                                                           Included              Included                                            Included
+PLAYBACK RATE                                                                                                  Included              Included                                            Included
+EASING
+LINEAR                                                                                                         Included              Included                                            Included
+CUBIC BEZIER                                                                                                   Included              Included                                            Included
+STEPS                                                                                                          Included              Included                                            Included
+SPRING [https://motion.dev/docs/spring]                                                                        Not included          Included(+1.55 kB)                                  Included
+SPRING PHYSICS                                                                                                 Not included          Not included                                        Included
+INERTIA                                                                                                        Included              Not included                                        Included
+CUSTOM EASING FUNCTIONS                                                                                        Included              Included                                            Included
+EVENTS
+COMPLETE                                                                                                       Included              Included                                            Included
+CANCEL                                                                                                         Included              Included                                            Included
+START                                                                                                          Included              Not included                                        Included
+UPDATE                                                                                                         Included              Not included                                        Included
+REPEAT                                                                                                         Included              Not included                                        Included
+PATH
+MOTION PATH                                                                                                    Included(+8.59 kB)    Included                                            Included
+PATH MORPHING                                                                                                  Included(+8.72 kB)    Not included                                        Included
+[https://codesandbox.io/s/motion-one-morph-svg-paths-qldsz?file=/src/index.js]
+PATH DRAWING                                                                                                   Included              Included                                            Included
+SCROLL
+SCROLL TRIGGER [https://motion.dev/docs/inview]                                                                Included(+16.88 kB)   Included                                            Included
+SCROLL-LINKED ANIMATIONS [https://motion.dev/docs/scroll]                                                      Included(+16.88 kB)   Included                                            Included
+HARDWARE ACCELERATED ANIMATIONS                                                                                Not included          Included                                            Included
+GESTURES
+DRAG [https://motion.dev/docs/drag]                                                                            Included(+12.29 kB)   Not included                                        Included(+8.31 kB)
+LAYOUT
+FLIP ANIMATIONS                                                                                                Included(+8.53 kB)    Not included                                        Included
+LAYOUT ANIMATIONS                                                                                              Not included          Not included                                        Included
+[https://motion.dev/docs/layout-animations]
+TRANSFORM-ONLY LAYOUT                                                                                          Not included          Not included                                        Included
+VIEW ANIMATIONS [https://motion.dev/docs/animate-view]                                                         Not included          Not included                                        Included
+EXTRA FEATURES
+ANIMATENUMBER [https://motion.dev/docs/react-animate-number]                                                   Not included          IncludedReact and Vue,Motion+ [./motion-plus.txt]   IncludedReact and Vue,Motion+ [./motion-plus.txt]
+CURSOR [https://motion.dev/docs/cursor]                                                                        Not included          IncludedReact and Vue,Motion+ [./motion-plus.txt]   IncludedReact and Vue,Motion+ [./motion-plus.txt]
+SPLIT TEXT [https://motion.dev/docs/split-text]                                                                Included              IncludedMotion+ [./motion-plus.txt]                 IncludedMotion+ [./motion-plus.txt]
+TICKER [https://motion.dev/docs/react-ticker]                                                                  Not included          IncludedReact and Vue,Motion+ [./motion-plus.txt]   IncludedReact and Vue,Motion+ [./motion-plus.txt]
+TYPEWRITER [https://motion.dev/docs/typewriter]                                                                Not included          IncludedMotion+ [./motion-plus.txt]                 IncludedMotion+ [./motion-plus.txt]
+
+See full comparison
+Membership
+
+Motion+ unlocks the full animation workflow.
+
+Motion+ adds premium examples, Motion UI and AI Kit for your coding agent.
+
+See Motion+
+[https://motion.dev/plus?utm_source=motion.dev&utm_medium=house-ad&utm_campaign=motion-plus&utm_content=article-content&utm_term=motion-plus-film-1]
+
+
+BUNDLE SIZE [./motion-gsap-vs-motion.txt]
+
+Motion is built with a modern, modular architecture. If your bundler supports
+tree-shaking (like Vite, Rollup or Webpack), you only ever include the code you
+actually use. GSAP's older architecture, by contrast, means that importing any
+part of the core includes all of it.
+
+This, combined with Motion's focus on leveraging native browser APIs, results in
+a significantly smaller footprint.
+
+Bundle size
+Simple animations
+GSAP
+
+27.29 kB
+Motion mini
+
+3.12 kB
+Animations and timelines
+GSAP
+
+27.29 kB
+Motion
+
+23.99 kB
+Springs
+Motion
+
+23.99 kB
+Motion mini
+
+4.67 kB
+Scroll
+GSAP
+
+44.17 kB
+Motion
+
+26.56 kB
+Motion mini
+
+6.41 kB
+Drag
+GSAP
+
+39.58 kB
+Motion
+
+32.29 kB
+Minified and gzipped, 4 November 2026. GSAP 3.15.1, Motion 14.9.0
+
+GSAP has no built-in springs, so the springs group shows Motion only. The GSAP
+scroll and drag bundles are the core plus ScrollTrigger or Draggable.
+
+A smaller bundle means afaster site load and a better user experience,
+especially on mobile devices. With Motion, you can deliver stunning animations
+with a minimal performance cost.
+
+
+HARDWARE ACCELERATION [./motion-gsap-vs-motion.txt]
+
+You might already know that for best animation performance you should stick to
+animatingopacity,transform,filterandclipPath, because these stylescan be
+rendered entirely on the GPU [https://motion.dev/docs/performance].
+
+But when animating with Motion, these values can enjoy an extra performance
+boost using "hardware accelerated" animations. Motion runs eligible animations
+via the Web Animations API (WAAPI), so the animations themselves run on the
+compositor - separate from the JavaScript running on your CPU.
+
+This means if your website or app is performing heavy work,animations remain
+smooth. GSAP runs every animation on the main thread, so it will pause and
+stutter when the main thread is busy.
+
+Motion accelerates in many situations:
+
+ * Independent transformslikex,y,scaleandrotate, even when they're split across
+   several animations on one element.
+ * Mixed values.Inanimate(element, { width: 100, x: 100 }),xruns via WAAPI
+   whilewidthruns on the main thread.
+ * Timelines.Eligible values in a timeline sequence stay accelerated.
+ * Interruptions.Speed changes, seeking and interruptions keep animations
+   accelerated where possible.
+
+Motion can even perform hardware acceleratedscroll animations
+[https://motion.dev/docs/scroll]. Because browsers render all scroll on the GPU,
+JS-based scroll animations are always slightly out-of-sync. Not so with Motion.
+
+const animation = animate(element, { opacity: [0, 1] })scroll(animation)
+
+Copy code
+
+
+START-UP TIME [./motion-gsap-vs-motion.txt]
+
+To animate between any two values, they have to be mixable. Think, two numbers,
+or two colors. But what if we want to perform an animation where we don't even
+know the initial value? Or we do - but it's a value likeheight: auto, or a color
+defined in a CSS variable likevar(--my-color)?
+
+To make these values mixable, the library first needs tomeasurethem. But
+measuring something that's just been rendered forces a layout or style
+calculation. These are slow.
+
+To solve this, Motion introduceddeferred keyframe resolution. This ensures we
+batch all measurements into a single operation, drastically reducing style and
+layout calculations.
+
+In benchmarks, Motion is2.5x fasterthan GSAP at animating from unknown values,
+and6x fasterat animating between different value types.
+
+
+
+This is great for user experience, and also great for performance scores like
+Interaction to Next Paint (INP).
+
+
+ADOPTION [./motion-gsap-vs-motion.txt]
+
+It's also helpful to see what other developers are choosing. For modern
+applications,npm [https://www.npmjs.com/package/framer-motion]is a great measure
+of a library's adoption and momentum.
+
+Here, the numbers are clear: Motion is the most-used animation library in the
+ecosystem. It reached47.2 million weekly npm downloadsin the seven days ending2
+September 2026. The chart comparesframer-motion,react-spring,gsap,
+andanimejsover the same period.
+
+Weekly npm downloads
+
+January 2021 to 2 September 2026
+
+Motion47.2m
+GSAP4.00m
+React Spring1.14m
+Anime.js1.06m
+
+
+Smoothed quarterly trends. Endpoints show actual weekly totals.
+
+Source:npm download API
+[https://github.com/npm/registry/blob/main/docs/download-counts.md]. Motion
+usesframer-motion. All four series end on 2 September 2026.
+
+
+CONCLUSION [./motion-gsap-vs-motion.txt]
+
+Both Motion and GSAP are powerful, production-ready libraries capable of
+creating stunning, award-winning animations.The best choice depends entirely on
+the priorities of your project and team.
+
+
+WHEN TO USE MOTION? [./motion-gsap-vs-motion.txt]
+
+You should chooseMotionif your priority isoverall performance, a smaller bundle
+size, and a modern developer experience.Hardware acceleration by default,
+springs, mutable timelines, layout animations, first-class React and Vue support
+and a truly open-source MIT license make it the definitive choice for building
+fast, modern web applications. WithMotion+ [./motion-plus.txt], you also get a
+much larger selection of ready-made components for React and Vue,
+likeAnimateNumber [https://motion.dev/docs/react-animate-number],Ticker
+[https://motion.dev/docs/react-ticker]andCursor
+[https://motion.dev/docs/cursor], plus580+examples.
+
+
+WHEN TO USE GSAP? [./motion-gsap-vs-motion.txt]
+
+You might still preferGSAPif you want every plugin for free (it's backed by
+Webflow, a large corporation), you need the timeline features Motion doesn't
+have yet, like label navigation and percentage offsets, or your team already
+knows GSAP's API.
+
+PreviousMigrate from GSAP to Motion
+[https://motion.dev/docs/migrate-from-gsap-to-motion]NextHTML in canvas: How to
+animate [https://motion.dev/docs/html-in-canvas]
+Professional animation toolkit
+
+
+ANIMATE FASTER WITH MOTION+.
+
+Unlock580+premium examples, Motion UI, AI Kit and private community access.
+
+Examples 580+
+Tutorials 110+
+AI Kit Included
+Explore Motion+
+[https://motion.dev/plus?referral=Docs+gsap-vs-motion&utm_source=motion.dev&utm_medium=house-ad&utm_campaign=motion-plus&utm_content=docs-footer]
+
+
+
+RELATED DOCS
+
+03topics
+ 1. Migrate from GSAP to Motion
+    
+    Move from GSAP to Motion: tweens, timelines, scroll, and React, mapped step
+    by step.
+    
+    [https://motion.dev/docs/migrate-from-gsap-to-motion]
+ 2. animate
+    
+    animate() runs easing and spring animations, hardware-accelerated where
+    supported.
+    
+    [https://motion.dev/docs/animate]
+ 3. Animation performance
+    
+    How browsers render animations, and how to write ones that hit 120fps.
+    
+    [https://motion.dev/docs/performance]
+
+
+RELATED EXAMPLES
+
+Browse all examples [./motion-examples.txt]
+ * Path morphing [https://motion.dev/examples/react-path-morphing]
+
+
+MOTION IS SUPPORTED BY
+
+Motion Cloud members who help fund Motion’s open-source development.
+
+Become a supporter [https://motion.dev/cloud]
+ * nimit [https://motion.dev/@nimit]
+ * Sean Bugeja [https://motion.dev/@sijanc147]
+ * CNTNAI [https://motion.dev/@cntnai]
+ * Stanislav Shilin [https://motion.dev/@mrshikadancer]
+ * Ariel Conti [https://motion.dev/@arielconti10]
+ * Damián Navarro [https://motion.dev/@linktoon21]
+ * Abhishek [https://motion.dev/@navrasa]
+ * Meepo [https://motion.dev/@meepo]
+ * Beto [https://motion.dev/@betofilippi]
+ * electrinity [https://motion.dev/@electrinity]
+ * Ariel Rodribuez [https://motion.dev/@ariel]
+ * Joshosullivam [https://motion.dev/@josh]

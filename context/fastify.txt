@@ -1,0 +1,52 @@
+fastify
+
+version: 5.12.8
+
+last updated: 2026-12-09T19:18:17.657Z
+
+--------------------------------------------------------------------------------
+
+## Pages
+
+- [Introduction — Fastify latest](./fastify-latest.txt) — https://fastify.dev/docs/latest
+- [Guides — Fastify latest](./fastify-guides.txt) — https://fastify.dev/docs/latest/Guides
+- [Getting Started — Fastify latest](./fastify-getting-started.txt) — https://fastify.dev/docs/latest/Guides/Getting-Started
+- [Recommendations — Fastify latest](./fastify-recommendations.txt) — https://fastify.dev/docs/latest/Guides/Recommendations
+- [Database — Fastify latest](./fastify-database.txt) — https://fastify.dev/docs/latest/Guides/Database
+- [Testing](./fastify-testing.txt) — https://fastify.dev/docs/latest/Guides/Testing
+- [How to write a good plugin](./fastify-write-plugin.txt) — https://fastify.dev/docs/latest/Guides/Write-Plugin
+- [Serverless](./fastify-serverless.txt) — https://fastify.dev/docs/latest/Guides/Serverless
+- [V5 Migration Guide](./fastify-migration-guide-v5.txt) — https://fastify.dev/docs/latest/Guides/Migration-Guide-V5
+- [V4 Migration Guide](./fastify-migration-guide-v4.txt) — https://fastify.dev/docs/latest/Guides/Migration-Guide-V4
+- [V3 Migration Guide](./fastify-migration-guide-v3.txt) — https://fastify.dev/docs/latest/Guides/Migration-Guide-V3
+- [Benchmarking — Fastify latest](./fastify-benchmarking.txt) — https://fastify.dev/docs/latest/Guides/Benchmarking
+- [Detecting When Clients Abort](./fastify-detecting-when-clients-abort.txt) — https://fastify.dev/docs/latest/Guides/Detecting-When-Clients-Abort
+- [Fluent Schema — Fastify latest](./fastify-fluent-schema.txt) — https://fastify.dev/docs/latest/Guides/Fluent-Schema
+- [History behind prototype poisoning — Fastify latest](./fastify-prototype-poisoning.txt) — https://fastify.dev/docs/latest/Guides/Prototype-Poisoning
+- [Ecosystem — Fastify latest](./fastify-ecosystem.txt) — https://fastify.dev/docs/latest/Guides/Ecosystem
+- [Contributing To Fastify](./fastify-contributing.txt) — https://fastify.dev/docs/latest/Guides/Contributing
+- [Fastify Style Guide](./fastify-style-guide.txt) — https://fastify.dev/docs/latest/Guides/Style-Guide
+- [Delay Accepting Requests](./fastify-delay-accepting-requests.txt) — https://fastify.dev/docs/latest/Guides/Delay-Accepting-Requests
+- [How to write your own type provider — Fastify latest](./fastify-write-type-provider.txt) — https://fastify.dev/docs/latest/Guides/Write-Type-Provider
+- [The hitchhiker’s guide to plugins](./fastify-plugins-guide.txt) — https://fastify.dev/docs/latest/Guides/Plugins-Guide
+- [Reference — Fastify latest](./fastify-reference.txt) — https://fastify.dev/docs/latest/Reference
+- [Content-Type Parser — Fastify latest](./fastify-contenttypeparser.txt) — https://fastify.dev/docs/latest/Reference/ContentTypeParser
+- [Decorators — Fastify latest](./fastify-decorators.txt) — https://fastify.dev/docs/latest/Reference/Decorators
+- [Encapsulation — Fastify latest](./fastify-encapsulation.txt) — https://fastify.dev/docs/latest/Reference/Encapsulation
+- [Errors — Fastify latest](./fastify-errors.txt) — https://fastify.dev/docs/latest/Reference/Errors
+- [Factory — Fastify latest](./fastify-server.txt) — https://fastify.dev/docs/latest/Reference/Server
+- [Hooks — Fastify latest](./fastify-hooks.txt) — https://fastify.dev/docs/latest/Reference/Hooks
+- [HTTP/2 — Fastify latest](./fastify-http2.txt) — https://fastify.dev/docs/latest/Reference/HTTP2
+- [Lifecycle — Fastify latest](./fastify-lifecycle.txt) — https://fastify.dev/docs/latest/Reference/Lifecycle
+- [Logging — Fastify latest](./fastify-logging.txt) — https://fastify.dev/docs/latest/Reference/Logging
+- [Long Term Support — Fastify latest](./fastify-lts.txt) — https://fastify.dev/docs/latest/Reference/LTS
+- [Middleware — Fastify latest](./fastify-middleware.txt) — https://fastify.dev/docs/latest/Reference/Middleware
+- [Plugins — Fastify latest](./fastify-plugins.txt) — https://fastify.dev/docs/latest/Reference/Plugins
+- [Reply — Fastify latest](./fastify-reply.txt) — https://fastify.dev/docs/latest/Reference/Reply
+- [Request — Fastify latest](./fastify-request.txt) — https://fastify.dev/docs/latest/Reference/Request
+- [Routes — Fastify latest](./fastify-routes.txt) — https://fastify.dev/docs/latest/Reference/Routes
+- [Technical Principles](./fastify-principles.txt) — https://fastify.dev/docs/latest/Reference/Principles
+- [Type Providers — Fastify latest](./fastify-type-providers.txt) — https://fastify.dev/docs/latest/Reference/Type-Providers
+- [TypeScript — Fastify latest](./fastify-typescript.txt) — https://fastify.dev/docs/latest/Reference/TypeScript
+- [Validation and Serialization — Fastify latest](./fastify-validation-and-serialization.txt) — https://fastify.dev/docs/latest/Reference/Validation-and-Serialization
+- [Warnings — Fastify latest](./fastify-warnings.txt) — https://fastify.dev/docs/latest/Reference/Warnings

@@ -1,0 +1,322 @@
+1. ArkType [./arktype-setup.txt]
+ 2. Validation
+
+
+ERRORS
+
+Copy page
+View as Markdown/docs/errors.md [https://arktype.io/docs/errors.md]Open in
+Claudeask about this page
+[https://claude.ai/new?q=Read+https%3A%2F%2Farktype.io%2Fdocs%2Ferrors.md%2C+I+want+to+ask+questions+about+it.]Open
+in ChatGPTask about this page
+[https://chatgpt.com/?prompt=Read+https%3A%2F%2Farktype.io%2Fdocs%2Ferrors.md%2C+I+want+to+ask+questions+about+it.&hints=search]Open
+in Cursoradd as context
+[https://cursor.com/link/prompt?text=Read+https%3A%2F%2Farktype.io%2Fdocs%2Ferrors.md%2C+I+want+to+ask+questions+about+it.]
+
+Read, serialize and throw the errors a Type returns for invalid data.
+
+
+ARKERRORS
+
+A Type called with invalid data returnsArkErrors, which holds one error for each
+check that failed, in the order each failed:
+
+copied
+
+import { flatMessagesByPath, type } from "arktype"const
+                  
+
+const User: Type<{    name: string;    age: number;}>
+User=type({name:"string",age:"number>=0"})const
+                  
+
+const out: {    name: string;    age: number;} | ArkErrors
+out=User({name:5,age:-1})if(
+                  
+
+const out: {    name: string;    age: number;} | ArkErrors
+outinstanceoftype.errors){// name must be a string// age must be non-negativeconsole.error(constout:ArkErrorsout.summary)// ["must be a string",//  "must be non-negative"]constout:ArkErrorsout.issues.map(error=>error.message)// { name: ["must be a string"],//   age: ["must be non-negative"] }flatMessagesByPath(constout:ArkErrorsout)}
+
+ArkErrorsisn't an array. Its errors are inissues, so index them or call array
+methods there.for (const error of out)and[...out]iterateissues.
+Logout.summaryorout.issuesrather thanout: its own fields are internal, and those
+are what a browser console shows.
+
+MEMBER                WHAT IT IS
+issues                an array with one error per failed check, in the order each
+                      failed
+summary,toString()    a line for each error: its message after its path
+count                 how many errors were added
+toJSON()              an array of{ code, path, expected, message, errors? }for
+                      each error, without its data
+summaryIn(locale?)    the summary in alocale [./arktype-i18n.txt]
+throw()               throws aTraversalError [./arktype-errors.txt]
+[Symbol.iterator]()   each error inissues, forfor...ofand spread
+
+arktypeexports functions that read anArkErrorsor anArkError, most grouping
+errors by path:
+
+FUNCTION                   WHAT IT RETURNS
+firstIssue(out)            the first error inissues, foundwithout the rest
+                           [./arktype-errors.txt]where it can be
+lineOf(error)              one error formatted as its line insummary, e.g.name must be
+                           a string
+byPath(out)                an object mapping each path'spropStringto its first error
+flatByPath(out)            likebyPath, but each value is an array of every error at the
+                           path
+flatMessagesByPath(out)    likeflatByPath, but with each error'smessage
+byAncestorPath(out)        each failed path and its ancestors, with""for the root,
+                           mapped to every error at or below it
+messageIn(error, locale)   one error'smessage, without its path, in alocale
+                           [./arktype-i18n.txt]
+
+firstIssue,lineOf,byPath,flatByPath,flatMessagesByPathandbyAncestorPathall work
+in aprecompiled
+[https://arktype.io/docs/precompile/validators#errors]build.messageIndoes not —
+standalone validators write English only, and callingmessageInfails the build.
+
+To change what an error says, seeError messages [./arktype-configuration.txt].
+
+
+SUMMARY LINES
+
+summarywrites one line for each error, andlineOf(error)formats a
+singleArkErrorthe same way:
+
+ERROR                                                ITS LINE                              EXAMPLE
+at the root                                          its message                           must be an object
+below the root                                       its path, then its message            name must be a string
+with acustom message [./arktype-configuration.txt]   its path, a colon, then its message   email: Enter a valid email
+a union listing its branches' errors                 its message, with each path whole     k.a must be a string or k.b must be a number
+
+A custom message is told by its text. One that begins as arktype's own would,
+withmust beand what the error expected, reads on from its path as arktype's
+does, with no colon. Inanother locale [./arktype-i18n.txt], one that begins as
+that locale's own would reads on.
+
+
+READ ERRORS BEFORE THE DATA CHANGES
+
+A Type that calls no narrow or morph may find its errors only
+whenissuesorsummaryis first read, so rejecting data costs little more than the
+check that rejected it. They describe the data as it is at that read: if it
+changed since it was validated, so do they, and data that no longer fails holds
+one root issue,is invalid. Readsummaryorissuesbefore the data can change, as
+reactive form state or an Immer draft can, or anything can across anawait:
+
+copied
+
+const
+                  
+
+const User: Type<{    name: string;}>
+User=type({name:"string"})constconstform:Record<string,unknown>form:
+typeRecord<Kextendskeyofany,T>={[PinK]:T;}
+                
+
+
+                  
+
+Construct a type with a set of properties K of type T
+                
+Record<string,unknown>={name:5}const
+                  
+
+const out: {    name: string;} | ArkErrors
+out=User(constform:Record<string,unknown>form)// read now: name must be a stringconstconstsummary:stringsummary=
+                  
+
+const out: {    name: string;} | ArkErrors
+outinstanceoftype.errors?constout:ArkErrorsout.summary:""constform:Record<string,unknown>form.name="Ada"// read only now, out.summary would be "is invalid"
+
+A getter orProxytrap the check reads runs again at that read, and what it throws
+is thrown there. Each error's text is written at that first read too.
+
+
+FINDING ONLY THE FIRST
+
+Where a form shows one error at a time, read it withfirstIssue. Errors that
+haven't found their issues yet, like those of a Type that calls no narrow or
+morph or of aprecompiled [./arktype-precompile.txt]validator, find only that
+one, reading the data until it fails, so the rest cost nothing
+untilissuesorsummaryis read:
+
+copied
+
+import { firstIssue, type } from "arktype"const
+                  
+
+const User: Type<{    name: string;    age: number;}>
+User=type({name:"string",age:"number>=0"})const
+                  
+
+const out: ArkErrors | {    name: string;    age: number;}
+out=User({name:5,age:-1})// must be a stringif(
+                  
+
+const out: ArkErrors | {    name: string;    age: number;}
+outinstanceoftype.errors)console.error(firstIssue(constout:ArkErrorsout).message)
+
+It's the errorissues[0]holds. Unlikeerrors: "first"
+[./arktype-configuration.txt], it leaves the rest to be found, and it's the
+first a full validation finds, not whichever is cheapest.
+
+
+ARKERROR
+
+Each error inissuesis a plain object, typed asArkError, describing what failed
+at one path:
+
+copied
+
+const
+                  
+
+const out: {    age: number;} | ArkErrors
+out=type({age:"number>=0"})({age:-1})if(
+                  
+
+const out: {    age: number;} | ArkErrors
+outinstanceoftype.errors){constconsterror:ArkError<ArkErrorCode>error=constout:ArkErrorsout.issues[0]consterror:ArkError<ArkErrorCode>error.code// "min"consterror:ArkError<ArkErrorCode>error.path// ["age"]consterror:ArkError<ArkErrorCode>error.propString// "age"consterror:ArkError<ArkErrorCode>error.data// -1consterror:ArkError<ArkErrorCode>error.expected// "non-negative"consterror:ArkError<ArkErrorCode>error.actual// "-1"consterror:ArkError<ArkErrorCode>error.message// "must be non-negative"// narrow by code to read its own fieldsif(consterror:ArkError<ArkErrorCode>error.code==="min")
+                  
+
+const error: {    code: "min";    description?: string;    rule: number;    exclusive?: true;    unit?: BoundUnit;} & WrittenErrorContext<"min">
+error.rule// 0}
+
+Itsmessage:
+
+ * reads "must beexpected", or is themessage [./arktype-configuration.txt]you
+   configured or passed toctx.reject, as you wrote it.
+ * never names the error's own path, which a form shows as the field beside it
+   and a summary writes before it.
+ * doesn't say what the value was.dataholds that andactualdescribes it, like
+   "-1" or "a string". Only a missing key's message,must be a string (was
+   missing), or one with anactual [./arktype-configuration.txt]configured, ends
+   with "(wasactual)".
+ * for a union, writes the path of each error it lists from the union's own,
+   likea must be a string or b must be a number.
+
+An error also hasmeta, the metadata of the Type that failed, and usually
+adescription. It has no methods, soJSON.stringify(error)serializes its own
+keys,dataincluded, andmessageIn(error, locale)writes itsmessagein another
+locale.
+
+Sincedatais the rejected value, avoid serializing an
+individualerrordirectly.JSON.stringify(out),JSON.stringify(out.issues), and
+aStandard Schema
+[./arktype-standard-schema.txt]failure'sJSON.stringify(result)andJSON.stringify(result.issues)all
+leavedataout: each error's JSON holds only itscode,path(with symbols
+stringified),expected,message, anderrors(for a union with branch errors) —
+matchingprecompiled
+[https://arktype.io/docs/precompile/validators#errors]validators and
+omittingdata,actual,propString, and internal or non-JSON fields
+likerule,unit,metaorcause, any of which may be a bigint or circular. To send
+less, send each error'spathandmessage, orflatMessagesByPath(out).
+
+When several checks fail at one path, each is its own
+error.flatByPathandflatMessagesByPathgroup them by path:
+
+copied
+
+import { flatMessagesByPath, type } from "arktype"const
+                  
+
+const out: {    n: number;} | ArkErrors
+out=type({n:"number%2>=2"})({n:1})if(
+                  
+
+const out: {    n: number;} | ArkErrors
+outinstanceoftype.errors){// n must be even// n must be at least 2console.error(constout:ArkErrorsout.summary)// { n: ["must be even", "must be at least 2"] }flatMessagesByPath(constout:ArkErrorsout)}
+
+
+ERROR CODES
+
+An error'scodetells you its other fields:
+
+CODE                              FIELDS
+domain                            domain, like"string"
+unit                              unit, the expected value
+proto                             proto, the expected constructor
+min,max                           rule,exclusivewhen the bound is exclusive,
+                                  andunit(BoundUnit) when set
+minLength,maxLength,exactLength   rule, andunit(BoundUnit, e.g.{ singular: "character",
+                                  plural: "characters" }/{ singular: "item", plural: "items"
+                                  }or custom) when set
+divisor                           rule
+pattern                           rule(the regex source) andflags
+before,after                      rule, aDate
+notEqual                          rule(a number orDate), andunit(BoundUnit) when set
+notEqualLength                    rule, andunit(BoundUnit) when set
+predicate                         predicatewhen a narrow returnsfalse;morphand what it threw
+                                  ascauseforpipe.try;meta.keywordand sometimescausefor a
+                                  keyword's parse
+required                          missing, the missing value's type;valueMeta, its meta;
+                                  andmissingValueDescription, its English description
+                                  (honoring any user-authored.describe())
+undeclared                        none; itsdatais the value of a key"+": "reject"disallows
+discriminant                      discriminantKind,cases,onKeyandabsent
+union                             errors, one per branch, or none where each branch fails at
+                                  what it is, likeDate | RegExpgiven1, which expectsa Date or
+                                  a RegExp
+
+Each also hasdataandpath, andmetaunlessctxorpipe.tryraised it. Built-in keywords
+with their own text, likestring.email, setmeta.keywordto their name.
+
+discriminantis a miss of a union ArkType checks by switching on a domain or a
+literal value: branches with different domains, likenumber | null, two or more
+literals, likebooleanor"a" | "b", or objects with a discriminant key. Itsdatais
+the discriminant's value, andcaseslists the values or domains it expected,
+with"Array"in place of"object"where every object it expected is an array:
+
+copied
+
+const
+                  
+
+const Shape: Type<{    kind: "circle";    r: number;} | {    kind: "square";    side: number;}>
+Shape=type({kind:"'circle'",r:"number"}).or({kind:"'square'",side:"number"})const
+                  
+
+const out: {    kind: "circle";    r: number;} | ArkErrors | {    kind: "square";    side: number;}
+out=Shape({kind:"triangle"})if(
+                  
+
+const out: {    kind: "circle";    r: number;} | ArkErrors | {    kind: "square";    side: number;}
+outinstanceoftype.errors){constconsterror:ArkError<ArkErrorCode>error=constout:ArkErrorsout.issues[0]// must be "circle" or "square"consterror:ArkError<ArkErrorCode>error.message// ["circle", "square"]if(consterror:ArkError<ArkErrorCode>error.code==="discriminant")error.cases}
+
+A union reportsunioninstead where its discriminant can't tell the branches
+apart: an undiscriminated union; data that can't hold the discriminant, like5for
+a union of objects; and data matching none of the discriminant's values when
+some branches don't have its key, whoseerrorshold the miss beside those
+branches' errors.
+
+
+TRAVERSALERROR
+
+.assert,.fromandArkErrors'throw()throw aTraversalError, which extendsError. Its
+message is the errors' summary, one line per error:
+
+copied
+
+import { flatMessagesByPath, type, TraversalError } from "arktype"try {	type({ a: "string", b: "number" }).assert({ a: 1, b: "x" })} catch (e) {	if (e instanceof TraversalError) {		// "a must be a string\nb must be a number"		e.message		// the ArkErrors, for structured access		flatMessagesByPath(e.arkErrors)	}}
+
+arkErrorsis non-enumerable, so loggers that print an error's own properties skip
+it.
+
+
+PARSEERROR
+
+AParseErroris thrown when a definition is invalid, as the Type is created rather
+than when it validates. TypeScript reports the same mistakes in your editor, so
+you'll usually see one only for definitions TypeScript can't check, like strings
+built at runtime:
+
+copied
+
+import { ParseError, type } from "arktype"constconst def: stringdef: string = "string | numbr"try {	type.raw(const def: stringdef)} catch (e) {	// 'numbr' is unresolvable. Did you mean 'number'?	if (e instanceof ParseError) console.error(e.message)}
+
+PreviousValidation [./arktype-validation.txt]NextTraversal API
+[./arktype-traversal-api.txt]
+Edit this page on GitHub
+[https://github.com/arktypeio/arktype/edit/main/ark/docs/content/docs/(arktype)/errors.mdx]View
+as Markdown [https://arktype.io/docs/errors.md]UpdatedDec 1, 2026

@@ -1,0 +1,621 @@
+Docs [./motion-docs.txt]React [./motion-react.txt]
+
+
+LAYOUT ANIMATION
+
+Smoothly animate layout changes and shared element transitions.
+
+Copy page
+On this page
+ * How to animate layout changes [./motion-react-layout-animations.txt]
+ * Performance [./motion-react-layout-animations.txt]
+ * Shared layout animations [./motion-react-layout-animations.txt]
+ * Customise a layout animation [./motion-react-layout-animations.txt]
+ * Mass from size [./motion-react-layout-animations.txt]
+ * Motion along a path [./motion-react-layout-animations.txt]
+ * Advanced use-cases [./motion-react-layout-animations.txt]
+ * Layout animations inside scrollable containers
+   [./motion-react-layout-animations.txt]
+ * Animating within fixed containers [./motion-react-layout-animations.txt]
+ * Group layout animations [./motion-react-layout-animations.txt]
+ * Relative animation [./motion-react-layout-animations.txt]
+ * Fixing child distortion during layout animations
+   [./motion-react-layout-animations.txt]
+ * Troubleshooting [./motion-react-layout-animations.txt]
+ * The component isn't animating [./motion-react-layout-animations.txt]
+ * Animations don't work during window resize
+   [./motion-react-layout-animations.txt]
+ * SVG layout animations are broken [./motion-react-layout-animations.txt]
+ * Content is animating when the scrollbar appears
+   [./motion-react-layout-animations.txt]
+ * The content stretches undesirably [./motion-react-layout-animations.txt]
+ * Border radius or box shadows are behaving strangely
+   [./motion-react-layout-animations.txt]
+ * Border looks stretched during animation
+   [./motion-react-layout-animations.txt]
+ * Technical reading [./motion-react-layout-animations.txt]
+ * Motion's layout animations vs the View Transitions API
+   [./motion-react-layout-animations.txt]
+ * Benefits of View Transitions API [./motion-react-layout-animations.txt]
+ * Drawbacks to View Transitions API [./motion-react-layout-animations.txt]
+ * FAQs [./motion-react-layout-animations.txt]
+
+On this pageHow to animate layout changes
+ * How to animate layout changes [./motion-react-layout-animations.txt]
+ * Performance [./motion-react-layout-animations.txt]
+ * Shared layout animations [./motion-react-layout-animations.txt]
+ * Customise a layout animation [./motion-react-layout-animations.txt]
+ * Mass from size [./motion-react-layout-animations.txt]
+ * Motion along a path [./motion-react-layout-animations.txt]
+ * Advanced use-cases [./motion-react-layout-animations.txt]
+ * Layout animations inside scrollable containers
+   [./motion-react-layout-animations.txt]
+ * Animating within fixed containers [./motion-react-layout-animations.txt]
+ * Group layout animations [./motion-react-layout-animations.txt]
+ * Relative animation [./motion-react-layout-animations.txt]
+ * Fixing child distortion during layout animations
+   [./motion-react-layout-animations.txt]
+ * Troubleshooting [./motion-react-layout-animations.txt]
+ * The component isn't animating [./motion-react-layout-animations.txt]
+ * Animations don't work during window resize
+   [./motion-react-layout-animations.txt]
+ * SVG layout animations are broken [./motion-react-layout-animations.txt]
+ * Content is animating when the scrollbar appears
+   [./motion-react-layout-animations.txt]
+ * The content stretches undesirably [./motion-react-layout-animations.txt]
+ * Border radius or box shadows are behaving strangely
+   [./motion-react-layout-animations.txt]
+ * Border looks stretched during animation
+   [./motion-react-layout-animations.txt]
+ * Technical reading [./motion-react-layout-animations.txt]
+ * Motion's layout animations vs the View Transitions API
+   [./motion-react-layout-animations.txt]
+ * Benefits of View Transitions API [./motion-react-layout-animations.txt]
+ * Drawbacks to View Transitions API [./motion-react-layout-animations.txt]
+ * FAQs [./motion-react-layout-animations.txt]
+
+Motion (previously Framer Motion) can automatically animate an element's size
+and position when its layout changes, with a single prop.
+
+Addlayoutto animate a single component, or uselayoutIdto animate shared elements
+across components, creating seamless transitions between different UI states.
+
+Video guideOpen video
+[https://www.youtube.com/embed/zhl3k6s-Cf4?iv_load_policy=3&rel=0&modestbranding=1&playsinline=1&autoplay=0&mute=1]
+
+In this guide, we'll learn how to:
+
+ * Animate layout changeswith a single prop.
+
+ * Createshared element transitionsbetween components.
+
+ * Exploreadvanced techniques.
+
+ * Troubleshootcommon layout animation issues.
+
+ * Understand thedifferencesbetween Motion and the native View Transitions API.
+
+Prefer to learn by doing? Check out our collection of officialReact layout
+animation examples
+[https://motion.dev/examples?category=layout-animations&platform=react].
+
+
+HOW TO ANIMATE LAYOUT CHANGES [./motion-react-layout-animations.txt]
+
+To enable layout animations on amotioncomponent, simply add thelayoutprop. Any
+layout change that happens as a result of a React render will now be
+automatically animated.
+
+<motion.div layout />
+
+Copy code
+
+Layout animation can animate previously unanimatable CSS values, like
+switchingjustify-contentbetweenflex-startandflex-end.
+
+<motion.div  layout  style={{ justifyContent: isOn ? "flex-start" : "flex-end" }}/>
+
+Copy code
+Layout animationOpen example
+[https://examples.motion.dev/react/layout-animation]
+
+Or by using thelayoutIdprop, it's possible to match two elements and animate
+between them for some truly advanced animations.
+
+<motion.li layoutId="item" />
+
+Copy code
+
+It can handle anything from microinteractions to full page transitions.
+
+iOS App StoreOpen example [https://examples.motion.dev/react/app-store]
+
+When performing layout animations, changes to layout should be made
+viastyleorclassName, not via animation props likeanimateorwhileHover,
+aslayoutwill take care of the animation.
+
+Reorder animationOpen example [https://examples.motion.dev/react/reorder-items]
+
+Layout changes can be anything, changingwidth/height, number of grid columns,
+reordering a list, or adding/removing new items:
+
+
+PERFORMANCE [./motion-react-layout-animations.txt]
+
+Animating layout is traditionally slow, but Motion performs all layout
+animations using the CSStransformproperty for the highest possible performance.
+
+When an element starts to move, Motion gives it a compositor layer
+withwill-change: transform. Each layer also uses memory and GPU time, so through
+itsadaptive accelerationMotion limits how many layers are made at once to ensure
+high frame rates across more devices.
+
+
+SHARED LAYOUT ANIMATIONS [./motion-react-layout-animations.txt]
+
+For more advanced shared layout animations,layoutIdallows you to connect two
+different elements.
+
+Video guideOpen video
+[https://www.youtube.com/embed/XUmD5o5-bXc?iv_load_policy=3&rel=0&modestbranding=1&playsinline=1&autoplay=0&mute=1]
+
+When a new component is added with alayoutIdprop matching an existing component,
+it will automatically animate out from the old component.
+
+isSelected && <motion.div layoutId="underline" />
+
+Copy code
+Shared layout animationOpen example
+[https://examples.motion.dev/react/shared-layout-animation]
+
+If the original component is still on the page when the new one enters, they
+will automatically crossfade.
+
+To animate an element back to its origin, you can use
+theAnimatePresencecomponent to keep it in the DOM until its exit animation has
+finished.
+
+<AnimatePresence>  {isOpen && <motion.div layoutId="modal" />}</AnimatePresence>
+
+Copy code
+
+
+CUSTOMISE A LAYOUT ANIMATION [./motion-react-layout-animations.txt]
+
+Layout animations can be customised usingthe
+[https://motion.dev/docs/react-transitions]transitionprop
+[https://motion.dev/docs/react-transitions].
+
+<motion.div layout transition={{ duration: 0.3 }} />
+
+Copy code
+
+If you need to set a transition specifically for the layout animation while
+having a different transition for other properties (likeopacity), you can define
+a dedicatedlayouttransition.
+
+<motion.div  layout  animate={{ opacity: 0.5 }}  transition={{    ease: "linear",    layout: { duration: 0.3 }  }}/>
+
+Copy code
+
+When performing a shared layout animation, the transition defined for element
+we're animatingtowill be used.
+
+<>  <motion.button    layoutId="modal"    onClick={() => setIsOpen(true)}    // This transition will be used when the modal closes    transition={{ type: "spring" }}  >    Open  </motion.button>  <AnimatePresence>    {isOn && (      <motion.dialog        layoutId="modal"        // This transition will be used when the modal opens        transition={{ duration: 0.3 }}      />    )}  </AnimatePresence></>
+
+Copy code
+
+
+MASS FROM SIZE [./motion-react-layout-animations.txt]
+
+Setmass: "auto"and a layout spring takes its mass from the element's size. Big
+elements move with more weight, small ones feel light.
+
+<motion.div  layout  transition={{    type: "spring",    visualDuration: 0.4,    bounce: 0.2,    mass: "auto"  }}/>
+
+Copy code
+
+Damping scales with the mass too, so a bigger element settles later but bounces
+the same amount.
+
+Each element takes its mass from its own size, so in a group, small children
+react faster than their parent.
+
+
+MOTION ALONG A PATH [./motion-react-layout-animations.txt]
+
+By default, layout animations move elements in a straight line from their old
+position to their new one. Passarc()totransition.layout.pathto curve that motion
+instead, including for sharedlayoutIdtransitions.
+
+import { arc, motion } from "motion/react"<motion.div layout transition={{ layout: { path: arc() } }} />
+
+Copy code
+
+See thearc()docs [https://motion.dev/docs/arc]for the available options.
+
+Components and sections
+
+Animated UI, ready to install.
+
+Motion UI is a library of animated components and sections from the team behind
+Motion. Install with the shadcn CLI and they use your theme.
+
+See Motion UI
+[https://motion.dev/ui?utm_source=motion.dev&utm_medium=house-ad&utm_campaign=motion-plus&utm_content=article-content&utm_term=motion-ui-1]
+Included in Motion+
+[https://motion.dev/plus?utm_source=motion.dev&utm_medium=house-ad&utm_campaign=motion-plus&utm_content=article-content&utm_term=motion-ui-1]
+
+
+ADVANCED USE-CASES [./motion-react-layout-animations.txt]
+
+
+LAYOUT ANIMATIONS INSIDE SCROLLABLE CONTAINERS
+[./motion-react-layout-animations.txt]
+
+To correctly animate layout within a scrollable container, you must add
+thelayoutScrollprop to the scrollable element. This allows Motion to account for
+the element's scroll offset.
+
+<motion.div layoutScroll style={{ overflow: "scroll" }} />
+
+Copy code
+
+
+ANIMATING WITHIN FIXED CONTAINERS [./motion-react-layout-animations.txt]
+
+To correctly animate layout within fixed elements, we need to provide them
+thelayoutRootprop.
+
+<motion.div layoutRoot style={{ position: "fixed" }} />
+
+Copy code
+
+This lets Motion account for the page's scroll offset when measuring children.
+
+
+GROUP LAYOUT ANIMATIONS [./motion-react-layout-animations.txt]
+
+Layout animations are triggered when a component re-renders and its layout has
+changed.
+
+function Accordion() {  const [isOpen, setOpen] = useState(false)  return (    <motion.div      layout      style={{ height: isOpen ? "100px" : "500px" }}      onClick={() => setOpen(!isOpen)}    />  )}
+
+Copy code
+
+But what happens when we have two or more components that don't re-render at the
+same time, butdoaffect each other's layout?
+
+function List() {  return (    <>      <Accordion />      <Accordion />    </>  )}
+
+Copy code
+
+When one re-renders, for performance reasons the other won't be able to detect
+changes to its layout.
+
+We can synchronise layout changes across multiple components by wrapping them in
+theLayoutGroup component.
+
+import { LayoutGroup } from "motion/react"function List() {  return (    <LayoutGroup>      <Accordion />      <Accordion />    </LayoutGroup>  )}
+
+Copy code
+
+When layout changes are detected in any groupedmotioncomponent, layout
+animations will trigger across all of them.
+
+
+RELATIVE ANIMATION [./motion-react-layout-animations.txt]
+
+Motion's layout animations useparent-relativecalculations instead ofviewport or
+page-relative.
+
+What this means is if you have a parent and child performing a layout animation
+with different transitions, unlike the browser's View Transition API, the child
+will never get "left behind" by its parent.
+
+By default, these calculations use the top left of the child, but you can change
+this with thelayoutAnchorprop. This accepts0-1progress values forxandywhere0is
+top/left and 1 is bottom/right.
+
+// Pin element to center<motion.ul layout>  <motion.li    layout    layoutAnchor={{ x: 0.5, y: 0.5 }}    transition={{ delay: 1 }}  /></motion.ul>
+
+Copy code
+Layout AnchorOpen example [https://examples.motion.dev/react/layout-anchor]
+
+
+FIXING CHILD DISTORTION DURING LAYOUT ANIMATIONS
+[./motion-react-layout-animations.txt]
+
+Becauselayoutanimations usetransform: scale(), they can sometimes visually
+distort children or certain CSS properties.
+
+ * Child elements:To fix distortion on direct children, these can also be given
+   thelayoutprop.
+
+ * Border radius and box shadow:Motion automatically corrects distortion on
+   these properties, but they must be set via thestyle,animateor other animation
+   prop.
+
+<motion.div layout style={{ borderRadius: 20 }} />
+
+Copy code
+
+
+TROUBLESHOOTING [./motion-react-layout-animations.txt]
+
+
+THE COMPONENT ISN'T ANIMATING [./motion-react-layout-animations.txt]
+
+Ensure the component isnotset todisplay: inline, as browsers don't
+applytransformto these elements.
+
+Ensure the component is re-rendering when you expect the layout animation to
+start.
+
+
+ANIMATIONS DON'T WORK DURING WINDOW RESIZE
+[./motion-react-layout-animations.txt]
+
+Layout animations are blocked during horizontal window resize to improve
+performance and to prevent unnecessary animations.
+
+
+SVG LAYOUT ANIMATIONS ARE BROKEN [./motion-react-layout-animations.txt]
+
+SVG components aren't currently supported with layout animations. SVGs don't
+have layout systems so it's recommended to directly animate their attributes
+likecxetc.
+
+
+CONTENT IS ANIMATING WHEN THE SCROLLBAR APPEARS
+[./motion-react-layout-animations.txt]
+
+Layout changes can affect whether or not a scrollbar is visible. Scrollbars take
+up visible space, which means layouts are then subsequently affected by the
+scrollbar. Layout animations will apply to any layout change.
+
+If you're finding that this is leading to unwanted layout animations, you can
+ensure the scrollbar space is reserved, even when no scrollbar is visible, with
+thescrollbar-gutterCSS rule.
+
+body {  overflow-y: auto;  scrollbar-gutter: stable;}
+
+Copy code
+
+
+THE CONTENT STRETCHES UNDESIRABLY [./motion-react-layout-animations.txt]
+
+This is a natural side-effect of animatingwidthandheightwithscale.
+
+Often, this can be fixed by providing these elements alayoutanimation and
+they'll be scale-corrected.
+
+<motion.section layout>  <motion.img layout /></motion.section>
+
+Copy code
+
+Some elements, like images or text that are changing between different aspect
+ratios, might be better animated withlayout="position".
+
+
+BORDER RADIUS OR BOX SHADOWS ARE BEHAVING STRANGELY
+[./motion-react-layout-animations.txt]
+
+Animatingscaleis performant but can distort some styles
+likeborder-radiusandbox-shadow.
+
+Motion automatically corrects for scale distortion on these properties, but they
+must be set on the element viastyle.
+
+<motion.div layout style={{ borderRadius: 20 }} />
+
+Copy code
+
+
+BORDER LOOKS STRETCHED DURING ANIMATION [./motion-react-layout-animations.txt]
+
+Elements with abordermay look stretched during the animation. This is for two
+reasons:
+
+ 1. Because changingbordertriggers layout recalculations, it defeats the
+    performance benefits of animating viatransform. You might as well
+    animatewidthandheightclassically.
+
+ 2. bordercan't render smaller than1px, which limits the degree of scale
+    correction that Motion can perform on this style.
+
+A work around is to replaceborderwith a parent element with padding that acts as
+aborder.
+
+<motion.div layout style={{ borderRadius: 10, padding: 5 }}>  <motion.div layout style={{ borderRadius: 5 }} /></motion.div>
+
+Copy code
+
+
+TECHNICAL READING [./motion-react-layout-animations.txt]
+
+Interested in the technical details behind layout animations? Nanda does an
+incredible job ofexplaining the challenges [https://www.nan.fyi/magic-motion]of
+animating layout with transforms using interactive examples. Matt, creator of
+Motion, did atalk at Vercel conference
+[https://www.youtube.com/watch?v=5-JIu0u42Jc&ab_channel=Vercel]about the
+implementation details that is largely up to date.
+
+
+MOTION'S LAYOUT ANIMATIONS VS THE VIEW TRANSITIONS API
+[./motion-react-layout-animations.txt]
+
+More browsers are starting to support theView Transitions API
+[https://developer.mozilla.org/en-US/docs/Web/API/View_Transitions_API], which
+is similar to Motion's layout animations.
+
+
+BENEFITS OF VIEW TRANSITIONS API [./motion-react-layout-animations.txt]
+
+The main two benefits of View Transitions is thatit's included in
+browsersandfeatures a unique rendering system.
+
+FILESIZE [./motion-react-layout-animations.txt]
+
+Because the View Transitions API is already included in browsers, it's cheap to
+implement very simple crossfade animations.
+
+However, the CSS complexity can scale quite quickly. Motion's layout animations
+are around 12kb but from there it's very cheap to change transitions, add
+springs, mark matching
+
+RENDERING [./motion-react-layout-animations.txt]
+
+Whereas Motion animates the elements as they exist on the page, View Transitions
+API does something quite unique in that it takes an image snapshot of the
+previous page state, and crossfades it with a live view of the new page state.
+
+For shared elements, it does the same thing, taking little image snapshots and
+then crossfading those with a live view of the element's new state.
+
+This can be leveraged to create interesting effects like full-screen wipes that
+aren't really in the scope of layout animations.Framer's Page Effects
+[https://www.framer.com/academy/lessons/page-effects]were built with the View
+Transitions API and it also extensively uses layout animations. The right tool
+for the right job.
+
+
+DRAWBACKS TO VIEW TRANSITIONS API [./motion-react-layout-animations.txt]
+
+There are quite a few drawbacks to the API vs layout animations:
+
+ * Not interruptible: Interrupting an animation mid-way will snap the animation
+   to the end before starting the next one. This feels very janky.
+
+ * Blocks interaction: The animating elements overlay the "real" page underneath
+   and block pointer events. Makes things feel quite sticky.
+
+ * Difficult to manage IDs: Layout animations allow more than one element with
+   alayoutIdwhereas View Transitions will break if the previous element isn't
+   removed.
+
+ * Less performant:View Transitions take an actual screenshot and animate
+   viawidth/heightvs layout animation'stransform. This is measurably less
+   performant when animating many elements.
+
+ * Doesn't account for scroll: If the page scroll changes during a view
+   transition, elements will incorrectly animate this delta.
+
+ * No relative animations:If a nested element has adelayit will get "left
+   behind" when its parent animates away, whereas Motion handles this kind of
+   relative animation.
+
+ * One animation at a time: View Transitions animate the whole screen, which
+   means combining it with other animations is difficult and other view
+   animations impossible.
+
+All-in-all, each system offers something different and each might be a better
+fit for your needs. In the future it might be that Motion also offers an API
+based on View Transitions API.
+
+Membership
+
+Motion+ unlocks the full animation workflow.
+
+Motion+ adds premium examples, Motion UI and AI Kit for your coding agent.
+
+See Motion+
+[https://motion.dev/plus?utm_source=motion.dev&utm_medium=house-ad&utm_campaign=motion-plus&utm_content=article-content&utm_term=motion-plus-film-2]
+
+
+FAQS [./motion-react-layout-animations.txt]
+
+What is a layout animation?
+
+A layout animation automatically animates an element's size and position when
+the layout changes, like reordering a list, toggling an accordion, or switching
+grid columns. Instead of calculating start and end values yourself, addlayoutto
+a<motion />component and Motion handles it automatically using transforms.
+
+How are layout animations performant if they animate size?
+
+Motion measures the layout change, then animates using CSStransform(translate +
+scale) instead of actually animating width and height. Animating transforms can
+entirely avoid triggering paint.
+
+Why does my content look stretched during a layout animation?
+
+When Motion usesscaleto animate a size change, child elements can get visually
+distorted. Fix this by addinglayoutto the children too and Motion will calculate
+counter-scales them so they appear undistorted. For elements that change aspect
+ratio (like images), uselayout="position"to only animate the position and let
+the size snap.
+
+What's the difference between Motion's layout animations and the View
+Transitions API?
+
+Both animate elements between layout states, but they work differently. Motion
+animates the actual elements using transforms: it's interruptible, doesn't block
+pointer events, and handles multiple simultaneous animations. View Transitions
+takes a screenshot of the old state and crossfades to the new one. It's built
+into browsers but can't be interrupted, blocks interaction during the
+transition, and is less performant when animating many elements.
+
+PreviousReact animation [./motion-react-animation.txt]NextReact scroll animation
+[https://motion.dev/docs/react-scroll-animations]
+Professional animation toolkit
+
+
+ANIMATE FASTER WITH MOTION+.
+
+Unlock580+premium examples, Motion UI, AI Kit and private community access.
+
+Examples 580+
+Tutorials 110+
+AI Kit Included
+Explore Motion+
+[https://motion.dev/plus?referral=Docs+react-layout-animations&utm_source=motion.dev&utm_medium=house-ad&utm_campaign=motion-plus&utm_content=docs-footer]
+
+
+
+RELATED DOCS
+
+03topics
+ 1. LayoutGroup
+    
+    Coordinate React layout animations between Motion components.
+    
+    [https://motion.dev/docs/react-layout-group]
+ 2. AnimateNumber
+    
+    Number ticker and countdown animations for React.
+    
+    [https://motion.dev/docs/react-animate-number]
+ 3. Motion component
+    
+    Animate elements with a declarative API. Supports variants, gestures, and
+    layout animations.
+    
+    [./motion-react-motion-component.txt]
+
+
+RELATED EXAMPLES
+
+Browse all examples [./motion-examples.txt]
+ * iOS App Store [https://motion.dev/examples/react-app-store]
+ * Layout animation [https://motion.dev/examples/react-layout-animation]
+ * Reorder animation [https://motion.dev/examples/react-reorder-items]
+
+
+MOTION IS SUPPORTED BY
+
+Motion Cloud members who help fund Motion’s open-source development.
+
+Become a supporter [https://motion.dev/cloud]
+ * Ariel Rodribuez [https://motion.dev/@ariel]
+ * Damián Navarro [https://motion.dev/@linktoon21]
+ * Beto [https://motion.dev/@betofilippi]
+ * Meepo [https://motion.dev/@meepo]
+ * Abhishek [https://motion.dev/@navrasa]
+ * CNTNAI [https://motion.dev/@cntnai]
+ * Joshosullivam [https://motion.dev/@josh]
+ * Ariel Conti [https://motion.dev/@arielconti10]
+ * nimit [https://motion.dev/@nimit]
+ * Sean Bugeja [https://motion.dev/@sijanc147]
+ * Stanislav Shilin [https://motion.dev/@mrshikadancer]
+ * electrinity [https://motion.dev/@electrinity]

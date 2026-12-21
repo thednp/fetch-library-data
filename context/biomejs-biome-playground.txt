@@ -1,0 +1,4 @@
+PLAYGROUND
+
+© 2023-presentBiome developers and contributors
+[./biomejs-biome-people-and-credits.txt].

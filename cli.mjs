@@ -1,9 +1,9 @@
 #!/usr/bin/env node
 // cli.mjs
 
-import fs from 'node:fs';
-import path from 'node:path';
-import fetchLibraryData from './fetch-library-data.mjs';
+import fs from "node:fs";
+import path from "node:path";
+import fetchLibraryData from "./fetch-library-data.mjs";
 
 /**
  * Parse a shell command string into arguments, respecting single and double quotes.
@@ -11,9 +11,9 @@ import fetchLibraryData from './fetch-library-data.mjs';
  * @returns {string[]}
  */
 function parseShellArgs(script) {
-  const rest = script.replace(/^vpx\s+\.\/cli\.mjs\s+/, '');
+  const rest = script.replace(/^vpx\s+\.\/cli\.mjs\s+/, "");
   const args = [];
-  let current = '';
+  let current = "";
   let inSingle = false;
   let inDouble = false;
   for (const ch of rest) {
@@ -21,18 +21,18 @@ function parseShellArgs(script) {
       inSingle = !inSingle;
       if (!inSingle) {
         args.push(current);
-        current = '';
+        current = "";
       }
     } else if (ch === '"' && !inSingle) {
       inDouble = !inDouble;
       if (!inDouble) {
         args.push(current);
-        current = '';
+        current = "";
       }
-    } else if (ch === ' ' && !inSingle && !inDouble) {
+    } else if (ch === " " && !inSingle && !inDouble) {
       if (current) {
         args.push(current);
-        current = '';
+        current = "";
       }
     } else {
       current += ch;
@@ -48,15 +48,15 @@ function parseShellArgs(script) {
  */
 function listFetchScripts() {
   try {
-    const pkg = JSON.parse(fs.readFileSync(path.resolve('package.json'), 'utf-8'));
+    const pkg = JSON.parse(fs.readFileSync(path.resolve("package.json"), "utf-8"));
     return Object.keys(pkg.scripts || {})
-      .filter(k => k.startsWith('fetch:'))
-      .map(k => {
+      .filter((k) => k.startsWith("fetch:"))
+      .map((k) => {
         // args[0] = libraryName, args[1] = baseUrl, args[2] = mainSelector, args[3] = navSelector
         const args = parseShellArgs(pkg.scripts[k]);
         return {
-          name: k.replace(/^fetch:/, ''),
-          baseUrl: args[1] || '',
+          name: k.replace(/^fetch:/, ""),
+          baseUrl: args[1] || "",
           mainSelector: args[2],
           navSelector: args[3],
         };
@@ -72,13 +72,17 @@ function listFetchScripts() {
 function printHelp() {
   const scripts = listFetchScripts();
   const scriptList = scripts.length
-    ? '\nAvailable libraries (fetch:* scripts in package.json — pass just the name to use one):\n' +
-      scripts.map(s =>
-        `  ${s.name.padEnd(16)} ${s.baseUrl}` +
-        (s.mainSelector ? `  [main: ${s.mainSelector}]` : '') +
-        (s.navSelector ? `  [nav: ${s.navSelector}]` : '')
-      ).join('\n') + '\n'
-    : '';
+    ? "\nAvailable libraries (fetch:* scripts in package.json — pass just the name to use one):\n" +
+      scripts
+        .map(
+          (s) =>
+            `  ${s.name.padEnd(16)} ${s.baseUrl}` +
+            (s.mainSelector ? `  [main: ${s.mainSelector}]` : "") +
+            (s.navSelector ? `  [nav: ${s.navSelector}]` : ""),
+        )
+        .join("\n") +
+      "\n"
+    : "";
   console.log(`
 fetch-library-data — fetch library docs and convert them to LLM-ready .txt files
 
@@ -116,7 +120,7 @@ const baseUrl = process.argv[3];
 const mainSelector = process.argv[4];
 const navSelector = process.argv[5];
 
-if (!libraryName || ['-h', '--help', 'help'].includes(libraryName)) {
+if (!libraryName || ["-h", "--help", "help"].includes(libraryName)) {
   printHelp();
   process.exit(libraryName ? 0 : 1);
 }
@@ -127,24 +131,26 @@ let resolvedMainSelector = mainSelector;
 let resolvedNavSelector = navSelector;
 
 if (!resolvedBaseUrl) {
-  const script = listFetchScripts().find(s => s.name === libraryName);
+  const script = listFetchScripts().find((s) => s.name === libraryName);
   if (script) {
     resolvedBaseUrl = script.baseUrl;
     if (!resolvedMainSelector) resolvedMainSelector = script.mainSelector;
     if (!resolvedNavSelector) resolvedNavSelector = script.navSelector;
   } else {
-    console.error(`\n x No baseUrl given and no "fetch:${libraryName}" script found in package.json.\n`);
+    console.error(
+      `\n x No baseUrl given and no "fetch:${libraryName}" script found in package.json.\n`,
+    );
     printHelp();
     process.exit(1);
   }
 }
 
 fetchLibraryData(libraryName, resolvedBaseUrl, resolvedMainSelector, resolvedNavSelector)
-  .then(res => res)
-  .catch(error => {
+  .then((res) => res)
+  .catch((error) => {
     console.error(error?.message || error);
     process.exit(1);
   })
   .finally(() => {
-    console.log('✔️ Documentation fetched and updated successfully!');
+    console.log("✔️ Documentation fetched and updated successfully!");
   });

@@ -1,0 +1,53 @@
+1. Home [./wrangler-index.txt]
+ 2. /Workers [./wrangler-workers.txt]
+ 3. /Wrangler
+
+
+WRANGLER
+
+Last updatedSep 15, 2026Copy as MarkdownView as Markdown [index.md]Agent setup
+[./wrangler-agent-setup.txt]
+
+
+Wrangler, the Cloudflare Developer Platform command-line interface (CLI), allows
+you to manage Worker projects.
+
+Wrangler commands use the permissions of the authenticated member or API token.
+Refer toWorkers roles and permissions [./wrangler-workers-4.txt]for the minimum
+role required by common Wrangler commands.
+
+ * Install/Update Wrangler [./wrangler-install-and-update.txt]:Get started by
+   installing Wrangler, and update to newer versions by following this guide.
+ * API [./wrangler-api-3.txt]:A set of programmatic APIs that can be integrated
+   with local Cloudflare Workers-related workflows.
+ * Commands [./wrangler-commands-2.txt]:Create, develop, and deploy your
+   Cloudflare Workers with Wrangler commands.
+ * Authentication profiles [./wrangler-profiles.txt]:Maintain separate logins
+   and switch accounts per directory.
+ * Bundling [./wrangler-bundling.txt]:Review Wrangler's default bundling.
+ * Configuration [./wrangler-configuration-8.txt]:Use a configuration file to
+   customize the development and deployment setup for your Worker project and
+   other Developer Platform products.
+ * Custom builds [./wrangler-custom-builds.txt]:Customize how your code is
+   compiled, before being processed by Wrangler.
+ * Deprecations [./wrangler-deprecations.txt]:The differences between Wrangler
+   versions, specifically deprecations and breaking changes.
+ * Environments [./wrangler-environments.txt]:Use environments to create
+   different configurations for the same Worker application.
+ * Migrations
+   [https://developers.cloudflare.com/workers/wrangler/migration/]:Review
+   migration guides for specific versions of Wrangler.
+ * System environment variables
+   [./wrangler-system-environment-variables.txt]:Local environment variables
+   that can change Wrangler's behavior.
+
+PreviousWrangler's unstable_startWorker()
+[./wrangler-unstable_startworker.txt]NextInstall/Update Wrangler
+[./wrangler-install-and-update.txt]
+
+Was this helpful?
+
+YesNo
+Edit page
+[https://github.com/cloudflare/cloudflare-docs/edit/production/src/content/docs/workers/wrangler/index.mdx]Report
+issue [https://github.com/cloudflare/cloudflare-docs/issues/new/choose]

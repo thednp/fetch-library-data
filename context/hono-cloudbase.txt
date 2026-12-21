@@ -1,0 +1,80 @@
+TENCENT CLOUDBASE ./hono-cloudbase.txt
+
+Tencent CloudBase [https://docs.cloudbase.net/en/]is Tencent Cloud's serverless
+backend platform.HTTP Cloud Functions
+[https://docs.cloudbase.net/en/cloud-function/develop/how-to-writing-functions-code]run
+as a plain Node.js process. Your application listens on port9000, and CloudBase
+starts it throughscf_bootstrap
+[https://docs.cloudbase.net/en/cloud-function/develop/scf-bootstrap].@hono/node-server
+[https://github.com/honojs/node-server]works as-is. No extra Hono adapter is
+required.
+
+
+1. SETUP ./hono-cloudbase.txt
+
+Start your project with the "create-hono" command. Selectnodejs.
+
+npmyarnpnpmbun
+sh
+
+npm create hono@latest my-appcd my-appnpm i
+
+sh
+
+yarn create hono my-appcd my-appyarn
+
+sh
+
+pnpm create hono my-appcd my-apppnpm i
+
+sh
+
+bun create hono@latest my-appcd my-appbun i
+
+
+2. HELLO WORLD ./hono-cloudbase.txt
+
+Editsrc/index.ts. CloudBase HTTP Cloud Functions require port9000.
+
+ts
+
+import { serve } from '@hono/node-server'import { Hono } from 'hono'const app = new Hono()app.get('/', (c) => c.text('Hello CloudBase!'))serve({  fetch: app.fetch,  port: 9000,})
+
+
+3. RUN ./hono-cloudbase.txt
+
+sh
+
+npm run dev
+
+Then accesshttp://localhost:9000.
+
+
+4. BOOTSTRAP ./hono-cloudbase.txt
+
+Createscf_bootstrapin the project root (no file extension) and make it
+executable:
+
+sh
+
+#!/bin/bash/var/lang/node20/bin/node dist/index.js
+
+sh
+
+chmod +x scf_bootstrap
+
+Use LF line endings. The Node path must match the function
+runtime;/var/lang/node20/bin/nodeis for Node.js 20.19.
+
+
+5. DEPLOY ./hono-cloudbase.txt
+
+Build the app, then deploy an HTTP function (Node.js 20.19) with theCloudBase
+CLI [https://docs.cloudbase.net/en/cli-v1/functions/deploy]:
+
+sh
+
+npm run buildtcb fn deploy <function-name> --httpFn
+
+For console zip upload, see theNode.js HTTP function quick start
+[https://docs.cloudbase.net/en/cloud-function/quickstart/httpfunc/nodejs].

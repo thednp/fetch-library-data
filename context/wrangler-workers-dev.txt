@@ -1,0 +1,197 @@
+1. Home [./wrangler-index.txt]
+ 2. /Workers [./wrangler-workers.txt]
+ 3. / …
+    Configuration [./wrangler-configuration.txt]
+ 4. /Routes and domains [./wrangler-routing.txt]
+ 5. /workers.dev
+
+
+WORKERS.DEV
+
+Last updatedNov 6, 2026Copy as MarkdownView as Markdown [index.md]Agent setup
+[./wrangler-agent-setup.txt]
+OverviewConfigure workers.devManage access to workers.devBrowser Integrity Check
+on workers.devDisabling workers.devDisabling workers.dev in the
+dashboardDisabling workers.dev in the Wrangler configuration
+fileLimitationsRelated resources
+
+
+Cloudflare Workers accounts come with aworkers.devsubdomain that is configurable
+in the Cloudflare dashboard. Yourworkers.devsubdomain allows you getting started
+quickly by deploying Workers without first onboarding your custom domain to
+Cloudflare.
+
+It's recommended to run production Workers on aWorkers route or custom domain
+[./wrangler-routing.txt], rather than on yourworkers.devsubdomain.
+Yourworkers.devsubdomain is treated as aFree website↗︎
+[https://www.cloudflare.com/plans/]and is intended for personal or hobby
+projects that aren't business-critical.
+
+
+CONFIGUREWORKERS.DEV
+
+./wrangler-workers-dev.txt
+
+workers.devsubdomains take the format:<YOUR_ACCOUNT_SUBDOMAIN>.workers.dev. To
+change yourworkers.devsubdomain:
+
+ 1. In the Cloudflare dashboard, go to theWorkers & Pagespage.
+    
+    Go toWorkers & Pages ↗
+    [https://dash.cloudflare.com/?to=/:account/workers-and-pages]
+
+ 2. SelectChangenext toYour subdomain.
+
+All Workers are assigned aworkers.devroute when they are created or renamed
+following the syntax<YOUR_WORKER_NAME>.<YOUR_SUBDOMAIN>.workers.dev. Thename
+[./wrangler-configuration-8.txt]field in your Worker configuration is used as
+the subdomain for the deployed Worker.
+
+
+MANAGE ACCESS TOWORKERS.DEV
+
+./wrangler-workers-dev.txt
+
+When enabled, yourworkers.devURL is available publicly. You can useCloudflare
+Access
+[https://developers.cloudflare.com/cloudflare-one/access-controls/policies/]to
+require visitors to authenticate before accessingVersion URLs
+[./wrangler-version-urls.txt],Preview URLs [./wrangler-previews.txt], and
+Deployment URLs. You can limit access to yourself, your teammates, your
+organization, or anyone else you specify in youraccess policy
+[https://developers.cloudflare.com/cloudflare-one/access-controls/policies/].
+
+Access can protect one Worker's productionworkers.devURL, preview URLs, or both.
+You can also protect all Workers or all Worker previews in an account.
+
+To use details about the signed-in user in your Worker, usectx.access
+[./wrangler-cloudflare-access.txt]. You can also read theuser's identity
+[https://developers.cloudflare.com/cloudflare-one/access-controls/applications/http-apps/authorization-cookie/application-token/#user-identity]from
+the validated JWT or the/cdn-cgi/access/get-identityendpoint.
+
+
+BROWSER INTEGRITY CHECK ONWORKERS.DEV
+
+./wrangler-workers-dev.txt
+
+All requests to aworkers.devhostname are evaluated byBrowser Integrity Check
+[https://developers.cloudflare.com/waf/tools/browser-integrity-check/](BIC) on
+the Cloudflare-managedworkers.devzone. This includesPreview URLs
+[./wrangler-previews.txt]andVersion URLs [./wrangler-version-urls.txt].
+
+ * You cannot turn off this check for aworkers.devhostname.
+ * Turning off BIC in your own zone, or adding acustom rule
+   [https://developers.cloudflare.com/waf/custom-rules/skip/]orconfiguration
+   rule [https://developers.cloudflare.com/rules/configuration-rules/]that skips
+   or turns off BIC, only affects your zone. It does not affect the check on
+   theworkers.devzone.
+ * Automated clients that send some default libraryUser-Agentheaders (for
+   example, the default Pythonurllibuser agent) receiveerror 1010
+   [https://developers.cloudflare.com/support/troubleshooting/http-status-codes/cloudflare-1xxx-errors/error-1010/]before
+   your Worker runs. These requests do not appear in your Worker logs.
+
+To allow automated clients to reach your Worker:
+
+ 1. Recommended:Configure the client to send a descriptiveUser-Agentheader that
+    identifies your application. The client does not need to send a browser user
+    agent. For example, in Python:
+    
+    import urllib.requestreq = urllib.request.Request(    "https://example.com/data.json",    headers={"User-Agent": "my-app/1.0 (+https://example.com)"},)urllib.request.urlopen(req)
+
+ 2. Serve your Worker on aCustom Domain [./wrangler-custom-domains.txt]orroute
+    [./wrangler-routes.txt]in a zone you own. You can then create aconfiguration
+    rule [https://developers.cloudflare.com/rules/configuration-rules/]that
+    turns off Browser Integrity Check, or acustom rule
+    [https://developers.cloudflare.com/waf/custom-rules/skip/]that skips it, for
+    only the paths that need it.
+
+
+DISABLINGWORKERS.DEV
+
+./wrangler-workers-dev.txt
+
+
+DISABLINGWORKERS.DEVIN THE DASHBOARD
+
+./wrangler-workers-dev.txt
+
+To disable theworkers.devroute for a Worker:
+
+ 1. In the Cloudflare dashboard, go to theWorkers & Pagespage.
+    
+    Go toWorkers & Pages ↗
+    [https://dash.cloudflare.com/?to=/:account/workers-and-pages]
+
+ 2. InOverview, select your Worker.
+
+ 3. Go toSettings>Domains & Routes.
+
+ 4. Onworkers.devclick "Disable".
+
+ 5. Confirm you want to disable.
+
+
+DISABLINGWORKERS.DEVIN THE WRANGLER CONFIGURATION FILE
+
+./wrangler-workers-dev.txt
+
+To disable theworkers.devroute for a Worker, include the following in your
+Worker'sWrangler configuration file [./wrangler-configuration-8.txt]:
+
+{	"workers_dev": false}
+
+workers_dev = false
+
+When you redeploy your Worker with this change, theworkers.devroute will be
+disabled. Disabling yourworkers.devroute does not disableVersion URLs
+[./wrangler-version-urls.txt],Preview URLs [./wrangler-previews.txt], or
+Deployment URLs.
+
+If you do not specifyworkers_dev = falsebut add aroutescomponent
+[./wrangler-configuration-8.txt]to yourWrangler configuration file
+[./wrangler-configuration-8.txt], the value ofworkers_devwill be inferred
+asfalseon the next deploy.
+
+Caution
+
+If you disable yourworkers.devroute in the Cloudflare dashboard but do not
+update your Worker's Wrangler file withworkers_dev = false, theworkers.devroute
+will be re-enabled the next time you deploy your Worker with Wrangler.
+
+
+LIMITATIONS
+
+./wrangler-workers-dev.txt
+
+When deploying a Worker with aworkers.devsubdomain enabled, your Worker name
+must meet the following requirements:
+
+ * Must be 63 characters or less
+ * Must contain only alphanumeric characters (a-z,A-Z,0-9) and dashes (-)
+ * Cannot start or end with a dash (-)
+
+These restrictions apply because the Worker name is used as a DNS label in
+yourworkers.devURL. DNS labels have a maximum length of 63 characters and cannot
+begin or end with a dash.
+
+Note
+
+Worker names can be up to 255 characters when not using aworkers.devsubdomain.
+If you need a longer name, you can disableworkers.devand useroutes
+[./wrangler-routes.txt]orcustom domains [./wrangler-custom-domains.txt]instead.
+
+
+RELATED RESOURCES
+
+./wrangler-workers-dev.txt
+ * Announcingworkers.dev↗︎ [https://blog.cloudflare.com/announcing-workers-dev]
+ * Wrangler routes configuration [./wrangler-configuration-8.txt]
+
+PreviousRoutes [./wrangler-routes.txt]NextSecrets [./wrangler-secrets.txt]
+
+Was this helpful?
+
+YesNo
+Edit page
+[https://github.com/cloudflare/cloudflare-docs/edit/production/src/content/docs/workers/configuration/routing/workers-dev.mdx]Report
+issue [https://github.com/cloudflare/cloudflare-docs/issues/new/choose]

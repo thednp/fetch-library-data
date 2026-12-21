@@ -1,0 +1,24 @@
+COOKBOOK ./pinia-cookbook.txt
+
+ * Migrating from Vuex ≤4 [./migration-vuex.html]: A migration guide for
+   converting Vuex ≤4 projects.
+ * HMR [./hot-module-replacement.html]: How to activate hot module replacement
+   and improve the developer experience.
+ * Testing Stores (WIP) [./testing.html]: How to unit test Stores and mock them
+   in component unit tests.
+ * Composing Stores [./composing-stores.html]: How to cross use multiple stores.
+   e.g. using the user store in the cart store.
+ * Options API [./options-api.html]: How to use Pinia without the composition
+   API, outside ofsetup().
+ * VSCode Snippets [./vscode-snippets.html]: Useful snippets to speed up
+   development with Pinia in VSCode.
+ * Migrating from v2 to v3 [./migration-v2-v3.html]: A migration guide for
+   upgrading to Pinia v3.
+ * Migrating from 0.x (v1) to v2 [./migration-v1-v2.html]: A migration guide for
+   upgrading to Pinia v2.
+ * Dealing with composables [./composables.html]: How to use and share
+   composables with Pinia stores.
+ * Disposing Stores [./disposing-stores.html]:
+   What$dispose()anddisposePinia()do, and why you rarely need them.
+ * Migrating from 0.0.7 [./migration-0-0-7.html]: A migration guide with more
+   examples than the changelog.

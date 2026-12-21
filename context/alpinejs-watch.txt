@@ -1,0 +1,89 @@
+$WATCH
+
+You can "watch" a component property using the$watchmagic method. For example:
+
+
+      
+<divx-data="{ open: false }"x-init="$watch('open', value=> console.log(value))">
+      
+    <button @click="open =! open">Toggle Open</button>
+      
+</div>
+
+
+In the above example, when the button is pressed andopenis changed, the provided
+callback will fire andconsole.logthe new value:
+
+You can watch deeply nested properties using "dot" notation
+
+
+      
+<divx-data="{ foo: { bar: 'baz' }}"x-init="$watch('foo.bar', value=> console.log(value))">
+      
+    <button @click="foo.bar ='bob'">Toggle Open</button>
+      
+</div>
+
+
+When the<button>is pressed,foo.barwill be set to "bob", and "bob" will be logged
+to the console.
+
+
+GETTING THE "OLD" VALUE [./alpinejs-watch.txt]
+
+$watchkeeps track of the previous value of the property being watched, You can
+access it using the optional second argument to the callback like so:
+
+
+      
+<divx-data="{ open: false }"x-init="$watch('open', (value, oldValue) => console.log(value, oldValue))">
+      
+    <button @click="open =! open">Toggle Open</button>
+      
+</div>
+
+
+
+DEEP WATCHING [./alpinejs-watch.txt]
+
+$watchautomatically watches from changes at any level but you should keep in
+mind that, when a change is detected, the watcher will return the value of the
+observed property, not the value of the subproperty that has changed.
+
+
+      
+<divx-data="{ foo: { bar: 'baz' }}"x-init="$watch('foo', (value, oldValue) => console.log(value, oldValue))">
+      
+    <button @click="foo.bar ='bob'">Update</button>
+      
+</div>
+
+
+When the<button>is pressed,foo.barwill be set to "bob", and "{bar: 'bob'} {bar:
+'baz'}" will be logged to the console (new and old value).
+
+> ⚠️ Changing a property of a "watched" object as a side effect of
+> the$watchcallback will generate an infinite loop and eventually error.
+
+
+      
+<!-- 🚫 Infinite loop -->
+      
+<divx-data="{ foo: { bar: 'baz', bob: 'lob' }}"x-init="$watch('foo', value=> foo.bob = foo.bar)">
+      
+    <button @click="foo.bar ='bob'">Update</button>
+      
+</div>
+
+
+Ecosystem sponsor
+
+Postmark delivers your app's transactional and broadcast email fast, with
+industry-leading deliverability and the tools developers need to see exactly
+what happened to every message.
+
+postmarkapp.com → [https://postmarkapp.com]
+← $store [./alpinejs-store.txt]
+$dispatch → [./alpinejs-dispatch.txt]
+
+Code highlighting provided byTorchlight [https://torchlight.dev]

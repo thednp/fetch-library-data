@@ -1,0 +1,1485 @@
+Was this page helpful?
+
+
+ * Get Started
+   * TS for the New Programmer [./typescript-typescript-from-scratch.txt]
+   * TypeScript for JS Programmers [./typescript-typescript-in-5-minutes.txt]
+   * TS for Java/C# Programmers [./typescript-typescript-in-5-minutes-oop.txt]
+   * TS for Functional Programmers
+     [./typescript-typescript-in-5-minutes-func.txt]
+   * TypeScript Tooling in 5 minutes
+     [./typescript-typescript-tooling-in-5-minutes.txt]
+ * Handbook
+   * The TypeScript Handbook [./typescript-intro.txt]
+   * The Basics [./typescript-basic-types.txt]
+   * Everyday Types [./typescript-everyday-types.txt]
+   * Narrowing [./typescript-narrowing.txt]
+   * More on Functions [./typescript-functions.txt]
+   * Object Types [./typescript-objects.txt]
+   * Type Manipulation
+     * Creating Types from Types [./typescript-types-from-types.txt]
+     * Generics [./typescript-generics.txt]
+     * Keyof Type Operator [./typescript-keyof-types.txt]
+     * Typeof Type Operator [./typescript-typeof-types.txt]
+     * Indexed Access Types [./typescript-indexed-access-types.txt]
+     * Conditional Types [./typescript-conditional-types.txt]
+     * Mapped Types [./typescript-mapped-types.txt]
+     * Template Literal Types [./typescript-template-literal-types.txt]
+   * Classes [./typescript-classes.txt]
+   * Modules [./typescript-modules.txt]
+ * Reference
+   * Utility Types [./typescript-utility-types.txt]
+   * Cheat Sheets [./typescript-cheatsheets.txt]
+   * Decorators [./typescript-decorators.txt]
+   * Declaration Merging [./typescript-declaration-merging.txt]
+   * Enums [./typescript-enums.txt]
+   * Iterators and Generators [./typescript-iterators-and-generators.txt]
+   * JSX [./typescript-jsx.txt]
+   * Mixins [./typescript-mixins.txt]
+   * Namespaces [./typescript-namespaces.txt]
+   * Namespaces and Modules [./typescript-namespaces-and-modules.txt]
+   * Symbols [./typescript-symbols.txt]
+   * Triple-Slash Directives [./typescript-triple-slash-directives.txt]
+   * Type Compatibility [./typescript-type-compatibility.txt]
+   * Type Inference [./typescript-type-inference.txt]
+   * Variable Declaration [./typescript-variable-declarations.txt]
+ * Modules Reference
+   * Introduction [./typescript-introduction.txt]
+   * Theory [./typescript-theory.txt]
+   * Guides
+     * Choosing Compiler Options [./typescript-choosing-compiler-options.txt]
+   * Reference [./typescript-reference.txt]
+   * Appendices
+     * ESM/CJS Interoperability [./typescript-esm-cjs-interop.txt]
+ * Tutorials
+   * ASP.NET Core [./typescript-asp-net-core.txt]
+   * Gulp [./typescript-gulp.txt]
+   * DOM Manipulation [./typescript-dom-manipulation.txt]
+   * Migrating from JavaScript [./typescript-migrating-from-javascript.txt]
+   * Using Babel with TypeScript [./typescript-babel-with-typescript.txt]
+ * What's New
+   * TypeScript 6.0
+     [https://www.typescriptlang.org/docs/handbook/release-notes/typescript-6-0.html]
+   * TypeScript 5.9
+     [https://www.typescriptlang.org/docs/handbook/release-notes/typescript-5-9.html]
+   * TypeScript 5.8
+     [https://www.typescriptlang.org/docs/handbook/release-notes/typescript-5-8.html]
+   * TypeScript 5.7
+     [https://www.typescriptlang.org/docs/handbook/release-notes/typescript-5-7.html]
+   * TypeScript 5.6
+     [https://www.typescriptlang.org/docs/handbook/release-notes/typescript-5-6.html]
+   * TypeScript 5.5
+     [https://www.typescriptlang.org/docs/handbook/release-notes/typescript-5-5.html]
+   * TypeScript 5.4
+     [https://www.typescriptlang.org/docs/handbook/release-notes/typescript-5-4.html]
+   * TypeScript 5.3
+     [https://www.typescriptlang.org/docs/handbook/release-notes/typescript-5-3.html]
+   * TypeScript 5.2
+     [https://www.typescriptlang.org/docs/handbook/release-notes/typescript-5-2.html]
+   * TypeScript 5.1
+     [https://www.typescriptlang.org/docs/handbook/release-notes/typescript-5-1.html]
+   * TypeScript 5.0
+     [https://www.typescriptlang.org/docs/handbook/release-notes/typescript-5-0.html]
+   * TypeScript 4.9
+     [https://www.typescriptlang.org/docs/handbook/release-notes/typescript-4-9.html]
+   * TypeScript 4.8
+     [https://www.typescriptlang.org/docs/handbook/release-notes/typescript-4-8.html]
+   * TypeScript 4.7
+     [https://www.typescriptlang.org/docs/handbook/release-notes/typescript-4-7.html]
+   * TypeScript 4.6
+     [https://www.typescriptlang.org/docs/handbook/release-notes/typescript-4-6.html]
+   * TypeScript 4.5
+     [https://www.typescriptlang.org/docs/handbook/release-notes/typescript-4-5.html]
+   * TypeScript 4.4
+     [https://www.typescriptlang.org/docs/handbook/release-notes/typescript-4-4.html]
+   * TypeScript 4.3
+     [https://www.typescriptlang.org/docs/handbook/release-notes/typescript-4-3.html]
+   * TypeScript 4.2
+     [https://www.typescriptlang.org/docs/handbook/release-notes/typescript-4-2.html]
+   * TypeScript 4.1
+     [https://www.typescriptlang.org/docs/handbook/release-notes/typescript-4-1.html]
+   * TypeScript 4.0
+     [https://www.typescriptlang.org/docs/handbook/release-notes/typescript-4-0.html]
+   * TypeScript 3.9
+     [https://www.typescriptlang.org/docs/handbook/release-notes/typescript-3-9.html]
+   * TypeScript 3.8
+     [https://www.typescriptlang.org/docs/handbook/release-notes/typescript-3-8.html]
+   * TypeScript 3.7
+     [https://www.typescriptlang.org/docs/handbook/release-notes/typescript-3-7.html]
+   * TypeScript 3.6
+     [https://www.typescriptlang.org/docs/handbook/release-notes/typescript-3-6.html]
+   * TypeScript 3.5
+     [https://www.typescriptlang.org/docs/handbook/release-notes/typescript-3-5.html]
+   * TypeScript 3.4
+     [https://www.typescriptlang.org/docs/handbook/release-notes/typescript-3-4.html]
+   * TypeScript 3.3
+     [https://www.typescriptlang.org/docs/handbook/release-notes/typescript-3-3.html]
+   * TypeScript 3.2
+     [https://www.typescriptlang.org/docs/handbook/release-notes/typescript-3-2.html]
+   * TypeScript 3.1
+     [https://www.typescriptlang.org/docs/handbook/release-notes/typescript-3-1.html]
+   * TypeScript 3.0
+     [https://www.typescriptlang.org/docs/handbook/release-notes/typescript-3-0.html]
+   * TypeScript 2.9
+     [https://www.typescriptlang.org/docs/handbook/release-notes/typescript-2-9.html]
+   * TypeScript 2.8
+     [https://www.typescriptlang.org/docs/handbook/release-notes/typescript-2-8.html]
+   * TypeScript 2.7
+     [https://www.typescriptlang.org/docs/handbook/release-notes/typescript-2-7.html]
+   * TypeScript 2.6
+     [https://www.typescriptlang.org/docs/handbook/release-notes/typescript-2-6.html]
+   * TypeScript 2.5
+     [https://www.typescriptlang.org/docs/handbook/release-notes/typescript-2-5.html]
+   * TypeScript 2.4
+     [https://www.typescriptlang.org/docs/handbook/release-notes/typescript-2-4.html]
+   * TypeScript 2.3
+     [https://www.typescriptlang.org/docs/handbook/release-notes/typescript-2-3.html]
+   * TypeScript 2.2
+     [https://www.typescriptlang.org/docs/handbook/release-notes/typescript-2-2.html]
+   * TypeScript 2.1
+     [https://www.typescriptlang.org/docs/handbook/release-notes/typescript-2-1.html]
+   * TypeScript 2.0
+     [https://www.typescriptlang.org/docs/handbook/release-notes/typescript-2-0.html]
+   * TypeScript 1.8
+     [https://www.typescriptlang.org/docs/handbook/release-notes/typescript-1-8.html]
+   * TypeScript 1.7
+     [https://www.typescriptlang.org/docs/handbook/release-notes/typescript-1-7.html]
+   * TypeScript 1.6
+     [https://www.typescriptlang.org/docs/handbook/release-notes/typescript-1-6.html]
+   * TypeScript 1.5
+     [https://www.typescriptlang.org/docs/handbook/release-notes/typescript-1-5.html]
+   * TypeScript 1.4
+     [https://www.typescriptlang.org/docs/handbook/release-notes/typescript-1-4.html]
+   * TypeScript 1.3
+     [https://www.typescriptlang.org/docs/handbook/release-notes/typescript-1-3.html]
+   * TypeScript 1.1
+     [https://www.typescriptlang.org/docs/handbook/release-notes/typescript-1-1.html]
+ * Declaration Files
+   * Introduction [./typescript-introduction-2.txt]
+   * Declaration Reference [./typescript-by-example.txt]
+   * Library Structures [./typescript-library-structures.txt]
+   * .d.ts Templates
+     * Modules .d.ts [./typescript-module-d-ts.txt]
+     * Module: Plugin [./typescript-module-plugin-d-ts.txt]
+     * Module: Class [./typescript-module-class-d-ts.txt]
+     * Module: Function [./typescript-module-function-d-ts.txt]
+     * Global .d.ts [./typescript-global-d-ts.txt]
+     * Global: Modifying Module [./typescript-global-modifying-module-d-ts.txt]
+   * Do's and Don'ts [./typescript-do-s-and-don-ts.txt]
+   * Deep Dive [./typescript-deep-dive.txt]
+   * Publishing [./typescript-publishing.txt]
+   * Consumption [./typescript-consumption.txt]
+ * JavaScript
+   * JS Projects Utilizing TypeScript [./typescript-intro-to-js-ts.txt]
+   * Type Checking JavaScript Files
+     [./typescript-type-checking-javascript-files.txt]
+   * JSDoc Reference [./typescript-jsdoc-supported-types.txt]
+   * Creating .d.ts Files from .js files [./typescript-dts-from-js.txt]
+ * Project Configuration
+   * What is a tsconfig.json [./typescript-tsconfig-json.txt]
+   * Compiler Options in MSBuild [./typescript-compiler-options-in-msbuild.txt]
+   * TSConfig Reference [./typescript-tsconfig.txt]
+   * tsc CLI Options [./typescript-compiler-options.txt]
+   * Project References [./typescript-project-references.txt]
+   * Integrating with Build Tools
+     [./typescript-integrating-with-build-tools.txt]
+   * Configuring Watch [./typescript-configuring-watch.txt]
+   * Nightly Builds [./typescript-nightly-builds.txt]
+
+
+EVERYDAY TYPES
+
+In this chapter, we’ll cover some of the most common types of values you’ll find
+in JavaScript code, and explain the corresponding ways to describe those types
+in TypeScript. This isn’t an exhaustive list, and future chapters will describe
+more ways to name and use other types.
+
+Types can also appear in many moreplacesthan just type annotations. As we learn
+about the types themselves, we’ll also learn about the places where we can refer
+to these types to form new constructs.
+
+We’ll start by reviewing the most basic and common types you might encounter
+when writing JavaScript or TypeScript code. These will later form the core
+building blocks of more complex types.
+
+
+./typescript-everyday-types.txtTHE PRIMITIVES:STRING,NUMBER, ANDBOOLEAN
+
+JavaScript has three very commonly usedprimitives
+[https://developer.mozilla.org/en-US/docs/Glossary/Primitive]:string,number,
+andboolean. Each has a corresponding type in TypeScript. As you might expect,
+these are the same names you’d see if you used the JavaScripttypeofoperator on a
+value of those types:
+
+ * stringrepresents string values like"Hello, world"
+ * numberis for numbers like42. JavaScript does not have a special runtime value
+   for integers, so there’s no equivalent tointorfloat- everything is
+   simplynumber
+ * booleanis for the two valuestrueandfalse
+
+> The type namesString,Number, andBoolean(starting with capital letters) are
+> legal, but refer to some special built-in types that will very rarely appear
+> in your code.Alwaysusestring,number, orbooleanfor types.
+
+
+./typescript-everyday-types.txtARRAYS
+
+To specify the type of an array like[1, 2, 3], you can use the syntaxnumber[];
+this syntax works for any type (e.g.string[]is an array of strings, and so on).
+You may also see this written asArray<number>, which means the same thing. We’ll
+learn more about the syntaxT<U>when we covergenerics.
+
+> Note that[number]is a different thing; refer to the section onTuples
+> [./typescript-objects.txt].
+
+
+./typescript-everyday-types.txtANY
+
+TypeScript also has a special type,any, that you can use whenever you don’t want
+a particular value to cause typechecking errors.
+
+When a value is of typeany, you can access any properties of it (which will in
+turn be of typeany), call it like a function, assign it to (or from) a value of
+any type, or pretty much anything else that’s syntactically legal:
+
+
+            
+ts
+            
+
+                
+letobj: any = { x:0 };
+                
+// None of the following lines of code will throw compiler errors.
+                
+// Using `any` disables all further type checking, and it is assumed
+                
+// you know the environment better than TypeScript.
+                
+obj.foo();
+                
+obj();
+                
+obj.bar = 100;
+                
+obj = "hello";
+                
+constn: number = obj;
+Try./typescript-play.txt
+          
+
+Theanytype is useful when you don’t want to write out a long type just to
+convince TypeScript that a particular line of code is okay.
+
+
+./typescript-everyday-types.txtNOIMPLICITANY
+
+When you don’t specify a type, and TypeScript can’t infer it from context, the
+compiler will typically default toany.
+
+You usually want to avoid this, though, becauseanyisn’t type-checked. Use the
+compiler flagnoImplicitAny [./typescript-tsconfig.txt]to flag any implicitanyas
+an error.
+
+
+./typescript-everyday-types.txtTYPE ANNOTATIONS ON VARIABLES
+
+When you declare a variable usingconst,var, orlet, you can optionally add a type
+annotation to explicitly specify the type of the variable:
+
+
+            
+ts
+            
+
+                
+letmyName: string = "Alice";
+Try./typescript-play.txt
+          
+
+> TypeScript doesn’t use “types on the left”-style declarations likeint x =
+> 0;Type annotations will always goafterthe thing being typed.
+
+In most cases, though, this isn’t needed. Wherever possible, TypeScript tries to
+automaticallyinferthe types in your code. For example, the type of a variable is
+inferred based on the type of its initializer:
+
+
+            
+ts
+            
+
+                
+// No type annotation needed -- 'myName' inferred as type 'string'
+                
+letmyName = "Alice";
+Try./typescript-play.txt
+          
+
+For the most part you don’t need to explicitly learn the rules of inference. If
+you’re starting out, try using fewer type annotations than you think - you might
+be surprised how few you need for TypeScript to fully understand what’s going
+on.
+
+
+./typescript-everyday-types.txtFUNCTIONS
+
+Functions are the primary means of passing data around in JavaScript. TypeScript
+allows you to specify the types of both the input and output values of
+functions.
+
+
+./typescript-everyday-types.txtPARAMETER TYPE ANNOTATIONS
+
+When you declare a function, you can add type annotations after each parameter
+to declare what types of parameters the function accepts. Parameter type
+annotations go after the parameter name:
+
+
+            
+ts
+            
+
+                
+// Parameter type annotation
+                
+functiongreet(name: string) {
+                
+console.log("Hello, " + name.toUpperCase() + "!!");
+                
+}
+Try./typescript-play.txt
+          
+
+When a parameter has a type annotation, arguments to that function will be
+checked:
+
+
+            
+ts
+            
+
+                
+// Would be a runtime error if executed!
+                
+greet(42);
+Argument of type 'number' is not assignable to parameter of type 'string'.2345Argument of type 'number' is not assignable to parameter of type 'string'.
+Try./typescript-play.txt
+          
+
+> Even if you don’t have type annotations on your parameters, TypeScript will
+> still check that you passed the right number of arguments.
+
+
+./typescript-everyday-types.txtRETURN TYPE ANNOTATIONS
+
+You can also add return type annotations. Return type annotations appear after
+the parameter list:
+
+
+            
+ts
+            
+
+                
+functiongetFavoriteNumber(): number {
+                
+return26;
+                
+}
+Try./typescript-play.txt
+          
+
+Much like variable type annotations, you usually don’t need a return type
+annotation because TypeScript will infer the function’s return type based on
+itsreturnstatements. The type annotation in the above example doesn’t change
+anything. Some codebases will explicitly specify a return type for documentation
+purposes, to prevent accidental changes, or just for personal preference.
+
+./typescript-everyday-types.txtFUNCTIONS WHICH RETURN PROMISES
+
+If you want to annotate the return type of a function which returns a promise,
+you should use thePromisetype:
+
+
+            
+ts
+            
+
+                
+asyncfunctiongetFavoriteNumber(): Promise<number> {
+                
+return26;
+                
+}
+Try./typescript-play.txt
+          
+
+
+./typescript-everyday-types.txtANONYMOUS FUNCTIONS
+
+Anonymous functions are a little bit different from function declarations. When
+a function appears in a place where TypeScript can determine how it’s going to
+be called, the parameters of that function are automatically given types.
+
+Here’s an example:
+
+
+            
+ts
+            
+
+                
+constnames = ["Alice", "Bob", "Eve"];
+                
+ 
+                
+// Contextual typing for function - parameter s inferred to have type string
+                
+names.forEach(function (s) {
+                
+console.log(s.toUpperCase());
+                
+});
+                
+ 
+                
+// Contextual typing also applies to arrow functions
+                
+names.forEach((s) => {
+                
+console.log(s.toUpperCase());
+                
+});
+Try./typescript-play.txt
+          
+
+Even though the parametersdidn’t have a type annotation, TypeScript used the
+types of theforEachfunction, along with the inferred type of the array, to
+determine the typeswill have.
+
+This process is calledcontextual typingbecause thecontextthat the function
+occurred within informs what type it should have.
+
+Similar to the inference rules, you don’t need to explicitly learn how this
+happens, but understanding that itdoeshappen can help you notice when type
+annotations aren’t needed. Later, we’ll see more examples of how the context
+that a value occurs in can affect its type.
+
+
+./typescript-everyday-types.txtOBJECT TYPES
+
+Apart from primitives, the most common sort of type you’ll encounter is anobject
+type. This refers to any JavaScript value with properties, which is almost all
+of them! To define an object type, we simply list its properties and their
+types.
+
+For example, here’s a function that takes a point-like object:
+
+
+            
+ts
+            
+
+                
+// The parameter's type annotation is an object type
+                
+functionprintCoord(pt: { x: number; y: number }) {
+                
+console.log("The coordinate's x value is " + pt.x);
+                
+console.log("The coordinate's y value is " + pt.y);
+                
+}
+                
+printCoord({ x:3, y:7 });
+Try./typescript-play.txt
+          
+
+Here, we annotated the parameter with a type with two properties -xandy- which
+are both of typenumber. You can use,or;to separate the properties, and the last
+separator is optional either way.
+
+The type part of each property is also optional. If you don’t specify a type, it
+will be assumed to beany.
+
+
+./typescript-everyday-types.txtOPTIONAL PROPERTIES
+
+Object types can also specify that some or all of their properties areoptional.
+To do this, add a?after the property name:
+
+
+            
+ts
+            
+
+                
+functionprintName(obj: { first: string; last?: string }) {
+                
+// ...
+                
+}
+                
+// Both OK
+                
+printName({ first:"Bob" });
+                
+printName({ first:"Alice", last:"Alisson" });
+Try./typescript-play.txt
+          
+
+In JavaScript, if you access a property that doesn’t exist, you’ll get the
+valueundefinedrather than a runtime error. Because of this, when youreadfrom an
+optional property, you’ll have to check forundefinedbefore using it.
+
+
+            
+ts
+            
+
+                
+functionprintName(obj: { first: string; last?: string }) {
+                
+// Error - might crash if 'obj.last' wasn't provided!
+                
+console.log(obj.last.toUpperCase());
+'obj.last' is possibly 'undefined'.18048'obj.last' is possibly 'undefined'.
+                
+if (obj.last !== undefined) {
+                
+// OK
+                
+console.log(obj.last.toUpperCase());
+                
+  }
+                
+ 
+                
+// A safe alternative using modern JavaScript syntax:
+                
+console.log(obj.last?.toUpperCase());
+                
+}
+Try./typescript-play.txt
+          
+
+
+./typescript-everyday-types.txtUNION TYPES
+
+TypeScript’s type system allows you to build new types out of existing ones
+using a large variety of operators. Now that we know how to write a few types,
+it’s time to startcombiningthem in interesting ways.
+
+
+./typescript-everyday-types.txtDEFINING A UNION TYPE
+
+The first way to combine types you might see is auniontype. A union type is a
+type formed from two or more other types, representing values that may beany
+oneof those types. We refer to each of these types as the union’smembers.
+
+Let’s write a function that can operate on strings or numbers:
+
+
+            
+ts
+            
+
+                
+functionprintId(id: number | string) {
+                
+console.log("Your ID is: " + id);
+                
+}
+                
+// OK
+                
+printId(101);
+                
+// OK
+                
+printId("202");
+                
+// Error
+                
+printId({ myID:22342 });
+Argument of type '{ myID: number; }' is not assignable to parameter of type 'string | number'.2345Argument of type '{ myID: number; }' is not assignable to parameter of type 'string | number'.
+Try./typescript-play.txt
+          
+
+> The separator of the union members is allowed before the first element, so you
+> could also write this:
+> 
+> 
+>               
+> ts
+>               
+> 
+>                   
+> functionprintTextOrNumberOrBool(
+>                   
+> textOrNumberOrBool:
+>                   
+>     | string
+>                   
+>     | number
+>                   
+>     | boolean
+>                   
+> ) {
+>                   
+> console.log(textOrNumberOrBool);
+>                   
+> }
+> Try./typescript-play.txt
+>             
+
+
+./typescript-everyday-types.txtWORKING WITH UNION TYPES
+
+It’s easy toprovidea value matching a union type - simply provide a type
+matching any of the union’s members. If youhavea value of a union type, how do
+you work with it?
+
+TypeScript will only allow an operation if it is valid foreverymember of the
+union. For example, if you have the unionstring | number, you can’t use methods
+that are only available onstring:
+
+
+            
+ts
+            
+
+                
+functionprintId(id: number | string) {
+                
+console.log(id.toUpperCase());
+Property 'toUpperCase' does not exist on type 'string | number'.
+  Property 'toUpperCase' does not exist on type 'number'.2339Property 'toUpperCase' does not exist on type 'string | number'.
+  Property 'toUpperCase' does not exist on type 'number'.
+                
+}
+Try./typescript-play.txt
+          
+
+The solution is tonarrowthe union with code, the same as you would in JavaScript
+without type annotations.Narrowingoccurs when TypeScript can deduce a more
+specific type for a value based on the structure of the code.
+
+For example, TypeScript knows that only astringvalue will have
+atypeofvalue"string":
+
+
+            
+ts
+            
+
+                
+functionprintId(id: number | string) {
+                
+if (typeofid === "string") {
+                
+// In this branch, id is of type 'string'
+                
+console.log(id.toUpperCase());
+                
+  } else {
+                
+// Here, id is of type 'number'
+                
+console.log(id);
+                
+  }
+                
+}
+Try./typescript-play.txt
+          
+
+Another example is to use a function likeArray.isArray:
+
+
+            
+ts
+            
+
+                
+functionwelcomePeople(x: string[] | string) {
+                
+if (Array.isArray(x)) {
+                
+// Here: 'x' is 'string[]'
+                
+console.log("Hello, " + x.join(" and "));
+                
+  } else {
+                
+// Here: 'x' is 'string'
+                
+console.log("Welcome lone traveler " + x);
+                
+  }
+                
+}
+Try./typescript-play.txt
+          
+
+Notice that in theelsebranch, we don’t need to do anything special - ifxwasn’t
+astring[], then it must have been astring.
+
+Sometimes you’ll have a union where all the members have something in common.
+For example, both arrays and strings have aslicemethod. If every member in a
+union has a property in common, you can use that property without narrowing:
+
+
+            
+ts
+            
+
+                
+// Return type is inferred as number[] | string
+                
+functiongetFirstThree(x: number[] | string) {
+                
+returnx.slice(0, 3);
+                
+}
+Try./typescript-play.txt
+          
+
+> It might be confusing that aunionof types appears to have theintersectionof
+> those types’ properties. This is not an accident - the nameunioncomes from
+> type theory. Theunionnumber | stringis composed by taking the unionof the
+> valuesfrom each type. Notice that given two sets with corresponding facts
+> about each set, only theintersectionof those facts applies to theunionof the
+> sets themselves. For example, if we had a room of tall people wearing hats,
+> and another room of Spanish speakers wearing hats, after combining those
+> rooms, the only thing we know abouteveryperson is that they must be wearing a
+> hat.
+
+
+./typescript-everyday-types.txtTYPE ALIASES
+
+We’ve been using object types and union types by writing them directly in type
+annotations. This is convenient, but it’s common to want to use the same type
+more than once and refer to it by a single name.
+
+Atype aliasis exactly that - anamefor anytype. The syntax for a type alias is:
+
+
+            
+ts
+            
+
+                
+typePoint = {
+                
+x: number;
+                
+y: number;
+                
+};
+                
+ 
+                
+// Exactly the same as the earlier example
+                
+functionprintCoord(pt: Point) {
+                
+console.log("The coordinate's x value is " + pt.x);
+                
+console.log("The coordinate's y value is " + pt.y);
+                
+}
+                
+ 
+                
+printCoord({ x:100, y:100 });
+Try./typescript-play.txt
+          
+
+You can actually use a type alias to give a name to any type at all, not just an
+object type. For example, a type alias can name a union type:
+
+
+            
+ts
+            
+
+                
+typeID = number | string;
+Try./typescript-play.txt
+          
+
+Note that aliases areonlyaliases - you cannot use type aliases to create
+different/distinct “versions” of the same type. When you use the alias, it’s
+exactly as if you had written the aliased type. In other words, this code
+mightlookillegal, but is OK according to TypeScript because both types are
+aliases for the same type:
+
+
+            
+ts
+            
+
+                
+typeUserInputSanitizedString = string;
+                
+ 
+                
+functionsanitizeInput(str: string): UserInputSanitizedString {
+                
+returnsanitize(str);
+                
+}
+                
+ 
+                
+// Create a sanitized input
+                
+letuserInput = sanitizeInput(getInput());
+                
+ 
+                
+// Can still be re-assigned with a string though
+                
+userInput = "new input";
+Try./typescript-play.txt
+          
+
+
+./typescript-everyday-types.txtINTERFACES
+
+Aninterface declarationis another way to name an object type:
+
+
+            
+ts
+            
+
+                
+interfacePoint {
+                
+x: number;
+                
+y: number;
+                
+}
+                
+ 
+                
+functionprintCoord(pt: Point) {
+                
+console.log("The coordinate's x value is " + pt.x);
+                
+console.log("The coordinate's y value is " + pt.y);
+                
+}
+                
+ 
+                
+printCoord({ x:100, y:100 });
+Try./typescript-play.txt
+          
+
+Just like when we used a type alias above, the example works just as if we had
+used an anonymous object type. TypeScript is only concerned with thestructureof
+the value we passed toprintCoord- it only cares that it has the expected
+properties. Being concerned only with the structure and capabilities of types is
+why we call TypeScript astructurally typedtype system.
+
+
+./typescript-everyday-types.txtDIFFERENCES BETWEEN TYPE ALIASES AND INTERFACES
+
+Type aliases and interfaces are very similar, and in many cases you can choose
+between them freely. Almost all features of aninterfaceare available intype, the
+key distinction is that a type cannot be re-opened to add new properties vs an
+interface which is always extendable.
+
+INTERFACE                                    TYPE
+Extending an interface                       Extending a type via intersections
+                                             
+                                            
+interface Animal {                          type Animal = {
+  name: string;                               name: string;
+}                                            }
+                                            
+interface Bear extends Animal {             type Bear = Animal & { 
+  honey: boolean;                             honey: boolean;
+}                                            }
+                                            
+const bear = getBear();                     const bear = getBear();
+bear.name;                                  bear.name;
+bear.honey;                                 bear.honey;
+                                                     
+Adding new fields to an existing interface   A type cannot be changed after being created
+                                             
+                                            
+interface Window {                          type Window = {
+  title: string;                              title: string;
+}                                            }
+                                            
+interface Window {                          type Window = {
+  ts: TypeScriptAPI;                          ts: TypeScriptAPI;
+}                                            }
+                                             // Error: Duplicate identifier 'Window'.
+const src = 'const a = "Hello World"';
+window.ts.transpileModule(src, {});
+        
+
+You’ll learn more about these concepts in later chapters, so don’t worry if you
+don’t understand all of these right away.
+
+ * Prior to TypeScript version 4.2, type alias namesmayappear in error messages
+   [https://www.typescriptlang.org/play?#code/PTAEGEHsFsAcEsA2BTATqNrLusgzngIYDm+oA7koqIYuYQJ56gCueyoAUCKAC4AWHAHaFcoSADMaQ0PCG80EwgGNkALk6c5C1EtWgAsqOi1QAb06groEbjWg8vVHOKcAvpokshy3vEgyyMr8kEbQJogAFND2YREAlOaW1soBeJAoAHSIkMTRmbbI8e6aPMiZxJmgACqCGKhY6ABGyDnkFFQ0dIzMbBwCwqIccabcYLyQoKjIEmh8kwN8DLAc5PzwwbLMyAAeK77IACYaQSEjUWZWhfYAjABMAMwALA+gbsVjoADqgjKESytQPxCHghAByXigYgBfr8LAsYj8aQMUASbDQcRSExCeCwFiIQh+AKfAYyBiQFgOPyIaikSGLQo0Zj-aazaY+dSaXjLDgAGXgAC9CKhDqAALxJaw2Ib2RzOISuDycLw+ImBYKQflCkWRRD2LXCw6JCxS1JCdJZHJ5RAFIbFJU8ADKC3WzEcnVZaGYE1ABpFnFOmsFhsil2uoHuzwArO9SmAAEIsSFrZB-GgAjjA5gtVN8VCEc1o1C4Q4AGlR2AwO1EsBQoAAbvB-gJ4HhPgB5aDwem-Ph1TCV3AEEirTp4ELtRbTPD4vwKjOfAuioSQHuDXBcnmgACC+eCONFEs73YAPGGZVT5cRyyhiHh7AAON7lsG3vBggB8XGV3l8-nVISOgghxoLq9i7io-AHsayRWGaFrlFauq2rg9qaIGQHwCBqChtKdgRo8TxRjeyB3o+7xAA],
+   sometimes in place of the equivalent anonymous type (which may or may not be
+   desirable). Interfaces will always be named in error messages.
+ * Type aliases may not participatein declaration merging, but interfaces can
+   [https://www.typescriptlang.org/play?#code/PTAEEEDtQS0gXApgJwGYEMDGjSfdAIx2UQFoB7AB0UkQBMAoEUfO0Wgd1ADd0AbAK6IAzizp16ALgYM4SNFhwBZdAFtV-UAG8GoPaADmNAcMmhh8ZHAMMAvjLkoM2UCvWad+0ARL0A-GYWVpA29gyY5JAWLJAwGnxmbvGgALzauvpGkCZmAEQAjABMAMwALLkANBl6zABi6DB8okR4Jjg+iPSgABboovDk3jjo5pbW1d6+dGb5djLwAJ7UoABKiJTwjThpnpnGpqPBoTLMAJrkArj4kOTwYmycPOhW6AR8IrDQ8N04wmo4HHQCwYi2Waw2W1S6S8HX8gTGITsQA].
+ * Interfaces may only be used todeclare the shapes of objects, not rename
+   primitives
+   [https://www.typescriptlang.org/play?#code/PTAEAkFMCdIcgM6gC4HcD2pIA8CGBbABwBtIl0AzUAKBFAFcEBLAOwHMUBPQs0XFgCahWyGBVwBjMrTDJMAshOhMARpD4tQ6FQCtIE5DWoixk9QEEWAeV37kARlABvaqDegAbrmL1IALlAEZGV2agBfampkbgtrWwMAJlAAXmdXdy8ff0Dg1jZwyLoAVWZ2Lh5QVHUJflAlSFxROsY5fFAWAmk6CnRoLGwmILzQQmV8JmQmDzI-SOiKgGV+CaYAL0gBBdyy1KCQ-Pn1AFFplgA5enw1PtSWS+vCsAAVAAtB4QQWOEMKBuYVUiVCYvYQsUTQcRSBDGMGmKSgAAa-VEgiQe2GLgKQA].
+ * Interface names willalwaysappear in their original form
+   [https://www.typescriptlang.org/play?#code/PTAEGEHsFsAcEsA2BTATqNrLusgzngIYDm+oA7koqIYuYQJ56gCueyoAUCKAC4AWHAHaFcoSADMaQ0PCG80EwgGNkALk6c5C1EtWgAsqOi1QAb06groEbjWg8vVHOKcAvpokshy3vEgyyMr8kEbQJogAFND2YREAlOaW1soBeJAoAHSIkMTRmbbI8e6aPMiZxJmgACqCGKhY6ABGyDnkFFQ0dIzMbBwCwqIccabcYLyQoKjIEmh8kwN8DLAc5PzwwbLMyAAeK77IACYaQSEjUWY2Q-YAjABMAMwALA+gbsVjNXW8yxySoAADaAA0CCaZbPh1XYqXgOIY0ZgmcK0AA0nyaLFhhGY8F4AHJmEJILCWsgZId4NNfIgGFdcIcUTVfgBlZTOWC8T7kAJ42G4eT+GS42QyRaYbCgXAEEguTzeXyCjDBSAAQSE8Ai0Xsl0K9kcziExDeiQs1lAqSE6SyOTy0AKQ2KHk4p1V6s1OuuoHuzwArMagA]in
+   error messages, butonlywhen they are used by name.
+ * Using interfaces withextendscan often be more performant for the compiler
+   [https://github.com/microsoft/TypeScript/wiki/Performance#preferring-interfaces-over-intersections]than
+   type aliases with intersections
+
+For the most part, you can choose based on personal preference, and TypeScript
+will tell you if it needs something to be the other kind of declaration. If you
+would like a heuristic, useinterfaceuntil you need to use features fromtype.
+
+
+./typescript-everyday-types.txtTYPE ASSERTIONS
+
+Sometimes you will have information about the type of a value that TypeScript
+can’t know about.
+
+For example, if you’re usingdocument.getElementById, TypeScript only knows that
+this will returnsomekind ofHTMLElement, but you might know that your page will
+always have anHTMLCanvasElementwith a given ID.
+
+In this situation, you can use atype assertionto specify a more specific type:
+
+
+            
+ts
+            
+
+                
+constmyCanvas = document.getElementById("main_canvas") asHTMLCanvasElement;
+Try./typescript-play.txt
+          
+
+Like a type annotation, type assertions are removed by the compiler and won’t
+affect the runtime behavior of your code.
+
+You can also use the angle-bracket syntax (except if the code is in a.tsxfile),
+which is equivalent:
+
+
+            
+ts
+            
+
+                
+constmyCanvas = <HTMLCanvasElement>document.getElementById("main_canvas");
+Try./typescript-play.txt
+          
+
+> Reminder: Because type assertions are removed at compile-time, there is no
+> runtime checking associated with a type assertion. There won’t be an exception
+> ornullgenerated if the type assertion is wrong.
+
+TypeScript only allows type assertions which convert to amore specificorless
+specificversion of a type. This rule prevents “impossible” coercions like:
+
+
+            
+ts
+            
+
+                
+constx = "hello"asnumber;
+Conversion of type 'string' to type 'number' may be a mistake because neither type sufficiently overlaps with the other. If this was intentional, convert the expression to 'unknown' first.2352Conversion of type 'string' to type 'number' may be a mistake because neither type sufficiently overlaps with the other. If this was intentional, convert the expression to 'unknown' first.
+Try./typescript-play.txt
+          
+
+Sometimes this rule can be too conservative and will disallow more complex
+coercions that might be valid. If this happens, you can use two assertions,
+first toany(orunknown, which we’ll introduce later), then to the desired type:
+
+
+            
+ts
+            
+
+                
+consta = exprasanyasT;
+Try./typescript-play.txt
+          
+
+
+./typescript-everyday-types.txtLITERAL TYPES
+
+In addition to the general typesstringandnumber, we can refer tospecificstrings
+and numbers in type positions.
+
+One way to think about this is to consider how JavaScript comes with different
+ways to declare a variable. Bothvarandletallow for changing what is held inside
+the variable, andconstdoes not. This is reflected in how TypeScript creates
+types for literals.
+
+
+            
+ts
+            
+
+                
+letchangingString = "Hello World";
+                
+changingString = "Olá Mundo";
+                
+// Because `changingString` can represent any possible string, that
+                
+// is how TypeScript describes it in the type system
+                
+changingString;
+                
+
+                    
+
+
+let changingString: string
+
+
+                
+ 
+                
+constconstantString = "Hello World";
+                
+// Because `constantString` can only represent 1 possible string, it
+                
+// has a literal type representation
+                
+constantString;
+                
+
+                    
+
+
+const constantString: "Hello World"
+
+
+Try./typescript-play.txt
+          
+
+By themselves, literal types aren’t very valuable:
+
+
+            
+ts
+            
+
+                
+letx: "hello" = "hello";
+                
+// OK
+                
+x = "hello";
+                
+// ...
+                
+x = "howdy";
+Type '"howdy"' is not assignable to type '"hello"'.2322Type '"howdy"' is not assignable to type '"hello"'.
+Try./typescript-play.txt
+          
+
+It’s not much use to have a variable that can only have one value!
+
+But bycombiningliterals into unions, you can express a much more useful concept
+- for example, functions that only accept a certain set of known values:
+
+
+            
+ts
+            
+
+                
+functionprintText(s: string, alignment: "left" | "right" | "center") {
+                
+// ...
+                
+}
+                
+printText("Hello, world", "left");
+                
+printText("G'day, mate", "centre");
+Argument of type '"centre"' is not assignable to parameter of type '"left" | "right" | "center"'.2345Argument of type '"centre"' is not assignable to parameter of type '"left" | "right" | "center"'.
+Try./typescript-play.txt
+          
+
+Numeric literal types work the same way:
+
+
+            
+ts
+            
+
+                
+functioncompare(a: string, b: string): -1 | 0 | 1 {
+                
+returna === b ? 0 : a > b ? 1 : -1;
+                
+}
+Try./typescript-play.txt
+          
+
+Of course, you can combine these with non-literal types:
+
+
+            
+ts
+            
+
+                
+interfaceOptions {
+                
+width: number;
+                
+}
+                
+functionconfigure(x: Options | "auto") {
+                
+// ...
+                
+}
+                
+configure({ width:100 });
+                
+configure("auto");
+                
+configure("automatic");
+Argument of type '"automatic"' is not assignable to parameter of type 'Options | "auto"'.2345Argument of type '"automatic"' is not assignable to parameter of type 'Options | "auto"'.
+Try./typescript-play.txt
+          
+
+There’s one more kind of literal type: boolean literals. There are only two
+boolean literal types, and as you might guess, they are the typestrueandfalse.
+The typebooleanitself is actually just an alias for the uniontrue | false.
+
+
+./typescript-everyday-types.txtLITERAL INFERENCE
+
+When you initialize a variable with an object, TypeScript assumes that the
+properties of that object might change values later. For example, if you wrote
+code like this:
+
+
+            
+ts
+            
+
+                
+constobj = { counter:0 };
+                
+if (someCondition) {
+                
+obj.counter = 1;
+                
+}
+Try./typescript-play.txt
+          
+
+TypeScript doesn’t assume the assignment of1to a field which previously had0is
+an error. Another way of saying this is thatobj.countermust have the typenumber,
+not0, because types are used to determine bothreadingandwritingbehavior.
+
+The same applies to strings:
+
+
+            
+ts
+            
+
+                
+declarefunctionhandleRequest(url: string, method: "GET" | "POST"): void;
+                
+ 
+                
+constreq = { url:"https://example.com", method:"GET" };
+                
+handleRequest(req.url, req.method);
+Argument of type 'string' is not assignable to parameter of type '"GET" | "POST"'.2345Argument of type 'string' is not assignable to parameter of type '"GET" | "POST"'.
+Try./typescript-play.txt
+          
+
+In the above examplereq.methodis inferred to bestring, not"GET". Because code
+can be evaluated between the creation ofreqand the call ofhandleRequestwhich
+could assign a new string like"GUESS"toreq.method, TypeScript considers this
+code to have an error.
+
+There are two ways to work around this.
+
+ 1. You can change the inference by adding a type assertion in either location:
+    
+    
+                    
+    ts
+                    
+    
+                        
+    // Change 1:
+                        
+    constreq = { url:"https://example.com", method:"GET"as"GET" };
+                        
+    // Change 2
+                        
+    handleRequest(req.url, req.methodas"GET");
+    Try./typescript-play.txt
+                  
+    
+    Change 1 means “I intend forreq.methodto always have theliteral type"GET"”,
+    preventing the possible assignment of"GUESS"to that field after. Change 2
+    means “I know for other reasons thatreq.methodhas the value"GET"“.
+
+ 2. You can useas constto convert the entire object to be type literals:
+    
+    
+                    
+    ts
+                    
+    
+                        
+    constreq = { url:"https://example.com", method:"GET" } asconst;
+                        
+    handleRequest(req.url, req.method);
+    Try./typescript-play.txt
+                  
+
+Theas constsuffix acts likeconstbut for the type system, ensuring that all
+properties are assigned the literal type instead of a more general version
+likestringornumber.
+
+
+./typescript-everyday-types.txtNULLANDUNDEFINED
+
+JavaScript has two primitive values used to signal absent or uninitialized
+value:nullandundefined.
+
+TypeScript has two correspondingtypesby the same names. How these types behave
+depends on whether you have thestrictNullChecks
+[./typescript-tsconfig.txt]option on.
+
+
+./typescript-everyday-types.txtSTRICTNULLCHECKSOFF
+
+WithstrictNullChecks [./typescript-tsconfig.txt]off, values that might
+benullorundefinedcan still be accessed normally, and the
+valuesnullandundefinedcan be assigned to a property of any type. This is similar
+to how languages without null checks (e.g. C#, Java) behave. The lack of
+checking for these values tends to be a major source of bugs; we always
+recommend people turnstrictNullChecks [./typescript-tsconfig.txt]on if it’s
+practical to do so in their codebase.
+
+
+./typescript-everyday-types.txtSTRICTNULLCHECKSON
+
+WithstrictNullChecks [./typescript-tsconfig.txt]on, when a value
+isnullorundefined, you will need to test for those values before using methods
+or properties on that value. Just like checking forundefinedbefore using an
+optional property, we can usenarrowingto check for values that might benull:
+
+
+            
+ts
+            
+
+                
+functiondoSomething(x: string | null) {
+                
+if (x === null) {
+                
+// do nothing
+                
+  } else {
+                
+console.log("Hello, " + x.toUpperCase());
+                
+  }
+                
+}
+Try./typescript-play.txt
+          
+
+
+./typescript-everyday-types.txtNON-NULL ASSERTION OPERATOR (POSTFIX!)
+
+TypeScript also has a special syntax for removingnullandundefinedfrom a type
+without doing any explicit checking. Writing!after any expression is effectively
+a type assertion that the value isn’tnullorundefined:
+
+
+            
+ts
+            
+
+                
+functionliveDangerously(x?: number | null) {
+                
+// No error
+                
+console.log(x!.toFixed());
+                
+}
+Try./typescript-play.txt
+          
+
+Just like other type assertions, this doesn’t change the runtime behavior of
+your code, so it’s important to only use!when you know that the
+valuecan’tbenullorundefined.
+
+
+./typescript-everyday-types.txtENUMS
+
+Enums are a feature added to JavaScript by TypeScript which allows for
+describing a value which could be one of a set of possible named constants.
+Unlike most TypeScript features, this isnota type-level addition to JavaScript
+but something added to the language and runtime. Because of this, it’s a feature
+which you should know exists, but maybe hold off on using unless you are sure.
+You can read more about enums in theEnum reference page
+[./typescript-enums.txt].
+
+
+./typescript-everyday-types.txtLESS COMMON PRIMITIVES
+
+It’s worth mentioning the rest of the primitives in JavaScript which are
+represented in the type system. Though we will not go into depth here.
+
+
+./typescript-everyday-types.txtBIGINT
+
+From ES2020 onwards, there is a primitive in JavaScript used for very large
+integers,BigInt:
+
+
+            
+ts
+            
+
+                
+// Creating a bigint via the BigInt function
+                
+constoneHundred: bigint = BigInt(100);
+                
+ 
+                
+// Creating a BigInt via the literal syntax
+                
+constanotherHundred: bigint = 100n;
+Try./typescript-play.txt
+          
+
+You can learn more about BigInt inthe TypeScript 3.2 release notes
+[https://www.typescriptlang.org/docs/handbook/release-notes/typescript-3-2.html#bigint].
+
+
+./typescript-everyday-types.txtSYMBOL
+
+There is a primitive in JavaScript used to create a globally unique reference
+via the functionSymbol():
+
+
+            
+ts
+            
+
+                
+constfirstName = Symbol("name");
+                
+constsecondName = Symbol("name");
+                
+ 
+                
+if (firstName === secondName) {
+This comparison appears to be unintentional because the types 'typeof firstName' and 'typeof secondName' have no overlap.2367This comparison appears to be unintentional because the types 'typeof firstName' and 'typeof secondName' have no overlap.
+                
+// Can't ever happen
+                
+}
+Try./typescript-play.txt
+          
+
+You can learn more about them inSymbols reference page
+[./typescript-symbols.txt].
+
+
+ON THIS PAGE
+
+ * The primitives: string, number, and boolean [./typescript-everyday-types.txt]
+ * Arrays [./typescript-everyday-types.txt]
+ * any [./typescript-everyday-types.txt]
+   * noImplicitAny [./typescript-everyday-types.txt]
+ * Type Annotations on Variables [./typescript-everyday-types.txt]
+ * Functions [./typescript-everyday-types.txt]
+   * Parameter Type Annotations [./typescript-everyday-types.txt]
+   * Return Type Annotations [./typescript-everyday-types.txt]
+   * Anonymous Functions [./typescript-everyday-types.txt]
+ * Object Types [./typescript-everyday-types.txt]
+   * Optional Properties [./typescript-everyday-types.txt]
+ * Union Types [./typescript-everyday-types.txt]
+   * Defining a Union Type [./typescript-everyday-types.txt]
+   * Working with Union Types [./typescript-everyday-types.txt]
+ * Type Aliases [./typescript-everyday-types.txt]
+ * Interfaces [./typescript-everyday-types.txt]
+   * Differences Between Type Aliases and Interfaces
+     [./typescript-everyday-types.txt]
+ * Type Assertions [./typescript-everyday-types.txt]
+ * Literal Types [./typescript-everyday-types.txt]
+   * Literal Inference [./typescript-everyday-types.txt]
+ * null and undefined [./typescript-everyday-types.txt]
+   * strictNullChecks off [./typescript-everyday-types.txt]
+   * strictNullChecks on [./typescript-everyday-types.txt]
+   * Non-null Assertion Operator (Postfix !) [./typescript-everyday-types.txt]
+ * Enums [./typescript-everyday-types.txt]
+ * Less Common Primitives [./typescript-everyday-types.txt]
+   * bigint [./typescript-everyday-types.txt]
+   * symbol [./typescript-everyday-types.txt]
+
+
+IS THIS PAGE HELPFUL?
+
+YesNo
+Previous
+
+
+THE BASICS
+
+Step one in learning TypeScript: The basic types.
+
+[./typescript-basic-types.txt]
+
+Next
+
+
+NARROWING
+
+Understand how TypeScript uses JavaScript knowledge to reduce the amount of type
+syntax in your projects.
+
+[./typescript-narrowing.txt]
+
+The TypeScript docs are an open source project. Help us improve these pagesby
+sending a Pull Request
+[https://github.com/microsoft/TypeScript-Website/blob/v2/packages/documentation/copy/en/handbook-v2/Everyday
+Types.md]❤
+
+
+Contributors to this page:
+
+RC
+OT
+UG
+AB
+DR
+32+

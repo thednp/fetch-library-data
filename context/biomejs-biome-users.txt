@@ -1,0 +1,45 @@
+WHO USES BIOME
+
+Biome is used by thousands of organizations around the world
+Ant Design
+Astro
+AWS
+beta.gouv.fr
+ByteDance Web Infra
+Canonical
+Cloudflare
+Coinbase
+Comcast
+Digital Agency of Japan
+Digital Democracy 2030
+Discord
+Discord.js
+Express
+Google
+Harvard Medical School - Department of Biomedical Informatics
+MetaMask
+Microsoft
+n8n
+Node.js
+Norwegian Labour and Welfare Directorate
+Polar
+Preact
+Sentry
+Slack
+Socket
+Software Engineering Institute - Carnegie Mellon University
+Storybook
+TC39
+TUM Developers - Technical University of Munich
+U.S. Environmental Protection Agency
+Uniswap
+Vercel
+Wevm
+
+
+Sponsored by
+
+https://depot.devhttps://codspeed.io/docs
+
+© 2023-presentBiome developers and contributors
+[./biomejs-biome-people-and-credits.txt].

@@ -1,0 +1,368 @@
+On this page
+
+
+BROWSER
+
+Run Prettier in the browser using itsstandaloneversion. This version doesn’t
+depend on Node.js. It only formats the code and has no support for config files,
+ignore files, CLI usage, or automatic loading of plugins.
+
+The standalone version comes as:
+
+ * ES modules:standalone.mjs, starting in version 3.0 (In version
+   2,esm/standalone.mjs.)
+ * UMD:standalone.js, starting in version 1.13
+
+Thebrowserfield [https://github.com/defunctzombie/package-browser-field-spec]in
+Prettier’spackage.jsonpoints tostandalone.js. That’s why you can
+justimportorrequiretheprettiermodule to access Prettier’s API, and your code can
+stay compatible with both Node and the browser as long as webpack or another
+bundler that supports thebrowserfield is used. This is especially convenient
+forplugins [./prettier-plugins.txt].
+
+
+PRETTIER.FORMAT(CODE, OPTIONS) ./prettier-browser.txt
+
+Required options:
+
+ * parser [./prettier-options.txt](orfilepath [./prettier-options.txt]): One of
+   these options has to be specified for Prettier to know which parser to use.
+
+ * plugins: Unlike theformatfunction from theNode.js-based API
+   [./prettier-api.txt], this function doesn’t load plugins automatically.
+   Thepluginsoption is required because all the parsers included in the Prettier
+   package come as plugins (for reasons of file size). These plugins are files
+   inhttps://unpkg.com/browse/prettier@3.10.2/plugins
+   [https://unpkg.com/browse/prettier@3.10.2/plugins]. Note thatestreeplugin
+   should be loaded when printing JavaScript, TypeScript, Flow, or JSON.
+   
+   You need to load the ones that you’re going to use and pass them
+   toprettier.formatusing thepluginsoption.
+
+See below for examples.
+
+
+USAGE ./prettier-browser.txt
+
+
+GLOBAL ./prettier-browser.txt
+
+
+                    
+<scriptsrc="https://unpkg.com/prettier@3.10.2/standalone.js"></script>
+
+                    
+<scriptsrc="https://unpkg.com/prettier@3.10.2/plugins/graphql.js"></script>
+
+                    
+<script>
+
+                    
+(async()=>{
+
+                    
+const formatted =await prettier.format("type Query { hello: String }",{
+
+                    
+parser:"graphql",
+
+                    
+plugins: prettierPlugins,
+
+                    
+});
+
+                    
+})();
+
+                    
+</script>
+
+
+
+Note that theunpkgfield [https://unpkg.com/#examples]in
+Prettier’spackage.jsonpoints tostandalone.js, that’s
+whyhttps://unpkg.com/prettiercan also be used instead
+ofhttps://unpkg.com/prettier/standalone.js.
+
+
+ES MODULES ./prettier-browser.txt
+
+
+                    
+<scripttype="module">
+
+                    
+import*as prettierfrom"https://unpkg.com/prettier@3.10.2/standalone.mjs";
+
+                    
+import*as prettierPluginGraphqlfrom"https://unpkg.com/prettier@3.10.2/plugins/graphql.mjs";
+
+                    
+
+
+                    
+const formatted =await prettier.format("type Query { hello: String }",{
+
+                    
+parser:"graphql",
+
+                    
+plugins:[prettierPluginGraphql],
+
+                    
+});
+
+                    
+</script>
+
+
+
+
+AMD ./prettier-browser.txt
+
+
+                    
+define([
+
+                    
+"https://unpkg.com/prettier@3.10.2/standalone.js",
+
+                    
+"https://unpkg.com/prettier@3.10.2/plugins/graphql.js",
+
+                    
+],async(prettier,...plugins)=>{
+
+                    
+const formatted =await prettier.format("type Query { hello: String }",{
+
+                    
+parser:"graphql",
+
+                    
+    plugins,
+
+                    
+});
+
+                    
+});
+
+
+
+
+COMMONJS ./prettier-browser.txt
+
+
+                    
+const prettier =require("prettier/standalone");
+
+                    
+const prettierPluginGraphql =require("prettier/plugins/graphql");
+
+                    
+
+
+                    
+(async()=>{
+
+                    
+const formatted =await prettier.format("type Query { hello: String }",{
+
+                    
+parser:"graphql",
+
+                    
+plugins:[prettierPluginGraphql],
+
+                    
+});
+
+                    
+})();
+
+
+
+This syntax doesn’t necessarily work in the browser, but it can be used when
+bundling the code with browserify, Rollup, webpack, or another bundler.
+
+
+WORKER ./prettier-browser.txt
+
+ * Module worker
+ * Classic worker
+
+
+                          
+import*as prettierfrom"https://unpkg.com/prettier@3.10.2/standalone.mjs";
+
+                          
+import*as prettierPluginGraphqlfrom"https://unpkg.com/prettier@3.10.2/plugins/graphql.mjs";
+
+                          
+
+
+                          
+const formatted =await prettier.format("type Query { hello: String }",{
+
+                          
+parser:"graphql",
+
+                          
+plugins:[prettierPluginGraphql],
+
+                          
+});
+
+
+
+
+                          
+importScripts(
+
+                          
+"https://unpkg.com/prettier@3.10.2/standalone.js",
+
+                          
+"https://unpkg.com/prettier@3.10.2/plugins/graphql.js",
+
+                          
+);
+
+                          
+
+
+                          
+(async()=>{
+
+                          
+const formatted =await prettier.format("type Query { hello: String }",{
+
+                          
+parser:"graphql",
+
+                          
+plugins: prettierPlugins,
+
+                          
+});
+
+                          
+})();
+
+
+
+
+PARSER PLUGINS FOR EMBEDDED CODE ./prettier-browser.txt
+
+If you want to formatembedded code [./prettier-options.txt], you need to load
+related plugins too. For example:
+
+
+                    
+<scripttype="module">
+
+                    
+import*as prettierfrom"https://unpkg.com/prettier@3.10.2/standalone.mjs";
+
+                    
+import*as prettierPluginBabelfrom"https://unpkg.com/prettier@3.10.2/plugins/babel.mjs";
+
+                    
+import*as prettierPluginEstreefrom"https://unpkg.com/prettier@3.10.2/plugins/estree.mjs";
+
+                    
+
+
+                    
+console.log(
+
+                    
+await prettier.format("const html=/* HTML */ `<DIV> </DIV>`",{
+
+                    
+parser:"babel",
+
+                    
+plugins:[prettierPluginBabel, prettierPluginEstree],
+
+                    
+}),
+
+                    
+);
+
+                    
+// Output: const html = /* HTML */ `<DIV> </DIV>`;
+
+                    
+</script>
+
+
+
+The HTML code embedded in JavaScript stays unformatted because thehtmlparser
+hasn’t been loaded. Correct usage:
+
+
+                    
+<scripttype="module">
+
+                    
+import*as prettierfrom"https://unpkg.com/prettier@3.10.2/standalone.mjs";
+
+                    
+import*as prettierPluginBabelfrom"https://unpkg.com/prettier@3.10.2/plugins/babel.mjs";
+
+                    
+import*as prettierPluginEstreefrom"https://unpkg.com/prettier@3.10.2/plugins/estree.mjs";
+
+                    
+import*as prettierPluginHtmlfrom"https://unpkg.com/prettier@3.10.2/plugins/html.mjs";
+
+                    
+
+
+                    
+console.log(
+
+                    
+await prettier.format("const html=/* HTML */ `<DIV> </DIV>`",{
+
+                    
+parser:"babel",
+
+                    
+plugins:[prettierPluginBabel, prettierPluginEstree, prettierPluginHtml],
+
+                    
+}),
+
+                    
+);
+
+                    
+// Output: const html = /* HTML */ `<div></div>`;
+
+                    
+</script>
+
+
+
+Edit this page [https://github.com/prettier/prettier/edit/main/docs/browser.md]
+
+Previous
+API
+[./prettier-api.txt]
+Next
+Run Prettier on CI
+[./prettier-ci.txt]
+ * prettier.format(code, options) [./prettier-browser.txt]
+ * Usage [./prettier-browser.txt]
+   * Global [./prettier-browser.txt]
+   * ES Modules [./prettier-browser.txt]
+   * AMD [./prettier-browser.txt]
+   * CommonJS [./prettier-browser.txt]
+   * Worker [./prettier-browser.txt]
+
+Parser plugins for embedded code [./prettier-browser.txt]

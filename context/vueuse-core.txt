@@ -1,0 +1,25 @@
+@vueuse/core
+
+version: 15.1.0
+
+last updated: 2026-12-09T18:46:04.725Z
+
+--------------------------------------------------------------------------------
+
+## Pages
+
+- [Get Started​](./vueuse-core-guide.txt) — https://vueuse.org/guide
+- [Best Practice​](./vueuse-core-best-practice.txt) — https://vueuse.org/guide/best-practice
+- [Configurations​](./vueuse-core-config.txt) — https://vueuse.org/guide/config
+- [Components​](./vueuse-core-components.txt) — https://vueuse.org/guide/components
+- [Work with AI​](./vueuse-core-work-with-ai.txt) — https://vueuse.org/guide/work-with-ai
+- [Contributing​](./vueuse-core-contributing.txt) — https://vueuse.org/contributing
+- [Guidelines​](./vueuse-core-guidelines.txt) — https://vueuse.org/guidelines
+- [Add-ons​](./vueuse-core-add-ons.txt) — https://vueuse.org/add-ons
+- [Ecosystem​](./vueuse-core-ecosystem.txt) — https://vueuse.org/ecosystem
+- [Export size​](./vueuse-core-export-size.txt) — https://vueuse.org/export-size
+- [Functions​](./vueuse-core-functions.txt) — https://vueuse.org/functions
+- [Why Doesn&#39;t VueUse Have Translations?​](./vueuse-core-why-no-translations.txt) — https://vueuse.org/why-no-translations
+- [Meet the Team | VueUse](./vueuse-core-team.txt) — https://vueuse.org/team
+- [VueUse](./vueuse-core-index-2.txt) — https://vueuse.org/
+- [VueUse | VueUse](./vueuse-core-index-7.txt) — https://v9-13-0.vueuse.org/

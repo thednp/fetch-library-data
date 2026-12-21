@@ -1,0 +1,530 @@
+1.  Introduction
+      1. What is Lit? [./lit-docs.txt]
+      2. Getting Started [./lit-getting-started.txt]
+
+ 2.  Components
+      1. Overview [./lit-overview.txt]
+      2. Defining [./lit-defining.txt]
+      3. Rendering [./lit-rendering.txt]
+      4. Reactive properties [./lit-properties.txt]
+      5. Styles [./lit-styles.txt]
+      6. Lifecycle [./lit-lifecycle.txt]
+      7. Shadow DOM [./lit-shadow-dom.txt]
+      8. Events [./lit-events.txt]
+      9. Decorators [./lit-decorators.txt]
+
+ 3.  Templates
+      1. Overview [./lit-overview-2.txt]
+      2. Expressions [./lit-expressions.txt]
+      3. Conditionals [./lit-conditionals.txt]
+      4. Lists [./lit-lists.txt]
+      5. Built-in directives [./lit-directives.txt]
+      6. Custom directives [./lit-custom-directives.txt]
+
+ 4.  Composition
+      1. Overview [./lit-overview-3.txt]
+      2. Component composition [./lit-component-composition.txt]
+      3. Mixins [./lit-mixins.txt]
+      4. Controllers [./lit-controllers.txt]
+
+ 5.  Managing Data
+      1. Context [./lit-context.txt]
+      2. Async Tasks [./lit-task.txt]
+      3. Signals [./lit-signals.txt]
+
+ 6.  Tools and workflows
+      1. Overview [./lit-overview-4.txt]
+      2. Requirements [./lit-requirements.txt]
+      3. Development [./lit-development.txt]
+      4. Testing [./lit-testing.txt]
+      5. Publishing [./lit-publishing.txt]
+      6. Production [./lit-production.txt]
+      7. Starter kits [./lit-starter-kits.txt]
+      8. Adding Lit [./lit-adding-lit.txt]
+
+ 7.  Server rendering
+      1. Overview [./lit-overview-5.txt]
+      2. Server usage [./lit-server-usage.txt]
+      3. Client usage [./lit-client-usage.txt]
+      4. Authoring components [./lit-authoring.txt]
+      5. DOM emulation [./lit-dom-emulation.txt]
+
+ 8.  Frameworks
+      1. React [./lit-react.txt]
+
+ 9.  Localization
+      1. Overview [./lit-overview-6.txt]
+      2. Runtime mode [./lit-runtime-mode.txt]
+      3. Transform mode [./lit-transform-mode.txt]
+      4. CLI and config [./lit-cli-and-config.txt]
+      5. Best practices [./lit-best-practices.txt]
+
+ 10. API
+      1.  LitElement [./lit-litelement.txt]
+      2.  ReactiveElement [./lit-reactiveelement.txt]
+      3.  Templates [./lit-templates.txt]
+      4.  Styles [./lit-styles-2.txt]
+      5.  Decorators [./lit-decorators-2.txt]
+      6.  Directives [./lit-directives-2.txt]
+      7.  Custom directives [./lit-custom-directives-2.txt]
+      8.  Static HTML [./lit-static-html.txt]
+      9.  Controllers [./lit-controllers-2.txt]
+      10. Misc [./lit-misc.txt]
+
+ 11. Releases
+      1. Lit 3 upgrade guide [./lit-upgrade.txt]
+
+ 12. Related libraries
+      1. Standalone lit-html [./lit-standalone-templates.txt]
+      2. Lit Labs [./lit-labs.txt]
+
+ 13. Resources
+      1. Community [./lit-community.txt]
+
+
+CONTENTS: LIT SSR SERVER USAGE [./lit-server-usage.txt]
+
+ 1. Rendering templates [./lit-server-usage.txt]
+    1. Handling RenderResults [./lit-server-usage.txt]
+    2. Render options [./lit-server-usage.txt]
+ 2. Running SSR in a VM module or the global scope [./lit-server-usage.txt]
+    1. Global Scope [./lit-server-usage.txt]
+    2. VM Module [./lit-server-usage.txt]
+
+
+LIT SSR SERVER USAGE
+
+
+CONTENTS
+
+ 1. Rendering templates [./lit-server-usage.txt]
+    1. Handling RenderResults [./lit-server-usage.txt]
+    2. Render options [./lit-server-usage.txt]
+ 2. Running SSR in a VM module or the global scope [./lit-server-usage.txt]
+    1. Global Scope [./lit-server-usage.txt]
+    2. VM Module [./lit-server-usage.txt]
+
+
+This package is part of the Lit Labs family of experimental packages. See theLit
+Labs [./lit-labs.txt]page for guidance on using Labs software in production.
+
+
+RENDERING TEMPLATES
+
+Permalink to “Rendering templates” [./lit-server-usage.txt]
+
+Server rendering begins with rendering a Littemplatewith a
+server-specificrender()function provided in the@lit-labs/ssrpackage.
+
+The signature of the render function is:
+
+
+        
+          
+render(value: unknown,renderInfo?:Partial<RenderInfo>):RenderResult
+        
+
+
+Typicallyvalueis aTemplateResultproduced by a Lit template expression, like:
+
+
+        
+          
+html`<h1>Hello</h1>`
+        
+
+
+The template can contain custom elements. If the custom elements are defined on
+the server, they'll be rendered in turn, along with their templates.
+
+
+        
+          
+import{render}from'@lit-labs/ssr';
+          
+import{html}from'lit';
+          
+// Import `my-element` on the server to server render it.
+          
+import'./my-element.js';
+          
+
+
+          
+constresult=render(html`
+          
+<h1>Hello SSR!</h1>
+          
+<my-element></my-element>
+          
+`);
+        
+
+
+To render a single element, you render a template that only contains that
+element:
+
+
+        
+          
+import{html}from'lit';
+          
+import'./my-element.js';
+          
+
+
+          
+constresult=render(html`<my-element></my-element>`);
+        
+
+
+
+HANDLING RENDERRESULTS
+
+Permalink to “Handling RenderResults” [./lit-server-usage.txt]
+
+render()returns aRenderResult: an iterable of values that can be streamed or
+concatenated into a string.
+
+ARenderResultcan contain strings, nested render results, or Promises of strings
+or render results. Not all render results contain Promises—those can occur when
+custom elements perform async tasks, like fetching data—but because
+aRenderResultcan contain Promises, processing it into a string or an HTTP
+response ispotentiallyan async operation.
+
+Even though aRenderResultcan contain Promises, it is still a sync iterable, not
+an async iterable. This is because sync iterables are faster than async
+iterables and many server renders will not require async rendering, and so
+shouldn't pay the overhead of an async iterable.
+
+Allowing Promises in a sync iterable creates a kind of hybrid sync / async
+iteration protocol. When consuming aRenderResult, you must check each value to
+see if it is a Promise or iterable and wait or recurse as needed.
+
+@lit-labs/ssrcontains three utilities to do this for you:
+
+ * RenderResultReadable
+ * collectResult()
+ * collectResultSync()
+
+RENDERRESULTREADABLE
+
+Permalink to “RenderResultReadable” [./lit-server-usage.txt]
+
+RenderResultReadableis a NodeReadablestream implementation that provides values
+from aRenderResult. This can be piped into aWritablestream, or passed to web
+server frameworks like Koa.
+
+This is the preferred way to handle SSR results when integrating with a
+streaming HTTP server or other stream-supporting API.
+
+
+        
+          
+import{render}from'@lit-labs/ssr';
+          
+import{RenderResultReadable}from'@lit-labs/ssr/lib/render-result-readable.js';
+          
+import{html}from'lit';
+          
+
+
+          
+// Using Koa to stream
+          
+app.use(async(ctx)=>{
+          
+constresult=render(html`<my-element></my-element>`);
+          
+ctx.type='text/html';
+          
+ctx.body=newRenderResultReadable(result);
+          
+});
+        
+
+
+COLLECTRESULT()
+
+Permalink to “collectResult()” [./lit-server-usage.txt]
+
+collectResult(result: RenderResult): Promise<string>
+
+collectResult()is an async function that takes aRenderResultand joins it into a
+string. It waits for Promises and recurses into nested iterables.
+
+EXAMPLE
+
+
+        
+          
+import{render}from'@lit-labs/ssr';
+          
+import{collectResult}from'@lit-labs/ssr/lib/render-result.js';
+          
+import{html}from'lit';
+          
+
+
+          
+constresult=render(html`<my-element></my-element>`);
+          
+constcontents=awaitcollectResult(result);
+        
+
+
+COLLECTRESULTSYNC()
+
+Permalink to “collectResultSync()” [./lit-server-usage.txt]
+
+collectResultSync(result: RenderResult): Promise<string>
+
+collectResultSync()is a sync function that takes aRenderResultand joins it into
+a string. It recurses into nested iterables, butthrowswhen it encounters a
+Promise.
+
+Because this function doesn't support async rendering, it's recommended to only
+use it when you can't await async functions.
+
+
+        
+          
+import{render}from'@lit-labs/ssr';
+          
+import{collectResultSync}from'@lit-labs/ssr/lib/render-result.js';
+          
+import{html}from'lit';
+          
+
+
+          
+constresult=render(html`<my-element></my-element>`);
+          
+// Throws if `result` contains a Promise!
+          
+constcontents=collectResultSync(result);
+        
+
+
+
+RENDER OPTIONS
+
+Permalink to “Render options” [./lit-server-usage.txt]
+
+The second argument torender()is aRenderInfoobject that is used to pass options
+and current render state to components and sub-templates.
+
+The main options that can be set by callers are:
+
+ * deferHydration: controls whether the top-level custom elements have
+   adefer-hydrationattribute added to signal that the elements should not
+   automatically hydrate. This defaults tofalseso that top-level
+   elementsdoautomatically hydrate.
+ * elementRenderers: An array ofElementRendererclasses to use for rendering
+   custom elements. By default this containsLitElementRendererto render Lit
+   elements. It can be set to include customElementRendererinstances
+   (documentation forthcoming), or set to an empty array to disable custom
+   element rendering altogether.
+
+
+RUNNING SSR IN A VM MODULE OR THE GLOBAL SCOPE
+
+Permalink to “Running SSR in a VM module or the global scope”
+[./lit-server-usage.txt]
+
+In order to render custom elements in Node, they must first be defined and
+registered with the globalcustomElementsAPI, which is a browser-only feature. As
+such, when Lit runs in Node, it automatically uses a set of minimal DOM APIs
+necessary to render Lit on the server, and defines thecustomElementsglobal. (For
+a list of emulated APIs, seeDOM emulation [./lit-dom-emulation.txt].)
+
+Lit SSR provides two different ways of rendering custom elements server-side:
+rendering in theglobal scope [./lit-server-usage.txt]or viaVM modules
+[./lit-server-usage.txt]. VM modules utilizes Node'svm.Module
+[https://nodejs.org/api/vm.html#class-vmmodule]API, which enables running code
+within V8 Virtual Machine contexts. The two methods differ primarily in how
+global state, such as the custom elements registry, are shared.
+
+When rendering in the global scope, a single sharedcustomElementsregistry will
+be defined and shared across all render requests, along with any other global
+state that your component code might set.
+
+Rendering with VM modules allows each render request to have its own context
+with a separate global from the main Node process. ThecustomElementsregistry
+will only be installed within that context, and other global state will also be
+isolated to that context. VM modules are an experimental Node feature.
+
+GLOBAL                                                      VM MODULE
+Pros:                                                       Pros:
+ * Easy to use. Can import component modules directly and    * Isolates contexts across different render requests.
+   callrender()with templates.                              
+                                                            Cons:
+Cons:                                                        * Less intuitive usage. Need to write and specify a module
+ * Custom elements are registered in a shared registry         file with a function to call.
+   across different render requests.                         * Slower due the module graph needing to be re-evaluated
+                                                               per request.
+
+
+GLOBAL SCOPE
+
+Permalink to “Global Scope” [./lit-server-usage.txt]
+
+When using the global scope, you can just callrender()with a template to get
+aRenderResultand pass that to your server:
+
+
+        
+          
+import{render}from'@lit-labs/ssr';
+          
+import{RenderResultReadable}from'@lit-labs/ssr/lib/render-result-readable.js';
+          
+import{myTemplate}from'./my-template.js';
+          
+
+
+          
+// ...
+          
+
+
+          
+// within a Koa middleware, for example
+          
+app.use(async(ctx)=>{
+          
+constssrResult=render(myTemplate(data));
+          
+ctx.type='text/html';
+          
+ctx.body=newRenderResultReadable(ssrResult);
+          
+});
+        
+
+
+
+VM MODULE
+
+Permalink to “VM Module” [./lit-server-usage.txt]
+
+Lit also provide a way to load application code into, and render from, a
+separate VM context with its own global object.
+
+
+        
+          
+// render-template.js
+          
+import{render}from'@lit-labs/ssr';
+          
+import{myTemplate}from'./my-template.js';
+          
+
+
+          
+exportconstrenderTemplate=(someData)=>{
+          
+returnrender(myTemplate(someData));
+          
+};
+        
+
+
+
+          
+            
+// server.js
+            
+import{ModuleLoader}from'@lit-labs/ssr/lib/module-loader.js';
+            
+import{RenderResultReadable}from'@lit-labs/ssr/lib/render-result-readable.js';
+            
+
+
+            
+// ...
+            
+
+
+            
+// within a Koa middleware, for example
+            
+app.use(async(ctx)=>{
+            
+constmoduleLoader=newModuleLoader();
+            
+constimportResult=awaitmoduleLoader.importModule(
+            
+'./render-template.js',// Module to load in VM context
+            
+import.meta.url// Referrer URL for module
+            
+);
+            
+const{renderTemplate}=importResult.module.namespace
+            
+astypeofimport('./render-template.js')
+            
+constssrResult=awaitrenderTemplate({some:"data"});
+            
+ctx.type='text/html';
+            
+ctx.body=newRenderResultReadable(ssrResult);
+            
+});
+          
+
+
+
+          
+            
+// server.js
+            
+import{ModuleLoader}from'@lit-labs/ssr/lib/module-loader.js';
+            
+import{RenderResultReadable}from'@lit-labs/ssr/lib/render-result-readable.js';
+            
+
+
+            
+// ...
+            
+
+
+            
+// within a Koa middleware, for example
+            
+app.use(async(ctx)=>{
+            
+constmoduleLoader=newModuleLoader();
+            
+constimportResult=awaitmoduleLoader.importModule(
+            
+'./render-template.js',// Module to load in VM context
+            
+import.meta.url// Referrer URL for module
+            
+);
+            
+const{renderTemplate}=importResult.module.namespace;
+            
+constssrResult=awaitrenderTemplate({some:"data"});
+            
+ctx.type='text/html';
+            
+ctx.body=newRenderResultReadable(ssrResult);
+            
+});
+          
+
+
+Note: Using this feature requires Node 14+ and passing
+the--experimental-vm-modulesflag to Node because of its use of experimental VM
+modules for creating a module-compatible VM context.
+
+Edit this page
+[https://github.com/lit/lit.dev/edit/main/packages/lit-dev-content/./site/docs/v3/ssr/server-usage.md]
+
+PreviousServer-side rendering (SSR) [./lit-overview-5.txt]NextLit SSR client
+usage [./lit-client-usage.txt]

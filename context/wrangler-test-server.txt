@@ -1,0 +1,91 @@
+1. Home [./wrangler-index.txt]
+ 2. /Workers [./wrangler-workers.txt]
+ 3. /Testing [./wrangler-testing.txt]
+ 4. /Integration test server
+
+
+INTEGRATION TEST SERVER
+
+Last updatedDec 2, 2026Copy as MarkdownView as Markdown [index.md]Agent setup
+[./wrangler-agent-setup.txt]
+OverviewFeaturesGuides
+
+
+Use@cloudflare/test-serverto write integration tests for your Workers in any
+Node.js test runner. It runs each project's Build Output, whichcf build
+[https://developers.cloudflare.com/cf/projects/#build]writes, so your tests
+exercise what you deploy.
+
+@cloudflare/test-serveris experimental, and its API may change in minor
+versions.
+
+Get started
+
+[./wrangler-get-started-3.txt]
+
+View complete example
+
+[https://github.com/cloudflare/workers-sdk/tree/main/fixtures/create-test-server-example]
+
+createTestHarness() [./wrangler-api-3.txt]is a Wrangler API for integration
+testing from any Node.js test runner. It runs one or more Workers fromWrangler
+[./wrangler-wrangler.txt]projects or Vite projects that use theCloudflare Vite
+plugin [./wrangler-vite-plugin.txt].
+
+Get started
+
+[./wrangler-get-started-3.txt]
+
+View complete example
+
+[https://github.com/cloudflare/workers-sdk/tree/wrangler@4.168.0/fixtures/create-test-harness-example]
+
+
+FEATURES
+
+./wrangler-test-server.txt
+ * Runs your project's production build
+ * Dispatches requests and events to one or more Workers
+ * Provides access to bindings and local storage from tests
+ * Captures logs and diagnostic output from the Workers runtime
+
+
+GUIDES
+
+./wrangler-test-server.txt
+
+
+CONFIGURE THE TEST SERVER [./wrangler-configure.txt]
+
+Configure Workers, test values, lifecycle hooks, and failure diagnostics.
+
+
+PREPARE TEST STATE [./wrangler-prepare-test-state.txt]
+
+Seed storage, mock outbound requests, and replace bindings.
+
+
+INTERACT WITH WORKERS [./wrangler-interact-with-workers.txt]
+
+Test routes, dispatch events, control Workflows, and assert logs.
+
+
+INTEGRATIONS [./wrangler-integrations-2.txt]
+
+Use the test server with MSW and Playwright.
+
+
+MIGRATE FROM CREATETESTHARNESS()
+[./wrangler-migrate-from-create-test-harness.txt]
+
+Move tests from Wrangler's createTestHarness() to createTestServer().
+PreviousMigrate from unstable_dev
+[./wrangler-migrate-from-unstable-dev.txt]NextGet started
+[./wrangler-get-started-3.txt]
+
+Was this helpful?
+
+YesNo
+Edit page
+[https://github.com/cloudflare/cloudflare-docs/edit/production/src/content/docs/workers/testing/test-server/index.mdx]Report
+issue [https://github.com/cloudflare/cloudflare-docs/issues/new/choose]

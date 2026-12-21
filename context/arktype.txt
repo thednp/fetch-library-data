@@ -1,0 +1,45 @@
+arktype
+
+version: 3.0.6
+
+last updated: 2026-12-09T18:46:14.093Z
+
+--------------------------------------------------------------------------------
+
+## Pages
+
+- [Setup](./arktype-setup.txt) — https://arktype.io/docs/intro/setup
+- [Overview](./arktype-precompile.txt) — https://arktype.io/docs/precompile
+- [Getting started](./arktype-attest.txt) — https://arktype.io/docs/attest
+- [Architecture](./arktype-internals.txt) — https://arktype.io/docs/internals
+- [Your first type](./arktype-your-first-type.txt) — https://arktype.io/docs/intro/your-first-type
+- [Adding constraints](./arktype-adding-constraints.txt) — https://arktype.io/docs/intro/adding-constraints
+- [Morphs](./arktype-morphs-and-more.txt) — https://arktype.io/docs/intro/morphs-and-more
+- [Cheat sheet](./arktype-cheat-sheet.txt) — https://arktype.io/docs/cheat-sheet
+- [Agents](./arktype-agents.txt) — https://arktype.io/docs/agents
+- [Editor setup](./arktype-editor.txt) — https://arktype.io/docs/editor
+- [Migrating](./arktype-migrating.txt) — https://arktype.io/docs/migrating
+- [Upgrading](./arktype-upgrading.txt) — https://arktype.io/docs/upgrading
+- [Primitives](./arktype-primitives.txt) — https://arktype.io/docs/primitives
+- [Objects](./arktype-objects.txt) — https://arktype.io/docs/objects
+- [Keywords](./arktype-keywords.txt) — https://arktype.io/docs/keywords
+- [Expressions](./arktype-expressions.txt) — https://arktype.io/docs/expressions
+- [Match](./arktype-match.txt) — https://arktype.io/docs/match
+- [Codecs](./arktype-codecs.txt) — https://arktype.io/docs/codecs
+- [Scopes](./arktype-scopes.txt) — https://arktype.io/docs/scopes
+- [Generics](./arktype-generics.txt) — https://arktype.io/docs/generics
+- [Declare](./arktype-declare.txt) — https://arktype.io/docs/declare
+- [Validation](./arktype-validation.txt) — https://arktype.io/docs/validation
+- [Errors](./arktype-errors.txt) — https://arktype.io/docs/errors
+- [Traversal API](./arktype-traversal-api.txt) — https://arktype.io/docs/traversal-api
+- [Configuration](./arktype-configuration.txt) — https://arktype.io/docs/configuration
+- [i18n](./arktype-i18n.txt) — https://arktype.io/docs/i18n
+- [Standard Schema](./arktype-standard-schema.txt) — https://arktype.io/docs/standard-schema
+- [Compare schemas](./arktype-compare.txt) — https://arktype.io/docs/json-schema/compare
+- [Integrations](./arktype-integrations.txt) — https://arktype.io/docs/integrations
+- [fast-check](./arktype-fast-check.txt) — https://arktype.io/docs/fast-check
+- [Ecosystem](./arktype-ecosystem.txt) — https://arktype.io/docs/ecosystem
+- [Type API](./arktype-type-api.txt) — https://arktype.io/docs/type-api
+- [Packages](./arktype-packages.txt) — https://arktype.io/docs/packages
+- [FAQ](./arktype-faq.txt) — https://arktype.io/docs/faq
+- [Posts](./arktype-blog.txt) — https://arktype.io/docs/blog

@@ -1,0 +1,648 @@
+1.  Introduction
+      1. What is Lit? [./lit-docs.txt]
+      2. Getting Started [./lit-getting-started.txt]
+
+ 2.  Components
+      1. Overview [./lit-overview.txt]
+      2. Defining [./lit-defining.txt]
+      3. Rendering [./lit-rendering.txt]
+      4. Reactive properties [./lit-properties.txt]
+      5. Styles [./lit-styles.txt]
+      6. Lifecycle [./lit-lifecycle.txt]
+      7. Shadow DOM [./lit-shadow-dom.txt]
+      8. Events [./lit-events.txt]
+      9. Decorators [./lit-decorators.txt]
+
+ 3.  Templates
+      1. Overview [./lit-overview-2.txt]
+      2. Expressions [./lit-expressions.txt]
+      3. Conditionals [./lit-conditionals.txt]
+      4. Lists [./lit-lists.txt]
+      5. Built-in directives [./lit-directives.txt]
+      6. Custom directives [./lit-custom-directives.txt]
+
+ 4.  Composition
+      1. Overview [./lit-overview-3.txt]
+      2. Component composition [./lit-component-composition.txt]
+      3. Mixins [./lit-mixins.txt]
+      4. Controllers [./lit-controllers.txt]
+
+ 5.  Managing Data
+      1. Context [./lit-context.txt]
+      2. Async Tasks [./lit-task.txt]
+      3. Signals [./lit-signals.txt]
+
+ 6.  Tools and workflows
+      1. Overview [./lit-overview-4.txt]
+      2. Requirements [./lit-requirements.txt]
+      3. Development [./lit-development.txt]
+      4. Testing [./lit-testing.txt]
+      5. Publishing [./lit-publishing.txt]
+      6. Production [./lit-production.txt]
+      7. Starter kits [./lit-starter-kits.txt]
+      8. Adding Lit [./lit-adding-lit.txt]
+
+ 7.  Server rendering
+      1. Overview [./lit-overview-5.txt]
+      2. Server usage [./lit-server-usage.txt]
+      3. Client usage [./lit-client-usage.txt]
+      4. Authoring components [./lit-authoring.txt]
+      5. DOM emulation [./lit-dom-emulation.txt]
+
+ 8.  Frameworks
+      1. React [./lit-react.txt]
+
+ 9.  Localization
+      1. Overview [./lit-overview-6.txt]
+      2. Runtime mode [./lit-runtime-mode.txt]
+      3. Transform mode [./lit-transform-mode.txt]
+      4. CLI and config [./lit-cli-and-config.txt]
+      5. Best practices [./lit-best-practices.txt]
+
+ 10. API
+      1.  LitElement [./lit-litelement.txt]
+      2.  ReactiveElement [./lit-reactiveelement.txt]
+      3.  Templates [./lit-templates.txt]
+      4.  Styles [./lit-styles-2.txt]
+      5.  Decorators [./lit-decorators-2.txt]
+      6.  Directives [./lit-directives-2.txt]
+      7.  Custom directives [./lit-custom-directives-2.txt]
+      8.  Static HTML [./lit-static-html.txt]
+      9.  Controllers [./lit-controllers-2.txt]
+      10. Misc [./lit-misc.txt]
+
+ 11. Releases
+      1. Lit 3 upgrade guide [./lit-upgrade.txt]
+
+ 12. Related libraries
+      1. Standalone lit-html [./lit-standalone-templates.txt]
+      2. Lit Labs [./lit-labs.txt]
+
+ 13. Resources
+      1. Community [./lit-community.txt]
+
+
+CONTENTS: MISC [./lit-misc.txt]
+
+ 1.  defaultConverter [./lit-misc.txt]
+ 2.  isServer [./lit-misc.txt]
+ 3.  LitUnstable [./lit-misc.txt]
+ 4.  notEqual [./lit-misc.txt]
+ 5.  ReactiveUnstable [./lit-misc.txt]
+ 6.  TemplateInstance [./lit-misc.txt]
+ 7.  Unstable [./lit-misc.txt]
+ 8.  CompiledTemplate [./lit-misc.txt]
+ 9.  CompiledTemplateResult [./lit-misc.txt]
+ 10. DirectiveParent [./lit-misc.txt]
+ 11. Disconnectable [./lit-misc.txt]
+ 12. HasChanged [./lit-misc.txt]
+ 13. HTMLTemplateResult [./lit-misc.txt]
+ 14. Initializer [./lit-misc.txt]
+ 15. PropertyValueMap [./lit-misc.txt]
+ 16. RootPart [./lit-misc.txt]
+ 17. ValueSanitizer [./lit-misc.txt]
+ 18. WarningKind [./lit-misc.txt]
+
+
+MISC
+
+
+CONTENTS
+
+ 1.  defaultConverter [./lit-misc.txt]
+ 2.  isServer [./lit-misc.txt]
+ 3.  LitUnstable [./lit-misc.txt]
+ 4.  notEqual [./lit-misc.txt]
+ 5.  ReactiveUnstable [./lit-misc.txt]
+ 6.  TemplateInstance [./lit-misc.txt]
+ 7.  Unstable [./lit-misc.txt]
+ 8.  CompiledTemplate [./lit-misc.txt]
+ 9.  CompiledTemplateResult [./lit-misc.txt]
+ 10. DirectiveParent [./lit-misc.txt]
+ 11. Disconnectable [./lit-misc.txt]
+ 12. HasChanged [./lit-misc.txt]
+ 13. HTMLTemplateResult [./lit-misc.txt]
+ 14. Initializer [./lit-misc.txt]
+ 15. PropertyValueMap [./lit-misc.txt]
+ 16. RootPart [./lit-misc.txt]
+ 17. ValueSanitizer [./lit-misc.txt]
+ 18. WarningKind [./lit-misc.txt]
+
+
+DEFAULTCONVERTER
+
+valuePermalink to defaultConverter [./lit-misc.txt]View source
+[https://github.com/lit/lit/blob/12109c25997ef03180d7eefe05c64e0fb20dd2b0/packages/reactive-element/src/reactive-element.ts#L297]
+
+
+IMPORT
+
+import{defaultConverter}from'lit';
+
+
+TYPE
+
+ComplexAttributeConverter [./lit-reactiveelement.txt]
+
+
+ISSERVER
+
+valuePermalink to isServer [./lit-misc.txt]View source
+[https://github.com/lit/lit/blob/12109c25997ef03180d7eefe05c64e0fb20dd2b0/packages/lit-html/src/is-server.ts#L24]
+
+A boolean that will betruein server environments like Node, andfalsein browser
+environments. Note that your server environment or toolchain must support
+the"node"export condition for this to betrue.
+
+
+IMPORT
+
+import{isServer}from'lit';
+
+
+TYPE
+
+false
+
+
+DETAILS
+
+This can be used when authoring components to change behavior based on whether
+or not the component is executing in an SSR context.
+
+
+LITUNSTABLE
+
+namespacePermalink to LitUnstable [./lit-misc.txt]View source
+[https://github.com/lit/lit/blob/12109c25997ef03180d7eefe05c64e0fb20dd2b0/packages/lit-html/src/lit-html.ts#L25]
+
+Contains types that are part of the unstable debug API.
+
+
+IMPORT
+
+import{LitUnstable}from'lit';
+
+
+DETAILS
+
+Everything in this API is not stable and may change or be removed in the future,
+even on patch releases.
+
+
+METHODS AND PROPERTIES
+
+DEBUGLOG
+
+Permalink to DebugLog [./lit-misc.txt]View source
+[https://github.com/lit/lit/blob/12109c25997ef03180d7eefe05c64e0fb20dd2b0/packages/lit-html/src/lit-html.ts#L36]
+
+When Lit is running in dev mode andwindow.emitLitDebugLogEventsis true, we will
+emit 'lit-debug' events to window, with live details about the update and render
+lifecycle. These can be useful for writing debug tooling and visualizations.
+
+DETAILS
+
+Please be aware that running with window.emitLitDebugLogEvents has performance
+overhead, making certain operations that are normally very cheap (like a no-op
+render) much slower, because we must copy data and dispatch events.
+
+
+NOTEQUAL
+
+functionPermalink to notEqual [./lit-misc.txt]View source
+[https://github.com/lit/lit/blob/12109c25997ef03180d7eefe05c64e0fb20dd2b0/packages/reactive-element/src/reactive-element.ts#L347]
+
+Change function that returns true ifvalueis different fromoldValue. This method
+is used as the default for a property'shasChangedfunction.
+
+
+IMPORT
+
+import{notEqual}from'lit';
+
+
+SIGNATURE
+
+notEqual(value,old):boolean
+
+
+PARAMETERS
+
+value unknown old unknown
+
+
+REACTIVEUNSTABLE
+
+namespacePermalink to ReactiveUnstable [./lit-misc.txt]View source
+[https://github.com/lit/lit/blob/12109c25997ef03180d7eefe05c64e0fb20dd2b0/packages/reactive-element/src/reactive-element.ts#L98]
+
+Contains types that are part of the unstable debug API.
+
+
+IMPORT
+
+import{ReactiveUnstable}from'lit';
+
+
+DETAILS
+
+Everything in this API is not stable and may change or be removed in the future,
+even on patch releases.
+
+
+METHODS AND PROPERTIES
+
+DEBUGLOG
+
+Permalink to DebugLog [./lit-misc.txt]View source
+[https://github.com/lit/lit/blob/12109c25997ef03180d7eefe05c64e0fb20dd2b0/packages/reactive-element/src/reactive-element.ts#L109]
+
+When Lit is running in dev mode andwindow.emitLitDebugLogEventsis true, we will
+emit 'lit-debug' events to window, with live details about the update and render
+lifecycle. These can be useful for writing debug tooling and visualizations.
+
+DETAILS
+
+Please be aware that running with window.emitLitDebugLogEvents has performance
+overhead, making certain operations that are normally very cheap (like a no-op
+render) much slower, because we must copy data and dispatch events.
+
+
+TEMPLATEINSTANCE
+
+classPermalink to TemplateInstance [./lit-misc.txt]View source
+[https://github.com/lit/lit/blob/12109c25997ef03180d7eefe05c64e0fb20dd2b0/packages/lit-html/src/lit-html.ts#L1064]
+
+An updateable instance of a Template. Holds references to the Parts used to
+update the template instance.
+
+
+IMPORT
+
+import{TemplateInstance}from'lit';
+
+
+METHODS AND PROPERTIES
+
+NEWTEMPLATEINSTANCE(TEMPLATE,PARENT):TEMPLATEINSTANCE [./lit-misc.txt]
+
+Permalink to constructor [./lit-misc.txt]
+
+PARAMETERS
+
+template Template parent ChildPart [./lit-custom-directives-2.txt]
+
+PARENTNODE:NODE
+
+Permalink to parentNode [./lit-misc.txt]View source
+[https://github.com/lit/lit/blob/12109c25997ef03180d7eefe05c64e0fb20dd2b0/packages/lit-html/src/lit-html.ts#L1079]
+
+
+
+UNSTABLE
+
+namespacePermalink to Unstable [./lit-misc.txt]View source
+[https://github.com/lit/lit/blob/12109c25997ef03180d7eefe05c64e0fb20dd2b0/packages/lit-element/src/lit-element.ts#L64]
+
+Contains types that are part of the unstable debug API.
+
+
+IMPORT
+
+import{Unstable}from'lit';
+
+
+DETAILS
+
+Everything in this API is not stable and may change or be removed in the future,
+even on patch releases.
+
+
+METHODS AND PROPERTIES
+
+DEBUGLOG
+
+Permalink to DebugLog [./lit-misc.txt]View source
+[https://github.com/lit/lit/blob/12109c25997ef03180d7eefe05c64e0fb20dd2b0/packages/lit-element/src/lit-element.ts#L75]
+
+When Lit is running in dev mode andwindow.emitLitDebugLogEventsis true, we will
+emit 'lit-debug' events to window, with live details about the update and render
+lifecycle. These can be useful for writing debug tooling and visualizations.
+
+DETAILS
+
+Please be aware that running with window.emitLitDebugLogEvents has performance
+overhead, making certain operations that are normally very cheap (like a no-op
+render) much slower, because we must copy data and dispatch events.
+
+
+COMPILEDTEMPLATE
+
+typePermalink to CompiledTemplate [./lit-misc.txt]View source
+[https://github.com/lit/lit/blob/12109c25997ef03180d7eefe05c64e0fb20dd2b0/packages/lit-html/src/lit-html.ts#L488]
+
+
+IMPORT
+
+import{CompiledTemplate}from'lit';
+
+
+METHODS AND PROPERTIES
+
+EL?:HTMLTEMPLATEELEMENT
+[https://developer.mozilla.org/en-US/docs/Web/API/HTMLTemplateElement]
+
+Permalink to el [./lit-misc.txt]View source
+[https://github.com/lit/lit/blob/12109c25997ef03180d7eefe05c64e0fb20dd2b0/packages/lit-html/src/lit-html.ts#L490]
+
+
+H:TRUSTEDHTML
+
+Permalink to h [./lit-misc.txt]View source
+[https://github.com/lit/lit/blob/12109c25997ef03180d7eefe05c64e0fb20dd2b0/packages/lit-html/src/lit-html.ts#L493]
+
+
+PARTS:ARRAY<TEMPLATEPART>
+
+Permalink to parts [./lit-misc.txt]View source
+[https://github.com/lit/lit/blob/12109c25997ef03180d7eefe05c64e0fb20dd2b0/packages/lit-html/src/lit-html.ts#L856]
+
+
+
+COMPILEDTEMPLATERESULT
+
+typePermalink to CompiledTemplateResult [./lit-misc.txt]View source
+[https://github.com/lit/lit/blob/12109c25997ef03180d7eefe05c64e0fb20dd2b0/packages/lit-html/src/lit-html.ts#L480]
+
+
+IMPORT
+
+import{CompiledTemplateResult}from'lit';
+
+
+METHODS AND PROPERTIES
+
+VALUES:ARRAY<UNKNOWN>
+
+Permalink to values [./lit-misc.txt]View source
+[https://github.com/lit/lit/blob/12109c25997ef03180d7eefe05c64e0fb20dd2b0/packages/lit-html/src/lit-html.ts#L485]
+
+
+
+DIRECTIVEPARENT
+
+typePermalink to DirectiveParent [./lit-misc.txt]View source
+[https://github.com/lit/lit/blob/12109c25997ef03180d7eefe05c64e0fb20dd2b0/packages/lit-html/src/lit-html.ts#L647]
+
+
+IMPORT
+
+import{DirectiveParent}from'lit';
+
+
+DISCONNECTABLE
+
+typePermalink to Disconnectable [./lit-misc.txt]View source
+[https://github.com/lit/lit/blob/12109c25997ef03180d7eefe05c64e0fb20dd2b0/packages/lit-html/src/lit-html.ts#L1000]
+
+
+IMPORT
+
+import{Disconnectable}from'lit';
+
+
+HASCHANGED
+
+typePermalink to HasChanged [./lit-misc.txt]View source
+[https://github.com/lit/lit/blob/12109c25997ef03180d7eefe05c64e0fb20dd2b0/packages/reactive-element/src/reactive-element.ts#L339]
+
+
+IMPORT
+
+import{HasChanged}from'lit';
+
+
+SIGNATURE
+
+HasChanged(value,old):boolean
+
+
+PARAMETERS
+
+value unknown old unknown
+
+
+HTMLTEMPLATERESULT
+
+typePermalink to HTMLTemplateResult [./lit-misc.txt]View source
+[https://github.com/lit/lit/blob/12109c25997ef03180d7eefe05c64e0fb20dd2b0/packages/lit-html/src/lit-html.ts#L476]
+
+
+IMPORT
+
+import{HTMLTemplateResult}from'lit';
+
+
+TYPE
+
+TemplateResult [./lit-templates.txt]<HTML_RESULT>
+
+
+INITIALIZER
+
+typePermalink to Initializer [./lit-misc.txt]View source
+[https://github.com/lit/lit/blob/12109c25997ef03180d7eefe05c64e0fb20dd2b0/packages/reactive-element/src/reactive-element.ts#L373]
+
+
+IMPORT
+
+import{Initializer}from'lit';
+
+
+TYPE
+
+(element:ReactiveElement [./lit-reactiveelement.txt]) =>void
+
+
+PROPERTYVALUEMAP
+
+typePermalink to PropertyValueMap [./lit-misc.txt]View source
+[https://github.com/lit/lit/blob/12109c25997ef03180d7eefe05c64e0fb20dd2b0/packages/reactive-element/src/reactive-element.ts#L290]
+
+Do not use, instead preferPropertyValues [./lit-reactiveelement.txt].
+
+
+IMPORT
+
+import{PropertyValueMap}from'lit';
+
+
+METHODS AND PROPERTIES
+
+DELETE(K):BOOLEAN
+
+Permalink to delete [./lit-misc.txt]View source
+[https://github.com/lit/lit/blob/12109c25997ef03180d7eefe05c64e0fb20dd2b0/packages/reactive-element/src/reactive-element.ts#L294]
+
+PARAMETERS
+
+k K
+
+GET(K):UNDEFINED|T[K]
+
+Permalink to get [./lit-misc.txt]View source
+[https://github.com/lit/lit/blob/12109c25997ef03180d7eefe05c64e0fb20dd2b0/packages/reactive-element/src/reactive-element.ts#L291]
+
+PARAMETERS
+
+k K
+
+HAS(K):BOOLEAN
+
+Permalink to has [./lit-misc.txt]View source
+[https://github.com/lit/lit/blob/12109c25997ef03180d7eefe05c64e0fb20dd2b0/packages/reactive-element/src/reactive-element.ts#L293]
+
+PARAMETERS
+
+k K
+
+SET(KEY,VALUE):PROPERTYVALUEMAP [./lit-misc.txt]<T>
+
+Permalink to set [./lit-misc.txt]View source
+[https://github.com/lit/lit/blob/12109c25997ef03180d7eefe05c64e0fb20dd2b0/packages/reactive-element/src/reactive-element.ts#L292]
+
+PARAMETERS
+
+key K value T[K]
+
+
+ROOTPART
+
+typePermalink to RootPart [./lit-misc.txt]View source
+[https://github.com/lit/lit/blob/12109c25997ef03180d7eefe05c64e0fb20dd2b0/packages/lit-html/src/lit-html.ts#L1638]
+
+A top-levelChildPartreturned fromrenderthat manages the connected state
+ofAsyncDirectives created throughout the tree below it.
+
+
+IMPORT
+
+import{RootPart}from'lit';
+
+
+METHODS AND PROPERTIES
+
+READONLYOPTIONS:UNDEFINED|RENDEROPTIONS [./lit-litelement.txt]
+
+Permalink to options [./lit-misc.txt]View source
+[https://github.com/lit/lit/blob/12109c25997ef03180d7eefe05c64e0fb20dd2b0/packages/lit-html/src/lit-html.ts#L1207]
+
+
+READONLYTYPE:2
+
+Permalink to type [./lit-misc.txt]View source
+[https://github.com/lit/lit/blob/12109c25997ef03180d7eefe05c64e0fb20dd2b0/packages/lit-html/src/lit-html.ts#L1206]
+
+
+ENDNODE:NULL|NODE
+
+Permalink to endNode [./lit-misc.txt]View source
+[https://github.com/lit/lit/blob/12109c25997ef03180d7eefe05c64e0fb20dd2b0/packages/lit-html/src/lit-html.ts#L1314]
+
+The part's trailing marker node, if any. See.parentNodefor more information.
+
+PARENTNODE:NODE
+
+Permalink to parentNode [./lit-misc.txt]View source
+[https://github.com/lit/lit/blob/12109c25997ef03180d7eefe05c64e0fb20dd2b0/packages/lit-html/src/lit-html.ts#L1287]
+
+The parent node into which the part renders its content.
+
+DETAILS
+
+A ChildPart's content consists of a range of adjacent child nodes of.parentNode,
+possibly bordered by 'marker nodes' (.startNodeand.endNode).
+
+ * If both.startNodeand.endNodeare non-null, then the part's content consists of
+   all siblings between.startNodeand.endNode, exclusively.
+ * If.startNodeis non-null but.endNodeis null, then the part's content consists
+   of all siblings following.startNode, up to and including the last child
+   of.parentNode. If.endNodeis non-null, then.startNodewill always be non-null.
+ * If both.endNodeand.startNodeare null, then the part's content consists of all
+   child nodes of.parentNode.
+
+STARTNODE:NULL|NODE
+
+Permalink to startNode [./lit-misc.txt]View source
+[https://github.com/lit/lit/blob/12109c25997ef03180d7eefe05c64e0fb20dd2b0/packages/lit-html/src/lit-html.ts#L1306]
+
+The part's leading marker node, if any. See.parentNodefor more information.
+
+SETCONNECTED(ISCONNECTED):VOID
+
+Permalink to setConnected [./lit-misc.txt]View source
+[https://github.com/lit/lit/blob/12109c25997ef03180d7eefe05c64e0fb20dd2b0/packages/lit-html/src/lit-html.ts#L1654]
+
+Sets the connection state forAsyncDirectives contained within this root
+ChildPart.
+
+PARAMETERS
+
+isConnected boolean
+
+Whether directives within this tree should be connected or not
+
+DETAILS
+
+lit-html does not automatically monitor the connectedness of DOM rendered; as
+such, it is the responsibility of the caller torenderto ensure
+thatpart.setConnected(false)is called before the part object is potentially
+discarded, to ensure thatAsyncDirectives have a chance to dispose of any
+resources being held. If aRootPartthat was previously disconnected is
+subsequently re-connected (and itsAsyncDirectives should
+re-connect),setConnected(true)should be called.
+
+
+VALUESANITIZER
+
+typePermalink to ValueSanitizer [./lit-misc.txt]View source
+[https://github.com/lit/lit/blob/12109c25997ef03180d7eefe05c64e0fb20dd2b0/packages/lit-html/src/lit-html.ts#L297]
+
+A function which can sanitize values that will be written to a specific kind of
+DOM sink.
+
+
+IMPORT
+
+import{ValueSanitizer}from'lit';
+
+
+TYPE
+
+(value:unknown) =>unknown
+
+
+DETAILS
+
+See SanitizerFactory.
+
+
+WARNINGKIND
+
+typePermalink to WarningKind [./lit-misc.txt]View source
+[https://github.com/lit/lit/blob/12109c25997ef03180d7eefe05c64e0fb20dd2b0/packages/reactive-element/src/reactive-element.ts#L371]
+
+A string representing one of the supported dev mode warning categories.
+
+
+IMPORT
+
+import{WarningKind}from'lit';
+
+
+TYPE
+
+"change-in-update"|"migration"
+PreviousControllers [./lit-controllers-2.txt]NextLit 3 upgrade guide
+[./lit-upgrade.txt]

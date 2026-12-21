@@ -1,0 +1,1262 @@
+1. ArkType [./arktype-setup.txt]
+ 2. Reference
+
+
+TYPE API
+
+Copy page
+View as Markdown/docs/type-api.md [https://arktype.io/docs/type-api.md]Open in
+Claudeask about this page
+[https://claude.ai/new?q=Read+https%3A%2F%2Farktype.io%2Fdocs%2Ftype-api.md%2C+I+want+to+ask+questions+about+it.]Open
+in ChatGPTask about this page
+[https://chatgpt.com/?prompt=Read+https%3A%2F%2Farktype.io%2Fdocs%2Ftype-api.md%2C+I+want+to+ask+questions+about+it.&hints=search]Open
+in Cursoradd as context
+[https://cursor.com/link/prompt?text=Read+https%3A%2F%2Farktype.io%2Fdocs%2Ftype-api.md%2C+I+want+to+ask+questions+about+it.]
+
+Every member of a Type and of the type function.
+
+EveryTypehas the members below. Types of objects, strings, numbers, arrays and
+Dates add the ones underObjects [./arktype-type-api.txt]andConstraints
+[./arktype-type-api.txt].
+
+
+VALIDATION
+
+A Type is a function. Call it with any data to get the validated output
+orArkErrors [./arktype-errors.txt]:
+
+copied
+
+const
+                  
+
+const User: Type<{    name: string;}>
+User=type({name:"string"})const
+                  
+
+const out: {    name: string;} | ArkErrors
+out=User({name:5})if(
+                  
+
+const out: {    name: string;} | ArkErrors
+outinstanceoftype.errors){// name must be a stringconsole.error(constout:ArkErrorsout.summary)}else{console.log(
+                  
+
+const out: {    name: string;}
+out.name)}
+
+allowschecks only the input side of a morph, so a value can be allowed and still
+fail when the Type is called. SeeValidation [./arktype-validation.txt]for more.
+
+
+.ASSERT [./arktype-type-api.txt]
+
+validation
+
+validate and return transformed data or throw
+
+
+.ASSERT [./arktype-type-api.txt]
+
+validation
+
+validate and return transformed data or throw
+
+ * sugar to avoid checking fortype.errors [./arktype-errors.txt]if they are
+   unrecoverable
+ * warningthrowsTraversalError
+
+example copied
+
+const
+                        
+
+const CriticalPayload: Type<{    superImportantValue: string;}>
+CriticalPayload=type({superImportantValue:"string"})// throws TraversalError: superImportantValue must be a string (was missing)const
+                        
+
+const data: {    superImportantValue: string;}
+data=
+                        
+
+const CriticalPayload: Type<{    superImportantValue: string;}>
+CriticalPayload.assert({irrelevantValue:"whoops"})console.log(
+                        
+
+const data: {    superImportantValue: string;}
+data.superImportantValue)// valid output can be accessed directly
+
+
+.ALLOWS [./arktype-type-api.txt]
+
+validation
+
+check input without applying morphs
+
+
+.ALLOWS [./arktype-type-api.txt]
+
+validation
+
+check input without applying morphs
+
+ * good for stuff like filtering that doesn't benefit from detailed errors
+
+example copied
+
+constconst Numeric: Type<number | bigint>Numeric = type("number | bigint")// [0, 2n]const numerics = [0, "one", 2n].filter(const Numeric: Type<number | bigint>Numeric.allows)
+
+
+.FROM(LITERAL) [./arktype-type-api.txt]
+
+validation
+
+alias forassert [./arktype-type-api.txt]with typed input
+
+example copied
+
+const
+                        
+
+const User: Type<{    name: string;}>
+User=type({name:"string"})// TypeScript: Type 'number' is not assignable to type 'string'const
+                        
+
+const user: {    name: string;}
+user=
+                        
+
+const User: Type<{    name: string;}>
+User.from({name:5})
+
+
+.WITHCONTEXT(CONTEXT) [./arktype-type-api.txt]
+
+validation
+
+bind a context its narrows and morphs read asctx.context
+
+ * creates no Type, so a static, precompilable Type can validate with what a
+   caller has, e.g. a form's saved values
+ * is a Standard Schema, as form libraries take one
+ * typed as declared onArkEnv
+ * ~standard.validate(data, { libraryOptions: { context } })passes a context
+   without binding one
+
+example copied
+
+declare module "arktype" {    interface ArkEnv {        context(): { saved?: string }    }}constconst Street: Type<string>Street = type("string").narrow(    (s, ctx) => s === ctx.context?.saved || s.length > 3 || ctx.mustBe("a full street"))// the street as saved passes, though it's shortconstconst out: string | ArkErrorsout =const Street: Type<string>Street.withContext({ saved: "Elm" })("Elm")
+
+
+INFERENCE
+
+
+.INFER [./arktype-type-api.txt]
+
+inference
+
+type of output this returns
+
+ * inference-only property that will beundefinedat runtime
+
+example copied
+
+constconst parseNumber: Type<(In: string) => Out<number>>parseNumber = type("string").pipe(s => Number.parseInt(s))typetype ParsedNumber = numberParsedNumber = typeofconst parseNumber: Type<(In: string) => Out<number>>parseNumber.infer // number
+
+
+.INFERIN [./arktype-type-api.txt]
+
+inference
+
+type of input this allows
+
+ * inference-only property that will beundefinedat runtime
+
+example copied
+
+constconst parseNumber: Type<(In: string) => Out<number>>parseNumber = type("string").pipe(s => Number.parseInt(s))typetype UnparsedNumber = stringUnparsedNumber = typeofconst parseNumber: Type<(In: string) => Out<number>>parseNumber.inferIn // string
+
+
+.INFEROUT [./arktype-type-api.txt]
+
+inference
+
+type of output this returns
+
+ * alias ofinfer [./arktype-type-api.txt]
+ * inference-only property that will beundefinedat runtime
+
+example copied
+
+constconst parseNumber: Type<(In: string) => Out<number>>parseNumber = type("string").pipe(s => Number.parseInt(s))typetype ParsedNumber = numberParsedNumber = typeofconst parseNumber: Type<(In: string) => Out<number>>parseNumber.inferOut // number
+
+
+.INFERINTROSPECTABLEOUT [./arktype-type-api.txt]
+
+inference
+
+type of output that can be introspected at runtime (e.g. viaout
+[./arktype-type-api.txt])
+
+ * warningIf your Type contains morphs, they will be inferred asunknownunless
+   they are an ArkType keyword or have an explicitly defined output validator.
+ * inference-only property that will beundefinedat runtime
+
+example copied
+
+constconst Unmorphed: Type<string>Unmorphed = type("string")// with no morphs, we can introspect the input and output as a single Typetypetype UnmorphedOut = stringUnmorphedOut = typeofconst Unmorphed: Type<string>Unmorphed.inferIntrospectableOut // stringconstconst Morphed: Type<(In: string) => Out<number>>Morphed = type("string").pipe(s => s.length)// with a standard user-defined morph, TypeScript can infer a// return type from your function, but we have no way to// know the shape at runtimetypetype MorphOut = unknownMorphOut = typeofconst Morphed: Type<(In: string) => Out<number>>Morphed.inferIntrospectableOut // unknownconstconst Validated: Type<(In: string) => To<number>>Validated = type("string").pipe(s => s.length).to("number")// morphs with validated output, including all morph keywords, are introspectabletypetype ValidatedMorphOut = numberValidatedMorphOut = typeofconst Validated: Type<(In: string) => To<number>>Validated.inferIntrospectableOut // number
+
+
+.T [./arktype-type-api.txt]
+
+inference
+
+generic parameter representing this Type
+
+ * inference-only property that will beundefinedat runtime
+ * warningMay contain types representing morphs or default values that would be
+   inaccurate if used directly for runtime values. In those cases, you should
+   useinfer [./arktype-type-api.txt]orinferIn [./arktype-type-api.txt]on this
+   object instead.
+
+
+.AS(ARGS) [./arktype-type-api.txt]
+
+inference
+
+cast the way this is inferred
+
+ * inference-only function that does nothing at runtime
+
+example copied
+
+// Type<`LEEEEEEEE${string}ROY`>constconst Leeroy: Type<`LEEEEEEEE${string}ROY`>Leeroy = type(/^LE{8,}ROY$/).as<`LEEEEEEEE${string}ROY`>()
+
+
+.BRAND(NAME) [./arktype-type-api.txt]
+
+inference
+
+add a compile-time brand to output
+
+ * inference-only function that does nothing at runtime
+
+example copied
+
+constconst Palindrome: Type<Brand<string, "palindrome">>Palindrome = type("string")    .narrow(s => s === [...s].reverse().join(""))    .brand("palindrome")// Brand<string, "palindrome">constconst out: Brand<string, "palindrome">out =const Palindrome: Type<Brand<string, "palindrome">>Palindrome.assert("racecar")
+
+
+METADATA
+
+
+.DESCRIPTION [./arktype-type-api.txt]
+
+metadata
+
+human-readable English description
+
+ * works best for primitive values
+
+example copied
+
+constconst N: Type<number>N = type("0 < number <= 100")console.log(const N: Type<number>N.description) // positive and at most 100
+
+
+.EXPRESSION [./arktype-type-api.txt]
+
+metadata
+
+syntax string similar to native TypeScript
+
+ * works well for both primitives and structures
+
+example copied
+
+const
+                        
+
+const Loc: Type<{    coords: [number, number];}>
+Loc=type({coords: ["number","number"]})console.log(
+                        
+
+const Loc: Type<{    coords: [number, number];}>
+Loc.expression)// { coords: [number, number] }
+
+
+.META [./arktype-type-api.txt]
+
+metadata
+
+metadata like custom descriptions and error messages
+
+ * typecan be customized [./arktype-configuration.txt]for your project
+
+
+.CONFIGURE [./arktype-type-api.txt]
+
+metadata
+
+add metadata to shallow references
+
+ * warningdoes not affect error messages within properties of an object
+ * describe [./arktype-type-api.txt],message [./arktype-type-api.txt]andlabel
+   [./arktype-type-api.txt]set one key each
+
+example copied
+
+constconst Port: Type<number>Port = type("1 <= number.integer <= 65535").configure({    description: "a port",    examples: [80, 443]})// ArkErrors: must be a portconstconst zero: number | ArkErrorszero = Port(0)// configured on the object, not on portconst
+                        
+
+const Server: Type<{    port: number;}>
+Server=type({port:"number.integer"}).configure({description:"a server"})// ArkErrors: port must be an integerconst
+                        
+
+const halfPort: ArkErrors | {    port: number;}
+halfPort=Server({port:1.5})// ArkErrors: must be a serverconst
+                        
+
+const nonObject: ArkErrors | {    port: number;}
+nonObject=Server(null)
+
+
+.DESCRIBE [./arktype-type-api.txt]
+
+metadata
+
+add description to shallow references
+
+ * equivalent to.configure({ description })(seeconfigure
+   [./arktype-type-api.txt])
+ * warningdoes not affect error messages within properties of an object
+
+example copied
+
+constconst AToZ: Type<string>AToZ = type(/^a.*z$/).describe("a string like 'a...z'")constconst good: string | ArkErrorsgood = AToZ("alcatraz") // "alcatraz"// ArkErrors: must be a string like 'a...z'constconst badPattern: string | ArkErrorsbadPattern = AToZ("albatross")
+
+
+.MESSAGE [./arktype-type-api.txt]
+
+metadata
+
+set the sentence an error says
+
+ * equivalent to.configure({ message })(seeconfigure [./arktype-type-api.txt])
+ * a missing key says it too, as Zod'srequired_error
+ * a selector like"minLength"scopes it to that check, as Zod's.min(1, "Name is
+   required")
+
+example copied
+
+constconst Name: Type<string>Name = type("string >= 1").message("Name is required")// ArkErrors: Name is requiredconstconst empty: string | ArkErrorsempty = Name("")constconst Password: Type<string>Password = type("string >= 8").message("Use 8 or more characters", "minLength")// ArkErrors: Use 8 or more charactersconstconst short: string | ArkErrorsshort = Password("abc")// ArkErrors: must be a stringconstconst nonString: string | ArkErrorsnonString = Password(5)
+
+
+.LABEL [./arktype-type-api.txt]
+
+metadata
+
+name the value in its built-in error messages
+
+ * equivalent to.configure({ label })(seeconfigure [./arktype-type-api.txt])
+ * a missing key says it too:Unit price must be a number (was missing)
+ * an error'spathstays the key, so a form shows it beside its field
+ * written as JSON Schema'stitlewhere none is set
+ * warninga message frommessage [./arktype-type-api.txt], a constraint method or
+   config is said as written
+ * warningnames only the value it's on, not keys nested in it
+
+example copied
+
+const
+                        
+
+const LineItem: Type<{    unitPriceCents: number;    quantity: number;}>
+LineItem=type({unitPriceCents:type("number>0").label("Unit price"),quantity:type("number.integer").moreThan(0,"Add at least one").label("Quantity")})// ArkErrors: Unit price must be positiveconst
+                        
+
+const free: ArkErrors | {    unitPriceCents: number;    quantity: number;}
+free=LineItem({unitPriceCents:0,quantity:1})// ArkErrors: Unit price must be a number (was missing)const
+                        
+
+const missing: ArkErrors | {    unitPriceCents: number;    quantity: number;}
+missing=LineItem({quantity:1})// ArkErrors: quantity: Add at least oneconst
+                        
+
+const none: ArkErrors | {    unitPriceCents: number;    quantity: number;}
+none=LineItem({unitPriceCents:100,quantity:0})
+
+
+COMPOSITION
+
+
+.AND(DEF) [./arktype-type-api.txt]
+
+composition
+
+intersect the parsed Type, throwing if the result is unsatisfiable
+
+example copied
+
+// Type<{ foo: number; bar: string }>const
+                        
+
+const T: Type<{    foo: number;    bar: string;}>
+T=type({foo:"number"}).and({bar:"string"})// ParseError: Intersection at foo of number and string results in an unsatisfiable typeconst
+                        
+
+const Bad: Type<{    foo: never;}>
+Bad=type({foo:"number"}).and({foo:"string"})
+
+
+.OR(DEF) [./arktype-type-api.txt]
+
+composition
+
+union with the parsed Type
+
+ * warninga union that could apply different morphs to the same data is a
+   ParseError (docs [./arktype-expressions.txt])
+
+example copied
+
+// Type<string | { box: string }>const
+                        
+
+const T: Type<string | {    box: string;}>
+T=type("string").or({box:"string"})
+
+
+.INTERSECT(DEF) [./arktype-type-api.txt]
+
+composition
+
+intersect the parsed Type, returning an introspectableDisjointif the result is
+unsatisfiable
+
+example copied
+
+import { Type } from "arktype"// Type<{ foo: number; bar: string }> | Disjointconst
+                        
+
+const T: Type<{    foo: number;    bar: string;}, {}> | Disjoint
+T=type({foo:"number"}).intersect({bar:"string"})constconstBad:Disjoint|Type<number>Bad=type("number>10").intersect("number<5")// logs "Intersection of > 10 and < 5 results in an unsatisfiable type"if(!(constBad:Disjoint|Type<number>BadinstanceofType))console.log(constBad:DisjointBad.summary)
+
+
+.ARRAY() [./arktype-type-api.txt]
+
+composition
+
+an array of this
+
+example copied
+
+const
+                        
+
+const User: Type<{    name: string;}>
+User=type({name:"string"})// Type<{ name: string }[]>const
+                        
+
+const Users: Type<{    name: string;}[]>
+Users=
+                        
+
+const User: Type<{    name: string;}>
+User.array()
+
+
+.OPTIONAL() [./arktype-type-api.txt]
+
+composition
+
+optional definition [./arktype-objects.txt]
+
+ * warningunlike most other methods, this creates a definition rather than a
+   Type
+
+example copied
+
+const
+                        
+
+const Address: Type<{    city: string;}>
+Address=type({city:"string"})// Type<{ address?: { city: string } }>const
+                        
+
+const User: Type<{    address?: {        city: string;    };}>
+User=type({address:
+                        
+
+const Address: Type<{    city: string;}>
+Address.optional()})
+
+
+.DEFAULT(VALUE) [./arktype-type-api.txt]
+
+composition
+
+defaultable definition [./arktype-objects.txt]
+
+ * object defaults can be returned from a function
+ * warningthrows if the default value is not allowed
+ * warningunlike most other methods, this creates a definition rather than a
+   Type
+
+example copied
+
+constconst Theme: Type<"light" | "dark">Theme = type("'light' | 'dark'")const
+                        
+
+const Settings: Type<{    theme: Default<"light" | "dark", "light">;    tags: Default<string[], never[]>;}>
+Settings=type({// Default<"light" | "dark", "light">theme:constTheme:Type<"light"|"dark">Theme.default("light"),tags:type("string[]").default(()=>[])})// { theme: "light", tags: [] }const
+                        
+
+const defaults: ArkErrors | {    theme: "light" | "dark";    tags: string[];}
+defaults=Settings({})
+
+
+NARROWS AND MORPHS
+
+
+.NARROW(PREDICATE) [./arktype-type-api.txt]
+
+morphs
+
+apply a predicate function to output
+
+ * go-to fallback for validation not composable via built-in types and operators
+ * runs after all other validators and morphs, if present
+ * Type predicates
+   [https://www.typescriptlang.org/docs/handbook/2/narrowing.html#using-type-predicates]can
+   be used as casts
+
+example copied
+
+constconst Palindrome: Type<string>Palindrome = type("string").narrow(s => s === [...s].reverse().join(""))constconst ThisYear: Type<(In: string) => To<Date>>ThisYear = type("string.date.parse").narrow(    (date, ctx) =>        date.getFullYear() === new Date().getFullYear() ||        ctx.mustBe("in the current year"))// Type<`${string}.tsx`>constconst WithPredicate: Type<`${string}.tsx`>WithPredicate = type("string").narrow((s): s is `${string}.tsx` => s.endsWith(".tsx"))
+
+
+.FILTER(PREDICATE) [./arktype-type-api.txt]
+
+morphs
+
+apply a predicate function to input
+
+ * warningthe behavior ofnarrow [./arktype-type-api.txt], this method's output
+   counterpart, is usually more desirable
+ * most useful for morphs with input types that are re-used externally
+ * Type predicates
+   [https://www.typescriptlang.org/docs/handbook/2/narrowing.html#using-type-predicates]can
+   be used as casts
+
+example copied
+
+const
+                        
+
+const stringifyUser: Type<(In: {    name: string;}) => Out<string>>
+stringifyUser=type({name:"string"}).pipe(user=>JSON.stringify(user))const
+                        
+
+const stringifySafe: Type<(In: {    name: string;}) => Out<string>>
+stringifySafe=
+                        
+
+const stringifyUser: Type<(In: {    name: string;}) => Out<string>>
+stringifyUser.filter(user=>user.name!=="Bobby Tables")// Type<(In: `${string}Z`) => To<Date>>constconstWithPredicate:Type<(In:`${string}Z`)=>To<Date>>WithPredicate=type("string.date.parse").filter((s):sis`${string}Z`=>s.endsWith("Z"))
+
+
+.PIPE [./arktype-type-api.txt]
+
+morphs
+
+pipe output through arbitrary transformations or other Types
+
+example copied
+
+// Type<(In: string) => Out<number>>constconst length: Type<(In: string) => Out<number>>length = type("string").pipe(s => s.length)const
+                        
+
+const User: Type<{    name: string;}>
+User=type({name:"string"})// parse JSON, then validate the result as a Userconst
+                        
+
+const parseUser: Type<(In: string) => To<{    name: string;}>>
+parseUser=type("string.json.parse").pipe(
+                        
+
+const User: Type<{    name: string;}>
+User)
+
+
+.TO(DEF) [./arktype-type-api.txt]
+
+morphs
+
+parse a definition as an output validator
+
+ * to({ name: "string" })is equivalent to.pipe(type({ name: "string" }))
+
+example copied
+
+// Type<(In: string) => To<{ name: string }>>const
+                        
+
+const parseUser: Type<(In: string) => To<{    name: string;}>>
+parseUser=type("string.json.parse").to({name:"string"})
+
+
+.IN [./arktype-type-api.txt]
+
+morphs
+
+deeply extract inputs
+
+ * will never include morphs
+ * good for generating JSON Schema or other non-transforming formats
+
+example copied
+
+const
+                        
+
+const User: Type<{    age: (In: string) => To<number>;}>
+User=type({age:"string.numeric.parse"})// { age: 25 } (age parsed to a number)const
+                        
+
+const out: ArkErrors | {    age: number;}
+out=User({age:"25"})// { age: "25" } (age is still a string)const
+                        
+
+const inOut: ArkErrors | {    age: string;}
+inOut=
+                        
+
+const User: Type<{    age: (In: string) => To<number>;}>
+User.in({age:"25"})
+
+
+.OUT [./arktype-type-api.txt]
+
+morphs
+
+deeply extract outputs
+
+ * will never include morphs
+ * warningif your type includes morphs, their output will likely be unknown
+   unless they were defined with an explicit output validator
+   via.to(outputDef)or.pipe(morph, outputType)
+
+example copied
+
+constconst join: Type<(In: string[]) => Out<string>>join = type("string[]").pipe(a => a.join(","))const
+                        
+
+const T: Type<{    keyword: (In: string) => To<number>;    unvalidated: (In: string[]) => Out<string>;    validated: (In: string[]) => To<string>;}>
+T=type({// all keywords have introspectable outputkeyword:"string.numeric.parse",// TypeScript knows this returns a string, but we can't introspect that at runtimeunvalidated:constjoin:Type<(In:string[])=>Out<string>>join,// if needed, it can be made introspectable with an output validatorvalidated:constjoin:Type<(In:string[])=>Out<string>>join.to("string")})// Type<{ keyword: number; unvalidated: unknown; validated: string }>const
+                        
+
+const Out: Type<{    keyword: number;    unvalidated: unknown;    validated: string;}>
+Out=
+                        
+
+const T: Type<{    keyword: (In: string) => To<number>;    unvalidated: (In: string[]) => Out<string>;    validated: (In: string[]) => To<string>;}>
+T.out
+
+
+.ENCODE [./arktype-type-api.txt]
+
+morphs
+
+deeply invert morphs to encode output as input
+
+ * warningrequiresimport "arktype/codecs", and throws if a morph has no inverse
+
+example copied
+
+import { codec } from "arktype/codecs"constconst EpochMs: Type<(In: number) => To<Date>>EpochMs = codec("number.integer", "Date", {    decode: n => new Date(n),    encode: d => d.getTime()})const
+                        
+
+const Event: Type<{    name: string;    at: (In: number) => To<Date>;}>
+Event=type({name:"string",at:constEpochMs:Type<(In:number)=>To<Date>>EpochMs})// { name: "launch", at: 0 }const
+                        
+
+const encoded: ArkErrors | {    name: string;    at: number;}
+encoded=
+                        
+
+const Event: Type<{    name: string;    at: (In: number) => To<Date>;}>
+Event.encode({name:"launch",at:newDate(0)})
+
+
+PIPE.TRY
+
+Likepipe, but a morph that throws adds an error instead of throwing:
+
+copied
+
+constconst ParseJson: Type<(In: string) => Out<any>>ParseJson = type("string").pipe.try(s => JSON.parse(s))ParseJson('{"a": 1}') // { a: 1 }// ArkErrors: must be valid according to an anonymous predicate (SyntaxError: ...)ParseJson("{")
+
+
+COMPARISON
+
+
+.EQUALS(DEF) [./arktype-type-api.txt]
+
+comparison
+
+check if the parsed Type's constraints are identical
+
+ * equal types have identical input and output constraints and transforms
+ * ignores associatedmeta [./arktype-type-api.txt], which does not affect the
+   set of allowed values
+
+example copied
+
+constconst DivisibleBy6: Type<number>DivisibleBy6 = type.number.divisibleBy(6).moreThan(0)// false (left side must also be positive)const DivisibleBy6: Type<number>DivisibleBy6.equals("number % 6")// false (right side has an additional <100 constraint)const DivisibleBy6: Type<number>DivisibleBy6.equals("0 < (number % 6) < 100")// true (types are normalized and reduced)const DivisibleBy6: Type<number>DivisibleBy6.equals(type("(number % 2) > 0").divisibleBy(3))
+
+
+.IFEQUALS(DEF) [./arktype-type-api.txt]
+
+comparison
+
+narrow this based on anequals [./arktype-type-api.txt]check
+
+ * ignores associatedmeta [./arktype-type-api.txt], which does not affect the
+   set of allowed values
+
+example copied
+
+constconst N: Type<any>N = type.raw(`${Math.random()}`)// Type<0.5> | undefinedconstconst Ez: Type<0.5, {}> | undefinedEz =const N: Type<any>N.ifEquals("0.5")
+
+
+.EXTENDS(OTHER) [./arktype-type-api.txt]
+
+comparison
+
+check if this is a subtype of the parsed Type
+
+ * a subtype must include all constraints from the base type
+ * unlikeequals [./arktype-type-api.txt], additional constraints may be present
+ * ignores associatedmeta [./arktype-type-api.txt], which does not affect the
+   set of allowed values
+
+example copied
+
+type.string.extends("unknown") // truetype.string.extends(/^a.*z$/) // false
+
+
+.IFEXTENDS(OTHER) [./arktype-type-api.txt]
+
+comparison
+
+narrow this based on anextends [./arktype-type-api.txt]check
+
+ * ignores associatedmeta [./arktype-type-api.txt], which does not affect the
+   set of allowed values
+
+example copied
+
+constconst N: Type<true | 0>N = type(Math.random() > 0.5 ? "true" : "0") // Type<0 | true>constconst Ez: Type<boolean, {}> | undefinedEz =const N: Type<true | 0>N.ifExtends("boolean") // Type<boolean> | undefined
+
+
+.OVERLAPS(R) [./arktype-type-api.txt]
+
+comparison
+
+check if a value could satisfy this and the parsed Type
+
+ * warningwill return true unless aDisjointcan be proven
+
+example copied
+
+type.string.overlaps("string | number") // true (e.g. "foo")type("string | number").overlaps("1") // true (1)type("number > 0").overlaps("number < 0") // false (no values exist)constconst NoAt: Type<string>NoAt = type("string").narrow(s => !s.includes("@"))const NoAt: Type<string>NoAt.overlaps("string.email") // true (no values exist, but not provable)
+
+
+.EXTRACT(R) [./arktype-type-api.txt]
+
+comparison
+
+extract each branch thatextends [./arktype-type-api.txt]the parsed Type
+
+example copied
+
+// Type<true | 0 | 2>constconst T: Type<true | 0 | 2>T = type("boolean | 0 | 'one' | 2 | bigint").extract("number | 0n | true")
+
+
+.EXCLUDE(R) [./arktype-type-api.txt]
+
+comparison
+
+exclude each branch thatextends [./arktype-type-api.txt]the parsed Type
+
+example copied
+
+// Type<false | 'one' | bigint>constconst T: Type<bigint | false | "one">T = type("boolean | 0 | 'one' | 2 | bigint").exclude("number | 0n | true")
+
+
+DISTRIBUTE
+
+Map each branch of a union, and optionally reduce the results. A Type that isn't
+a union is a single branch. This method is experimental.
+
+copied
+
+constconst T: Type<string | number | bigint>T = type("string | number | bigint")const T: Type<string | number | bigint>T.distribute(branch => branch.expression) // ["bigint", "number", "string"]const T: Type<string | number | bigint>T.distribute(	branch => branch.expression,	expressions => expressions.join(" or ")) // "bigint or number or string"
+
+
+OBJECTS
+
+These are available on a Type whose output is an object. SeeObjects
+[./arktype-objects.txt]for how each one handles arrays, index signatures and
+defaults.
+
+
+.GET(K1) [./arktype-type-api.txt]
+
+objects
+
+the Type at a key, or at a path of up to three keys
+
+example copied
+
+const
+                        
+
+const User: Type<{    name: string;    address: {        city: string;    };}>
+User=type({name:"string",address:{city:"string"}})// Type<string>constconstCity:Type<string>City=
+                        
+
+const User: Type<{    name: string;    address: {        city: string;    };}>
+User.get("address","city")
+
+
+.PICK(KEYS) [./arktype-type-api.txt]
+
+objects
+
+copy with only the given keys
+
+ * warningreturns a new object built from the properties it extracts, so a root
+   narrow, filter or metadata on thisTypeis not carried over (docs
+   [./arktype-objects.txt])
+
+example copied
+
+const
+                        
+
+const User: Type<{    id: string;    name: string;    email: string;}>
+User=type({id:"string",name:"string",email:"string.email"})// Type<{ name: string; email: string }>const
+                        
+
+const Contact: Type<{    name: string;    email: string;}>
+Contact=
+                        
+
+const User: Type<{    id: string;    name: string;    email: string;}>
+User.pick("name","email")
+
+
+.OMIT(KEYS) [./arktype-type-api.txt]
+
+objects
+
+copy without the given keys
+
+ * warningreturns a new object built from the properties it extracts, so a root
+   narrow, filter or metadata on thisTypeis not carried over (docs
+   [./arktype-objects.txt])
+
+example copied
+
+const
+                        
+
+const User: Type<{    id: string;    name: string;    email: string;}>
+User=type({id:"string",name:"string",email:"string.email"})// Type<{ name: string; email: string }>const
+                        
+
+const NewUser: Type<{    name: string;    email: string;}>
+NewUser=
+                        
+
+const User: Type<{    id: string;    name: string;    email: string;}>
+User.omit("id")
+
+
+.MERGE(DEF) [./arktype-type-api.txt]
+
+objects
+
+copy with another object's keys, its value winning where both have one
+
+ * warningreturns a new object built from the properties it extracts, so a root
+   narrow, filter or metadata on thisTypeis not carried over (docs
+   [./arktype-objects.txt])
+
+example copied
+
+const
+                        
+
+const Member: Type<{    name: string;    role: "guest" | "member";}>
+Member=type({name:"string",role:"'guest'|'member'"})// Type<{ name: string; role: "admin"; since: Date }>const
+                        
+
+const Admin: Type<{    name: string;    role: "admin";    since: Date;}>
+Admin=
+                        
+
+const Member: Type<{    name: string;    role: "guest" | "member";}>
+Member.merge({role:"'admin'",since:"Date"})
+
+
+.REQUIRED() [./arktype-type-api.txt]
+
+objects
+
+copy with every key (or only the given keys) required
+
+ * warningreturns a new object built from the properties it extracts, so a root
+   narrow, filter or metadata on thisTypeis not carried over (docs
+   [./arktype-objects.txt])
+ * like TS'sRequired, an array or tuple base is preserved and applied to its
+   elements, e.g.type(["string", "number"]).required()
+
+example copied
+
+const
+                        
+
+const Draft: Type<{    title?: string;    body?: string;}>
+Draft=type({"title?":"string","body?":"string"})// Type<{ title: string; body: string }>const
+                        
+
+const Post: Type<{    title: string;    body: string;}>
+Post=
+                        
+
+const Draft: Type<{    title?: string;    body?: string;}>
+Draft.required()// Type<{ title: string; body?: string }>const
+                        
+
+const Titled: Type<{    body?: string;    title: string;}>
+Titled=
+                        
+
+const Draft: Type<{    title?: string;    body?: string;}>
+Draft.required("title")
+
+
+.PARTIAL() [./arktype-type-api.txt]
+
+objects
+
+copy with every key (or only the given keys) optional
+
+ * warningreturns a new object built from the properties it extracts, so a root
+   narrow, filter or metadata on thisTypeis not carried over (docs
+   [./arktype-objects.txt])
+ * like TS'sPartial, an array or tuple base is preserved and applied to its
+   elements, e.g.type(["string", "number"]).partial()
+
+example copied
+
+const
+                        
+
+const User: Type<{    name: string;    email: string;}>
+User=type({name:"string",email:"string.email"})// Type<{ name?: string; email?: string }>const
+                        
+
+const UserPatch: Type<{    name?: string;    email?: string;}>
+UserPatch=
+                        
+
+const User: Type<{    name: string;    email: string;}>
+User.partial()// Type<{ name: string; email?: string }>const
+                        
+
+const OptionalEmail: Type<{    name: string;    email?: string;}>
+OptionalEmail=
+                        
+
+const User: Type<{    name: string;    email: string;}>
+User.partial("email")
+
+
+.MAP(FLATMAPENTRY) [./arktype-type-api.txt]
+
+objects
+
+copy with each property transformed by a function
+
+ * return[]to remove a property, or an array to replace it with several
+ * warningreturns a new object built from the properties it extracts, so a root
+   narrow, filter or metadata on thisTypeis not carried over (docs
+   [./arktype-objects.txt])
+
+example copied
+
+const
+                        
+
+const User: Type<{    name: string;    email: string;}>
+User=type({name:"string",email:"string.email"})// Type<{ name: string | null; email: string | null }>const
+                        
+
+const Nullable: Type<{    name: string | null;    email: string | null;}>
+Nullable=
+                        
+
+const User: Type<{    name: string;    email: string;}>
+User.map(prop=>({key:prop.key,value:prop.value.or("null")}))
+
+
+.PROPS [./arktype-type-api.txt]
+
+objects
+
+each property's kind, key, value and default
+
+example copied
+
+const
+                        
+
+const Settings: Type<{    theme: Default<"light" | "dark", "light">;}>
+Settings=type({theme:"'light'|'dark'='light'"})// [{ kind: "optional", key: "theme", value: Type<"light" | "dark">, default: "light" }]constconstprops:readonlyDefaultedTypeProp<"theme","light"|"dark","light",{}>[]props=
+                        
+
+const Settings: Type<{    theme: Default<"light" | "dark", "light">;}>
+Settings.props
+
+
+.ONUNDECLAREDKEY(BEHAVIOR) [./arktype-type-api.txt]
+
+objects
+
+apply undeclared key behavior
+
+ * "ignore"(default) - allow and preserve extra properties
+ * "reject"- disallow extra string keys
+ * "delete"- output only declared keys
+
+
+.ONDEEPUNDECLAREDKEY(BEHAVIOR) [./arktype-type-api.txt]
+
+objects
+
+deeply apply undeclared key behavior
+
+ * "ignore"(default) - allow and preserve extra properties
+ * "reject"- disallow extra string keys
+ * "delete"- output only declared keys
+
+
+READONLY
+
+Mark every propertyreadonlyin the inferred type. Validation is unchanged.
+
+copied
+
+// Type<{ readonly id: number }>const
+                  
+
+const Frozen: Type<{    readonly id: number;}>
+Frozen=type({id:"number"}).readonly()
+
+
+KEYOF
+
+A Type of this object's keys.
+
+copied
+
+// Type<"id" | "name">constconst Key: Type<"id" | "name">Key = type({ id: "number", name: "string" }).keyof()
+
+
+CONSTRAINTS
+
+Each method adds a constraint you could also write in astring definition
+[./arktype-adding-constraints.txt], and returns a Type of the same kind. A Date
+bound can be aDate, a number of milliseconds, or a string that's an ISO date, an
+ISO date-time withZor an offset, or epoch milliseconds, as adate literal
+[./arktype-objects.txt]is.
+
+METHOD           AVAILABLE ON    CONSTRAINT
+matching         string          matches aregex [./arktype-primitives.txt]
+atLeastLength    string, array   length>= n
+atMostLength     string, array   length<= n
+moreThanLength   string, array   length> n
+lessThanLength   string, array   length< n
+exactlyLength    string, array   length== n
+atLeast          number          >= n
+atMost           number          <= n
+moreThan         number          > n
+lessThan         number          < n
+divisibleBy      number          % n
+atOrAfter        Date            >= date
+atOrBefore       Date            <= date
+laterThan        Date            > date
+earlierThan      Date            < date
+
+copied
+
+constconst Username: Type<string>Username = type.string.matching("^[a-z]+$").atMostLength(16)// ArkErrors: must be matched by ^[a-z]+$Username("ArkType")// Type<`a${string}z`>, inferred from the patternconstconst AToZ: Type<`a${string}z`>AToZ = type.string.matching("^a.*z$")constconst Even: Type<number>Even = type.number.divisibleBy(2)// ArkErrors: must be evenEven(3)
+
+Each takes amessage [./arktype-configuration.txt]as its last argument, a
+sentence or a function of the error, which that constraint alone says. Prefer
+chaining these over.narrow()whenever your goal is custom error messages on
+built-in checks (seeError messages [./arktype-configuration.txt]):
+
+copied
+
+constconst Handle: Type<string>Handle = type.string	.atLeastLength(3, "Use 3 or more characters")	.matching(/^[a-z]+$/, "Use lowercase letters only")// ArkErrors: Use 3 or more charactersHandle("ab")constconst Age: Type<number>Age = type.number.atLeast(18, error => `Must be ${error.rule} or older`)// ArkErrors: Must be 18 or olderAge(16)
+
+
+SERIALIZATION
+
+To JSON Schema
+[https://arktype.io/docs/json-schema/to-json-schema]coverstoJsonSchema()and~standard.jsonSchema:
+their options, what they can't represent, and the fallbacks.Standard Schema
+[./arktype-standard-schema.txt]covers~standard.validate.
+
+
+.JSON [./arktype-type-api.txt]
+
+serialization
+
+internal JSON representation
+
+
+.TOJSON() [./arktype-type-api.txt]
+
+serialization
+
+alias ofjson [./arktype-type-api.txt]forJSON.stringifycompatibility
+
+
+.TOJSONSCHEMA(OPTIONS) [./arktype-type-api.txt]
+
+serialization
+
+generate a JSON Schema
+
+ * warningthrowsToJsonSchema.Errorif this cannot be converted to JSON Schema
+
+
+.~STANDARD [./arktype-type-api.txt]
+
+serialization
+
+the Type'sStandardSchema
+[https://github.com/standard-schema/standard-schema]properties, validating in
+context
+
+
+.~STANDARD [./arktype-type-api.txt]
+
+serialization
+
+The Type'sStandardSchema
+[https://github.com/standard-schema/standard-schema]properties
+
+
+INTROSPECTION
+
+
+.$ [./arktype-type-api.txt]
+
+introspection
+
+Scope [./arktype-scopes.txt]in which chained methods are parsed
+
+
+.PRECOMPILATION [./arktype-type-api.txt]
+
+introspection
+
+precompiled JS used to optimize validation
+
+ * warningwill beundefinedinjitless [./arktype-configuration.txt]mode
+
+
+.SELECT [./arktype-type-api.txt]
+
+introspection
+
+query internal node references
+
+experimentalfilters and returns the Type's internal representation
+from@ark/schema
+
+example copied
+
+// ["blue", "red"]constconst values: unknown[]values = type("'red' | 'blue'").select("unit").map(u => u.unit)
+
+
+INTERNAL
+
+The node fromarktype/schemathat a Type is built from. Its API is not
+semver-stable. SeeNodes [https://arktype.io/docs/internals/nodes].
+
+copied
+
+type("string").internal.kind // "domain"
+
+
+MEMBERS OF TYPE
+
+Thetypefunction has members of its own. Each returns aTypeunless noted.
+
+MEMBER             WHAT IT DOES
+type.unit          a Type of exactly one value
+type.enumerated    a Type of any of the values passed
+type.valueOf       a Type of an object's values, e.g. a TypeScriptenum
+type.instanceOf    a Type of instances of a class
+type.or            a union of every definition passed
+type.and           an intersection of every definition passed
+type.merge         object definitions merged, later keys winning
+type.pipe          a pipe through each morph or Type passed
+type.fn            avalidated function [./arktype-expressions.txt]
+type.match         amatcher [./arktype-match.txt]
+type.generic       ageneric [./arktype-generics.txt]
+type.declare       a Type checked against a TypeScript type youdeclare
+                   [./arktype-declare.txt]
+type.define        your definition, unchanged, type-checked astypewould check
+                   it
+type.raw           typewithout type-level parsing, for dynamic definitions
+type.schema        a Type from anarktype/schemaschema
+                   [https://arktype.io/docs/internals/schemas]
+type.scope         ascope [./arktype-scopes.txt], the same asscope
+type.module        amodule [./arktype-scopes.txt], the scope's exported aliases
+type.keywords      everykeyword [./arktype-keywords.txt],
+                   e.g.type.keywords.string.email
+type.errors        theArkErrorsclass, forout instanceof type.errors
+type.hkt           theHktclass forhigher-kinded generics
+                   [./arktype-generics.txt]
+type.$             the scopetypeparses definitions in
+type.string, ...   root keywords likestring,DateandRecordas Types or generics
+
+copied
+
+// Type<"foo">constconst Foo: Type<"foo">Foo = type.unit("foo")// Type<"a" | 1 | null>constconst Some: Type<1 | "a" | null>Some = type.enumerated("a", 1, null)// Type<string | number>constconst StringOrNumber: Type<string | number>StringOrNumber = type.or("string", "number")// Type<{ a: 3; b: 2; c: 4 }>const
+                  
+
+const Merged: Type<{    b: 2;    a: 3;    c: 4;}>
+Merged=type.merge({a:"1",b:"2"}, {a:"3",c:"4"})// Type<Map<unknown, unknown>>constconstAnyMap:Type<Map<unknown,unknown>>AnyMap=type.instanceOf(Map)// Type<any>, since the definition is only parsed at runtimeconstconstDynamic:Type<any>Dynamic=type.raw("number")// { name: "string" }, checked like a definition passed to typeconst
+                  
+
+const userDef: {    readonly name: "string";}
+userDef=type.define({name:"string"})
+
+type.valueOfskips the reverse mappings TypeScript adds to a numericenum:
+
+copied
+
+enum Color {	Red,	Green = "green"}// Type<Color>, allowing 0 and "green" but not "Red"constconst AnyColor: Type<Color>AnyColor = type.valueOf(Color)
+
+PreviousEcosystem [./arktype-ecosystem.txt]NextPackages [./arktype-packages.txt]
+Edit this page on GitHub
+[https://github.com/arktypeio/arktype/edit/main/ark/docs/content/docs/(arktype)/type-api/index.mdx]View
+as Markdown [https://arktype.io/docs/type-api.md]UpdatedNov 25, 2026

@@ -1,0 +1,192 @@
+// Module of the Week
+
+
+THE LESSER-KNOWN PARTS OF
+EFFECT. BY MAXWELL BROWN.
+
+Each module starts as a blog post, gets walked through live at Effect Office
+Hours, and ends up as a standalone video.
+
+Suggest a module [./effect-module-of-the-week.txt]RSS
+[https://effect.website/module-of-the-week/rss.xml]
+
+ * 09from "effect/eventlog"
+   Nov 23, 2026
+   20:54 [https://www.youtube.com/watch?v=mZENB_CjK5M]
+   
+   
+   EVENTLOG
+   
+   Learn how effect/eventlog keeps offline-first devices in sync with typed
+   event journals, encrypted remotes, and per-event or per-field conflict
+   resolution.
+   
+   Read the blog post
+   [https://effect.website/blog/module-of-the-week/event-log]
+ * 08from "effect/http-api"
+   Nov 16, 2026
+   57:37 [https://www.youtube.com/watch?v=xB3YKYwoqxM]
+   
+   
+   HTTPAPI
+   
+   We describe an HTTP API once with HttpApi, then try to sneak a pineapple
+   pizza past the typed client, the schemas, the handler, the middleware, and
+   the docs.
+   
+   Read the blog post
+   [https://effect.website/blog/module-of-the-week/http-api]
+ * 07from "effect/workflow"
+   Nov 9, 2026
+   28:58 [https://www.youtube.com/watch?v=fM5FDXIjlaY]
+   
+   
+   CLUSTER, PART 5
+   
+   We build durable workflows with Effect, using activities to save results,
+   replay to recover from interruptions, and durable timers to wait without
+   keeping a runner busy.
+   
+   Read the blog post
+   [https://effect.website/blog/module-of-the-week/cluster-workflow]
+ * 06from "effect/cluster"
+   Oct 19, 2026
+   22:46 [https://www.youtube.com/watch?v=fNpJ63QjK-k]
+   
+   
+   CLUSTER, PART 4
+   
+   We look at idempotency and the dual-write problem, then use idempotency keys
+   and transactions to safely handle messages that arrive more than once.
+   
+   Read the blog post
+   [https://effect.website/blog/module-of-the-week/cluster-idempotency]
+ * 05from "effect/cluster"
+   Oct 12, 2026
+   28:36 [https://www.youtube.com/watch?v=MQnQ87Nv0gU]
+   
+   
+   CLUSTER, PART 3
+   
+   We look at at-most-once and at-least-once delivery, then use persisted
+   messages to stop Dad losing messages when a runner crashes.
+   
+   Read the blog post
+   [https://effect.website/blog/module-of-the-week/cluster-delivery]
+ * 04from "effect/cluster"
+   Oct 5, 2026
+   1:09:59 [https://www.youtube.com/watch?v=9QDcO50YriA]
+   
+   
+   CLUSTER, PART 2
+   
+   We write our first entity, then follow one of its messages across a cluster
+   to see how runners agree on who owns what.
+   
+   Read the blog post
+   [https://effect.website/blog/module-of-the-week/cluster-messaging]
+ * 03from "effect/cluster"
+   Sep 28, 2026
+   1:16:04 [https://www.youtube.com/watch?v=TB145FAQnDM]
+   
+   
+   CLUSTER, PART 1
+   
+   The first in a series on Effect Cluster. We look at the actor model and how a
+   cluster is laid out.
+   
+   Read the blog post
+   [https://effect.website/blog/module-of-the-week/cluster-actors]
+ * 02from "effect"
+   Sep 21, 2026
+   1:16:07 [https://www.youtube.com/watch?v=Ia0wCjZ4gXQ]
+   
+   
+   RCMAP
+   
+   Learn how RcMap uses reference counting to share scoped resources by key
+   across consumers, with automatic cleanup, idle time to live, and capacity
+   limits.
+   
+   Read the blog post
+   [https://effect.website/blog/module-of-the-week/rcmap]
+ * 01from "effect/persistence"
+   Sep 16, 2026
+   38:54 [https://www.youtube.com/watch?v=Fzmdn4wWGpU]
+   
+   
+   PERSISTEDQUEUE
+   
+   Learn how Effect's PersistedQueue handles background jobs, multiple workers,
+   locking, and retries.
+   
+   Read the blog post
+   [https://effect.website/blog/module-of-the-week/persisted-queue]
+ * Intro
+   Sep 15, 2026
+   
+   
+   INTRODUCING MODULE OF THE WEEK
+   
+   Module of the Week is a weekly blog post that explores the lesser-known parts
+   of Effect, one module at a time.
+   
+   Read the blog post
+   [https://effect.website/blog/module-of-the-week]
+
+
+
+// Vote for the next module
+
+
+WHAT SHOULD WE COVER NEXT?
+
+Search for a module to +1
+
+Suggest
+
+
+
+Loading suggestions…
+
+
+
+
+// BEHIND THE SERIES
+
+
+MAXWELL BROWN
+
+Founding Engineerat Effectful Technologies
+
+Maxwell is a core contributor to Effect, with work across Effect Cluster, the
+Effect CLI, and Effect AI, and runs Effect Office Hours.
+
+GitHubIMax153 [https://github.com/IMax153]X.com@maxwellbrown
+[https://x.com/maxwellbrown]Discord@maxwellbrownCopy
+
+
+// TALKS & APPEARANCES
+
+ * AWS DevelopersProduction-ready AI agents with Effect & Amazon Bedrock
+   [https://www.youtube.com/watch?v=iLa0d8WF-ng]
+ * devtools.fmEffect.ts and Effectful Technologies
+   [https://www.youtube.com/watch?v=qYohvLtApmM]
+ * Effect Days 2025Building Effect-ive Agents
+   [https://www.youtube.com/watch?v=pQA0fakReas]
+ * Effect Days 2024Advanced Effect workshop
+   [https://www.youtube.com/watch?v=7jOD5okJC00]
+
+
+
+// Follow the series
+
+
+NEVER MISS A MODULE
+
+ * Office HoursSubscribe on YouTube
+   [https://www.youtube.com/channel/UC8wNHsXmEuoikbwRdLeoJQg?sub_confirmation=1]
+ * Discord communityJoin the conversation [https://discord.gg/effect-ts]
+ * BlogRead every post
+   [https://effect.website/blog?category=module-of-the-week#blog-grid]
+ * RSSSubscribe to the feed [https://effect.website/module-of-the-week/rss.xml]

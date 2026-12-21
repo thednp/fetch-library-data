@@ -1,0 +1,97 @@
+On this page
+
+
+CORE COMPONENTS AND NATIVE COMPONENTS
+
+React Native is an open source framework for building Android and iOS
+applications usingReact [https://react.dev/]and the app platform’s native
+capabilities. With React Native, you use JavaScript to access your platform’s
+APIs as well as to describe the appearance and behavior of your UI using React
+components: bundles of reusable, nestable code. You can learn more about React
+in the next section. But first, let’s cover how components work in React Native.
+
+
+VIEWS AND MOBILE DEVELOPMENT ./react-native-intro-react-native-components.txt
+
+In Android and iOS development, aviewis the basic building block of UI: a small
+rectangular element on the screen which can be used to display text, images, or
+respond to user input. Even the smallest visual elements of an app, like a line
+of text or a button, are kinds of views. Some kinds of views can contain other
+views. It’s views all the way down!
+
+Just a sampling of the many views used in Android and iOS apps.
+
+
+NATIVE COMPONENTS ./react-native-intro-react-native-components.txt
+
+In Android development, you write views in Kotlin or Java; in iOS development,
+you use Swift or Objective-C. With React Native, you can invoke these views with
+JavaScript using React components. At runtime, React Native creates the
+corresponding Android and iOS views for those components. Because React Native
+components are backed by the same views as Android and iOS, React Native apps
+look, feel, and perform like any other apps. We call these platform-backed
+componentsNative Components.
+
+React Native comes with a set of essential, ready-to-use Native Components you
+can use to start building your app today. These are React Native'sCore
+Components.
+
+caution
+
+This documentation references a legacy set of API and needs to be updated to
+reflect the New Architecture
+
+React Native also lets you build your own Native Components forAndroid
+[https://reactnative.dev/docs/legacy/native-components-android]andiOS
+[https://reactnative.dev/docs/legacy/native-components-ios]to suit your app’s
+unique needs. We also have a thriving ecosystem of thesecommunity-contributed
+components.Check outNative Directory [https://reactnative.directory]to find what
+the community has been creating.
+
+
+CORE COMPONENTS ./react-native-intro-react-native-components.txt
+
+React Native has many Core Components for everything from controls to activity
+indicators. You can find them alldocumented in the API section
+[https://reactnative.dev/docs/components-and-apis]. You will mostly work with
+the following Core Components:
+
+REACT NATIVE UI COMPONENT   ANDROID VIEW   IOS VIEW   WEB ANALOG   DESCRIPTION <VIEW> <VIEWGROUP> <UIVIEW> A NON-SCROLLING<DIV>
+                                                                   A CONTAINER THAT SUPPORTS LAYOUT WITH FLEXBOX, STYLE, SOME
+                                                                   TOUCH HANDLING, AND ACCESSIBILITY CONTROLS <TEXT> <TEXTVIEW>
+                                                                   <UITEXTVIEW> <P> DISPLAYS, STYLES, AND NESTS STRINGS OF TEXT
+                                                                   AND EVEN HANDLES TOUCH EVENTS <IMAGE> <IMAGEVIEW>
+                                                                   <UIIMAGEVIEW> <IMG> DISPLAYS DIFFERENT TYPES OF IMAGES
+                                                                   <SCROLLVIEW> <SCROLLVIEW> <UISCROLLVIEW> <DIV> A GENERIC
+                                                                   SCROLLING CONTAINER THAT CAN CONTAIN MULTIPLE COMPONENTS AND
+                                                                   VIEWS <TEXTINPUT> <EDITTEXT> <UITEXTFIELD> <INPUT
+                                                                   TYPE="TEXT"> ALLOWS THE USER TO ENTER TEXT
+
+In the next section, you will start combining these Core Components to learn
+about how React works. Have a play with them here now!
+
+
+
+--------------------------------------------------------------------------------
+
+Because React Native uses the same API structure as React components, you’ll
+need to understand React component APIs to get started. Thenext section
+[./react-native-intro-react.txt]makes for a quick introduction or refresher on
+the topic. However, if you’re already familiar with React, feel free toskip
+ahead [./react-native-handling-text-input.txt].
+
+Edit page for next release
+[https://github.com/react/react-native-website/edit/main/docs/intro-react-native-components.md]Edit
+page for current release
+[https://github.com/react/react-native-website/edit/main/website/versioned_docs/version-0.89/intro-react-native-components.md]
+Last updatedonDec 9, 2026
+Previous
+Introduction
+[./react-native-getting-started.txt]
+Next
+React Fundamentals
+[./react-native-intro-react.txt]
+ * Views and mobile development
+   [./react-native-intro-react-native-components.txt]
+ * Native Components [./react-native-intro-react-native-components.txt]
+ * Core Components [./react-native-intro-react-native-components.txt]

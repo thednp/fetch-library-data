@@ -1,0 +1,35 @@
+1. Home [./wrangler-index.txt]
+ 2. /Workers [./wrangler-workers.txt]
+ 3. /Platform
+
+
+PLATFORM
+
+Last updatedNov 28, 2026Copy as MarkdownView as Markdown [index.md]Agent setup
+[./wrangler-agent-setup.txt]
+
+
+Pricing, limits and other information about the Workers platform.
+
+ * Pricing [./wrangler-pricing.txt]
+ * Changelog [./wrangler-changelog.txt]
+ * Limits [./wrangler-limits.txt]
+ * Choose a data or storage product [./wrangler-storage-options.txt]
+ * Spending limits [./wrangler-spend-management.txt]
+ * Betas [./wrangler-betas.txt]
+ * Deploy to Cloudflare buttons [./wrangler-deploy-buttons.txt]
+ * Claim deployments (temporary accounts) [./wrangler-claim-deployments.txt]
+ * Built with Cloudflare button [./wrangler-built-with-cloudflare.txt]
+ * Known issues [./wrangler-known-issues-2.txt]
+ * Workers for Platforms [./wrangler-workers-for-platforms-3.txt]
+ * Infrastructure as Code (IaC) [./wrangler-infrastructure-as-code.txt]
+
+PreviousWorkers for Platforms
+[./wrangler-workers-for-platforms-2.txt]NextPricing [./wrangler-pricing.txt]
+
+Was this helpful?
+
+YesNo
+Edit page
+[https://github.com/cloudflare/cloudflare-docs/edit/production/src/content/docs/workers/platform/index.mdx]Report
+issue [https://github.com/cloudflare/cloudflare-docs/issues/new/choose]
