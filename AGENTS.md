@@ -41,9 +41,9 @@ If `baseUrl` is omitted, the CLI auto-resolves from `fetch:<libraryName>` in `pa
 ## Tech stack
 
 - `@thednp/domparser` — HTML parsing (replaces `cheerio`)
-- `html-to-text` — HTML→text conversion (replaces abandoned `turndown`)
+- `@thednp/domparser/load` — HTML→markdown text extraction (`toText`, replaces `html-to-text` and the abandoned `turndown`)
 - Native `fetch` — HTTP (replaces `node-fetch`)
-- `jsdom` — fallback DOM for nav extraction
+- `@thednp/domparser` tree — nav extraction runs on the parsed main page itself
 
 ## Conventions
 
@@ -52,9 +52,10 @@ If `baseUrl` is omitted, the CLI auto-resolves from `fetch:<libraryName>` in `pa
 - In page files, links to sibling pages become `./<name>-<slug>.txt`; other relative links become absolute
 - Pages whose title (h1, fallback `<title>`) was already parsed for the same library are skipped as duplicates
 - Only `href`/`class`/`id`/`aria-hidden`/`hidden` attributes survive sanitization (class/id are needed by selectors like `.isolate`); Tailwind `[...]` class values would break the tokenizer, so all other attributes are stripped before parsing
+- Client-rendered shells (scripts but almost no text in the served HTML) are detected and reported with a warning; those pages cannot be extracted without a headless browser
 - Footer chrome ("Last updated", "Edit this page") is stripped per page post-conversion
 - domparser selectors support tag/`.class`/`[attr="value"]` only — no `*`, no `a[href]`, no compound `tag.class`, no combinators; use `queryMain()`'s fallback for compound main selectors
-- `context/`, `TMP/`, `node_modules/`, `experiments/`, `pnpm-lock.yaml` are gitignored
+- `context/`, `TMP/`, `node_modules/`, `experiments/` are gitignored (`pnpm-lock.yaml` is tracked)
 
 ## When modifying code
 

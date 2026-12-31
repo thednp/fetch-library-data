@@ -2,17 +2,15 @@ import fs from "node:fs";
 import path from "node:path";
 import { DomParser } from "@thednp/domparser/dom-parser";
 import { Parser } from "@thednp/domparser/parser";
-import jsdom from "jsdom";
-import { convert } from "html-to-text";
+import { parsePage } from "@thednp/domparser/load";
 
 /** @typedef {import("@thednp/domparser").RootNode} RootNode */
 
 /**
  * The attributes that survive the sanitization.
- * `href` is needed for the link conversion, `aria-hidden`/`hidden` mark the
- * hover only tooltip content inside code blocks, `class`/`id` are needed by
- * the main/nav selectors of some sites (e.g. tailwind uses `.isolate`).
- * `html-to-text` ignores attributes, so keeping them is harmless.
+ * `href` is needed for the markdown link conversion, `aria-hidden`/`hidden`
+ * mark the hover only tooltip content inside code blocks, `class`/`id` are
+ * needed by the main/nav selectors of some sites (e.g. tailwind uses `.isolate`).
  * @type {Set<string>}
  */
 const KEEP_ATTRS = new Set(["href", "aria-hidden", "hidden", "class", "id"]);
@@ -144,14 +142,14 @@ async function getDom(url) {
  */
 function parseHtml(html) {
   if (supportsLenient) {
-    return DomParser({ lenient: true }).parseFromString(html).root;
+    return DomParser({ lenient: true, preserveWhitespace: true }).parseFromString(html).root;
   }
   // Older domparser (no `lenient`): parse strict, fall back to the light Parser
   try {
-    return DomParser().parseFromString(html).root;
+    return DomParser({ preserveWhitespace: true }).parseFromString(html).root;
   } catch {
     // DomParser is strict about HTML; fall back to lenient Parser
-    return ensureQueryable(Parser().parseFromString(html).root);
+    return ensureQueryable(Parser({ preserveWhitespace: true }).parseFromString(html).root);
   }
 }
 
@@ -285,6 +283,57 @@ function stripAriaHidden(root) {
 }
 
 /**
+ * Whether the page looks like a client-rendered single page application
+ * shell: it carries scripts but almost no text content in the served HTML.
+ * Mirrors the `spa.shell` signal of `@thednp/domparser/load`. Content of
+ * such pages cannot be extracted without a headless browser.
+ * @param {object} root domparser root node
+ */
+function looksLikeShell(root) {
+  if (!root.querySelectorAll("script").length) return false;
+  const text = (root.querySelector("body")?.textContent || "").replace(/\s+/g, " ").trim();
+  return text.length < 250;
+}
+
+/**
+ * Collect the text of each pre element of a parsed page, unique.
+ * @param {object} page the parsed page (has a root)
+ * @returns {string[]} the pre texts
+ */
+function collectPreTexts(page) {
+  const texts = [];
+  const pres = page.root?.querySelectorAll?.("pre") ?? [];
+  for (const pre of pres) {
+    const text = pre.textContent;
+    if (text?.length && !texts.includes(text)) {
+      texts.push(text);
+    }
+  }
+  return texts;
+}
+
+/**
+ * Wrap each pre block in --- separators with a blank line before and
+ * after, so code is clearly delimited from the surrounding text.
+ * @param {object} page the parsed page
+ * @param {string} pageText the text produced by toText
+ * @returns {string} the pageText with the pre blocks wrapped
+ */
+function wrapPreBlocks(page, pageText) {
+  let out = pageText;
+  for (const text of collectPreTexts(page)) {
+    const index = out.indexOf(text);
+    if (index >= 0) {
+      // the pre text usually ends with a newline; make sure it does so
+      // that the closing --- starts on its own line
+      const code = text.endsWith("\n") ? text : text + "\n";
+      out = out.slice(0, index) + "\n---\n" + code + "---\n\n" + out.slice(index + code.length);
+    }
+  }
+  return out;
+}
+
+/**
  * Normalize a URL for comparison: drop the hash and a trailing slash
  * (except for the root path), so `/docs/overview` and `/docs/overview/#x`
  * map to the same page.
@@ -330,7 +379,7 @@ function slugify(url) {
 /**
  * Utility that finds a nav element and extracts an array of all links
  * @param {string | undefined} page
- * @param {Document | undefined} doc the document context
+ * @param {object | undefined} doc the domparser root node
  * @param {string | undefined} navSelector the CSS selector for the navigation element
  * @returns {string[]} an array with all pages
  */
@@ -343,7 +392,7 @@ function getPages(page, doc, navSelector) {
 
   const pages = [];
   // identify all potential nav elements
-  const ALL = [...doc.body.getElementsByTagName("*")].filter(
+  const ALL = [...doc.getElementsByTagName("*")].filter(
     (n) =>
       (navSelector && n.matches(navSelector)) ||
       n.matches("nav,.nav,ul,[class^=nav-],[class*=nav],[class^=list-],aside"),
@@ -403,35 +452,6 @@ async function checkLatestVersion(libraryName) {
   } else {
     throw new Error(`x Error fetching latest version for "${libraryName}" package: ` + data);
   }
-}
-
-/**
- * Returns a JSDOM Document object from a given URL
- * @param {string} url
- * @returns {Document} the JSDOM Document object
- */
-function getJSDOM(url) {
-  // const host = new URL(url).host;
-  const { JSDOM } = jsdom;
-  const { window } = new JSDOM(
-    `<!DOCTYPE html>
-    <html lang="en">
-    <head>
-    <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Test Document</title>
-    </head>
-    <body></body>
-    </html>`,
-    {
-      url: url,
-      referrer: url,
-      contentType: "text/html",
-      includeNodeLocations: true,
-      runScripts: "dangerously",
-    },
-  );
-  return window.document;
 }
 
 /**
@@ -513,28 +533,27 @@ async function fetchLibraryData(library, baseUrl, mainSelector, navSelector) {
   }
 
   try {
-    let doc;
     let allPages;
 
     try {
-      // 1. Create a jsdom environment to run getPages
-      doc = getJSDOM(baseUrl);
-      // 2. Fetch the main page to get all links using getPages
+      // Fetch the main page; the same tree is used for nav extraction
       const root = await getDom(baseUrl);
+      if (looksLikeShell(root)) {
+        console.warn(
+          "⚠️  The main page looks like a client-rendered shell: scripts are present but the served HTML has almost no text. Content pages may be unextractable without a headless browser.",
+        );
+      }
       const body = root.querySelector("body");
-      let mainPageHtml = "";
       if (body) {
         const unwanted = body.querySelectorAll(
           "img,svg,video,script,style,link,meta,noscript,iframe,canvas,audio,video,embed,object",
         );
         unwanted.forEach((el) => el.remove());
         stripAriaHidden(body);
-        mainPageHtml = body.innerHTML || "";
       }
-      doc.body.innerHTML = mainPageHtml;
 
-      // 3. Get all pages using your getPages function
-      allPages = instruction === "single" ? [baseUrl] : getPages(baseUrl, doc, navSelector);
+      // Get all pages using your getPages function
+      allPages = instruction === "single" ? [baseUrl] : getPages(baseUrl, root, navSelector);
       console.log("> Main page:", baseUrl);
       console.log("> Total pages:", allPages?.length || 0);
     } catch (error) {
@@ -574,7 +593,14 @@ async function fetchLibraryData(library, baseUrl, mainSelector, navSelector) {
         const root = await getDom(pageUrl);
         // 4.1 Extract content from the element matching mainSelector
         const main = queryMain(root, selector);
-        if (!main) continue;
+        if (!main) {
+          if (looksLikeShell(root)) {
+            console.warn(
+              `⚠️  Skipping ${pageUrl}: the page looks like a client-rendered shell, there is no content in the served HTML.`,
+            );
+          }
+          continue;
+        }
         const unwanted = main.querySelectorAll(
           "img,svg,video,script,style,link,meta,noscript,iframe,canvas,audio,video,embed,object",
         );
@@ -634,13 +660,23 @@ async function fetchLibraryData(library, baseUrl, mainSelector, navSelector) {
         // 4.4 Convert the page to text and write its file
         let pageText = "";
         try {
-          pageText = convert(pageHtml, { tables: true });
+          const page = parsePage(pageHtml);
+          pageText = page.toText({ links: "markdown" });
+          // Wrap pre blocks in --- separators so code is clearly delimited
+          pageText = wrapPreBlocks(page, pageText);
           // Strip footer chrome ("Last updated", "Edit this page", ...) at the end of the page
           pageText = pageText.replace(/Last updated:[\s\S]*$/g, "");
         } catch (error) {
           throw new Error(`x Error converting "${pageUrl}" to text: ` + error?.message || error);
         }
-        if (!pageText.trim().length) continue;
+        if (!pageText.trim().length) {
+          if (looksLikeShell(root)) {
+            console.warn(
+              `⚠️  ${pageUrl} produced no text — the page looks like a client-rendered shell, the served HTML carries nothing.`,
+            );
+          }
+          continue;
+        }
         fs.writeFileSync(path.join(contextFolderPath, pageFile), pageText.trim() + "\n", "utf-8");
         writtenPages.push({ title: title || slugify(pageUrl), url: pageUrl, file: pageFile });
       } catch (er) {

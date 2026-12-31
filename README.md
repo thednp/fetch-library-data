@@ -9,7 +9,7 @@ Fetch documentation from library websites and convert it to clean, LLM-ready tex
 It was built as a replacement for the abandoned [`turndown`](https://github.com/domchristie/turndown) (last updated ~2018) and `cheerio`-based scraping, using:
 
 - **[`@thednp/domparser`](https://github.com/thednp/domparser)** — lightweight, fast HTML parser (replaces `cheerio`)
-- **[`html-to-text`](https://github.com/html-to-text/node-html-to-text)** — actively maintained HTML→text converter (replaces `turndown`)
+- **[`@thednp/domparser/load`](https://github.com/thednp/domparser#readme)** — dependency-free HTML→markdown text extraction (`toText`, replaces `html-to-text` and `turndown`)
 - **Native `fetch`** — Node 18+ built-in (replaces `node-fetch`)
 
 ## Install

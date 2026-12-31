@@ -1,6 +1,6 @@
 {
   "name": "fetch-library-data",
-  "version": "0.0.6",
+  "version": "0.0.7",
   "author": "thednp",
   "bin": {
     "fetch-library-data": "./cli.mjs"
@@ -74,9 +74,7 @@
     "fetch:wrangler": "vpx ./cli.mjs wrangler https://developers.cloudflare.com/workers/ 'main'"
   },
   "dependencies": {
-    "@thednp/domparser": "^0.3.2",
-    "html-to-text": "^10.0.1",
-    "jsdom": "^31.3.0"
+    "@thednp/domparser": "^0.4.0"
   },
   "devDependencies": {
     "vite-plus": "catalog:"
